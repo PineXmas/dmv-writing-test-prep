@@ -5,6 +5,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 ## 1.7.1 — 2026-12-16
 - #46 picture redrawn: a divided highway with two lanes each way and a labelled grass median ("Dải phân cách"), yellow edge lines beside the median, and the school bus with flashing red lights on the far side.
 - #109: right answer now says P for automatic cars, or in gear (not N) for manual cars; explanation notes the handbook names no gear.
+- Roundabout picture: the "Bạn" label was cut off at the bottom; moved the car up. New automatic check that no text in any picture runs past its edge.
 - Docs: removed the remaining mentions of the old Claude page, which was deleted.
 
 ## 1.7.0 — 2026-12-16

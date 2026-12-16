@@ -402,6 +402,24 @@ test('"Bạn" labels in drawn pictures never overlap a car', async ({ page }) =>
   expect(hits).toEqual([]);
 });
 
+test('text in drawn pictures stays inside the picture', async ({ page }) => {
+  await page.goto(PAGE);
+  const cut = await page.evaluate(() => {
+    const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;width:400px'; document.body.append(box);
+    const out = [];
+    for (const [key, svg] of Object.entries(window.__ART)) {
+      box.innerHTML = svg; const s = box.querySelector('svg'); s.setAttribute('width', '400');
+      const f = s.getBoundingClientRect();
+      for (const t of s.querySelectorAll('text')) {
+        const b = t.getBoundingClientRect();
+        if (b.left < f.left - 0.5 || b.right > f.right + 0.5 || b.top < f.top - 0.5 || b.bottom > f.bottom + 0.5) out.push(key + ': ' + t.textContent);
+      }
+    }
+    box.remove(); return out;
+  });
+  expect(cut).toEqual([]);
+});
+
 test('opened questions in the bank read as separate cards', async ({ page }) => {
   await page.goto(PAGE);
   await tab(page, 'bank').click();
