@@ -34,3 +34,5 @@ Checks that enforce a rule live in `tests/page.spec.mjs` (section "UI/UX standar
 - **Settings live under the gear** in the header (Cài đặt), not inside content tabs. New settings go there.
 - **Tabs are for content**: Luyện thi, Câu hỏi, Thống kê, Nguồn.
 - **Question numbers** (#59) show in the bank, stats and result review so people can talk about a question, and never during a test.
+
+- Long grouped lists (like topics in Câu hỏi) collapse: one tap on the whole heading (at least 44 px tall) opens or closes it, the heading shows an arrow and the item count, and a search or filter opens every group with a match.

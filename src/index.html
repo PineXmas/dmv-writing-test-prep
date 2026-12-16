@@ -147,6 +147,10 @@ header .gear[aria-current=page]{color:var(--sign)}
 .tgrp{margin:22px 0 8px;padding:0 0 4px 10px;border-left:4px solid var(--sign);display:flex;flex-direction:column;gap:8px}
 .tgh{font:700 1.15rem/1.25 var(--cond);color:var(--sign);margin:0 0 2px;padding:8px 10px;background:var(--soft);border-radius:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .tgh span{font:500 .8rem system-ui,sans-serif;color:var(--mute);flex:none}
+.tgh{padding:0}.tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:44px;padding:8px 10px;display:flex;align-items:center;gap:8px;border-radius:8px}
+.tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}.tgt .tname{flex:1;font:inherit;color:inherit}
+.tgt .chev{width:18px;height:18px;flex:none}.tgt[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.tgrp.shut{gap:0}.tgrp.shut > details.ritem{display:none}
 #b-list .ritem>summary>div{font-weight:600}
 .optcap{margin:12px 0 6px;font-size:.85rem;color:var(--mute);font-weight:600;text-transform:none}
 .blegend{margin:10px 0 0}
@@ -556,6 +560,9 @@ const bankBody = (q, body) => {
   if (learn) { markOpts(box, -1, q); const v = el('div', 'verdict'); v.append(el('p', null, q.explain), more(q)); body.append(v); }
   const x = st(q.id); if (x.s) body.append(el('p', 'mute small', `Bạn đã làm ${x.s} lần, sai ${x.w} lần.`));
 };
+const BOPEN = 'vndmv.bank.open.v1';
+let openTopics; try { openTopics = new Set(JSON.parse(localStorage.getItem(BOPEN) || '[]')); } catch (e) { openTopics = new Set(); }
+const saveOpen = () => { try { localStorage.setItem(BOPEN, JSON.stringify([...openTopics])); } catch (e) {} };
 const renderBank = () => {
   const term = $('b-q').value.trim().toLowerCase(), tp = $('b-topic').value, so = $('b-sort').value;
   const idm = term.match(/^#?(\d{1,3})$/), byNum = idm ? +idm[1] : null;
@@ -568,9 +575,16 @@ const renderBank = () => {
   $('b-count').textContent = L.length + ' câu';
   const list = $('b-list'); list.replaceChildren();
   if (!L.length) { list.append(el('p', 'mute', 'Không có câu nào khớp. Bỏ bớt bộ lọc để xem thêm.')); return; }
-  const grouped = so === 'id' && L.length > 1; let lastT = null, grp = list;
+  const grouped = so === 'id' && L.length > 1, narrowed = !!(term || tp || nf); let lastT = null, grp = list;
   for (const q of L) {
-    if (grouped && q.topic !== lastT) { lastT = q.topic; const all = L.filter(x => x.topic === q.topic), done = all.filter(x => st(x.id).s).length; const hd = el('h3', 'tgh'); hd.append(document.createTextNode(q.topic), el('span', null, `${all.length} câu` + (done ? ` · đã làm ${done}` : ''))); grp = el('section', 'tgrp'); grp.append(hd); list.append(grp); }
+    if (grouped && q.topic !== lastT) {
+      lastT = q.topic; const topic = q.topic, all = L.filter(x => x.topic === topic), done = all.filter(x => st(x.id).s).length;
+      // Topics open and close with one tap; a search or filter opens every topic that has a match (not saved).
+      const open = narrowed || openTopics.has(topic), hd = el('h3', 'tgh'), b = el('button', 'tgt');
+      b.type = 'button'; b.setAttribute('aria-expanded', String(open)); b.append(icon('chev', 'chev'), el('span', 'tname', topic), el('span', null, `${all.length} câu` + (done ? ` · đã làm ${done}` : '')));
+      hd.append(b); grp = el('section', 'tgrp' + (open ? '' : ' shut')); grp.dataset.topic = topic; grp.append(hd); list.append(grp);
+      const g = grp; b.onclick = () => { const now = g.classList.toggle('shut'); b.setAttribute('aria-expanded', String(!now)); if (!narrowed) { if (now) openTopics.delete(topic); else openTopics.add(topic); saveOpen(); } };
+    }
     const d = el('details', 'ritem'), s = el('summary'), lv = level(q.id);
     const t = el('div'); t.append(document.createTextNode(q.q));
     if (q.img) { const sc = q.imgKind === 'scene', m = el('span', 'qmeta'); m.title = sc ? 'Hình tình huống tự vẽ' : 'Hình biển báo vẽ lại theo mẫu chuẩn'; m.append(icon(sc ? 'pen' : 'img')); if (sc) m.append(document.createTextNode('tự vẽ')); t.append(m); }

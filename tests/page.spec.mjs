@@ -159,6 +159,7 @@ test('phone back button moves between tabs instead of leaving the page', async (
 test('question bank: self-check hides answers, learn mode shows them', async ({ page }) => {
   await tab(page, 'bank').click();
   await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
+  await page.locator('#b-list .tgt').first().click();
   const first = page.locator('#b-list details').first();
   await first.locator('summary').click();
   await expect(first.locator('.opt')).toHaveCount(3);
@@ -423,6 +424,7 @@ test('text in drawn pictures stays inside the picture', async ({ page }) => {
 test('opened questions in the bank read as separate cards', async ({ page }) => {
   await page.goto(PAGE);
   await tab(page, 'bank').click();
+  await page.locator('#b-list .tgt').first().click();
   const items = page.locator('#b-list details.ritem');
   await items.nth(0).locator('summary').click();
   await items.nth(1).locator('summary').click();
@@ -463,6 +465,7 @@ test('divided-highway school bus picture shows a named median and two lanes each
 // Pine (Dec 16): the question must read differently from its choices, and topics must look like headed groups.
 test('bank: question text stands apart from the choices, and each topic is a headed group', async ({ page }) => {
   await tab(page, 'bank').click();
+  await page.locator('#b-list .tgt').first().click();
   const first = page.locator('#b-list details.ritem').first();
   await first.locator('summary').click();
   await expect(first.locator('.optcap')).toHaveText('Chọn một đáp án');
@@ -481,4 +484,31 @@ test('bank: question text stands apart from the choices, and each topic is a hea
   expect(g.edge).toBeGreaterThanOrEqual(3);
   expect(g.hSize).toBeGreaterThan(g.bodySize);
   expect(g.items).toBe(BANK.questions.filter(q => q.topic === topics[0]).length);
+});
+
+// Pine (Dec 16): topics in Câu hỏi open and close. Closed at first, one tap on the heading, state kept, search opens matches.
+test('bank topics start closed, open with one tap on the heading, and remember it', async ({ page }) => {
+  await tab(page, 'bank').click();
+  const topics = [...new Set(BANK.questions.map(q => q.topic))];
+  const heads = page.locator('#b-list .tgt');
+  await expect(heads).toHaveCount(topics.length);
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
+  const h1 = heads.nth(1);
+  await expect(h1).toHaveAttribute('aria-expanded', 'false');
+  await expect(h1).toContainText(`${BANK.questions.filter(q => q.topic === topics[1]).length} câu`);
+  expect((await h1.boundingBox()).height).toBeGreaterThanOrEqual(44); // easy tap target on a phone
+  await h1.click();
+  await expect(h1).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(BANK.questions.filter(q => q.topic === topics[1]).length);
+  await page.reload(); await tab(page, 'bank').click();
+  await expect(page.locator('#b-list .tgt').nth(1)).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#b-list .tgt').nth(0)).toHaveAttribute('aria-expanded', 'false');
+  await page.locator('#b-list .tgt').nth(1).click();
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
+  // a search opens the topics that have matches, without changing what is saved
+  await page.locator('#b-q').fill('bùng binh');
+  const n = BANK.questions.filter(q => (q.q + ' ' + q.options.join(' ')).toLowerCase().includes('bùng binh')).length;
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(n);
+  await page.locator('#b-q').fill('');
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
 });

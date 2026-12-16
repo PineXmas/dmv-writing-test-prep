@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.8.0 — 2026-12-16
+- Câu hỏi tab: each topic now opens and closes with one tap on its heading (arrow + question count). Topics start closed, the page remembers which ones you opened, and a search or filter opens every topic that has a match.
+
 ## 1.7.1 — 2026-12-16
 - #46 picture redrawn: a divided highway with two lanes each way and a labelled grass median ("Dải phân cách"), yellow edge lines beside the median, and the school bus with flashing red lights on the far side.
 - #109: right answer now says P for automatic cars, or in gear (not N) for manual cars; explanation notes the handbook names no gear.

@@ -1,9 +1,9 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.7.1)
+Last updated: 2026-12-16 (v1.8.0)
 
 ## Where things stand
-- Page v1.7.1 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
+- Page v1.8.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
 - GitHub Pages is the only live copy. The old Claude page was deleted on Dec 16 at Pine's request.
 - README screenshots: `docs/screenshots/*.png`, made by `review/readme-shots.spec.mjs`; the `readme-shots` CI job regenerates them after each deploy and commits them to `main` when they change (pull before working).
@@ -88,3 +88,9 @@ log bugs above, fix in `src/`, add a test in `tests/page.spec.mjs`, bump the ver
 - #46 redrawn, though the handbook has no divided-highway figure (its only school bus figure is a two-way street). Built from the handbook rule ("divided or multilane highway, two or more lanes in each direction") plus standard US road markings (MUTCD: yellow edge line beside the median, white dashed lane lines) and the usual layout of state school-bus-law diagrams (e.g. Texas DPS). The median is a labelled grass strip ("Dải phân cách"). Alternative: keep the old picture.
 - #95 kept unchanged: the handbook's "Blind Intersections" part has no figure, and no official figure was found elsewhere. Pine's rule: keep and list. Ask Pine whether to redraw it from the handbook text alone ("If your view is blocked, move slowly forward until you can see").
 - #109 now reads as Pine approved: P for automatics, "để xe vào số (không để số N)" for manual. Wrong choices lengthened a little to keep lengths balanced; the explanation says the handbook names no gear.
+
+### 1.8.0 decisions (collapsible topics, Pine asked on a call)
+- All topics start closed on first visit. Why: 14 short headings fit on one phone screen. Alternative: first topic open.
+- The page remembers which topics you opened (on this browser). Alternative: always start closed.
+- A search, topic pick or filter opens every topic with a match and doesn't change the saved state. Why: results should never hide behind a closed heading.
+- Other sort orders (Sai nhiều nhất, Chưa làm trước, Thường gặp trước) stay one flat list with no topics, as before.
