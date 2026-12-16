@@ -10,6 +10,7 @@ const byText = new Map(BANK.questions.map(q => [q.q, q]));
 const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, fullPage: false });
 
 test('tour', async ({ page }) => {
+  test.setTimeout(90000);
   await page.goto(PAGE);
   await shot(page, '01-home');
   await page.locator('#go-rand').click();
@@ -31,8 +32,7 @@ test('tour', async ({ page }) => {
   await page.locator('#go-settings').click();
   await shot(page, '05b-settings');
   await page.locator('nav.tabs button[data-v="bank"]').click();
-  await page.locator('#b-ftoggle').click();
-  await page.locator('[data-f="scene"]').click();
+  await page.locator('[data-f="scene"]').click(); // filters are still open from step 04; turn scene filter off
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot(page, '05c-bank-grouped');
   await page.locator('nav.tabs button[data-v="about"]').click();

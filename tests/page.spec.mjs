@@ -355,10 +355,11 @@ test('long question text stays readable on every list (no word-per-line squeeze)
   await page.locator('#go-rand').click();
   for (let i = 0; i < 20; i++) { await answer(page, { correct: i % 3 !== 0 }); await next(page); }
   const check = async sel => {
+    // The text column must get most of the row, so long questions wrap in a few lines, not one word per line.
     const boxes = await page.locator(sel).evaluateAll(els => els.filter(e => e.offsetParent).map(e => e.getBoundingClientRect().width));
     expect(boxes.length).toBeGreaterThan(0);
     const vw = page.viewportSize().width;
-    for (const w of boxes) expect(w).toBeGreaterThan(Math.min(vw, 720) * 0.55);
+    for (const w of boxes) expect(w, 'text column width').toBeGreaterThan(Math.min(vw, 720) * 0.55);
   };
   await check('#r-list .ritem > summary > div');
   await tab(page, 'stats').click();
