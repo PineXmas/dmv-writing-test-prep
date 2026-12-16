@@ -29,7 +29,7 @@ Screenshots are made by `review/readme-shots.spec.mjs` and refreshed by CI on ev
 | `scripts/validate-bank.test.mjs` | Proves the bank check catches each kind of mistake. |
 | `src/static/` | Extra files for GitHub Pages: offline service worker, app manifest, icon. |
 | `tests/` | Playwright browser tests at phone and desktop sizes. |
-| `review/` | Screenshots. `readme-shots.spec.mjs` makes the README pictures in `docs/screenshots/` (CI commits them on `main`). `shots.spec.mjs` is the debug tour; the `review-screenshots` workflow keeps it as a workflow artifact for 7 days. |
+| `review/` | Screenshots. `readme-shots.spec.mjs` makes the README pictures in `docs/screenshots/` (CI commits them on `main`). `shots.spec.mjs` is the debug tour; the `review-screenshots` workflow pushes it to the throwaway `review-shots` branch, which `review-shots-cleanup` deletes after 7 days. |
 
 ## One edit, every copy
 

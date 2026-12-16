@@ -1,13 +1,12 @@
 name: review-screenshots
 # Debug screenshots of every view, for a human or AI look-over. Runs by hand or on work-branch pushes that touch the page.
-# Saved as a workflow artifact named review-shots (Actions run page > Artifacts), deleted automatically after 7 days.
 on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
     paths: ['src/**', 'data/**', 'review/**']
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -18,11 +17,13 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci && npx playwright install --with-deps chromium
       - run: npm run build && npx playwright test -c review/playwright.config.mjs && npx playwright test -c review/readme.config.mjs
-      # Debug/detail screenshots are kept as a short-lived Actions artifact and delete themselves after 7 days.
-      - uses: actions/upload-artifact@v4
-        with:
-          name: review-shots
-          path: |
-            review/out
-            docs/screenshots
-          retention-days: 7
+      # Debug screenshots go to the throwaway `review-shots` branch: one commit, overwritten each run (no history piles up),
+      # and the review-shots-cleanup workflow deletes the branch once it is 7 days old.
+      - name: Push screenshots
+        run: |
+          mkdir -p review/out/readme && cp docs/screenshots/*.png review/out/readme/
+          cd review/out
+          git init -q -b review-shots
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "screenshots for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" review-shots

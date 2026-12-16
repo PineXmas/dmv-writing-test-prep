@@ -6,7 +6,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 - Stopping a test now asks in a regular confirm dialog ("Dừng bài thi?" with "Làm tiếp" / "Dừng và chấm điểm") instead of the 4-second second tap.
 - GitHub Pages is now the only live copy; the Claude page is no longer updated.
 - README shows five phone screenshots, made by the tests and refreshed by CI on each release.
-- Debug screenshots are kept as a 7-day workflow artifact instead of a branch.
+- Debug screenshots: the `review-shots` branch now holds one set only and deletes itself 7 days after the last run.
 
 ## 1.6.1 — 2026-12-16
 - Pictures redrawn from the official handbook figures (checked on dmv.ca.gov):

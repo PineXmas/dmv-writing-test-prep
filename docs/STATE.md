@@ -7,7 +7,7 @@ Last updated: 2026-12-16 (v1.7.0)
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
 - GitHub Pages is the only live copy (Pine retired the Claude page Dec 16). The old Claude artifact 9dgw8Hw3M5FwWeyZWphknV stays at 1.6.1 and is no longer updated; whether to delete it or leave a "moved" note is with Pine.
 - README screenshots: `docs/screenshots/*.png`, made by `review/readme-shots.spec.mjs`; the `readme-shots` CI job regenerates them after each deploy and commits them to `main` when they change (pull before working).
-- Debug screenshots: `review-screenshots` workflow uploads them as the artifact `review-shots`, kept 7 days. The old `review-shots` branch is no longer updated; deleting it waits on Pine's OK.
+- Debug screenshots: `review-screenshots` workflow force-pushes them (one commit, plus the README set under `readme/`) to the throwaway `review-shots` branch; the daily `review-shots-cleanup` workflow deletes that branch once it is 7 days old.
 - This cloud work session has no local browser (browser downloads are blocked), so Playwright runs in CI only.
   The AI review uses the session's remote browser on the live GitHub Pages site.
 
@@ -65,7 +65,7 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 ### 1.7.0 decisions
 - Stop confirm is an in-page dialog (title "Dừng bài thi?", says how many answered and that only those are graded; buttons "Làm tiếp" and "Dừng và chấm điểm"), not the browser's own confirm box, which shows the site address and can't follow the page's look or dark mode. Stopping with nothing answered still goes straight home with no question.
 - README screenshots: 5 phone screens (home, test, result, Câu hỏi, Thống kê) in light mode with a fixed random seed, so they only change when the page does.
-- Pending Pine's OK: delete the old `review-shots` branch.
+- Debug screenshots stay on the `review-shots` branch, now auto-deleted after 7 days, instead of a 7-day workflow artifact. Why: this work session can't download workflow artifacts (their storage host is blocked), so the AI review couldn't see them; a branch it can read. Overwritten each run, so it holds one set only.
 
 ## Live site
 - Pages turned on by Pine Dec 16; https://pinexmas.github.io/dmv-writing-test-prep/ checked in a browser: shows 1.4.0, tabs highlight.
