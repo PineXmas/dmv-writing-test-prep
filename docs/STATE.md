@@ -64,6 +64,9 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 
 ### 1.7.0 decisions
 - Stop confirm is an in-page dialog (title "Dừng bài thi?", says how many answered and that only those are graded; buttons "Làm tiếp" and "Dừng và chấm điểm"), not the browser's own confirm box, which shows the site address and can't follow the page's look or dark mode. Stopping with nothing answered still goes straight home with no question.
+- #33 wrong choices lengthened slightly ("vì họ đã phải chờ lâu hơn", "thì được quyền đi trước") so Pine's longer right answer doesn't stand out by length.
+- Bank choice caption words: "Chọn một đáp án" (self-test) and "Các lựa chọn" (Học mode).
+- #109 not changed: waiting on Pine. Handbook (EN, Section 6 Parking on a Hill): "leave the vehicle in park, or in gear for manual transmission"; it names no gear.
 - README screenshots: 5 phone screens (home, test, result, Câu hỏi, Thống kê) in light mode with a fixed random seed, so they only change when the page does.
 - Debug screenshots stay on the `review-shots` branch, now auto-deleted after 7 days, instead of a 7-day workflow artifact. Why: this work session can't download workflow artifacts (their storage host is blocked), so the AI review couldn't see them; a branch it can read. Overwritten each run, so it holds one set only.
 

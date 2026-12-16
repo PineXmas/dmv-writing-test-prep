@@ -886,12 +886,12 @@
    "topic": "Quyền ưu tiên",
    "q": "Ở ngã ba chữ T không có biển STOP hay YIELD, ai được đi trước?",
    "options": [
-    "Xe và người trên con đường chạy suốt (đường không bị cụt)",
-    "Xe từ đường cụt đi ra, vì đã chờ lâu hơn",
-    "Xe nào tới giao lộ trước thì đi trước"
+    "Xe và người trên đường chạy xuyên suốt (đường không bị cắt ngang)",
+    "Xe từ đường cụt đi ra, vì họ đã phải chờ lâu hơn",
+    "Xe nào tới giao lộ trước thì được quyền đi trước"
    ],
    "answer": 0,
-   "explain": "Ở ngã ba chữ T, xe và người trên đường chạy suốt được đi trước.",
+   "explain": "Ở ngã ba chữ T, xe và người trên đường chạy xuyên suốt (đường không bị cắt ngang) được đi trước.",
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy tắc quyền ưu tiên – Giao lộ",

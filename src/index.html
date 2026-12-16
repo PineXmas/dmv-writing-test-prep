@@ -144,8 +144,11 @@ header .gear{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-
 header .gear[aria-current=page]{color:var(--sign)}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
 .qid{flex:none;font:700 .8rem/1.6 var(--cond);color:var(--mute);min-width:2.6em;font-variant-numeric:tabular-nums}
-.tgh{font:700 1rem/1.25 var(--cond);margin:14px 2px 2px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.tgh span{font:400 .8rem system-ui,sans-serif;color:var(--mute)}
+.tgrp{margin:22px 0 8px;padding:0 0 4px 10px;border-left:4px solid var(--sign);display:flex;flex-direction:column;gap:8px}
+.tgh{font:700 1.15rem/1.25 var(--cond);color:var(--sign);margin:0 0 2px;padding:8px 10px;background:var(--soft);border-radius:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tgh span{font:500 .8rem system-ui,sans-serif;color:var(--mute);flex:none}
+#b-list .ritem>summary>div{font-weight:600}
+.optcap{margin:12px 0 6px;font-size:.85rem;color:var(--mute);font-weight:600;text-transform:none}
 .blegend{margin:10px 0 0}
 .srow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer;color:inherit}
 .srow .qt{flex:1;min-width:0}
@@ -541,6 +544,7 @@ $('m-learn').onclick = () => { learn = true; $('m-learn').setAttribute('aria-pre
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filt[b.dataset.f] = !filt[b.dataset.f]; b.setAttribute('aria-pressed', String(filt[b.dataset.f])); renderBank(); });
 const bankBody = (q, body) => {
   body.replaceChildren(chipsFor(q, true)); const art = artFor(q); if (art) body.append(art);
+  body.append(el('p', 'optcap', learn ? 'Các lựa chọn' : 'Chọn một đáp án'));
   const box = el('div', 'options'); const order = shuffle(q.options.map((_, i) => i));
   order.forEach((oi, k) => { const b = optBtn(q, oi, k); box.append(b); if (!learn) b.onclick = () => { const ok = right(q, oi); markOpts(box, oi, q); record(q.id, ok); const v = el('div', 'verdict'), h = el('div', 'v ' + (ok ? 'ok' : 'no')); h.append(icon(ok ? 'check' : 'x'), document.createTextNode(ok ? 'Đúng' : 'Chưa đúng')); v.append(h, el('p', null, q.explain), more(q)); body.append(v); }; });
   body.append(box);
@@ -559,15 +563,15 @@ const renderBank = () => {
   $('b-count').textContent = L.length + ' câu';
   const list = $('b-list'); list.replaceChildren();
   if (!L.length) { list.append(el('p', 'mute', 'Không có câu nào khớp. Bỏ bớt bộ lọc để xem thêm.')); return; }
-  const grouped = so === 'id' && L.length > 1; let lastT = null;
+  const grouped = so === 'id' && L.length > 1; let lastT = null, grp = list;
   for (const q of L) {
-    if (grouped && q.topic !== lastT) { lastT = q.topic; const all = L.filter(x => x.topic === q.topic), done = all.filter(x => st(x.id).s).length; const hd = el('h3', 'tgh'); hd.append(document.createTextNode(q.topic), el('span', null, `${all.length} câu` + (done ? ` · đã làm ${done}` : ''))); list.append(hd); }
+    if (grouped && q.topic !== lastT) { lastT = q.topic; const all = L.filter(x => x.topic === q.topic), done = all.filter(x => st(x.id).s).length; const hd = el('h3', 'tgh'); hd.append(document.createTextNode(q.topic), el('span', null, `${all.length} câu` + (done ? ` · đã làm ${done}` : ''))); grp = el('section', 'tgrp'); grp.append(hd); list.append(grp); }
     const d = el('details', 'ritem'), s = el('summary'), lv = level(q.id);
     const t = el('div'); t.append(document.createTextNode(q.q));
     if (q.img) { const sc = q.imgKind === 'scene', m = el('span', 'qmeta'); m.title = sc ? 'Hình tình huống tự vẽ' : 'Hình biển báo vẽ lại theo mẫu chuẩn'; m.append(icon(sc ? 'pen' : 'img')); if (sc) m.append(document.createTextNode('tự vẽ')); t.append(m); }
     s.append(el('span', 'qid', '#' + q.no), el('i', 'dot' + (lv ? ' ' + lv : '')), t); const body = el('div', 'body');
     d.append(s, body); d.addEventListener('toggle', () => { if (d.open) bankBody(q, body); });
-    list.append(d);
+    grp.append(d);
   }
 };
 ['b-q', 'b-topic', 'b-sort'].forEach(id => $(id).addEventListener('input', renderBank));

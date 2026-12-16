@@ -430,3 +430,26 @@ test('one-way and hill-parking pictures show what the handbook figures show', as
   // the hill pictures must not show the answer: all four wheels are drawn straight (no rotated wheel)
   for (const k of ['park-down-curb', 'park-up-curb', 'park-no-curb']) expect(art[k]).not.toMatch(/<rect[^>]*rotate/);
 });
+
+// Pine (Dec 16): the question must read differently from its choices, and topics must look like headed groups.
+test('bank: question text stands apart from the choices, and each topic is a headed group', async ({ page }) => {
+  await tab(page, 'bank').click();
+  const first = page.locator('#b-list details.ritem').first();
+  await first.locator('summary').click();
+  await expect(first.locator('.optcap')).toHaveText('Chọn một đáp án');
+  const look = await first.evaluate(d => {
+    const q = getComputedStyle(d.querySelector('summary > div')), o = getComputedStyle(d.querySelector('.opt'));
+    return { qw: +q.fontWeight, ow: +o.fontWeight };
+  });
+  expect(look.qw).toBeGreaterThanOrEqual(600);
+  expect(look.qw).toBeGreaterThan(look.ow);
+  const topics = [...new Set(BANK.questions.map(q => q.topic))];
+  await expect(page.locator('#b-list > section.tgrp')).toHaveCount(topics.length);
+  const g = await page.locator('#b-list > section.tgrp').first().evaluate(s => {
+    const cs = getComputedStyle(s), h = getComputedStyle(s.querySelector('h3.tgh')), body = getComputedStyle(document.body);
+    return { edge: parseFloat(cs.borderLeftWidth), hSize: parseFloat(h.fontSize), bodySize: parseFloat(body.fontSize), items: s.querySelectorAll(':scope > details.ritem').length };
+  });
+  expect(g.edge).toBeGreaterThanOrEqual(3);
+  expect(g.hSize).toBeGreaterThan(g.bodySize);
+  expect(g.items).toBe(BANK.questions.filter(q => q.topic === topics[0]).length);
+});

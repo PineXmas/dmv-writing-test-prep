@@ -17,6 +17,10 @@ Checks that enforce a rule live in `tests/page.spec.mjs` (section "UI/UX standar
 - **Tap targets at least 44 px** high.
 - **One main action per screen**, visually strongest; secondary actions quieter.
 
+- A question never looks like one of its choices: the question text is bold, the choices sit in their own boxes under a small caption ("Chọn một đáp án" / "Các lựa chọn"). Checked by a test.
+- Groups look like groups: a topic has a bold heading in the accent color on a tinted band, and its questions sit inside a bordered section under it. Checked by a test.
+- Confirm a step that ends or throws away work with a regular dialog (title as a question, what happens, "keep going" and "do it" buttons), never a hidden second tap.
+
 ## Visual cues
 - **Sparse icons**: only for main actions, sections and often-used controls.
 - **Opened items read as their own card.** When several questions are open, each has an accent edge, a tinted header that stays in view while you scroll it, and a clear gap before the next. Check: test "opened questions in the bank read as separate cards".
