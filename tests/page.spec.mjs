@@ -1,0 +1,251 @@
+// Browser tests that click through the page like a person would.
+// Deterministic: no AI, no network. Run with `npm run check` (builds first).
+import { test, expect } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+
+const PAGE = pathToFileURL(resolve('dist/index.html')).href;
+const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
+const byText = new Map(BANK.questions.map(q => [q.q, q]));
+const ADULT = BANK.meta.testFormat.adult, MINOR = BANK.meta.testFormat.minor;
+const N = BANK.questions.length;
+
+let errors;
+test.beforeEach(async ({ page }) => {
+  errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto(PAGE);
+});
+test.afterEach(() => { expect(errors, 'no script errors on the page').toEqual([]); });
+
+const tab = (page, v) => page.locator(`nav.tabs button[data-v="${v}"]`);
+const current = q => byText.get(q);
+async function answer(page, { correct = true } = {}) {
+  const text = await page.locator('#qtext').textContent();
+  const q = current(text);
+  expect(q, `question shown is in the bank: ${text}`).toBeTruthy();
+  const oi = correct ? q.answer : (q.answer + 1) % q.options.length;
+  await page.locator(`#qopts .opt[data-oi="${oi}"]`).click();
+  return q;
+}
+async function next(page) { await page.locator('#q-next').click(); }
+
+test('bottom tabs highlight the tab you are on, every time', async ({ page }) => {
+  for (const v of ['bank', 'stats', 'about', 'home', 'bank', 'home']) {
+    await tab(page, v).click();
+    await expect(page.locator('nav.tabs button[aria-current="page"]')).toHaveCount(1);
+    await expect(tab(page, v)).toHaveAttribute('aria-current', 'page');
+    const [on, off] = await Promise.all([
+      tab(page, v).evaluate(b => getComputedStyle(b).color),
+      tab(page, v === 'about' ? 'bank' : 'about').evaluate(b => getComputedStyle(b).color),
+    ]);
+    expect(on, 'active tab looks different').not.toEqual(off);
+  }
+});
+
+test('random 20: feedback after each question, score at the end', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await expect(page.locator('#qpos')).toHaveText('1/20');
+  for (let i = 0; i < 20; i++) {
+    await answer(page, { correct: i % 4 !== 0 });
+    await expect(page.locator('#qfb .verdict')).toBeVisible();
+    await expect(page.locator('#qopts .opt.right')).toHaveCount(1);
+    await next(page);
+  }
+  await expect(page.locator('#v-result')).toBeVisible();
+  await expect(page.locator('#r-head .score')).toHaveText('15/20');
+  await expect(page.locator('#r-list .ritem')).toHaveCount(20);
+  await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
+  // retry the wrong ones
+  await page.locator('#r-wrong').click();
+  await expect(page.locator('#qpos')).toHaveText('1/5');
+});
+
+test('real test: 36 questions, no answers shown until submit, 30 to pass', async ({ page }) => {
+  await page.locator('#go-adult').click();
+  await expect(page.locator('#qpos')).toHaveText(`1/${ADULT.questions}`);
+  for (let i = 0; i < ADULT.questions; i++) {
+    await answer(page, { correct: i >= ADULT.questions - ADULT.passCorrect });
+    await expect(page.locator('#qfb .verdict')).toHaveCount(0);
+    await expect(page.locator('#qopts .opt.right')).toHaveCount(0);
+    await expect(page.locator('#qopts .opt.sel')).toHaveCount(1);
+    await next(page);
+  }
+  await expect(page.locator('#r-head .score')).toHaveText(`${ADULT.passCorrect}/${ADULT.questions}`);
+  await expect(page.locator('#r-head')).toContainText('Đạt');
+  await expect(page.locator('#r-head .score')).toHaveClass(/pass/);
+});
+
+test('stopping a real test early grades only what was answered', async ({ page }) => {
+  await page.locator('#go-adult').click();
+  for (let i = 0; i < 5; i++) { await answer(page); await next(page); }
+  await page.locator('#q-quit').click();
+  await expect(page.locator('#r-head .score')).toHaveText('5/5');
+  await expect(page.locator('#r-head')).toContainText(`5/${ADULT.questions}`);
+  await expect(page.locator('#r-head')).not.toContainText(`Cần đúng ${ADULT.passCorrect} câu`);
+});
+
+test('under-18 test is reachable and has the right length', async ({ page }) => {
+  await page.locator('details.opts summary').click();
+  await page.locator('#go-minor').click();
+  await expect(page.locator('#qpos')).toHaveText(`1/${MINOR.questions}`);
+});
+
+test('choices are shuffled, so the right answer is not always A', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  const positions = new Set();
+  for (let i = 0; i < 20; i++) {
+    const q = current(await page.locator('#qtext').textContent());
+    positions.add(await page.locator('#qopts .opt').evaluateAll((bs, a) => bs.findIndex(b => +b.dataset.oi === a), q.answer));
+    await answer(page); await next(page);
+  }
+  expect(positions.size).toBeGreaterThan(1);
+});
+
+test('keyboard: 1/2/3 pick an answer, Enter goes on', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await page.keyboard.press('2');
+  await expect(page.locator('#qfb .verdict')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#qpos')).toHaveText('2/20');
+});
+
+test('an unfinished test survives a reload and can be continued', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  for (let i = 0; i < 3; i++) { await answer(page); await next(page); }
+  await page.reload();
+  await expect(page.locator('#go-resume')).toContainText('3/20');
+  await page.locator('#go-resume').click();
+  await expect(page.locator('#qpos')).toHaveText('4/20');
+  await expect(page.locator('#qdots i.ok')).toHaveCount(3);
+});
+
+test('phone back button moves between tabs instead of leaving the page', async ({ page }) => {
+  await tab(page, 'bank').click();
+  await tab(page, 'stats').click();
+  await page.goBack();
+  await expect(page.locator('#v-bank')).toBeVisible();
+  await expect(tab(page, 'bank')).toHaveAttribute('aria-current', 'page');
+  await page.goBack();
+  await expect(page.locator('#v-home')).toBeVisible();
+  await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
+});
+
+test('question bank: self-check hides answers, learn mode shows them', async ({ page }) => {
+  await tab(page, 'bank').click();
+  await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
+  const first = page.locator('#b-list details').first();
+  await first.locator('summary').click();
+  await expect(first.locator('.opt')).toHaveCount(3);
+  await expect(first.locator('.opt.right')).toHaveCount(0);
+  await first.locator('.opt').first().click();
+  await expect(first.locator('.opt.right')).toHaveCount(1);
+  await expect(first.locator('.verdict')).toBeVisible();
+
+  await page.locator('#m-learn').click();
+  const again = page.locator('#b-list details').first();
+  await again.locator('summary').click();
+  await expect(again.locator('.opt.right')).toHaveCount(1);
+});
+
+test('question bank filters and search', async ({ page }) => {
+  await tab(page, 'bank').click();
+  await page.locator('#b-ftoggle').click();
+  await page.locator('[data-f="img"]').click();
+  await expect(page.locator('#b-count')).toHaveText(`${BANK.questions.filter(q => q.img).length} câu`);
+  await page.locator('[data-f="img"]').click();
+  await page.locator('[data-f="scene"]').click();
+  await expect(page.locator('#b-count')).toHaveText(`${BANK.questions.filter(q => q.imgKind === 'scene').length} câu`);
+  await page.locator('[data-f="scene"]').click();
+  await page.locator('#b-q').fill('bùng binh');
+  const n = BANK.questions.filter(q => (q.q + ' ' + q.options.join(' ')).toLowerCase().includes('bùng binh')).length;
+  await expect(page.locator('#b-count')).toHaveText(`${n} câu`);
+  await page.locator('#b-q').fill('zzzz không có');
+  await expect(page.locator('#b-list')).toContainText('Không có câu nào khớp');
+});
+
+test('every question with a picture draws it', async ({ page }) => {
+  await tab(page, 'bank').click();
+  await page.locator('#b-ftoggle').click();
+  await page.locator('[data-f="img"]').click();
+  const items = page.locator('#b-list details');
+  const count = await items.count();
+  expect(count).toBe(BANK.questions.filter(q => q.img).length);
+  for (let i = 0; i < count; i++) {
+    await items.nth(i).locator('summary').click();
+    await expect(items.nth(i).locator('figure.art svg')).toHaveCount(1);
+    const box = await items.nth(i).locator('figure.art svg').boundingBox();
+    expect(box.width).toBeGreaterThan(40);
+    expect(box.height).toBeGreaterThan(40);
+  }
+});
+
+test('stats count what you did, survive reload, and can be cleared', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  for (let i = 0; i < 20; i++) { await answer(page, { correct: i !== 0 }); await next(page); }
+  await tab(page, 'stats').click();
+  await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
+  await expect(page.locator('#s-topics .tbar').first()).toBeVisible();
+  await page.reload();
+  await tab(page, 'stats').click();
+  await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
+  await page.locator('#v-stats details summary').click();
+  await page.locator('#s-filter').selectOption('wrong');
+  await expect(page.locator('#s-body tr')).toHaveCount(1);
+  await page.locator('#s-body tr').first().click();
+  await expect(page.locator('#v-bank')).toBeVisible();
+  await expect(page.locator('#b-list details').first()).toHaveAttribute('open', '');
+  await tab(page, 'stats').click();
+  await page.locator('#v-stats details summary').click();
+  await page.locator('#s-reset').click();
+  await page.locator('#s-yes').click();
+  await expect(page.locator('#s-sum')).toContainText('Chưa có dữ liệu');
+  await tab(page, 'home').click();
+  await expect(page.locator('#home-sum')).toContainText('Làm một đề');
+});
+
+test('dark mode choice sticks after reload', async ({ page }) => {
+  await tab(page, 'about').click();
+  await page.locator('#v-about details', { hasText: 'Giao diện' }).locator('summary').click();
+  await page.locator('[data-th="dark"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(bg).not.toBe('rgb(232, 236, 231)');
+});
+
+test('source links open the real https pages in a new tab', async ({ page }) => {
+  await tab(page, 'about').click();
+  const links = page.locator('#v-about a[target="_blank"]');
+  expect(await links.count()).toBeGreaterThan(5);
+  for (const a of await links.all()) {
+    expect(await a.getAttribute('href')).toMatch(/^https:\/\//);
+    expect(await a.getAttribute('rel')).toContain('noopener');
+  }
+  await expect(page.locator('#version')).toHaveText(/Phiên bản \d+\.\d+\.\d+/);
+});
+
+test('custom test: topic and count update the start button', async ({ page }) => {
+  await page.locator('details.opts summary').click();
+  const topic = BANK.questions[0].topic;
+  const inTopic = BANK.questions.filter(q => q.topic === topic).length;
+  await page.locator('#topic').selectOption(topic);
+  await page.locator('#n').fill('100');
+  await expect(page.locator('#rand-title')).toHaveText(`Làm ${Math.min(100, inTopic)} câu ngẫu nhiên`);
+  await page.locator('#go-rand').click();
+  await expect(page.locator('#qpos')).toHaveText(`1/${Math.min(100, inTopic)}`);
+});
+
+test('nothing is wider than the screen', async ({ page }) => {
+  for (const v of ['home', 'bank', 'stats', 'about']) {
+    await tab(page, v).click();
+    const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    expect(sw, `${v} fits the screen`).toBeLessThanOrEqual(iw);
+  }
+  await page.locator('#go-adult').click();
+  const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  expect(sw).toBeLessThanOrEqual(iw);
+});

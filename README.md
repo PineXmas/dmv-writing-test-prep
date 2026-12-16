@@ -1,1 +1,47 @@
-# dmv-writing-test-prep
+# Luyện thi viết DMV California (tiếng Việt)
+
+Free practice page for the California DMV written (knowledge) test, Class C, in Vietnamese.
+One static HTML page, no server, no sign-in. Progress and stats stay in the browser on each device.
+
+- **Live (GitHub Pages):** https://pinexmas.github.io/dmv-writing-test-prep/
+- **Claude page (private copy):** https://claude.ai/artifact/9dgw8Hw3M5FwWeyZWphknV
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `src/index.html` | The page (HTML, CSS, JS). `/*BANK*/` and `__VERSION__` are filled in by the build. |
+| `data/question-bank.json` | The question bank: 185 questions checked against the 2025 Vietnamese handbook. |
+| `docs/sources-and-method.md` | Where questions came from and how they were checked. |
+| `docs/STATE.md` | Task list, decisions, handoff notes. Read this first when picking the work back up. |
+| `CHANGELOG.md` | Versions (SemVer). |
+| `scripts/build.mjs` | Builds `dist/index.html` (one file, bank inlined). |
+| `scripts/validate-bank.mjs` | Checks the bank: ids, answers, refs, sources, images, duplicates. |
+| `tests/` | Playwright browser tests at phone and desktop sizes. |
+
+## One edit, every copy
+
+Edit `src/index.html` or `data/question-bank.json`, bump `version` in `package.json`, push to `main`.
+GitHub Actions builds, validates, runs the browser tests and, only if all pass, deploys to GitHub Pages.
+The Claude page is republished from the same `dist/index.html`.
+
+## Run the checks
+
+```
+npm ci
+npx playwright install chromium
+npm run check        # build + bank validator + browser tests (same as CI)
+```
+
+`npm run build` alone writes `dist/index.html`, which you can open straight from disk.
+
+## Tests and cost
+
+- **Deterministic (free to run, every push):** bank validator + Playwright browser tests. They click through
+  every flow like a person: tabs, random test, real 36-question test, stop early, under-18 test, keyboard,
+  reload and resume, back button, bank modes, filters, search, every picture, stats, reset, dark mode, links,
+  screen width. Public repo, so GitHub Actions minutes are free.
+- **AI review (costs Claude usage, run by hand):** a short real-browser pass on the live site to catch things a
+  script can't judge (looks, wording, confusing flows). Each bug found there becomes a deterministic test.
+
+Unofficial practice page, not from the California DMV. The handbook and DMV are the authority.

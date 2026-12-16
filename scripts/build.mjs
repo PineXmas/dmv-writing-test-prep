@@ -1,0 +1,23 @@
+// Builds dist/index.html from src/index.html + data/question-bank.json + package.json version.
+// One source of truth: edit the bank or the page, run `npm run build`, and every copy
+// (GitHub Pages, the Claude page) is published from dist/index.html.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = p => readFileSync(join(root, p), 'utf8');
+const { version } = JSON.parse(read('package.json'));
+const bank = JSON.parse(read('data/question-bank.json'));
+let html = read('src/index.html');
+
+const must = (token) => { if (html.split(token).length !== 2) throw new Error(`src/index.html must contain ${token} exactly once`); };
+must('/*BANK*/'); must('__VERSION__');
+// Escape "<" so the JSON can never close the <script> tag early.
+const json = JSON.stringify(bank).replace(/</g, '\\u003c');
+html = html.replace('/*BANK*/', () => json).replace('__VERSION__', version);
+
+mkdirSync(join(root, 'dist'), { recursive: true });
+writeFileSync(join(root, 'dist/index.html'), html);
+writeFileSync(join(root, 'dist/.nojekyll'), '');
+console.log(`built dist/index.html v${version} (${bank.questions.length} questions, ${(html.length / 1024).toFixed(0)} KB)`);
