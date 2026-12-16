@@ -1,9 +1,9 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.5.0)
+Last updated: 2026-12-16 (v1.5.1)
 
 ## Where things stand
-- Page v1.5.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
+- Page v1.5.1 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
 - The Claude page (artifact 9dgw8Hw3M5FwWeyZWphknV, private) is republished by hand from `dist/index.html`.
 - This cloud work session has no local browser (browser downloads are blocked), so Playwright runs in CI only.
@@ -51,6 +51,11 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 - Pages turned on by Pine Dec 16; https://pinexmas.github.io/dmv-writing-test-prep/ checked in a browser: shows 1.4.0, tabs highlight.
 - Offline: covered by the test "works offline after the first visit" (local http server, network off). This session's
   browser can't switch off its network, so no manual offline check on the live site; on a phone: visit once, airplane mode, reopen.
+
+## Release steps
+1. Bump `version` in package.json (the only place), add a CHANGELOG entry, push the branch, wait for CI green.
+2. Push to `main`; wait for the deploy job; open the live site and check Cài đặt shows the new version.
+3. Republish the Claude page from `dist/index.html`, then compare: the artifact's index.html sha256 (list_files) must equal `sha256sum dist/index.html`.
 
 ## Handoff
 Next step: T-004. Open https://pinexmas.github.io/dmv-writing-test-prep/ at 390px and 1280px, click every flow,

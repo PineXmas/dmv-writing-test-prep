@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.5.1 — 2026-12-16
+- Version number also shown in Cài đặt (gear), not only at the bottom of Nguồn. Both come from one place (package.json).
+
 ## 1.5.0 — 2026-12-16
 - Câu hỏi tab: questions grouped by topic (handbook order) and each has a fixed number (#59) you can search for. Numbers never show during a test.
 - Câu hỏi tab: the colour-dot legend is always visible.

@@ -333,6 +333,16 @@ test('bank groups by topic, shows a fixed number per question, and the dot legen
   await expect(page.locator('#b-list .qid')).toHaveText('#59');
 });
 
+test('settings shows the release version from package.json', async ({ page }) => {
+  const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
+  await page.locator('#go-settings').click();
+  await expect(page.locator('#set-version')).toBeVisible();
+  await expect(page.locator('#set-version')).toHaveText(`Phiên bản ${version}`);
+  await tab(page, 'about').click();
+  await expect(page.locator('#version')).toHaveText(`Phiên bản ${version}`);
+  expect(readFileSync(resolve('dist/index.html'), 'utf8')).not.toContain('__VERSION__');
+});
+
 test('question numbers never show during a test', async ({ page }) => {
   await page.locator('#go-adult').click();
   await expect(page.locator('#v-quiz .qid')).toHaveCount(0);

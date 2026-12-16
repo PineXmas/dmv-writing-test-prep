@@ -1,6 +1,6 @@
 {
   "name": "dmv-writing-test-prep",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Vietnamese practice page for the California DMV written (knowledge) test",
   "type": "module",

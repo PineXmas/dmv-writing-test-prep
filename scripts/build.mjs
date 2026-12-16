@@ -12,10 +12,10 @@ const bank = JSON.parse(read('data/question-bank.json'));
 let html = read('src/index.html');
 
 const must = (token) => { if (html.split(token).length !== 2) throw new Error(`src/index.html must contain ${token} exactly once`); };
-must('/*BANK*/'); must('__VERSION__');
+must('/*BANK*/'); if (!html.includes('__VERSION__')) throw new Error('src/index.html must contain __VERSION__');
 // Escape "<" so the JSON can never close the <script> tag early.
 const json = JSON.stringify(bank).replace(/</g, '\\u003c');
-html = html.replace('/*BANK*/', () => json).replace('__VERSION__', version);
+html = html.replace('/*BANK*/', () => json).replaceAll('__VERSION__', version);
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);
