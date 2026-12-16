@@ -1,0 +1,36 @@
+// Screenshots for a human or AI look-over (not part of `npm run check`).
+// Run: npx playwright test -c review/playwright.config.mjs  -> review/out/*.png
+import { test } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+const PAGE = pathToFileURL(resolve('dist/index.html')).href;
+const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
+const byText = new Map(BANK.questions.map(q => [q.q, q]));
+const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, fullPage: false });
+
+test('tour', async ({ page }) => {
+  await page.goto(PAGE);
+  await shot(page, '01-home');
+  await page.locator('#go-rand').click();
+  // answer wrong on purpose to see the red state
+  const q = byText.get(await page.locator('#qtext').textContent());
+  await page.locator(`#qopts .opt[data-oi="${(q.answer + 1) % q.options.length}"]`).click();
+  await shot(page, '02-quiz-wrong');
+  for (let i = 0; i < 20; i++) { const b = page.locator('#qopts .opt').first(); if (await b.isEnabled()) await b.click(); await page.locator('#q-next').click(); }
+  await shot(page, '03-result');
+  await page.locator('nav.tabs button[data-v="bank"]').click();
+  await page.locator('#b-ftoggle').click();
+  await page.locator('[data-f="scene"]').click();
+  await page.locator('#b-list details summary').first().click();
+  await shot(page, '04-bank-scene');
+  await page.locator('nav.tabs button[data-v="stats"]').click();
+  await shot(page, '05-stats');
+  await page.locator('nav.tabs button[data-v="about"]').click();
+  await shot(page, '06-about');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.locator('nav.tabs button[data-v="home"]').click();
+  await page.locator('#go-adult').click();
+  await page.locator('#qopts .opt').first().click();
+  await shot(page, '07-dark-realtest');
+});

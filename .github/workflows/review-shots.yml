@@ -1,0 +1,27 @@
+name: review-screenshots
+# Manual only. Takes screenshots of every view and pushes them to the `review-shots` branch,
+# so a reviewer can look without running anything.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['src/**', 'data/**', 'review/**']
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm run build && npx playwright test -c review/playwright.config.mjs
+      - name: Push screenshots
+        run: |
+          cd review/out
+          git init -q -b review-shots
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "screenshots for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" review-shots
