@@ -1,6 +1,6 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.3.1)
+Last updated: 2026-12-16 (v1.4.0)
 
 ## Where things stand
 - Page v1.3.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
@@ -14,8 +14,8 @@ Last updated: 2026-12-16 (v1.3.1)
 - [x] T-002 Fix tab highlight (aria-current set to "" instead of "page")
 - [x] T-003 Resume unfinished test after reload; back button between tabs
 - [~] T-004 AI real-browser review (screenshot pass done on 1.3.0: phone + desktop, light + dark; live-site pass waits on Pages) on the live site at phone and desktop width; log bugs below; turn each into a test
-- [ ] T-005 Offline use (service worker) so the page works with no signal at the DMV office
-- [ ] T-006 Share link / social preview (meta description, icon)
+- [x] T-005 Offline use + add to home screen (GitHub Pages copy only) — 1.4.0
+- [x] T-006 Page description, theme colour, icon — 1.3.1
 - [ ] T-007 Review the 16 self-drawn scene pictures against the handbook (needs Pine's eyes)
 
 ## Bugs found in review
@@ -33,7 +33,11 @@ Choices made without Pine's clear OK. One line each: what and why.
 - Reloading during a test lands you back in the test; opening the page fresh shows a "Tiếp tục" button instead. Why: least surprise either way.
 - "Dừng" asks for a second tap (4 s) once anything is answered. Why: the button sits at the top corner, easy to hit by mistake on a phone.
 - Screenshot tour (`review/`, workflow `review-screenshots`) runs on pushes to `claude/**` branches and force-pushes PNGs to the `review-shots` branch. Why: lets an AI or Pine look at every screen without running anything; free on a public repo.
+- Offline service worker is network-first (fresh when online, saved copy when offline) and only on github.io. Why: never serve an old version by mistake; the Claude page can't use it.
 - Browser tests run only in GitHub Actions (free for public repos), not on Pine's PC. Why: no setup needed on the PC.
+
+## Not verified yet (needs the live Pages site)
+- Offline mode and add-to-home-screen can't be tested until Pages is on. After Pine turns it on: open the site, reload once, turn on airplane mode, reload: the page should still work.
 
 ## Handoff
 Next step: T-004. Open https://pinexmas.github.io/dmv-writing-test-prep/ at 390px and 1280px, click every flow,

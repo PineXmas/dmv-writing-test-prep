@@ -1,0 +1,11 @@
+{
+  "name": "Luyện thi viết DMV California (tiếng Việt)",
+  "short_name": "Thi DMV",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8ece7",
+  "theme_color": "#0b6a3e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

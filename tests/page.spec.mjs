@@ -269,3 +269,12 @@ test('nothing is wider than the screen', async ({ page }) => {
   const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   expect(sw).toBeLessThanOrEqual(iw);
 });
+
+test('offline files for the GitHub Pages copy are built and versioned', async () => {
+  const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
+  const manifest = JSON.parse(readFileSync(resolve('dist/manifest.webmanifest'), 'utf8'));
+  expect(manifest.start_url).toBe('./');
+  expect(readFileSync(resolve('dist/sw.js'), 'utf8')).toContain(`vndmv-${version}`);
+  expect(readFileSync(resolve('dist/icon.svg'), 'utf8')).toContain('<svg');
+  expect(readFileSync(resolve('dist/index.html'), 'utf8')).toContain(`Phiên bản ${version}`);
+});

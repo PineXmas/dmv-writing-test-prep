@@ -17,7 +17,9 @@ One static HTML page, no server, no sign-in. Progress and stats stay in the brow
 | `CHANGELOG.md` | Versions (SemVer). |
 | `scripts/build.mjs` | Builds `dist/index.html` (one file, bank inlined). |
 | `scripts/validate-bank.mjs` | Checks the bank: ids, answers, refs, sources, images, duplicates. |
+| `src/static/` | Extra files for GitHub Pages: offline service worker, app manifest, icon. |
 | `tests/` | Playwright browser tests at phone and desktop sizes. |
+| `review/` | Screenshot tour; the `review-screenshots` workflow pushes PNGs to the `review-shots` branch. |
 
 ## One edit, every copy
 

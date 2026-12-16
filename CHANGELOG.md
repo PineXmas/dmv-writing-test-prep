@@ -2,6 +2,10 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.4.0 — 2026-12-16
+- GitHub Pages copy works offline after the first visit (handy at the DMV office), always fetching the newest version when online.
+- GitHub Pages copy can be added to the phone home screen as an app ("Thi DMV").
+
 ## 1.3.1 — 2026-12-16
 - "Dừng" now needs a second tap within 4 seconds once you've answered something, so a stray tap can't end a test.
 - Stats boxes sit in an even grid on phones.

@@ -1,7 +1,7 @@
 // Builds dist/index.html from src/index.html + data/question-bank.json + package.json version.
 // One source of truth: edit the bank or the page, run `npm run build`, and every copy
 // (GitHub Pages, the Claude page) is published from dist/index.html.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,4 +20,6 @@ html = html.replace('/*BANK*/', () => json).replace('__VERSION__', version);
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);
 writeFileSync(join(root, 'dist/.nojekyll'), '');
+// Extra files for the GitHub Pages copy (offline + add to home screen). __VERSION__ is filled in here too.
+for (const f of readdirSync(join(root, 'src/static'))) writeFileSync(join(root, 'dist', f), read(`src/static/${f}`).replaceAll('__VERSION__', version));
 console.log(`built dist/index.html v${version} (${bank.questions.length} questions, ${(html.length / 1024).toFixed(0)} KB)`);
