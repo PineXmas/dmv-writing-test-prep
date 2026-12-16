@@ -116,7 +116,10 @@ test('an unfinished test survives a reload and can be continued', async ({ page 
   await page.locator('#go-rand').click();
   for (let i = 0; i < 3; i++) { await answer(page); await next(page); }
   // reload keeps you in the test
+  const before = await page.evaluate(() => ({ href: location.href, saved: (localStorage.getItem('vndmv.quiz.v1') || '').length }));
   await page.reload();
+  const after = await page.evaluate(() => ({ href: location.href, saved: (localStorage.getItem('vndmv.quiz.v1') || '').length, quizHidden: document.getElementById('v-quiz').className, homeHidden: document.getElementById('v-home').className, resume: document.getElementById('resume').textContent }));
+  console.log('DIAG', JSON.stringify({ before, after }));
   await expect(page.locator('#qpos')).toHaveText('4/20');
   await expect(page.locator('#qdots i.ok')).toHaveCount(3);
   // opening the page fresh offers to continue
