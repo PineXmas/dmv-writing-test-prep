@@ -115,11 +115,19 @@ test('keyboard: 1/2/3 pick an answer, Enter goes on', async ({ page }) => {
 test('an unfinished test survives a reload and can be continued', async ({ page }) => {
   await page.locator('#go-rand').click();
   for (let i = 0; i < 3; i++) { await answer(page); await next(page); }
+  // reload keeps you in the test
   await page.reload();
+  await expect(page.locator('#qpos')).toHaveText('4/20');
+  await expect(page.locator('#qdots i.ok')).toHaveCount(3);
+  // opening the page fresh offers to continue
+  await page.goto(PAGE);
   await expect(page.locator('#go-resume')).toContainText('3/20');
   await page.locator('#go-resume').click();
   await expect(page.locator('#qpos')).toHaveText('4/20');
-  await expect(page.locator('#qdots i.ok')).toHaveCount(3);
+  // finishing clears the saved test
+  for (let i = 3; i < 20; i++) { await answer(page); await next(page); }
+  await page.goto(PAGE);
+  await expect(page.locator('#resume')).toBeHidden();
 });
 
 test('phone back button moves between tabs instead of leaving the page', async ({ page }) => {
@@ -175,8 +183,8 @@ test('every question with a picture draws it', async ({ page }) => {
   expect(count).toBe(BANK.questions.filter(q => q.img).length);
   for (let i = 0; i < count; i++) {
     await items.nth(i).locator('summary').click();
-    await expect(items.nth(i).locator('figure.art svg')).toHaveCount(1);
-    const box = await items.nth(i).locator('figure.art svg').boundingBox();
+    await expect(items.nth(i).locator('figure.art > svg')).toHaveCount(1);
+    const box = await items.nth(i).locator('figure.art > svg').boundingBox();
     expect(box.width).toBeGreaterThan(40);
     expect(box.height).toBeGreaterThan(40);
   }
@@ -198,7 +206,7 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await expect(page.locator('#v-bank')).toBeVisible();
   await expect(page.locator('#b-list details').first()).toHaveAttribute('open', '');
   await tab(page, 'stats').click();
-  await page.locator('#v-stats details summary').click();
+  await expect(page.locator('#s-reset')).toBeVisible(); // the per-question list stays open
   await page.locator('#s-reset').click();
   await page.locator('#s-yes').click();
   await expect(page.locator('#s-sum')).toContainText('Chưa có dữ liệu');
@@ -245,6 +253,7 @@ test('nothing is wider than the screen', async ({ page }) => {
     const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     expect(sw, `${v} fits the screen`).toBeLessThanOrEqual(iw);
   }
+  await tab(page, 'home').click();
   await page.locator('#go-adult').click();
   const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   expect(sw).toBeLessThanOrEqual(iw);
