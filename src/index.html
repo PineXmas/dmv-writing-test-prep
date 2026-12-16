@@ -37,6 +37,7 @@ main{padding-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;text-align:left}
 .btn.primary{background:var(--sign);border-color:var(--sign);color:#fff}
 .btn.block{width:100%}
+dialog.ask{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;padding:18px;max-width:min(92vw,380px)}dialog.ask::backdrop{background:rgb(0 0 0 / .45)}dialog.ask h3{margin:0 0 6px;font-size:1.1rem}dialog.ask p{margin:0 0 16px}dialog.ask .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .btn.quiet{background:none;border-color:transparent;color:var(--mute);font-weight:500;min-height:44px}
 .btn:disabled{opacity:.45;cursor:default}
 .panel{background:var(--surface);border-radius:14px;padding:16px;margin:0 0 12px;border:1px solid var(--line)}
@@ -209,6 +210,7 @@ td.n{text-align:right;white-space:nowrap}
 
 <section id="v-quiz" class="hide">
 <div class="qtop"><span class="lbl" id="qlbl"></span><span class="mute" id="qpos"></span><button class="btn quiet" id="q-quit">Dừng</button></div>
+<dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">Dừng bài thi?</h3><p id="quit-p"></p><div class="row"><button class="btn" id="quit-no">Làm tiếp</button><button class="btn primary" id="quit-yes">Dừng và chấm điểm</button></div></dialog>
 <div class="dots" id="qdots" aria-hidden="true"></div>
 <div class="sign"><div><div class="chips" id="qchips"></div><p class="qtext" id="qtext"></p></div></div>
 <div id="qart"></div>
@@ -470,12 +472,16 @@ const paint = it => {
 const pick = oi => { const it = quiz.list[quiz.i]; if (quiz.instant && it.pick != null) return; const first = it.pick == null; it.pick = oi; if (quiz.instant && first) record(it.q.id, right(it.q, oi)); $('q-next').disabled = false; paint(it); renderDots(); saveQuiz(); };
 const next = () => { if (!quiz || quiz.list[quiz.i].pick == null) return; if (quiz.i < quiz.list.length - 1) { quiz.i++; saveQuiz(); renderQ(); window.scrollTo(0, 0); } else finish(); };
 $('q-next').onclick = next;
-let quitArm = 0;
+// Stopping a test with answers asks first in a regular confirm dialog, so one stray tap can't end it.
+const stopNow = () => { if (quiz.list.some(x => x.pick != null)) { quiz.early = quiz.list.length; quiz.list = quiz.list.filter(x => x.pick != null); finish(); } else { quiz = null; clearQuiz(); show('home'); } };
 $('q-quit').onclick = () => {
-  const answered = quiz.list.some(x => x.pick != null);
-  if (answered && Date.now() - quitArm > 4000) { quitArm = Date.now(); $('q-quit').textContent = 'Bấm lần nữa để dừng'; setTimeout(() => { if (Date.now() - quitArm >= 4000) $('q-quit').textContent = 'Dừng'; }, 4100); return; }
-  quitArm = 0; $('q-quit').textContent = 'Dừng';
-  if (answered) { quiz.early = quiz.list.length; quiz.list = quiz.list.filter(x => x.pick != null); finish(); } else { quiz = null; clearQuiz(); show('home'); } };
+  const n = quiz.list.filter(x => x.pick != null).length;
+  if (!n) return stopNow();
+  $('quit-p').textContent = `Bạn đã trả lời ${n}/${quiz.list.length} câu. Chỉ những câu đã trả lời được chấm điểm.`;
+  $('quit-ask').showModal(); $('quit-no').focus();
+};
+$('quit-no').onclick = () => $('quit-ask').close();
+$('quit-yes').onclick = () => { $('quit-ask').close(); stopNow(); };
 document.addEventListener('keydown', e => { if ($('v-quiz').classList.contains('hide') || !quiz) return; const m = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 }[e.key.toLowerCase()]; if (m != null) { const b = $('qopts').children[m]; if (b && !b.disabled) b.click(); } else if (e.key === 'Enter' && !$('q-next').disabled && !(e.target.closest && e.target.closest('summary'))) { e.preventDefault(); next(); } });
 
 const finish = () => {
@@ -602,7 +608,7 @@ try { const r = JSON.parse(localStorage.getItem(QKEY) || 'null'); const byId = n
     quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.label || 'Bài đang làm', kind: r.kind, again: AGAIN[r.kind], done: false };
   } } catch (e) { clearQuiz(); }
 fromHash();
-// Offline + "add to home screen" only on the GitHub Pages copy (and localhost, for the offline test). The Claude page runs in a frame where these don't apply.
+// Offline + "add to home screen" only on the GitHub Pages copy (and localhost, for the offline test). Other copies (opened from disk or in a frame) skip it.
 if ((location.protocol === 'https:' && /\.github\.io$/.test(location.hostname)) || location.hostname === 'localhost') {
   const ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = 'manifest.webmanifest'; document.head.append(ml);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

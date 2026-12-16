@@ -4,7 +4,16 @@ Free practice page for the California DMV written (knowledge) test, Class C, in 
 One static HTML page, no server, no sign-in. Progress and stats stay in the browser on each device.
 
 - **Live (GitHub Pages):** https://pinexmas.github.io/dmv-writing-test-prep/
-- **Claude page (private copy):** https://claude.ai/artifact/9dgw8Hw3M5FwWeyZWphknV
+
+<p>
+<img src="docs/screenshots/1-home.png" width="180" alt="Trang chính">
+<img src="docs/screenshots/2-test.png" width="180" alt="Đang thi thử">
+<img src="docs/screenshots/3-result.png" width="180" alt="Kết quả">
+<img src="docs/screenshots/4-questions.png" width="180" alt="Tab Câu hỏi">
+<img src="docs/screenshots/5-stats.png" width="180" alt="Thống kê">
+</p>
+
+Screenshots are made by `review/readme-shots.spec.mjs` and refreshed by CI on every release to `main`.
 
 ## What's here
 
@@ -20,13 +29,13 @@ One static HTML page, no server, no sign-in. Progress and stats stay in the brow
 | `scripts/validate-bank.test.mjs` | Proves the bank check catches each kind of mistake. |
 | `src/static/` | Extra files for GitHub Pages: offline service worker, app manifest, icon. |
 | `tests/` | Playwright browser tests at phone and desktop sizes. |
-| `review/` | Screenshot tour; the `review-screenshots` workflow pushes PNGs to the `review-shots` branch. |
+| `review/` | Screenshots. `readme-shots.spec.mjs` makes the README pictures in `docs/screenshots/` (CI commits them on `main`). `shots.spec.mjs` is the debug tour; the `review-screenshots` workflow keeps it as a workflow artifact for 7 days. |
 
 ## One edit, every copy
 
 Edit `src/index.html` or `data/question-bank.json`, bump `version` in `package.json`, push to `main`.
-GitHub Actions builds, validates, runs the browser tests and, only if all pass, deploys to GitHub Pages.
-The Claude page is republished from the same `dist/index.html`.
+GitHub Actions builds, validates, runs the browser tests and, only if all pass, deploys to GitHub Pages,
+then refreshes the README screenshots. GitHub Pages is the only live copy.
 
 ## Run the checks
 

@@ -81,11 +81,15 @@ test('real test: 36 questions, no answers shown until submit, 30 to pass', async
 test('stopping a real test early grades only what was answered', async ({ page }) => {
   await page.locator('#go-adult').click();
   for (let i = 0; i < 5; i++) { await answer(page); await next(page); }
-  // one tap only asks; a stray tap doesn't end a 36-question test
+  // Dừng asks in a confirm dialog; "Làm tiếp" keeps the test going
   await page.locator('#q-quit').click();
-  await expect(page.locator('#q-quit')).toHaveText('Bấm lần nữa để dừng');
+  await expect(page.locator('#quit-ask')).toBeVisible();
+  await expect(page.locator('#quit-p')).toContainText(`5/${ADULT.questions}`);
+  await page.locator('#quit-no').click();
+  await expect(page.locator('#quit-ask')).toBeHidden();
   await expect(page.locator('#v-quiz')).toBeVisible();
   await page.locator('#q-quit').click();
+  await page.locator('#quit-yes').click();
   await expect(page.locator('#r-head .score')).toHaveText('5/5');
   await expect(page.locator('#r-head')).toContainText(`5/${ADULT.questions}`);
   await expect(page.locator('#r-head')).not.toContainText(`Cần đúng ${ADULT.passCorrect} câu`);

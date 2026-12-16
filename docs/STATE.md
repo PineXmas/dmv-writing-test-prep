@@ -1,11 +1,13 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.6.0)
+Last updated: 2026-12-16 (v1.7.0)
 
 ## Where things stand
-- Page v1.6.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
+- Page v1.7.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
-- The Claude page (artifact 9dgw8Hw3M5FwWeyZWphknV, private) is republished by hand from `dist/index.html`.
+- GitHub Pages is the only live copy (Pine retired the Claude page Dec 16). The old Claude artifact 9dgw8Hw3M5FwWeyZWphknV stays at 1.6.1 and is no longer updated; whether to delete it or leave a "moved" note is with Pine.
+- README screenshots: `docs/screenshots/*.png`, made by `review/readme-shots.spec.mjs`; the `readme-shots` CI job regenerates them after each deploy and commits them to `main` when they change (pull before working).
+- Debug screenshots: `review-screenshots` workflow uploads them as the artifact `review-shots`, kept 7 days. The old `review-shots` branch is no longer updated; deleting it waits on Pine's OK.
 - This cloud work session has no local browser (browser downloads are blocked), so Playwright runs in CI only.
   The AI review uses the session's remote browser on the live GitHub Pages site.
 
@@ -50,7 +52,7 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 - Stopping a real test early grades the answered questions at 80% instead of 30-of-36. Why: "need 30" out of 5 answered was misleading.
 - Unfinished test is saved in the browser and offered back with a "Tiếp tục" button. Why: phones reload tabs when you switch apps.
 - Reloading during a test lands you back in the test; opening the page fresh shows a "Tiếp tục" button instead. Why: least surprise either way.
-- "Dừng" asks for a second tap (4 s) once anything is answered. Why: the button sits at the top corner, easy to hit by mistake on a phone.
+- ~~"Dừng" asks for a second tap (4 s)~~ Replaced in 1.7.0 by a regular confirm dialog (Pine's answer).
 - Screenshot tour (`review/`, workflow `review-screenshots`) runs on pushes to `claude/**` branches and force-pushes PNGs to the `review-shots` branch. Why: lets an AI or Pine look at every screen without running anything; free on a public repo.
 - Offline service worker is network-first (fresh when online, saved copy when offline) and only on github.io. Why: never serve an old version by mistake; the Claude page can't use it.
 - Browser tests run only in GitHub Actions (free for public repos), not on Pine's PC. Why: no setup needed on the PC.
@@ -60,6 +62,11 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 - #106-#108 pictures draw the wheels straight, though the handbook figure shows them turned, because the question asks which way to turn them. Alternative: show turned wheels only after answering (more work).
 - #46 and #95 kept unchanged, since the handbook has no matching figure (Pine's rule: keep and list).
 
+### 1.7.0 decisions
+- Stop confirm is an in-page dialog (title "Dừng bài thi?", says how many answered and that only those are graded; buttons "Làm tiếp" and "Dừng và chấm điểm"), not the browser's own confirm box, which shows the site address and can't follow the page's look or dark mode. Stopping with nothing answered still goes straight home with no question.
+- README screenshots: 5 phone screens (home, test, result, Câu hỏi, Thống kê) in light mode with a fixed random seed, so they only change when the page does.
+- Pending Pine's OK: delete the old `review-shots` branch.
+
 ## Live site
 - Pages turned on by Pine Dec 16; https://pinexmas.github.io/dmv-writing-test-prep/ checked in a browser: shows 1.4.0, tabs highlight.
 - Offline: covered by the test "works offline after the first visit" (local http server, network off). This session's
@@ -68,8 +75,8 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 ## Release steps
 1. Bump `version` in package.json (the only place), add a CHANGELOG entry, push the branch, wait for CI green.
 2. Push to `main`; wait for the deploy job; open the live site and check Cài đặt shows the new version.
-3. Republish the Claude page from `dist/index.html`, then compare: the artifact's index.html sha256 (list_files) must equal `sha256sum dist/index.html`.
+3. Wait for the `readme-shots` job; it may add a screenshot commit to `main`, so pull before the next change.
 
 ## Handoff
 Next step: T-004. Open https://pinexmas.github.io/dmv-writing-test-prep/ at 390px and 1280px, click every flow,
-log bugs above, fix in `src/`, add a test in `tests/page.spec.mjs`, bump the version, push to `main`, republish the Claude page.
+log bugs above, fix in `src/`, add a test in `tests/page.spec.mjs`, bump the version, push to `main`.

@@ -1,0 +1,34 @@
+// The official README screenshots: a few key screens at phone size, made the same way every time
+// (fixed random seed, empty storage, light theme). CI regenerates them on `main` and commits them when they change.
+// Run locally: npx playwright test -c review/readme.config.mjs  -> docs/screenshots/*.png
+import { test } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+const PAGE = pathToFileURL(resolve('dist/index.html')).href;
+const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
+const byText = new Map(BANK.questions.map(q => [q.q, q]));
+const shot = (page, name) => page.screenshot({ path: `docs/screenshots/${name}.png` });
+
+test('readme screenshots', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.addInitScript(() => {
+    let s = 20261216; Math.random = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    try { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); } } catch {}
+  });
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto(PAGE);
+  await shot(page, '1-home');
+  await page.locator('#go-rand').click();
+  const right = async () => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click(); };
+  await right();
+  await shot(page, '2-test');
+  await page.locator('#q-next').click();
+  for (let i = 1; i < 20; i++) { await right(); await page.locator('#q-next').click(); }
+  await shot(page, '3-result');
+  await page.locator('nav.tabs button[data-v="bank"]').click();
+  await page.locator('#b-list details summary').first().click();
+  await shot(page, '4-questions');
+  await page.locator('nav.tabs button[data-v="stats"]').click();
+  await shot(page, '5-stats');
+});

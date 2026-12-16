@@ -1,6 +1,6 @@
 // Builds dist/index.html from src/index.html + data/question-bank.json + package.json version.
 // One source of truth: edit the bank or the page, run `npm run build`, and every copy
-// (GitHub Pages, the Claude page) is published from dist/index.html.
+// (GitHub Pages) is published from dist/index.html.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
