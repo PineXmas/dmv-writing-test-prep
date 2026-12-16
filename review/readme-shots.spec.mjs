@@ -24,7 +24,9 @@ test('readme screenshots', async ({ page }) => {
   await right();
   await shot(page, '2-test');
   await page.locator('#q-next').click();
-  for (let i = 1; i < 20; i++) { await right(); await page.locator('#q-next').click(); }
+  // 3 wrong on purpose, so the result and stats screens show real-looking numbers (17/20 still passes)
+  const wrong = async () => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${(q.answer + 1) % q.options.length}"]`).click(); };
+  for (let i = 1; i < 20; i++) { await ([4, 9, 14].includes(i) ? wrong() : right()); await page.locator('#q-next').click(); }
   await shot(page, '3-result');
   await page.locator('nav.tabs button[data-v="bank"]').click();
   await page.locator('#b-list details summary').first().click();
