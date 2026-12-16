@@ -2777,12 +2777,12 @@
    "topic": "Đỗ xe",
    "q": "Ngoài việc kéo phanh tay, khi đỗ xe trên dốc bạn nên:",
    "options": [
-    "Để ở số P (số tự động) hoặc cài số (số sàn)",
-    "Để xe ở số N (số không)",
-    "Để bánh trước thẳng, song song với lề"
+    "Để ở số P (Parking - chế độ đậu xe) với xe số tự động, hoặc để xe vào số (không để số N) với xe số sàn",
+    "Để xe ở số N (số không) để lúc nổ máy lại xe không bị giật tới trước",
+    "Để hai bánh trước thẳng, song song với lề đường để dễ lái ra khỏi chỗ đỗ"
    ],
    "answer": 0,
-   "explain": "Kéo phanh tay và để xe ở số P hoặc cài số.",
+   "explain": "Kéo phanh tay, rồi để xe ở số P (Parking - chế độ đậu xe) nếu là xe số tự động, hoặc để xe vào số nếu là xe số sàn. Sổ tay không ghi phải để số nào, chỉ cần không để số N.",
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trên dốc",

@@ -431,6 +431,17 @@ test('one-way and hill-parking pictures show what the handbook figures show', as
   for (const k of ['park-down-curb', 'park-up-curb', 'park-no-curb']) expect(art[k]).not.toMatch(/<rect[^>]*rotate/);
 });
 
+// #46: a divided highway with two lanes each way, as the handbook rule says; the median is drawn and named.
+test('divided-highway school bus picture shows a named median and two lanes each way', async ({ page }) => {
+  await page.goto(PAGE);
+  const s = await page.evaluate(() => window.__ART['sc-school-bus-divided']);
+  expect(s).toContain('data-part="median"');
+  expect(s).toContain('>Dải phân cách<');
+  expect(s).toMatch(/data-part="lane-line" d="M0 \d+H220M0 \d+H220"/); // one dashed lane line on each side
+  expect(s).toContain('data-part="edge-yellow"');
+  expect((s.match(/class="blink"/g) || []).length).toBe(4); // bus red lights flash
+});
+
 // Pine (Dec 16): the question must read differently from its choices, and topics must look like headed groups.
 test('bank: question text stands apart from the choices, and each topic is a headed group', async ({ page }) => {
   await tab(page, 'bank').click();

@@ -1,11 +1,11 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.7.0)
+Last updated: 2026-12-16 (v1.7.1)
 
 ## Where things stand
-- Page v1.7.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
+- Page v1.7.1 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
-- GitHub Pages is the only live copy (Pine retired the Claude page Dec 16). The old Claude artifact 9dgw8Hw3M5FwWeyZWphknV stays at 1.6.1 and is no longer updated; whether to delete it or leave a "moved" note is with Pine.
+- GitHub Pages is the only live copy. The old Claude page was deleted on Dec 16 at Pine's request.
 - README screenshots: `docs/screenshots/*.png`, made by `review/readme-shots.spec.mjs`; the `readme-shots` CI job regenerates them after each deploy and commits them to `main` when they change (pull before working).
 - Debug screenshots: `review-screenshots` workflow force-pushes them (one commit, plus the README set under `readme/`) to the throwaway `review-shots` branch; the daily `review-shots-cleanup` workflow deletes that branch once it is 7 days old.
 - This cloud work session has no local browser (browser downloads are blocked), so Playwright runs in CI only.
@@ -45,7 +45,7 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 - 1.5.0: stats rows "#59 • question / Làm 1 · Sai 1 (100%) · Lần cuối sai" (adds "· Đúng liên tiếp N" only when N ≥ 2) with a sort menu (Sai nhiều nhất, Theo số câu, Làm nhiều nhất, Đúng liên tiếp ít nhất). Why: card rows read well on a phone.
 - 1.5.0: inside "Tài liệu tham khảo", other sources are labelled "Cũng có trong:" (was "Nguồn:"). Why: says plainly these back up the answer.
 - 1.5.0: bank search accepts a number ("59" or "#59"). Why: makes the fixed number useful.
-- Merged into `main` and set up a GitHub Pages deploy from `main` (Actions). Why: Pine asked to keep both the Claude page and GitHub Pages.
+- Merged into `main` and set up a GitHub Pages deploy from `main` (Actions). Why: Pine asked for GitHub Pages as the live site.
   Turning Pages on is a repo setting this session can't change: Pine's step is Settings > Pages > Source: "GitHub Actions", then re-run the latest workflow (or push anything).
 - Version 1.3.0 (not 1.2.1). Why: adds features (resume, back button), not only the tab fix.
 - The page reads the correct answer from each question's `answer` field (was hard-wired to option 0). Why: one edit in the bank must be enough.
@@ -54,13 +54,13 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 - Reloading during a test lands you back in the test; opening the page fresh shows a "Tiếp tục" button instead. Why: least surprise either way.
 - ~~"Dừng" asks for a second tap (4 s)~~ Replaced in 1.7.0 by a regular confirm dialog (Pine's answer).
 - Screenshot tour (`review/`, workflow `review-screenshots`) runs on pushes to `claude/**` branches and force-pushes PNGs to the `review-shots` branch. Why: lets an AI or Pine look at every screen without running anything; free on a public repo.
-- Offline service worker is network-first (fresh when online, saved copy when offline) and only on github.io. Why: never serve an old version by mistake; the Claude page can't use it.
+- Offline service worker is network-first (fresh when online, saved copy when offline) and only on github.io. Why: never serve an old version by mistake.
 - Browser tests run only in GitHub Actions (free for public repos), not on Pine's PC. Why: no setup needed on the PC.
 
 ### 1.6.1 decisions
 - #89 picture leaves out the car the handbook figure shows in the far-left lane, because the question asks which lane to start from. Alternative: draw the car exactly as the handbook does (gives away the answer in tests).
 - #106-#108 pictures draw the wheels straight, though the handbook figure shows them turned, because the question asks which way to turn them. Alternative: show turned wheels only after answering (more work).
-- #46 and #95 kept unchanged, since the handbook has no matching figure (Pine's rule: keep and list).
+- #46 and #95 kept unchanged in 1.6.1, since the handbook has no matching figure (Pine's rule: keep and list). See 1.7.1 for #46.
 
 ### 1.7.0 decisions
 - Stop confirm is an in-page dialog (title "Dừng bài thi?", says how many answered and that only those are graded; buttons "Làm tiếp" and "Dừng và chấm điểm"), not the browser's own confirm box, which shows the site address and can't follow the page's look or dark mode. Stopping with nothing answered still goes straight home with no question.
@@ -83,3 +83,8 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 ## Handoff
 Next step: T-004. Open https://pinexmas.github.io/dmv-writing-test-prep/ at 390px and 1280px, click every flow,
 log bugs above, fix in `src/`, add a test in `tests/page.spec.mjs`, bump the version, push to `main`.
+
+### 1.7.1 decisions
+- #46 redrawn, though the handbook has no divided-highway figure (its only school bus figure is a two-way street). Built from the handbook rule ("divided or multilane highway, two or more lanes in each direction") plus standard US road markings (MUTCD: yellow edge line beside the median, white dashed lane lines) and the usual layout of state school-bus-law diagrams (e.g. Texas DPS). The median is a labelled grass strip ("Dải phân cách"). Alternative: keep the old picture.
+- #95 kept unchanged: the handbook's "Blind Intersections" part has no figure, and no official figure was found elsewhere. Pine's rule: keep and list. Ask Pine whether to redraw it from the handbook text alone ("If your view is blocked, move slowly forward until you can see").
+- #109 now reads as Pine approved: P for automatics, "để xe vào số (không để số N)" for manual. Wrong choices lengthened a little to keep lengths balanced; the explanation says the handbook names no gear.

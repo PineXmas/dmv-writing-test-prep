@@ -2,6 +2,11 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.7.1 — 2026-12-16
+- #46 picture redrawn: a divided highway with two lanes each way and a labelled grass median ("Dải phân cách"), yellow edge lines beside the median, and the school bus with flashing red lights on the far side.
+- #109: right answer now says P for automatic cars, or in gear (not N) for manual cars; explanation notes the handbook names no gear.
+- Docs: removed the remaining mentions of the old Claude page, which was deleted.
+
 ## 1.7.0 — 2026-12-16
 - Stopping a test now asks in a regular confirm dialog ("Dừng bài thi?" with "Làm tiếp" / "Dừng và chấm điểm") instead of the 4-second second tap.
 - GitHub Pages is now the only live copy; the Claude page is no longer updated.
