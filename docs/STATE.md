@@ -94,3 +94,4 @@ log bugs above, fix in `src/`, add a test in `tests/page.spec.mjs`, bump the ver
 - The page remembers which topics you opened (on this browser). Alternative: always start closed.
 - A search, topic pick or filter opens every topic with a match and doesn't change the saved state. Why: results should never hide behind a closed heading.
 - Other sort orders (Sai nhiều nhất, Chưa làm trước, Thường gặp trước) stay one flat list with no topics, as before.
+- #46 has no official figure; the planted-median look (bushes and trees on the grass strip) is Pine's pick on Dec 16, so it's confirmed.

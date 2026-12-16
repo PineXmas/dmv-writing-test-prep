@@ -381,6 +381,7 @@ test('long question text stays readable on every list (no word-per-line squeeze)
   await page.locator('#v-stats details summary').click();
   await check('#s-body .srow .qt');
   await tab(page, 'bank').click();
+  await page.locator('#b-list .tgt').first().click();
   await check('#b-list .ritem > summary > div');
 });
 
@@ -459,6 +460,7 @@ test('divided-highway school bus picture shows a named median and two lanes each
   expect(s).toContain('>Dải phân cách<');
   expect(s).toMatch(/data-part="lane-line" d="M0 \d+H220M0 \d+H220"/); // one dashed lane line on each side
   expect(s).toContain('data-part="edge-yellow"');
+  expect(s).toContain('data-part="plants"'); // bushes and trees on the median (Pine's pick)
   expect((s.match(/class="blink"/g) || []).length).toBe(4); // bus red lights flash
 });
 

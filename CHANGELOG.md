@@ -4,6 +4,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 
 ## 1.8.0 — 2026-12-16
 - Câu hỏi tab: each topic now opens and closes with one tap on its heading (arrow + question count). Topics start closed, the page remembers which ones you opened, and a search or filter opens every topic that has a match.
+- #46 picture: bushes and trees on the median, like planted medians on US roads (Pine's pick).
 
 ## 1.7.1 — 2026-12-16
 - #46 picture redrawn: a divided highway with two lanes each way and a labelled grass median ("Dải phân cách"), yellow edge lines beside the median, and the school bus with flashing red lights on the far side.
