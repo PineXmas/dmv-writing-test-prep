@@ -278,3 +278,33 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
   expect(readFileSync(resolve('dist/icon.svg'), 'utf8')).toContain('<svg');
   expect(readFileSync(resolve('dist/index.html'), 'utf8')).toContain(`Phiên bản ${version}`);
 });
+
+test.describe('served over http like GitHub Pages', () => {
+  let server, base;
+  test.beforeAll(async () => {
+    const http = await import('node:http');
+    const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+    server = http.createServer((req, res) => {
+      const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
+      const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
+      try { const body = readFileSync(file); res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }
+      catch { res.writeHead(404); res.end(); }
+    });
+    await new Promise(r => server.listen(0, 'localhost', r));
+    base = `http://localhost:${server.address().port}/app/`;
+  });
+  test.afterAll(() => server.close());
+
+  test('works offline after the first visit', async ({ page, context }) => {
+    await page.goto(base);
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.reload(); // now controlled by the service worker, which saves a fresh copy
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator('#go-rand')).toBeVisible();
+    await page.locator('#go-rand').click();
+    await expect(page.locator('#qpos')).toHaveText('1/20');
+    await context.setOffline(false);
+  });
+});

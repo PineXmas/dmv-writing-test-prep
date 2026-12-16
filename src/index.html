@@ -535,8 +535,8 @@ try { const r = JSON.parse(localStorage.getItem(QKEY) || 'null'); const byId = n
     quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.label || 'Bài đang làm', kind: r.kind, again: AGAIN[r.kind], done: false };
   } } catch (e) { clearQuiz(); }
 fromHash();
-// Offline + "add to home screen" only on the GitHub Pages copy (the Claude page runs in a frame where these don't apply).
-if (location.protocol === 'https:' && /\.github\.io$/.test(location.hostname)) {
+// Offline + "add to home screen" only on the GitHub Pages copy (and localhost, for the offline test). The Claude page runs in a frame where these don't apply.
+if ((location.protocol === 'https:' && /\.github\.io$/.test(location.hostname)) || location.hostname === 'localhost') {
   const ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = 'manifest.webmanifest'; document.head.append(ml);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
