@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.4.1 — 2026-12-16
+- GitHub Pages site is live. Offline mode now has a real automatic test (page served over http, then reloaded with the network off).
+
 ## 1.4.0 — 2026-12-16
 - GitHub Pages copy works offline after the first visit (handy at the DMV office), always fetching the newest version when online.
 - GitHub Pages copy can be added to the phone home screen as an app ("Thi DMV").

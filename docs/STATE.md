@@ -1,6 +1,6 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.4.0)
+Last updated: 2026-12-16 (v1.4.1)
 
 ## Where things stand
 - Page v1.3.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
@@ -36,8 +36,10 @@ Choices made without Pine's clear OK. One line each: what and why.
 - Offline service worker is network-first (fresh when online, saved copy when offline) and only on github.io. Why: never serve an old version by mistake; the Claude page can't use it.
 - Browser tests run only in GitHub Actions (free for public repos), not on Pine's PC. Why: no setup needed on the PC.
 
-## Not verified yet (needs the live Pages site)
-- Offline mode and add-to-home-screen can't be tested until Pages is on. After Pine turns it on: open the site, reload once, turn on airplane mode, reload: the page should still work.
+## Live site
+- Pages turned on by Pine Dec 16; https://pinexmas.github.io/dmv-writing-test-prep/ checked in a browser: shows 1.4.0, tabs highlight.
+- Offline: covered by the test "works offline after the first visit" (local http server, network off). This session's
+  browser can't switch off its network, so no manual offline check on the live site; on a phone: visit once, airplane mode, reopen.
 
 ## Handoff
 Next step: T-004. Open https://pinexmas.github.io/dmv-writing-test-prep/ at 390px and 1280px, click every flow,
