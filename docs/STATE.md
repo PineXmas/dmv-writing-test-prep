@@ -1,9 +1,9 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.4.1)
+Last updated: 2026-12-16 (v1.5.0)
 
 ## Where things stand
-- Page v1.3.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
+- Page v1.5.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
 - The Claude page (artifact 9dgw8Hw3M5FwWeyZWphknV, private) is republished by hand from `dist/index.html`.
 - This cloud work session has no local browser (browser downloads are blocked), so Playwright runs in CI only.
@@ -16,6 +16,7 @@ Last updated: 2026-12-16 (v1.4.1)
 - [~] T-004 AI real-browser review (screenshot pass done on 1.3.0: phone + desktop, light + dark; live-site pass waits on Pages) on the live site at phone and desktop width; log bugs below; turn each into a test
 - [x] T-005 Offline use + add to home screen (GitHub Pages copy only) — 1.4.0
 - [x] T-006 Page description, theme colour, icon — 1.3.1
+- [x] T-008 Pine's tweaks: plain labels, bank grouped + numbered, visible legend, stats cards, settings gear, UI/UX doc — 1.5.0
 - [ ] T-007 Review the 16 self-drawn scene pictures against the handbook (needs Pine's eyes)
 
 ## Bugs found in review
@@ -24,6 +25,16 @@ Last updated: 2026-12-16 (v1.4.1)
 
 ## Decisions to confirm with Pine
 Choices made without Pine's clear OK. One line each: what and why.
+Rules for UI work: docs/UI-UX.md. Question ids and numbers: docs/question-ids.md.
+- 1.5.0 numbers: hidden `id` like q-891b64 plus shown `no` 1–185 in topic order (already the old order). New questions get the next number at the end and sit in their topic group; removed numbers are retired, never reused. Why: Pine asked for the standard hidden-id/shown-number split; topic-prefixed numbers (3.12) are harder to say aloud.
+- 1.5.0: old stats and a half-done test from before 1.5.0 are reset (new key format). Why: Pine said current stats don't matter.
+- 1.5.0: question numbers show in the bank, stats and the after-test review list, never on the test screen. Why: the review list is where "câu 59 sai" is useful.
+- 1.5.0: bank topic groups are headings (not collapsible) with "N câu · đã làm M"; groups only when sorted "Theo chủ đề". Why: one tap less to see questions; the topic filter still narrows to one.
+- 1.5.0: topics everywhere (filters, groups) follow handbook order instead of A–Z. Why: matches the numbers.
+- 1.5.0: settings is a gear button in the header opening a "Cài đặt" screen with "Quay lại"; for now it holds only Giao diện. Why: Pine wants settings apart from Nguồn and room for more.
+- 1.5.0: stats rows "#59 • question / Làm 1 · Sai 1 (100%) · Lần cuối sai · Đúng liên tiếp 0" with a sort menu (Sai nhiều nhất, Theo số câu, Làm nhiều nhất, Đúng liên tiếp ít nhất). Why: card rows read well on a phone.
+- 1.5.0: inside "Tài liệu tham khảo", other sources are labelled "Cũng có trong:" (was "Nguồn:"). Why: says plainly these back up the answer.
+- 1.5.0: bank search accepts a number ("59" or "#59"). Why: makes the fixed number useful.
 - Merged into `main` and set up a GitHub Pages deploy from `main` (Actions). Why: Pine asked to keep both the Claude page and GitHub Pages.
   Turning Pages on is a repo setting this session can't change: Pine's step is Settings > Pages > Source: "GitHub Actions", then re-run the latest workflow (or push anything).
 - Version 1.3.0 (not 1.2.1). Why: adds features (resume, back button), not only the tab fix.

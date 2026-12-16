@@ -2,6 +2,15 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.5.0 — 2026-12-16
+- Câu hỏi tab: questions grouped by topic (handbook order) and each has a fixed number (#59) you can search for. Numbers never show during a test.
+- Câu hỏi tab: the colour-dot legend is always visible.
+- Thống kê "Xem từng câu": readable card rows (number and full question, stats on a small line below) with a sort menu, in place of the cramped table.
+- Settings moved to a gear button in the header (Cài đặt); theme lives there.
+- "Sổ tay và nguồn" is now "Tài liệu tham khảo"; it opens with "Sổ tay DMV 2025 - Tài liệu chính thức". "Thi thử như thật" is now "Thi thử".
+- Each question now has a hidden permanent id plus the shown number (docs/question-ids.md). Stats saved before this version are reset.
+- New: docs/UI-UX.md standards, with automatic checks.
+
 ## 1.4.1 — 2026-12-16
 - GitHub Pages site is live. Offline mode now has a real automatic test (page served over http, then reloaded with the network off).
 

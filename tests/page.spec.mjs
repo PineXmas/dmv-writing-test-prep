@@ -212,10 +212,14 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
   await page.locator('#v-stats details summary').click();
   await page.locator('#s-filter').selectOption('wrong');
-  await expect(page.locator('#s-body tr')).toHaveCount(1);
-  await page.locator('#s-body tr').first().click();
+  await expect(page.locator('#s-body .srow')).toHaveCount(1);
+  const wid = await page.locator('#s-body .srow').first().getAttribute('data-no');
+  await expect(page.locator('#s-body .srow .sline').first()).toContainText('Sai 1 (100%)');
+  await page.locator('#s-body .srow').first().click();
   await expect(page.locator('#v-bank')).toBeVisible();
+  await expect(page.locator('#b-count')).toHaveText('1 câu');
   await expect(page.locator('#b-list details').first()).toHaveAttribute('open', '');
+  await expect(page.locator('#b-list details .qid').first()).toHaveText('#' + wid);
   await tab(page, 'stats').click();
   await expect(page.locator('#s-reset')).toBeVisible(); // the per-question list stays open
   await page.locator('#s-reset').click();
@@ -226,9 +230,14 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
 });
 
 test('dark mode choice sticks after reload', async ({ page }) => {
-  await tab(page, 'about').click();
-  await page.locator('#v-about details', { hasText: 'Giao diện' }).locator('summary').click();
+  await tab(page, 'bank').click();
+  await page.locator('#go-settings').click();
+  await expect(page.locator('#v-settings')).toBeVisible();
+  await expect(page.locator('nav.tabs [aria-current]')).toHaveCount(0);
   await page.locator('[data-th="dark"]').click();
+  await page.locator('#set-back').click();
+  await expect(page.locator('#v-bank')).toBeVisible();
+  await expect(page.locator('#v-about')).not.toContainText('Giao diện');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -307,4 +316,54 @@ test.describe('served over http like GitHub Pages', () => {
     await expect(page.locator('#qpos')).toHaveText('1/20');
     await context.setOffline(false);
   });
+});
+
+/* ---- UI/UX standards (docs/UI-UX.md) turned into checks ---- */
+test('bank groups by topic, shows a fixed number per question, and the dot legend without opening filters', async ({ page }) => {
+  await tab(page, 'bank').click();
+  const topics = [...new Set(BANK.questions.map(q => q.topic))];
+  await expect(page.locator('#b-list h3.tgh')).toHaveCount(topics.length);
+  await expect(page.locator('#b-list h3.tgh').first()).toContainText(topics[0]);
+  await expect(page.locator('#b-legend')).toBeVisible();
+  await expect(page.locator('#b-legend')).toContainText('Chưa làm');
+  await expect(page.locator('#b-legend')).toContainText('Hay sai');
+  await expect(page.locator('#b-list .qid').first()).toHaveText('#' + BANK.questions[0].no);
+  await page.locator('#b-q').fill('59');
+  await expect(page.locator('#b-count')).toHaveText('1 câu');
+  await expect(page.locator('#b-list .qid')).toHaveText('#59');
+});
+
+test('question numbers never show during a test', async ({ page }) => {
+  await page.locator('#go-adult').click();
+  await expect(page.locator('#v-quiz .qid')).toHaveCount(0);
+  const t = await page.locator('#qtext').textContent();
+  expect(t).not.toMatch(/^#?\d+[ .:]/);
+});
+
+test('reference link is labelled plainly and names the handbook year', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await answer(page, { correct: false });
+  const more = page.locator('#qfb details.more');
+  await expect(more.locator('summary')).toHaveText('Tài liệu tham khảo');
+  await more.locator('summary').click();
+  const year = BANK.meta.handbook.edition.match(/\d{4}/)[0];
+  await expect(more).toContainText(`Sổ tay DMV ${year} - Tài liệu chính thức`);
+  await expect(page.locator('body')).not.toContainText('như thật');
+});
+
+test('long question text stays readable on every list (no word-per-line squeeze)', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  for (let i = 0; i < 20; i++) { await answer(page, { correct: i % 3 !== 0 }); await next(page); }
+  const check = async sel => {
+    const boxes = await page.locator(sel).evaluateAll(els => els.filter(e => e.offsetParent).map(e => e.getBoundingClientRect().width));
+    expect(boxes.length).toBeGreaterThan(0);
+    const vw = page.viewportSize().width;
+    for (const w of boxes) expect(w).toBeGreaterThan(Math.min(vw, 720) * 0.55);
+  };
+  await check('#r-list .ritem > summary > div');
+  await tab(page, 'stats').click();
+  await page.locator('#v-stats details summary').click();
+  await check('#s-body .srow .qt');
+  await tab(page, 'bank').click();
+  await check('#b-list .ritem > summary > div');
 });

@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bank = JSON.parse(readFileSync(join(root, 'data/question-bank.json'), 'utf8'));
 const page = readFileSync(join(root, 'src/index.html'), 'utf8');
 const errors = [];
-const err = (id, msg) => errors.push(`#${id}: ${msg}`);
+const err = (id, msg) => errors.push(`${id}: ${msg}`);
 
 // Image keys the page can draw: keys of the ART object in src/index.html.
 const artStart = page.indexOf('const ART = (() => {');
@@ -26,13 +26,20 @@ for (const k of ['url', 'englishOnline']) if (!isUrl(meta.handbook?.[k])) errors
 for (const [k, u] of Object.entries(urls)) { if (!isUrl(u)) errors.push(`meta.sourceUrls.${k} is not an https URL`); if (!sources[k]) errors.push(`meta.sourceUrls.${k} has no entry in meta.sources`); }
 for (const t of ['adult', 'minor']) { const f = meta.testFormat[t]; if (f.questions > Q.length) errors.push(`testFormat.${t} needs ${f.questions} questions, bank has ${Q.length}`); if (f.passCorrect > f.questions) errors.push(`testFormat.${t} pass > questions`); }
 
-const ids = new Set();
+const ids = new Set(), nos = new Set();
+const NUM = bank.meta?.numbering || {};
+if (!Number.isInteger(NUM.lastNo) || !Array.isArray(NUM.retiredNos)) errors.push('meta.numbering needs lastNo (number) and retiredNos (list)');
+NUM.retiredNos = NUM.retiredNos || [];
 const norm = s => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const seenText = new Map();
 for (const q of Q) {
   const id = q.id;
-  if (!Number.isInteger(id)) err(id, 'id must be an integer');
+  if (typeof id !== 'string' || !/^q-[0-9a-z]{4,}$/.test(id)) err(id, 'id must be a hidden key like "q-1a2b3c"');
   if (ids.has(id)) err(id, 'duplicate id'); ids.add(id);
+  if (!Number.isInteger(q.no) || q.no < 1) err(id, 'no (shown number) must be a whole number from 1');
+  else { if (nos.has(q.no)) err(id, `shown number #${q.no} is used twice`); nos.add(q.no);
+    if (q.no > NUM.lastNo) err(id, `shown number #${q.no} is above meta.numbering.lastNo (${NUM.lastNo}); raise lastNo when adding`);
+    if (NUM.retiredNos.includes(q.no)) err(id, `shown number #${q.no} was retired and must not be reused`); }
   for (const f of ['topic', 'q', 'explain']) if (typeof q[f] !== 'string' || !q[f].trim()) err(id, `missing ${f}`);
   if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 5) err(id, 'options must be 2-5 strings');
   else {

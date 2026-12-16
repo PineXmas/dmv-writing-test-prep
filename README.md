@@ -47,3 +47,7 @@ npm run check        # build + bank validator + browser tests (same as CI)
   script can't judge (looks, wording, confusing flows). Each bug found there becomes a deterministic test.
 
 Unofficial practice page, not from the California DMV. The handbook and DMV are the authority.
+
+## Standards
+- UI/UX rules every change follows: [docs/UI-UX.md](docs/UI-UX.md)
+- Question ids vs shown numbers: [docs/question-ids.md](docs/question-ids.md)

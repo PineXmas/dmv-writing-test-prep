@@ -25,7 +25,16 @@ test('tour', async ({ page }) => {
   await page.locator('#b-list details summary').first().click();
   await shot(page, '04-bank-scene');
   await page.locator('nav.tabs button[data-v="stats"]').click();
+  await page.locator('#v-stats details summary').click();
+  await page.locator('#s-body').scrollIntoViewIfNeeded();
   await shot(page, '05-stats');
+  await page.locator('#go-settings').click();
+  await shot(page, '05b-settings');
+  await page.locator('nav.tabs button[data-v="bank"]').click();
+  await page.locator('#b-ftoggle').click();
+  await page.locator('[data-f="scene"]').click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot(page, '05c-bank-grouped');
   await page.locator('nav.tabs button[data-v="about"]').click();
   await shot(page, '06-about');
   await page.emulateMedia({ colorScheme: 'dark' });

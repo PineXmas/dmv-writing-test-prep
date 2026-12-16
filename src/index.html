@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Luyện thi viết (lý thuyết) bằng lái xe California hạng C bằng tiếng Việt: thi thử 36 câu như thật, ngân hàng câu hỏi đối chiếu sổ tay DMV, thống kê câu hay sai. Miễn phí, không cần đăng nhập.">
+<meta name="description" content="Luyện thi viết (lý thuyết) bằng lái xe California hạng C bằng tiếng Việt: thi thử 36 câu, ngân hàng câu hỏi đối chiếu sổ tay DMV, thống kê câu hay sai. Miễn phí, không cần đăng nhập.">
 <meta name="theme-color" content="#0b6a3e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6a3e%22/%3E%3Cpath d=%22M9 17l5 5 9-11%22 stroke=%22white%22 stroke-width=%224%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <title>Luyện thi viết DMV California (tiếng Việt)</title>
-<meta name="claude:search" content="Luyện thi lý thuyết bằng lái xe hạng C California bằng tiếng Việt: đề ngẫu nhiên, thi thử như thật, ngân hàng câu hỏi có hình biển báo và tình huống, thống kê câu hay sai, trích dẫn sổ tay DMV.">
+<meta name="claude:search" content="Luyện thi lý thuyết bằng lái xe hạng C California bằng tiếng Việt: đề ngẫu nhiên, thi thử 36 câu, ngân hàng câu hỏi có hình biển báo và tình huống, thống kê câu hay sai, trích dẫn sổ tay DMV.">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#e8ece7,#0e1412);--surface:light-dark(#ffffff,#17201c);--ink:light-dark(#18221e,#e4ebe7);
@@ -133,6 +133,16 @@ a{color:var(--sign)}
 .qmeta{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:.78rem;margin-left:6px;vertical-align:1px}
 .qmeta svg{width:15px;height:15px}
 .hide{display:none!important}
+header .gear{margin-left:auto;min-height:44px;min-width:44px;padding:0 10px}
+header .gear[aria-current=page]{color:var(--sign)}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+.qid{flex:none;font:700 .8rem/1.6 var(--cond);color:var(--mute);min-width:2.6em;font-variant-numeric:tabular-nums}
+.tgh{font:700 1rem/1.25 var(--cond);margin:14px 2px 2px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tgh span{font:400 .8rem system-ui,sans-serif;color:var(--mute)}
+.blegend{margin:10px 0 0}
+.srow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer;color:inherit}
+.srow .qt{flex:1;min-width:0}
+.srow .sline{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600;cursor:pointer;white-space:nowrap}
@@ -160,9 +170,10 @@ td.n{text-align:right;white-space:nowrap}
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 </svg>
-<header><div class="wrap"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div></header>
+<header><div class="wrap"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span><button class="btn quiet gear" id="go-settings" aria-label="Cài đặt" title="Cài đặt"><svg class="ico"><use href="#i-gear"/></svg></button></div></header>
 <nav class="tabs" aria-label="Mục chính"><div class="wrap">
 <button data-v="home" aria-current="page"><svg class="ico"><use href="#i-play"/></svg>Luyện thi</button>
 <button data-v="bank"><svg class="ico"><use href="#i-book"/></svg>Câu hỏi</button>
@@ -184,7 +195,7 @@ td.n{text-align:right;white-space:nowrap}
 </details>
 </div>
 <div class="split">
-<button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử như thật</b><span>36 câu, cần đúng 30. Chấm điểm khi nộp bài.</span></button>
+<button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử</b><span>36 câu, cần đúng 30. Chấm điểm khi nộp bài.</span></button>
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>Ôn câu yếu</b><span id="weak-sub">Ưu tiên câu bạn hay sai và câu chưa làm.</span></button>
 </div>
 <div class="panel" id="home-sum" style="margin-top:12px"></div>
@@ -212,16 +223,17 @@ td.n{text-align:right;white-space:nowrap}
 <div class="seg" role="group" aria-label="Chế độ"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Học (hiện đáp án)</button></div>
 <span class="mute small" id="b-count"></span></div>
 <div class="row" style="margin-top:10px">
-<input type="search" id="b-q" placeholder="Tìm câu hỏi" aria-label="Tìm câu hỏi" style="flex:1 1 200px">
+<input type="search" id="b-q" placeholder="Tìm chữ hoặc số câu (vd. 59)" aria-label="Tìm câu hỏi" style="flex:1 1 200px">
 <button class="btn" id="b-ftoggle" aria-expanded="false"><svg class="ico"><use href="#i-filter"/></svg>Lọc<span id="b-fn"></span></button>
 </div>
+<div class="legend blegend" id="b-legend" aria-label="Ý nghĩa chấm màu"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div>
 <div id="b-filters" class="hide">
 <div class="row" style="margin-top:10px">
 <select id="b-topic" aria-label="Chủ đề"><option value="">Mọi chủ đề</option></select>
-<select id="b-sort" aria-label="Sắp xếp"><option value="id">Thứ tự gốc</option><option value="hard">Sai nhiều nhất</option><option value="unseen">Chưa làm trước</option><option value="freq">Thường gặp trước</option></select>
+<select id="b-sort" aria-label="Sắp xếp"><option value="id">Theo chủ đề</option><option value="hard">Sai nhiều nhất</option><option value="unseen">Chưa làm trước</option><option value="freq">Thường gặp trước</option></select>
 </div>
 <div class="fchips" style="margin-top:10px"><button data-f="img" aria-pressed="false">Có hình</button><button data-f="hot" aria-pressed="false">Thường gặp</button><button data-f="weak" aria-pressed="false">Bạn hay sai</button><button data-f="dmv" aria-pressed="false">Đề mẫu DMV</button><button data-f="scene" aria-pressed="false">Hình tình huống tự vẽ</button></div>
-<div class="legend" style="margin-top:10px"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span><span><svg class="ico" style="width:15px;height:15px"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico" style="width:15px;height:15px"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay</span></div>
+<div class="legend" style="margin-top:10px"><span><svg class="ico" style="width:15px;height:15px"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico" style="width:15px;height:15px"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay</span></div>
 </div>
 </div>
 <div class="rlist" id="b-list"></div>
@@ -231,12 +243,22 @@ td.n{text-align:right;white-space:nowrap}
 <div class="panel" id="s-sum"></div>
 <div class="panel" id="s-topics"></div>
 <details class="panel ritem" style="padding:0"><summary><b>Xem từng câu</b></summary><div class="body">
-<div class="row" style="justify-content:flex-end;margin-bottom:6px">
-<select id="s-filter" aria-label="Lọc"><option value="seen">Câu đã làm</option><option value="wrong">Câu từng sai</option><option value="all">Tất cả</option></select></div>
-<div style="overflow-x:auto"><table><thead><tr><th data-k="id">#</th><th data-k="q">Câu hỏi</th><th data-k="seen">Làm</th><th data-k="rate">Sai</th><th data-k="last">Lần cuối</th><th data-k="streak">Chuỗi đúng</th></tr></thead><tbody id="s-body"></tbody></table></div>
+<div class="row" style="justify-content:flex-end;margin-bottom:8px">
+<select id="s-filter" aria-label="Lọc"><option value="seen">Câu đã làm</option><option value="wrong">Câu từng sai</option><option value="all">Tất cả</option></select>
+<select id="s-sort" aria-label="Sắp xếp"><option value="rate">Sai nhiều nhất</option><option value="id">Theo số câu</option><option value="seen">Làm nhiều nhất</option><option value="streak">Đúng liên tiếp ít nhất</option></select></div>
+<div class="legend" id="s-legend" style="margin-bottom:4px"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div>
+<div id="s-body"></div>
 <p class="mute small">Bấm vào một câu để xem trong ngân hàng câu hỏi. Thống kê chỉ lưu trên trình duyệt này.</p>
 <div class="row"><button class="btn quiet" id="s-reset">Xóa thống kê</button><span id="s-confirm" class="hide"><button class="btn" id="s-yes" style="border-color:var(--bad);color:var(--bad)">Xóa hết</button> <button class="btn quiet" id="s-no">Thôi</button></span></div>
 </div></details>
+</section>
+
+<section id="v-settings" class="hide">
+<div class="panel"><h2>Cài đặt</h2>
+<div class="setrow"><span>Giao diện</span><div class="seg" role="group" aria-label="Giao diện"><button data-th="" aria-pressed="true">Theo máy</button><button data-th="light" aria-pressed="false">Sáng</button><button data-th="dark" aria-pressed="false">Tối</button></div></div>
+<p class="mute small" style="margin:10px 0 0">Cài đặt và thống kê chỉ lưu trên trình duyệt này.</p>
+</div>
+<button class="btn" id="set-back">Quay lại</button>
 </section>
 
 <section id="v-about" class="hide">
@@ -248,7 +270,6 @@ td.n{text-align:right;white-space:nowrap}
 <div class="panel"><h2>Nguồn câu hỏi</h2><p class="mute small" id="a-count"></p><div class="srcs" id="a-src"></div></div>
 <details class="panel ritem" style="padding:0"><summary><b>Thông tin cũ hoặc sai đã loại ra</b><span class="mute small" id="a-flagn"></span></summary><div class="body" id="a-flags"></div></details>
 <details class="panel ritem" style="padding:0"><summary><b>Cách làm bộ câu hỏi</b></summary><div class="body"><p class="small" id="a-method"></p></div></details>
-<details class="panel ritem" style="padding:0"><summary><b>Giao diện</b></summary><div class="body"><div class="seg"><button data-th="" aria-pressed="true">Theo máy</button><button data-th="light" aria-pressed="false">Sáng</button><button data-th="dark" aria-pressed="false">Tối</button></div></div></details>
 <p class="mute small">Trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, sổ tay và DMV là chuẩn.</p>
 <p class="mute small" id="version">Phiên bản __VERSION__</p>
 </section>
@@ -259,7 +280,7 @@ td.n{text-align:right;white-space:nowrap}
 {
 const D = JSON.parse(document.getElementById('bank').textContent);
 const Q = D.questions, M = D.meta;
-const KEY = 'vndmv.stats.v1', $ = id => document.getElementById(id);
+const KEY = 'vndmv.stats.v2', $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const icon = (n, cls) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ico' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
 
@@ -350,7 +371,7 @@ $('edition').textContent = 'Hạng C, tiếng Việt. Sổ tay ' + M.handbook.ed
 $('a-hb').textContent = `Sổ Tay Lái Xe California bản tiếng Việt ${M.handbook.edition}. ${M.handbook.checked || ''} ${M.pageNote}`;
 $('hb-link').href = M.handbook.url; $('hb-en').href = M.handbook.englishOnline;
 $('a-fmt').textContent = `DMV ghi điểm đạt là 80%. Từ 18 tuổi: ${F.adult.questions} câu, cần đúng ${F.adult.passCorrect}. Dưới 18 tuổi: ${F.minor.questions} câu, cần đúng ${F.minor.passCorrect}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.`;
-const topics = [...new Set(Q.map(q => q.topic))].sort((a, b) => a.localeCompare(b, 'vi'));
+const topics = [...new Set([...Q].sort((a, b) => a.no - b.no).map(q => q.topic))]; // handbook order, same as the numbers
 for (const sel of [$('topic'), $('b-topic')]) for (const t of topics) { const o = el('option', null, t); o.value = t; sel.append(o); }
 $('a-count').textContent = `${Q.length} câu, ${topics.length} chủ đề. ${Q.filter(q => q.sourceCount >= 2).length} câu thường gặp (có ở 2 nguồn trở lên), ${Q.filter(q => q.official).length} câu có trong đề mẫu DMV, ${Q.filter(q => q.img).length} câu có hình.`;
 const srcLink = (k, full) => { const name = full ? (SRC[k] || k) : k; if (URL_[k]) { const a = el('a', null, name); a.href = URL_[k]; a.target = '_blank'; a.rel = 'noopener'; return a; } return el('span', null, name); };
@@ -361,14 +382,15 @@ for (const f of D.flags || []) { const p = el('p', 'small'); p.append(el('b', nu
 $('a-method').textContent = 'Câu hỏi lấy từ đề mẫu DMV và các bộ đề cộng đồng, chỉ giữ câu có đáp án được sổ tay xác nhận. Câu từ nguồn cộng đồng được viết lại bằng lời mới. ' + (M.imageNote || '');
 
 /* ---------- nav ---------- */
-const views = ['home', 'quiz', 'result', 'bank', 'stats', 'about'];
-const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'stats', about: 'about' };
+const views = ['home', 'quiz', 'result', 'bank', 'stats', 'about', 'settings'];
+const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'stats', about: 'about', settings: '' };
 let cur = 'home';
 const show = (v, fromHash) => {
   if (v === 'quiz' && !(quiz && !quiz.done)) v = 'home';
   if (v === 'result' && !(quiz && quiz.done)) v = 'home';
   cur = v;
   views.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
+  if (v === 'settings') $('go-settings').setAttribute('aria-current', 'page'); else $('go-settings').removeAttribute('aria-current');
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'quiz') renderQ(); if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'home') renderHome();
   const want = v === 'home' ? '' : '#' + v;
@@ -377,19 +399,24 @@ const show = (v, fromHash) => {
 };
 const fromHash = () => { const v = location.hash.slice(1); show(views.includes(v) ? v : 'home', true); };
 window.addEventListener('popstate', fromHash);
+let prevV = 'home';
+$('go-settings').onclick = () => { if (cur === 'settings') { show(prevV); return; } prevV = cur; show('settings'); };
+$('set-back').onclick = () => show(prevV);
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { if (b.dataset.v === 'home' && quiz && !quiz.done && cur !== 'home') { show('quiz'); return; } show(b.dataset.v); });
 
 /* ---------- shared bits ---------- */
 const chipsFor = (q, light) => { const d = el('div', 'chips'); const c = (t, hot) => d.append(el('span', 'chip' + (light ? ' l' : '') + (hot ? ' hot' : ''), t)); c(q.topic); if (q.sourceCount >= 2) c('Thường gặp', 1); if (q.official) c('Đề mẫu DMV'); return d; };
-const refFor = q => { const box = el('div', 'refbox'); const r = q.ref || {}; const p1 = el('p'); p1.append(el('b', null, 'Sổ tay: '), document.createTextNode([r.part, r.section].filter(Boolean).join(', ') + (r.page ? ', trang ' + r.page : '') + '. ')); const a = el('a', null, 'Mở sổ tay'); a.href = M.handbook.url; a.target = '_blank'; a.rel = 'noopener'; p1.append(a); box.append(p1); if (!r.page && r.pageNote) box.append(el('p', 'mute', r.pageNote)); const p2 = el('p'); p2.append(el('b', null, 'Nguồn: ')); q.sources.forEach((k, i) => { if (i) p2.append(document.createTextNode(', ')); p2.append(srcLink(k, true)); }); box.append(p2); return box; };
-const more = q => { const d = el('details', 'more'); d.append(el('summary', null, 'Sổ tay và nguồn'), refFor(q)); return d; };
+const HBYEAR = (M.handbook.edition.match(/\d{4}/) || [''])[0];
+const refFor = q => { const box = el('div', 'refbox'); const r = q.ref || {}; const p1 = el('p'); p1.append(el('b', null, `Sổ tay DMV ${HBYEAR} - Tài liệu chính thức: `), document.createTextNode([r.part, r.section].filter(Boolean).join(', ') + (r.page ? ', trang ' + r.page : '') + '. ')); const a = el('a', null, 'Mở sổ tay'); a.href = M.handbook.url; a.target = '_blank'; a.rel = 'noopener'; p1.append(a); box.append(p1); if (!r.page && r.pageNote) box.append(el('p', 'mute', r.pageNote)); const p2 = el('p'); p2.append(el('b', null, 'Cũng có trong: ')); q.sources.forEach((k, i) => { if (i) p2.append(document.createTextNode(', ')); p2.append(srcLink(k, true)); }); box.append(p2); return box; };
+const more = q => { const d = el('details', 'more'); d.append(el('summary', null, 'Tài liệu tham khảo'), refFor(q)); return d; };
 const optBtn = (q, oi, k) => { const b = el('button', 'opt'); b.dataset.oi = oi; const kk = el('span', 'k', 'ABCDE'[k]); b.append(kk, el('span', 't', q.options[oi])); return b; };
 const right = (q, oi) => oi === q.answer;
 const markOpts = (box, pick, q) => { [...box.children].forEach(b => { const oi = +b.dataset.oi; b.disabled = true; if (right(q, oi)) { b.classList.add('right'); b.append(icon('check')); } else if (oi === pick) { b.classList.add('wrong'); b.append(icon('x')); } }); };
 
 /* ---------- quiz ---------- */
 let quiz = null;
-const QKEY = 'vndmv.quiz.v1';
+const QKEY = 'vndmv.quiz.v2';
+try { ['vndmv.stats.v1', 'vndmv.quiz.v1'].forEach(k => localStorage.removeItem(k)); } catch (e) {} // numbering changed in 1.5.0
 const saveQuiz = () => { if (!quiz || quiz.done) return; try { localStorage.setItem(QKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), i: quiz.i, instant: quiz.instant, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '' })); } catch (e) {} };
 const clearQuiz = () => { try { localStorage.removeItem(QKEY); } catch (e) {} };
 const start = (list, o) => { if (!list.length) return; quiz = { list: list.map(q => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null })), i: 0, ...o, done: false }; saveQuiz(); show('quiz'); };
@@ -488,19 +515,23 @@ const bankBody = (q, body) => {
 };
 const renderBank = () => {
   const term = $('b-q').value.trim().toLowerCase(), tp = $('b-topic').value, so = $('b-sort').value;
-  let L = Q.filter(q => (!tp || q.topic === tp) && (!term || (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term)) && (!filt.img || q.img) && (!filt.hot || q.sourceCount >= 2) && (!filt.weak || isWeak(q.id)) && (!filt.dmv || q.official) && (!filt.scene || q.imgKind === 'scene'));
+  const idm = term.match(/^#?(\d{1,3})$/), byNum = idm ? +idm[1] : null;
+  let L = Q.filter(q => (!tp || q.topic === tp) && (!term || (byNum != null ? q.no === byNum : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))) && (!filt.img || q.img) && (!filt.hot || q.sourceCount >= 2) && (!filt.weak || isWeak(q.id)) && (!filt.dmv || q.official) && (!filt.scene || q.imgKind === 'scene'));
   const nf = Object.values(filt).filter(Boolean).length + ($('b-topic').value ? 1 : 0) + ($('b-sort').value !== 'id' ? 1 : 0); $('b-fn').textContent = nf ? ` (${nf})` : '';
+  if (so === 'id') { const ti = new Map(topics.map((t, i) => [t, i])); L.sort((a, b) => ti.get(a.topic) - ti.get(b.topic) || a.no - b.no); }
   if (so === 'hard') L.sort((a, b) => (rate(b.id) ?? -1) - (rate(a.id) ?? -1) || st(b.id).w - st(a.id).w);
   if (so === 'unseen') L.sort((a, b) => st(a.id).s - st(b.id).s);
   if (so === 'freq') L.sort((a, b) => b.sourceCount - a.sourceCount || b.official - a.official);
   $('b-count').textContent = L.length + ' câu';
   const list = $('b-list'); list.replaceChildren();
   if (!L.length) { list.append(el('p', 'mute', 'Không có câu nào khớp. Bỏ bớt bộ lọc để xem thêm.')); return; }
+  const grouped = so === 'id' && L.length > 1; let lastT = null;
   for (const q of L) {
+    if (grouped && q.topic !== lastT) { lastT = q.topic; const all = L.filter(x => x.topic === q.topic), done = all.filter(x => st(x.id).s).length; const hd = el('h3', 'tgh'); hd.append(document.createTextNode(q.topic), el('span', null, `${all.length} câu` + (done ? ` · đã làm ${done}` : ''))); list.append(hd); }
     const d = el('details', 'ritem'), s = el('summary'), lv = level(q.id);
     const t = el('div'); t.append(document.createTextNode(q.q));
     if (q.img) { const sc = q.imgKind === 'scene', m = el('span', 'qmeta'); m.title = sc ? 'Hình tình huống tự vẽ' : 'Hình biển báo vẽ lại theo mẫu chuẩn'; m.append(icon(sc ? 'pen' : 'img')); if (sc) m.append(document.createTextNode('tự vẽ')); t.append(m); }
-    s.append(el('i', 'dot' + (lv ? ' ' + lv : '')), t); const body = el('div', 'body');
+    s.append(el('span', 'qid', '#' + q.no), el('i', 'dot' + (lv ? ' ' + lv : '')), t); const body = el('div', 'body');
     d.append(s, body); d.addEventListener('toggle', () => { if (d.open) bankBody(q, body); });
     list.append(d);
   }
@@ -508,7 +539,6 @@ const renderBank = () => {
 ['b-q', 'b-topic', 'b-sort'].forEach(id => $(id).addEventListener('input', renderBank));
 
 /* ---------- stats ---------- */
-let sortK = 'rate', sortDir = -1;
 const renderStats = () => {
   const s = summary(), h = $('s-sum'); h.replaceChildren(el('h2', null, 'Tổng quan'));
   if (!s.seen) h.append(el('p', 'mute small', 'Chưa có dữ liệu trên máy này.'));
@@ -518,13 +548,22 @@ const renderStats = () => {
   if (!bt.length) tp.append(el('p', 'mute small', 'Sẽ hiện sau khi bạn làm bài.'));
   for (const x of bt) { const row = el('div', 'tbar'), m = el('div', 'meter'), i = el('i'); i.style.width = Math.round(100 * x.r) + '%'; m.append(i); row.append(el('span', null, x.t), m, el('span', 'mute', Math.round(100 * x.r) + '%')); tp.append(row); }
   const f = $('s-filter').value;
-  const L = Q.filter(q => f === 'all' || (f === 'seen' ? st(q.id).s : st(q.id).w)).map(q => { const x = st(q.id); return { q, id: q.id, seen: x.s, rate: x.s ? x.w / x.s : -1, wrong: x.w, last: x.l == null ? -1 : x.l, streak: x.k }; });
-  L.sort((a, b) => { const va = sortK === 'q' ? a.q.q : a[sortK], vb = sortK === 'q' ? b.q.q : b[sortK]; return ((va < vb) ? -1 : (va > vb) ? 1 : 0) * sortDir || b.wrong - a.wrong; });
+  const L = Q.filter(q => f === 'all' || (f === 'seen' ? st(q.id).s : st(q.id).w)).map(q => { const x = st(q.id); return { q, id: q.id, no: q.no, seen: x.s, rate: x.s ? x.w / x.s : -1, wrong: x.w, last: x.l == null ? -1 : x.l, streak: x.k || 0 }; });
+  const so = $('s-sort').value;
+  const cmp = { rate: (a, b) => b.rate - a.rate || b.wrong - a.wrong || a.no - b.no, id: (a, b) => a.no - b.no, seen: (a, b) => b.seen - a.seen || a.no - b.no, streak: (a, b) => (a.seen ? 0 : 1) - (b.seen ? 0 : 1) || a.streak - b.streak || b.rate - a.rate || a.no - b.no }[so];
+  L.sort(cmp);
   const tb = $('s-body'); tb.replaceChildren();
-  if (!L.length) { const tr = el('tr'), td = el('td', 'mute', 'Chưa có câu nào.'); td.colSpan = 6; tr.append(td); tb.append(tr); }
-  for (const r of L) { const tr = el('tr'); const qc = el('td'); qc.append(el('i', 'dot ' + level(r.id)), document.createTextNode(' ' + r.q.q)); qc.firstChild.style.display = 'inline-block'; qc.firstChild.style.margin = '0 4px 0 0'; tr.append(el('td', 'n', String(r.id)), qc, el('td', 'n', String(r.seen)), el('td', 'n', r.rate < 0 ? '–' : `${r.wrong} (${Math.round(100 * r.rate)}%)`), el('td', null, r.last < 0 ? '–' : r.last ? 'Đúng' : 'Sai'), el('td', 'n', String(r.streak))); tr.style.cursor = 'pointer'; tr.onclick = () => { Object.keys(filt).forEach(k => { filt[k] = false; }); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', 'false')); $('b-q').value = r.q.q.slice(0, 30); $('b-topic').value = ''; show('bank'); const first = $('b-list').querySelector('details'); if (first) first.open = true; }; tb.append(tr); }
+  if (!L.length) tb.append(el('p', 'mute small', 'Chưa có câu nào.'));
+  for (const r of L) {
+    const b = el('button', 'srow'); b.dataset.no = r.no;
+    const lv = level(r.id), qt = el('span', 'qt');
+    qt.append(document.createTextNode(r.q.q), el('span', 'sline', r.seen ? `Làm ${r.seen} · Sai ${r.wrong} (${Math.round(100 * r.rate)}%) · Lần cuối ${r.last ? 'đúng' : 'sai'} · Đúng liên tiếp ${r.streak}` : 'Chưa làm'));
+    b.append(el('span', 'qid', '#' + r.no), el('i', 'dot' + (lv ? ' ' + lv : '')), qt);
+    b.onclick = () => openInBank(r.q); tb.append(b);
+  }
 };
-document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (sortK === k) sortDir *= -1; else { sortK = k; sortDir = (k === 'id' || k === 'q') ? 1 : -1; } renderStats(); });
+const openInBank = q => { Object.keys(filt).forEach(k => { filt[k] = false; }); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', 'false')); $('b-q').value = '#' + q.no; $('b-topic').value = ''; $('b-sort').value = 'id'; show('bank'); const first = $('b-list').querySelector('details'); if (first) first.open = true; };
+$('s-sort').oninput = renderStats;
 $('s-filter').oninput = renderStats;
 $('s-reset').onclick = () => { $('s-confirm').classList.remove('hide'); $('s-reset').classList.add('hide'); };
 $('s-no').onclick = () => { $('s-confirm').classList.add('hide'); $('s-reset').classList.remove('hide'); };
