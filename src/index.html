@@ -367,7 +367,7 @@ const show = (v, fromHash) => {
   cur = v;
   views.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'home') renderHome();
+  if (v === 'quiz') renderQ(); if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'home') renderHome();
   const want = v === 'home' ? '' : '#' + v;
   if (!fromHash && location.hash !== want) { try { history.pushState(null, '', want || location.pathname + location.search); } catch (e) {} }
   window.scrollTo(0, 0);
@@ -389,7 +389,7 @@ let quiz = null;
 const QKEY = 'vndmv.quiz.v1';
 const saveQuiz = () => { if (!quiz || quiz.done) return; try { localStorage.setItem(QKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), i: quiz.i, instant: quiz.instant, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '' })); } catch (e) {} };
 const clearQuiz = () => { try { localStorage.removeItem(QKEY); } catch (e) {} };
-const start = (list, o) => { if (!list.length) return; quiz = { list: list.map(q => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null })), i: 0, ...o, done: false }; saveQuiz(); show('quiz'); renderQ(); };
+const start = (list, o) => { if (!list.length) return; quiz = { list: list.map(q => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null })), i: 0, ...o, done: false }; saveQuiz(); show('quiz'); };
 const renderDots = () => { const d = $('qdots'); d.replaceChildren(); quiz.list.forEach((x, i) => { const c = el('i'); if (x.pick != null) c.className = quiz.instant ? (right(x.q, x.pick) ? 'ok' : 'no') : 'done'; if (i === quiz.i) c.classList.add('cur'); d.append(c); }); };
 const renderQ = () => {
   const it = quiz.list[quiz.i], q = it.q, n = quiz.list.length;
@@ -525,7 +525,7 @@ try { const r = JSON.parse(localStorage.getItem(QKEY) || 'null'); const byId = n
   if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => byId.has(id))) {
     quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.label || 'Bài đang làm', kind: r.kind, again: AGAIN[r.kind], done: false };
   } } catch (e) { clearQuiz(); }
-fromHash(); if (cur === 'quiz') renderQ();
+fromHash();
 }
 </script>
 </body>
