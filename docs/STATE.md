@@ -32,7 +32,7 @@ Rules for UI work: docs/UI-UX.md. Question ids and numbers: docs/question-ids.md
 - 1.5.0: bank topic groups are headings (not collapsible) with "N câu · đã làm M"; groups only when sorted "Theo chủ đề". Why: one tap less to see questions; the topic filter still narrows to one.
 - 1.5.0: topics everywhere (filters, groups) follow handbook order instead of A–Z. Why: matches the numbers.
 - 1.5.0: settings is a gear button in the header opening a "Cài đặt" screen with "Quay lại"; for now it holds only Giao diện. Why: Pine wants settings apart from Nguồn and room for more.
-- 1.5.0: stats rows "#59 • question / Làm 1 · Sai 1 (100%) · Lần cuối sai · Đúng liên tiếp 0" with a sort menu (Sai nhiều nhất, Theo số câu, Làm nhiều nhất, Đúng liên tiếp ít nhất). Why: card rows read well on a phone.
+- 1.5.0: stats rows "#59 • question / Làm 1 · Sai 1 (100%) · Lần cuối sai" (adds "· Đúng liên tiếp N" only when N ≥ 2) with a sort menu (Sai nhiều nhất, Theo số câu, Làm nhiều nhất, Đúng liên tiếp ít nhất). Why: card rows read well on a phone.
 - 1.5.0: inside "Tài liệu tham khảo", other sources are labelled "Cũng có trong:" (was "Nguồn:"). Why: says plainly these back up the answer.
 - 1.5.0: bank search accepts a number ("59" or "#59"). Why: makes the fixed number useful.
 - Merged into `main` and set up a GitHub Pages deploy from `main` (Actions). Why: Pine asked to keep both the Claude page and GitHub Pages.

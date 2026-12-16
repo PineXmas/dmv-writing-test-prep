@@ -134,7 +134,8 @@ a{color:var(--sign)}
 .qmeta{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:.78rem;margin-left:6px;vertical-align:1px}
 .qmeta svg{width:15px;height:15px}
 .hide{display:none!important}
-header .gear{margin-left:auto;min-height:44px;min-width:44px;padding:0 10px}
+header .wrap{position:relative;padding-right:60px}
+header .gear{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:44px;min-width:44px;padding:0 10px}
 header .gear[aria-current=page]{color:var(--sign)}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
 .qid{flex:none;font:700 .8rem/1.6 var(--cond);color:var(--mute);min-width:2.6em;font-variant-numeric:tabular-nums}
@@ -558,7 +559,7 @@ const renderStats = () => {
   for (const r of L) {
     const b = el('button', 'srow'); b.dataset.no = r.no;
     const lv = level(r.id), qt = el('span', 'qt');
-    qt.append(document.createTextNode(r.q.q), el('span', 'sline', r.seen ? `Làm ${r.seen} · Sai ${r.wrong} (${Math.round(100 * r.rate)}%) · Lần cuối ${r.last ? 'đúng' : 'sai'} · Đúng liên tiếp ${r.streak}` : 'Chưa làm'));
+    qt.append(document.createTextNode(r.q.q), el('span', 'sline', r.seen ? `Làm ${r.seen} · Sai ${r.wrong} (${Math.round(100 * r.rate)}%) · Lần cuối ${r.last ? 'đúng' : 'sai'}` + (r.streak > 1 ? ` · Đúng liên tiếp ${r.streak}` : '') : 'Chưa làm'));
     b.append(el('span', 'qid', '#' + r.no), el('i', 'dot' + (lv ? ' ' + lv : '')), qt);
     b.onclick = () => openInBank(r.q); tb.append(b);
   }
