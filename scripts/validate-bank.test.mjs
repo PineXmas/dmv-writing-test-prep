@@ -1,0 +1,36 @@
+// Proves the bank check catches each kind of mistake (no browser, no AI).
+// Each case breaks one copy of the real bank and expects the validator to fail with the given message.
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const real = readFileSync(join(root, 'data/question-bank.json'), 'utf8');
+const dir = mkdtempSync(join(tmpdir(), 'bank-'));
+const run = file => spawnSync(process.execPath, [join(root, 'scripts/validate-bank.mjs'), file], { encoding: 'utf8' });
+
+const cases = [
+  ['duplicate hidden id', b => { b.questions[1].id = b.questions[0].id; }, 'duplicate id'],
+  ['hidden id in wrong format', b => { b.questions[0].id = 59; }, 'hidden key'],
+  ['shown number used twice', b => { b.questions[1].no = b.questions[0].no; }, 'used twice'],
+  ['shown number missing', b => { delete b.questions[0].no; }, 'whole number'],
+  ['shown number above lastNo', b => { b.questions[0].no = b.meta.numbering.lastNo + 1; }, 'above meta.numbering.lastNo'],
+  ['retired number reused', b => { b.meta.numbering.retiredNos.push(b.questions[0].no); }, 'retired'],
+  ['answer out of range', b => { b.questions[0].answer = 9; }, 'answer index'],
+  ['same question twice', b => { b.questions[1].q = b.questions[0].q; }, 'same question text'],
+  ['unknown picture', b => { b.questions.find(q => q.img).img = 'no-such-picture'; }, 'is not drawn'],
+];
+
+let bad = 0;
+const ok = run(join(root, 'data/question-bank.json'));
+if (ok.status !== 0) { console.error('real bank should pass:\n' + ok.stderr); bad++; }
+for (const [name, breakIt, want] of cases) {
+  const b = JSON.parse(real); breakIt(b);
+  const f = join(dir, 'bank.json'); writeFileSync(f, JSON.stringify(b));
+  const r = run(f);
+  if (r.status === 0 || !r.stderr.includes(want)) { console.error(`✘ ${name}: expected a failure mentioning "${want}"\n${r.stderr}${r.stdout}`); bad++; }
+  else console.log(`✓ bank check catches: ${name}`);
+}
+if (bad) process.exit(1);

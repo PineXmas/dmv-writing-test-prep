@@ -25,7 +25,7 @@ Last updated: 2026-12-16 (v1.5.0)
 
 ## Decisions to confirm with Pine
 Choices made without Pine's clear OK. One line each: what and why.
-Rules for UI work: docs/UI-UX.md. Question ids and numbers: docs/question-ids.md.
+Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can check goes in the automatic tests, not AI review (README, "Tests and cost"). Question ids and numbers: docs/question-ids.md.
 - 1.5.0 numbers: hidden `id` like q-891b64 plus shown `no` 1–185 in topic order (already the old order). New questions get the next number at the end and sit in their topic group; removed numbers are retired, never reused. Why: Pine asked for the standard hidden-id/shown-number split; topic-prefixed numbers (3.12) are harder to say aloud.
 - 1.5.0: old stats and a half-done test from before 1.5.0 are reset (new key format). Why: Pine said current stats don't matter.
 - 1.5.0: question numbers show in the bank, stats and the after-test review list, never on the test screen. Why: the review list is where "câu 59 sai" is useful.

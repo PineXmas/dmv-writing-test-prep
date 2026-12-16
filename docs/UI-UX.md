@@ -1,7 +1,7 @@
 # UI/UX standards
 
 Every UI change follows these rules. Pine set them (Dec 16, 2026); keep this file short and add to it when Pine adds a rule.
-Checks that enforce a rule live in `tests/page.spec.mjs` (section "UI/UX standards").
+Checks that enforce a rule live in `tests/page.spec.mjs` (section "UI/UX standards"). Every rule that a script can measure gets a test; AI review is only for taste (see README, "Tests and cost").
 
 ## Content and wording
 - **Natural Vietnamese.** Write how a Vietnamese speaker would say it, never a word-by-word translation. Short labels, plain words.

@@ -5,7 +5,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const bank = JSON.parse(readFileSync(join(root, 'data/question-bank.json'), 'utf8'));
+const bankPath = process.argv[2] || join(root, 'data/question-bank.json'); // a path argument lets tests feed a broken copy
+const bank = JSON.parse(readFileSync(bankPath, 'utf8'));
 const page = readFileSync(join(root, 'src/index.html'), 'utf8');
 const errors = [];
 const err = (id, msg) => errors.push(`${id}: ${msg}`);
@@ -48,7 +49,7 @@ for (const q of Q) {
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) err(id, 'answer index out of range');
   }
   const t = norm(q.q || '');
-  if (seenText.has(t)) err(id, `same question text as #${seenText.get(t)}`); else seenText.set(t, id);
+  if (seenText.has(t)) err(id, `same question text as ${seenText.get(t)}`); else seenText.set(t, id);
   if (!q.ref || !q.ref.part || !q.ref.section) err(id, 'ref needs part and section');
   else if (q.ref.page == null && !q.ref.pageNote) err(id, 'ref without page needs pageNote');
   else if (q.ref.page != null && !(Number.isInteger(q.ref.page) && q.ref.page > 0 && q.ref.page < 200)) err(id, 'ref.page out of range');

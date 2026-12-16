@@ -16,7 +16,8 @@ One static HTML page, no server, no sign-in. Progress and stats stay in the brow
 | `docs/STATE.md` | Task list, decisions, handoff notes. Read this first when picking the work back up. |
 | `CHANGELOG.md` | Versions (SemVer). |
 | `scripts/build.mjs` | Builds `dist/index.html` (one file, bank inlined). |
-| `scripts/validate-bank.mjs` | Checks the bank: ids, answers, refs, sources, images, duplicates. |
+| `scripts/validate-bank.mjs` | Checks the bank: hidden ids, shown numbers, answers, refs, sources, images, duplicates. |
+| `scripts/validate-bank.test.mjs` | Proves the bank check catches each kind of mistake. |
 | `src/static/` | Extra files for GitHub Pages: offline service worker, app manifest, icon. |
 | `tests/` | Playwright browser tests at phone and desktop sizes. |
 | `review/` | Screenshot tour; the `review-screenshots` workflow pushes PNGs to the `review-shots` branch. |
@@ -43,8 +44,15 @@ npm run check        # build + bank validator + browser tests (same as CI)
   every flow like a person: tabs, random test, real 36-question test, stop early, under-18 test, keyboard,
   reload and resume, back button, bank modes, filters, search, every picture, stats, reset, dark mode, links,
   screen width. Public repo, so GitHub Actions minutes are free.
+  The bank check has its own test (`scripts/validate-bank.test.mjs`) that feeds it broken copies to prove it catches each mistake.
 - **AI review (costs Claude usage, run by hand):** a short real-browser pass on the live site to catch things a
   script can't judge (looks, wording, confusing flows). Each bug found there becomes a deterministic test.
+
+**Rule (Pine, Dec 16 2026): anything that can be checked by a script goes into the automatic tests, never into AI review.**
+That covers wording and labels, what shows or hides on each screen, numbering and ids, layout measurements
+(widths, overflow, wrapping), saved settings and stats. AI review is only for judgment calls a script can't make
+(does it look good, is the Vietnamese natural, is a flow confusing). Before asking an AI to look at something, first ask:
+could a test check this? If yes, write the test.
 
 Unofficial practice page, not from the California DMV. The handbook and DMV are the authority.
 
