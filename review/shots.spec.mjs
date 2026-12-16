@@ -43,3 +43,13 @@ test('tour', async ({ page }) => {
   await page.locator('#qopts .opt').first().click();
   await shot(page, '07-dark-realtest');
 });
+
+// All self-drawn pictures on one sheet, so a reviewer can compare them with the handbook figures.
+test('scenes sheet', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.evaluate(() => {
+    const keys = Object.keys(window.__ART).filter(k => k.startsWith('sc-') || k.startsWith('park-'));
+    document.body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px;background:#fff">${keys.map(k => `<figure style="margin:0"><div style="width:100%">${window.__ART[k]}</div><figcaption style="font:12px sans-serif">${k}</figcaption></figure>`).join('')}</div>`;
+  });
+  await page.screenshot({ path: `review/out/${test.info().project.name}-08-scenes.png`, fullPage: true });
+});

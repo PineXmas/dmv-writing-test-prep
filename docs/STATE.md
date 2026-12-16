@@ -19,7 +19,7 @@ Last updated: 2026-12-16 (v1.6.0)
 - [x] T-008 Pine's tweaks: plain labels, bank grouped + numbered, visible legend, stats cards, settings gear, UI/UX doc — 1.5.0
 - [x] T-009 Natural-Vietnamese wording pass over all 185 questions + balanced answer lengths — 1.6.0 (log: docs/wording-review-1.6.0.md)
 - [x] T-010 Bank: opened questions as distinct cards; "Bạn" labels moved off the cars — 1.6.0
-- [ ] T-007 Self-drawn scenes vs official figures. Pine reviewed (Dec 16) and flagged #46 (divider too generic), #89 (no ONE WAY sign like official?), #95 (blocked view not shown), #106-108 (hill: curb side not shown). BLOCKED: www.dmv.ca.gov is not allowed in this session's network, so no official figure could be checked; per Pine, pictures are kept as they are until then. Needs: Pine allows www.dmv.ca.gov for the environment, then redraw from the handbook figures.
+- [x] T-007 Self-drawn scenes vs official figures (1.6.1). Checked on dmv.ca.gov in the cloud browser (curl from the session is still blocked). Redrawn: #89 from Section 6 turn figure 5 (left turn one-way to one-way); #106-#108 from Section 6 "Parking on a Hill" figure (top-down, curb/sidewalk or shoulder). No official figure exists, kept as is: #46 (Section 7 "Around Children" has only a general school-bus photo, no divided road), #95 (Section 7 "Blind Intersections" is text only). The other 10 scenes (#25 #27 #31 #32 #33 #34 #35 #39 #45 #96) have not been compared with official figures yet.
 
 ## Bugs found in review
 - B-001 (Pine) Tab highlight only on first load. Fixed 1.3.0, test "bottom tabs highlight...".
@@ -54,6 +54,11 @@ Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can che
 - Screenshot tour (`review/`, workflow `review-screenshots`) runs on pushes to `claude/**` branches and force-pushes PNGs to the `review-shots` branch. Why: lets an AI or Pine look at every screen without running anything; free on a public repo.
 - Offline service worker is network-first (fresh when online, saved copy when offline) and only on github.io. Why: never serve an old version by mistake; the Claude page can't use it.
 - Browser tests run only in GitHub Actions (free for public repos), not on Pine's PC. Why: no setup needed on the PC.
+
+### 1.6.1 decisions
+- #89 picture leaves out the car the handbook figure shows in the far-left lane, because the question asks which lane to start from. Alternative: draw the car exactly as the handbook does (gives away the answer in tests).
+- #106-#108 pictures draw the wheels straight, though the handbook figure shows them turned, because the question asks which way to turn them. Alternative: show turned wheels only after answering (more work).
+- #46 and #95 kept unchanged, since the handbook has no matching figure (Pine's rule: keep and list).
 
 ## Live site
 - Pages turned on by Pine Dec 16; https://pinexmas.github.io/dmv-writing-test-prep/ checked in a browser: shows 1.4.0, tabs highlight.

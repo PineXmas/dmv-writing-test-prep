@@ -414,3 +414,15 @@ test('opened questions in the bank read as separate cards', async ({ page }) => 
   expect(look.sticky).toBe('sticky');
   expect(look.head).not.toBe(look.card);
 });
+
+// The redrawn pictures follow the handbook figures (one-way turn figure; Parking on a Hill).
+test('one-way and hill-parking pictures show what the handbook figures show', async ({ page }) => {
+  await page.goto(PAGE);
+  const art = await page.evaluate(() => window.__ART);
+  expect((art['sc-oneway'].match(/data-part="oneway-sign"/g) || []).length).toBe(4);
+  expect(art['park-down-curb']).toContain('data-part="curb"');
+  expect(art['park-up-curb']).toContain('data-part="curb"');
+  expect(art['park-no-curb']).not.toContain('data-part="curb"');
+  // the hill pictures must not show the answer: all four wheels are drawn straight (no rotated wheel)
+  for (const k of ['park-down-curb', 'park-up-curb', 'park-no-curb']) expect(art[k]).not.toMatch(/<rect[^>]*rotate/);
+});

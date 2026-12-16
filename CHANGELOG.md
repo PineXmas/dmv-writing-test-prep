@@ -2,6 +2,13 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.6.1 — 2026-12-16
+- Pictures redrawn from the official handbook figures (checked on dmv.ca.gov):
+  - #89 one-way left turn: two one-way streets with three lanes each, crosswalks and a ONE WAY sign at every corner, as in the handbook's turn figure. No car in a lane, so the picture doesn't give away the starting lane.
+  - #106-#108 hill parking: now seen from above like the handbook's "Parking on a Hill" figure, so the curb and sidewalk (or the dirt shoulder when there is no curb) and the slope direction are clear. Wheels are drawn straight so the picture doesn't answer the question.
+- #46 and #95 kept as they were: the handbook has no figure for a school bus across a divided road or for a blind intersection.
+- New automatic check that these pictures keep the handbook's parts (4 ONE WAY signs, curb or no curb, straight wheels).
+
 ## 1.6.0 — 2026-12-16
 - Question bank: natural Vietnamese wording pass over every question, choice and explanation (142 questions changed, meaning kept). Full old/new list: docs/wording-review-1.6.0.md. Starts with #35 ("Nhường xe ngược chiều đang tới gần, chỉ rẽ khi đủ an toàn").
 - The right answer no longer gives itself away by being much longer; the bank check now fails if it does.
