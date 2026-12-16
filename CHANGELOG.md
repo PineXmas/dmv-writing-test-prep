@@ -2,6 +2,12 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.3.1 — 2026-12-16
+- "Dừng" now needs a second tap within 4 seconds once you've answered something, so a stray tap can't end a test.
+- Stats boxes sit in an even grid on phones.
+- Page description, theme colour and icon (for sharing and home-screen bookmarks).
+- Number of questions can go up to the whole bank, whatever its size.
+
 ## 1.3.0 — 2026-12-16
 - Fixed: the bottom tab bar now highlights the tab you're on after every switch (it only worked on first load).
 - New: an unfinished test is saved; after a reload or coming back to the page, a "Tiếp tục" button picks it up.

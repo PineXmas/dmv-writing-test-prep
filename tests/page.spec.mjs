@@ -81,10 +81,21 @@ test('real test: 36 questions, no answers shown until submit, 30 to pass', async
 test('stopping a real test early grades only what was answered', async ({ page }) => {
   await page.locator('#go-adult').click();
   for (let i = 0; i < 5; i++) { await answer(page); await next(page); }
+  // one tap only asks; a stray tap doesn't end a 36-question test
+  await page.locator('#q-quit').click();
+  await expect(page.locator('#q-quit')).toHaveText('Bấm lần nữa để dừng');
+  await expect(page.locator('#v-quiz')).toBeVisible();
   await page.locator('#q-quit').click();
   await expect(page.locator('#r-head .score')).toHaveText('5/5');
   await expect(page.locator('#r-head')).toContainText(`5/${ADULT.questions}`);
   await expect(page.locator('#r-head')).not.toContainText(`Cần đúng ${ADULT.passCorrect} câu`);
+});
+
+test('stopping before answering anything goes straight home', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await page.locator('#q-quit').click();
+  await expect(page.locator('#v-home')).toBeVisible();
+  await expect(page.locator('#resume')).toBeHidden();
 });
 
 test('under-18 test is reachable and has the right length', async ({ page }) => {

@@ -1,6 +1,6 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.3.0)
+Last updated: 2026-12-16 (v1.3.1)
 
 ## Where things stand
 - Page v1.3.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
@@ -13,7 +13,7 @@ Last updated: 2026-12-16 (v1.3.0)
 - [x] T-001 Repo baseline, build, validator, tests, CI, Pages deploy
 - [x] T-002 Fix tab highlight (aria-current set to "" instead of "page")
 - [x] T-003 Resume unfinished test after reload; back button between tabs
-- [ ] T-004 AI real-browser review on the live site at phone and desktop width; log bugs below; turn each into a test
+- [~] T-004 AI real-browser review (screenshot pass done on 1.3.0: phone + desktop, light + dark; live-site pass waits on Pages) on the live site at phone and desktop width; log bugs below; turn each into a test
 - [ ] T-005 Offline use (service worker) so the page works with no signal at the DMV office
 - [ ] T-006 Share link / social preview (meta description, icon)
 - [ ] T-007 Review the 16 self-drawn scene pictures against the handbook (needs Pine's eyes)
@@ -31,6 +31,8 @@ Choices made without Pine's clear OK. One line each: what and why.
 - Stopping a real test early grades the answered questions at 80% instead of 30-of-36. Why: "need 30" out of 5 answered was misleading.
 - Unfinished test is saved in the browser and offered back with a "Tiếp tục" button. Why: phones reload tabs when you switch apps.
 - Reloading during a test lands you back in the test; opening the page fresh shows a "Tiếp tục" button instead. Why: least surprise either way.
+- "Dừng" asks for a second tap (4 s) once anything is answered. Why: the button sits at the top corner, easy to hit by mistake on a phone.
+- Screenshot tour (`review/`, workflow `review-screenshots`) runs on pushes to `claude/**` branches and force-pushes PNGs to the `review-shots` branch. Why: lets an AI or Pine look at every screen without running anything; free on a public repo.
 - Browser tests run only in GitHub Actions (free for public repos), not on Pine's PC. Why: no setup needed on the PC.
 
 ## Handoff
