@@ -2,6 +2,10 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.8.1 — 2026-12-16
+- Basic search-engine setup: clearer Vietnamese page title and description (question count taken from the bank), canonical link, link-preview tags with a 1200x630 preview picture, structured data (free web app, Vietnamese), robots.txt and sitemap.xml at the site root.
+- Home screen: one short line at the bottom saying what the page is.
+
 ## 1.8.0 — 2026-12-16
 - Câu hỏi tab: each topic now opens and closes with one tap on its heading (arrow + question count). Topics start closed, the page remembers which ones you opened, and a search or filter opens every topic that has a match.
 - README opens with a short Vietnamese introduction and a link straight to the practice page.

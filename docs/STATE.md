@@ -1,9 +1,9 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.8.0)
+Last updated: 2026-12-16 (v1.8.1)
 
 ## Where things stand
-- Page v1.8.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
+- Page v1.8.1 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
 - GitHub Pages is the only live copy. The old Claude page was deleted on Dec 16 at Pine's request.
 - README screenshots: `docs/screenshots/*.png`, made by `review/readme-shots.spec.mjs`; the `readme-shots` CI job regenerates them after each deploy and commits them to `main` when they change (pull before working).
@@ -95,3 +95,9 @@ log bugs above, fix in `src/`, add a test in `tests/page.spec.mjs`, bump the ver
 - A search, topic pick or filter opens every topic with a match and doesn't change the saved state. Why: results should never hide behind a closed heading.
 - Other sort orders (Sai nhiều nhất, Chưa làm trước, Thường gặp trước) stay one flat list with no topics, as before.
 - #46 has no official figure; the planted-median look (bushes and trees on the grass strip) is Pine's pick on Dec 16, so it's confirmed.
+
+### 1.8.1 decisions (basic SEO, Pine asked on a call; Google Search Console skipped for now, per Pine)
+- Title: "Luyện thi viết DMV California bằng tiếng Việt, đề thi thử miễn phí". Alternative wording welcome.
+- Link-preview picture = top of the home screen (docs/og.png, 1200x630). Refresh it by hand if the home screen changes a lot.
+- One short muted line added at the bottom of the home screen saying what the page is, for search engines and first-time visitors.
+- Repo description and topics set on GitHub (About box) so the repo itself is easier to find.

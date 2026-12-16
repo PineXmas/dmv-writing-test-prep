@@ -514,3 +514,32 @@ test('bank topics start closed, open with one tap on the heading, and remember i
   await page.locator('#b-q').fill('');
   await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
 });
+
+// Pine (Dec 16): basic on-page SEO so search engines and link previews describe the page well.
+test('search and link-preview basics are in place', async ({ page }) => {
+  const { homepage } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
+  expect(homepage).toMatch(/^https:\/\/.+\/$/);
+  await page.goto(PAGE);
+  expect(await page.locator('html').getAttribute('lang')).toBe('vi');
+  const title = await page.title();
+  expect(title).toContain('DMV California'); expect(title).toContain('tiếng Việt');
+  expect(title.length).toBeLessThanOrEqual(70);
+  const meta = sel => page.locator(sel).getAttribute('content');
+  const desc = await meta('meta[name="description"]');
+  expect(desc.length).toBeGreaterThan(80); expect(desc.length).toBeLessThanOrEqual(220);
+  expect(desc).toContain(`${BANK.questions.length} câu hỏi`); // count comes from the bank, never stale
+  expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(homepage);
+  expect(await meta('meta[property="og:url"]')).toBe(homepage);
+  expect(await meta('meta[property="og:image"]')).toBe(homepage + 'og.png');
+  expect(await meta('meta[property="og:title"]')).toBeTruthy();
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(ld['@type']).toBe('WebApplication'); expect(ld.inLanguage).toBe('vi'); expect(ld.url).toBe(homepage); expect(ld.isAccessibleForFree).toBe(true);
+  await expect(page.locator('#home-about')).toBeVisible();
+  // files at the site root
+  const png = readFileSync(resolve('dist/og.png'));
+  expect(png.subarray(1, 4).toString()).toBe('PNG');
+  expect(png.readUInt32BE(16)).toBe(1200); expect(png.readUInt32BE(20)).toBe(630);
+  expect(readFileSync(resolve('dist/robots.txt'), 'utf8')).toContain(`Sitemap: ${homepage}sitemap.xml`);
+  expect(readFileSync(resolve('dist/sitemap.xml'), 'utf8')).toContain(`<loc>${homepage}</loc>`);
+  expect(readFileSync(resolve('dist/index.html'), 'utf8')).not.toMatch(/__SITE__|__COUNT__/);
+});
