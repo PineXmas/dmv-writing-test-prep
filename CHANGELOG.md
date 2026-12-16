@@ -4,6 +4,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 
 ## 1.8.0 — 2026-12-16
 - Câu hỏi tab: each topic now opens and closes with one tap on its heading (arrow + question count). Topics start closed, the page remembers which ones you opened, and a search or filter opens every topic that has a match.
+- README opens with a short Vietnamese introduction and a link straight to the practice page.
 - #46 picture: bushes and trees on the median, like planted medians on US roads (Pine's pick).
 
 ## 1.7.1 — 2026-12-16
