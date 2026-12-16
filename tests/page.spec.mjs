@@ -380,7 +380,7 @@ test('long question text stays readable on every list (no word-per-line squeeze)
 });
 
 test('"Bạn" labels in drawn pictures never overlap a car', async ({ page }) => {
-  await page.goto('/');
+  await page.goto(PAGE);
   const hits = await page.evaluate(() => {
     const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;width:400px'; document.body.append(box);
     const out = [];
@@ -399,7 +399,7 @@ test('"Bạn" labels in drawn pictures never overlap a car', async ({ page }) =>
 });
 
 test('opened questions in the bank read as separate cards', async ({ page }) => {
-  await page.goto('/');
+  await page.goto(PAGE);
   await tab(page, 'bank').click();
   const items = page.locator('#b-list details.ritem');
   await items.nth(0).locator('summary').click();
