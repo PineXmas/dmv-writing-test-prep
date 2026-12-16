@@ -47,6 +47,11 @@ for (const q of Q) {
     if (q.options.some(o => typeof o !== 'string' || !o.trim())) err(id, 'empty option');
     if (new Set(q.options.map(norm)).size !== q.options.length) err(id, 'two options are the same');
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) err(id, 'answer index out of range');
+    else if (Array.isArray(q.options) && q.options.length > 1) {
+      // The right answer must not give itself away by being much longer than every wrong one.
+      const a = q.options[q.answer].length, o = Math.max(...q.options.filter((_, i) => i !== q.answer).map(x => x.length));
+      if (a > 1.6 * o && a - o > 15) err(id, `right answer is much longer than the others (${a} vs ${o} letters)`);
+    }
   }
   const t = norm(q.q || '');
   if (seenText.has(t)) err(id, `same question text as ${seenText.get(t)}`); else seenText.set(t, id);

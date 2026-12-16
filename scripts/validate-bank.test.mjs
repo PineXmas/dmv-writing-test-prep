@@ -18,6 +18,7 @@ const cases = [
   ['shown number missing', b => { delete b.questions[0].no; }, 'whole number'],
   ['shown number above lastNo', b => { b.questions[0].no = b.meta.numbering.lastNo + 1; }, 'above meta.numbering.lastNo'],
   ['retired number reused', b => { b.meta.numbering.retiredNos.push(b.questions[0].no); }, 'retired'],
+  ['right answer gives itself away by length', b => { const q = b.questions[0]; q.options = q.options.map((o, i) => i === q.answer ? o + ' '.repeat(0) + 'x'.repeat(120) : 'ngắn'); }, 'much longer'],
   ['answer out of range', b => { b.questions[0].answer = 9; }, 'answer index'],
   ['same question twice', b => { b.questions[1].q = b.questions[0].q; }, 'same question text'],
   ['unknown picture', b => { b.questions.find(q => q.img).img = 'no-such-picture'; }, 'is not drawn'],

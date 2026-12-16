@@ -2,6 +2,13 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.6.0 — 2026-12-16
+- Question bank: natural Vietnamese wording pass over every question, choice and explanation (142 questions changed, meaning kept). Full old/new list: docs/wording-review-1.6.0.md. Starts with #35 ("Nhường xe ngược chiều đang tới gần, chỉ rẽ khi đủ an toàn").
+- The right answer no longer gives itself away by being much longer; the bank check now fails if it does.
+- Câu hỏi tab: each opened question is its own card (accent edge, tinted header that stays in view, gap between cards).
+- Pictures: the "Bạn" label no longer covers the car.
+- Standards doc: rules for natural wording, balanced choices, separate cards, labels off the drawing, and pictures that follow official figures.
+
 ## 1.5.1 — 2026-12-16
 - Version number also shown in Cài đặt (gear), not only at the bottom of Nguồn. Both come from one place (package.json).
 

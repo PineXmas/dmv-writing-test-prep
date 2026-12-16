@@ -378,3 +378,39 @@ test('long question text stays readable on every list (no word-per-line squeeze)
   await tab(page, 'bank').click();
   await check('#b-list .ritem > summary > div');
 });
+
+test('"Bạn" labels in drawn pictures never overlap a car', async ({ page }) => {
+  await page.goto('/');
+  const hits = await page.evaluate(() => {
+    const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;width:400px'; document.body.append(box);
+    const out = [];
+    for (const [key, svg] of Object.entries(window.__ART)) {
+      box.innerHTML = svg; const s = box.querySelector('svg'); s.setAttribute('width', '400');
+      const cars = [...s.querySelectorAll('g > rect:first-child')].map(r => r.getBoundingClientRect());
+      for (const t of s.querySelectorAll('text')) {
+        if (t.textContent !== 'Bạn') continue;
+        const b = t.getBoundingClientRect();
+        if (cars.some(c => b.left < c.right - 1 && b.right > c.left + 1 && b.top < c.bottom - 1 && b.bottom > c.top + 1)) out.push(key);
+      }
+    }
+    box.remove(); return out;
+  });
+  expect(hits).toEqual([]);
+});
+
+test('opened questions in the bank read as separate cards', async ({ page }) => {
+  await page.goto('/');
+  await tab(page, 'bank').click();
+  const items = page.locator('#b-list details.ritem');
+  await items.nth(0).locator('summary').click();
+  await items.nth(1).locator('summary').click();
+  const look = await page.evaluate(() => {
+    const [a, b] = [...document.querySelectorAll('#b-list details.ritem[open]')];
+    const cs = getComputedStyle(a), hs = getComputedStyle(a.querySelector('summary'));
+    return { gap: b.getBoundingClientRect().top - a.getBoundingClientRect().bottom, edge: parseFloat(cs.borderLeftWidth), sticky: hs.position, head: hs.backgroundColor, card: cs.backgroundColor };
+  });
+  expect(look.gap).toBeGreaterThanOrEqual(12);
+  expect(look.edge).toBeGreaterThanOrEqual(4);
+  expect(look.sticky).toBe('sticky');
+  expect(look.head).not.toBe(look.card);
+});

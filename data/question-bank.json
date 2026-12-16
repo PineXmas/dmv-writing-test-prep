@@ -2540,9 +2540,9 @@
    "topic": "Đỗ xe",
    "q": "Ai được đỗ xe hợp pháp ở lề đường sơn màu xanh dương?",
    "options": [
-    "Người khuyết tật có thẻ hoặc biển số dành cho người khuyết tật",
-    "Bất kỳ ai đang đón hoặc trả khách",
-    "Bất kỳ ai, nếu chỉ đỗ dưới 15 phút"
+    "Người có thẻ hoặc biển số xe dành cho người khuyết tật",
+    "Bất kỳ ai đang dừng ngắn để đón hoặc trả khách",
+    "Bất kỳ ai, miễn là chỉ đỗ dưới 15 phút"
    ],
    "answer": 0,
    "explain": "Lề xanh dương: dành cho người khuyết tật có thẻ/biển số đặc biệt.",

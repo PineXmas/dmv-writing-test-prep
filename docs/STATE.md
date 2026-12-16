@@ -1,9 +1,9 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.5.1)
+Last updated: 2026-12-16 (v1.6.0)
 
 ## Where things stand
-- Page v1.5.1 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
+- Page v1.6.0 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
 - The Claude page (artifact 9dgw8Hw3M5FwWeyZWphknV, private) is republished by hand from `dist/index.html`.
 - This cloud work session has no local browser (browser downloads are blocked), so Playwright runs in CI only.
@@ -17,7 +17,9 @@ Last updated: 2026-12-16 (v1.5.1)
 - [x] T-005 Offline use + add to home screen (GitHub Pages copy only) — 1.4.0
 - [x] T-006 Page description, theme colour, icon — 1.3.1
 - [x] T-008 Pine's tweaks: plain labels, bank grouped + numbered, visible legend, stats cards, settings gear, UI/UX doc — 1.5.0
-- [ ] T-007 Review the 16 self-drawn scene pictures against the handbook (needs Pine's eyes)
+- [x] T-009 Natural-Vietnamese wording pass over all 185 questions + balanced answer lengths — 1.6.0 (log: docs/wording-review-1.6.0.md)
+- [x] T-010 Bank: opened questions as distinct cards; "Bạn" labels moved off the cars — 1.6.0
+- [ ] T-007 Self-drawn scenes vs official figures. Pine reviewed (Dec 16) and flagged #46 (divider too generic), #89 (no ONE WAY sign like official?), #95 (blocked view not shown), #106-108 (hill: curb side not shown). BLOCKED: www.dmv.ca.gov is not allowed in this session's network, so no official figure could be checked; per Pine, pictures are kept as they are until then. Needs: Pine allows www.dmv.ca.gov for the environment, then redraw from the handbook figures.
 
 ## Bugs found in review
 - B-001 (Pine) Tab highlight only on first load. Fixed 1.3.0, test "bottom tabs highlight...".
@@ -26,6 +28,12 @@ Last updated: 2026-12-16 (v1.5.1)
 ## Decisions to confirm with Pine
 Choices made without Pine's clear OK. One line each: what and why.
 Rules for UI work: docs/UI-UX.md. Testing rule (Pine): anything a script can check goes in the automatic tests, not AI review (README, "Tests and cost"). Question ids and numbers: docs/question-ids.md.
+- 1.6.0 wording: 142 of 185 questions changed (349 edits: question, right answer, wrong choices, explanation); meaning kept. Examples needing a look: #33 "đường chạy suốt (đường không bị cụt)" for the through road at a T; #109 "số P (số tự động) hoặc cài số (số sàn)"; #92 new wrong choice "Bất cứ lúc nào, miễn là bạn bật đèn báo" replaces the vague "Băng qua vạch đôi vàng". Why: Pine asked for natural Vietnamese, not word-by-word.
+- 1.6.0 wording pass was finished in one go before Pine's "10 at a time" pacing note arrived; it is one commit, easy to revert per question from the log.
+- 1.6.0: wrong choices lengthened (and a few right answers shortened) so the right one is no longer the obviously long one; the bank check now enforces it. Why: a test-taker could guess by length (before: 52 questions with a big gap; now 0).
+- 1.6.0: opened questions keep multi-open (no accordion), each opened card gets an accent left edge, tinted sticky header and a gap. Why: Pine opens several at once on purpose.
+- 1.6.0: "Bạn" label for cars pointing up/down sits below the car (behind it), not on it. Why: it covered the car and the turn signal in #35.
+- 1.6.0: no self-drawn picture was changed, because the official figures could not be opened from here (dmv.ca.gov blocked). Kept as is per Pine; all 16 listed as "no official figure checked yet": #25, #27, #31, #32, #33, #34, #35, #39, #45, #46, #89, #95, #96, #106, #107, #108.
 - 1.5.0 numbers: hidden `id` like q-891b64 plus shown `no` 1–185 in topic order (already the old order). New questions get the next number at the end and sit in their topic group; removed numbers are retired, never reused. Why: Pine asked for the standard hidden-id/shown-number split; topic-prefixed numbers (3.12) are harder to say aloud.
 - 1.5.0: old stats and a half-done test from before 1.5.0 are reset (new key format). Why: Pine said current stats don't matter.
 - 1.5.0: question numbers show in the bank, stats and the after-test review list, never on the test screen. Why: the review list is where "câu 59 sai" is useful.

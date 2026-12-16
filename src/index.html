@@ -118,6 +118,10 @@ a{color:var(--sign)}
 .ritem>summary::-webkit-details-marker{display:none}
 .ritem>summary>div{flex:1;min-width:0}
 .ritem .body{padding:0 14px 14px}
+/* an opened question reads as its own card: accent edge, tinted header that stays in view, clear gap */
+.ritem[open]{border-color:var(--sign);border-left-width:5px;box-shadow:0 2px 8px rgb(0 0 0 / .14);margin:6px 0}
+.ritem[open]>summary{background:var(--soft);border-bottom:1px solid var(--line);border-radius:11px 11px 0 0;position:sticky;top:0;z-index:2}
+.ritem[open] .body{padding-top:12px}
 .ritem .ans{font-size:.9rem;margin-top:2px}
 /* bank */
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
@@ -308,7 +312,7 @@ const ART = (() => {
   const lamp = (cy, color, on, blink, arrow) => { const fill = on && !arrow ? color : '#3b3f3c'; let s = `<circle cx="30" cy="${cy}" r="14" fill="${fill}" ${on && blink && !arrow ? 'class="blink"' : ''}/>`; if (arrow) { const d = arrow === 'l' ? `M40 ${cy}H20M27 ${cy - 7}L20 ${cy}L27 ${cy + 7}` : `M20 ${cy}H40M33 ${cy - 7}L40 ${cy}L33 ${cy + 7}`; s += `<path d="${d}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" ${blink ? 'class="blink"' : ''}/>`; } return s; };
   const light = (which, color, blink, arrow, label) => W('0 0 60 140', `<rect x="8" y="4" width="44" height="132" rx="9" fill="#1f2321"/>` + [[30, '#e53935', 'r'], [70, '#fbc02d', 'y'], [110, '#2e9d4d', 'g']].map(([cy, c, k]) => lamp(cy, c, k === which, blink, k === which ? arrow : null)).join(''), label);
   const diamond = (fill, inner) => `<polygon points="60,4 116,60 60,116 4,60" fill="${fill}" stroke="#111" stroke-width="3"/><polygon points="60,11 109,60 60,109 11,60" fill="none" stroke="#111" stroke-width="2"/>${inner}`;
-  const car = (x, y, a, c, you) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-15" y="-8" width="30" height="16" rx="4" fill="${c}" stroke="#111" stroke-width="1"/><rect x="4" y="-6" width="6" height="12" rx="1.5" fill="#bcd7ee"/></g>` + (you ? `<text x="${x}" y="${y + (a === 90 || a === -90 ? 0 : 0) - 13}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" stroke="#111" stroke-width="2.5" paint-order="stroke">Bạn</text>` : '');
+  const car = (x, y, a, c, you) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-15" y="-8" width="30" height="16" rx="4" fill="${c}" stroke="#111" stroke-width="1"/><rect x="4" y="-6" width="6" height="12" rx="1.5" fill="#bcd7ee"/></g>` + (you ? `<text x="${x}" y="${a === 90 || a === -90 ? y + 27 : y - 13}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" stroke="#111" stroke-width="2.5" paint-order="stroke">Bạn</text>` : '');
   const YOU = '#1e63d6', OTHER = '#8c8f8d', ROAD = '#5a5f5c', GRASS = '#9cc08a';
   const cross = (extra) => `<rect width="200" height="200" fill="${GRASS}"/><rect x="0" y="70" width="200" height="60" fill="${ROAD}"/><rect x="70" y="0" width="60" height="200" fill="${ROAD}"/><path d="M0 100H64M136 100H200M100 0V64M100 136V200" stroke="#f2c230" stroke-width="2" stroke-dasharray="8 6"/>` + extra;
   const stopMini = (x, y) => `<polygon points="${oct(x, y, 8)}" fill="#c62828" stroke="#fff" stroke-width="1.5"/>`;
@@ -361,6 +365,7 @@ const ART = (() => {
     'park-no-curb': hill(true, false, 'Đỗ xe trên dốc, không có lề đường'),
   };
 })();
+window.__ART = ART; // read by the automatic picture checks
 const artFor = q => { if (!q.img || !ART[q.img]) return null; const scene = q.imgKind === 'scene'; const d = el('figure', 'art' + (scene ? ' scene' : '') + (q.img.startsWith('tl-') || ['stop','yield','school','railroad','warn','curve-left','work-zone'].includes(q.img) ? ' sm' : '')); d.style.margin = '10px 0 0'; d.innerHTML = ART[q.img]; const c = el('figcaption'); c.append(icon(scene ? 'pen' : 'img'), document.createTextNode(scene ? 'Hình tình huống tự vẽ, minh họa' : 'Vẽ lại theo mẫu chuẩn')); d.append(c); return d; };
 
 /* ---------- theme ---------- */
