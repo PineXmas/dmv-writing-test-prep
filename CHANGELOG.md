@@ -2,6 +2,16 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.9.0 — 2026-12-17
+New look and clearer controls, from Pine's four rounds of mockups.
+- Look: freeway guide-sign style. Sign green with a white edge for the main button and the question; Overpass headings and Be Vietnam Pro text, both stored in the site so offline use keeps them.
+- Luyện thi: the main button says what it will start ("Làm 20 câu ngẫu nhiên", "Làm 9 câu thường gặp về 2 chủ đề") and how answers show. Default is 20 random questions from all topics.
+- Tùy chỉnh đề: pick one or more topics or "Tất cả", "Chỉ câu thường gặp", 10 / 20 / 36 / Tất cả or your own number, and answers after each question or at the end. A line says how many questions match, and says so when you ask for more than there are. The header lists what you changed, with a "Về mặc định" button at its right end.
+- Thi thử opens a short check first: "Từ 18 tuổi trở lên" (36 câu) or "Dưới 18 tuổi" (46 câu), remembered, then "Bắt đầu thi". Nothing starts by accident.
+- Tiến độ trên máy này has a border and an empty-state line before the first test.
+- During a test: only the question sits in the green box; the tags sit right-aligned above it. The progress dots are centered, with more room around the question.
+- Câu hỏi: search and Lọc on one line, a full-width "Tự kiểm tra | Xem đáp án" switch, and two views with icons: "Danh sách" (default, every question in one scroll with topic dividers) and "Theo chủ đề" (every topic starts closed).
+
 ## 1.8.4 — 2026-12-17
 - Câu hỏi tab: a "Hiện toàn bộ câu hỏi" button (Pine's wording) appears while a search, topic, sort or filter is on; one tap clears them all.
 

@@ -18,8 +18,15 @@ Every rule that a script can measure gets a test in `tests/page.spec.mjs` (testi
 - **Tap targets at least 44 px** high.
 - **One main action per screen**, visually strongest; secondary actions quieter.
 - A question never looks like one of its choices: the question text is bold, the choices sit in their own boxes under a small caption ("Chọn một đáp án" / "Các lựa chọn"). Checked by a test.
-- Groups look like groups: a topic has a bold heading in the accent color on a tinted band, and its questions sit inside a bordered section under it. Checked by a test.
+- Groups look like groups: a topic heading is bold, and its questions sit inside a bordered section under it. In the full list, a topic starts with a divider line (name and count), with no collapsing. Checked by tests.
 - Confirm a step that ends or throws away work with a regular dialog (title as a question, what happens, "keep going" and "do it" buttons), never a hidden second tap.
+
+## Look (from 1.9.0)
+- Borrowed from California freeway guide signs: sign green (`--sign`) with a white inner edge marks the one main action and the question during a test; everything else stays quiet, as rows in one bordered list.
+- Fonts are stored in the site (`src/fonts/`, SIL Open Font License): **Overpass** for headings, **Be Vietnam Pro** for text, drawn for Vietnamese marks. Never load fonts or anything else from another site: a test checks that no request leaves the page.
+- Tags (topic, "Thường gặp") sit right-aligned above the question, never inside the green box.
+- A setting's reset ("Về mặc định") sits at the right end of its section header and shows only when something differs from the default.
+- A choice that changes what a test is (like the age group for Thi thử) is made in the short check before it starts, never by a tap on the home screen that could start the wrong test.
 
 ## Visual cues
 - **Sparse icons**: only for main actions, sections and often-used controls.

@@ -39,7 +39,7 @@ test('tour', async ({ page }) => {
   await shot(page, '06-about');
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.locator('nav.tabs button[data-v="home"]').click();
-  await page.locator('#go-adult').click();
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   await page.locator('#qopts .opt').first().click();
   await shot(page, '07-dark-realtest');
 });

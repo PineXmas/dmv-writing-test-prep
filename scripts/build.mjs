@@ -21,7 +21,12 @@ mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);
 writeFileSync(join(root, 'dist/.nojekyll'), '');
 // Extra files for the GitHub Pages copy (offline + add to home screen). __VERSION__ is filled in here too.
-for (const f of readdirSync(join(root, 'src/static'))) writeFileSync(join(root, 'dist', f), read(`src/static/${f}`).replaceAll('__VERSION__', version).replaceAll('__SITE__', site));
+// Fonts are stored in the site (binary copy) so the page looks the same offline; the offline helper saves them too.
+mkdirSync(join(root, 'dist/fonts'), { recursive: true });
+const fonts = readdirSync(join(root, 'src/fonts')).filter(f => f.endsWith('.woff2'));
+for (const f of readdirSync(join(root, 'src/fonts'))) copyFileSync(join(root, 'src/fonts', f), join(root, 'dist/fonts', f));
+const fontList = fonts.map(f => `'./fonts/${f}'`).join(', ');
+for (const f of readdirSync(join(root, 'src/static'))) writeFileSync(join(root, 'dist', f), read(`src/static/${f}`).replaceAll('__VERSION__', version).replaceAll('__SITE__', site).replace('/*FONTS*/', fontList));
 // Link-preview picture for shared links (1200x630, top of the home screen; binary copy).
 copyFileSync(join(root, 'docs/og.png'), join(root, 'dist/og.png'));
 console.log(`built dist/index.html v${version} (${bank.questions.length} questions, ${(html.length / 1024).toFixed(0)} KB)`);

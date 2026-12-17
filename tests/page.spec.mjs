@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const PAGE = pathToFileURL(resolve('dist/index.html')).href;
 const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
@@ -64,7 +64,7 @@ test('random 20: feedback after each question, score at the end', async ({ page 
 });
 
 test('real test: 36 questions, no answers shown until submit, 30 to pass', async ({ page }) => {
-  await page.locator('#go-adult').click();
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   await expect(page.locator('#qpos')).toHaveText(`1/${ADULT.questions}`);
   for (let i = 0; i < ADULT.questions; i++) {
     await answer(page, { correct: i >= ADULT.questions - ADULT.passCorrect });
@@ -79,7 +79,7 @@ test('real test: 36 questions, no answers shown until submit, 30 to pass', async
 });
 
 test('stopping a real test early grades only what was answered', async ({ page }) => {
-  await page.locator('#go-adult').click();
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   for (let i = 0; i < 5; i++) { await answer(page); await next(page); }
   // Dừng asks in a confirm dialog; "Làm tiếp" keeps the test going
   await page.locator('#q-quit').click();
@@ -103,8 +103,9 @@ test('stopping before answering anything goes straight home', async ({ page }) =
 });
 
 test('under-18 test is reachable and has the right length', async ({ page }) => {
-  await page.locator('#age-seg [data-age="minor"]').click();
   await page.locator('#go-adult').click();
+  await page.locator('#age-seg [data-age="minor"]').click();
+  await page.locator('#exam-yes').click();
   await expect(page.locator('#qpos')).toHaveText(`1/${MINOR.questions}`);
 });
 
@@ -280,7 +281,7 @@ test('nothing is wider than the screen', async ({ page }) => {
     expect(sw, `${v} fits the screen`).toBeLessThanOrEqual(iw);
   }
   await tab(page, 'home').click();
-  await page.locator('#go-adult').click();
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   expect(sw).toBeLessThanOrEqual(iw);
 });
@@ -351,7 +352,7 @@ test('settings shows the release version from package.json', async ({ page }) =>
 });
 
 test('question numbers never show during a test', async ({ page }) => {
-  await page.locator('#go-adult').click();
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   await expect(page.locator('#v-quiz .qid')).toHaveCount(0);
   const t = await page.locator('#qtext').textContent();
   expect(t).not.toMatch(/^#?\d+[ .:]/);
@@ -667,26 +668,50 @@ test('Tùy chỉnh đề: default is 20 random from all topics; topics, count an
   if (!hot.some(q => q.topic === T[0])) { await expect(page.locator('#go-rand')).toBeDisabled(); }
 });
 
-test('Thi thử age switch picks the format, never starts a test, and is remembered', async ({ page }) => {
-  const adult = BANK.meta.testFormat.adult;
-  // default is 18 and over
-  await expect(page.locator('#age-seg [data-age="adult"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#exam-sub')).toHaveText(`${adult.questions} câu, cần đúng ${adult.passCorrect}. Chấm điểm khi nộp bài.`);
-  // the switch sits inside the Thi thử box, visible without opening anything
-  await expect(page.locator('.exam #age-seg')).toBeVisible();
-  await expect(page.locator('details.opts #age-seg')).toHaveCount(0);
-  // tapping it changes the description only
-  await page.locator('#age-seg [data-age="minor"]').click();
-  await expect(page.locator('#v-home')).toBeVisible();
+test('Thi thử opens a short check first: age group, remembered, nothing starts by accident', async ({ page }) => {
+  const adult = BANK.meta.testFormat.adult, ask = page.locator('#exam-ask');
+  // no age switch on the home screen itself
+  await expect(page.locator('#v-home #age-seg')).toBeHidden();
+  await page.locator('#go-adult').click();
+  await expect(ask).toBeVisible();
   await expect(page.locator('#v-quiz')).toBeHidden();
+  // default is 18 and over, worded in full
+  await expect(page.locator('#age-seg [data-age="adult"]')).toHaveText('Từ 18 tuổi trở lên');
+  await expect(page.locator('#age-seg [data-age="adult"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#exam-fmt')).toHaveText(`${adult.questions} câu, cần đúng ${adult.passCorrect}. Không hiện đáp án, chấm điểm khi nộp bài.`);
+  // both choices fit on one line each
+  for (const b of await page.locator('#age-seg button').all()) expect((await b.boundingBox()).height).toBeLessThan(48);
+  // switching changes the format line only
+  await page.locator('#age-seg [data-age="minor"]').click();
+  await expect(ask).toBeVisible();
+  await expect(page.locator('#exam-fmt')).toHaveText(`${MINOR.questions} câu, cần đúng ${MINOR.passCorrect}. Không hiện đáp án, chấm điểm khi nộp bài.`);
+  // Hủy closes it and starts nothing; the choice is kept and shown on the home row
+  await page.locator('#exam-no').click();
+  await expect(ask).toBeHidden();
+  await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('#exam-sub')).toHaveText(`${MINOR.questions} câu, cần đúng ${MINOR.passCorrect}. Chấm điểm khi nộp bài.`);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.age.v1')))).toBe('minor');
+  // Esc closes it too
+  await page.locator('#go-adult').click(); await page.keyboard.press('Escape');
+  await expect(ask).toBeHidden(); await expect(page.locator('#v-quiz')).toBeHidden();
   await page.reload();
-  await expect(page.locator('#age-seg [data-age="minor"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#exam-sub')).toContainText(`${MINOR.questions} câu`);
-  await page.locator('#age-seg [data-age="adult"]').click();
   await page.locator('#go-adult').click();
+  await expect(page.locator('#age-seg [data-age="minor"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#age-seg [data-age="adult"]').click();
+  await page.locator('#exam-yes').click();
   await expect(page.locator('#qpos')).toHaveText(`1/${adult.questions}`);
+});
+
+test('fonts are stored in the site: nothing loads from other sites, headings use Overpass', async ({ page }) => {
+  const outside = [];
+  page.on('request', r => { if (!r.url().startsWith('file:')) outside.push(r.url()); });
+  await page.reload(); await page.evaluate(() => document.fonts.ready);
+  expect(outside).toEqual([]);
+  const loaded = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '')));
+  expect(loaded).toContain('Overpass');
+  expect(loaded).toContain('Be Vietnam Pro');
+  const sw = readFileSync(resolve('dist/sw.js'), 'utf8');
+  for (const f of readdirSync(resolve('dist/fonts')).filter(f => f.endsWith('.woff2'))) expect(sw).toContain(`./fonts/${f}`);
 });
 
 test('Về mặc định sits in the Tùy chỉnh đề header, only when something changed', async ({ page }) => {

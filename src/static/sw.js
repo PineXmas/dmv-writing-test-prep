@@ -1,7 +1,7 @@
 // Offline support for the GitHub Pages copy. Network first, so you always get the newest
 // version when online; the saved copy is used only when there is no connection.
 const CACHE = 'vndmv-__VERSION__';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', /*FONTS*/];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

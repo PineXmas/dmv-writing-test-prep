@@ -156,9 +156,6 @@ details.opts summary .osum{margin-left:auto;flex:1 1 auto;min-width:0;padding-le
 .tchips button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
 .tchips button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff;font-weight:600}
 .ocount{margin:8px 0 0;color:var(--mute)}
-details.opts summary{flex-wrap:wrap;row-gap:2px;padding-top:6px;padding-bottom:6px}details.opts summary .osum:empty{display:none}details.opts summary .osum{flex-basis:100%;order:3;margin-left:0;padding-left:22px;text-align:left}
-.oreset{margin-left:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--sign);font:600 .84rem/1 inherit;cursor:pointer;white-space:nowrap}.oreset:hover{background:var(--soft)}
-.exam{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}.exam .choice{border:0;border-radius:0}.agebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 12px;border-top:1px dashed var(--line)}.agebar>span{color:var(--mute)}
 .sbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;min-height:46px}
 .sbox .ico{width:18px;height:18px;color:var(--mute);flex:none}
 .sbox input{border:0;outline:0;background:none;flex:1;min-width:0;min-height:44px;padding:0;font:inherit}
@@ -211,6 +208,108 @@ td.n{text-align:right;white-space:nowrap}
 .blink{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.blink{animation:none}.chev{transition:none}}
+
+/* ---------- 1.9.0 design: freeway guide sign look. Fonts are stored in the site (fonts/, SIL Open Font License) so offline use keeps them. ---------- */
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bevietnampro-400-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bevietnampro-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bevietnampro-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bevietnampro-600-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bevietnampro-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bevietnampro-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/overpass-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/overpass-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/overpass-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);
+  --mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);
+  --sign:light-dark(#00653a,#0f7a49);--warn:#f6c300;
+  --cond:"Overpass","Roboto Condensed",system-ui,sans-serif;
+}
+body{font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.005em}
+
+/* Header: the site name reads like a sign legend, edition in plain text under it. */
+header{padding:18px 0 8px}
+h1{font:800 1.45rem/1.05 var(--cond);letter-spacing:0}
+.edition{font-size:.8rem}
+
+/* Home: one guide sign for the main action, the rest as rows in a single list. */
+#v-home > .panel:first-child{background:none;border:0;padding:0}
+.start{border-radius:12px;padding:18px 16px 16px 18px;min-height:96px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;align-items:center}
+.start b{font:800 1.5rem/1.1 var(--cond);margin-bottom:4px}
+.start span{font-size:.86rem;opacity:.92}
+details.opts{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.opts summary{padding:0 14px;min-height:52px;font-size:.95rem}
+details.opts summary .chev{color:var(--sign)}
+details.opts[open] summary{border-bottom:1px solid var(--line)}
+details.opts > :not(summary){margin-left:14px!important;margin-right:14px!important}
+details.opts > :last-child{margin-bottom:14px}
+details.opts .row:first-of-type{margin-top:12px}
+.split{margin-top:14px;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;gap:0}
+.choice{border:0;border-radius:0;min-height:68px;padding:14px 16px;position:relative}
+.choice + .choice{border-top:1px solid var(--line)}
+.choice::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.choice b{font:700 1.08rem/1.2 var(--cond);gap:10px}
+.choice b .ico{color:var(--sign)}
+.choice span{padding-left:30px;padding-right:24px}
+#home-sum{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+#home-sum h2, #home-sum h3{font:700 1rem var(--cond);margin:0 0 2px}
+#home-about{margin:18px 2px 0}
+
+/* Test: the question is the sign; tags sit above it, not on it. */
+.sign{border-radius:12px;padding:16px 16px 18px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;border:0}
+.sign > div{border:0!important}
+.qtext{font:700 1.22rem/1.38 var(--cond);letter-spacing:.005em}
+.chip{border-radius:4px;font-weight:600}
+.qchips .chip{font-size:.78rem}
+.opt{border-radius:10px;border-width:1px;padding:13px 14px}
+.opt .k{border-radius:6px;font-family:var(--cond)}
+.verdict{border:0;border-left:4px solid var(--line);border-radius:4px 10px 10px 4px}
+.verdict:has(.v.ok){border-left-color:var(--ok)}
+.verdict:has(.v.no){border-left-color:var(--bad)}
+.dots i{width:8px;height:8px}
+
+/* Câu hỏi: tools in one compact block; topics as plain list rows, not green bars. */
+#v-bank > .panel{padding:14px}
+.seg{border-radius:8px}
+.seg button{min-height:40px;font-size:.92rem}
+#b-count{font-size:.85rem}
+.blegend{margin-top:8px}
+.tgrp{margin:0;padding:0;border-left:0;gap:0;background:var(--surface);border:1px solid var(--line);border-top:0}
+.tgrp:first-of-type{border-top:1px solid var(--line);border-radius:12px 12px 0 0;margin-top:12px}
+.tgrp:last-of-type{border-radius:0 0 12px 12px}
+.tsep{font:700 1.02rem/1.3 var(--cond);margin:22px 2px 8px}
+.tsep .mute{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.tgh{background:none;border-radius:0;font:700 1.02rem/1.3 var(--cond);color:var(--ink)}
+.tgt{min-height:54px;padding:10px 14px}
+.tgt .chev{color:var(--sign)}
+.tgt span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
+.tgrp:not(.shut){padding-bottom:10px}
+.tgrp:not(.shut) .tgh{border-bottom:1px solid var(--line);margin-bottom:8px;color:var(--sign)}
+.ritem{margin:0 10px 8px}
+
+/* Bottom tabs: a green bar marks where you are. */
+nav.tabs button{position:relative;font-size:.74rem}
+nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
+
+/* Tùy chỉnh đề groups */
+.olab{font:700 .95rem var(--cond)}
+.ogrp + .ogrp{border-top:1px solid var(--line);padding-top:14px}
+#b-list:has(> .tgrp){gap:0}
+.qchips .chip{font-size:.74rem}
+
+/* Tùy chỉnh đề header: arrow, name and "Về mặc định" on one line, what changed on the line under it */
+details.opts summary{display:grid;grid-template-columns:16px auto 1fr;column-gap:8px;row-gap:0;align-items:center;padding:8px 10px 8px 14px;min-height:52px}
+details.opts summary .osum{grid-column:2 / -1;grid-row:2;margin:0;padding:0 0 2px;text-align:left}
+details.opts summary .osum:empty{display:none}
+.oreset{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--sign);font:600 .84rem/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.oreset .ico{width:16px;height:16px}
+.oreset:hover{background:var(--soft)}
+/* Thi thử check before starting */
+#exam-ask .seg{margin:4px 0 12px}
+#exam-ask .row{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -225,6 +324,7 @@ td.n{text-align:right;white-space:nowrap}
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
@@ -246,7 +346,7 @@ td.n{text-align:right;white-space:nowrap}
 <div class="panel">
 <div id="resume" class="hide" style="margin-bottom:12px"></div>
 <button class="start" id="go-rand"><div><b id="rand-title">Làm 20 câu ngẫu nhiên</b><span id="rand-sub">Hiện đáp án và giải thích sau mỗi câu</span></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
-<details class="opts"><summary><svg class="ico chev" style="width:16px;height:16px"><use href="#i-chev"/></svg><span class="olbl">Tùy chỉnh đề</span><button type="button" class="oreset hide" id="o-reset">Về mặc định</button><span class="osum" id="opts-sum"></span></summary>
+<details class="opts"><summary><svg class="ico chev" style="width:16px;height:16px"><use href="#i-chev"/></svg><span class="olbl">Tùy chỉnh đề</span><button type="button" class="oreset hide" id="o-reset"><svg class="ico"><use href="#i-reset"/></svg>Về mặc định</button><span class="osum" id="opts-sum"></span></summary>
 <div class="ogrp"><p class="olab" id="o-tlab">Chủ đề</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div>
 <label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label></div>
 <div class="ogrp"><p class="olab" id="o-nlab">Số câu</p><div class="row"><div class="seg sm" id="o-nseg" role="group" aria-labelledby="o-nlab"><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="true">20</button><button type="button" data-n="36" aria-pressed="false">36</button><button type="button" data-n="all" aria-pressed="false">Tất cả</button></div><input id="n" type="number" min="1" max="185" value="20" inputmode="numeric" aria-label="Số câu khác" style="width:76px"></div>
@@ -255,8 +355,7 @@ td.n{text-align:right;white-space:nowrap}
 </details>
 </div>
 <div class="split">
-<div class="exam"><button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử</b><span id="exam-sub">36 câu, cần đúng 30. Chấm điểm khi nộp bài.</span></button>
-<div class="agebar"><span class="small" id="age-lab">Độ tuổi</span><div class="seg sm" id="age-seg" role="group" aria-labelledby="age-lab"><button type="button" data-age="adult" aria-pressed="true">Từ 18 tuổi</button><button type="button" data-age="minor" aria-pressed="false">Dưới 18 tuổi</button></div></div></div>
+<button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử</b><span id="exam-sub">36 câu, cần đúng 30. Chấm điểm khi nộp bài.</span></button>
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>Ôn câu yếu</b><span id="weak-sub">Ưu tiên câu bạn hay sai và câu chưa làm.</span></button>
 </div>
 <div class="panel" id="home-sum" style="margin-top:12px"></div>
@@ -265,6 +364,7 @@ td.n{text-align:right;white-space:nowrap}
 
 <section id="v-quiz" class="hide">
 <div class="qtop"><span class="lbl" id="qlbl"></span><span class="mute" id="qpos"></span><button class="btn quiet" id="q-quit">Dừng</button></div>
+<dialog class="ask" id="exam-ask" aria-labelledby="exam-h"><h3 id="exam-h">Thi thử</h3><p>Đề thi khác nhau theo độ tuổi của bạn.</p><div class="seg sm grow" id="age-seg" role="group" aria-label="Độ tuổi"><button type="button" data-age="adult" aria-pressed="true">Từ 18 tuổi trở lên</button><button type="button" data-age="minor" aria-pressed="false">Dưới 18 tuổi</button></div><p class="small mute" id="exam-fmt"></p><div class="row"><button class="btn" id="exam-no">Hủy</button><button class="btn primary" id="exam-yes">Bắt đầu thi</button></div></dialog>
 <dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">Dừng bài thi?</h3><p id="quit-p"></p><div class="row"><button class="btn" id="quit-no">Làm tiếp</button><button class="btn primary" id="quit-yes">Dừng và chấm điểm</button></div></dialog>
 <div class="dots" id="qdots" aria-hidden="true"></div>
 <div class="chips qchips" id="qchips"></div>
@@ -577,17 +677,20 @@ const goWeak = () => { const p = pool(); start(wsample(p, Math.min(num(), p.leng
 const goReal = (n, pass, label, kind) => { const f = () => start(shuffle(Q).slice(0, n), { instant: false, pass, label, kind, again: f }); return f; };
 $('go-rand').onclick = goRand; $('go-weak').onclick = goWeak;
 const AGAIN = { rand: goRand, weak: goWeak, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
-// Thi thử: the age switch only picks the format (it never starts a test), and the page remembers it.
+// Thi thử opens a short check first: pick the age group (remembered), then start. Nothing starts by accident.
 const AGE = 'vndmv.age.v1';
 let age = 'adult'; try { age = JSON.parse(localStorage.getItem(AGE) || '"adult"') === 'minor' ? 'minor' : 'adult'; } catch (e) {}
 const setAge = a => {
   age = a; try { localStorage.setItem(AGE, JSON.stringify(a)); } catch (e) {}
   $('age-seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === a)));
   const f = F[a]; $('exam-sub').textContent = `${f.questions} câu, cần đúng ${f.passCorrect}. Chấm điểm khi nộp bài.`;
+  $('exam-fmt').textContent = `${f.questions} câu, cần đúng ${f.passCorrect}. Không hiện đáp án, chấm điểm khi nộp bài.`;
 };
 $('age-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setAge(b.dataset.age); });
 setAge(age);
-$('go-adult').onclick = () => AGAIN[age]();
+$('go-adult').onclick = () => { $('exam-ask').showModal(); $('exam-yes').focus(); };
+$('exam-no').onclick = () => $('exam-ask').close();
+$('exam-yes').onclick = () => { $('exam-ask').close(); AGAIN[age](); };
 // The main button says what it will start; the line under "Số câu" says how many match and what the test will take.
 const syncRandTitle = () => {
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
