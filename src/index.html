@@ -142,8 +142,8 @@ a{color:var(--sign)}
 .seg button[aria-pressed=true]{background:var(--sign);color:#fff;font-weight:600}
 .start .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--sign);align-self:center}
 .start .go .ico{width:22px;height:22px;margin-left:3px}
-details.opts summary .olbl{color:var(--ink);font-weight:600}
-details.opts summary .osum{margin-left:auto;color:var(--mute);font-size:.84rem;text-align:right}
+details.opts summary .olbl{color:var(--ink);font-weight:600;white-space:nowrap}
+details.opts summary .osum{margin-left:auto;flex:1 1 auto;min-width:0;padding-left:8px;color:var(--mute);font-size:.84rem;text-align:right}
 .qchips{margin:0 2px 8px}
 .bview{justify-content:space-between;align-items:center;margin:14px 2px 0}
 .seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem}
@@ -558,7 +558,7 @@ const syncRandTitle = () => {
   const n = Math.min(num(), pool().length), tp = $('topic').value, hot = $('common').checked, inst = $('instant').checked;
   $('rand-title').textContent = n ? `Làm ${n} câu${hot ? ' thường gặp' : ''}${tp ? ` về ${tp}` : ' ngẫu nhiên'}` : 'Không có câu nào khớp';
   $('rand-sub').textContent = inst ? 'Hiện đáp án và giải thích sau mỗi câu' : 'Không hiện đáp án, chấm điểm khi làm xong';
-  const changed = [n !== 20 && `${n} câu`, tp, hot && 'câu thường gặp', !inst && 'chấm cuối bài'].filter(Boolean);
+  const changed = [num() !== 20 && `${num()} câu`, tp, hot && 'câu thường gặp', !inst && 'chấm cuối bài'].filter(Boolean);
   $('opts-sum').textContent = changed.length ? changed.join(', ') : '';
   $('go-rand').disabled = !n;
 };

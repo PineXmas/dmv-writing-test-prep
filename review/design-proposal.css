@@ -27,7 +27,7 @@ details.opts{margin-top:10px;background:var(--surface);border:1px solid var(--li
 details.opts summary{padding:0 14px;min-height:52px;font-size:.95rem}
 details.opts summary .chev{color:var(--sign)}
 details.opts[open] summary{border-bottom:1px solid var(--line)}
-details.opts > :not(summary){margin-left:14px;margin-right:14px}
+details.opts > :not(summary){margin-left:14px!important;margin-right:14px!important}
 details.opts > :last-child{margin-bottom:14px}
 details.opts .row:first-of-type{margin-top:12px}
 .split{margin-top:14px;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;gap:0}
