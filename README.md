@@ -60,8 +60,13 @@ npm run check        # build + bank validator + browser tests (same as CI)
   reload and resume, back button, bank modes, filters, search, every picture, stats, reset, dark mode, links,
   screen width. Public repo, so GitHub Actions minutes are free.
   The bank check has its own test (`scripts/validate-bank.test.mjs`) that feeds it broken copies to prove it catches each mistake.
-- **AI review (costs Claude usage, run by hand):** a short real-browser pass on the live site to catch things a
-  script can't judge (looks, wording, confusing flows). Each bug found there becomes a deterministic test.
+- **Random-tap stress test (free, every push):** `tests/monkey.spec.mjs` taps, types and presses keys at random
+  for 220 steps, three fixed seeds, phone and desktop. After every step it checks: no script errors, exactly one
+  screen shown, the right bottom tab lit, nothing wider than the screen, saved data still readable, a sane question
+  position during a test, and every control it picks can actually be tapped. Seeds are fixed, so a failure replays
+  exactly, and the message lists the last steps.
+- **AI review (costs Claude usage, never automatic):** see [docs/AI-REVIEW.md](docs/AI-REVIEW.md). It runs only when
+  Pine asks for it.
 
 **Rule (Pine, Dec 16 2026): anything that can be checked by a script goes into the automatic tests, never into AI review.**
 That covers wording and labels, what shows or hides on each screen, numbering and ids, layout measurements

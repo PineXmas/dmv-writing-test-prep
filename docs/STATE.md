@@ -1,9 +1,9 @@
 # State and handoff
 
-Last updated: 2026-12-16 (v1.8.1)
+Last updated: 2026-12-17 (v1.8.2)
 
 ## Where things stand
-- Page v1.8.1 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
+- Page v1.8.2 builds from `src/index.html` + `data/question-bank.json` into `dist/index.html`.
 - CI (`.github/workflows/ci.yml`): every push runs `npm run check`; pushes to `main` that pass deploy to GitHub Pages.
 - GitHub Pages is the only live copy. The old Claude page was deleted on Dec 16 at Pine's request.
 - README screenshots: `docs/screenshots/*.png`, made by `review/readme-shots.spec.mjs`; the `readme-shots` CI job regenerates them after each deploy and commits them to `main` when they change (pull before working).
@@ -101,3 +101,9 @@ log bugs above, fix in `src/`, add a test in `tests/page.spec.mjs`, bump the ver
 - Link-preview picture = top of the home screen (docs/og.png, 1200x630). Refresh it by hand if the home screen changes a lot.
 - One short muted line added at the bottom of the home screen saying what the page is, for search engines and first-time visitors.
 - Repo description and topics set on GitHub (About box) so the repo itself is easier to find.
+
+### 1.8.2 decisions (random-tap stress test, Pine said yes on a call)
+- 220 steps per run, three fixed seeds (11, 2026, 90210), both phone and desktop. Why: about a minute of CI time, free, and fixed seeds make any failure replay exactly.
+- The page's own random shuffle is seeded too during this test, so the same taps always meet the same questions.
+- It skips links that open another site, and only taps inside a dialog while one is open (as a person would).
+- AI real-user review written up in docs/AI-REVIEW.md, never automatic (Pine's rule).

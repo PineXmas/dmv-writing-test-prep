@@ -2,6 +2,10 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.8.2 — 2026-12-17
+- New random-tap stress test in the automatic checks: 220 random taps, typing and key presses per run, three fixed seeds, on phone and desktop, checking after every step that the page still works (no errors, one screen shown, the right tab lit, nothing wider than the screen, saved data readable).
+- Docs: the AI real-user review idea is written down in docs/AI-REVIEW.md. It never runs automatically, only when Pine asks.
+
 ## 1.8.1 — 2026-12-16
 - Basic search-engine setup: clearer Vietnamese page title and description (question count taken from the bank), canonical link, link-preview tags with a 1200x630 preview picture, structured data (free web app, Vietnamese), robots.txt and sitemap.xml at the site root.
 - Home screen: one short line at the bottom saying what the page is.
