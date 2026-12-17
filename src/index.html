@@ -165,6 +165,7 @@ details.opts summary .osum{margin-left:auto;flex:1 1 auto;min-width:0;padding-le
 .sbox:focus-within{border-color:var(--sign);box-shadow:0 0 0 2px color-mix(in srgb,var(--sign) 30%,transparent)}
 .btools{display:flex;gap:8px;align-items:stretch}
 .btools .sbox{flex:1;min-width:0}
+.btools #b-ftoggle{padding:0 12px}
 .seg button{white-space:nowrap}
 .seg.grow{flex:1;display:flex}.seg.grow button{flex:1}
 .tsep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 8px;padding-bottom:6px;border-bottom:2px solid var(--sign);font-size:1.02rem;color:var(--sign)}
@@ -284,7 +285,7 @@ td.n{text-align:right;white-space:nowrap}
 <section id="v-bank" class="hide">
 <div class="panel">
 <div class="btools">
-<label class="sbox"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="b-q" placeholder="Tìm chữ hoặc số câu (vd. 59)" aria-label="Tìm câu hỏi"></label>
+<label class="sbox"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="b-q" placeholder="Tìm chữ hoặc số câu" aria-label="Tìm câu hỏi"></label>
 <button class="btn" id="b-ftoggle" aria-expanded="false"><svg class="ico"><use href="#i-filter"/></svg>Lọc<span id="b-fn"></span></button>
 </div>
 <div class="seg grow" role="group" aria-label="Chế độ" style="margin-top:10px"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Xem đáp án</button></div>
