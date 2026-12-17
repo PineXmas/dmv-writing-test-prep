@@ -579,8 +579,8 @@ const renderHome = () => {
 };
 
 /* ---------- question bank ---------- */
-const BVIEW = 'vndmv.bankView.v1'; let flat = false; try { flat = localStorage.getItem(BVIEW) === 'flat'; } catch (e) {}
-const setView = f => { flat = f; $('v-group').setAttribute('aria-pressed', String(!f)); $('v-flat').setAttribute('aria-pressed', String(f)); try { localStorage.setItem(BVIEW, f ? 'flat' : 'group'); } catch (e) {} renderBank(); };
+const BVIEW = 'vndmv.bankView.v1'; let flat = false; try { flat = JSON.parse(localStorage.getItem(BVIEW) || '"group"') === 'flat'; } catch (e) {}
+const setView = f => { flat = f; $('v-group').setAttribute('aria-pressed', String(!f)); $('v-flat').setAttribute('aria-pressed', String(f)); try { localStorage.setItem(BVIEW, JSON.stringify(f ? 'flat' : 'group')); } catch (e) {} renderBank(); };
 $('v-group').setAttribute('aria-pressed', String(!flat)); $('v-flat').setAttribute('aria-pressed', String(flat));
 $('v-group').onclick = () => setView(false); $('v-flat').onclick = () => setView(true);
 let learn = false; const filt = { img: false, hot: false, weak: false, dmv: false, scene: false };
