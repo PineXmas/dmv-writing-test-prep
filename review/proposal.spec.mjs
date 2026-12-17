@@ -24,7 +24,7 @@ test('mockup', async ({ page }) => {
   await shot('2b-home-custom-bottom');
   // closed panel: the header still shows what changed and the reset button
   await page.locator('details.opts summary .olbl').click();
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(400);
   await shot('2c-home-custom-closed');
   // Thi thử, variant A (built): age switch inside the Thi thử row
   await page.locator('#age-seg [data-age="minor"]').click();
