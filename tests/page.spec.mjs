@@ -362,7 +362,7 @@ test('reference link is labelled plainly and names the handbook year', async ({ 
   await expect(more.locator('summary')).toHaveText('Tài liệu tham khảo');
   await more.locator('summary').click();
   const year = BANK.meta.handbook.edition.match(/\d{4}/)[0];
-  await expect(more).toContainText(`Sổ tay DMV ${year} - Tài liệu chính thức`);
+  await expect(more).toContainText(`Sổ tay hướng dẫn lái xe ${year} - Tài liệu chính thức`);
   await expect(page.locator('body')).not.toContainText('như thật');
 });
 
@@ -542,4 +542,12 @@ test('search and link-preview basics are in place', async ({ page }) => {
   expect(readFileSync(resolve('dist/robots.txt'), 'utf8')).toContain(`Sitemap: ${homepage}sitemap.xml`);
   expect(readFileSync(resolve('dist/sitemap.xml'), 'utf8')).toContain(`<loc>${homepage}</loc>`);
   expect(readFileSync(resolve('dist/index.html'), 'utf8')).not.toMatch(/__SITE__|__COUNT__/);
+});
+
+test('the handbook is always named "Sổ tay hướng dẫn lái xe" or, where short, "sổ tay lái xe"', async () => {
+  // Pine's rule (Dec 17 2026): the DMV's own Vietnamese name, never a bare "sổ tay".
+  const { readFileSync } = await import('node:fs');
+  const built = readFileSync('dist/index.html', 'utf8') + readFileSync('README.md', 'utf8');
+  const bare = [...built.matchAll(/.{0,30}[Ss]ổ [Tt]ay(?! (hướng dẫn )?lái xe).{0,20}/g)].map(m => m[0]);
+  expect(bare).toEqual([]);
 });

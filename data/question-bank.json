@@ -1,11 +1,11 @@
 {
  "meta": {
   "handbook": {
-   "title": "Sổ Tay Lái Xe California (tiếng Việt)",
+   "title": "Sổ tay hướng dẫn lái xe California (tiếng Việt)",
    "edition": "© DMV 2025",
    "url": "https://dmv.ca.gov/portal/file/california-driver-handbook-vietnamese-pdf",
    "englishOnline": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/",
-   "checked": "2026-12-16: DMV chưa có bản 2026; bản © 2025 là bản hiện hành (trang sổ tay trực tuyến cập nhật 18/9/2025)."
+   "checked": "2026-12-16: DMV chưa có bản 2026; bản © 2025 là bản hiện hành (trang sổ tay lái xe trực tuyến cập nhật 18/9/2025)."
   },
   "testFormat": {
    "adult": {
@@ -28,10 +28,10 @@
    "WOW": "WOW Law Group: 150 câu + 14 đề (5/2026)",
    "DUS": "dmvcalifornia.us: đề tiếng Việt số 1",
    "WG": "Wayground: “CA DMV practice questions” (tiếng Anh)",
-   "HB": "Chỉ từ sổ tay"
+   "HB": "Chỉ từ sổ tay lái xe"
   },
   "built": "2026-12-16",
-  "pageNote": "Số trang là trang in trong sổ tay tiếng Việt (© 2025), đọc bằng công cụ trích văn bản; có thể lệch ±1 trang.",
+  "pageNote": "Số trang là trang in trong sổ tay lái xe tiếng Việt (© 2025), đọc bằng công cụ trích văn bản; có thể lệch ±1 trang.",
   "sourceUrls": {
    "DMV1": "https://www.dmv.ca.gov/portal/?p=195306",
    "DMV2": "https://www.dmv.ca.gov/portal/educational-materials/sample-driver-license-dl-knowledge-tests",
@@ -42,7 +42,7 @@
    "WG": "https://www.wayground.com/admin/quiz/65e8c75731910df50e3d9bdb/ca-dmv-practice-questions",
    "HB": "https://dmv.ca.gov/portal/file/california-driver-handbook-vietnamese-pdf"
   },
-  "imageNote": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay.",
+  "imageNote": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
   "numbering": {
    "lastNo": 185,
    "retiredNos": [],
@@ -1508,7 +1508,7 @@
    "id": "q-40b96c",
    "no": 58,
    "topic": "Tốc độ",
-   "q": "Theo sổ tay, đường hẻm là đường rộng dưới bao nhiêu?",
+   "q": "Theo sổ tay lái xe, đường hẻm là đường rộng dưới bao nhiêu?",
    "options": [
     "25 feet",
     "15 feet",
@@ -2782,7 +2782,7 @@
     "Để hai bánh trước thẳng, song song với lề đường để dễ lái ra khỏi chỗ đỗ"
    ],
    "answer": 0,
-   "explain": "Kéo phanh tay, rồi để xe ở số P (Parking - chế độ đậu xe) nếu là xe số tự động, hoặc để xe vào số nếu là xe số sàn. Sổ tay không ghi phải để số nào, chỉ cần không để số N.",
+   "explain": "Kéo phanh tay, rồi để xe ở số P (Parking - chế độ đậu xe) nếu là xe số tự động, hoặc để xe vào số nếu là xe số sàn. Sổ tay lái xe không ghi phải để số nào, chỉ cần không để số N.",
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trên dốc",
@@ -3979,7 +3979,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Nguyên nhân va chạm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "DMV2"
@@ -4100,7 +4100,7 @@
     "part": "Phần 11 – Đăng ký xe",
     "section": "Đăng ký xe",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 79; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 79; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "DMV1",
@@ -4225,7 +4225,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Giới hạn nồng độ cồn",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "QZ",
@@ -4251,7 +4251,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Giới hạn nồng độ cồn",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4276,7 +4276,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Giới hạn nồng độ cồn",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4301,7 +4301,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Luật đồng ý ngầm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "D5S",
@@ -4328,7 +4328,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Luật đồng ý ngầm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4353,7 +4353,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Bình chứa đã mở",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "DMV4",
@@ -4379,7 +4379,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Người lái dưới 21 tuổi",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "HB"
@@ -4404,7 +4404,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Kết án DUI",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "QZ",
@@ -4430,7 +4430,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Đình chỉ hành chính",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4455,7 +4455,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Thuốc",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4480,7 +4480,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Cần sa",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4505,7 +4505,7 @@
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Kết án DUI",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "HB"
@@ -4530,7 +4530,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Yêu cầu bảo hiểm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4555,7 +4555,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Báo cáo va chạm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "DMV2",
@@ -4582,7 +4582,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Báo cáo va chạm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "HB"
@@ -4607,7 +4607,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Va chạm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "HB"
@@ -4632,7 +4632,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Va chạm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4657,7 +4657,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Lái xe không có bảo hiểm",
     "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
    },
    "sources": [
     "WOW"
@@ -4690,7 +4690,7 @@
    "status": "conflict",
    "source": "WOW",
    "claim": "Luật Move Over: giảm 20 dặm/giờ dưới tốc độ giới hạn",
-   "note": "Sổ tay California chỉ nói: tránh sang làn khác hoặc chạy chậm lại; không có con số 20 dặm/giờ (Phần 7, tr. 50)."
+   "note": "Sổ tay lái xe California chỉ nói: tránh sang làn khác hoặc chạy chậm lại; không có con số 20 dặm/giờ (Phần 7, tr. 50)."
   },
   {
    "status": "conflict",
@@ -4702,31 +4702,31 @@
    "status": "conflict",
    "source": "WOW",
    "claim": "Sương mù dày: dùng đèn sương mù hoặc đèn gần",
-   "note": "Sổ tay: bật đèn cốt; không bao giờ lái chỉ với đèn đỗ xe hoặc đèn sương mù (Phần 8, tr. 65)."
+   "note": "Sổ tay lái xe: bật đèn cốt; không bao giờ lái chỉ với đèn đỗ xe hoặc đèn sương mù (Phần 8, tr. 65)."
   },
   {
    "status": "conflict",
    "source": "WOW",
    "claim": "Cùng đến giao lộ hai xe cùng rẽ trái đối diện…; tốc độ bãi đậu 15 mph",
-   "note": "Không tìm thấy trong sổ tay hiện hành."
+   "note": "Không tìm thấy trong sổ tay lái xe hiện hành."
   },
   {
    "status": "not_in_handbook",
    "source": "WOW",
    "claim": "Traffic school dùng 1 lần trong 18 tháng; ticket ảnh hưởng bảo hiểm 3 năm",
-   "note": "Không có trong sổ tay; không đưa vào bộ đề."
+   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
   },
   {
    "status": "not_in_handbook",
    "source": "WOW",
    "claim": "Giấy phép tạm có hiệu lực 60 ngày; mức phạt DUI $390–$1.000; phạt đỗ chỗ khuyết tật $250–$1.000",
-   "note": "Không có trong sổ tay; không đưa vào bộ đề."
+   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
   },
   {
    "status": "not_in_handbook",
    "source": "WOW",
    "claim": "Áo phao trên phà, đổ xăng, nước ngập 6 inch/2 feet",
-   "note": "Không có trong sổ tay; không đưa vào bộ đề."
+   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
   }
  ]
 }

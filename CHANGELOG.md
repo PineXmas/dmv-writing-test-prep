@@ -4,6 +4,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 
 ## 1.8.2 — 2026-12-17
 - New random-tap stress test in the automatic checks: 220 random taps, typing and key presses per run, three fixed seeds, on phone and desktop, checking after every step that the page still works (no errors, one screen shown, the right tab lit, nothing wider than the screen, saved data readable).
+- The handbook is now named the way the DMV names it in Vietnamese: "Sổ tay hướng dẫn lái xe" where there's room (reference box: "Sổ tay hướng dẫn lái xe 2025 - Tài liệu chính thức", Nguồn heading, page description), "sổ tay lái xe" on short labels and buttons. A test stops a bare "sổ tay" from coming back.
 - Docs: the AI real-user review idea is written down in docs/AI-REVIEW.md. It never runs automatically, only when Pine asks.
 
 ## 1.8.1 — 2026-12-16

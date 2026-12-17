@@ -10,6 +10,7 @@ Checks that enforce a rule live in `tests/page.spec.mjs` (section "UI/UX standar
 - **Natural Vietnamese in the question bank too.** Questions, choices and explanations read the way a Vietnamese driver would say them, not translated word by word from English ("nhường xe ngược chiều đang tới gần", not "đang đến gần đủ để gây nguy hiểm"). Keep the handbook meaning exactly. Log every wording change for Pine (see docs/wording-review-1.6.0.md).
 - **The right answer must not stand out.** The three choices are alike in length and style; a wrong choice is a believable mistake, not a joke. Check: the bank check fails if the right answer is more than 1.6× (and 15+ letters) longer than every wrong one.
 - **No marketing words** in labels ("như thật", "tuyệt vời"). The button says what it is: "Thi thử".
+- **Naming the handbook (Pine, Dec 17 2026).** The DMV's own Vietnamese name is "Sổ tay hướng dẫn lái xe": use it wherever there's room (headings, reference box, page title and description, README). Where space is tight (buttons, chips, short labels) use "sổ tay lái xe". Never a bare "sổ tay". Checked by a test.
 
 ## Layout (mobile first, ~390 px wide)
 - **No cramped tables on phones.** Long text never sits in a narrow table column. Use card rows: number + full text on top, small stats line below. Check: list text keeps at least 55% of the screen width.

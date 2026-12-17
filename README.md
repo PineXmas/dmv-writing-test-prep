@@ -1,6 +1,6 @@
 # Luyện thi viết DMV California (tiếng Việt)
 
-Trang luyện thi viết (thi lý thuyết) bằng lái xe hạng C của DMV California, hoàn toàn bằng tiếng Việt và miễn phí. Mọi câu hỏi đều được đối chiếu với Sổ tay Lái xe chính thức của DMV, có thi thử 36 câu như đề thật và giải thích cho từng câu. Không cần đăng ký, mở là làm được ngay trên điện thoại hoặc máy tính.
+Trang luyện thi viết (thi lý thuyết) bằng lái xe hạng C của DMV California, hoàn toàn bằng tiếng Việt và miễn phí. Mọi câu hỏi đều được đối chiếu với Sổ tay hướng dẫn lái xe chính thức của DMV, có thi thử 36 câu như đề thật và giải thích cho từng câu. Không cần đăng ký, mở là làm được ngay trên điện thoại hoặc máy tính.
 
 ### [Vào trang luyện thi ngay](https://pinexmas.github.io/dmv-writing-test-prep/)
 

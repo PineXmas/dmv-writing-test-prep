@@ -107,3 +107,4 @@ log bugs above, fix in `src/`, add a test in `tests/page.spec.mjs`, bump the ver
 - The page's own random shuffle is seeded too during this test, so the same taps always meet the same questions.
 - It skips links that open another site, and only taps inside a dialog while one is open (as a person would).
 - AI real-user review written up in docs/AI-REVIEW.md, never automatic (Pine's rule).
+- Handbook naming (Pine's call): long form "Sổ tay hướng dẫn lái xe" in headings, the reference box, title/description and README; short "sổ tay lái xe" on buttons, legend and short notes, including 32 notes in the bank. My picks of long vs short per spot: Nguồn heading long, PDF button and English-online link short, legend short.
