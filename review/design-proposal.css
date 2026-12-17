@@ -76,3 +76,10 @@ details.opts .row:first-of-type{margin-top:12px}
 /* Bottom tabs: a green bar marks where you are. */
 nav.tabs button{position:relative;font-size:.74rem}
 nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
+
+/* Round 3: Dưới 18 tuổi as a quiet second line of Thi thử. Tùy chỉnh đề groups. */
+.choice + .choice.sub{border-top:1px dashed var(--line)}
+.choice.sub{min-height:48px}
+.choice.sub span{padding-left:30px;color:var(--mute)}
+.olab{font:700 .95rem var(--cond)}
+.ogrp + .ogrp{border-top:1px solid var(--line);padding-top:14px}

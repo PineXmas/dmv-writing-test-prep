@@ -15,10 +15,13 @@ test('mockup', async ({ page }) => {
   const shot = name => page.screenshot({ path: `review/out/mockup-${name}.png` });
   await shot('1-home');
   await page.locator('details.opts summary').click();
-  await page.locator('#topic').selectOption({ index: 3 });
-  await page.locator('#n').fill('30');
+  await page.locator('#o-topics button').nth(3).click();
+  await page.locator('#o-topics button').nth(5).click();
+  await page.locator('#o-nseg [data-n="36"]').click();
   await page.locator('label:has(#common)').click();
   await shot('2-home-custom');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await shot('2b-home-custom-bottom');
   await page.locator('details.opts summary').click();
   await page.locator('#go-rand').click();
   await shot('3-test');
@@ -32,7 +35,6 @@ test('mockup', async ({ page }) => {
   await page.evaluate(() => { const h = [...document.querySelectorAll('#b-list .tsep')][1]; window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 220); });
   await shot('6-questions-list-topic-break');
   await page.locator('#v-group').click();
-  await page.locator('#b-list .tgt').first().click();
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot('7-questions-grouped');
 });

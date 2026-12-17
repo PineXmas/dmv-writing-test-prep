@@ -266,7 +266,7 @@ test('custom test: topic and count update the start button', async ({ page }) =>
   await page.locator('details.opts summary').click();
   const topic = BANK.questions[0].topic;
   const inTopic = BANK.questions.filter(q => q.topic === topic).length;
-  await page.locator('#topic').selectOption(topic);
+  await page.locator(`#o-topics button[data-t="${topic}"]`).click();
   await page.locator('#n').fill('100');
   await expect(page.locator('#rand-title')).toHaveText(`Làm ${Math.min(100, inTopic)} câu về ${topic}`);
   await page.locator('#go-rand').click();
@@ -494,7 +494,7 @@ test('bank: question text stands apart from the choices, and each topic is a hea
 });
 
 // Pine (Dec 16): topics in Câu hỏi open and close. Closed at first, one tap on the heading, state kept, search opens matches.
-test('bank topics start closed, open with one tap on the heading, and remember it', async ({ page }) => {
+test('bank topics start closed, open with one tap on the heading, and start closed again next visit', async ({ page }) => {
   await tab(page, 'bank').click();
   await page.locator('#v-group').click(); // these checks are about the grouped view
   const topics = [...new Set(BANK.questions.map(q => q.topic))];
@@ -509,9 +509,8 @@ test('bank topics start closed, open with one tap on the heading, and remember i
   await expect(h1).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(BANK.questions.filter(q => q.topic === topics[1]).length);
   await page.reload(); await tab(page, 'bank').click();
-  await expect(page.locator('#b-list .tgt').nth(1)).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#b-list .tgt').nth(0)).toHaveAttribute('aria-expanded', 'false');
-  await page.locator('#b-list .tgt').nth(1).click();
+  await expect(page.locator('#v-group')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#b-list .tgt').nth(1)).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
   // a search opens the topics that have matches, without changing what is saved
   await page.locator('#b-q').fill('bùng binh');
@@ -585,7 +584,7 @@ test('start button and Tùy chỉnh đề line say what the test will be', async
   await expect(page.locator('#opts-sum')).toHaveText('');
   await page.locator('details.opts summary').click();
   await page.locator('label:has(#common)').click();
-  await page.locator('label:has(#instant)').click();
+  await page.locator('#o-inst-n').click();
   await expect(page.locator('#rand-title')).toHaveText('Làm 20 câu thường gặp ngẫu nhiên');
   await expect(page.locator('#rand-sub')).toHaveText('Không hiện đáp án, chấm điểm khi làm xong');
   await expect(page.locator('#opts-sum')).toHaveText('câu thường gặp, chấm cuối bài');
@@ -626,9 +625,70 @@ test('Câu hỏi "Danh sách" is the default view and shows every question with 
   await expect(page.locator('#b-list .tgrp')).toHaveCount(nT);
 });
 
-test('topic picker in Tùy chỉnh đề has its own visible label', async ({ page }) => {
+test('Tùy chỉnh đề: default is 20 random from all topics; topics, count and answer timing work together', async ({ page }) => {
+  const hot = BANK.questions.filter(q => q.sourceCount >= 2);
+  const T = [...new Set(BANK.questions.map(q => q.topic))];
   await page.locator('details.opts summary').click();
-  await expect(page.locator('label.field:has(#topic)')).toContainText('Chủ đề');
+  for (const id of ['o-tlab', 'o-nlab', 'o-ilab']) await expect(page.locator('#' + id)).toBeVisible();
+  await expect(page.locator('#o-topics button[data-t=""]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#o-topics button')).toHaveCount(T.length + 1);
+  await expect(page.locator('#o-nseg [data-n="20"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${BANK.questions.length} câu khớp.`);
+  await expect(page.locator('#o-reset')).toBeHidden();
+  // two topics
+  await page.locator(`#o-topics button[data-t="${T[0]}"]`).click();
+  await page.locator(`#o-topics button[data-t="${T[1]}"]`).click();
+  await expect(page.locator('#o-topics button[data-t=""]')).toHaveAttribute('aria-pressed', 'false');
+  const Y = BANK.questions.filter(q => q.topic === T[0] || q.topic === T[1]).length;
+  await expect(page.locator('#rand-title')).toHaveText(`Làm 20 câu về 2 chủ đề`);
+  await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${Y} câu khớp.`);
+  // asking for more than there are takes them all and says so
+  await page.locator('#n').fill('150');
+  await expect(page.locator('#o-count')).toHaveText(`Chỉ có ${Y} câu khớp, nên đề sẽ có cả ${Y} câu.`);
+  await expect(page.locator('#rand-title')).toHaveText(`Làm ${Y} câu về 2 chủ đề`);
+  // "Tất cả"
+  await page.locator('#o-nseg [data-n="all"]').click();
+  await expect(page.locator('#rand-title')).toHaveText(`Làm tất cả ${Y} câu về 2 chủ đề`);
+  await page.locator('#o-inst-n').click();
+  await expect(page.locator('#opts-sum')).toHaveText('tất cả câu, 2 chủ đề, chấm cuối bài');
+  await page.locator('#go-rand').click();
+  await expect(page.locator('#qpos')).toHaveText(`1/${Y}`);
+  await expect(page.locator('#qfb')).toBeEmpty();
+  await page.locator('#q-quit').click(); if (await page.locator('#quit-ask[open]').count()) await page.locator('#quit-yes').click();
+  await tab(page, 'home').click();
+  // back to defaults in one tap
+  await page.locator('#o-reset').click();
+  await expect(page.locator('#rand-title')).toHaveText('Làm 20 câu ngẫu nhiên');
+  await expect(page.locator('#opts-sum')).toHaveText('');
+  await expect(page.locator('#o-reset')).toBeHidden();
+  // nothing matches: say so and disable start
+  await page.locator(`#o-topics button[data-t="${T[0]}"]`).click();
+  await page.locator('label:has(#common)').click();
+  if (!hot.some(q => q.topic === T[0])) { await expect(page.locator('#go-rand')).toBeDisabled(); }
+});
+
+test('Dưới 18 tuổi sits in the Thi thử group', async ({ page }) => {
+  const [a, m] = await Promise.all([page.locator('#go-adult').boundingBox(), page.locator('#go-minor').boundingBox()]);
+  expect(m.y).toBeGreaterThanOrEqual(a.y + a.height - 1);
+  expect(m.y).toBeLessThanOrEqual(a.y + a.height + 2);
+  await expect(page.locator('details.opts #go-minor')).toHaveCount(0);
+});
+
+test('test screen: progress dots are centered, with room around the question', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  const [d, first, last, c, s, o] = await Promise.all(['#qdots', '#qdots i:first-child', '#qdots i:last-child', '#qchips', '.sign', '#qopts'].map(x => page.locator(x).boundingBox()));
+  expect(Math.abs((first.x - d.x) - (d.x + d.width - (last.x + last.width)))).toBeLessThanOrEqual(2);
+  expect(c.y - (d.y + d.height)).toBeGreaterThanOrEqual(12);
+  expect(o.y - (s.y + s.height)).toBeGreaterThanOrEqual(14);
+});
+
+test('Câu hỏi tools: search with icon, then mode switch and Lọc on one line', async ({ page }) => {
+  await tab(page, 'bank').click();
+  await expect(page.locator('.sbox svg')).toHaveCount(1);
+  const [m, f] = await Promise.all([page.locator('.btools .seg').boundingBox(), page.locator('#b-ftoggle').boundingBox()]);
+  expect(Math.abs(m.y - f.y)).toBeLessThanOrEqual(2);
+  expect(Math.abs(m.height - f.height)).toBeLessThanOrEqual(2);
+  await expect(page.locator('#m-learn')).toHaveText('Xem đáp án');
 });
 
 test('tags sit on the right, in a test and in an opened question', async ({ page }) => {

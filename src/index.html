@@ -80,7 +80,7 @@ select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;bo
 /* quiz */
 .qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .qtop .lbl{font:700 .95rem var(--cond)}
-.dots{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:2px 0 16px}
 .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .dots i.cur{outline:2px solid var(--ink);outline-offset:1px}
 .dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.done{background:var(--mute)}
@@ -144,10 +144,27 @@ a{color:var(--sign)}
 .start .go .ico{width:22px;height:22px;margin-left:3px}
 details.opts summary .olbl{color:var(--ink);font-weight:600;white-space:nowrap}
 details.opts summary .osum{margin-left:auto;flex:1 1 auto;min-width:0;padding-left:8px;color:var(--mute);font-size:.84rem;text-align:right}
-.qchips{margin:0 2px 8px}
+.qchips{margin:0 2px 10px}
+#v-quiz .sign{margin-bottom:16px}
+#v-quiz .options{margin-top:18px}
 .bview{justify-content:space-between;align-items:center;margin:14px 2px 0}
 .seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
 .seg.sm .ico{width:18px;height:18px}
+.ogrp{margin:14px 0 0}
+.olab{margin:0 0 8px;font-weight:600;font-size:.92rem}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchips button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+.tchips button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff;font-weight:600}
+.ocount{margin:8px 0 0;color:var(--mute)}
+#o-reset{margin-top:10px;text-decoration:underline}
+.choice.sub{min-height:48px;padding-top:10px;padding-bottom:10px}
+.choice.sub span{font-size:.88rem}
+.sbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;min-height:46px}
+.sbox .ico{width:18px;height:18px;color:var(--mute);flex:none}
+.sbox input{border:0;outline:0;background:none;flex:1;min-width:0;min-height:44px;padding:0;font:inherit}
+.sbox:focus-within{border-color:var(--sign);box-shadow:0 0 0 2px color-mix(in srgb,var(--sign) 30%,transparent)}
+.btools{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+.seg.grow{flex:1;display:flex}.seg.grow button{flex:1}
 .tsep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 8px;padding-bottom:6px;border-bottom:2px solid var(--sign);font-size:1.02rem;color:var(--sign)}
 .tsep:first-child{margin-top:8px}
 .tsep .mute{font-size:.82rem;font-weight:400}
@@ -207,6 +224,7 @@ td.n{text-align:right;white-space:nowrap}
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
 <symbol id="i-group" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
@@ -226,15 +244,17 @@ td.n{text-align:right;white-space:nowrap}
 <div id="resume" class="hide" style="margin-bottom:12px"></div>
 <button class="start" id="go-rand"><div><b id="rand-title">Làm 20 câu ngẫu nhiên</b><span id="rand-sub">Hiện đáp án và giải thích sau mỗi câu</span></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
 <details class="opts"><summary><svg class="ico chev" style="width:16px;height:16px"><use href="#i-chev"/></svg><span class="olbl">Tùy chỉnh đề</span><span class="osum" id="opts-sum"></span></summary>
-<div class="row"><label class="field">Số câu <input id="n" type="number" min="5" max="185" value="20" style="width:84px"></label>
-<label class="field">Chủ đề <select id="topic"><option value="">Mọi chủ đề</option></select></label></div>
-<label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label>
-<label class="field"><input type="checkbox" id="instant" checked> Hiện đáp án ngay sau mỗi câu</label>
-<p class="mute small" style="margin:6px 0 0">Dưới 18 tuổi? <button class="btn quiet" id="go-minor" style="padding:0 4px;min-height:36px;text-decoration:underline">Thi thử 46 câu, cần đúng 38</button></p>
+<div class="ogrp"><p class="olab" id="o-tlab">Chủ đề</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div>
+<label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label></div>
+<div class="ogrp"><p class="olab" id="o-nlab">Số câu</p><div class="row"><div class="seg sm" id="o-nseg" role="group" aria-labelledby="o-nlab"><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="true">20</button><button type="button" data-n="36" aria-pressed="false">36</button><button type="button" data-n="all" aria-pressed="false">Tất cả</button></div><input id="n" type="number" min="1" max="185" value="20" inputmode="numeric" aria-label="Số câu khác" style="width:76px"></div>
+<p class="small ocount" id="o-count" aria-live="polite"></p></div>
+<div class="ogrp"><p class="olab" id="o-ilab">Hiện đáp án</p><div class="seg sm" role="group" aria-labelledby="o-ilab"><button type="button" id="o-inst-y" aria-pressed="true">Sau mỗi câu</button><button type="button" id="o-inst-n" aria-pressed="false">Khi làm xong</button></div></div>
+<button type="button" class="btn quiet hide" id="o-reset">Về mặc định</button>
 </details>
 </div>
 <div class="split">
 <button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử</b><span>36 câu, cần đúng 30. Chấm điểm khi nộp bài.</span></button>
+<button class="choice sub" id="go-minor"><span>Dưới 18 tuổi: thi thử 46 câu, cần đúng 38</span></button>
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>Ôn câu yếu</b><span id="weak-sub">Ưu tiên câu bạn hay sai và câu chưa làm.</span></button>
 </div>
 <div class="panel" id="home-sum" style="margin-top:12px"></div>
@@ -261,11 +281,9 @@ td.n{text-align:right;white-space:nowrap}
 
 <section id="v-bank" class="hide">
 <div class="panel">
-<div class="row" style="justify-content:space-between">
-<div class="seg" role="group" aria-label="Chế độ"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Học (hiện đáp án)</button></div>
-</div>
-<div class="row" style="margin-top:10px">
-<input type="search" id="b-q" placeholder="Tìm chữ hoặc số câu (vd. 59)" aria-label="Tìm câu hỏi" style="flex:1 1 200px">
+<label class="sbox"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="b-q" placeholder="Tìm chữ hoặc số câu (vd. 59)" aria-label="Tìm câu hỏi"></label>
+<div class="btools">
+<div class="seg grow" role="group" aria-label="Chế độ"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Xem đáp án</button></div>
 <button class="btn" id="b-ftoggle" aria-expanded="false"><svg class="ico"><use href="#i-filter"/></svg>Lọc<span id="b-fn"></span></button>
 </div>
 <button class="btn hide" id="b-reset" type="button" style="margin-top:10px">Hiện toàn bộ câu hỏi</button>
@@ -442,7 +460,7 @@ $('a-hb').textContent = `Sổ tay hướng dẫn lái xe California bản tiến
 $('hb-link').href = M.handbook.url; $('hb-en').href = M.handbook.englishOnline;
 $('a-fmt').textContent = `DMV ghi điểm đạt là 80%. Từ 18 tuổi: ${F.adult.questions} câu, cần đúng ${F.adult.passCorrect}. Dưới 18 tuổi: ${F.minor.questions} câu, cần đúng ${F.minor.passCorrect}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.`;
 const topics = [...new Set([...Q].sort((a, b) => a.no - b.no).map(q => q.topic))]; // handbook order, same as the numbers
-for (const sel of [$('topic'), $('b-topic')]) for (const t of topics) { const o = el('option', null, t); o.value = t; sel.append(o); }
+for (const t of topics) { const o = el('option', null, t); o.value = t; $('b-topic').append(o); const c = el('button', null, t); c.type = 'button'; c.dataset.t = t; c.setAttribute('aria-pressed', 'false'); $('o-topics').append(c); }
 $('a-count').textContent = `${Q.length} câu, ${topics.length} chủ đề. ${Q.filter(q => q.sourceCount >= 2).length} câu thường gặp (có ở 2 nguồn trở lên), ${Q.filter(q => q.official).length} câu có trong đề mẫu DMV, ${Q.filter(q => q.img).length} câu có hình.`;
 const srcLink = (k, full) => { const name = full ? (SRC[k] || k) : k; if (URL_[k]) { const a = el('a', null, name); a.href = URL_[k]; a.target = '_blank'; a.rel = 'noopener'; return a; } return el('span', null, name); };
 for (const k of Object.keys(SRC)) { const p = el('p', 'small'); const n = Q.filter(q => q.sources.includes(k)).length; p.append(srcLink(k, true), el('span', 'mute', `  ${n} câu` + (URL_[k] ? '' : ' (không có đường dẫn cố định)'))); $('a-src').append(p); }
@@ -546,26 +564,47 @@ const goWrong = () => { const w = quiz.lastWrong; const f = () => start(shuffle(
 $('r-wrong').onclick = goWrong;
 $('r-again').onclick = () => (quiz && quiz.again ? quiz.again() : show('home'));
 
-const pool = () => Q.filter(q => (!$('topic').value || q.topic === $('topic').value) && (!$('common').checked || q.sourceCount >= 2));
+// Tùy chỉnh đề state. Default (Pine): 20 random questions from every topic, answers after each question.
+const opt = { topics: new Set(), all: false, instant: true };
+const pool = () => Q.filter(q => (!opt.topics.size || opt.topics.has(q.topic)) && (!$('common').checked || q.sourceCount >= 2));
 $('n').max = Q.length;
-const num = () => Math.max(1, Math.min(parseInt($('n').value, 10) || 20, Q.length));
-const goRand = () => { start(shuffle(pool()).slice(0, num()), { instant: $('instant').checked, label: 'Đề ngẫu nhiên', kind: 'rand', again: goRand }); };
+const want = () => Math.max(1, Math.min(parseInt($('n').value, 10) || 20, Q.length));
+const num = () => opt.all ? pool().length : Math.min(want(), pool().length);
+const goRand = () => { start(shuffle(pool()).slice(0, num()), { instant: opt.instant, label: 'Đề ngẫu nhiên', kind: 'rand', again: goRand }); };
 const goWeak = () => { const p = pool(); start(wsample(p, Math.min(num(), p.length)), { instant: true, label: 'Ôn câu yếu', kind: 'weak', again: goWeak }); };
 const goReal = (n, pass, label, kind) => { const f = () => start(shuffle(Q).slice(0, n), { instant: false, pass, label, kind, again: f }); return f; };
 $('go-rand').onclick = goRand; $('go-weak').onclick = goWeak;
 const AGAIN = { rand: goRand, weak: goWeak, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
 $('go-adult').onclick = AGAIN.adult;
 $('go-minor').onclick = AGAIN.minor;
-// The main button says what it will start: count, "thường gặp", topic, and whether answers show after each question.
+// The main button says what it will start; the line under "Số câu" says how many match and what the test will take.
 const syncRandTitle = () => {
-  const n = Math.min(num(), pool().length), tp = $('topic').value, hot = $('common').checked, inst = $('instant').checked;
-  $('rand-title').textContent = n ? `Làm ${n} câu${hot ? ' thường gặp' : ''}${tp ? ` về ${tp}` : ' ngẫu nhiên'}` : 'Không có câu nào khớp';
-  $('rand-sub').textContent = inst ? 'Hiện đáp án và giải thích sau mỗi câu' : 'Không hiện đáp án, chấm điểm khi làm xong';
-  const changed = [num() !== 20 && `${num()} câu`, tp, hot && 'câu thường gặp', !inst && 'chấm cuối bài'].filter(Boolean);
-  $('opts-sum').textContent = changed.length ? changed.join(', ') : '';
-  $('go-rand').disabled = !n;
+  const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
+  const tp = T.length === 1 ? ` về ${T[0]}` : T.length > 1 ? ` về ${T.length} chủ đề` : '';
+  $('rand-title').textContent = !Y ? 'Không có câu nào khớp' : opt.all ? `Làm tất cả ${Y} câu${hot ? ' thường gặp' : ''}${tp}` : `Làm ${n} câu${hot ? ' thường gặp' : ''}${tp || ' ngẫu nhiên'}`;
+  $('rand-sub').textContent = opt.instant ? 'Hiện đáp án và giải thích sau mỗi câu' : 'Không hiện đáp án, chấm điểm khi làm xong';
+  $('o-count').textContent = !Y ? 'Không có câu nào khớp. Chọn thêm chủ đề hoặc bỏ "Chỉ câu thường gặp".'
+    : opt.all ? `Đề có cả ${Y} câu khớp, xếp ngẫu nhiên.`
+    : want() > Y ? `Chỉ có ${Y} câu khớp, nên đề sẽ có cả ${Y} câu.` : `Lấy ngẫu nhiên ${n} trong ${Y} câu khớp.`;
+  const changed = [(opt.all || want() !== 20) && (opt.all ? 'tất cả câu' : `${want()} câu`), T.length === 1 ? T[0] : T.length > 1 && `${T.length} chủ đề`, hot && 'câu thường gặp', !opt.instant && 'chấm cuối bài'].filter(Boolean);
+  $('opts-sum').textContent = changed.join(', ');
+  $('o-reset').classList.toggle('hide', !changed.length);
+  $('go-rand').disabled = !Y;
 };
-['n', 'topic', 'common', 'instant'].forEach(id => $(id).addEventListener('input', syncRandTitle));
+const pressOnly = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+$('o-topics').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t;
+  if (!t) opt.topics.clear(); else if (opt.topics.has(t)) opt.topics.delete(t); else opt.topics.add(t);
+  $('o-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t ? opt.topics.has(x.dataset.t) : !opt.topics.size)));
+  syncRandTitle();
+});
+$('o-nseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; opt.all = b.dataset.n === 'all'; if (!opt.all) $('n').value = b.dataset.n; pressOnly($('o-nseg'), b); syncRandTitle(); });
+$('n').addEventListener('input', () => { opt.all = false; const v = String(want()); $('o-nseg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.n === v))); syncRandTitle(); });
+const setInstant = on => { opt.instant = on; $('o-inst-y').setAttribute('aria-pressed', String(on)); $('o-inst-n').setAttribute('aria-pressed', String(!on)); syncRandTitle(); };
+$('o-inst-y').onclick = () => setInstant(true); $('o-inst-n').onclick = () => setInstant(false);
+$('o-reset').onclick = () => { opt.topics.clear(); opt.all = false; $('n').value = '20'; $('common').checked = false; $('o-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(!x.dataset.t))); pressOnly($('o-nseg'), $('o-nseg').querySelector('[data-n="20"]')); setInstant(true); };
+$('common').addEventListener('input', syncRandTitle);
+
 
 /* ---------- home summary ---------- */
 const summary = () => { const seen = Q.filter(q => st(q.id).s), tot = seen.reduce((a, q) => a + st(q.id).s, 0), w = seen.reduce((a, q) => a + st(q.id).w, 0); return { seen: seen.length, tot, w, mastered: Q.filter(q => st(q.id).k >= 2).length, weak: Q.filter(q => isWeak(q.id)).length }; };
@@ -583,7 +622,7 @@ const renderHome = () => {
 
 /* ---------- question bank ---------- */
 const BVIEW = 'vndmv.bankView.v1'; let flat = true; try { flat = JSON.parse(localStorage.getItem(BVIEW) || '"flat"') !== 'group'; } catch (e) {}
-const setView = f => { flat = f; $('v-group').setAttribute('aria-pressed', String(!f)); $('v-flat').setAttribute('aria-pressed', String(f)); try { localStorage.setItem(BVIEW, JSON.stringify(f ? 'flat' : 'group')); } catch (e) {} renderBank(); };
+const setView = f => { flat = f; openTopics = new Set(); $('v-group').setAttribute('aria-pressed', String(!f)); $('v-flat').setAttribute('aria-pressed', String(f)); try { localStorage.setItem(BVIEW, JSON.stringify(f ? 'flat' : 'group')); } catch (e) {} renderBank(); };
 $('v-group').setAttribute('aria-pressed', String(!flat)); $('v-flat').setAttribute('aria-pressed', String(flat));
 $('v-group').onclick = () => setView(false); $('v-flat').onclick = () => setView(true);
 let learn = false; const filt = { img: false, hot: false, weak: false, dmv: false, scene: false };
@@ -601,8 +640,9 @@ const bankBody = (q, body) => {
   const x = st(q.id); if (x.s) body.append(el('p', 'mute small', `Bạn đã làm ${x.s} lần, sai ${x.w} lần.`));
 };
 const BOPEN = 'vndmv.bank.open.v1';
-let openTopics; try { openTopics = new Set(JSON.parse(localStorage.getItem(BOPEN) || '[]')); } catch (e) { openTopics = new Set(); }
-const saveOpen = () => { try { localStorage.setItem(BOPEN, JSON.stringify([...openTopics])); } catch (e) {} };
+// Theo chủ đề: every topic starts closed (Pine); what you open stays open only while you are on the page.
+let openTopics = new Set(); try { localStorage.removeItem(BOPEN); } catch (e) {}
+const saveOpen = () => {};
 const renderBank = () => {
   const term = $('b-q').value.trim().toLowerCase(), tp = $('b-topic').value, so = $('b-sort').value;
   const idm = term.match(/^#?(\d{1,3})$/), byNum = idm ? +idm[1] : null;
