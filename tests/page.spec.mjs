@@ -668,9 +668,10 @@ test('Tùy chỉnh đề: default is 20 random from all topics; topics, count an
 });
 
 test('Dưới 18 tuổi sits in the Thi thử group', async ({ page }) => {
-  const [a, m] = await Promise.all([page.locator('#go-adult').boundingBox(), page.locator('#go-minor').boundingBox()]);
-  expect(m.y).toBeGreaterThanOrEqual(a.y + a.height - 1);
-  expect(m.y).toBeLessThanOrEqual(a.y + a.height + 2);
+  // right after Thi thử, in the same group, and visible without opening anything
+  expect(await page.locator('#go-adult').evaluate(a => a.nextElementSibling && a.nextElementSibling.id)).toBe('go-minor');
+  await expect(page.locator('#go-minor')).toBeVisible();
+  await expect(page.locator('#go-minor')).toHaveText('Dưới 18 tuổi: thi thử 46 câu, cần đúng 38');
   await expect(page.locator('details.opts #go-minor')).toHaveCount(0);
 });
 
