@@ -16,6 +16,7 @@ test('mockup', async ({ page }) => {
   await shot('1-home');
   await page.locator('details.opts summary').click();
   await page.locator('#topic').selectOption({ index: 3 });
+  await page.locator('#n').fill('30');
   await page.locator('label:has(#common)').click();
   await shot('2-home-custom');
   await page.locator('details.opts summary').click();
@@ -26,12 +27,12 @@ test('mockup', async ({ page }) => {
   await shot('4-test-answered');
   await page.locator('#q-quit').click(); await page.locator('#quit-ask .primary').click();
   await page.locator('nav.tabs button[data-v="bank"]').click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot('5-questions-list');
+  await page.evaluate(() => { const h = [...document.querySelectorAll('#b-list .tsep')][1]; window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 220); });
+  await shot('6-questions-list-topic-break');
+  await page.locator('#v-group').click();
   await page.locator('#b-list .tgt').first().click();
   await page.evaluate(() => window.scrollTo(0, 0));
-  await shot('5-questions-grouped');
-  await page.locator('#v-flat').click();
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await shot('6-questions-list');
-  await page.evaluate(() => { const h = [...document.querySelectorAll('#b-list .tsep')][1]; window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 220); });
-  await shot('7-questions-list-topic-break');
+  await shot('7-questions-grouped');
 });

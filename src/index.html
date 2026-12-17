@@ -87,7 +87,7 @@ select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;bo
 .sign{background:var(--sign);color:#fff;border-radius:14px;padding:6px}
 .sign>div{border:2px solid rgba(255,255,255,.92);border-radius:10px;padding:14px 16px}
 .sign .qtext{font:600 1.18rem/1.38 var(--cond);margin:0}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:8px}
 .chip{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.16);color:#fff}
 .chip.hot{background:var(--warn);color:#1a1a1a}
 .chip.l{background:var(--soft);color:var(--mute)}
@@ -146,7 +146,8 @@ details.opts summary .olbl{color:var(--ink);font-weight:600;white-space:nowrap}
 details.opts summary .osum{margin-left:auto;flex:1 1 auto;min-width:0;padding-left:8px;color:var(--mute);font-size:.84rem;text-align:right}
 .qchips{margin:0 2px 8px}
 .bview{justify-content:space-between;align-items:center;margin:14px 2px 0}
-.seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem}
+.seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
+.seg.sm .ico{width:18px;height:18px}
 .tsep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 8px;padding-bottom:6px;border-bottom:2px solid var(--sign);font-size:1.02rem;color:var(--sign)}
 .tsep:first-child{margin-top:8px}
 .tsep .mute{font-size:.82rem;font-weight:400}
@@ -206,6 +207,8 @@ td.n{text-align:right;white-space:nowrap}
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+<symbol id="i-group" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 </svg>
@@ -224,7 +227,7 @@ td.n{text-align:right;white-space:nowrap}
 <button class="start" id="go-rand"><div><b id="rand-title">Làm 20 câu ngẫu nhiên</b><span id="rand-sub">Hiện đáp án và giải thích sau mỗi câu</span></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
 <details class="opts"><summary><svg class="ico chev" style="width:16px;height:16px"><use href="#i-chev"/></svg><span class="olbl">Tùy chỉnh đề</span><span class="osum" id="opts-sum"></span></summary>
 <div class="row"><label class="field">Số câu <input id="n" type="number" min="5" max="185" value="20" style="width:84px"></label>
-<select id="topic" aria-label="Chủ đề"><option value="">Mọi chủ đề</option></select></div>
+<label class="field">Chủ đề <select id="topic"><option value="">Mọi chủ đề</option></select></label></div>
 <label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label>
 <label class="field"><input type="checkbox" id="instant" checked> Hiện đáp án ngay sau mỗi câu</label>
 <p class="mute small" style="margin:6px 0 0">Dưới 18 tuổi? <button class="btn quiet" id="go-minor" style="padding:0 4px;min-height:36px;text-decoration:underline">Thi thử 46 câu, cần đúng 38</button></p>
@@ -276,7 +279,7 @@ td.n{text-align:right;white-space:nowrap}
 <div class="legend" style="margin-top:10px"><span><svg class="ico" style="width:15px;height:15px"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico" style="width:15px;height:15px"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe</span></div>
 </div>
 </div>
-<div class="row bview"><span class="mute small" id="b-count"></span><div class="seg sm" role="group" aria-label="Cách xem"><button id="v-group" aria-pressed="true">Theo chủ đề</button><button id="v-flat" aria-pressed="false">Danh sách</button></div></div>
+<div class="row bview"><span class="mute small" id="b-count"></span><div class="seg sm" role="group" aria-label="Cách xem"><button id="v-flat" aria-pressed="true"><svg class="ico"><use href="#i-list"/></svg>Danh sách</button><button id="v-group" aria-pressed="false"><svg class="ico"><use href="#i-group"/></svg>Theo chủ đề</button></div></div>
 <div class="rlist" id="b-list"></div>
 </section>
 
@@ -579,7 +582,7 @@ const renderHome = () => {
 };
 
 /* ---------- question bank ---------- */
-const BVIEW = 'vndmv.bankView.v1'; let flat = false; try { flat = JSON.parse(localStorage.getItem(BVIEW) || '"group"') === 'flat'; } catch (e) {}
+const BVIEW = 'vndmv.bankView.v1'; let flat = true; try { flat = JSON.parse(localStorage.getItem(BVIEW) || '"flat"') !== 'group'; } catch (e) {}
 const setView = f => { flat = f; $('v-group').setAttribute('aria-pressed', String(!f)); $('v-flat').setAttribute('aria-pressed', String(f)); try { localStorage.setItem(BVIEW, JSON.stringify(f ? 'flat' : 'group')); } catch (e) {} renderBank(); };
 $('v-group').setAttribute('aria-pressed', String(!flat)); $('v-flat').setAttribute('aria-pressed', String(flat));
 $('v-group').onclick = () => setView(false); $('v-flat').onclick = () => setView(true);

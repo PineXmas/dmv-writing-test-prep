@@ -158,6 +158,7 @@ test('phone back button moves between tabs instead of leaving the page', async (
 
 test('question bank: self-check hides answers, learn mode shows them', async ({ page }) => {
   await tab(page, 'bank').click();
+  await page.locator('#v-group').click(); // these checks are about the grouped view
   await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
   await page.locator('#b-list .tgt').first().click();
   const first = page.locator('#b-list details').first();
@@ -326,6 +327,7 @@ test.describe('served over http like GitHub Pages', () => {
 /* ---- UI/UX standards (docs/UI-UX.md) turned into checks ---- */
 test('bank groups by topic, shows a fixed number per question, and the dot legend without opening filters', async ({ page }) => {
   await tab(page, 'bank').click();
+  await page.locator('#v-group').click(); // these checks are about the grouped view
   const topics = [...new Set(BANK.questions.map(q => q.topic))];
   await expect(page.locator('#b-list h3.tgh')).toHaveCount(topics.length);
   await expect(page.locator('#b-list h3.tgh').first()).toContainText(topics[0]);
@@ -381,6 +383,7 @@ test('long question text stays readable on every list (no word-per-line squeeze)
   await page.locator('#v-stats details summary').click();
   await check('#s-body .srow .qt');
   await tab(page, 'bank').click();
+  await page.locator('#v-group').click(); // these checks are about the grouped view
   await page.locator('#b-list .tgt').first().click();
   await check('#b-list .ritem > summary > div');
 });
@@ -425,6 +428,7 @@ test('text in drawn pictures stays inside the picture', async ({ page }) => {
 test('opened questions in the bank read as separate cards', async ({ page }) => {
   await page.goto(PAGE);
   await tab(page, 'bank').click();
+  await page.locator('#v-group').click(); // these checks are about the grouped view
   await page.locator('#b-list .tgt').first().click();
   const items = page.locator('#b-list details.ritem');
   await items.nth(0).locator('summary').click();
@@ -467,6 +471,7 @@ test('divided-highway school bus picture shows a named median and two lanes each
 // Pine (Dec 16): the question must read differently from its choices, and topics must look like headed groups.
 test('bank: question text stands apart from the choices, and each topic is a headed group', async ({ page }) => {
   await tab(page, 'bank').click();
+  await page.locator('#v-group').click(); // these checks are about the grouped view
   await page.locator('#b-list .tgt').first().click();
   const first = page.locator('#b-list details.ritem').first();
   await first.locator('summary').click();
@@ -491,6 +496,7 @@ test('bank: question text stands apart from the choices, and each topic is a hea
 // Pine (Dec 16): topics in Câu hỏi open and close. Closed at first, one tap on the heading, state kept, search opens matches.
 test('bank topics start closed, open with one tap on the heading, and remember it', async ({ page }) => {
   await tab(page, 'bank').click();
+  await page.locator('#v-group').click(); // these checks are about the grouped view
   const topics = [...new Set(BANK.questions.map(q => q.topic))];
   const heads = page.locator('#b-list .tgt');
   await expect(heads).toHaveCount(topics.length);
@@ -597,10 +603,15 @@ test('in a test the green box holds only the question; topic tags sit outside it
   expect(c.y + c.height).toBeLessThanOrEqual(s.y + 1);
 });
 
-test('Câu hỏi "Danh sách" view shows every question with plain topic dividers, and is remembered', async ({ page }) => {
+test('Câu hỏi "Danh sách" is the default view and shows every question with plain topic dividers, and is remembered', async ({ page }) => {
   await tab(page, 'bank').click();
-  await expect(page.locator('#v-group')).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('#v-flat').click();
+  // Danh sách is the default view (Pine's call), and each view button has an icon and a visible label.
+  await expect(page.locator('#v-flat')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#v-group')).toHaveAttribute('aria-pressed', 'false');
+  for (const [id, label] of [['v-flat', 'Danh sách'], ['v-group', 'Theo chủ đề']]) {
+    await expect(page.locator(`#${id} svg`)).toHaveCount(1);
+    await expect(page.locator(`#${id}`)).toHaveText(label);
+  }
   const nT = new Set(BANK.questions.map(q => q.topic)).size;
   await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
   await expect(page.locator('#b-list .tgrp')).toHaveCount(0);
@@ -613,4 +624,17 @@ test('Câu hỏi "Danh sách" view shows every question with plain topic divider
   await page.locator('#v-group').click();
   await expect(page.locator('#b-list .tsep')).toHaveCount(0);
   await expect(page.locator('#b-list .tgrp')).toHaveCount(nT);
+});
+
+test('topic picker in Tùy chỉnh đề has its own visible label', async ({ page }) => {
+  await page.locator('details.opts summary').click();
+  await expect(page.locator('label.field:has(#topic)')).toContainText('Chủ đề');
+});
+
+test('tags sit on the right, in a test and in an opened question', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  for (const sel of ['#qchips']) {
+    const [box, last] = await Promise.all([page.locator(sel).boundingBox(), page.locator(`${sel} .chip`).last().boundingBox()]);
+    expect(box.x + box.width - (last.x + last.width)).toBeLessThanOrEqual(2);
+  }
 });
