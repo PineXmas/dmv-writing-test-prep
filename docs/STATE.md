@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-17 (v1.8.3). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-17 (v1.8.4). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.8.3 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy; the old Claude page was deleted Dec 16).
+- **Live:** v1.8.4 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy; the old Claude page was deleted Dec 16).
 - **Bank:** 185 questions, 14 topics, numbers #1–185 in topic order, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
@@ -20,6 +20,7 @@ Last updated: 2026-12-17 (v1.8.3). Current facts only; history is in `CHANGELOG.
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
 - **GitHub About box** (Pine's step): GitHub refused the change from the work session. On the repo page, the gear next to About: paste the site link, add a one-line description and topics like dmv, california, vietnamese.
 - **More community question sets** (other Quizlet sets) not read yet: read them, or keep the bank as is?
+- 1.8.4: "Hiện toàn bộ câu hỏi" sits under the search row as a normal bordered button, shown only while something narrows the list; it also resets the sort to "Theo chủ đề". Why: easy to find, hidden when it would do nothing.
 - 1.8.2: handbook name, long form "Sổ tay hướng dẫn lái xe" in headings, reference box, page description, README; short "sổ tay lái xe" on buttons, the legend, short notes and 32 bank notes. Why: Pine's rule; the long/short pick per spot is mine.
 - 1.8.2: random-tap test runs 220 steps for each of 3 fixed seeds, phone and desktop. Why: about a minute of free CI time, and a failure replays exactly.
 - 1.8.1: page title "Luyện thi viết DMV California bằng tiếng Việt, đề thi thử miễn phí"; link-preview picture is the top of the home screen; one muted line at the bottom of home says what the page is. Why: basic SEO Pine asked for.

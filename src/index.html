@@ -254,6 +254,7 @@ td.n{text-align:right;white-space:nowrap}
 <input type="search" id="b-q" placeholder="Tìm chữ hoặc số câu (vd. 59)" aria-label="Tìm câu hỏi" style="flex:1 1 200px">
 <button class="btn" id="b-ftoggle" aria-expanded="false"><svg class="ico"><use href="#i-filter"/></svg>Lọc<span id="b-fn"></span></button>
 </div>
+<button class="btn hide" id="b-reset" type="button" style="margin-top:10px">Hiện toàn bộ câu hỏi</button>
 <div class="legend blegend" id="b-legend" aria-label="Ý nghĩa chấm màu"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div>
 <div id="b-filters" class="hide">
 <div class="row" style="margin-top:10px">
@@ -579,7 +580,7 @@ const renderBank = () => {
   const term = $('b-q').value.trim().toLowerCase(), tp = $('b-topic').value, so = $('b-sort').value;
   const idm = term.match(/^#?(\d{1,3})$/), byNum = idm ? +idm[1] : null;
   let L = Q.filter(q => (!tp || q.topic === tp) && (!term || (byNum != null ? q.no === byNum : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))) && (!filt.img || q.img) && (!filt.hot || q.sourceCount >= 2) && (!filt.weak || isWeak(q.id)) && (!filt.dmv || q.official) && (!filt.scene || q.imgKind === 'scene'));
-  const nf = Object.values(filt).filter(Boolean).length + ($('b-topic').value ? 1 : 0) + ($('b-sort').value !== 'id' ? 1 : 0); $('b-fn').textContent = nf ? ` (${nf})` : '';
+  const nf = Object.values(filt).filter(Boolean).length + ($('b-topic').value ? 1 : 0) + ($('b-sort').value !== 'id' ? 1 : 0); $('b-fn').textContent = nf ? ` (${nf})` : ''; $('b-reset').classList.toggle('hide', !(term || nf));
   if (so === 'id') { const ti = new Map(topics.map((t, i) => [t, i])); L.sort((a, b) => ti.get(a.topic) - ti.get(b.topic) || a.no - b.no); }
   if (so === 'hard') L.sort((a, b) => (rate(b.id) ?? -1) - (rate(a.id) ?? -1) || st(b.id).w - st(a.id).w);
   if (so === 'unseen') L.sort((a, b) => st(a.id).s - st(b.id).s);
@@ -606,6 +607,8 @@ const renderBank = () => {
   }
 };
 ['b-q', 'b-topic', 'b-sort'].forEach(id => $(id).addEventListener('input', renderBank));
+// One tap clears search, topic, sort and every filter chip (Pine's wording for the button).
+$('b-reset').onclick = () => { $('b-q').value = ''; $('b-topic').value = ''; $('b-sort').value = 'id'; Object.keys(filt).forEach(k => { filt[k] = false; }); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', 'false')); renderBank(); };
 
 /* ---------- stats ---------- */
 const renderStats = () => {

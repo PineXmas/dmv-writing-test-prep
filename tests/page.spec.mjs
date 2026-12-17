@@ -551,3 +551,24 @@ test('the handbook is always named "Sổ tay hướng dẫn lái xe" or, where s
   const bare = [...built.matchAll(/.{0,30}[Ss]ổ [Tt]ay(?! (hướng dẫn )?lái xe).{0,20}/g)].map(m => m[0]);
   expect(bare).toEqual([]);
 });
+
+test('"Hiện toàn bộ câu hỏi" shows only while the list is narrowed, and clears every filter', async ({ page }) => {
+  await tab(page, 'bank').click();
+  const reset = page.locator('#b-reset');
+  await expect(reset).toBeHidden();
+  await page.locator('#b-q').fill('đèn');
+  await expect(reset).toBeVisible();
+  await expect(reset).toHaveText('Hiện toàn bộ câu hỏi');
+  await page.locator('#b-ftoggle').click();
+  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-sort').selectOption('hard');
+  await reset.click();
+  await expect(reset).toBeHidden();
+  await expect(page.locator('#b-q')).toHaveValue('');
+  await expect(page.locator('#b-sort')).toHaveValue('id');
+  await expect(page.locator('[data-f="img"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
+  await page.locator('#b-topic').selectOption({ index: 1 });
+  await expect(reset).toBeVisible();
+  expect(await reset.evaluate(e => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+});

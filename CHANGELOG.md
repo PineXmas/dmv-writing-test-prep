@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.8.4 — 2026-12-17
+- Câu hỏi tab: a "Hiện toàn bộ câu hỏi" button (Pine's wording) appears while a search, topic, sort or filter is on; one tap clears them all.
+
 ## 1.8.3 — 2026-12-17
 - #95 (blocked view at an intersection) is now text only. Nothing shows the real DMV test using a picture for it: it isn't a DMV sample question, the handbook's "Các giao lộ bị khuất" part has no figure, and its only source is a community flashcard set. Pine's call.
 
