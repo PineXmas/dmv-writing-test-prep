@@ -140,6 +140,16 @@ a{color:var(--sign)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .seg button{border:0;background:none;min-height:44px;padding:0 14px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--sign);color:#fff;font-weight:600}
+.start .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--sign);align-self:center}
+.start .go .ico{width:22px;height:22px;margin-left:3px}
+details.opts summary .olbl{color:var(--ink);font-weight:600}
+details.opts summary .osum{margin-left:auto;color:var(--mute);font-size:.84rem;text-align:right}
+.qchips{margin:0 2px 8px}
+.bview{justify-content:space-between;align-items:center;margin:14px 2px 0}
+.seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem}
+.tsep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 8px;padding-bottom:6px;border-bottom:2px solid var(--sign);font-size:1.02rem;color:var(--sign)}
+.tsep:first-child{margin-top:8px}
+.tsep .mute{font-size:.82rem;font-weight:400}
 .fchips{display:flex;gap:6px;flex-wrap:wrap}
 .fchips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.88rem}
 .fchips button[aria-pressed=true]{border-color:var(--sign);color:var(--sign);font-weight:700}
@@ -211,8 +221,8 @@ td.n{text-align:right;white-space:nowrap}
 <section id="v-home">
 <div class="panel">
 <div id="resume" class="hide" style="margin-bottom:12px"></div>
-<button class="start" id="go-rand"><div><b id="rand-title">Làm 20 câu ngẫu nhiên</b><span>Hiện đáp án và giải thích sau mỗi câu</span></div><svg class="ico" style="width:28px;height:28px"><use href="#i-play"/></svg></button>
-<details class="opts"><summary><svg class="ico chev" style="width:16px;height:16px"><use href="#i-chev"/></svg>Tùy chỉnh đề</summary>
+<button class="start" id="go-rand"><div><b id="rand-title">Làm 20 câu ngẫu nhiên</b><span id="rand-sub">Hiện đáp án và giải thích sau mỗi câu</span></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
+<details class="opts"><summary><svg class="ico chev" style="width:16px;height:16px"><use href="#i-chev"/></svg><span class="olbl">Tùy chỉnh đề</span><span class="osum" id="opts-sum"></span></summary>
 <div class="row"><label class="field">Số câu <input id="n" type="number" min="5" max="185" value="20" style="width:84px"></label>
 <select id="topic" aria-label="Chủ đề"><option value="">Mọi chủ đề</option></select></div>
 <label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label>
@@ -232,7 +242,8 @@ td.n{text-align:right;white-space:nowrap}
 <div class="qtop"><span class="lbl" id="qlbl"></span><span class="mute" id="qpos"></span><button class="btn quiet" id="q-quit">Dừng</button></div>
 <dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">Dừng bài thi?</h3><p id="quit-p"></p><div class="row"><button class="btn" id="quit-no">Làm tiếp</button><button class="btn primary" id="quit-yes">Dừng và chấm điểm</button></div></dialog>
 <div class="dots" id="qdots" aria-hidden="true"></div>
-<div class="sign"><div><div class="chips" id="qchips"></div><p class="qtext" id="qtext"></p></div></div>
+<div class="chips qchips" id="qchips"></div>
+<div class="sign"><div><p class="qtext" id="qtext"></p></div></div>
 <div id="qart"></div>
 <div class="options" id="qopts"></div>
 <div id="qfb"></div>
@@ -249,7 +260,7 @@ td.n{text-align:right;white-space:nowrap}
 <div class="panel">
 <div class="row" style="justify-content:space-between">
 <div class="seg" role="group" aria-label="Chế độ"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Học (hiện đáp án)</button></div>
-<span class="mute small" id="b-count"></span></div>
+</div>
 <div class="row" style="margin-top:10px">
 <input type="search" id="b-q" placeholder="Tìm chữ hoặc số câu (vd. 59)" aria-label="Tìm câu hỏi" style="flex:1 1 200px">
 <button class="btn" id="b-ftoggle" aria-expanded="false"><svg class="ico"><use href="#i-filter"/></svg>Lọc<span id="b-fn"></span></button>
@@ -265,6 +276,7 @@ td.n{text-align:right;white-space:nowrap}
 <div class="legend" style="margin-top:10px"><span><svg class="ico" style="width:15px;height:15px"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico" style="width:15px;height:15px"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe</span></div>
 </div>
 </div>
+<div class="row bview"><span class="mute small" id="b-count"></span><div class="seg sm" role="group" aria-label="Cách xem"><button id="v-group" aria-pressed="true">Theo chủ đề</button><button id="v-flat" aria-pressed="false">Danh sách</button></div></div>
 <div class="rlist" id="b-list"></div>
 </section>
 
@@ -479,7 +491,7 @@ const renderDots = () => { const d = $('qdots'); d.replaceChildren(); quiz.list.
 const renderQ = () => {
   const it = quiz.list[quiz.i], q = it.q, n = quiz.list.length;
   $('qlbl').textContent = quiz.label; $('qpos').textContent = `${quiz.i + 1}/${n}`; renderDots();
-  $('qchips').replaceChildren(...chipsFor(q).children); $('qtext').textContent = q.q;
+  $('qchips').replaceChildren(...chipsFor(q, true).children); $('qtext').textContent = q.q;
   const art = artFor(q); $('qart').replaceChildren(...(art ? [art] : []));
   const box = $('qopts'); box.replaceChildren(); $('qfb').replaceChildren();
   it.order.forEach((oi, k) => { const b = optBtn(q, oi, k); b.onclick = () => pick(oi); box.append(b); });
@@ -541,7 +553,15 @@ $('go-rand').onclick = goRand; $('go-weak').onclick = goWeak;
 const AGAIN = { rand: goRand, weak: goWeak, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
 $('go-adult').onclick = AGAIN.adult;
 $('go-minor').onclick = AGAIN.minor;
-const syncRandTitle = () => { const n = Math.min(num(), pool().length); $('rand-title').textContent = n ? `Làm ${n} câu ngẫu nhiên` : 'Không có câu nào khớp'; $('go-rand').disabled = !n; };
+// The main button says what it will start: count, "thường gặp", topic, and whether answers show after each question.
+const syncRandTitle = () => {
+  const n = Math.min(num(), pool().length), tp = $('topic').value, hot = $('common').checked, inst = $('instant').checked;
+  $('rand-title').textContent = n ? `Làm ${n} câu${hot ? ' thường gặp' : ''}${tp ? ` về ${tp}` : ' ngẫu nhiên'}` : 'Không có câu nào khớp';
+  $('rand-sub').textContent = inst ? 'Hiện đáp án và giải thích sau mỗi câu' : 'Không hiện đáp án, chấm điểm khi làm xong';
+  const changed = [n !== 20 && `${n} câu`, tp, hot && 'câu thường gặp', !inst && 'chấm cuối bài'].filter(Boolean);
+  $('opts-sum').textContent = changed.length ? changed.join(', ') : '';
+  $('go-rand').disabled = !n;
+};
 ['n', 'topic', 'common', 'instant'].forEach(id => $(id).addEventListener('input', syncRandTitle));
 
 /* ---------- home summary ---------- */
@@ -552,13 +572,17 @@ const renderHome = () => {
   if (quiz && !quiz.done) { const a = quiz.list.filter(x => x.pick != null).length; const b = el('button', 'btn primary block'); b.id = 'go-resume'; b.append(icon('play'), document.createTextNode(`Tiếp tục: ${quiz.label} (đã làm ${a}/${quiz.list.length})`)); b.onclick = () => show('quiz'); rb.append(b); }
   const s = summary(), h = $('home-sum'); h.replaceChildren(el('h2', null, 'Tiến độ trên máy này'));
   $('weak-sub').textContent = s.weak ? `${s.weak} câu bạn đang hay sai, cộng với câu chưa làm.` : 'Ưu tiên câu bạn hay sai và câu chưa làm.';
-  if (!s.seen) { h.append(el('p', 'mute small', 'Làm một đề để bắt đầu theo dõi câu nào khó với bạn.')); return; }
+  if (!s.seen) { h.append(el('p', 'mute small', 'Chưa có lịch sử làm bài. Làm một đề để bắt đầu theo dõi câu nào khó với bạn.')); return; }
   const g = el('div', 'stats3'); const box = (v, t) => { const d = el('div'); d.append(el('b', null, v), el('span', null, t)); g.append(d); };
   box(`${s.seen}/${Q.length}`, 'câu đã làm'); box(Math.round(100 * (1 - s.w / s.tot)) + '%', 'trả lời đúng'); box(String(s.mastered), 'câu đã thuộc'); h.append(g);
   const m = el('div', 'meter'), i = el('i'); i.style.width = (100 * s.seen / Q.length) + '%'; m.append(i); h.append(m);
 };
 
 /* ---------- question bank ---------- */
+const BVIEW = 'vndmv.bankView.v1'; let flat = false; try { flat = localStorage.getItem(BVIEW) === 'flat'; } catch (e) {}
+const setView = f => { flat = f; $('v-group').setAttribute('aria-pressed', String(!f)); $('v-flat').setAttribute('aria-pressed', String(f)); try { localStorage.setItem(BVIEW, f ? 'flat' : 'group'); } catch (e) {} renderBank(); };
+$('v-group').setAttribute('aria-pressed', String(!flat)); $('v-flat').setAttribute('aria-pressed', String(flat));
+$('v-group').onclick = () => setView(false); $('v-flat').onclick = () => setView(true);
 let learn = false; const filt = { img: false, hot: false, weak: false, dmv: false, scene: false };
 $('b-ftoggle').onclick = () => { const h = $('b-filters').classList.toggle('hide'); $('b-ftoggle').setAttribute('aria-expanded', String(!h)); };
 $('m-test').onclick = () => { learn = false; $('m-test').setAttribute('aria-pressed', 'true'); $('m-learn').setAttribute('aria-pressed', 'false'); renderBank(); };
@@ -590,7 +614,9 @@ const renderBank = () => {
   if (!L.length) { list.append(el('p', 'mute', 'Không có câu nào khớp. Bỏ bớt bộ lọc để xem thêm.')); return; }
   const grouped = so === 'id' && L.length > 1, narrowed = !!(term || tp || nf); let lastT = null, grp = list;
   for (const q of L) {
-    if (grouped && q.topic !== lastT) {
+    // "Danh sách": every question in one list, each topic marked by a plain divider (nothing to open).
+    if (grouped && flat && q.topic !== lastT) { lastT = q.topic; const n = L.filter(x => x.topic === q.topic).length, hd = el('h3', 'tsep'); hd.append(el('span', null, q.topic), el('span', 'mute', `${n} câu`)); list.append(hd); }
+    else if (grouped && !flat && q.topic !== lastT) {
       lastT = q.topic; const topic = q.topic, all = L.filter(x => x.topic === topic), done = all.filter(x => st(x.id).s).length;
       // Topics open and close with one tap; a search or filter opens every topic that has a match (not saved).
       const open = narrowed || openTopics.has(topic), hd = el('h3', 'tgh'), b = el('button', 'tgt');

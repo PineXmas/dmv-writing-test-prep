@@ -267,7 +267,7 @@ test('custom test: topic and count update the start button', async ({ page }) =>
   const inTopic = BANK.questions.filter(q => q.topic === topic).length;
   await page.locator('#topic').selectOption(topic);
   await page.locator('#n').fill('100');
-  await expect(page.locator('#rand-title')).toHaveText(`Làm ${Math.min(100, inTopic)} câu ngẫu nhiên`);
+  await expect(page.locator('#rand-title')).toHaveText(`Làm ${Math.min(100, inTopic)} câu về ${topic}`);
   await page.locator('#go-rand').click();
   await expect(page.locator('#qpos')).toHaveText(`1/${Math.min(100, inTopic)}`);
 });
@@ -571,4 +571,46 @@ test('"Hiện toàn bộ câu hỏi" shows only while the list is narrowed, and 
   await page.locator('#b-topic').selectOption({ index: 1 });
   await expect(reset).toBeVisible();
   expect(await reset.evaluate(e => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+});
+
+test('start button and Tùy chỉnh đề line say what the test will be', async ({ page }) => {
+  await expect(page.locator('#rand-title')).toHaveText('Làm 20 câu ngẫu nhiên');
+  await expect(page.locator('#rand-sub')).toHaveText('Hiện đáp án và giải thích sau mỗi câu');
+  await expect(page.locator('#opts-sum')).toHaveText('');
+  await page.locator('details.opts summary').click();
+  await page.locator('label:has(#common)').click();
+  await page.locator('label:has(#instant)').click();
+  await expect(page.locator('#rand-title')).toHaveText('Làm 20 câu thường gặp ngẫu nhiên');
+  await expect(page.locator('#rand-sub')).toHaveText('Không hiện đáp án, chấm điểm khi làm xong');
+  await expect(page.locator('#opts-sum')).toHaveText('câu thường gặp, chấm cuối bài');
+});
+
+test('home progress has an empty-state line before any test', async ({ page }) => {
+  await expect(page.locator('#home-sum')).toContainText('Chưa có lịch sử làm bài. Làm một đề để bắt đầu theo dõi câu nào khó với bạn.');
+});
+
+test('in a test the green box holds only the question; topic tags sit outside it', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await expect(page.locator('.sign .chip')).toHaveCount(0);
+  await expect(page.locator('#qchips .chip').first()).toBeVisible();
+  const [c, s] = await Promise.all([page.locator('#qchips').boundingBox(), page.locator('.sign').boundingBox()]);
+  expect(c.y + c.height).toBeLessThanOrEqual(s.y + 1);
+});
+
+test('Câu hỏi "Danh sách" view shows every question with plain topic dividers, and is remembered', async ({ page }) => {
+  await tab(page, 'bank').click();
+  await expect(page.locator('#v-group')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#v-flat').click();
+  const nT = new Set(BANK.questions.map(q => q.topic)).size;
+  await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
+  await expect(page.locator('#b-list .tgrp')).toHaveCount(0);
+  await expect(page.locator('#b-list .tgt')).toHaveCount(0);
+  await expect(page.locator('#b-list details.ritem')).toHaveCount(BANK.questions.length);
+  await expect(page.locator('#b-list details.ritem').last()).toBeVisible();
+  await page.reload(); await tab(page, 'bank').click();
+  await expect(page.locator('#v-flat')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
+  await page.locator('#v-group').click();
+  await expect(page.locator('#b-list .tsep')).toHaveCount(0);
+  await expect(page.locator('#b-list .tgrp')).toHaveCount(nT);
 });
