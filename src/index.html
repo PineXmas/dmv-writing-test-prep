@@ -156,9 +156,9 @@ details.opts summary .osum{margin-left:auto;flex:1 1 auto;min-width:0;padding-le
 .tchips button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
 .tchips button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff;font-weight:600}
 .ocount{margin:8px 0 0;color:var(--mute)}
-#o-reset{margin-top:10px;text-decoration:underline}
-.choice.sub{min-height:48px;padding-top:10px;padding-bottom:10px}
-.choice.sub span{font-size:.88rem}
+details.opts summary{flex-wrap:wrap;row-gap:2px;padding-top:6px;padding-bottom:6px}details.opts summary .osum:empty{display:none}details.opts summary .osum{flex-basis:100%;order:3;margin-left:0;padding-left:22px;text-align:left}
+.oreset{margin-left:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--sign);font:600 .84rem/1 inherit;cursor:pointer;white-space:nowrap}.oreset:hover{background:var(--soft)}
+.exam{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}.exam .choice{border:0;border-radius:0}.agebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 12px;border-top:1px dashed var(--line)}.agebar>span{color:var(--mute)}
 .sbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;min-height:46px}
 .sbox .ico{width:18px;height:18px;color:var(--mute);flex:none}
 .sbox input{border:0;outline:0;background:none;flex:1;min-width:0;min-height:44px;padding:0;font:inherit}
@@ -246,18 +246,17 @@ td.n{text-align:right;white-space:nowrap}
 <div class="panel">
 <div id="resume" class="hide" style="margin-bottom:12px"></div>
 <button class="start" id="go-rand"><div><b id="rand-title">Làm 20 câu ngẫu nhiên</b><span id="rand-sub">Hiện đáp án và giải thích sau mỗi câu</span></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
-<details class="opts"><summary><svg class="ico chev" style="width:16px;height:16px"><use href="#i-chev"/></svg><span class="olbl">Tùy chỉnh đề</span><span class="osum" id="opts-sum"></span></summary>
+<details class="opts"><summary><svg class="ico chev" style="width:16px;height:16px"><use href="#i-chev"/></svg><span class="olbl">Tùy chỉnh đề</span><button type="button" class="oreset hide" id="o-reset">Về mặc định</button><span class="osum" id="opts-sum"></span></summary>
 <div class="ogrp"><p class="olab" id="o-tlab">Chủ đề</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div>
 <label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label></div>
 <div class="ogrp"><p class="olab" id="o-nlab">Số câu</p><div class="row"><div class="seg sm" id="o-nseg" role="group" aria-labelledby="o-nlab"><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="true">20</button><button type="button" data-n="36" aria-pressed="false">36</button><button type="button" data-n="all" aria-pressed="false">Tất cả</button></div><input id="n" type="number" min="1" max="185" value="20" inputmode="numeric" aria-label="Số câu khác" style="width:76px"></div>
 <p class="small ocount" id="o-count" aria-live="polite"></p></div>
 <div class="ogrp"><p class="olab" id="o-ilab">Hiện đáp án</p><div class="seg sm" role="group" aria-labelledby="o-ilab"><button type="button" id="o-inst-y" aria-pressed="true">Sau mỗi câu</button><button type="button" id="o-inst-n" aria-pressed="false">Khi làm xong</button></div></div>
-<button type="button" class="btn quiet hide" id="o-reset">Về mặc định</button>
 </details>
 </div>
 <div class="split">
-<button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử</b><span>36 câu, cần đúng 30. Chấm điểm khi nộp bài.</span></button>
-<button class="choice sub" id="go-minor"><span>Dưới 18 tuổi: thi thử 46 câu, cần đúng 38</span></button>
+<div class="exam"><button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử</b><span id="exam-sub">36 câu, cần đúng 30. Chấm điểm khi nộp bài.</span></button>
+<div class="agebar"><span class="small" id="age-lab">Độ tuổi</span><div class="seg sm" id="age-seg" role="group" aria-labelledby="age-lab"><button type="button" data-age="adult" aria-pressed="true">Từ 18 tuổi</button><button type="button" data-age="minor" aria-pressed="false">Dưới 18 tuổi</button></div></div></div>
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>Ôn câu yếu</b><span id="weak-sub">Ưu tiên câu bạn hay sai và câu chưa làm.</span></button>
 </div>
 <div class="panel" id="home-sum" style="margin-top:12px"></div>
@@ -578,8 +577,17 @@ const goWeak = () => { const p = pool(); start(wsample(p, Math.min(num(), p.leng
 const goReal = (n, pass, label, kind) => { const f = () => start(shuffle(Q).slice(0, n), { instant: false, pass, label, kind, again: f }); return f; };
 $('go-rand').onclick = goRand; $('go-weak').onclick = goWeak;
 const AGAIN = { rand: goRand, weak: goWeak, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
-$('go-adult').onclick = AGAIN.adult;
-$('go-minor').onclick = AGAIN.minor;
+// Thi thử: the age switch only picks the format (it never starts a test), and the page remembers it.
+const AGE = 'vndmv.age.v1';
+let age = 'adult'; try { age = JSON.parse(localStorage.getItem(AGE) || '"adult"') === 'minor' ? 'minor' : 'adult'; } catch (e) {}
+const setAge = a => {
+  age = a; try { localStorage.setItem(AGE, JSON.stringify(a)); } catch (e) {}
+  $('age-seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === a)));
+  const f = F[a]; $('exam-sub').textContent = `${f.questions} câu, cần đúng ${f.passCorrect}. Chấm điểm khi nộp bài.`;
+};
+$('age-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setAge(b.dataset.age); });
+setAge(age);
+$('go-adult').onclick = () => AGAIN[age]();
 // The main button says what it will start; the line under "Số câu" says how many match and what the test will take.
 const syncRandTitle = () => {
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
@@ -605,7 +613,7 @@ $('o-nseg').addEventListener('click', e => { const b = e.target.closest('button'
 $('n').addEventListener('input', () => { opt.all = false; const v = String(want()); $('o-nseg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.n === v))); syncRandTitle(); });
 const setInstant = on => { opt.instant = on; $('o-inst-y').setAttribute('aria-pressed', String(on)); $('o-inst-n').setAttribute('aria-pressed', String(!on)); syncRandTitle(); };
 $('o-inst-y').onclick = () => setInstant(true); $('o-inst-n').onclick = () => setInstant(false);
-$('o-reset').onclick = () => { opt.topics.clear(); opt.all = false; $('n').value = '20'; $('common').checked = false; $('o-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(!x.dataset.t))); pressOnly($('o-nseg'), $('o-nseg').querySelector('[data-n="20"]')); setInstant(true); };
+$('o-reset').onclick = e => { e.preventDefault(); opt.topics.clear(); opt.all = false; $('n').value = '20'; $('common').checked = false; $('o-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(!x.dataset.t))); pressOnly($('o-nseg'), $('o-nseg').querySelector('[data-n="20"]')); setInstant(true); };
 $('common').addEventListener('input', syncRandTitle);
 
 

@@ -78,10 +78,12 @@ nav.tabs button{position:relative;font-size:.74rem}
 nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
 
 /* Round 3: Dưới 18 tuổi as a quiet second line of Thi thử. Tùy chỉnh đề groups. */
-.choice + .choice.sub{border-top:1px dashed var(--line)}
-.choice.sub{min-height:48px}
-.choice.sub span{padding-left:30px;color:var(--mute)}
 .olab{font:700 .95rem var(--cond)}
 .ogrp + .ogrp{border-top:1px solid var(--line);padding-top:14px}
 #b-list:has(> .tgrp){gap:0}
 .qchips .chip{font-size:.74rem}
+/* round 4: Thi thử with its age switch is one row of the group; reset sits in the Tùy chỉnh đề header */
+.exam{border:0;border-radius:0;background:none}
+.exam + .choice{border-top:1px solid var(--line)}
+.agebar{border-top:0;padding:0 16px 14px 46px}
+details.opts summary .osum{padding-left:22px}

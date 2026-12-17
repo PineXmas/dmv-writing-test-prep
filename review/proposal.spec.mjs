@@ -22,7 +22,27 @@ test('mockup', async ({ page }) => {
   await shot('2-home-custom');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await shot('2b-home-custom-bottom');
-  await page.locator('details.opts summary').click();
+  // closed panel: the header still shows what changed and the reset button
+  await page.locator('details.opts summary .olbl').click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot('2c-home-custom-closed');
+  // Thi thử, variant A (built): age switch inside the Thi thử row
+  await page.locator('#age-seg [data-age="minor"]').click();
+  await page.evaluate(() => { const r = document.querySelector('.split').getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY - 160); });
+  await shot('8-age-A');
+  await page.locator('#age-seg [data-age="adult"]').click();
+  // Thi thử, variant B (picture only): no switch on the page, Thi thử opens a short check first
+  await page.evaluate(() => {
+    document.querySelector('.agebar').style.display = 'none';
+    const d = document.createElement('dialog'); d.className = 'ask'; d.id = 'mock-b';
+    d.innerHTML = '<h3>Thi thử</h3><p style="margin:0 0 10px">Đề thi khác nhau theo độ tuổi của bạn.</p>' +
+      '<div class="seg sm grow" style="display:flex;margin-bottom:10px"><button aria-pressed="true">Từ 18 tuổi</button><button aria-pressed="false">Dưới 18 tuổi</button></div>' +
+      '<p class="small mute">36 câu, cần đúng 30. Không hiện đáp án, chấm điểm khi nộp bài.</p>' +
+      '<div class="row"><button class="btn">Hủy</button><button class="btn primary">Bắt đầu thi</button></div>';
+    document.body.append(d); d.showModal();
+  });
+  await shot('9-age-B');
+  await page.evaluate(() => { const d = document.getElementById('mock-b'); d.close(); d.remove(); document.querySelector('.agebar').style.display = ''; window.scrollTo(0, 0); });
   await page.locator('#go-rand').click();
   await shot('3-test');
   const q = byText.get(await page.locator('#qtext').textContent());

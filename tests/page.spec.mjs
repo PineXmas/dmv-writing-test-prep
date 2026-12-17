@@ -103,8 +103,8 @@ test('stopping before answering anything goes straight home', async ({ page }) =
 });
 
 test('under-18 test is reachable and has the right length', async ({ page }) => {
-  await page.locator('details.opts summary').click();
-  await page.locator('#go-minor').click();
+  await page.locator('#age-seg [data-age="minor"]').click();
+  await page.locator('#go-adult').click();
   await expect(page.locator('#qpos')).toHaveText(`1/${MINOR.questions}`);
 });
 
@@ -667,12 +667,47 @@ test('Tùy chỉnh đề: default is 20 random from all topics; topics, count an
   if (!hot.some(q => q.topic === T[0])) { await expect(page.locator('#go-rand')).toBeDisabled(); }
 });
 
-test('Dưới 18 tuổi sits in the Thi thử group', async ({ page }) => {
-  // right after Thi thử, in the same group, and visible without opening anything
-  expect(await page.locator('#go-adult').evaluate(a => a.nextElementSibling && a.nextElementSibling.id)).toBe('go-minor');
-  await expect(page.locator('#go-minor')).toBeVisible();
-  await expect(page.locator('#go-minor')).toHaveText('Dưới 18 tuổi: thi thử 46 câu, cần đúng 38');
-  await expect(page.locator('details.opts #go-minor')).toHaveCount(0);
+test('Thi thử age switch picks the format, never starts a test, and is remembered', async ({ page }) => {
+  const adult = BANK.meta.testFormat.adult;
+  // default is 18 and over
+  await expect(page.locator('#age-seg [data-age="adult"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#exam-sub')).toHaveText(`${adult.questions} câu, cần đúng ${adult.passCorrect}. Chấm điểm khi nộp bài.`);
+  // the switch sits inside the Thi thử box, visible without opening anything
+  await expect(page.locator('.exam #age-seg')).toBeVisible();
+  await expect(page.locator('details.opts #age-seg')).toHaveCount(0);
+  // tapping it changes the description only
+  await page.locator('#age-seg [data-age="minor"]').click();
+  await expect(page.locator('#v-home')).toBeVisible();
+  await expect(page.locator('#v-quiz')).toBeHidden();
+  await expect(page.locator('#exam-sub')).toHaveText(`${MINOR.questions} câu, cần đúng ${MINOR.passCorrect}. Chấm điểm khi nộp bài.`);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.age.v1')))).toBe('minor');
+  await page.reload();
+  await expect(page.locator('#age-seg [data-age="minor"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#exam-sub')).toContainText(`${MINOR.questions} câu`);
+  await page.locator('#age-seg [data-age="adult"]').click();
+  await page.locator('#go-adult').click();
+  await expect(page.locator('#qpos')).toHaveText(`1/${adult.questions}`);
+});
+
+test('Về mặc định sits in the Tùy chỉnh đề header, only when something changed', async ({ page }) => {
+  const sum = page.locator('details.opts summary'), reset = page.locator('details.opts summary #o-reset');
+  await expect(reset).toBeHidden();
+  await sum.click();
+  await page.locator('#o-inst-n').click();
+  await expect(reset).toBeVisible();
+  // same line as the "Tùy chỉnh đề" label, at its right end
+  const lb = await page.locator('details.opts summary .olbl').boundingBox(), rb = await reset.boundingBox(), sb = await sum.boundingBox();
+  expect(Math.abs((rb.y + rb.height / 2) - (lb.y + lb.height / 2))).toBeLessThan(6);
+  expect(sb.x + sb.width - (rb.x + rb.width)).toBeLessThan(24);
+  expect(rb.height).toBeGreaterThanOrEqual(36);
+  // still there with the panel closed, and tapping it doesn't open or close the panel
+  await page.locator('details.opts summary .olbl').click();
+  await expect(page.locator('details.opts')).not.toHaveAttribute('open', '');
+  await expect(reset).toBeVisible();
+  await reset.click();
+  await expect(page.locator('details.opts')).not.toHaveAttribute('open', '');
+  await expect(reset).toBeHidden();
+  await expect(page.locator('#rand-sub')).toHaveText('Hiện đáp án và giải thích sau mỗi câu');
 });
 
 test('test screen: progress dots are centered, with room around the question', async ({ page }) => {
