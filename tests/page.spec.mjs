@@ -487,9 +487,9 @@ test('bank: question text stands apart from the choices, and each topic is a hea
   await expect(page.locator('#b-list > section.tgrp')).toHaveCount(topics.length);
   const g = await page.locator('#b-list > section.tgrp').first().evaluate(s => {
     const cs = getComputedStyle(s), h = getComputedStyle(s.querySelector('h3.tgh')), body = getComputedStyle(document.body);
-    return { edge: parseFloat(cs.borderLeftWidth), hSize: parseFloat(h.fontSize), bodySize: parseFloat(body.fontSize), items: s.querySelectorAll(':scope > details.ritem').length };
+    return { edge: parseFloat(cs.borderRightWidth) + parseFloat(cs.borderBottomWidth), hSize: parseFloat(h.fontSize), bodySize: parseFloat(body.fontSize), items: s.querySelectorAll(':scope > details.ritem').length };
   });
-  expect(g.edge).toBeGreaterThanOrEqual(3);
+  expect(g.edge).toBeGreaterThanOrEqual(2); // a bordered section (1.9.0 look: thin border all round)
   expect(g.hSize).toBeGreaterThan(g.bodySize);
   expect(g.items).toBe(BANK.questions.filter(q => q.topic === topics[0]).length);
 });
