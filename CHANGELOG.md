@@ -2,6 +2,11 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## Docs only (page unchanged, still 1.8.2) — 2026-12-17
+- New entry doc `CLAUDE.md` (what to read, Pine's rules, how to pick up work) and `docs/PROTOCOL.md` (change, test, release).
+- `docs/STATE.md` cut to current facts, open tasks and what waits on Pine; past decisions and the 1.6.0 wording log moved to `docs/archive/`.
+- README: developer part shortened to a pointer, file map and commands; rules live in one place each.
+
 ## 1.8.2 — 2026-12-17
 - New random-tap stress test in the automatic checks: 220 random taps, typing and key presses per run, three fixed seeds, on phone and desktop, checking after every step that the page still works (no errors, one screen shown, the right tab lit, nothing wider than the screen, saved data readable).
 - The handbook is now named the way the DMV names it in Vietnamese: "Sổ tay hướng dẫn lái xe" where there's room (reference box: "Sổ tay hướng dẫn lái xe 2025 - Tài liệu chính thức", Nguồn heading, page description), "sổ tay lái xe" on short labels and buttons. A test stops a bare "sổ tay" from coming back.
@@ -38,7 +43,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 - New automatic check that these pictures keep the handbook's parts (4 ONE WAY signs, curb or no curb, straight wheels).
 
 ## 1.6.0 — 2026-12-16
-- Question bank: natural Vietnamese wording pass over every question, choice and explanation (142 questions changed, meaning kept). Full old/new list: docs/wording-review-1.6.0.md. Starts with #35 ("Nhường xe ngược chiều đang tới gần, chỉ rẽ khi đủ an toàn").
+- Question bank: natural Vietnamese wording pass over every question, choice and explanation (142 questions changed, meaning kept). Full old/new list: docs/archive/wording-review-1.6.0.md. Starts with #35 ("Nhường xe ngược chiều đang tới gần, chỉ rẽ khi đủ an toàn").
 - The right answer no longer gives itself away by being much longer; the bank check now fails if it does.
 - Câu hỏi tab: each opened question is its own card (accent edge, tinted header that stays in view, gap between cards).
 - Pictures: the "Bạn" label no longer covers the car.
