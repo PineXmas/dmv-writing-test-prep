@@ -683,12 +683,15 @@ test('test screen: progress dots are centered, with room around the question', a
   expect(o.y - (s.y + s.height)).toBeGreaterThanOrEqual(14);
 });
 
-test('Câu hỏi tools: search with icon, then mode switch and Lọc on one line', async ({ page }) => {
+test('Câu hỏi tools: search (with icon) and Lọc on one line, mode switch full width under them, labels on one line', async ({ page }) => {
   await tab(page, 'bank').click();
   await expect(page.locator('.sbox svg')).toHaveCount(1);
-  const [m, f] = await Promise.all([page.locator('.btools .seg').boundingBox(), page.locator('#b-ftoggle').boundingBox()]);
-  expect(Math.abs(m.y - f.y)).toBeLessThanOrEqual(2);
-  expect(Math.abs(m.height - f.height)).toBeLessThanOrEqual(2);
+  const [s, f, m, p] = await Promise.all(['.sbox', '#b-ftoggle', '#v-bank .seg.grow', '#v-bank > .panel'].map(x => page.locator(x).boundingBox()));
+  expect(Math.abs(s.y - f.y)).toBeLessThanOrEqual(2);
+  expect(Math.abs(s.height - f.height)).toBeLessThanOrEqual(2);
+  expect(m.y).toBeGreaterThan(s.y + s.height);
+  expect(m.width).toBeGreaterThan(p.width * 0.8);
+  for (const id of ['m-test', 'm-learn']) { const b = await page.locator('#' + id).evaluate(e => ({ h: e.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(e).lineHeight) || 24 })); expect(b.h).toBeLessThan(b.lh * 2 + 4); }
   await expect(page.locator('#m-learn')).toHaveText('Xem đáp án');
 });
 

@@ -83,3 +83,5 @@ nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;le
 .choice.sub span{padding-left:30px;color:var(--mute)}
 .olab{font:700 .95rem var(--cond)}
 .ogrp + .ogrp{border-top:1px solid var(--line);padding-top:14px}
+#b-list:has(> .tgrp){gap:0}
+.qchips .chip{font-size:.74rem}
