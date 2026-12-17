@@ -29,7 +29,7 @@ Every rule that a script can measure gets a test in `tests/page.spec.mjs` (testi
 - **Dark mode** must look right; use the CSS colour variables, never fixed colours for text or backgrounds.
 
 ## Pictures
-- **Self-drawn pictures follow an official figure** (CA handbook, or federal MUTCD for signs). Invent nothing. If no official figure is found, keep the current picture and list it for Pine; never drop it. Which scenes are checked: [STATE](STATE.md).
+- **Self-drawn pictures follow an official figure** (CA handbook, or federal MUTCD for signs). Invent nothing. If no official figure is found, keep the current picture and list it for Pine; never drop it on your own. Pine may choose to drop one when nothing shows the real DMV test uses a picture for that question (done for #95, Dec 17 2026). Which scenes are checked: [STATE](STATE.md).
 - **Labels never cover the thing they label** (e.g. "Bạn" beside the car, not on it), and no text runs past the picture's edge. Checked by tests.
 
 ## Settings and structure

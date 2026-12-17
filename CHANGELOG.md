@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.8.3 — 2026-12-17
+- #95 (blocked view at an intersection) is now text only. Nothing shows the real DMV test using a picture for it: it isn't a DMV sample question, the handbook's "Các giao lộ bị khuất" part has no figure, and its only source is a community flashcard set. Pine's call.
+
 ## Docs only (page unchanged, still 1.8.2) — 2026-12-17
 - New entry doc `CLAUDE.md` (what to read, Pine's rules, how to pick up work) and `docs/PROTOCOL.md` (change, test, release).
 - `docs/STATE.md` cut to current facts, open tasks and what waits on Pine; past decisions and the 1.6.0 wording log moved to `docs/archive/`.
