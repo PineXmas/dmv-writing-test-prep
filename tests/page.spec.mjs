@@ -781,3 +781,41 @@ test('reference box shows the printed page, or says the question is not in the h
     await item.locator('summary').first().click();
   }
 });
+
+// Pine (Dec 19): questions the handbook doesn't cover stay in Câu hỏi, marked, and are never put in a test.
+test('questions not in the handbook are marked in Câu hỏi and never drawn into a test', async ({ page }) => {
+  const out = BANK.questions.filter(q => q.ref.inHandbook === false), outIds = new Set(out.map(q => q.id));
+  const inHb = BANK.questions.length - out.length;
+  expect(out.length).toBeGreaterThan(0);
+  const savedIds = () => page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.quiz.v2')).ids);
+  // "Tất cả" with every topic takes every handbook question and none of the others
+  await page.locator('details.opts summary .olbl').click();
+  await page.locator('#o-nseg [data-n="all"]').click();
+  await expect(page.locator('#o-count')).toHaveText(`Đề có cả ${inHb} câu khớp, xếp ngẫu nhiên.`);
+  await page.locator('#go-rand').click();
+  await expect(page.locator('#qpos')).toHaveText(`1/${inHb}`);
+  await answer(page);
+  let ids = await savedIds();
+  expect(ids.length).toBe(inHb); expect(ids.filter(id => outIds.has(id))).toEqual([]);
+  await page.locator('#q-quit').click(); if (await page.locator('#quit-ask[open]').count()) await page.locator('#quit-yes').click();
+  await tab(page, 'home').click();
+  // Thi thử, both ages, several draws
+  for (const age of ['adult', 'minor', 'adult', 'minor']) {
+    await page.locator('#go-adult').click(); await page.locator(`#age-seg [data-age="${age}"]`).click(); await page.locator('#exam-yes').click();
+    await answer(page);
+    ids = await savedIds(); expect(ids.filter(id => outIds.has(id))).toEqual([]);
+    await page.locator('#q-quit').click(); if (await page.locator('#quit-ask[open]').count()) await page.locator('#quit-yes').click();
+    await tab(page, 'home').click();
+  await tab(page, 'home').click();
+  }
+  // in Câu hỏi they are still there, each with a visible label
+  await tab(page, 'bank').click();
+  await expect(page.locator('#b-count')).toContainText(String(BANK.questions.length));
+  for (const q of out) {
+    await page.locator('#b-q').fill('#' + q.no);
+    await expect(page.locator('#b-list details.ritem').first().locator('summary .qmeta.out')).toHaveText('Ngoài sổ tay lái xe');
+  }
+  // and the Nguồn tab says why
+  await tab(page, 'about').click();
+  await expect(page.locator('#a-count')).toContainText('không bao giờ có trong đề luyện thi');
+});

@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.11.0 — 2026-12-19
+- The three questions the handbook doesn't cover (#47, #77, #83) stay in Câu hỏi with their numbers (Pine's call), marked "Ngoài sổ tay lái xe" on their row and in their tags, and are never drawn into a test: not in Thi thử, random practice, Tùy chỉnh đề or Ôn câu yếu. A test checks this. The Nguồn tab says which they are and why.
+
 ## 1.10.0 — 2026-12-19
 - Handbook references checked against the Vietnamese handbook PDF (DL 600 V R6/2025), page by page: 96 page numbers fixed (for example #36 is page 41, not 42), 8 part names fixed, and the 27 alcohol, insurance and DMV questions that had no page now have one. Pages are the numbers printed on the pages.
 - Every reference carries a short quote from its page, and the bank check fails if the quote isn't on the cited page or the part doesn't match the page. The check reads `data/handbook/vi-2025-pages.json`, the handbook's text by page (CC BY-NC 4.0, DMV).
