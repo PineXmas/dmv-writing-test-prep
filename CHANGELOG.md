@@ -2,6 +2,12 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.10.0 — 2026-12-19
+- Handbook references checked against the Vietnamese handbook PDF (DL 600 V R6/2025), page by page: 96 page numbers fixed (for example #36 is page 41, not 42), 8 part names fixed, and the 27 alcohol, insurance and DMV questions that had no page now have one. Pages are the numbers printed on the pages.
+- Every reference carries a short quote from its page, and the bank check fails if the quote isn't on the cited page or the part doesn't match the page. The check reads `data/handbook/vi-2025-pages.json`, the handbook's text by page (CC BY-NC 4.0, DMV).
+- Three questions the handbook doesn't cover (#47, #77, #83) say so in their reference box instead of citing a page. Pine decides whether they stay.
+- #169 and #170 now say "nồng độ cồn trong máu (BAC)" like #168 (Pine's OK).
+
 ## 1.9.2 — 2026-12-19
 - Câu hỏi > Lọc: the default sort is now called "Theo số câu", so it no longer shares a name with the "Theo chủ đề" view (Pine's OK). The order is the same.
 

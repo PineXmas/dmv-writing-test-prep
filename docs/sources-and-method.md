@@ -21,7 +21,7 @@
 
 ## Method
 1. Collected questions from the sources above as signals of what gets asked.
-2. Kept only items whose answer the handbook supports; recorded Part, section and printed page (pages read by a text tool, may be off by ±1).
+2. Kept only items whose answer the handbook supports; recorded Part, section and printed page. Since 1.10.0 every page is checked against the handbook PDF's text: each reference has a short quote that the bank check finds on that exact page (`data/handbook/vi-2025-pages.json`).
 3. Rewrote third-party items in our own Vietnamese wording (no verbatim copying of Quizlet/WOW/Wayground/dmvcalifornia.us). DMV wording reused lightly where helpful.
 4. `sources` lists every source that carries a similar question; `sourceCount` ≥ 2 → tagged "thường gặp". `official` = appears in a DMV sample test.
 5. Items that conflict with the current handbook or are not in it are listed under `flags`, not used in tests.

@@ -17,7 +17,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 | Check | File | What it covers |
 |---|---|---|
-| Bank check | `scripts/validate-bank.mjs` | ids and numbers, answers, refs, sources, pictures, duplicates, answer-length balance |
+| Bank check | `scripts/validate-bank.mjs` | ids and numbers, answers, refs (quote on the cited handbook page, part matches page), sources, pictures, duplicates, answer-length balance |
 | Proof of the bank check | `scripts/validate-bank.test.mjs` | feeds broken copies and expects each mistake to be caught |
 | Browser tests | `tests/page.spec.mjs` | every flow at phone (390 px) and desktop width: tests, bank, stats, settings, pictures, offline, SEO, UI/UX rules |
 | Random-tap stress | `tests/monkey.spec.mjs` | 220 random taps/keys per seed (11, 2026, 90210); page must stay healthy after every step |

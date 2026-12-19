@@ -21,6 +21,11 @@ const cases = [
   ['right answer gives itself away by length', b => { const q = b.questions[0]; q.options = q.options.map((o, i) => i === q.answer ? o + ' '.repeat(0) + 'x'.repeat(120) : 'ngắn'); }, 'much longer'],
   ['answer out of range', b => { b.questions[0].answer = 9; }, 'answer index'],
   ['same question twice', b => { b.questions[1].q = b.questions[0].q; }, 'same question text'],
+  ['reference quote on another page', b => { const q = b.questions.find(q => q.ref.page === 41); q.ref.page = 42; }, 'is not on page 42'],
+  ['reference without quote', b => { delete b.questions[0].ref.quote; }, 'needs a quote'],
+  ['reference page outside the handbook', b => { b.questions[0].ref.page = 500; }, 'is not a page of the handbook'],
+  ['reference part does not match its page', b => { const q = b.questions.find(q => q.ref.page === 41); q.ref.part = 'Phần 6 – x'; }, 'is in Phần 7'],
+  ['not-in-handbook question without a note', b => { const q = b.questions.find(q => q.ref.inHandbook === false); delete q.ref.note; }, 'needs ref.note'],
   ['unknown picture', b => { b.questions.find(q => q.img).img = 'no-such-picture'; }, 'is not drawn'],
 ];
 

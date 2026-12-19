@@ -9,6 +9,9 @@ const bankPath = process.argv[2] || join(root, 'data/question-bank.json'); // a 
 const bank = JSON.parse(readFileSync(bankPath, 'utf8'));
 const page = readFileSync(join(root, 'src/index.html'), 'utf8');
 const errors = [];
+// Handbook text by printed page (CC BY-NC 4.0, DMV), used to check each reference quote.
+const HB = JSON.parse(readFileSync(join(root, 'data/handbook/vi-2025-pages.json'), 'utf8'));
+const hbNorm = s => s.normalize('NFC').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/-\s*\n\s*/g, '').replace(/\s+/g, ' ').trim();
 const err = (id, msg) => errors.push(`${id}: ${msg}`);
 
 // Image keys the page can draw: keys of the ART object in src/index.html.
@@ -55,9 +58,21 @@ for (const q of Q) {
   }
   const t = norm(q.q || '');
   if (seenText.has(t)) err(id, `same question text as ${seenText.get(t)}`); else seenText.set(t, id);
-  if (!q.ref || !q.ref.part || !q.ref.section) err(id, 'ref needs part and section');
-  else if (q.ref.page == null && !q.ref.pageNote) err(id, 'ref without page needs pageNote');
-  else if (q.ref.page != null && !(Number.isInteger(q.ref.page) && q.ref.page > 0 && q.ref.page < 200)) err(id, 'ref.page out of range');
+  // Handbook reference: printed page + a short quote that must appear on that page of the handbook text.
+  const r = q.ref || {};
+  if (r.inHandbook === false) { if (!r.note) err(id, 'a question not in the handbook needs ref.note saying so'); if (r.page != null) err(id, 'a question not in the handbook must not cite a page'); }
+  else if (!r.part || !r.section) err(id, 'ref needs part and section');
+  else if (!Number.isInteger(r.page) || !HB.pages[String(r.page)]) err(id, `ref.page ${r.page} is not a page of the handbook`);
+  else {
+    if (typeof r.quote !== 'string' || r.quote.trim().length < 8) err(id, 'ref needs a quote (8+ letters) from the cited page');
+    else if (!hbNorm(HB.pages[String(r.page)]).includes(hbNorm(r.quote))) {
+      const at = Object.keys(HB.pages).filter(p => hbNorm(HB.pages[p]).includes(hbNorm(r.quote)));
+      err(id, `ref quote is not on page ${r.page}` + (at.length ? ` (found on page ${at.join(', ')})` : ' (not found in the handbook)'));
+    }
+    const pn = +(/Phần (\d+)/.exec(r.part) || [])[1], starts = Object.entries(meta.handbook.partStarts || {}).map(([k, v]) => [+k, v]).sort((a, b) => a[1] - b[1]);
+    const partOf = starts.filter(([, s]) => r.page >= s).pop();
+    if (!partOf || partOf[0] !== pn) err(id, `ref.part says Phần ${pn} but page ${r.page} is in Phần ${partOf && partOf[0]}`);
+  }
   if (!Array.isArray(q.sources) || !q.sources.length) err(id, 'no sources');
   else {
     for (const s of q.sources) if (!sources[s]) err(id, `unknown source ${s}`);

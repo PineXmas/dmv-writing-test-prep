@@ -5,7 +5,23 @@
    "edition": "© DMV 2025",
    "url": "https://dmv.ca.gov/portal/file/california-driver-handbook-vietnamese-pdf",
    "englishOnline": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/",
-   "checked": "2026-12-16: DMV chưa có bản 2026; bản © 2025 là bản hiện hành (trang sổ tay lái xe trực tuyến cập nhật 18/9/2025)."
+   "checked": "2026-12-16: DMV chưa có bản 2026; bản © 2025 là bản hiện hành (trang sổ tay lái xe trực tuyến cập nhật 18/9/2025).",
+   "partStarts": {
+    "1": 1,
+    "2": 2,
+    "3": 5,
+    "4": 8,
+    "5": 9,
+    "6": 13,
+    "7": 33,
+    "8": 57,
+    "9": 72,
+    "10": 76,
+    "11": 79,
+    "12": 80,
+    "13": 82,
+    "14": 84
+   }
   },
   "testFormat": {
    "adult": {
@@ -31,7 +47,7 @@
    "HB": "Chỉ từ sổ tay lái xe"
   },
   "built": "2026-12-16",
-  "pageNote": "Số trang là trang in trong sổ tay lái xe tiếng Việt (© 2025), đọc bằng công cụ trích văn bản; có thể lệch ±1 trang.",
+  "pageNote": "Số trang là số in trên mỗi trang của sổ tay lái xe tiếng Việt (bản © 2025). Mọi số trang đã được đối chiếu với bản PDF của DMV.",
   "sourceUrls": {
    "DMV1": "https://www.dmv.ca.gov/portal/?p=195306",
    "DMV2": "https://www.dmv.ca.gov/portal/educational-materials/sample-driver-license-dl-knowledge-tests",
@@ -65,7 +81,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Tín hiệu giao thông",
-    "page": 33
+    "page": 33,
+    "quote": "sau khi đã dừng, bạn có thể đi tiếp nếu thấy an toàn"
    },
    "sources": [
     "WOW"
@@ -91,7 +108,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Tín hiệu giao thông",
-    "page": 34
+    "page": 34,
+    "quote": "đi chậm lại và cảnh giác"
    },
    "sources": [
     "DMV4",
@@ -118,7 +136,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Tín hiệu giao thông",
-    "page": 33
+    "page": 33,
+    "quote": "hãy dừng xe, nếu bạn thấy có thể dừng an toàn"
    },
    "sources": [
     "WOW"
@@ -144,7 +163,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Rẽ phải đối với mũi tên đỏ",
-    "page": 18
+    "page": 18,
+    "quote": "bạn không được rẽ phải nếu bạn bị dừng ở đèn mũi tên màu đỏ"
    },
    "sources": [
     "HB"
@@ -170,7 +190,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Tín hiệu giao thông",
-    "page": 33
+    "page": 33,
+    "quote": "thời gian \"cho phép\" rẽ đã sắp hết"
    },
    "sources": [
     "HB"
@@ -196,7 +217,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Tín hiệu giao thông",
-    "page": 34
+    "page": 34,
+    "quote": "sau khi nhường đường cho phương tiện đang tới"
    },
    "sources": [
     "HB"
@@ -222,7 +244,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Tín hiệu giao thông",
-    "page": 34
+    "page": 34,
+    "quote": "mũi tên màu xanh lá cây có nghĩa là đi theo hướng mũi tên chỉ"
    },
    "sources": [
     "D5S",
@@ -249,7 +272,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Đèn giao thông không hoạt động",
-    "page": 34
+    "page": 34,
+    "quote": "như thể giao lộ được điều khiển bởi biển báo stop ở mọi hướng"
    },
    "sources": [
     "D5S",
@@ -276,7 +300,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Rẽ phải khi gặp đèn đỏ",
-    "page": 18
+    "page": 18,
+    "quote": "rẽ phải khi đèn đỏ sau khi dừng hẳn"
    },
    "sources": [
     "WOW"
@@ -300,7 +325,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Rẽ trái khi gặp đèn đỏ",
-    "page": 20
+    "page": 20,
+    "quote": "khi bạn đang chuyển từ đường một chiều vào đường một chiều"
    },
    "sources": [
     "HB"
@@ -324,7 +350,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Biển báo STOP",
-    "page": 35
+    "page": 35,
+    "quote": "dừng lại hoàn toàn trước khi đi vào lối đi qua đường hoặc ở vạch giới hạn"
    },
    "sources": [
     "WOW"
@@ -350,7 +377,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Biển báo YIELD màu đỏ",
-    "page": 35
+    "page": 35,
+    "quote": "sẵn sàng dừng lại để cho bất kỳ phương tiện"
    },
    "sources": [
     "WOW"
@@ -376,7 +404,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Biển báo 5 mặt",
-    "page": 38
+    "page": 38,
+    "quote": "bạn đang ở gần một trường học"
    },
    "sources": [
     "HB"
@@ -402,7 +431,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Dấu hiệu hình tròn/chữ X",
-    "page": 38
+    "page": 38,
+    "quote": "bạn đang đến gần đường ngang giao cắt với đường sắt"
    },
    "sources": [
     "HB"
@@ -428,7 +458,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Hình thoi",
-    "page": 38
+    "page": 38,
+    "quote": "cảnh báo bạn về tình trạng đường cụ thể và những nguy hiểm phía trước"
    },
    "sources": [
     "WOW",
@@ -455,7 +486,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Hình thoi",
-    "page": 38
+    "page": 37,
+    "quote": "khúc quanh"
    },
    "sources": [
     "QZ"
@@ -481,7 +513,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Công nhân làm đường và khu vực công trường",
-    "page": 50
+    "page": 49,
+    "quote": "khi phía trước có công nhân"
    },
    "sources": [
     "D5S",
@@ -509,7 +542,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Người đi bộ",
-    "page": 42
+    "page": 35,
+    "quote": "ngay cả khi đèn don't walk đang nhấp nháy"
    },
    "sources": [
     "DMV4"
@@ -533,7 +567,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Khu vực có trẻ em",
-    "page": 51
+    "page": 50,
+    "quote": "tuân theo chỉ dẫn của họ mọi lúc"
    },
    "sources": [
     "DMV3"
@@ -557,7 +592,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Vạch kẻ đường",
-    "page": 13
+    "page": 13,
+    "quote": "không được lái xe vào hoặc băng ngang đường ngăn giữa này"
    },
    "sources": [
     "DMV3"
@@ -583,7 +619,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Vạch kẻ đường",
-    "page": 13
+    "page": 13,
+    "quote": "được phép vượt nếu vạch đứt ở bên cạnh làn đường bạn đang lái xe"
    },
    "sources": [
     "WOW",
@@ -610,7 +647,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Vạch kẻ đường",
-    "page": 13
+    "page": 13,
+    "quote": "không được vượt xe phía trước"
    },
    "sources": [
     "WOW",
@@ -637,7 +675,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Vạch kẻ đường",
-    "page": 13
+    "page": 13,
+    "quote": "không vượt qua hai đường liền nét màu vàng"
    },
    "sources": [
     "HB"
@@ -663,7 +702,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Vạch kẻ đường",
-    "page": 14
+    "page": 14,
+    "quote": "vạch đứt màu trắng là để phân chia làn đường"
    },
    "sources": [
     "DUS"
@@ -689,7 +729,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Làn đường rẽ trái ở giữa",
-    "page": 16
+    "page": 16,
+    "quote": "để chuẩn bị và thực hiện rẽ trái hoặc quay đầu"
    },
    "sources": [
     "WOW"
@@ -715,7 +756,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Làn đường cho carpool/HOV",
-    "page": 16
+    "page": 16,
+    "quote": "chỉ dành cho carpool, xe buýt, mô tô"
    },
    "sources": [
     "WOW"
@@ -739,7 +781,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Làn đường dành cho xe đạp",
-    "page": 17
+    "page": 18,
+    "quote": "trong làn đường dành cho xe đạp trong vòng 200 feet"
    },
    "sources": [
     "D5S",
@@ -767,7 +810,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Chọn làn đường",
-    "page": 15
+    "page": 15,
+    "quote": "sử dụng làn đường bên trái để vượt hoặc rẽ trái"
    },
    "sources": [
     "WOW",
@@ -792,7 +836,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đổi làn đường",
-    "page": 15
+    "page": 15,
+    "quote": "nhìn qua vai theo hướng bạn định di chuyển"
    },
    "sources": [
     "QZ",
@@ -815,9 +860,10 @@
    "answer": 0,
    "explain": "Làn trái để vượt; nếu chạy chậm hơn dòng xe, hãy sang phải.",
    "ref": {
-    "part": "Phần 6 – Lưu thông trên đường",
-    "section": "Chọn làn đường",
-    "page": 15
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Đông xe hoặc thời tiết xấu",
+    "page": 50,
+    "quote": "hãy chuyển sang bên phải"
    },
    "sources": [
     "QZ",
@@ -842,7 +888,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy tắc quyền ưu tiên – Giao lộ",
-    "page": 40
+    "page": 39,
+    "quote": "xe nào đến giao lộ trước sẽ có quyền ưu tiên"
    },
    "sources": [
     "WOW",
@@ -869,7 +916,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy tắc quyền ưu tiên – Giao lộ",
-    "page": 40
+    "page": 39,
+    "quote": "có biển báo dừng ở cả bốn góc"
    },
    "sources": [
     "WOW"
@@ -895,7 +943,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy tắc quyền ưu tiên – Giao lộ",
-    "page": 40
+    "page": 39,
+    "quote": "trên đường đi qua (tiếp tục đi thẳng) có quyền ưu tiên"
    },
    "sources": [
     "WOW"
@@ -921,7 +970,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Bùng binh",
-    "page": 41
+    "page": 40,
+    "quote": "đã ở trong bùng binh"
    },
    "sources": [
     "WOW"
@@ -947,7 +997,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy tắc quyền ưu tiên – Giao lộ",
-    "page": 40
+    "page": 39,
+    "quote": "nhường quyền ưu tiên cho bất kỳ người đi bộ hoặc xe nào đang đến gần"
    },
    "sources": [
     "DMV2",
@@ -974,7 +1025,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Người đi bộ – Lối băng qua đường",
-    "page": 42
+    "page": 41,
+    "quote": "dù có vạch kẻ đường hay không"
    },
    "sources": [
     "D5S",
@@ -999,7 +1051,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Người mù đi bộ",
-    "page": 43
+    "page": 42,
+    "quote": "đều có quyền ưu tiên tại mọi thời điểm"
    },
    "sources": [
     "WOW"
@@ -1023,7 +1076,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Người đi bộ",
-    "page": 42
+    "page": 41,
+    "quote": "hãy dừng lại ở vạch giới hạn và cho phép người đi bộ băng qua đường"
    },
    "sources": [
     "DMV2"
@@ -1047,8 +1101,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quyền ưu tiên – Giao lộ",
-    "page": null,
-    "pageNote": "Chưa xác định được trang chính xác."
+    "page": 39,
+    "quote": "chặn giao lộ khi không có đủ khoảng trống để băng qua hoàn toàn"
    },
    "sources": [
     "DMV3",
@@ -1076,7 +1130,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Xe cấp cứu",
-    "page": 45
+    "page": 45,
+    "quote": "dừng xe cho đến k"
    },
    "sources": [
     "DUS",
@@ -1101,7 +1156,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Xe cấp cứu",
-    "page": 45
+    "page": 45,
+    "quote": "trong vòng 300 feet"
    },
    "sources": [
     "HB"
@@ -1125,7 +1181,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Xe cấp cứu",
-    "page": 45
+    "page": 45,
+    "quote": "hãy tiếp tục đi qua giao lộ"
    },
    "sources": [
     "WOW"
@@ -1149,7 +1206,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Tránh sang một bên và chạy chậm lại",
-    "page": 50
+    "page": 45,
+    "quote": "hãy vượt lên và giảm tốc độ"
    },
    "sources": [
     "WOW"
@@ -1173,7 +1231,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Khu vực có trẻ em",
-    "page": 51
+    "page": 50,
+    "quote": "phải chạy chậm lại và chuẩn bị dừng"
    },
    "sources": [
     "DMV1",
@@ -1198,7 +1257,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Khu vực có trẻ em",
-    "page": 52
+    "page": 51,
+    "quote": "bạn phải dừng ở bất cứ chiều nào"
    },
    "sources": [
     "WOW"
@@ -1224,7 +1284,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Khu vực có trẻ em",
-    "page": 52
+    "page": 51,
+    "quote": "bạn không cần phải dừng lại"
    },
    "sources": [
     "HB"
@@ -1248,10 +1309,8 @@
    "answer": 0,
    "explain": "Xe từ lối vào nhà riêng hoặc bãi đậu đi ra phải nhường đường.",
    "ref": {
-    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
-    "section": "Quyền ưu tiên",
-    "page": null,
-    "pageNote": "Chưa xác định được trang chính xác."
+    "inHandbook": false,
+    "note": "Sổ tay lái xe không nói gì về việc ra đường từ lối vào nhà hay bãi đậu xe."
    },
    "sources": [
     "WOW"
@@ -1275,7 +1334,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Tốc độ (Luật tốc độ căn bản)",
-    "page": 68
+    "page": 67,
+    "quote": "luật tốc độ cơ bản"
    },
    "sources": [
     "DMV1",
@@ -1298,9 +1358,10 @@
    "answer": 0,
    "explain": "Theo Luật Tốc độ Căn bản, tốc độ phải an toàn với điều kiện.",
    "ref": {
-    "part": "Phần 8 – Lái xe an toàn",
-    "section": "Tốc độ (Luật tốc độ căn bản)",
-    "page": 68
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Đông xe hoặc thời tiết xấu",
+    "page": 50,
+    "quote": "bạn phải lái chậm hơn khi đông xe hoặc thời tiết xấu"
    },
    "sources": [
     "DMV4"
@@ -1324,7 +1385,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Tốc độ",
-    "page": 68
+    "page": 67,
+    "quote": "là 65 dặm một giờ"
    },
    "sources": [
     "DMV3"
@@ -1348,7 +1410,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Tốc độ",
-    "page": 68
+    "page": 67,
+    "quote": "là 65 dặm một giờ"
    },
    "sources": [
     "WOW"
@@ -1372,7 +1435,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Tốc độ",
-    "page": 68
+    "page": 67,
+    "quote": "55 dặm một giờ trên xa lộ hai làn không có dải phân cách"
    },
    "sources": [
     "WOW"
@@ -1394,9 +1458,10 @@
    "answer": 0,
    "explain": "Xe kéo rơ-moóc: tối đa 55 dặm/giờ, đi làn phải ngoài cùng.",
    "ref": {
-    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
-    "section": "Kéo",
-    "page": 50
+    "part": "Phần 8 – Lái xe an toàn",
+    "section": "Quản lý tốc độ của bạn",
+    "page": 67,
+    "quote": "kéo theo rơ moóc"
    },
    "sources": [
     "WOW"
@@ -1420,7 +1485,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Khu thương mại hoặc khu dân cư",
-    "page": 52
+    "page": 52,
+    "quote": "vận tốc giới hạn là 25 dặm một giờ, trừ khi có biển báo khác"
    },
    "sources": [
     "WOW",
@@ -1445,7 +1511,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Khu vực có trẻ em",
-    "page": 50
+    "page": 50,
+    "quote": "trong phạm vi 500 feet tính từ trường học"
    },
    "sources": [
     "WOW",
@@ -1470,7 +1537,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Các giao lộ bị khuất",
-    "page": 51
+    "page": 51,
+    "quote": "vận tốc giới hạn tại một giao lộ bị khuất là 15 dặm/giờ"
    },
    "sources": [
     "QZ",
@@ -1495,7 +1563,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Đường hẻm",
-    "page": 51
+    "page": 51,
+    "quote": "vận tốc giới hạn trong đường ngõ là 15 dặm một giờ"
    },
    "sources": [
     "HB"
@@ -1519,7 +1588,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Đường hẻm",
-    "page": 51
+    "page": 51,
+    "quote": "rộng dưới 25 feet"
    },
    "sources": [
     "HB"
@@ -1543,7 +1613,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Gần đường ray xe lửa",
-    "page": 51
+    "page": 51,
+    "quote": "trong vòng 100 feet nơi có đường xe lửa"
    },
    "sources": [
     "DMV1",
@@ -1569,7 +1640,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Đông xe hoặc thời tiết xấu",
-    "page": 50
+    "page": 50,
+    "quote": "nếu bạn lái xe nhanh hơn hoặc chậm hơn giới hạn tốc độ, bạn có thể bị phạt"
    },
    "sources": [
     "WOW"
@@ -1591,10 +1663,10 @@
    "answer": 0,
    "explain": "Xe chạy nhanh hơn hoặc chậm hơn hẳn dòng xe dễ gây va chạm.",
    "ref": {
-    "part": "Phần 8 – Lái xe an toàn",
-    "section": "Tốc độ",
-    "page": null,
-    "pageNote": "Chưa xác định được trang chính xác."
+    "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
+    "section": "Các nguyên nhân gây ra đâm xe",
+    "page": 77,
+    "quote": "một phương tiện đang đi nhanh hơn hoặc chậm hơn so với luồng giao thông"
    },
    "sources": [
     "D5S",
@@ -1619,7 +1691,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Xe buýt, xe điện, xe đẩy",
-    "page": 43
+    "page": 43,
+    "quote": "10 dặm một giờ"
    },
    "sources": [
     "HB"
@@ -1643,7 +1716,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
-    "page": 62
+    "page": 61,
+    "quote": "đường ướt: giảm tốc độ 5 đến 10 dặm/giờ"
    },
    "sources": [
     "HB"
@@ -1667,7 +1741,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
-    "page": 62
+    "page": 61,
+    "quote": "tuyết đóng cứng: giảm một nửa vận tốc"
    },
    "sources": [
     "HB"
@@ -1691,7 +1766,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
-    "page": 62
+    "page": 61,
+    "quote": "không quá 5 dặm/giờ"
    },
    "sources": [
     "HB"
@@ -1715,7 +1791,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
-    "page": 62
+    "page": 61,
+    "quote": "nếu bạn không thể nhìn xa hơn 100 feet"
    },
    "sources": [
     "HB"
@@ -1739,7 +1816,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bám sát",
-    "page": 57
+    "page": 57,
+    "quote": "quy tắc ba giây"
    },
    "sources": [
     "DUS",
@@ -1764,7 +1842,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Xe gắn máy",
-    "page": 44
+    "page": 44,
+    "quote": "giữ khoảng cách theo sau là bốn giây"
    },
    "sources": [
     "HB"
@@ -1788,7 +1867,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Quan sát",
-    "page": 57
+    "page": 57,
+    "quote": "ít nhất 10 giây"
    },
    "sources": [
     "QZ",
@@ -1813,7 +1893,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Quan sát",
-    "page": 57
+    "page": 57,
+    "quote": "luôn để mắt di chuyển"
    },
    "sources": [
     "DMV1"
@@ -1837,7 +1918,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bám sát",
-    "page": 57
+    "page": 57,
+    "quote": "nhấc chân ra khỏi bàn đạp ga"
    },
    "sources": [
     "QZ"
@@ -1861,7 +1943,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Không gian phía sau",
-    "page": 58
+    "page": 57,
+    "quote": "cho phép người bám đuôi đi qua"
    },
    "sources": [
     "DMV4",
@@ -1886,7 +1969,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Không gian phía sau",
-    "page": 58
+    "page": 57,
+    "quote": "xe bám sát ngay sau bạn"
    },
    "sources": [
     "QZ"
@@ -1910,7 +1994,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Không gian phía sau",
-    "page": 58
+    "page": 59,
+    "quote": "thường xuyên kiểm tra giao thông phía sau bạn"
    },
    "sources": [
     "QZ"
@@ -1934,7 +2019,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Điểm mù",
-    "page": 58
+    "page": 58,
+    "quote": "không quay toàn bộ cơ thể hoặc tay lái"
    },
    "sources": [
     "WOW"
@@ -1958,7 +2044,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Công nhân làm đường và khu vực công trường",
-    "page": 50
+    "page": 49,
+    "quote": "đi qua khu vực công trường một cách cẩn thận"
    },
    "sources": [
     "D5S"
@@ -1980,9 +2067,8 @@
    "answer": 0,
    "explain": "Chạy chậm để nhìn ngó gây kẹt xe và dễ bị đâm từ phía sau.",
    "ref": {
-    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
-    "section": "Công nhân làm đường và khu vực công trường",
-    "page": 50
+    "inHandbook": false,
+    "note": "Sổ tay lái xe không nói về việc chạy chậm để nhìn tai nạn."
    },
    "sources": [
     "QZ"
@@ -2006,7 +2092,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Nhập làn và thoát",
-    "page": 24
+    "page": 23,
+    "quote": "đi vào bằng hoặc gần bằng tốc độ các xe đang lưu thông"
    },
    "sources": [
     "DMV1",
@@ -2031,7 +2118,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Nhập làn và thoát",
-    "page": 24
+    "page": 23,
+    "quote": "dòng xe lưu thông trên cao tốc có quyền ưu tiên"
    },
    "sources": [
     "DUS",
@@ -2056,7 +2144,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Nhập làn và thoát",
-    "page": 24
+    "page": 23,
+    "quote": "năm giây (khoảng 400 feet)"
    },
    "sources": [
     "HB"
@@ -2080,7 +2169,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đổi làn đường",
-    "page": 15
+    "page": 23,
+    "quote": "hãy thực hiện từng bước một"
    },
    "sources": [
     "QZ"
@@ -2104,7 +2194,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Nhập làn và thoát",
-    "page": 23
+    "page": 24,
+    "quote": "chừa một khoảng trống đủ lớn"
    },
    "sources": [
     "D5S",
@@ -2127,9 +2218,8 @@
    "answer": 0,
    "explain": "Chỉ trở lại làn khi thấy đèn pha của xe bị vượt trong gương chiếu hậu.",
    "ref": {
-    "part": "Phần 6 – Lưu thông trên đường",
-    "section": "Cách vượt",
-    "page": 26
+    "inHandbook": false,
+    "note": "Sổ tay lái xe chỉ nói báo hiệu rồi trở lại làn cũ; không nói về việc nhìn đèn pha xe kia trong gương."
    },
    "sources": [
     "D5S"
@@ -2153,7 +2243,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Vượt xe",
-    "page": 25
+    "page": 24,
+    "quote": "trong phạm vi 100 feet"
    },
    "sources": [
     "HB"
@@ -2177,7 +2268,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Cách vượt",
-    "page": 26
+    "page": 25,
+    "quote": "có hai hoặc nhiều làn theo hướng đi của bạn"
    },
    "sources": [
     "DMV1"
@@ -2201,7 +2293,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Cách vượt",
-    "page": 26
+    "page": 25,
+    "quote": "không bao giờ lái xe ra khỏi mặt đường trải nhựa"
    },
    "sources": [
     "WG"
@@ -2225,7 +2318,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Bị vượt",
-    "page": 26
+    "page": 25,
+    "quote": "duy trì vị trí làn đường và tốc độ của bạn"
    },
    "sources": [
     "WOW"
@@ -2249,7 +2343,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Rẽ phải",
-    "page": 18
+    "page": 21,
+    "quote": "lề đường bên phải nhất"
    },
    "sources": [
     "DMV3"
@@ -2273,7 +2368,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Rẽ trái",
-    "page": 19
+    "page": 22,
+    "quote": "bắt đầu rẽ từ làn đường bên trái ngoài cùng"
    },
    "sources": [
     "DMV2"
@@ -2299,7 +2395,8 @@
    "ref": {
     "part": "Phần 5 – Giới thiệu về lái xe",
     "section": "Báo hiệu",
-    "page": 11
+    "page": 11,
+    "quote": "ít nhất 100 feet trước khi rẽ"
    },
    "sources": [
     "DUS",
@@ -2324,7 +2421,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Quay đầu",
-    "page": 20
+    "page": 20,
+    "quote": "ngoại trừ tại ngã tư hoặc trên đường cao tốc có dải phân cách"
    },
    "sources": [
     "QZ"
@@ -2348,7 +2446,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Quay đầu",
-    "page": 20
+    "page": 20,
+    "quote": "trong vòng 200 feet"
    },
    "sources": [
     "D5S",
@@ -2373,7 +2472,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Quay đầu",
-    "page": 20
+    "page": 20,
+    "quote": "khi bạn không thể nhìn rõ trong 200 feet theo mỗi hướng"
    },
    "sources": [
     "DUS"
@@ -2396,9 +2496,9 @@
    "explain": "Không dừng hay lùi trong giao lộ; đi tiếp và tìm đường khác.",
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
-    "section": "Rẽ trái",
-    "page": null,
-    "pageNote": "Chưa xác định được trang chính xác."
+    "section": "Chọn làn đường",
+    "page": 15,
+    "quote": "nếu bạn bị lỡ đường rẽ, hãy chạy tiếp"
    },
    "sources": [
     "QZ"
@@ -2422,7 +2522,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Các giao lộ bị khuất",
-    "page": 51
+    "page": 51,
+    "quote": "nếu bị cản tầm nhìn, hãy chạy từ từ lên phía trước"
    },
    "sources": [
     "QZ"
@@ -2446,7 +2547,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Gần đường ray xe lửa",
-    "page": 52
+    "page": 52,
+    "quote": "không có đủ chỗ để băng qua hoàn toàn đường ray"
    },
    "sources": [
     "DMV4"
@@ -2472,7 +2574,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Gần đường ray xe lửa",
-    "page": 51
+    "page": 51,
+    "quote": "cách đường ray gần nhất ít nhất 15 feet"
    },
    "sources": [
     "HB"
@@ -2496,7 +2599,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Kẹt trên đường ray",
-    "page": 71
+    "page": 70,
+    "quote": "ngay lập tức ra khỏi xe của bạn"
    },
    "sources": [
     "HB"
@@ -2520,7 +2624,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe tại lề đường sơn màu",
-    "page": 28
+    "page": 28,
+    "quote": "màu đỏ: cấm dừng, đứng đợi, hoặc đỗ xe"
    },
    "sources": [
     "DMV3",
@@ -2547,7 +2652,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe tại lề đường sơn màu",
-    "page": 28
+    "page": 28,
+    "quote": "biển số xe đặc biệt"
    },
    "sources": [
     "DMV1",
@@ -2575,7 +2681,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe tại lề đường sơn màu",
-    "page": 28
+    "page": 28,
+    "quote": "màu trắng: chỉ dừng"
    },
    "sources": [
     "WOW"
@@ -2601,7 +2708,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe tại lề đường sơn màu",
-    "page": 28
+    "page": 28,
+    "quote": "không dừng lại lâu hơn thời gian đã đăng"
    },
    "sources": [
     "WOW"
@@ -2627,7 +2735,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe tại lề đường sơn màu",
-    "page": 28
+    "page": 28,
+    "quote": "màu xanh lá cây: đỗ xe trong khoảng thời gian hạn chế"
    },
    "sources": [
     "WOW"
@@ -2653,7 +2762,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe song song",
-    "page": 26
+    "page": 26,
+    "quote": "cách lề đường trong khoảng 18 inch"
    },
    "sources": [
     "DMV1",
@@ -2679,7 +2789,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe song song",
-    "page": 26
+    "page": 26,
+    "quote": "dài hơn xe của bạn ít nhất 3 feet"
    },
    "sources": [
     "HB"
@@ -2703,7 +2814,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trên dốc",
-    "page": 27
+    "page": 27,
+    "quote": "xuống dốc: quay bánh xe về phía lề đường"
    },
    "sources": [
     "QZ",
@@ -2731,7 +2843,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trên dốc",
-    "page": 27
+    "page": 27,
+    "quote": "lên dốc: quay bánh xe ra xa phía lề đường"
    },
    "sources": [
     "WOW",
@@ -2758,7 +2871,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trên dốc",
-    "page": 27
+    "page": 27,
+    "quote": "không có lề đường: quay bánh xe về phía lề đường"
    },
    "sources": [
     "QZ"
@@ -2784,7 +2898,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trên dốc",
-    "page": 27
+    "page": 27,
+    "quote": "về số đối với hộp số sàn"
    },
    "sources": [
     "DMV2"
@@ -2808,7 +2923,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trái luật",
-    "page": 28
+    "page": 28,
+    "quote": "cách trụ nước cứu hỏa"
    },
    "sources": [
     "WOW",
@@ -2833,7 +2949,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trái luật",
-    "page": 28
+    "page": 28,
+    "quote": "trong vòng 20 feet cách lối qua đường cho người đi bộ"
    },
    "sources": [
     "WOW"
@@ -2857,7 +2974,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trái luật",
-    "page": 28
+    "page": 28,
+    "quote": "dành cho người khuyết tật trong vòng 3 feet"
    },
    "sources": [
     "HB"
@@ -2881,7 +2999,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trái luật",
-    "page": 28
+    "page": 28,
+    "quote": "không bao giờ đỗ xe hoặc để xe của bạn"
    },
    "sources": [
     "DMV3"
@@ -2907,7 +3026,8 @@
    "ref": {
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trên đường cao tốc",
-    "page": 29
+    "page": 29,
+    "quote": "lâu hơn 4 tiếng có thể sẽ bị kéo đi"
    },
    "sources": [
     "HB"
@@ -2931,7 +3051,8 @@
    "ref": {
     "part": "Phần 5 – Giới thiệu về lái xe",
     "section": "Sử dụng đèn pha",
-    "page": 11
+    "page": 11,
+    "quote": "trong vòng 500 feet"
    },
    "sources": [
     "DMV1",
@@ -2957,7 +3078,8 @@
    "ref": {
     "part": "Phần 5 – Giới thiệu về lái xe",
     "section": "Sử dụng đèn pha",
-    "page": 11
+    "page": 11,
+    "quote": "trong vòng 300 feet"
    },
    "sources": [
     "D5S",
@@ -2982,7 +3104,8 @@
    "ref": {
     "part": "Phần 5 – Giới thiệu về lái xe",
     "section": "Sử dụng đèn pha",
-    "page": 11
+    "page": 11,
+    "quote": "khoảng cách 1.000 feet"
    },
    "sources": [
     "DUS",
@@ -3007,7 +3130,8 @@
    "ref": {
     "part": "Phần 5 – Giới thiệu về lái xe",
     "section": "Sử dụng đèn pha",
-    "page": 11
+    "page": 11,
+    "quote": "cần gạt nước kính chắn gió do sương mù, trời mưa hoặc tuyết"
    },
    "sources": [
     "QZ",
@@ -3030,9 +3154,10 @@
    "answer": 0,
    "explain": "Không bao giờ lái xe chỉ bật đèn đỗ xe hoặc đèn sương mù.",
    "ref": {
-    "part": "Phần 8 – Lái xe an toàn",
-    "section": "Sương mù hoặc khói dày",
-    "page": 65
+    "part": "Phần 5 – Giới thiệu về lái xe",
+    "section": "Sử dụng đèn pha",
+    "page": 11,
+    "quote": "đèn đỗ xe là phạm luật"
    },
    "sources": [
     "QZ"
@@ -3056,7 +3181,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Sương mù hoặc khói dày",
-    "page": 65
+    "page": 64,
+    "quote": "bật đèn cốt"
    },
    "sources": [
     "DMV4",
@@ -3081,7 +3207,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bóng tối",
-    "page": 59
+    "page": 59,
+    "quote": "hãy nhìn vào lề đường bên phải của bạn"
    },
    "sources": [
     "QZ",
@@ -3106,7 +3233,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bóng tối",
-    "page": 59
+    "page": 59,
+    "quote": "đèn pha của xe bạn có thể chiếu tới"
    },
    "sources": [
     "D5S"
@@ -3130,7 +3258,8 @@
    "ref": {
     "part": "Phần 5 – Giới thiệu về lái xe",
     "section": "Sử dụng còi xe",
-    "page": 11
+    "page": 11,
+    "quote": "tránh va chạm"
    },
    "sources": [
     "HB"
@@ -3154,7 +3283,8 @@
    "ref": {
     "part": "Phần 5 – Giới thiệu về lái xe",
     "section": "Báo hiệu",
-    "page": 10
+    "page": 10,
+    "quote": "luôn báo hiệu khi bạn rẽ, chuyển làn, giảm tốc độ hoặc dừng lại"
    },
    "sources": [
     "HB"
@@ -3178,7 +3308,8 @@
    "ref": {
     "part": "Phần 5 – Giới thiệu về lái xe",
     "section": "Báo hiệu",
-    "page": 10
+    "page": 10,
+    "quote": "ra hiệu bằng tay"
    },
    "sources": [
     "HB"
@@ -3202,7 +3333,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
-    "page": 61
+    "page": 61,
+    "quote": "rất trơn trong vài phút đầu"
    },
    "sources": [
     "DMV2",
@@ -3227,7 +3359,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
-    "page": 61
+    "page": 61,
+    "quote": "đường trơn trượt"
    },
    "sources": [
     "D5S"
@@ -3251,7 +3384,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
-    "page": 61
+    "page": 61,
+    "quote": "cầu và cầu vượt thường hay đóng băng"
    },
    "sources": [
     "QZ"
@@ -3275,7 +3409,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Xe trượt trên nước",
-    "page": 63
+    "page": 62,
+    "quote": "không sử dụng phanh"
    },
    "sources": [
     "QZ",
@@ -3300,7 +3435,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Trượt bánh",
-    "page": 61
+    "page": 60,
+    "quote": "từ từ rút chân khỏi b"
    },
    "sources": [
     "HB"
@@ -3324,7 +3460,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bánh xe bị khóa cứng",
-    "page": 61
+    "page": 60,
+    "quote": "tác dụng lực mạnh lên bàn đạp phanh"
    },
    "sources": [
     "HB"
@@ -3348,7 +3485,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Nổ lốp",
-    "page": 69
+    "page": 68,
+    "quote": "giữ vô lăng bằng cả hai tay"
    },
    "sources": [
     "WOW"
@@ -3372,7 +3510,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Chệch khỏi mặt đường",
-    "page": 69
+    "page": 68,
+    "quote": "nắm chắc tay lái"
    },
    "sources": [
     "HB"
@@ -3396,7 +3535,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Gió mạnh",
-    "page": 64
+    "page": 63,
+    "quote": "khi lái xe trong gió lớn"
    },
    "sources": [
     "HB"
@@ -3420,7 +3560,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Lũ lụt",
-    "page": 64
+    "page": 63,
+    "quote": "hãy kiểm tra phanh"
    },
    "sources": [
     "WOW"
@@ -3444,7 +3585,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Xe hỏng trên xa lộ",
-    "page": 70
+    "page": 69,
+    "quote": "kéo xe một cách an toàn vào lề"
    },
    "sources": [
     "WOW"
@@ -3466,9 +3608,10 @@
    "answer": 0,
    "explain": "Tấp vào lề phải an toàn; không phanh gấp trừ khi cần.",
    "ref": {
-    "part": "Phần 8 – Lái xe an toàn",
-    "section": "Dừng xe khi bị cảnh sát yêu cầu",
-    "page": 65
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Các điểm dừng thi hành luật",
+    "page": 29,
+    "quote": "hãy đỗ sát vào lề đường bên phải"
    },
    "sources": [
     "WOW"
@@ -3492,7 +3635,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Sương mù hoặc khói dày",
-    "page": 65
+    "page": 64,
+    "quote": "hãy cân nhắc việc tấp vào lề đường"
    },
    "sources": [
     "HB"
@@ -3516,7 +3660,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Điểm mù của xe tải – No Zone",
-    "page": 43
+    "page": 42,
+    "quote": "điểm mù lớn"
    },
    "sources": [
     "DMV2",
@@ -3541,7 +3686,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Phanh xe (xe tải)",
-    "page": 44
+    "page": 43,
+    "quote": "gian hơn để dừng lại so với xe tải rỗng"
    },
    "sources": [
     "D5S"
@@ -3565,7 +3711,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Điểm mù của xe tải – No Zone",
-    "page": 43
+    "page": 42,
+    "quote": "nếu bạn không thể nhìn thấy gương bên của xe tải"
    },
    "sources": [
     "HB"
@@ -3589,7 +3736,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Khi vượt qua người đi xe đạp",
-    "page": 49
+    "page": 48,
+    "quote": "phải ít nhất ba feet"
    },
    "sources": [
     "WOW"
@@ -3613,7 +3761,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Xe điện chạy trên đường rày",
-    "page": 45
+    "page": 44,
+    "quote": "không bao giờ rẽ trước đầu"
    },
    "sources": [
     "HB"
@@ -3637,7 +3786,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy định khác",
-    "page": 52
+    "page": 52,
+    "quote": "không hút thuốc khi trẻ vị thành niên ngồi trong xe"
    },
    "sources": [
     "WOW"
@@ -3661,7 +3811,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy định khác",
-    "page": 52
+    "page": 52,
+    "quote": "không vận chuyển động vật ở phía sau xe bán tải"
    },
    "sources": [
     "HB"
@@ -3685,8 +3836,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy định khác",
-    "page": null,
-    "pageNote": "Chưa xác định được trang chính xác."
+    "page": 52,
+    "quote": "phạt tiền lên đến $1.000"
    },
    "sources": [
     "QZ"
@@ -3710,7 +3861,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Dây an toàn",
-    "page": 66
+    "page": 65,
+    "quote": "bạn và người đi cùng phải thắt dây an toàn"
    },
    "sources": [
     "D5S"
@@ -3734,7 +3886,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Dây an toàn",
-    "page": 66
+    "page": 65,
+    "quote": "dưới 16 tuổi và không thắt dây an toàn"
    },
    "sources": [
     "HB"
@@ -3758,7 +3911,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Dây an toàn",
-    "page": 66
+    "page": 65,
+    "quote": "không đeo dây nịt vai dưới cánh tay hoặc sau lưng"
    },
    "sources": [
     "HB"
@@ -3782,7 +3936,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Ghế an toàn cho trẻ em",
-    "page": 67
+    "page": 66,
+    "quote": "trẻ em dưới 8 tuổi hoặc cao dưới 4 feet 9 inch"
    },
    "sources": [
     "WOW"
@@ -3806,7 +3961,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Ghế an toàn cho trẻ em",
-    "page": 67
+    "page": 66,
+    "quote": "trẻ em dưới 2 tuổi, nặng dưới 40 pound"
    },
    "sources": [
     "WOW"
@@ -3830,7 +3986,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Túi khí",
-    "page": 68
+    "page": 67,
+    "quote": "cách nắp túi khí ít nhất 10 inch"
    },
    "sources": [
     "HB"
@@ -3854,7 +4011,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Trẻ em và động vật không người trông",
-    "page": 68
+    "page": 67,
+    "quote": "trẻ em từ 6 tuổi trở xuống ở một mình"
    },
    "sources": [
     "HB"
@@ -3878,7 +4036,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Điện thoại khi lái xe",
-    "page": 71
+    "page": 70,
+    "quote": "chuyển cuộc gọi vào thư thoại"
    },
    "sources": [
     "DMV3"
@@ -3902,7 +4061,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Điện thoại khi lái xe",
-    "page": 71
+    "page": 71,
+    "quote": "vuốt hoặc chạm duy nhất"
    },
    "sources": [
     "WOW"
@@ -3926,7 +4086,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Nhắn tin khi lái xe",
-    "page": 72
+    "page": 71,
+    "quote": "không gửi hoặc đọc tin nhắn văn bản"
    },
    "sources": [
     "WOW"
@@ -3948,10 +4109,10 @@
    "answer": 0,
    "explain": "Không được đeo tai nghe/nút tai bịt cả hai tai khi lái.",
    "ref": {
-    "part": "Phần 8 – Lái xe an toàn",
-    "section": "Lái xe mất tập trung",
-    "page": null,
-    "pageNote": "Chưa xác định được trang chính xác."
+    "part": "Phần 5 – Giới thiệu về lái xe",
+    "section": "Thính giác",
+    "page": 9,
+    "quote": "nút bịt lỗ tai"
    },
    "sources": [
     "DMV4",
@@ -3976,8 +4137,8 @@
    "ref": {
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Nguyên nhân va chạm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 77,
+    "quote": "người lái xe mất tập trung"
    },
    "sources": [
     "DMV2"
@@ -4001,7 +4162,8 @@
    "ref": {
     "part": "Phần 2 – Giấy phép tập lái và bằng lái",
     "section": "Những hạn chế và ngoại lệ đối với trẻ vị thành niên",
-    "page": 4
+    "page": 4,
+    "quote": "từ 11 giờ tối đến 5 giờ sáng"
    },
    "sources": [
     "DMV2"
@@ -4025,7 +4187,8 @@
    "ref": {
     "part": "Phần 2 – Giấy phép tập lái và bằng lái",
     "section": "Những hạn chế và ngoại lệ đối với trẻ vị thành niên",
-    "page": 4
+    "page": 4,
+    "quote": "hành khách dưới 20 tuổi"
    },
    "sources": [
     "WOW"
@@ -4049,7 +4212,8 @@
    "ref": {
     "part": "Phần 2 – Giấy phép tập lái và bằng lái",
     "section": "Đăng ký giấy phép lái xe",
-    "page": 3
+    "page": 3,
+    "quote": "10 tiếng lái xe ban đêm"
    },
    "sources": [
     "HB"
@@ -4073,7 +4237,8 @@
    "ref": {
     "part": "Phần 4 – Thay đổi, cấp lại, gia hạn",
     "section": "Thay đổi địa chỉ",
-    "page": 8
+    "page": 8,
+    "quote": "địa chỉ mới trong vòng 10 ngày"
    },
    "sources": [
     "HB"
@@ -4097,8 +4262,8 @@
    "ref": {
     "part": "Phần 11 – Đăng ký xe",
     "section": "Đăng ký xe",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 79; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 79,
+    "quote": "thông báo cho dmv trong vòng năm ngày"
    },
    "sources": [
     "DMV1",
@@ -4124,7 +4289,8 @@
    "ref": {
     "part": "Phần 3 – Quy trình thi",
     "section": "Bài thi kiến thức",
-    "page": 5
+    "page": 5,
+    "quote": "vượt qua ba lần trước khi phải đăng ký lại"
    },
    "sources": [
     "HB"
@@ -4148,7 +4314,8 @@
    "ref": {
     "part": "Phần 3 – Quy trình thi",
     "section": "Bài thi kiến thức",
-    "page": 5
+    "page": 5,
+    "quote": "phải đợi bảy ngày"
    },
    "sources": [
     "HB"
@@ -4172,7 +4339,8 @@
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Hệ thống điểm",
-    "page": 54
+    "page": 54,
+    "quote": "4 điểm trong 12 tháng"
    },
    "sources": [
     "WOW"
@@ -4194,10 +4362,10 @@
    "answer": 0,
    "explain": "Theo đề mẫu DMV hiện hành, mức án có thể đến 7 năm tù tiểu bang.",
    "ref": {
-    "part": "Phần 12 – An toàn lái xe",
-    "section": "An toàn lái xe (bỏ trốn cảnh sát)",
-    "page": null,
-    "pageNote": "Chưa xác định được trang chính xác."
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Trốn tránh việc thi hành luật",
+    "page": 53,
+    "quote": "lên đến bảy năm"
    },
    "sources": [
     "DMV2",
@@ -4222,8 +4390,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Giới hạn nồng độ cồn",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 73,
+    "quote": "0,08% hoặc cao hơn nếu bạn trên 21 tuổi"
    },
    "sources": [
     "QZ",
@@ -4237,7 +4405,7 @@
    "id": "q-7de035",
    "no": 169,
    "topic": "Rượu & ma túy",
-   "q": "Người lái dưới 21 tuổi phạm luật khi BAC từ:",
+   "q": "Người lái dưới 21 tuổi phạm luật khi nồng độ cồn trong máu (BAC) từ:",
    "options": [
     "0,01% trở lên",
     "0,05% trở lên",
@@ -4248,8 +4416,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Giới hạn nồng độ cồn",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 73,
+    "quote": "0,01% hoặc cao hơn nếu bạn dưới 21 tuổi"
    },
    "sources": [
     "WOW"
@@ -4262,7 +4430,7 @@
    "id": "q-28afe1",
    "no": 170,
    "topic": "Rượu & ma túy",
-   "q": "Người lái xe chở khách lấy tiền (hoặc xe cần bằng lái thương mại) phạm luật khi BAC từ:",
+   "q": "Người lái xe chở khách lấy tiền (hoặc xe cần bằng lái thương mại) phạm luật khi nồng độ cồn trong máu (BAC) từ:",
    "options": [
     "0,04% trở lên",
     "0,08% trở lên",
@@ -4273,8 +4441,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Giới hạn nồng độ cồn",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 73,
+    "quote": "0,04% hoặc cao hơn nếu bạn đang lái xe chở khách thuê"
    },
    "sources": [
     "WOW"
@@ -4298,8 +4466,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Luật đồng ý ngầm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 74,
+    "quote": "bạn đồng ý xét nghiệm hơi thở, máu hoặc nước tiểu"
    },
    "sources": [
     "D5S",
@@ -4325,8 +4493,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Luật đồng ý ngầm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 74,
+    "quote": "dmv sẽ đình chỉ hoặc thu hồi đặc quyền lái xe của bạn"
    },
    "sources": [
     "WOW"
@@ -4350,8 +4518,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Bình chứa đã mở",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 72,
+    "quote": "trong cốp xe hoặc nơi mà hành khách không ngồi"
    },
    "sources": [
     "DMV4",
@@ -4376,8 +4544,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Người lái dưới 21 tuổi",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 75,
+    "quote": "trừ khi có người từ 21 tuổi trở lên đi cùng"
    },
    "sources": [
     "HB"
@@ -4401,8 +4569,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Kết án DUI",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 74,
+    "quote": "phạt tù lên đến 6 tháng"
    },
    "sources": [
     "QZ",
@@ -4427,8 +4595,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Đình chỉ hành chính",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 74,
+    "quote": "trong vòng 10 ngày kể từ ngày bạn bị bắt"
    },
    "sources": [
     "WOW"
@@ -4452,8 +4620,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Thuốc",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 72,
+    "quote": "thuốc bạn mua từ bác sĩ hoặc nhà thuốc"
    },
    "sources": [
     "WOW"
@@ -4477,8 +4645,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Cần sa",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 72,
+    "quote": "hút thuốc hoặc ăn sản phẩm cần sa"
    },
    "sources": [
     "WOW"
@@ -4502,8 +4670,8 @@
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Kết án DUI",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 72; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 74,
+    "quote": "trong hồ sơ tài xế của bạn trong 10 năm"
    },
    "sources": [
     "HB"
@@ -4527,8 +4695,8 @@
    "ref": {
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Yêu cầu bảo hiểm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 76,
+    "quote": "$30.000 cho một người"
    },
    "sources": [
     "WOW"
@@ -4552,8 +4720,8 @@
    "ref": {
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Báo cáo va chạm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 78,
+    "quote": "báo cáo cho dmv trong vòng 10 ngày"
    },
    "sources": [
     "DMV2",
@@ -4579,8 +4747,8 @@
    "ref": {
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Báo cáo va chạm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 78,
+    "quote": "mỗi tài xế phải nộp báo cáo"
    },
    "sources": [
     "HB"
@@ -4604,8 +4772,8 @@
    "ref": {
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Va chạm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 77,
+    "quote": "trong vòng 24 giờ"
    },
    "sources": [
     "HB"
@@ -4629,8 +4797,8 @@
    "ref": {
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Va chạm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 77,
+    "quote": "để lại ghi chú với tên"
    },
    "sources": [
     "WOW"
@@ -4654,8 +4822,8 @@
    "ref": {
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Lái xe không có bảo hiểm",
-    "page": null,
-    "pageNote": "Phần này bắt đầu ở tr. 76; nội dung đã đối chiếu với sổ tay lái xe tiếng Anh trực tuyến (bản cập nhật 2025–2026)."
+    "page": 76,
+    "quote": "tối đa bốn năm nếu bạn bị va chạm"
    },
    "sources": [
     "WOW"
