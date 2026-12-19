@@ -60,8 +60,7 @@ for (const q of Q) {
   if (seenText.has(t)) err(id, `same question text as ${seenText.get(t)}`); else seenText.set(t, id);
   // Handbook reference: printed page + a short quote that must appear on that page of the handbook text.
   const r = q.ref || {};
-  if (r.inHandbook === false) { if (!r.note) err(id, 'a question not in the handbook needs ref.note saying so'); if (r.page != null) err(id, 'a question not in the handbook must not cite a page'); }
-  else if (!r.part || !r.section) err(id, 'ref needs part and section');
+  if (!r.part || !r.section) err(id, 'ref needs part and section');
   else if (!Number.isInteger(r.page) || !HB.pages[String(r.page)]) err(id, `ref.page ${r.page} is not a page of the handbook`);
   else {
     if (typeof r.quote !== 'string' || r.quote.trim().length < 8) err(id, 'ref needs a quote (8+ letters) from the cited page');

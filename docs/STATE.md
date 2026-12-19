@@ -1,10 +1,10 @@
 # State
 
-Last updated: 2026-12-19 (v1.10.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-19 (v1.12.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.10.0 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
-- **Bank:** 185 questions, 14 topics, numbers #1–185 in topic order, checked against the 2025 Vietnamese handbook
+- **Live:** v1.12.0 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Bank:** 182 questions, 14 topics, numbers #1–185 in topic order (#47, #77, #83 retired), checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
 - **Pictures:** 15 self-drawn scenes. Matched to official figures: #89, #106–#108. No official figure, drawn by
@@ -21,7 +21,6 @@ Choices made without Pine's clear OK, newest first, one line each with why. Olde
 - **GitHub About box** (Pine's step): GitHub refused the change from the work session. On the repo page, the gear next to About: paste the site link, add a one-line description and topics like dmv, california, vietnamese.
 - **More community question sets** (other Quizlet sets) not read yet: read them, or keep the bank as is?
 - 1.9.1: README shows six screenshots (Tùy chỉnh đề added); the link preview is now made by the screenshot run. Why: Pine asked for screenshots that match the release.
-- **Not in the handbook, keep or remove?** #47 (pulling out of a driveway), #77 (slowing to look at a crash), #83 (back in lane when you see its headlights in the mirror). Each now says "Câu này không có trong sổ tay lái xe." in its reference box.
 - **DUI** appears in 6 questions as just "DUI". The handbook writes "lái xe khi có ảnh hưởng (DUI)". Suggest writing it out the first time in each question, like BAC. Not changed: wording waits for Pine.
 - 1.10.0: the handbook's text by page is in the repo (`data/handbook/vi-2025-pages.json`) so CI can check every reference; the PDF itself is not. Why: the DMV licenses the handbook under CC BY-NC 4.0, which allows this with credit, and it makes the page check free and exact.
 - 1.10.0: for the 8 questions whose part was wrong, the section names now follow the handbook's headings (e.g. "Trốn tránh việc thi hành luật"). Why: matches what you see on that page.

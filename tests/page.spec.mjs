@@ -765,19 +765,15 @@ test('tags sit on the right, in a test and in an opened question', async ({ page
   }
 });
 
-// Pine (Dec 19): references must point to the right handbook page; a question the handbook doesn't cover says so plainly.
-test('reference box shows the printed page, or says the question is not in the handbook', async ({ page }) => {
-  const none = BANK.questions.find(x => x.ref.inHandbook === false), withPage = BANK.questions.find(x => x.no === 36);
+// Pine (Dec 19): references must point to the right handbook page (#36 is page 41).
+test('reference box shows the printed handbook page', async ({ page }) => {
+  const q = BANK.questions.find(x => x.no === 36);
   await tab(page, 'bank').click();
   await page.locator('#m-learn').click();
-  for (const [q, want, not] of [[withPage, `trang ${withPage.ref.page}`, 'không có trong sổ tay'], [none, 'Câu này không có trong sổ tay lái xe.', 'trang ']]) {
-    await page.locator('#b-q').fill('#' + q.no);
-    const item = page.locator('#b-list details.ritem').first();
-    await item.locator('summary').first().click();
-    await item.locator('details.more summary').click();
-    const box = item.locator('.refbox');
-    await expect(box).toContainText(want);
-    await expect(box).not.toContainText(not);
-    await item.locator('summary').first().click();
-  }
+  await page.locator('#b-q').fill('#' + q.no);
+  const item = page.locator('#b-list details.ritem').first();
+  await item.locator('summary').first().click();
+  await item.locator('details.more summary').click();
+  await expect(item.locator('.refbox')).toContainText(`trang ${q.ref.page}`);
+  expect(q.ref.page).toBe(41);
 });

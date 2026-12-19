@@ -2,6 +2,13 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.12.0 — 2026-12-19
+- Removed #47, #77 and #83, the three questions the handbook doesn't cover (Pine's call). Their numbers are retired, so every other question keeps its number. The bank now has 182 questions.
+- 1.11.0 (keeping them as a marked overview in Câu hỏi) was undone with a git revert; history is kept.
+
+## 1.11.0 — 2026-12-19 (undone in 1.12.0)
+- The three questions stayed in Câu hỏi, marked "Ngoài sổ tay lái xe", and were left out of tests, stats and counts.
+
 ## 1.10.0 — 2026-12-19
 - Handbook references checked against the Vietnamese handbook PDF (DL 600 V R6/2025), page by page: 96 page numbers fixed (for example #36 is page 41, not 42), 8 part names fixed, and the 27 alcohol, insurance and DMV questions that had no page now have one. Pages are the numbers printed on the pages.
 - Every reference carries a short quote from its page, and the bank check fails if the quote isn't on the cited page or the part doesn't match the page. The check reads `data/handbook/vi-2025-pages.json`, the handbook's text by page (CC BY-NC 4.0, DMV).

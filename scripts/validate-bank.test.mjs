@@ -25,7 +25,6 @@ const cases = [
   ['reference without quote', b => { delete b.questions[0].ref.quote; }, 'needs a quote'],
   ['reference page outside the handbook', b => { b.questions[0].ref.page = 500; }, 'is not a page of the handbook'],
   ['reference part does not match its page', b => { const q = b.questions.find(q => q.ref.page === 41); q.ref.part = 'Phần 6 – x'; }, 'is in Phần 7'],
-  ['not-in-handbook question without a note', b => { const q = b.questions.find(q => q.ref.inHandbook === false); delete q.ref.note; }, 'needs ref.note'],
   ['unknown picture', b => { b.questions.find(q => q.img).img = 'no-such-picture'; }, 'is not drawn'],
 ];
 

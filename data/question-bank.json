@@ -61,7 +61,11 @@
   "imageNote": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
   "numbering": {
    "lastNo": 185,
-   "retiredNos": [],
+   "retiredNos": [
+    47,
+    77,
+    83
+   ],
    "rule": "id = hidden permanent key (stats and saved tests use it; never change or reuse). no = number shown to people (#59); assigned once, new questions get lastNo+1, removed questions put their no in retiredNos and it is never reused. See docs/question-ids.md."
   }
  },
@@ -1297,29 +1301,6 @@
    "imgKind": "scene"
   },
   {
-   "id": "q-80960a",
-   "no": 47,
-   "topic": "Quyền ưu tiên",
-   "q": "Bạn lái từ lối ra vào nhà riêng hoặc bãi đậu xe ra đường. Bạn phải:",
-   "options": [
-    "Nhường mọi xe và người đi bộ trên đường",
-    "Đi trước vì bạn đã chờ ở đó trước",
-    "Bấm còi báo hiệu rồi chạy ra"
-   ],
-   "answer": 0,
-   "explain": "Xe từ lối vào nhà riêng hoặc bãi đậu đi ra phải nhường đường.",
-   "ref": {
-    "inHandbook": false,
-    "note": "Sổ tay lái xe không nói gì về việc ra đường từ lối vào nhà hay bãi đậu xe."
-   },
-   "sources": [
-    "WOW"
-   ],
-   "sourceCount": 1,
-   "official": false,
-   "status": "section_only"
-  },
-  {
    "id": "q-6c982a",
    "no": 48,
    "topic": "Tốc độ",
@@ -2055,29 +2036,6 @@
    "status": "ok"
   },
   {
-   "id": "q-b6ec77",
-   "no": 77,
-   "topic": "Quan sát & khoảng cách",
-   "q": "Chạy chậm lại chỉ để nhìn tai nạn hoặc xe hỏng bên đường sẽ:",
-   "options": [
-    "Gây kẹt xe và dễ gây va chạm phía sau",
-    "Giúp giao thông lưu thông tốt hơn",
-    "Không ảnh hưởng gì"
-   ],
-   "answer": 0,
-   "explain": "Chạy chậm để nhìn ngó gây kẹt xe và dễ bị đâm từ phía sau.",
-   "ref": {
-    "inHandbook": false,
-    "note": "Sổ tay lái xe không nói về việc chạy chậm để nhìn tai nạn."
-   },
-   "sources": [
-    "QZ"
-   ],
-   "sourceCount": 1,
-   "official": false,
-   "status": "ok"
-  },
-  {
    "id": "q-1e21d4",
    "no": 78,
    "topic": "Xa lộ, vượt & rẽ",
@@ -2202,29 +2160,6 @@
     "QZ"
    ],
    "sourceCount": 2,
-   "official": true,
-   "status": "ok"
-  },
-  {
-   "id": "q-041142",
-   "no": 83,
-   "topic": "Xa lộ, vượt & rẽ",
-   "q": "Sau khi vượt xe khác, bạn có thể trở lại làn cũ an toàn khi:",
-   "options": [
-    "Thấy đèn pha của xe đó trong gương chiếu hậu",
-    "Không còn thấy xe đó bên phải",
-    "Vừa vượt qua đầu xe đó"
-   ],
-   "answer": 0,
-   "explain": "Chỉ trở lại làn khi thấy đèn pha của xe bị vượt trong gương chiếu hậu.",
-   "ref": {
-    "inHandbook": false,
-    "note": "Sổ tay lái xe chỉ nói báo hiệu rồi trở lại làn cũ; không nói về việc nhìn đèn pha xe kia trong gương."
-   },
-   "sources": [
-    "D5S"
-   ],
-   "sourceCount": 1,
    "official": true,
    "status": "ok"
   },
