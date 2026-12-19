@@ -10,7 +10,6 @@ const byText = new Map(BANK.questions.map(q => [q.q, q]));
 const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, fullPage: false });
 
 // Redesign flow (Dec 19 mockup). File names: F<step>-<what>; the step before says what triggers it.
-const seedWeak = n => ids => { const S = {}; ids.slice(0, n).forEach(id => S[id] = { s: 2, w: 2, l: 0, k: 0, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); };
 const right = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click(); };
 const wrong = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${(q.answer + 1) % q.options.length}"]`).click(); };
 
@@ -64,8 +63,12 @@ test('weak dialog: none and many', async ({ page }) => {
   await page.goto(PAGE);
   await page.locator('#go-weak').click();
   await shot(page, 'F16-weak-none');                          // no history: nothing to review
-  const ids = BANK.questions.map(q => q.id);
-  await page.evaluate(seedWeak(45), ids); await page.reload();
+});
+
+test('weak dialog: many', async ({ page }) => {
+  const ids = BANK.questions.map(q => q.id).slice(0, 45);
+  await page.addInitScript(ids => { const S = {}; ids.forEach(id => S[id] = { s: 2, w: 2, l: 0, k: 0, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, ids);
+  await page.goto(PAGE);
   await page.locator('#go-weak').click();
   await shot(page, 'F17-weak-many');                          // 45 weak: 10/20/40/Tất cả all open
 });
