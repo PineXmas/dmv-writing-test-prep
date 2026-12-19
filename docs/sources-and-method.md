@@ -27,5 +27,5 @@
 5. Items that conflict with the current handbook or are not in it are listed under `flags`, not used in tests.
 
 ## Counts
-- 183 kept (#186 added in 1.13.0: the one DMV sample question that was missing), every one with a handbook page checked against the PDF (1.10.0); 54 seen in 2+ sources; 51 official. #47, #77, #83 were removed in 1.12.0 because the handbook doesn't cover them (Pine's call).
+- 203 kept (#186 added in 1.13.0: the one DMV sample question that was missing; #187–#206 added in 1.14.0 from the handbook, the coverage check and four Quizlet sets shared by test takers), every one with a handbook page checked against the PDF (1.10.0); 56 seen in 2+ sources; 51 official; 54 Thường gặp (1.14.0 rule: DMV sample test or 2014 booklet, or 2+ Quizlet sets from test takers). #47, #77, #83 were removed in 1.12.0 because the handbook doesn't cover them (Pine's call).
 - Flags: 3 outdated, 4 conflicting, 3 groups not in handbook.

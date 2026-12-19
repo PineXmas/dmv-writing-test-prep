@@ -44,7 +44,11 @@
    "WOW": "WOW Law Group: 150 câu + 14 đề (5/2026)",
    "DUS": "dmvcalifornia.us: đề tiếng Việt số 1",
    "WG": "Wayground: “CA DMV practice questions” (tiếng Anh)",
-   "HB": "Chỉ từ sổ tay lái xe"
+   "HB": "Chỉ từ sổ tay lái xe",
+   "QS1": "Quizlet: bộ đề người thi chia sẻ “dmv permit test” (tiếng Việt, 2026)",
+   "QS2": "Quizlet: bộ đề người thi chia sẻ “DMV California Written test 2026” (tiếng Anh)",
+   "QS3": "Quizlet: bộ đề người thi chia sẻ “Lái xe” (tiếng Việt, đầu 2026, có hình)",
+   "QS4": "Quizlet: bộ đề người thi chia sẻ “DMV 2025 California Drivers Knowledge Test” (tiếng Anh)"
   },
   "built": "2026-12-16",
   "pageNote": "Số trang là số in trên mỗi trang của sổ tay lái xe tiếng Việt (bản © 2025). Mọi số trang đã được đối chiếu với bản PDF của DMV.",
@@ -56,11 +60,15 @@
    "D5S": "https://www.dmv.ca.gov/portal/file/dl-5s-vi-pdf",
    "DUS": "https://dmvcalifornia.us/blog/category/thi-dmv-ting-vit",
    "WG": "https://www.wayground.com/admin/quiz/65e8c75731910df50e3d9bdb/ca-dmv-practice-questions",
-   "HB": "https://dmv.ca.gov/portal/file/california-driver-handbook-vietnamese-pdf"
+   "HB": "https://dmv.ca.gov/portal/file/california-driver-handbook-vietnamese-pdf",
+   "QS1": "https://quizlet.com/1211940789/",
+   "QS2": "https://quizlet.com/1167302512/",
+   "QS3": "https://quizlet.com/1167876318/",
+   "QS4": "https://quizlet.com/1014693543/"
   },
   "imageNote": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
   "numbering": {
-   "lastNo": 186,
+   "lastNo": 206,
    "retiredNos": [
     47,
     77,
@@ -93,6 +101,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "tl-flash-red",
    "imgKind": "sign"
@@ -121,6 +130,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "tl-flash-yellow",
    "imgKind": "sign"
@@ -148,6 +158,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "tl-yellow",
    "imgKind": "sign"
@@ -175,6 +186,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "tl-red-arrow",
    "imgKind": "sign"
@@ -202,6 +214,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "tl-yellow-arrow",
    "imgKind": "sign"
@@ -229,6 +242,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "tl-flash-yellow-arrow",
    "imgKind": "sign"
@@ -257,6 +271,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "tl-green-arrow",
    "imgKind": "sign"
@@ -285,6 +300,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "tl-dark",
    "imgKind": "sign"
@@ -312,6 +328,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -337,6 +354,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -362,6 +380,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "stop",
    "imgKind": "sign"
@@ -389,6 +408,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "yield",
    "imgKind": "sign"
@@ -416,6 +436,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "school",
    "imgKind": "sign"
@@ -443,6 +464,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "railroad",
    "imgKind": "sign"
@@ -471,6 +493,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "warn",
    "imgKind": "sign"
@@ -494,10 +517,13 @@
     "quote": "khúc quanh"
    },
    "sources": [
-    "QZ"
+    "QZ",
+    "QS1",
+    "QS3"
    ],
-   "sourceCount": 1,
+   "sourceCount": 3,
    "official": false,
+   "hot": true,
    "status": "ok",
    "img": "curve-left",
    "imgKind": "sign"
@@ -527,6 +553,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "work-zone",
    "imgKind": "sign"
@@ -554,6 +581,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -579,6 +607,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -604,6 +633,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "mk-double-wide",
    "imgKind": "sign"
@@ -632,6 +662,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "mk-broken-mine",
    "imgKind": "sign"
@@ -660,6 +691,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "mk-solid-mine",
    "imgKind": "sign"
@@ -687,6 +719,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "mk-double",
    "imgKind": "sign"
@@ -714,6 +747,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "mk-white-broken",
    "imgKind": "sign"
@@ -741,6 +775,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "sc-center-turn",
    "imgKind": "scene"
@@ -768,6 +803,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -795,6 +831,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "sc-bike-lane",
    "imgKind": "scene"
@@ -823,6 +860,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -849,6 +887,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -875,6 +914,85 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-275ebe",
+   "no": 190,
+   "topic": "Vạch kẻ & làn đường",
+   "q": "Làn bạn đang chạy được kẻ bằng các vạch trắng đứt đoạn to và dày. Điều đó cho biết:",
+   "options": [
+    "Làn sắp hết hoặc là làn ra khỏi xa lộ",
+    "Làn dành cho xe chạy nhanh",
+    "Được dừng xe tạm thời"
+   ],
+   "answer": 0,
+   "explain": "Chuẩn bị ra khỏi xa lộ hoặc nhập làn, và tìm biển báo đi kèm.",
+   "ref": {
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Dấu hiệu hết làn đường",
+    "page": 14,
+    "quote": "hãy chuẩn bị ra khỏi xa lộ hoặc sắp hết làn đường"
+   },
+   "sources": [
+    "QS1"
+   ],
+   "sourceCount": 1,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-7bced8",
+   "no": 191,
+   "topic": "Vạch kẻ & làn đường",
+   "q": "Hai vạch liền màu trắng giữa làn thường và làn HOV (carpool) có nghĩa là:",
+   "options": [
+    "Không được chuyển làn qua vạch này",
+    "Được chuyển làn nếu an toàn",
+    "Chỉ xe máy được chạy qua"
+   ],
+   "answer": 0,
+   "explain": "Chờ tới đoạn có vạch trắng đứt mới được chuyển làn.",
+   "ref": {
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Vạch kẻ đường",
+    "page": 14,
+    "quote": "Không bao giờ chuyển làn đường trên hai vạch liền màu trắng"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-59f32c",
+   "no": 192,
+   "topic": "Vạch kẻ & làn đường",
+   "q": "Một hàng hình tam giác trắng vẽ ngang làn đường (vạch nhường đường) cho biết:",
+   "options": [
+    "Chỗ bạn phải nhường đường hoặc dừng lại",
+    "Chỗ được phép vượt xe",
+    "Phía trước có gờ giảm tốc"
+   ],
+   "answer": 0,
+   "explain": "Các tam giác chĩa về phía xe đang tới, chỉ chỗ phải nhường đường hoặc dừng.",
+   "ref": {
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Vạch nhường đường",
+    "page": 14,
+    "quote": "Vạch nhường đường là một đường hình tam giác màu trắng"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -901,6 +1019,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "sc-uncontrolled",
    "imgKind": "scene"
@@ -928,6 +1047,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "sc-4way-stop",
    "imgKind": "scene"
@@ -955,6 +1075,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "sc-t",
    "imgKind": "scene"
@@ -982,6 +1103,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "sc-roundabout",
    "imgKind": "scene"
@@ -1010,6 +1132,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "sc-left-turn",
    "imgKind": "scene"
@@ -1038,6 +1161,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1063,6 +1187,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1088,6 +1213,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1115,6 +1241,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "official_only",
    "img": "sc-gridlock",
    "imgKind": "scene"
@@ -1143,6 +1270,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1168,6 +1296,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1193,6 +1322,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1218,6 +1348,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1244,6 +1375,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1269,6 +1401,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "sc-school-bus",
    "imgKind": "scene"
@@ -1296,9 +1429,88 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "sc-school-bus-divided",
    "imgKind": "scene"
+  },
+  {
+   "id": "q-d3876b",
+   "no": 196,
+   "topic": "Quyền ưu tiên",
+   "q": "Ở bùng binh có nhiều làn, muốn rẽ phải bạn nên:",
+   "options": [
+    "Vào làn bên phải và ra ở làn bên phải",
+    "Vào làn bên trái rồi cắt sang phải",
+    "Vào làn nào cũng được"
+   ],
+   "answer": 0,
+   "explain": "Chọn làn vào và ra theo hướng bạn muốn đi.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Bùng binh",
+    "page": 40,
+    "quote": "Hãy chọn làn đường bên phải và lối ra trong làn đường bên phải"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-970175",
+   "no": 197,
+   "topic": "Quyền ưu tiên",
+   "q": "Bạn lỡ (huốt) lối ra trong bùng binh. Bạn nên:",
+   "options": [
+    "Tiếp tục đi vòng đến khi trở lại lối ra",
+    "Dừng lại rồi lùi xe",
+    "Đi ngược chiều cho nhanh"
+   ],
+   "answer": 0,
+   "explain": "Không dừng, không lùi; đi thêm một vòng.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Bùng binh",
+    "page": 40,
+    "quote": "Nếu bị lỡ chỗ rẽ, hãy tiếp tục đi vòng"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-936e46",
+   "no": 202,
+   "topic": "Quyền ưu tiên",
+   "q": "Xe nào bắt buộc phải dừng trước khi băng qua đường ray?",
+   "options": [
+    "Xe có biển báo vật liệu nguy hiểm hình thoi",
+    "Xe bán tải kéo thuyền",
+    "Mọi xe có từ ba trục trở lên"
+   ],
+   "answer": 0,
+   "explain": "Xe buýt, xe buýt trường học và xe chở vật liệu nguy hiểm phải dừng trước đường ray; hãy để ý khi chạy sau chúng.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Xe chở vật liệu nguy hiểm",
+    "page": 50,
+    "quote": "Các phương tiện có biển báo này phải dừng lại trước khi"
+   },
+   "sources": [
+    "QS4"
+   ],
+   "sourceCount": 1,
+   "official": false,
+   "hot": false,
+   "status": "ok"
   },
   {
    "id": "q-6c982a",
@@ -1324,6 +1536,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1349,6 +1562,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1374,6 +1588,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1399,6 +1614,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1424,6 +1640,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1449,6 +1666,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1475,6 +1693,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1501,6 +1720,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1527,6 +1747,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1552,6 +1773,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1577,6 +1799,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1604,6 +1827,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1629,6 +1853,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1655,6 +1880,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "official_only"
   },
   {
@@ -1680,6 +1906,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1705,6 +1932,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1730,6 +1958,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1755,6 +1984,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1780,6 +2010,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1806,6 +2037,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1831,6 +2063,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1857,6 +2090,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1882,6 +2116,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1907,6 +2142,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1933,6 +2169,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -1958,6 +2195,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -1983,6 +2221,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2008,6 +2247,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2033,6 +2273,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2059,6 +2300,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2085,6 +2327,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2110,6 +2353,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2135,6 +2379,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2161,6 +2406,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2186,6 +2432,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2211,6 +2458,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2236,6 +2484,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2261,6 +2510,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2286,6 +2536,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2311,6 +2562,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2336,6 +2588,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "sc-oneway",
    "imgKind": "scene"
@@ -2360,10 +2613,13 @@
    },
    "sources": [
     "DUS",
-    "WOW"
+    "WOW",
+    "QS1",
+    "QS4"
    ],
-   "sourceCount": 2,
+   "sourceCount": 4,
    "official": false,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2389,6 +2645,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2415,6 +2672,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2440,13 +2698,14 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
    "id": "q-a80ae6",
    "no": 94,
    "topic": "Xa lộ, vượt & rẽ",
-   "q": "Bạn đã gần qua hết giao lộ thì nhớ ra mình cần rẽ trái. Bạn nên:",
+   "q": "Bạn đã gần qua hết giao lộ thì mới nhớ ra cần rẽ trái (lỡ/huốt chỗ rẽ). Bạn nên:",
    "options": [
     "Đi tiếp đến giao lộ kế và tìm đường quay lại",
     "Dừng lại trong giao lộ chờ tới lúc rẽ được",
@@ -2465,6 +2724,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "section_only"
   },
   {
@@ -2490,6 +2750,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2515,6 +2776,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "sc-rail-queue",
    "imgKind": "scene"
@@ -2542,6 +2804,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2567,6 +2830,59 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-629ba7",
+   "no": 194,
+   "topic": "Xa lộ, vượt & rẽ",
+   "q": "Làn rẽ phải dành riêng (không nhập vào làn khác) cho phép bạn:",
+   "options": [
+    "Rẽ phải không cần dừng, kể cả khi đèn đỏ",
+    "Rẽ mà không phải nhường người đi bộ",
+    "Đi thẳng qua giao lộ nếu đường trống"
+   ],
+   "answer": 0,
+   "explain": "Trừ khi làn đó có đèn hoặc biển riêng; luôn nhường người đi bộ.",
+   "ref": {
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Rẽ phải vào đường có làn đường dành riêng",
+    "page": 19,
+    "quote": "Làn đường dành riêng cho rẽ phải không nhập vào làn đường khác"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-09f5d5",
+   "no": 195,
+   "topic": "Xa lộ, vượt & rẽ",
+   "q": "Khi dừng chờ rẽ trái, bánh xe của bạn nên:",
+   "options": [
+    "Hướng thẳng về phía trước cho đến lúc rẽ",
+    "Bẻ sẵn sang trái để rẽ cho nhanh",
+    "Bẻ sẵn sang phải để tránh xe tới"
+   ],
+   "answer": 0,
+   "explain": "Nếu bánh đã bẻ trái mà xe bị tông từ sau, bạn có thể bị đẩy vào xe ngược chiều.",
+   "ref": {
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Rẽ trái",
+    "page": 19,
+    "quote": "Hãy giữ cho bánh xe của bạn hướng thẳng phía trước"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2595,6 +2911,7 @@
    ],
    "sourceCount": 4,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2622,6 +2939,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "curb-blue",
    "imgKind": "sign"
@@ -2649,6 +2967,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "curb-white",
    "imgKind": "sign"
@@ -2676,6 +2995,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "curb-yellow",
    "imgKind": "sign"
@@ -2703,6 +3023,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "curb-green",
    "imgKind": "sign"
@@ -2732,6 +3053,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2757,6 +3079,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2784,6 +3107,7 @@
    ],
    "sourceCount": 3,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "park-down-curb",
    "imgKind": "scene"
@@ -2812,6 +3136,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "park-up-curb",
    "imgKind": "scene"
@@ -2839,6 +3164,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok",
    "img": "park-no-curb",
    "imgKind": "scene"
@@ -2866,6 +3192,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -2892,6 +3219,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2917,6 +3245,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2942,6 +3271,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -2967,6 +3297,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok",
    "img": "crosshatch",
    "imgKind": "sign"
@@ -2994,6 +3325,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3021,6 +3353,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3047,6 +3380,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3073,6 +3407,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3099,6 +3434,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3124,6 +3460,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3150,6 +3487,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3176,6 +3514,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3201,6 +3540,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3226,6 +3566,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3251,6 +3592,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3276,6 +3618,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3302,6 +3645,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3327,6 +3671,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3352,6 +3697,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3378,6 +3724,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3403,6 +3750,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3428,6 +3776,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3453,6 +3802,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3478,6 +3828,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3503,6 +3854,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3528,6 +3880,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3553,6 +3906,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3578,6 +3932,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3603,6 +3958,137 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-a5a990",
+   "no": 187,
+   "topic": "Thời tiết & khẩn cấp",
+   "q": "Bạn thấy một vụ va chạm phía trước. Cách nào để báo cho các xe phía sau?",
+   "options": [
+    "Bật đèn nháy khẩn cấp hoặc đạp nhẹ phanh vài lần",
+    "Bấm còi liên tục cho đến khi qua chỗ đó",
+    "Bật đèn pha chiếu xa và chạy chậm lại"
+   ],
+   "answer": 0,
+   "explain": "Bật đèn nháy khẩn cấp, gõ nhẹ bàn đạp phanh 3 đến 4 lần, hoặc ra dấu tay khi giảm tốc và dừng.",
+   "ref": {
+    "part": "Phần 5 – Giới thiệu về lái xe",
+    "section": "Sử dụng đèn nháy khẩn cấp",
+    "page": 12,
+    "quote": "Gõ nhẹ bàn đạp phanh của bạn ba hoặc bốn lần"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-e27eb0",
+   "no": 188,
+   "topic": "Thời tiết & khẩn cấp",
+   "q": "Xe bị sự cố phải dừng bên đường nhưng không có đèn nháy khẩn cấp. Bạn nên:",
+   "options": [
+    "Bật đèn báo rẽ",
+    "Bật đèn trong xe",
+    "Không cần báo hiệu gì"
+   ],
+   "answer": 0,
+   "explain": "Nếu xe không có đèn nháy khẩn cấp, hãy dùng đèn báo rẽ.",
+   "ref": {
+    "part": "Phần 5 – Giới thiệu về lái xe",
+    "section": "Sử dụng đèn nháy khẩn cấp",
+    "page": 12,
+    "quote": "hãy sử dụng đèn báo rẽ"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-b8f9fd",
+   "no": 189,
+   "topic": "Thời tiết & khẩn cấp",
+   "q": "Xe bị sự cố và bạn phải dừng. Không nên dừng ở đâu?",
+   "options": [
+    "Ngay sau đỉnh dốc hoặc khúc quanh",
+    "Sát lề phải, xa dòng xe",
+    "Nơi xe phía sau nhìn thấy rõ"
+   ],
+   "answer": 0,
+   "explain": "Xe phía sau có thể không kịp thấy bạn sau đỉnh dốc hay khúc quanh.",
+   "ref": {
+    "part": "Phần 5 – Giới thiệu về lái xe",
+    "section": "Sử dụng đèn nháy khẩn cấp",
+    "page": 12,
+    "quote": "Đừng dừng xe khi vừa qua khỏi một ngọn dốc"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-5be2ba",
+   "no": 205,
+   "topic": "Thời tiết & khẩn cấp",
+   "q": "Xe bị kẹt trong tuyết hoặc bùn. Bạn nên:",
+   "options": [
+    "Về số thấp, giữ bánh thẳng, đạp ga nhẹ",
+    "Đạp mạnh ga cho bánh quay thật nhanh",
+    "Tắt máy và đẩy xe ra"
+   ],
+   "answer": 0,
+   "explain": "Tiến rồi lùi từ từ, không để bánh quay tại chỗ; có thể kê ván hoặc cành cây dưới lốp.",
+   "ref": {
+    "part": "Phần 8 – Lái xe an toàn",
+    "section": "Bị mắc kẹt trong tuyết hoặc bùn",
+    "page": 62,
+    "quote": "Chuyển sang số thấp và giữ cho bánh trước thẳng"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-a14529",
+   "no": 206,
+   "topic": "Thời tiết & khẩn cấp",
+   "q": "Trời cực nóng. Để xe không bị quá nóng, bạn nên:",
+   "options": [
+    "Xem đồng hồ nhiệt độ và tắt điều hòa",
+    "Chạy tốc độ cao cho gió làm mát máy",
+    "Mở điều hòa ở mức lạnh nhất"
+   ],
+   "answer": 0,
+   "explain": "Tránh chạy tốc độ cao trong thời gian dài.",
+   "ref": {
+    "part": "Phần 8 – Lái xe an toàn",
+    "section": "Điều kiện quá nóng",
+    "page": 69,
+    "quote": "Tránh lái xe ở tốc độ cao trong thời gian dài"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3629,6 +4115,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3654,6 +4141,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3679,6 +4167,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3704,6 +4193,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3729,6 +4219,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3754,6 +4245,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3779,6 +4271,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3804,7 +4297,139 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "section_only"
+  },
+  {
+   "id": "q-8ea397",
+   "no": 193,
+   "topic": "Chia sẻ đường",
+   "q": "Bạn chỉ được lái xe vào làn xe đạp khi:",
+   "options": [
+    "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 200 feet",
+    "Đường đang kẹt xe vào giờ cao điểm",
+    "Không thấy người đi xe đạp nào gần đó"
+   ],
+   "answer": 0,
+   "explain": "Ngoài ba trường hợp này, lái vào làn xe đạp là phạm luật.",
+   "ref": {
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Làn đường dành cho xe đạp",
+    "page": 17,
+    "quote": "Lái xe trong làn đường dành cho xe đạp là bất hợp pháp trừ khi"
+   },
+   "sources": [
+    "QS1",
+    "QS4"
+   ],
+   "sourceCount": 2,
+   "official": false,
+   "hot": true,
+   "status": "ok"
+  },
+  {
+   "id": "q-147605",
+   "no": 198,
+   "topic": "Chia sẻ đường",
+   "q": "Hình tam giác màu cam và đỏ phía sau một xe cho biết:",
+   "options": [
+    "Xe di chuyển chậm",
+    "Xe chở vật liệu nguy hiểm",
+    "Xe đang chở trẻ em"
+   ],
+   "answer": 0,
+   "explain": "Các xe này thường chạy 25 dặm/giờ hoặc chậm hơn.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Phương tiện di chuyển chậm",
+    "page": 45,
+    "quote": "hình tam giác màu cam và đỏ ở phía sau"
+   },
+   "sources": [
+    "QS1"
+   ],
+   "sourceCount": 1,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-0a7a08",
+   "no": 199,
+   "topic": "Chia sẻ đường",
+   "q": "Gần người cưỡi ngựa hoặc đàn gia súc trên đường, bạn nên:",
+   "options": [
+    "Giảm tốc hoặc dừng, đi tiếp khi an toàn",
+    "Bấm còi để chúng tránh đường",
+    "Tăng tốc vượt qua thật nhanh"
+   ],
+   "answer": 0,
+   "explain": "Không được cố tình làm ngựa hoặc gia súc hoảng sợ; làm theo chỉ dẫn của người chăn thả.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Gần động vật",
+    "page": 46,
+    "quote": "hãy giảm tốc độ hoặc dừng lại và tiếp tục khi thấy an toàn"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-5c2163",
+   "no": 200,
+   "topic": "Chia sẻ đường",
+   "q": "Người đi xe đạp phải chạy:",
+   "options": [
+    "Cùng chiều với dòng xe",
+    "Ngược chiều để thấy xe tới",
+    "Trên vỉa hè ở mọi nơi"
+   ],
+   "answer": 0,
+   "explain": "Người đi xe đạp tuân theo luật như xe khác và chạy cùng chiều.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Trách nhiệm của người đi xe đạp",
+    "page": 47,
+    "quote": "Chạy cùng chiều với luồng giao thông"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-8add10",
+   "no": 201,
+   "topic": "Chia sẻ đường",
+   "q": "Người đi xe đạp muốn rẽ trái. Họ có thể:",
+   "options": [
+    "Rẽ như các xe khác, dùng làn rẽ trái",
+    "Chỉ được xuống xe và dắt bộ qua đường",
+    "Rẽ trái ngay từ sát lề bên phải"
+   ],
+   "answer": 0,
+   "explain": "Họ dùng dấu tay và làn rẽ như xe khác, hoặc qua đường như người đi bộ.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Trách nhiệm của người đi xe đạp",
+    "page": 47,
+    "quote": "Phải rẽ trái và rẽ phải như những xe khác"
+   },
+   "sources": [
+    "QS1"
+   ],
+   "sourceCount": 1,
+   "official": false,
+   "hot": false,
+   "status": "ok"
   },
   {
    "id": "q-ccf8d4",
@@ -3829,6 +4454,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -3854,6 +4480,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3879,6 +4506,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3904,6 +4532,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3929,6 +4558,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3954,6 +4584,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -3979,6 +4610,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4004,6 +4636,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -4029,6 +4662,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4054,6 +4688,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4080,6 +4715,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "official_only"
   },
   {
@@ -4105,6 +4741,59 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
+   "status": "ok"
+  },
+  {
+   "id": "q-16f13c",
+   "no": 203,
+   "topic": "An toàn & điện thoại",
+   "q": "Lái xe ẩu hoặc đua xe gây thương tích cho người khác có thể bị:",
+   "options": [
+    "Phạt tù, phạt tiền hoặc cả hai",
+    "Chỉ bị cảnh cáo",
+    "Chỉ bị trừ một điểm"
+   ],
+   "answer": 0,
+   "explain": "Đây là tội có thể bị phạt tù.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Đua xe và lái xe bất cẩn",
+    "page": 53,
+    "quote": "tham gia đua tốc độ gây thương tích cho người khác"
+   },
+   "sources": [
+    "QS3"
+   ],
+   "sourceCount": 1,
+   "official": false,
+   "hot": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-5b67ea",
+   "no": 204,
+   "topic": "An toàn & điện thoại",
+   "q": "Dùng xe bỏ chạy khỏi cảnh sát (không ai bị thương) có thể bị:",
+   "options": [
+    "Tù ở nhà tù quận đến 1 năm",
+    "Chỉ phạt tiền $100",
+    "Không bị gì nếu dừng lại sau đó"
+   ],
+   "answer": 0,
+   "explain": "Đây là tội nhẹ. Nếu làm người khác bị thương nặng, có thể bị tù tiểu bang đến 7 năm (#167).",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Trốn tránh việc thi hành luật",
+    "page": 53,
+    "quote": "phạt tù trong một nhà tù quận từ 1 năm trở xuống"
+   },
+   "sources": [
+    "QS3"
+   ],
+   "sourceCount": 1,
+   "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4130,6 +4819,7 @@
    ],
    "sourceCount": 1,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -4155,6 +4845,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4180,6 +4871,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4205,6 +4897,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4232,6 +4925,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -4257,6 +4951,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4282,6 +4977,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4307,6 +5003,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4333,6 +5030,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "official_only"
   },
   {
@@ -4359,6 +5057,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4384,6 +5083,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4409,6 +5109,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4436,6 +5137,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -4461,6 +5163,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4487,6 +5190,7 @@
    ],
    "sourceCount": 2,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -4512,6 +5216,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4538,6 +5243,7 @@
    ],
    "sourceCount": 2,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4563,6 +5269,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4588,6 +5295,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4613,6 +5321,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4638,6 +5347,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4663,6 +5373,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4690,6 +5401,7 @@
    ],
    "sourceCount": 3,
    "official": true,
+   "hot": true,
    "status": "ok"
   },
   {
@@ -4715,6 +5427,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4740,6 +5453,7 @@
    ],
    "sourceCount": 0,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4765,6 +5479,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   },
   {
@@ -4790,6 +5505,7 @@
    ],
    "sourceCount": 1,
    "official": false,
+   "hot": false,
    "status": "ok"
   }
  ],

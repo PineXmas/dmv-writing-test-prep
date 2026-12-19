@@ -2,6 +2,12 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.14.0 — 2026-12-19
+- 20 new questions (#187–#206), approved by Pine: warning drivers behind you, lane-end and yield lines, double white lines, bike lanes and cyclists, the dedicated right-turn lane, wheels straight while waiting to turn left, roundabouts, animals, the slow-moving triangle, hazmat trucks at tracks, reckless driving, evading police, stuck in snow, overheating. Each has a handbook page and quote. The bank has 203 questions.
+- "Thường gặp" has a new, stricter rule (Pine's choice): the question is in a current DMV sample test or the DMV 2014 booklet, or in 2+ Quizlet sets shared by people who took the test. 54 questions qualify (was 54 under the old "2+ sources" rule, a different set). Each question stores the label as `hot`, and the bank check enforces the rule.
+- Four Quizlet sets shared by test takers are now sources (QS1–QS4), recorded where they matter for the label.
+- Missing a turn or exit now reads "lỡ (huốt)" (#94 and the new roundabout question), Pine's wording.
+
 ## 1.13.0 — 2026-12-19
 - Checked all 4 current Vietnamese DMV sample tests (10 questions each) against the bank. 39 of 40 were in. The missing one, sample test 1 question 1 (never drive off the paved road to pass), is now #186.
 - #85 (passing on the right) had been tagged as that DMV question; it now counts as a handbook question.

@@ -32,7 +32,7 @@ Current state and open tasks: [docs/STATE.md](docs/STATE.md). How to change, tes
 | `src/index.html` | The page (HTML, CSS, JS, drawn pictures). |
 | `src/static/` | Extra GitHub Pages files: offline worker, manifest, icon, robots.txt, sitemap.xml. |
 | `src/fonts/` | The two web fonts, stored in the site so offline use keeps them (SIL Open Font License). |
-| `data/question-bank.json` | The 183 questions, checked against the 2025 Vietnamese handbook. |
+| `data/question-bank.json` | The 203 questions, checked against the 2025 Vietnamese handbook. |
 | `data/handbook/` | The handbook's text by printed page (DMV, CC BY-NC 4.0), used to check every reference. |
 | `scripts/` | `build.mjs` (writes `dist/`), `validate-bank.mjs` and its proof test, `check.sh`. |
 | `tests/` | Playwright browser tests and the random-tap stress test. |

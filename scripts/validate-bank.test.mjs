@@ -25,7 +25,8 @@ const cases = [
   ['reference without quote', b => { delete b.questions[0].ref.quote; }, 'needs a quote'],
   ['reference page outside the handbook', b => { b.questions[0].ref.page = 500; }, 'is not a page of the handbook'],
   ['reference part does not match its page', b => { const q = b.questions.find(q => q.ref.page === 41); q.ref.part = 'Phần 6 – x'; }, 'is in Phần 7'],
-  ['DMV sample test question missing', b => { const q = b.questions.find(q => q.sources.includes('DMV1')); q.sources = q.sources.filter(s => s !== 'DMV1').concat('HB'); q.sourceCount = q.sources.filter(s => s !== 'HB').length; q.official = q.sources.some(s => /^DMV\\d$/.test(s) || s === 'D5S'); }, 'DMV1: 9 questions tagged'],
+  ['DMV sample test question missing', b => { const q = b.questions.find(q => q.sources.includes('DMV1')); q.sources = q.sources.filter(s => s !== 'DMV1').concat('HB'); q.sourceCount = q.sources.filter(s => s !== 'HB').length; q.official = q.sources.some(s => /^DMV\\d$/.test(s) || s === 'D5S'); q.hot = q.official; }, 'DMV1: 9 questions tagged'],
+  ['Thường gặp label that breaks the rule', b => { b.questions.find(q => !q.hot).hot = true; }, 'Thường gặp rule'],
   ['unknown picture', b => { b.questions.find(q => q.img).img = 'no-such-picture'; }, 'is not drawn'],
 ];
 

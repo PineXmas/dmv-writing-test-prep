@@ -79,6 +79,9 @@ for (const q of Q) {
     if (q.sourceCount !== sc) err(id, `sourceCount ${q.sourceCount} but ${sc} non-handbook sources`);
     const off = q.sources.some(s => /^DMV\d$/.test(s) || s === 'D5S');
     if (q.official !== off) err(id, `official=${q.official} but sources say ${off}`);
+    // Thường gặp (Pine, 1.14.0): in a DMV sample test or the DMV 2014 booklet, or in 2+ Quizlet sets shared by test takers.
+    const hot = off || q.sources.filter(s => /^QS\d$/.test(s)).length >= 2;
+    if (q.hot !== hot) err(id, `hot=${q.hot} but the Thường gặp rule says ${hot}`);
   }
   if (q.img != null) {
     if (!artKeys.has(q.img)) err(id, `image "${q.img}" is not drawn by the page`);

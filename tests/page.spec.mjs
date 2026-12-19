@@ -629,7 +629,7 @@ test('Câu hỏi "Danh sách" is the default view and shows every question with 
 });
 
 test('Tùy chỉnh đề: default is 20 random from all topics; topics, count and answer timing work together', async ({ page }) => {
-  const hot = BANK.questions.filter(q => q.sourceCount >= 2);
+  const hot = BANK.questions.filter(q => q.hot);
   const T = [...new Set(BANK.questions.map(q => q.topic))];
   await page.locator('details.opts summary').click();
   for (const id of ['o-tlab', 'o-nlab', 'o-ilab']) await expect(page.locator('#' + id)).toBeVisible();
