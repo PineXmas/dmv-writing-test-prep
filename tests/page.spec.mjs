@@ -253,7 +253,7 @@ test('dark mode choice sticks after reload', async ({ page }) => {
 });
 
 test('source links open the real https pages in a new tab', async ({ page }) => {
-  await tab(page, 'about').click();
+  await page.locator('#go-settings').click(); await page.locator('#go-about').click();
   const links = page.locator('#v-about a[target="_blank"]');
   expect(await links.count()).toBeGreaterThan(5);
   for (const a of await links.all()) {
@@ -346,7 +346,7 @@ test('settings shows the release version from package.json', async ({ page }) =>
   await page.locator('#go-settings').click();
   await expect(page.locator('#set-version')).toBeVisible();
   await expect(page.locator('#set-version')).toHaveText(`Phiên bản ${version}`);
-  await tab(page, 'about').click();
+  await page.locator('#go-about').click();
   await expect(page.locator('#version')).toHaveText(`Phiên bản ${version}`);
   expect(readFileSync(resolve('dist/index.html'), 'utf8')).not.toContain('__VERSION__');
 });
@@ -776,4 +776,20 @@ test('reference box shows the printed handbook page', async ({ page }) => {
   await item.locator('details.more summary').click();
   await expect(item.locator('.refbox')).toContainText(`trang ${q.ref.page}`);
   expect(q.ref.page).toBe(41);
+});
+
+test('Số cần nhớ lists every number question once and its preset uses only those', async ({ page }) => {
+  const facts = BANK.questions.filter(q => q.fact);
+  await tab(page, 'nums').click();
+  await expect(page.locator('#nums-list .nrow')).toHaveCount(facts.length);
+  for (const q of facts.slice(0, 5)) await expect(page.locator('#nums-list')).toContainText(q.fact.value);
+  const byText = new Map(BANK.questions.map(q => [q.q, q]));
+  await page.locator('#go-nums').click();
+  await expect(page.locator('#qpos')).toHaveText('1/20');
+  for (let i = 0; i < 20; i++) {
+    expect(byText.get(await page.locator('#qtext').textContent()).fact).toBeTruthy();
+    await page.locator('#qopts .opt').first().click(); await page.locator('#q-next').click();
+  }
+  await tab(page, 'home').click();
+  await expect(page.locator('#go-nums2')).toBeVisible();
 });

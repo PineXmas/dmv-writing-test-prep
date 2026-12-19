@@ -27,6 +27,7 @@ const cases = [
   ['reference part does not match its page', b => { const q = b.questions.find(q => q.ref.page === 41); q.ref.part = 'Phần 6 – x'; }, 'is in Phần 7'],
   ['DMV sample test question missing', b => { const q = b.questions.find(q => q.sources.includes('DMV1')); q.sources = q.sources.filter(s => s !== 'DMV1').concat('HB'); q.sourceCount = q.sources.filter(s => s !== 'HB').length; q.official = q.sources.some(s => /^DMV\\d$/.test(s) || s === 'D5S'); q.hot = q.official; }, 'DMV1: 9 questions tagged'],
   ['Thường gặp label that breaks the rule', b => { b.questions.find(q => !q.hot).hot = true; }, 'Thường gặp rule'],
+  ['number in Số cần nhớ not asked by its question', b => { b.questions.find(q => q.fact).fact.value = '999 feet'; }, 'is not in the right answer'],
   ['unknown picture', b => { b.questions.find(q => q.img).img = 'no-such-picture'; }, 'is not drawn'],
 ];
 

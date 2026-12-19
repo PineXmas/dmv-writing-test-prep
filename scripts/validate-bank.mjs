@@ -35,7 +35,7 @@ const NUM = bank.meta?.numbering || {};
 if (!Number.isInteger(NUM.lastNo) || !Array.isArray(NUM.retiredNos)) errors.push('meta.numbering needs lastNo (number) and retiredNos (list)');
 NUM.retiredNos = NUM.retiredNos || [];
 const norm = s => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const seenText = new Map();
+const seenText = new Map(), seenFact = new Map();
 for (const q of Q) {
   const id = q.id;
   if (typeof id !== 'string' || !/^q-[0-9a-z]{4,}$/.test(id)) err(id, 'id must be a hidden key like "q-1a2b3c"');
@@ -82,6 +82,14 @@ for (const q of Q) {
     // Thường gặp (Pine, 1.14.0): in a DMV sample test or the DMV 2014 booklet, or in 2+ Quizlet sets shared by test takers.
     const hot = off || q.sources.filter(s => /^QS\d$/.test(s)).length >= 2;
     if (q.hot !== hot) err(id, `hot=${q.hot} but the Thường gặp rule says ${hot}`);
+  }
+  // Số cần nhớ: a question with a fact asks exactly that number, so the numbers table maps 1:1 to questions.
+  if (q.fact != null) {
+    const f = q.fact, ans = String(q.options?.[q.answer] ?? '');
+    if (typeof f.what !== 'string' || f.what.length < 4 || typeof f.value !== 'string' || !f.value) err(id, 'fact needs what and value');
+    else if (!/\d|một nửa|ba |bốn /i.test(f.value + ' ')) err(id, `fact value "${f.value}" has no number`);
+    else if (!ans.toLowerCase().includes(f.value.toLowerCase())) err(id, `fact value "${f.value}" is not in the right answer`);
+    else if (seenFact.has(f.what)) err(id, `fact "${f.what}" also on ${seenFact.get(f.what)}`); else seenFact.set(f.what, id);
   }
   if (q.img != null) {
     if (!artKeys.has(q.img)) err(id, `image "${q.img}" is not drawn by the page`);

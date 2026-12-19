@@ -35,8 +35,14 @@ test('tour', async ({ page }) => {
   await page.locator('[data-f="scene"]').click(); // filters are still open from step 04; turn scene filter off
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot(page, '05c-bank-grouped');
-  await page.locator('nav.tabs button[data-v="about"]').click();
-  await shot(page, '06-about');
+  await page.locator('nav.tabs button[data-v="nums"]').click();
+  await shot(page, '06-nums');
+  await page.evaluate(() => window.scrollTo(0, 1400));
+  await shot(page, '06b-nums-scrolled');
+  await page.locator('#go-settings').click();
+  await shot(page, '06c-settings');
+  await page.locator('#go-about').click();
+  await shot(page, '06d-about');
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.locator('nav.tabs button[data-v="home"]').click();
   await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();

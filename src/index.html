@@ -162,6 +162,11 @@ details.opts summary .osum{margin-left:auto;flex:1 1 auto;min-width:0;padding-le
 .seg.grow{flex:1;display:flex}.seg.grow button{flex:1}
 .tsep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 8px;padding-bottom:6px;border-bottom:2px solid var(--sign);font-size:1.02rem;color:var(--sign);font:700 1.02rem/1.3 var(--cond)}
 .tsep:first-child{margin-top:8px}
+.nrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 2px;border-top:1px solid var(--line)}
+.tsep + .nrow{border-top:0}
+.nrow .nw{flex:1 1 auto;line-height:1.35}
+.nrow .nw small{margin-left:6px}
+.nrow .nv{flex:0 1 45%;text-align:right;font-size:1.05rem}
 .tsep .mute{font-size:.82rem;font-weight:400;font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .fchips{display:flex;gap:6px;flex-wrap:wrap}
 .fchips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.88rem}
@@ -275,6 +280,7 @@ details.opts summary .osum:empty{display:none}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol>
@@ -299,7 +305,7 @@ details.opts summary .osum:empty{display:none}
 <button data-v="home" aria-current="page"><svg class="ico"><use href="#i-play"/></svg>Luyện thi</button>
 <button data-v="bank"><svg class="ico"><use href="#i-book"/></svg>Câu hỏi</button>
 <button data-v="stats"><svg class="ico"><use href="#i-chart"/></svg>Thống kê</button>
-<button data-v="about"><svg class="ico"><use href="#i-info"/></svg>Nguồn</button>
+<button data-v="nums"><svg class="ico"><use href="#i-hash"/></svg>Số cần nhớ</button>
 </div></nav>
 <main class="wrap">
 
@@ -317,6 +323,7 @@ details.opts summary .osum:empty{display:none}
 </div>
 <div class="split">
 <button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử</b><span id="exam-sub">36 câu, cần đúng 30. Chấm điểm khi nộp bài.</span></button>
+<button class="choice" id="go-nums2"><b><svg class="ico"><use href="#i-hash"/></svg>Luyện con số</b><span id="nums-sub">20 câu về tốc độ, khoảng cách và mức phạt.</span></button>
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>Ôn câu yếu</b><span id="weak-sub">Ưu tiên câu bạn hay sai và câu chưa làm.</span></button>
 </div>
 <div class="panel" id="home-sum" style="margin-top:12px"></div>
@@ -381,9 +388,16 @@ details.opts summary .osum:empty{display:none}
 <div class="panel"><h2>Cài đặt</h2>
 <div class="setrow"><span>Giao diện</span><div class="seg" role="group" aria-label="Giao diện"><button data-th="" aria-pressed="true">Theo máy</button><button data-th="light" aria-pressed="false">Sáng</button><button data-th="dark" aria-pressed="false">Tối</button></div></div>
 <p class="mute small" style="margin:10px 0 0">Cài đặt và thống kê chỉ lưu trên trình duyệt này.</p>
+<p style="margin:14px 0 0"><button class="btn" id="go-about"><svg class="ico"><use href="#i-info"/></svg>Nguồn câu hỏi và sổ tay lái xe</button></p>
 <p class="mute small" id="set-version" style="margin:6px 0 0">Phiên bản __VERSION__</p>
 </div>
 <button class="btn" id="set-back">Quay lại</button>
+</section>
+
+<section id="v-nums" class="hide">
+<div class="panel"><h2>Số cần nhớ</h2><p class="mute small" id="nums-intro"></p>
+<button class="start" id="go-nums"><div><b>Luyện 20 câu về con số</b><span>Hiện đáp án và giải thích sau mỗi câu</span></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button></div>
+<div class="panel" id="nums-list"></div>
 </section>
 
 <section id="v-about" class="hide">
@@ -533,8 +547,8 @@ for (const f of D.flags || []) { const p = el('p', 'small'); p.append(el('b', nu
 $('a-method').textContent = 'Câu hỏi lấy từ đề mẫu DMV và các bộ đề cộng đồng, chỉ giữ câu có đáp án được sổ tay lái xe xác nhận. Câu từ nguồn cộng đồng được viết lại bằng lời mới. ' + (M.imageNote || '');
 
 /* ---------- nav ---------- */
-const views = ['home', 'quiz', 'result', 'bank', 'stats', 'about', 'settings'];
-const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'stats', about: 'about', settings: '' };
+const views = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about', 'settings'];
+const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'stats', nums: 'nums', about: '', settings: '' };
 let cur = 'home';
 const show = (v, fromHash) => {
   if (v === 'quiz' && !(quiz && !quiz.done)) v = 'home';
@@ -543,7 +557,7 @@ const show = (v, fromHash) => {
   views.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
   if (v === 'settings') $('go-settings').setAttribute('aria-current', 'page'); else $('go-settings').removeAttribute('aria-current');
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  if (v === 'quiz') renderQ(); if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'home') renderHome();
+  if (v === 'quiz') renderQ(); if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'nums') renderNums(); if (v === 'home') renderHome();
   const want = v === 'home' ? '' : '#' + v;
   if (!fromHash && location.hash !== want) { try { history.pushState(null, '', want || location.pathname + location.search); } catch (e) {} }
   window.scrollTo(0, 0);
@@ -636,8 +650,21 @@ const num = () => opt.all ? pool().length : Math.min(want(), pool().length);
 const goRand = () => { start(shuffle(pool()).slice(0, num()), { instant: opt.instant, label: 'Đề ngẫu nhiên', kind: 'rand', again: goRand }); };
 const goWeak = () => { const p = pool(); start(wsample(p, Math.min(num(), p.length)), { instant: true, label: 'Ôn câu yếu', kind: 'weak', again: goWeak }); };
 const goReal = (n, pass, label, kind) => { const f = () => start(shuffle(Q).slice(0, n), { instant: false, pass, label, kind, again: f }); return f; };
+const NUMS = Q.filter(q => q.fact);
+const goNums = () => { start(shuffle(NUMS).slice(0, 20), { instant: true, label: 'Số cần nhớ', kind: 'nums', again: goNums }); };
+const renderNums = () => {
+  $('nums-intro').textContent = `${NUMS.length} con số trong sổ tay lái xe. Mỗi số có một câu hỏi để luyện.`;
+  const box = $('nums-list'); box.textContent = '';
+  for (const t of topics) {
+    const L = NUMS.filter(q => q.topic === t).sort((a, b) => a.no - b.no); if (!L.length) continue;
+    box.append(el('h3', 'tsep', t));
+    for (const q of L) { const r = el('div', 'nrow'), w = el('span', 'nw', q.fact.what); w.append(el('small', 'mute', '#' + q.no)); r.append(w, el('b', 'nv', q.fact.value)); box.append(r); }
+  }
+};
+$('go-nums').onclick = goNums; $('go-nums2').onclick = goNums;
+$('go-about').onclick = () => show('about');
 $('go-rand').onclick = goRand; $('go-weak').onclick = goWeak;
-const AGAIN = { rand: goRand, weak: goWeak, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
+const AGAIN = { rand: goRand, weak: goWeak, nums: goNums, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
 // Thi thử opens a short check first: pick the age group (remembered), then start. Nothing starts by accident.
 const AGE = 'vndmv.age.v1';
 let age = 'adult'; try { age = JSON.parse(localStorage.getItem(AGE) || '"adult"') === 'minor' ? 'minor' : 'adult'; } catch (e) {}

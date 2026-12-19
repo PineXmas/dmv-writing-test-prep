@@ -1297,7 +1297,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Cách xe cứu hỏa, xe cấp cứu đang làm nhiệm vụ",
+    "value": "300 feet"
+   }
   },
   {
    "id": "q-6e26a4",
@@ -1615,7 +1619,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Tốc độ tối đa trên hầu hết xa lộ",
+    "value": "65 dặm/giờ"
+   }
   },
   {
    "id": "q-64efc7",
@@ -1641,7 +1649,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Xa lộ hai làn không có dải phân cách",
+    "value": "55 dặm/giờ"
+   }
   },
   {
    "id": "q-6f5fb6",
@@ -1667,7 +1679,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Khi kéo rơ-moóc",
+    "value": "55 dặm/giờ"
+   }
   },
   {
    "id": "q-361e61",
@@ -1694,7 +1710,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Khu dân cư, khu thương mại",
+    "value": "25 dặm/giờ"
+   }
   },
   {
    "id": "q-5974e8",
@@ -1721,7 +1741,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Gần trường học khi có trẻ em (trong 500 feet)",
+    "value": "25 dặm/giờ"
+   }
   },
   {
    "id": "q-fb8627",
@@ -1748,7 +1772,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Giao lộ khuất tầm nhìn (100 feet cuối)",
+    "value": "15 dặm/giờ"
+   }
   },
   {
    "id": "q-58440f",
@@ -1774,7 +1802,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Đường hẻm (alley)",
+    "value": "15 dặm/giờ"
+   }
   },
   {
    "id": "q-40b96c",
@@ -1800,7 +1832,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Đường hẻm là đường rộng dưới",
+    "value": "25 feet"
+   }
   },
   {
    "id": "q-959cb8",
@@ -1828,7 +1864,11 @@
    "sourceCount": 3,
    "official": true,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Đường ray khuất tầm nhìn (100 feet cuối)",
+    "value": "15 dặm/giờ"
+   }
   },
   {
    "id": "q-1d5d7b",
@@ -1907,7 +1947,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Vượt xe buýt, xe điện đang đón khách có khu an toàn",
+    "value": "10 dặm/giờ"
+   }
   },
   {
    "id": "q-d88c99",
@@ -1933,7 +1977,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Đường ướt: giảm khoảng",
+    "value": "5 đến 10 dặm/giờ"
+   }
   },
   {
    "id": "q-94c17c",
@@ -1959,7 +2007,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Tuyết đóng cứng",
+    "value": "một nửa"
+   }
   },
   {
    "id": "q-c13918",
@@ -1985,7 +2037,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Đường đóng băng: không quá",
+    "value": "5 dặm/giờ"
+   }
   },
   {
    "id": "q-255c87",
@@ -2011,7 +2067,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Sương mù, mưa lớn, nhìn dưới 100 feet: không nhanh hơn",
+    "value": "30 dặm/giờ"
+   }
   },
   {
    "id": "q-c849d5",
@@ -2038,7 +2098,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Khoảng cách với xe phía trước",
+    "value": "Ba giây"
+   }
   },
   {
    "id": "q-f91748",
@@ -2064,7 +2128,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Khoảng cách khi theo sau xe mô tô",
+    "value": "Bốn giây"
+   }
   },
   {
    "id": "q-53c6d2",
@@ -2091,7 +2159,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Nhìn xa phía trước",
+    "value": "10 giây"
+   }
   },
   {
    "id": "q-74620c",
@@ -2354,7 +2426,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Bật đèn báo trước lối ra xa lộ",
+    "value": "5 giây"
+   }
   },
   {
    "id": "q-ffaa76",
@@ -2433,7 +2509,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Không vượt xe trước giao lộ, cầu, hầm, đường ray trong",
+    "value": "100 feet"
+   }
   },
   {
    "id": "q-ddc57d",
@@ -2620,7 +2700,11 @@
    "sourceCount": 4,
    "official": false,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Bật đèn báo trước khi rẽ",
+    "value": "100 feet"
+   }
   },
   {
    "id": "q-4ea3c5",
@@ -2673,7 +2757,11 @@
    "sourceCount": 2,
    "official": true,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Quay đầu ở khu dân cư: không xe nào đến gần trong",
+    "value": "200 feet"
+   }
   },
   {
    "id": "q-32ecca",
@@ -2699,7 +2787,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Không quay đầu khi không nhìn thấy mỗi hướng",
+    "value": "200 feet"
+   }
   },
   {
    "id": "q-a80ae6",
@@ -2805,7 +2897,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Dừng cách đường ray gần nhất ít nhất",
+    "value": "15 feet"
+   }
   },
   {
    "id": "q-8a7dad",
@@ -3054,7 +3150,11 @@
    "sourceCount": 3,
    "official": true,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Đỗ song song: bánh xe cách lề không quá",
+    "value": "18 inch"
+   }
   },
   {
    "id": "q-f42345",
@@ -3080,7 +3180,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Đỗ song song: chỗ trống dài hơn xe ít nhất",
+    "value": "3 feet"
+   }
   },
   {
    "id": "q-16f2e3",
@@ -3220,7 +3324,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Không đỗ gần trụ nước cứu hỏa",
+    "value": "15 feet"
+   }
   },
   {
    "id": "q-b3330e",
@@ -3246,7 +3354,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Không đỗ gần lối qua đường",
+    "value": "20 feet"
+   }
   },
   {
    "id": "q-7a1483",
@@ -3272,7 +3384,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Không đỗ gần dốc lên lề cho người khuyết tật",
+    "value": "3 feet"
+   }
   },
   {
    "id": "q-4b9f31",
@@ -3326,7 +3442,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Xe đỗ trên xa lộ có thể bị kéo sau",
+    "value": "4 tiếng"
+   }
   },
   {
    "id": "q-9ec470",
@@ -3354,7 +3474,11 @@
    "sourceCount": 3,
    "official": true,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Chuyển sang đèn cốt khi xe ngược chiều cách",
+    "value": "500 feet"
+   }
   },
   {
    "id": "q-f2ff60",
@@ -3381,7 +3505,11 @@
    "sourceCount": 2,
    "official": true,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Chuyển sang đèn cốt khi theo sau xe khác dưới",
+    "value": "300 feet"
+   }
   },
   {
    "id": "q-e5c618",
@@ -3408,7 +3536,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Bật đèn khi không nhìn rõ xa",
+    "value": "1.000 feet"
+   }
   },
   {
    "id": "q-b408bd",
@@ -4194,7 +4326,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Khoảng cách khi vượt người đi xe đạp",
+    "value": "3 feet"
+   }
   },
   {
    "id": "q-428a95",
@@ -4298,7 +4434,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "section_only"
+   "status": "section_only",
+   "fact": {
+    "what": "Bỏ rơi thú vật trên đường",
+    "value": "$1.000, 6 tháng tù"
+   }
   },
   {
    "id": "q-8ea397",
@@ -4325,7 +4465,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Được lái vào làn xe đạp để rẽ trong",
+    "value": "200 feet"
+   }
   },
   {
    "id": "q-147605",
@@ -4481,7 +4625,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Tài xế bị phạt nếu hành khách không thắt dây an toàn",
+    "value": "dưới 16 tuổi"
+   }
   },
   {
    "id": "q-de2f00",
@@ -4585,7 +4733,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Ngồi cách nắp túi khí ít nhất",
+    "value": "10 inch"
+   }
   },
   {
    "id": "q-e41cfb",
@@ -4611,7 +4763,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Trẻ 6 tuổi trở xuống trong xe cần người trông từ",
+    "value": "12 tuổi"
+   }
   },
   {
    "id": "q-10be1d",
@@ -4794,7 +4950,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Chạy trốn cảnh sát, không ai bị thương",
+    "value": "1 năm"
+   }
   },
   {
    "id": "q-9d2e44",
@@ -4820,7 +4980,11 @@
    "sourceCount": 1,
    "official": true,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Dưới 18 tuổi, có bằng chưa đủ 12 tháng: được tự lái",
+    "value": "5 giờ sáng đến 11 giờ tối"
+   }
   },
   {
    "id": "q-738857",
@@ -4846,7 +5010,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Dưới 18 tuổi, 12 tháng đầu: không chở người dưới",
+    "value": "20 tuổi"
+   }
   },
   {
    "id": "q-d9d648",
@@ -4872,7 +5040,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Giờ tập lái có người lớn (dưới 18 tuổi)",
+    "value": "50 giờ, trong đó 10 giờ ban đêm"
+   }
   },
   {
    "id": "q-fdca97",
@@ -4898,7 +5070,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Báo địa chỉ mới cho DMV trong",
+    "value": "10 ngày"
+   }
   },
   {
    "id": "q-516aff",
@@ -4952,7 +5128,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Số lần thi viết cho một bộ hồ sơ",
+    "value": "3 lần"
+   }
   },
   {
    "id": "q-85863f",
@@ -4978,7 +5158,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Dưới 18 tuổi thi trượt: chờ thi lại",
+    "value": "7 ngày"
+   }
   },
   {
    "id": "q-23115f",
@@ -5004,7 +5188,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Điểm phạt bị coi là tài xế cẩu thả",
+    "value": "4 điểm trong 12 tháng, 6 trong 24 tháng, hoặc 8 trong 36 tháng"
+   }
   },
   {
    "id": "q-985fc9",
@@ -5031,7 +5219,11 @@
    "sourceCount": 2,
    "official": true,
    "hot": true,
-   "status": "official_only"
+   "status": "official_only",
+   "fact": {
+    "what": "Chạy trốn cảnh sát, có người bị thương nặng",
+    "value": "7 năm"
+   }
   },
   {
    "id": "q-a69e7a",
@@ -5058,7 +5250,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "BAC tối đa, từ 21 tuổi",
+    "value": "0,08%"
+   }
   },
   {
    "id": "q-7de035",
@@ -5084,7 +5280,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "BAC tối đa, dưới 21 tuổi",
+    "value": "0,01%"
+   }
   },
   {
    "id": "q-28afe1",
@@ -5110,7 +5310,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "BAC tối đa, xe chở khách lấy tiền hoặc xe thương mại",
+    "value": "0,04%"
+   }
   },
   {
    "id": "q-89eb82",
@@ -5164,7 +5368,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Từ chối thử nồng độ cồn: mất bằng",
+    "value": "1 năm"
+   }
   },
   {
    "id": "q-669fc6",
@@ -5244,7 +5452,11 @@
    "sourceCount": 2,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "DUI lần đầu: tù đến",
+    "value": "6 tháng"
+   }
   },
   {
    "id": "q-2cbfd3",
@@ -5270,7 +5482,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Xin phiên điều trần DMV sau khi bị bắt vì DUI",
+    "value": "10 ngày"
+   }
   },
   {
    "id": "q-07fada",
@@ -5348,7 +5564,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "DUI lưu trong hồ sơ lái xe",
+    "value": "10 năm"
+   }
   },
   {
    "id": "q-4b6484",
@@ -5374,7 +5594,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Bảo hiểm tối thiểu",
+    "value": "$30.000 một người / $60.000 nhiều người / $15.000 tài sản"
+   }
   },
   {
    "id": "q-f4b7e4",
@@ -5402,7 +5626,11 @@
    "sourceCount": 3,
    "official": true,
    "hot": true,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Nộp SR-1 khi thiệt hại hơn",
+    "value": "$1.000"
+   }
   },
   {
    "id": "q-e59f21",
@@ -5454,7 +5682,11 @@
    "sourceCount": 0,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Báo cảnh sát khi có người bị thương hoặc chết trong",
+    "value": "24 giờ"
+   }
   },
   {
    "id": "q-70b12a",
@@ -5506,7 +5738,11 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "fact": {
+    "what": "Va chạm khi không có bảo hiểm: đình chỉ bằng đến",
+    "value": "4 năm"
+   }
   }
  ],
  "flags": [
