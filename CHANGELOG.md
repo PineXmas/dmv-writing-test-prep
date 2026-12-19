@@ -3,7 +3,7 @@
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
 ## 1.11.0 — 2026-12-19
-- The three questions the handbook doesn't cover (#47, #77, #83) stay in Câu hỏi as an overview only (Pine's call), with their numbers and a "Ngoài sổ tay lái xe" label. They are left out of everything else: every test (Thi thử, random practice, Tùy chỉnh đề, Ôn câu yếu), Thống kê, home progress, the counts on Nguồn and in the page description (182 câu), and the Thường gặp, Bạn hay sai and Đề mẫu DMV filters. Answering one in Câu hỏi saves nothing. Tests check all of this. The Nguồn tab says which they are and why.
+- The three questions the handbook doesn't cover (#47, #77, #83) stay in Câu hỏi with their numbers (Pine's call), marked "Ngoài sổ tay lái xe" on their row and in their tags, and are never drawn into a test: not in Thi thử, random practice, Tùy chỉnh đề or Ôn câu yếu. A test checks this. The Nguồn tab says which they are and why.
 
 ## 1.10.0 — 2026-12-19
 - Handbook references checked against the Vietnamese handbook PDF (DL 600 V R6/2025), page by page: 96 page numbers fixed (for example #36 is page 41, not 42), 8 part names fixed, and the 27 alcohol, insurance and DMV questions that had no page now have one. Pages are the numbers printed on the pages.

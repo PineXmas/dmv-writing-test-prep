@@ -214,11 +214,11 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await page.locator('#go-rand').click();
   for (let i = 0; i < 20; i++) { await answer(page, { correct: i !== 0 }); await next(page); }
   await tab(page, 'stats').click();
-  await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${TESTQ.length}`);
+  await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
   await expect(page.locator('#s-topics .tbar').first()).toBeVisible();
   await page.reload();
   await tab(page, 'stats').click();
-  await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${TESTQ.length}`);
+  await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
   await page.locator('#v-stats details summary').click();
   await page.locator('#s-filter').selectOption('wrong');
   await expect(page.locator('#s-body .srow')).toHaveCount(1);
@@ -535,7 +535,7 @@ test('search and link-preview basics are in place', async ({ page }) => {
   const meta = sel => page.locator(sel).getAttribute('content');
   const desc = await meta('meta[name="description"]');
   expect(desc.length).toBeGreaterThan(80); expect(desc.length).toBeLessThanOrEqual(220);
-  expect(desc).toContain(`${TESTQ.length} câu hỏi`); // count comes from the bank (handbook questions only), never stale
+  expect(desc).toContain(`${BANK.questions.length} câu hỏi`); // count comes from the bank, never stale
   expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(homepage);
   expect(await meta('meta[property="og:url"]')).toBe(homepage);
   expect(await meta('meta[property="og:image"]')).toBe(homepage + 'og.png');
@@ -817,24 +817,7 @@ test('questions not in the handbook are marked in Câu hỏi and never drawn int
     await page.locator('#b-q').fill('#' + q.no);
     await expect(page.locator('#b-list details.ritem').first().locator('summary .qmeta.out')).toHaveText('Ngoài sổ tay lái xe');
   }
-  // answering one in Câu hỏi (Tự kiểm tra) saves nothing, and the filters that are about practice leave them out
-  const off = out.find(q => q.official) || out[0];
-  await page.locator('#b-q').fill('#' + off.no);
-  const item = page.locator('#b-list details.ritem').first();
-  await item.locator('summary').first().click();
-  await item.locator('.opt').first().click();
-  await expect(item.locator('.verdict')).toBeVisible();
-  expect(await page.evaluate(id => (JSON.parse(localStorage.getItem('vndmv.stats.v2') || '{}'))[id], off.id)).toBeUndefined();
-  await page.locator('#b-ftoggle').click();
-  await page.locator('[data-f="dmv"]').click();
-  await expect(page.locator('#b-list details.ritem')).toHaveCount(0);
-  // they count nowhere else: Nguồn, Thống kê, home progress
+  // and the Nguồn tab says why
   await tab(page, 'about').click();
-  await expect(page.locator('#a-count')).toContainText(`${inHb} câu, `);
   await expect(page.locator('#a-count')).toContainText('không bao giờ có trong đề luyện thi');
-  await tab(page, 'stats').click();
-  await expect(page.locator('#s-sum')).toContainText(`/${inHb}`);
-  await expect(page.locator('#s-sum')).not.toContainText(`/${BANK.questions.length}`);
-  await tab(page, 'home').click();
-  await expect(page.locator('#home-sum')).not.toContainText(`/${BANK.questions.length}`);
 });
