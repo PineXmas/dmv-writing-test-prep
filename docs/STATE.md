@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-19 (v1.9.1). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-19 (v1.9.2). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.9.1 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Live:** v1.9.2 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 185 questions, 14 topics, numbers #1–185 in topic order, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
@@ -20,7 +20,6 @@ Last updated: 2026-12-19 (v1.9.1). Current facts only; history is in `CHANGELOG.
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
 - **GitHub About box** (Pine's step): GitHub refused the change from the work session. On the repo page, the gear next to About: paste the site link, add a one-line description and topics like dmv, california, vietnamese.
 - **More community question sets** (other Quizlet sets) not read yet: read them, or keep the bank as is?
-- **Sort label "Theo chủ đề"** in Câu hỏi > Lọc has the same name as the new "Theo chủ đề" view. Suggest renaming the sort to "Theo số câu" (numbers are in topic order, so the order doesn't change). Not changed: it's on screen, so Pine decides.
 - 1.9.1: README shows six screenshots (Tùy chỉnh đề added); the link preview is now made by the screenshot run. Why: Pine asked for screenshots that match the release.
 - 1.9.0: "Xem đáp án" replaces "Học (hiện đáp án)" on the Câu hỏi mode switch. Why: fits a phone beside "Tự kiểm tra" and says what it does.
 - 1.9.0: count buttons 10 / 20 / 36 / Tất cả plus a box for any number; 36 matches the real test. Why: one tap for common sizes.

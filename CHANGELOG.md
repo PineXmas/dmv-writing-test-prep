@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.9.2 — 2026-12-19
+- Câu hỏi > Lọc: the default sort is now called "Theo số câu", so it no longer shares a name with the "Theo chủ đề" view (Pine's OK). The order is the same.
+
 ## 1.9.1 — 2026-12-19
 Clean-up, nothing changes on screen.
 - CSS: the 1.9.0 look was a second layer of rules on top of the old ones; merged into one set (about 1.3 KB smaller). Removed a leftover no-op in the topic list code.

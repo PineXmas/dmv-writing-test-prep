@@ -608,6 +608,8 @@ test('Câu hỏi "Danh sách" is the default view and shows every question with 
   // Danh sách is the default view (Pine's call), and each view button has an icon and a visible label.
   await expect(page.locator('#v-flat')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#v-group')).toHaveAttribute('aria-pressed', 'false');
+  // the default sort has its own name, never the same as a view (Pine, Dec 19)
+  await expect(page.locator('#b-sort option[value="id"]')).toHaveText('Theo số câu');
   for (const [id, label] of [['v-flat', 'Danh sách'], ['v-group', 'Theo chủ đề']]) {
     await expect(page.locator(`#${id} svg`)).toHaveCount(1);
     await expect(page.locator(`#${id}`)).toHaveText(label);
