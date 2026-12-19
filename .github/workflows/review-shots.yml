@@ -21,7 +21,7 @@ jobs:
       # and the review-shots-cleanup workflow deletes the branch once it is 7 days old.
       - name: Push screenshots
         run: |
-          mkdir -p review/out/readme && cp docs/screenshots/*.png review/out/readme/
+          mkdir -p review/out/readme && cp docs/screenshots/*.png docs/og.png review/out/readme/
           cd review/out
           git init -q -b review-shots
           git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"

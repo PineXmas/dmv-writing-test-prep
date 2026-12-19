@@ -2,8 +2,11 @@
 
 ## Make a change
 - Edit `src/index.html` (page, CSS, JS, pictures in the `ART` map) or `data/question-bank.json`. `src/static/` holds the
-  extra GitHub Pages files (offline worker, manifest, icon, robots.txt, sitemap.xml).
-- Build tokens filled by `scripts/build.mjs`: `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`), `__COUNT__`.
+  extra GitHub Pages files (offline worker, manifest, icon, robots.txt, sitemap.xml); `src/fonts/` the web fonts.
+- Build tokens filled by `scripts/build.mjs`: `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`), `__COUNT__`,
+  and `/*FONTS*/` in `sw.js` (the font files the offline worker saves).
+- CSS: base rules first, then the "Look" section, which only adds to or overrides them where order matters. Add new
+  rules to the base rule for that element, not as a second copy further down.
 - Size the task first: docs-only or tiny edits need no plan; anything that changes behaviour gets a short plan, and a
   choice Pine hasn't confirmed goes on the [waiting list](STATE.md#waiting-on-pine).
 
@@ -24,11 +27,10 @@ cloud session without one relies on CI. Every bug found by hand becomes a test b
 AI review is for taste only and only when Pine asks: [AI-REVIEW.md](AI-REVIEW.md).
 
 ## Screenshots
-- README pictures (`docs/screenshots/`) come from `review/readme-shots.spec.mjs`; the `readme-shots` CI job refreshes and
-  commits them after each deploy, so pull `main` before the next change.
+- README pictures (`docs/screenshots/`) and the link preview (`docs/og.png`) come from `review/readme-shots.spec.mjs`;
+  the `readme-shots` CI job refreshes and commits them after each deploy, so pull `main` before the next change.
 - Debug tour: `review/shots.spec.mjs` runs on pushes to `claude/**` and goes to the throwaway `review-shots` branch,
   deleted after 7 days by `review-shots-cleanup.yml`.
-- `docs/og.png` (link preview) is made by hand from the top of the home screen; refresh it if the home screen changes a lot.
 
 ## Release
 1. Bump `version` in `package.json` (the only place) and add a `CHANGELOG.md` entry.

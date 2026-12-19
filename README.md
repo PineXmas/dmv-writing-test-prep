@@ -12,14 +12,15 @@ One static HTML page, no server, no sign-in. Progress and stats stay in the brow
 - **Live (GitHub Pages):** https://pinexmas.github.io/dmv-writing-test-prep/
 
 <p>
-<img src="docs/screenshots/1-home.png" width="180" alt="Trang chính">
-<img src="docs/screenshots/2-test.png" width="180" alt="Đang thi thử">
-<img src="docs/screenshots/3-result.png" width="180" alt="Kết quả">
-<img src="docs/screenshots/4-questions.png" width="180" alt="Tab Câu hỏi">
-<img src="docs/screenshots/5-stats.png" width="180" alt="Thống kê">
+<img src="docs/screenshots/1-home.png" width="150" alt="Trang chính">
+<img src="docs/screenshots/2-options.png" width="150" alt="Tùy chỉnh đề">
+<img src="docs/screenshots/3-test.png" width="150" alt="Đang làm bài">
+<img src="docs/screenshots/4-result.png" width="150" alt="Kết quả">
+<img src="docs/screenshots/5-questions.png" width="150" alt="Tab Câu hỏi">
+<img src="docs/screenshots/6-stats.png" width="150" alt="Thống kê">
 </p>
 
-Screenshots are made by `review/readme-shots.spec.mjs` and refreshed by CI on every release to `main`.
+Screenshots (and the link-preview picture `docs/og.png`) are made by `review/readme-shots.spec.mjs` and refreshed by CI on every release to `main`.
 
 ## For developers and AI agents
 
@@ -30,11 +31,12 @@ Current state and open tasks: [docs/STATE.md](docs/STATE.md). How to change, tes
 |---|---|
 | `src/index.html` | The page (HTML, CSS, JS, drawn pictures). |
 | `src/static/` | Extra GitHub Pages files: offline worker, manifest, icon, robots.txt, sitemap.xml. |
+| `src/fonts/` | The two web fonts, stored in the site so offline use keeps them (SIL Open Font License). |
 | `data/question-bank.json` | The 185 questions, checked against the 2025 Vietnamese handbook. |
 | `scripts/` | `build.mjs` (writes `dist/`), `validate-bank.mjs` and its proof test, `check.sh`. |
 | `tests/` | Playwright browser tests and the random-tap stress test. |
 | `review/` | Screenshot runs (README pictures and the debug tour). |
-| `docs/` | State, protocol, UI/UX rules, question ids, sources and method, AI review idea, `archive/`. |
+| `docs/` | State, protocol, UI/UX rules, question ids, sources and method, AI review idea, screenshots, `archive/`. |
 | `CHANGELOG.md` | Versions (SemVer). |
 
 ```

@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-17 (v1.8.4). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-19 (v1.9.1). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.8.4 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy; the old Claude page was deleted Dec 16).
+- **Live:** v1.9.1 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 185 questions, 14 topics, numbers #1–185 in topic order, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
@@ -20,17 +20,19 @@ Last updated: 2026-12-17 (v1.8.4). Current facts only; history is in `CHANGELOG.
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
 - **GitHub About box** (Pine's step): GitHub refused the change from the work session. On the repo page, the gear next to About: paste the site link, add a one-line description and topics like dmv, california, vietnamese.
 - **More community question sets** (other Quizlet sets) not read yet: read them, or keep the bank as is?
+- **Sort label "Theo chủ đề"** in Câu hỏi > Lọc has the same name as the new "Theo chủ đề" view. Suggest renaming the sort to "Theo số câu" (numbers are in topic order, so the order doesn't change). Not changed: it's on screen, so Pine decides.
+- 1.9.1: README shows six screenshots (Tùy chỉnh đề added); the link preview is now made by the screenshot run. Why: Pine asked for screenshots that match the release.
 - 1.9.0: "Xem đáp án" replaces "Học (hiện đáp án)" on the Câu hỏi mode switch. Why: fits a phone beside "Tự kiểm tra" and says what it does.
 - 1.9.0: count buttons 10 / 20 / 36 / Tất cả plus a box for any number; 36 matches the real test. Why: one tap for common sizes.
 - 1.9.0: the Tùy chỉnh đề header lists what changed ("36 câu, 2 chủ đề, câu thường gặp"); "Về mặc định" has a small reset arrow icon. Why: you see your settings without opening the panel.
 - 1.9.0: Thi thử check wording "Đề thi khác nhau theo độ tuổi của bạn.", buttons "Hủy" / "Bắt đầu thi"; the home row's line follows the saved age. Why: Pine picked option B; the words are mine.
 - 1.9.0: topic picks in Tùy chỉnh đề reset when the page reloads; the age group and the Câu hỏi view are remembered. Why: a fresh visit starts from the default test.
 - 1.9.0: the search hint is "Tìm chữ hoặc số câu". Why: the longer one was cut off on a phone.
-- 1.8.4: "Hiện toàn bộ câu hỏi" sits under the search row as a normal bordered button, shown only while something narrows the list; it also resets the sort to "Theo chủ đề". Why: easy to find, hidden when it would do nothing.
+- 1.8.4: "Hiện toàn bộ câu hỏi" sits under the search row as a normal bordered button, shown only while something narrows the list; it also resets the sort. Why: easy to find, hidden when it would do nothing.
 - 1.8.2: handbook name, long form "Sổ tay hướng dẫn lái xe" in headings, reference box, page description, README; short "sổ tay lái xe" on buttons, the legend, short notes and 32 bank notes. Why: Pine's rule; the long/short pick per spot is mine.
 - 1.8.2: random-tap test runs 220 steps for each of 3 fixed seeds, phone and desktop. Why: about a minute of free CI time, and a failure replays exactly.
 - 1.8.1: page title "Luyện thi viết DMV California bằng tiếng Việt, đề thi thử miễn phí"; link-preview picture is the top of the home screen; one muted line at the bottom of home says what the page is. Why: basic SEO Pine asked for.
-- 1.8.0 (changed in 1.9.0: every topic starts closed each visit, Pine's call): topics in Câu hỏi start closed, the page remembers which you opened, and a search or filter opens every topic with a match. Why: 14 short headings fit one phone screen; results never hide.
+- 1.8.0: in the "Theo chủ đề" view, a search or filter opens every topic with a match (topics otherwise start closed, Pine's call in 1.9.0). Why: results never hide.
 - 1.7.0: stop dialog words "Dừng bài thi?", buttons "Làm tiếp" / "Dừng và chấm điểm"; choice captions "Chọn một đáp án" (self-test) and "Các lựa chọn" (Học).
 
 ## Outside the repo

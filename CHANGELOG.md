@@ -2,6 +2,12 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.9.1 — 2026-12-19
+Clean-up, nothing changes on screen.
+- CSS: the 1.9.0 look was a second layer of rules on top of the old ones; merged into one set (about 1.3 KB smaller). Removed a leftover no-op in the topic list code.
+- README: six screenshots now, adding Tùy chỉnh đề. The link-preview picture (`docs/og.png`) is made by the same screenshot run instead of by hand, so it always shows the current home screen.
+- Docs: STATE, PROTOCOL and README brought up to date (fonts folder, build tokens, where CSS rules go).
+
 ## 1.9.0 — 2026-12-17
 New look and clearer controls, from Pine's four rounds of mockups.
 - Look: freeway guide-sign style. Sign green with a white edge for the main button and the question; Overpass headings and Be Vietnam Pro text, both stored in the site so offline use keeps them.
