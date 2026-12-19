@@ -10,6 +10,21 @@ Last updated: 2026-12-19 (v1.14.0). Current facts only; history is in `CHANGELOG
 - **Pictures:** 15 self-drawn scenes. Matched to official figures: #89, #106–#108. No official figure, drawn by
   Pine's pick: #46 (planted median). #95 is text only since 1.8.3 (Pine's call). Not yet compared: #25 #27 #31 #32 #33 #34 #35 #39 #45 #96.
 
+## Agreed with Pine (Dec 19, 2026)
+Pine's rule: agreements are written here first, then discussed. Items marked *pending* are proposals Pine hasn't confirmed.
+- **Plan, in order:** (1) all 4 DMV Vietnamese sample tests in the bank (done, 1.13.0); (2) new questions from the survey and coverage gaps, handbook as judge (done, 1.14.0; 3 sign questions wait on official figures: no U-turn, no left turn, steep hill); (3) Thường gặp rule (done); (4) Số cần nhớ; (5) renumber once, after content is done; (6) layout redesign, mockups first.
+- **Thường gặp:** a question is in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2+ Quizlet sets shared by real test takers. Other practice sites don't count. Stored as `hot`, enforced by the bank check.
+- **Quizlet survey:** California only, any language; match by the rule tested, not the wording; the handbook decides; never reopen a set already seen (list in project files); quit a set early once it's clearly not useful; check ratings on the set page; results stay in project files, not the repo.
+- **Wording:** missing an exit or turn = "lỡ (huốt)"; missing a step = "lỡ" or "quên". Handbook name rule unchanged.
+- **Số cần nhớ:** a table of every number, grouped by topic; each row maps 1:1 to the question that asks it (`fact`, enforced by the bank check); a preset of 20 random number questions.
+- **Redesign spec (Pine, Dec 19 2:35 PM), mockups only until Pine approves:**
+  - 3 bottom tabs: Luyện thi, Câu hỏi, Số cần nhớ. Top right: a theme icon and an info icon (info opens the old Nguồn page).
+  - Header: subtitle "Hạng C, ..." sits right under the title as one group.
+  - Luyện thi presets, in order, no subtitles (details live in each dialog): Làm tiếp bài đang dở (only when a test is unfinished; tap resumes); Làm 20 câu ngẫu nhiên (primary; all topics; answer after each; no dialog); Làm 20 câu số cần nhớ (no dialog); Thi thử (36, dialog as now); Ôn câu yếu (dialog: 10 / 20 / 40 / Tất cả (N), each only if enough red/orange questions); Tự tạo đề (dialog like Tùy chỉnh đề, plus a Số cần nhớ checkbox).
+  - Tapping any preset while a test is unfinished: confirm first ("Bạn đang làm dở một bài" / "Bỏ bài đó để bắt đầu bài mới?" / "Bắt đầu bài mới" / "Quay lại"), then that preset's own dialog.
+  - Test page is its own page: test name at top, progress dots, an emphasized Stop, theme icon top right, then question, choices, Next, and the 3 tabs. Progress is always saved.
+  - *Pending:* sun/moon icon for the theme (a light bulb reads as "tips"); Thống kê becomes a short progress box on Luyện thi with a link to the full view; settings and version live in the info page; the old test is only dropped when the new one actually starts.
+
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
 |---|---|---|---|
