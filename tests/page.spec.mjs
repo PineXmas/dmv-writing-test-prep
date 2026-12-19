@@ -9,6 +9,8 @@ const PAGE = pathToFileURL(resolve('dist/index.html')).href;
 const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
 const byText = new Map(BANK.questions.map(q => [q.q, q]));
 const ADULT = BANK.meta.testFormat.adult, MINOR = BANK.meta.testFormat.minor;
+// Questions a test can draw: everything except the few the handbook doesn't cover.
+const TESTQ = BANK.questions.filter(q => q.ref.inHandbook !== false);
 const N = BANK.questions.length;
 
 let errors;
@@ -265,8 +267,8 @@ test('source links open the real https pages in a new tab', async ({ page }) => 
 
 test('custom test: topic and count update the start button', async ({ page }) => {
   await page.locator('details.opts summary').click();
-  const topic = BANK.questions[0].topic;
-  const inTopic = BANK.questions.filter(q => q.topic === topic).length;
+  const topic = TESTQ[0].topic;
+  const inTopic = TESTQ.filter(q => q.topic === topic).length;
   await page.locator(`#o-topics button[data-t="${topic}"]`).click();
   await page.locator('#n').fill('100');
   await expect(page.locator('#rand-title')).toHaveText(`Làm ${Math.min(100, inTopic)} câu về ${topic}`);
@@ -629,20 +631,20 @@ test('Câu hỏi "Danh sách" is the default view and shows every question with 
 });
 
 test('Tùy chỉnh đề: default is 20 random from all topics; topics, count and answer timing work together', async ({ page }) => {
-  const hot = BANK.questions.filter(q => q.sourceCount >= 2);
-  const T = [...new Set(BANK.questions.map(q => q.topic))];
+  const hot = TESTQ.filter(q => q.sourceCount >= 2);
+  const T = [...new Set(TESTQ.map(q => q.topic))];
   await page.locator('details.opts summary').click();
   for (const id of ['o-tlab', 'o-nlab', 'o-ilab']) await expect(page.locator('#' + id)).toBeVisible();
   await expect(page.locator('#o-topics button[data-t=""]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#o-topics button')).toHaveCount(T.length + 1);
   await expect(page.locator('#o-nseg [data-n="20"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${BANK.questions.length} câu khớp.`);
+  await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${TESTQ.length} câu khớp.`);
   await expect(page.locator('#o-reset')).toBeHidden();
   // two topics
   await page.locator(`#o-topics button[data-t="${T[0]}"]`).click();
   await page.locator(`#o-topics button[data-t="${T[1]}"]`).click();
   await expect(page.locator('#o-topics button[data-t=""]')).toHaveAttribute('aria-pressed', 'false');
-  const Y = BANK.questions.filter(q => q.topic === T[0] || q.topic === T[1]).length;
+  const Y = TESTQ.filter(q => q.topic === T[0] || q.topic === T[1]).length;
   await expect(page.locator('#rand-title')).toHaveText(`Làm 20 câu về 2 chủ đề`);
   await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${Y} câu khớp.`);
   // asking for more than there are takes them all and says so
