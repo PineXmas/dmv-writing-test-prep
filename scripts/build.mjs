@@ -15,7 +15,7 @@ const must = (token) => { if (html.split(token).length !== 2) throw new Error(`s
 must('/*BANK*/'); if (!html.includes('__VERSION__')) throw new Error('src/index.html must contain __VERSION__');
 // Escape "<" so the JSON can never close the <script> tag early.
 const json = JSON.stringify(bank).replace(/</g, '\\u003c');
-html = html.replace('/*BANK*/', () => json).replaceAll('__VERSION__', version).replaceAll('__SITE__', site).replaceAll('__COUNT__', String(bank.questions.length));
+html = html.replace('/*BANK*/', () => json).replaceAll('__VERSION__', version).replaceAll('__SITE__', site).replaceAll('__COUNT__', String(bank.questions.filter(q => q.ref?.inHandbook !== false).length)); // practice count: handbook questions only
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);
