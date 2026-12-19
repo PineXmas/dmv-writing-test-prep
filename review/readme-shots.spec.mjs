@@ -24,12 +24,12 @@ test('readme screenshots', async ({ page, browser }) => {
   await wide.goto(PAGE); await wide.evaluate(() => document.fonts.ready);
   await wide.screenshot({ path: 'docs/og.png' }); await wide.close();
   // Tùy chỉnh đề open with a couple of choices, so the options show
-  await page.locator('details.opts summary .olbl').click();
+  await page.locator('#go-custom').click();
   await page.locator('#o-topics button').nth(3).click();
   await page.locator('label:has(#common)').click();
   await shot(page, '2-options');
   await page.locator('#o-reset').click();
-  await page.locator('details.opts summary .olbl').click();
+  await page.locator('#custom-no').click();
   await page.locator('#go-rand').click();
   const right = async () => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click(); };
   await right();
@@ -42,6 +42,7 @@ test('readme screenshots', async ({ page, browser }) => {
   await page.locator('nav.tabs button[data-v="bank"]').click();
   await page.locator('#b-list details summary').first().click();
   await shot(page, '5-questions');
-  await page.locator('nav.tabs button[data-v="stats"]').click();
+  await page.locator('nav.tabs button[data-v="home"]').click();
+  await page.locator('#go-stats').click();
   await shot(page, '6-stats');
 });
