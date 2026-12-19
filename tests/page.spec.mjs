@@ -33,13 +33,13 @@ async function answer(page, { correct = true } = {}) {
 async function next(page) { await page.locator('#q-next').click(); }
 
 test('bottom tabs highlight the tab you are on, every time', async ({ page }) => {
-  for (const v of ['bank', 'stats', 'about', 'home', 'bank', 'home']) {
+  for (const v of ['bank', 'stats', 'nums', 'home', 'bank', 'home']) {
     await tab(page, v).click();
     await expect(page.locator('nav.tabs button[aria-current="page"]')).toHaveCount(1);
     await expect(tab(page, v)).toHaveAttribute('aria-current', 'page');
     const [on, off] = await Promise.all([
       tab(page, v).evaluate(b => getComputedStyle(b).color),
-      tab(page, v === 'about' ? 'bank' : 'about').evaluate(b => getComputedStyle(b).color),
+      tab(page, v === 'nums' ? 'bank' : 'nums').evaluate(b => getComputedStyle(b).color),
     ]);
     expect(on, 'active tab looks different').not.toEqual(off);
   }
@@ -275,11 +275,13 @@ test('custom test: topic and count update the start button', async ({ page }) =>
 });
 
 test('nothing is wider than the screen', async ({ page }) => {
-  for (const v of ['home', 'bank', 'stats', 'about']) {
+  for (const v of ['home', 'bank', 'stats', 'nums']) {
     await tab(page, v).click();
     const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     expect(sw, `${v} fits the screen`).toBeLessThanOrEqual(iw);
   }
+  await page.locator('#go-settings').click(); await page.locator('#go-about').click();
+  { const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); expect(sw, 'Nguồn fits the screen').toBeLessThanOrEqual(iw); }
   await tab(page, 'home').click();
   await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
