@@ -19,8 +19,8 @@ test('readme screenshots', async ({ page, browser }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto(PAGE);
   await shot(page, '1-home');
-  // link preview: top of the home screen at 1200x630
-  const wide = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce' });
+  // link preview: top of the home screen, 1200x630 (600x315 at 2x so the text is big enough to read)
+  const wide = await browser.newPage({ viewport: { width: 600, height: 315 }, deviceScaleFactor: 2, colorScheme: 'light', reducedMotion: 'reduce' });
   await wide.goto(PAGE); await wide.evaluate(() => document.fonts.ready);
   await wide.screenshot({ path: 'docs/og.png' }); await wide.close();
   // Tùy chỉnh đề open with a couple of choices, so the options show
