@@ -1,10 +1,10 @@
 # State
 
-Last updated: 2026-12-19 (v1.12.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-19 (v1.13.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.12.0 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
-- **Bank:** 182 questions, 14 topics, numbers #1–185 in topic order (#47, #77, #83 retired), checked against the 2025 Vietnamese handbook
+- **Live:** v1.13.0 at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Bank:** 183 questions, 14 topics, numbers #1–186 (#47, #77, #83 retired; #186 added in 1.13.0). All 40 questions of the 4 current DMV Vietnamese sample tests are in, tagged Đề mẫu DMV, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
 - **Pictures:** 15 self-drawn scenes. Matched to official figures: #89, #106–#108. No official figure, drawn by
@@ -18,6 +18,7 @@ Last updated: 2026-12-19 (v1.12.0). Current facts only; history is in `CHANGELOG
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
+- 1.13.0: #186 wording "ra khỏi mặt đường (ví dụ chạy lên lề)" follows the handbook (p25), not the DMV's "ra khỏi làn đường", which reads like changing lanes. Why: the DMV's Vietnamese is ambiguous; same rule, clearer words.
 - **GitHub About box** (Pine's step): GitHub refused the change from the work session. On the repo page, the gear next to About: paste the site link, add a one-line description and topics like dmv, california, vietnamese.
 - **More community question sets** (other Quizlet sets) not read yet: read them, or keep the bank as is?
 - 1.9.1: README shows six screenshots (Tùy chỉnh đề added); the link preview is now made by the screenshot run. Why: Pine asked for screenshots that match the release.

@@ -85,6 +85,11 @@ for (const q of Q) {
     if (!['sign', 'scene'].includes(q.imgKind)) err(id, 'imgKind must be sign or scene');
   } else if (q.imgKind) err(id, 'imgKind without img');
 }
+// Each current DMV Vietnamese sample test (DMV1-DMV4, 10 questions each on dmv.ca.gov) must be fully in the bank.
+for (const s of ['DMV1', 'DMV2', 'DMV3', 'DMV4']) {
+  const n = Q.filter(q => (q.sources || []).includes(s)).length;
+  if (n !== 10) errors.push(`${s}: ${n} questions tagged, the DMV sample test has 10`);
+}
 for (const f of flags) if (!f.claim || !f.status) errors.push('flag entry missing claim or status');
 
 if (errors.length) { console.error(`Question bank: ${errors.length} problem(s)\n` + errors.join('\n')); process.exit(1); }

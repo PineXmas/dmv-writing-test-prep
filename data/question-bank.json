@@ -60,7 +60,7 @@
   },
   "imageNote": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
   "numbering": {
-   "lastNo": 185,
+   "lastNo": 186,
    "retiredNos": [
     47,
     77,
@@ -2205,6 +2205,31 @@
     "section": "Cách vượt",
     "page": 25,
     "quote": "có hai hoặc nhiều làn theo hướng đi của bạn"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "status": "ok"
+  },
+  {
+   "id": "q-b9ab48",
+   "no": 186,
+   "topic": "Xa lộ, vượt & rẽ",
+   "q": "Khi nào được lái xe ra khỏi mặt đường (ví dụ chạy lên lề) để vượt xe khác?",
+   "options": [
+    "Khi xe phía trước đang rẽ trái",
+    "Không bao giờ được",
+    "Khi có từ hai làn cùng chiều trở lên"
+   ],
+   "answer": 1,
+   "explain": "Không bao giờ lái ra khỏi mặt đường trải nhựa hoặc phần đường chính để vượt xe khác, kể cả khi lề đủ rộng.",
+   "ref": {
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Cách vượt",
+    "page": 25,
+    "quote": "không bao giờ lái xe ra khỏi mặt đường trải nhựa"
    },
    "sources": [
     "DMV1"

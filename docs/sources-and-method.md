@@ -27,5 +27,5 @@
 5. Items that conflict with the current handbook or are not in it are listed under `flags`, not used in tests.
 
 ## Counts
-- 182 kept, every one with a handbook page checked against the PDF (1.10.0); 54 seen in 2+ sources; 51 official. #47, #77, #83 were removed in 1.12.0 because the handbook doesn't cover them (Pine's call).
+- 183 kept (#186 added in 1.13.0: the one DMV sample question that was missing), every one with a handbook page checked against the PDF (1.10.0); 54 seen in 2+ sources; 51 official. #47, #77, #83 were removed in 1.12.0 because the handbook doesn't cover them (Pine's call).
 - Flags: 3 outdated, 4 conflicting, 3 groups not in handbook.

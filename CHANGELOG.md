@@ -2,6 +2,11 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.13.0 — 2026-12-19
+- Checked all 4 current Vietnamese DMV sample tests (10 questions each) against the bank. 39 of 40 were in. The missing one, sample test 1 question 1 (never drive off the paved road to pass), is now #186.
+- #85 (passing on the right) had been tagged as that DMV question; it now counts as a handbook question.
+- The bank check now fails unless each DMV sample test has exactly 10 tagged questions.
+
 ## 1.12.0 — 2026-12-19
 - Removed #47, #77 and #83, the three questions the handbook doesn't cover (Pine's call). Their numbers are retired, so every other question keeps its number. The bank now has 182 questions.
 - 1.11.0 (keeping them as a marked overview in Câu hỏi) was undone with a git revert; history is kept.
