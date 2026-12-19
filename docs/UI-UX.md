@@ -25,7 +25,6 @@ Every rule that a script can measure gets a test in `tests/page.spec.mjs` (testi
 - Borrowed from California freeway guide signs: sign green (`--sign`) with a white inner edge marks the one main action and the question during a test; everything else stays quiet, as rows in one bordered list.
 - Fonts are stored in the site (`src/fonts/`, SIL Open Font License): **Overpass** for headings, **Be Vietnam Pro** for text, drawn for Vietnamese marks. Never load fonts or anything else from another site: a test checks that no request leaves the page.
 - Tags (topic, "Thường gặp") sit right-aligned above the question, never inside the green box.
-- A question the handbook doesn't cover is labeled "Ngoài sổ tay lái xe" wherever it is listed, says so in its reference box, and is never put in a test. Checked by a test.
 - A setting's reset ("Về mặc định") sits at the right end of its section header and shows only when something differs from the default.
 - A choice that changes what a test is (like the age group for Thi thử) is made in the short check before it starts, never by a tap on the home screen that could start the wrong test.
 

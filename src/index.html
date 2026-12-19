@@ -87,8 +87,6 @@ select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;bo
 .chip.hot{background:var(--warn);color:#1a1a1a}
 .chip.l{background:var(--soft);color:var(--mute)}
 .chip.l.hot{background:var(--warn);color:#1a1a1a}
-.chip.out{background:none;border:1px dashed var(--mute);color:var(--mute);font-weight:500}
-.qmeta.out{border:1px dashed var(--mute);border-radius:4px;padding:0 6px;font-size:.72rem;font-weight:500;color:var(--mute);white-space:nowrap}
 .art{display:flex;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0 0}
 .art svg{width:100%;max-width:260px;height:auto;max-height:200px}
 .art.sm svg{max-width:120px}
@@ -408,8 +406,6 @@ details.opts summary .osum:empty{display:none}
 {
 const D = JSON.parse(document.getElementById('bank').textContent);
 const Q = D.questions, M = D.meta;
-// Questions the handbook doesn't cover stay in Câu hỏi (marked) but are never put in a test (Pine, Dec 19).
-const outHB = q => !!q.ref && q.ref.inHandbook === false, QT = Q.filter(q => !outHB(q));
 const KEY = 'vndmv.stats.v2', $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const icon = (n, cls) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ico' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
@@ -528,7 +524,7 @@ $('hb-link').href = M.handbook.url; $('hb-en').href = M.handbook.englishOnline;
 $('a-fmt').textContent = `DMV ghi điểm đạt là 80%. Từ 18 tuổi: ${F.adult.questions} câu, cần đúng ${F.adult.passCorrect}. Dưới 18 tuổi: ${F.minor.questions} câu, cần đúng ${F.minor.passCorrect}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.`;
 const topics = [...new Set([...Q].sort((a, b) => a.no - b.no).map(q => q.topic))]; // handbook order, same as the numbers
 for (const t of topics) { const o = el('option', null, t); o.value = t; $('b-topic').append(o); const c = el('button', null, t); c.type = 'button'; c.dataset.t = t; c.setAttribute('aria-pressed', 'false'); $('o-topics').append(c); }
-$('a-count').textContent = `${Q.length} câu, ${topics.length} chủ đề. ${Q.filter(q => q.sourceCount >= 2).length} câu thường gặp (có ở 2 nguồn trở lên), ${Q.filter(q => q.official).length} câu có trong đề mẫu DMV, ${Q.filter(q => q.img).length} câu có hình.` + (Q.length > QT.length ? ` ${Q.length - QT.length} câu không có trong sổ tay lái xe (${Q.filter(outHB).map(q => '#' + q.no).join(', ')}) vẫn để trong tab Câu hỏi để tham khảo, có nhãn "Ngoài sổ tay lái xe", và không bao giờ có trong đề luyện thi.` : '');
+$('a-count').textContent = `${Q.length} câu, ${topics.length} chủ đề. ${Q.filter(q => q.sourceCount >= 2).length} câu thường gặp (có ở 2 nguồn trở lên), ${Q.filter(q => q.official).length} câu có trong đề mẫu DMV, ${Q.filter(q => q.img).length} câu có hình.`;
 const srcLink = (k, full) => { const name = full ? (SRC[k] || k) : k; if (URL_[k]) { const a = el('a', null, name); a.href = URL_[k]; a.target = '_blank'; a.rel = 'noopener'; return a; } return el('span', null, name); };
 for (const k of Object.keys(SRC)) { const p = el('p', 'small'); const n = Q.filter(q => q.sources.includes(k)).length; p.append(srcLink(k, true), el('span', 'mute', `  ${n} câu` + (URL_[k] ? '' : ' (không có đường dẫn cố định)'))); $('a-src').append(p); }
 const flagLbl = { outdated: 'Đã cũ', conflict: 'Trái với sổ tay lái xe', not_in_handbook: 'Không có trong sổ tay lái xe' };
@@ -560,7 +556,7 @@ $('set-back').onclick = () => show(prevV);
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { if (b.dataset.v === 'home' && quiz && !quiz.done && cur !== 'home') { show('quiz'); return; } show(b.dataset.v); });
 
 /* ---------- shared bits ---------- */
-const chipsFor = (q, light) => { const d = el('div', 'chips'); const c = (t, hot) => d.append(el('span', 'chip' + (light ? ' l' : '') + (hot ? ' hot' : ''), t)); c(q.topic); if (q.sourceCount >= 2) c('Thường gặp', 1); if (q.official) c('Đề mẫu DMV'); if (outHB(q)) d.append(el('span', 'chip out', 'Ngoài sổ tay lái xe')); return d; };
+const chipsFor = (q, light) => { const d = el('div', 'chips'); const c = (t, hot) => d.append(el('span', 'chip' + (light ? ' l' : '') + (hot ? ' hot' : ''), t)); c(q.topic); if (q.sourceCount >= 2) c('Thường gặp', 1); if (q.official) c('Đề mẫu DMV'); return d; };
 const HBYEAR = (M.handbook.edition.match(/\d{4}/) || [''])[0];
 const refFor = q => { const box = el('div', 'refbox'); const r = q.ref || {}; if (r.inHandbook === false) { const p0 = el('p', 'nohb'); p0.append(el('b', null, 'Câu này không có trong sổ tay lái xe. '), document.createTextNode(r.note || '')); box.append(p0); } const p1 = el('p'); if (r.inHandbook === false) { const p2 = el('p'); p2.append(el('b', null, 'Có trong: ')); q.sources.forEach((k, i) => { if (i) p2.append(document.createTextNode(', ')); p2.append(srcLink(k, true)); }); box.append(p2); return box; } p1.append(el('b', null, `Sổ tay hướng dẫn lái xe ${HBYEAR} - Tài liệu chính thức: `), document.createTextNode([r.part, r.section].filter(Boolean).join(', ') + (r.page ? ', trang ' + r.page : '') + '. ')); const a = el('a', null, 'Mở sổ tay lái xe'); a.href = M.handbook.url; a.target = '_blank'; a.rel = 'noopener'; p1.append(a); box.append(p1); const p2 = el('p'); p2.append(el('b', null, 'Cũng có trong: ')); q.sources.forEach((k, i) => { if (i) p2.append(document.createTextNode(', ')); p2.append(srcLink(k, true)); }); box.append(p2); return box; };
 const more = q => { const d = el('details', 'more'); d.append(el('summary', null, 'Tài liệu tham khảo'), refFor(q)); return d; };
@@ -633,13 +629,13 @@ $('r-again').onclick = () => (quiz && quiz.again ? quiz.again() : show('home'));
 
 // Tùy chỉnh đề state. Default (Pine): 20 random questions from every topic, answers after each question.
 const opt = { topics: new Set(), all: false, instant: true };
-const pool = () => QT.filter(q => (!opt.topics.size || opt.topics.has(q.topic)) && (!$('common').checked || q.sourceCount >= 2));
-$('n').max = QT.length;
-const want = () => Math.max(1, Math.min(parseInt($('n').value, 10) || 20, QT.length));
+const pool = () => Q.filter(q => (!opt.topics.size || opt.topics.has(q.topic)) && (!$('common').checked || q.sourceCount >= 2));
+$('n').max = Q.length;
+const want = () => Math.max(1, Math.min(parseInt($('n').value, 10) || 20, Q.length));
 const num = () => opt.all ? pool().length : Math.min(want(), pool().length);
 const goRand = () => { start(shuffle(pool()).slice(0, num()), { instant: opt.instant, label: 'Đề ngẫu nhiên', kind: 'rand', again: goRand }); };
 const goWeak = () => { const p = pool(); start(wsample(p, Math.min(num(), p.length)), { instant: true, label: 'Ôn câu yếu', kind: 'weak', again: goWeak }); };
-const goReal = (n, pass, label, kind) => { const f = () => start(shuffle(QT).slice(0, n), { instant: false, pass, label, kind, again: f }); return f; };
+const goReal = (n, pass, label, kind) => { const f = () => start(shuffle(Q).slice(0, n), { instant: false, pass, label, kind, again: f }); return f; };
 $('go-rand').onclick = goRand; $('go-weak').onclick = goWeak;
 const AGAIN = { rand: goRand, weak: goWeak, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
 // Thi thử opens a short check first: pick the age group (remembered), then start. Nothing starts by accident.
@@ -748,7 +744,6 @@ const renderBank = () => {
     const d = el('details', 'ritem'), s = el('summary'), lv = level(q.id);
     const t = el('div'); t.append(document.createTextNode(q.q));
     if (q.img) { const sc = q.imgKind === 'scene', m = el('span', 'qmeta'); m.title = sc ? 'Hình tình huống tự vẽ' : 'Hình biển báo vẽ lại theo mẫu chuẩn'; m.append(icon(sc ? 'pen' : 'img')); if (sc) m.append(document.createTextNode('tự vẽ')); t.append(m); }
-    if (outHB(q)) { const o = el('span', 'qmeta out', 'Ngoài sổ tay lái xe'); o.title = 'Không có trong sổ tay lái xe, không dùng khi luyện thi'; t.append(o); }
     s.append(el('span', 'qid', '#' + q.no), el('i', 'dot' + (lv ? ' ' + lv : '')), t); const body = el('div', 'body');
     d.append(s, body); d.addEventListener('toggle', () => { if (d.open) bankBody(q, body); });
     grp.append(d);
