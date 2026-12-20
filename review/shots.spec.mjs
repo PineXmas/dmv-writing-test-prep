@@ -65,7 +65,7 @@ test('tour', async ({ page }) => {
   await page.locator('#go-info2').click();
   await shot(page, 'F13-settings');
   await page.locator('#go-theme').click();
-  await page.locator('nav.tabs button[data-v="home"]').click();
+  await page.locator('#about-back').click();
   await shot(page, 'F14-dark-home');
   await page.locator('#go-numsP').click();
   if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();
