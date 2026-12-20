@@ -24,7 +24,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Tapping any preset while a test is unfinished: confirm first ("Bạn đang làm dở một bài" / "Bỏ bài đó để bắt đầu bài mới?" / "Bắt đầu bài mới" / "Quay lại"), then that preset's own dialog.
   - Test page is its own page: test name at top, progress dots, an emphasized Stop, theme icon top right, then question, choices, Next, and the 3 tabs. Progress is always saved.
   - *Pending:* sun/moon icon for the theme (a light bulb reads as "tips"); Thống kê becomes a short progress box on Luyện thi with a link to the full view; settings and version live in the info page; the old test is only dropped when the new one actually starts.
-- **Redesign round 2 (Pine, Dec 19 4:45 PM), on top of the spec above:**
+- **Redesign round 2 (Pine, Dec 19 4:45 PM), on top of the spec above** (mockups built Dec 20, project files review/redesign/round2):
   - Header: top right holds only the theme icon, bigger to match the title block. A gear (replaces info) sits next to the title block. Fonts balanced across screens; the 3 tabs centered and evenly spaced.
   - Số cần nhớ gets an icon other than "#" (options shown). Theme icon: Pine asked bulb vs sun/moon (both shown).
   - Luyện thi: more space between the header and "Làm 20 câu ngẫu nhiên"; resume row laid out like the main button (text left, icon right), colors as now; progress box titled just "Tiến độ", at the bottom of the page.
