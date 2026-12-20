@@ -655,16 +655,20 @@ test('Tự tạo đề: default is 20 random from all topics; topics, count and 
   await expect(page.locator('#o-topics button[data-t=""]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#o-topics button')).toHaveCount(T.length + 1);
   await expect(page.locator('#o-nseg [data-n="20"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${BANK.questions.length} câu khớp.`);
+  await expect(page.locator('#o-tcount')).toHaveText(`Có ${BANK.questions.length} câu phù hợp.`);
+  await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${BANK.questions.length} câu.`);
+  for (const [id, label] of [['o-tlab', 'Chọn chủ đề'], ['o-nlab', 'Chọn số câu'], ['o-ilab', 'Chọn cách hiện đáp án']]) await expect(page.locator('#' + id)).toHaveText(label);
   await expect(page.locator('#o-reset')).toBeHidden();
   await page.locator(`#o-topics button[data-t="${T[0]}"]`).click();
   await page.locator(`#o-topics button[data-t="${T[1]}"]`).click();
   await expect(page.locator('#o-topics button[data-t=""]')).toHaveAttribute('aria-pressed', 'false');
   const Y = BANK.questions.filter(q => q.topic === T[0] || q.topic === T[1]).length;
   await expect(page.locator('#custom-yes')).toHaveText('Bắt đầu (20 câu)');
-  await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${Y} câu khớp.`);
+  await expect(page.locator('#o-tcount')).toHaveText(`Có ${Y} câu phù hợp.`);
+  await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${Y} câu.`);
+  for (const n of [10, 20, 36]) await expect(page.locator(`#o-nseg [data-n="${n}"]`)).toBeEnabled({ enabled: n <= Y });
   await page.locator('#n').fill('150');
-  await expect(page.locator('#o-count')).toHaveText(`Chỉ có ${Y} câu khớp, nên đề sẽ có cả ${Y} câu.`);
+  await expect(page.locator('#o-count')).toHaveText(`Chỉ có ${Y} câu, nên đề sẽ có cả ${Y} câu.`);
   await expect(page.locator('#custom-yes')).toHaveText(`Bắt đầu (${Y} câu)`);
   await page.locator('#o-nseg [data-n="all"]').click();
   await expect(page.locator('#custom-yes')).toHaveText(`Bắt đầu (${Y} câu)`);
@@ -854,6 +858,16 @@ test('result: wrong ones open, right ones folded, numbers shown, retry starts at
   await page.locator('#r-wrong').click();
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await expect(page.locator('#qpos')).toHaveText('Câu 1/4');
+});
+
+test('Tự tạo đề greys out counts bigger than what the topics have', async ({ page }) => {
+  const counts = {}; BANK.questions.forEach(q => counts[q.topic] = (counts[q.topic] || 0) + 1);
+  const [small, k] = Object.entries(counts).sort((a, b) => a[1] - b[1])[0];
+  await page.locator('#go-custom').click();
+  await page.locator(`#o-topics button[data-t="${small}"]`).click();
+  await expect(page.locator('#o-tcount')).toHaveText(`Có ${k} câu phù hợp.`);
+  for (const n of [10, 20, 36]) await expect(page.locator(`#o-nseg [data-n="${n}"]`)).toBeEnabled({ enabled: n <= k });
+  await expect(page.locator('#custom-yes')).toHaveText(`Bắt đầu (${Math.min(20, k)} câu)`);
 });
 
 test('long tests show a thin bar instead of dots', async ({ page }) => {

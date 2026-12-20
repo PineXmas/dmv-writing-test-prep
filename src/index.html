@@ -423,9 +423,11 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 /* less space under the footer line */
 #v-home{min-height:calc(100dvh - 128px)}
 .footset{margin:8px 0 0}
-/* mockup: 3 topic columns */
-#o-topics.three{grid-template-columns:repeat(3,1fr)}
-#o-topics.three button{font-size:.8rem;padding:6px 8px}
+
+/* Tự tạo đề (Pine, Dec 20) */
+#o-topics button:first-child{grid-column:auto;font-weight:700}
+#o-nseg button:disabled{opacity:.35;cursor:not-allowed}
+.ocount{margin:8px 0 0;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -554,11 +556,11 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 <dialog class="ask" id="busy-ask" aria-labelledby="busy-h"><h3 id="busy-h">Bạn đang làm dở một bài</h3><p id="busy-p">Bỏ bài đó để bắt đầu bài mới?</p><div class="row"><button class="btn" id="busy-no">Quay lại</button><button class="btn primary" id="busy-yes">Bắt đầu bài mới</button></div></dialog>
 <dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">Ôn câu yếu</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="Số câu"></div><label class="field hide" id="weak-own">Số câu: <input type="number" id="weak-n" min="1" inputmode="numeric"></label><div class="row"><button class="btn" id="weak-no">Hủy</button><button class="btn primary" id="weak-yes">Bắt đầu</button></div></dialog>
 <dialog class="ask wide" id="custom-ask" aria-labelledby="custom-h"><div class="dhead"><h3 id="custom-h">Tự tạo đề</h3><button type="button" class="oreset hide" id="o-reset"><svg class="ico"><use href="#i-reset"/></svg>Về mặc định</button></div>
-<div class="ogrp"><p class="olab" id="o-tlab">Chủ đề</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div>
-<label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label><label class="field"><input type="checkbox" id="o-nums"> Chỉ câu số cần nhớ</label></div>
-<div class="ogrp"><p class="olab" id="o-nlab">Số câu</p><div class="row"><div class="seg sm" id="o-nseg" role="group" aria-labelledby="o-nlab"><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="true">20</button><button type="button" data-n="36" aria-pressed="false">36</button><button type="button" data-n="all" aria-pressed="false">Tất cả</button></div><label class="nbox">hoặc <input type="number" id="n" value="20" min="1" inputmode="numeric" aria-label="Số câu tùy chọn"></label></div>
+<div class="ogrp"><p class="olab" id="o-tlab">Chọn chủ đề</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div>
+<label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label><label class="field"><input type="checkbox" id="o-nums"> Chỉ câu số cần nhớ</label><p class="small ocount" id="o-tcount" aria-live="polite"></p></div>
+<div class="ogrp"><p class="olab" id="o-nlab">Chọn số câu</p><div class="row"><div class="seg sm" id="o-nseg" role="group" aria-labelledby="o-nlab"><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="true">20</button><button type="button" data-n="36" aria-pressed="false">36</button><button type="button" data-n="all" aria-pressed="false">Tất cả</button></div><label class="nbox">hoặc <input type="number" id="n" value="20" min="1" inputmode="numeric" aria-label="Số câu tùy chọn"></label></div>
 <p class="small ocount" id="o-count" aria-live="polite"></p></div>
-<div class="ogrp"><p class="olab" id="o-ilab">Hiện đáp án</p><div class="seg sm" role="group" aria-labelledby="o-ilab"><button type="button" id="o-inst-y" aria-pressed="true">Sau mỗi câu</button><button type="button" id="o-inst-n" aria-pressed="false">Khi làm xong</button></div></div>
+<div class="ogrp"><p class="olab" id="o-ilab">Chọn cách hiện đáp án</p><div class="seg sm" role="group" aria-labelledby="o-ilab"><button type="button" id="o-inst-y" aria-pressed="true">Sau mỗi câu</button><button type="button" id="o-inst-n" aria-pressed="false">Khi làm xong</button></div></div>
 <div class="row"><button class="btn" id="custom-no">Hủy</button><button class="btn primary" id="custom-yes">Bắt đầu</button></div></dialog>
 <dialog class="ask" id="exam-ask" aria-labelledby="exam-h"><h3 id="exam-h">Thi thử</h3><p>Đề thi khác nhau theo độ tuổi của bạn.</p><div class="seg sm grow" id="age-seg" role="group" aria-label="Độ tuổi"><button type="button" data-age="adult" aria-pressed="true">Từ 18 tuổi trở lên</button><button type="button" data-age="minor" aria-pressed="false">Dưới 18 tuổi</button></div><p class="small mute" id="exam-fmt"></p><div class="row"><button class="btn" id="exam-no">Hủy</button><button class="btn primary" id="exam-yes">Bắt đầu thi</button></div></dialog>
 </main>
@@ -874,9 +876,13 @@ const syncRandTitle = () => {
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
   const tp = T.length === 1 ? ` về ${T[0]}` : T.length > 1 ? ` về ${T.length} chủ đề` : '';
   $('custom-yes').textContent = !Y ? 'Bắt đầu' : `Bắt đầu (${n} câu)`;
-  $('o-count').textContent = !Y ? 'Không có câu nào khớp. Chọn thêm chủ đề hoặc bỏ "Chỉ câu thường gặp".'
-    : opt.all ? `Đề có cả ${Y} câu khớp, xếp ngẫu nhiên.`
-    : want() > Y ? `Chỉ có ${Y} câu khớp, nên đề sẽ có cả ${Y} câu.` : `Lấy ngẫu nhiên ${n} trong ${Y} câu khớp.`;
+  $('o-tcount').textContent = Y ? `Có ${Y} câu phù hợp.` : 'Không có câu nào phù hợp. Chọn thêm chủ đề hoặc bỏ bớt dấu chọn.';
+  $('o-count').textContent = !Y ? ''
+    : opt.all ? `Đề có cả ${Y} câu, xếp ngẫu nhiên.`
+    : want() > Y ? `Chỉ có ${Y} câu, nên đề sẽ có cả ${Y} câu.` : `Lấy ngẫu nhiên ${n} trong ${Y} câu.`;
+  // counts larger than what's there are greyed out; the test then takes them all
+  const effAll = opt.all || (Y && want() > Y);
+  $('o-nseg').querySelectorAll('button').forEach(b => { const v = b.dataset.n; b.disabled = v !== 'all' && +v > Y; b.setAttribute('aria-pressed', String(effAll ? v === 'all' : +v === want())); });
   const changed = [(opt.all || want() !== 20) && 'n', T.length && 't', hot && 'h', $('o-nums').checked && 's', !opt.instant && 'i'].filter(Boolean);
   $('o-reset').classList.toggle('hide', !changed.length);
   $('custom-yes').disabled = !Y;

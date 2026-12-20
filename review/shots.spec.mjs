@@ -42,9 +42,9 @@ test('tour', async ({ page }) => {
   await page.locator('#weak-no').click();
   await page.locator('#go-custom').click(); await page.locator('#busy-yes').click();
   await shot(page, 'F08-tu-tao-de-2-columns');
-  await page.evaluate(() => document.getElementById('o-topics').classList.add('three'));
-  await shot(page, 'F08c-tu-tao-de-3-columns');
-  await page.evaluate(() => document.getElementById('o-topics').classList.remove('three'));
+  await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
+  await shot(page, 'F08d-tu-tao-de-small-topic');             // 6 questions: 10/20/36 greyed out
+  await page.locator('#o-reset').click();
   await page.locator('#custom-no').click();
   await page.locator('#go-resume').click();
   await page.locator('#q-next').click();
