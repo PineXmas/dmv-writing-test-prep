@@ -49,7 +49,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Settings page: the English online handbook link looks out of place; rearrange or remove.
   - Round 5 (Pine, Dec 19 7:05 PM): the settings row goes back below "Tiến độ"; more icon choices (6 shown: gear, sliders, i, three dots, three lines, wrench). Pine picked the gear (Dec 19 8:10 PM); the row's position is still open.
   - Settings placement (Pine, Dec 19 8:46 PM): P2, a small footer line at the bottom of Luyện thi, "⚙ Cài đặt & Thông tin · Phiên bản x" (round 6 mockups).
-- **1.15.0 last tweaks (Pine, Dec 19 10:42 PM to 11:02 PM):** test page top (down to the dots) stays put with a soft edge when scrolled; less space under the footer line; Tự tạo đề topics in 3 columns at normal text size, "Tất cả" same size and bold, titles "Chọn chủ đề" / "Chọn số câu" / "Chọn cách hiện đáp án", counts that don't fit greyed out, "khớp" dropped. *Pending:* my line "Có N câu phù hợp." under the topics.
+- **1.15.0 last tweaks (Pine, Dec 19 10:42 PM to 11:02 PM):** test page top (down to the dots) stays put with a soft edge when scrolled; less space under the footer line; Tự tạo đề topics in 3 columns at normal text size, "Tất cả" same size and bold, titles "Chọn chủ đề" / "Chọn số câu" / "Chọn cách hiện đáp án", counts that don't fit greyed out, "khớp" dropped. Pine's wording (Dec 19 11:17 PM): none fit "...bỏ bớt dấu chọn (check box).", Tất cả "Đề sẽ có X câu.", too few "Không đủ số câu yêu cầu, đề sẽ chỉ có X câu.", both result lines bold; keep the name "Quan sát & khoảng cách". *Pending:* my line "Có N câu phù hợp." and the periods I added at the ends of Pine's lines.
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
