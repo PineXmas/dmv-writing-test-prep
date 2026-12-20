@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.17.0 — 2026-12-20
+- DUI is spelled out the first time in each question that uses it (#171, #172, #175, #176, #177, #179): "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)" (Pine's wording). #171's wrong answers are a little longer so the right one doesn't stand out; #177 is the one question where Pine accepted a longer right answer (exception in the bank check).
+
 ## 1.16.0 — 2026-12-20
 - 3 new sign questions with pictures drawn from the handbook p36 figures: #207 no U-turn, #208 no left turn, #209 yield to uphill traffic (mountain-road rule, p42). Bank: 206 questions.
 

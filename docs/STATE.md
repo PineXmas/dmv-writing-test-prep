@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-20 (v1.16.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-20 (v1.17.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.16.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Live:** v1.17.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 203 questions, 14 topics, numbers #1–206 (#47, #77, #83 retired; #186–#206 added in 1.13.0–1.14.0). 54 Thường gặp under the 1.14.0 rule. All 40 questions of the 4 current DMV Vietnamese sample tests are in, tagged Đề mẫu DMV, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
@@ -61,8 +61,11 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 
 - **Question bank is done** (Pine, Dec 20 11:04 AM): no more Quizlet reading. Pine approved #207-209 with their wording for #209's answer.
 
+- **DUI wording** (Pine, Dec 20 1:11 PM): first mention in each question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", plain "DUI" after. #177 keeps its long right answer (only exception in the length check).
+
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
+- 1.17.0: #171's longer wrong answers ("…và bị cảnh sát chặn xe lại", "…có người bị thương hoặc chết") are mine, so the spelled-out right answer doesn't stand out
 - 1.16.0: the handbook has no steep-hill sign (p36-37 show none), so I swapped it for the p36 "YIELD TO UPHILL TRAFFIC" sign with the p42 mountain-road rule. The 3 questions' wording and wrong answers are mine; source is handbook only, so none is Thường gặp
 - 1.14.0: the 20 new questions' wording and wrong answers are mine (Pine approved the list). Quizlet sources QS1–QS4 are recorded only where I matched them by reading; they decide Thường gặp only for #16, #90 and the bike-lane question. Why: a full card-by-card mapping of four sets costs a lot and changes no label.
 - 1.13.0: #186 wording "ra khỏi mặt đường (ví dụ chạy lên lề)" follows the handbook (p25), not the DMV's "ra khỏi làn đường", which reads like changing lanes. Why: the DMV's Vietnamese is ambiguous; same rule, clearer words.
