@@ -41,7 +41,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Question tags button: bottom right of the question box, tag icon instead of (i).
   - Resume row: "Làm tiếp bài dang dở", a subtle highlight so it ranks second after "Làm 20 câu ngẫu nhiên"; the rest stay plain.
   - Keep as is: F07 (dots), F08 (2-column topics), F17b (own number), F18 (bar). Result: keep the top box's content and two buttons; find a more creative layout for the rest. Result list: "Câu sai (N)" open and "Câu đúng (N)" folded, same style, tap to open.
-  - Theme icon: Pine still leans to a light bulb for seniors; keep sun/moon for now and show bulb, half-filled circle and sun/moon with "Sáng / Tối" text side by side. Pine picks later.
+  - Theme icon: sun/moon, final (Pine, Dec 19 6:07 PM).
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
