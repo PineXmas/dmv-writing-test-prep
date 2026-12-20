@@ -82,6 +82,43 @@ test('result: failed', async ({ page }) => {
   await shot(page, 'F09c-result-fail');
 });
 
+// Where to put settings (Pine, Dec 19): 4 placements on Luyện thi with some history.
+test('settings placements', async ({ page }) => {
+  const ids = BANK.questions.map(q => q.id).slice(0, 20);
+  await page.addInitScript(ids => { const S = {}; ids.forEach((id, i) => S[id] = i % 7 ? { s: 1, w: 0, l: 1, k: 1, t: 1 } : { s: 1, w: 1, l: 0, k: 0, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, ids);
+  const gearBtn = () => '<svg class="ico"><use href="#i-gear"/></svg>';
+  const variants = {
+    'P1-fourth-tab': () => {
+      document.getElementById('go-info2').remove();
+      const nav = document.querySelector('nav.tabs .wrap'); nav.style.gridTemplateColumns = 'repeat(4,1fr)';
+      const b = document.createElement('button'); b.innerHTML = '<svg class="ico"><use href="#i-gear"/></svg>Cài đặt'; nav.append(b);
+    },
+    'P2-footer-link': () => {
+      document.getElementById('go-info2').remove();
+      const p = document.createElement('p'); p.style.cssText = 'text-align:center;margin:12px 0 0;font-size:.8rem;color:var(--mute);display:flex;justify-content:center;align-items:center;gap:6px';
+      p.innerHTML = '<svg class="ico" style="width:15px;height:15px"><use href="#i-gear"/></svg><u>Cài đặt &amp; Thông tin</u><span>·</span><span>' + document.getElementById('version').textContent + '</span>';
+      document.getElementById('v-home').append(p);
+    },
+    'P3-header-card': () => {
+      document.getElementById('go-info2').remove(); document.body.className = '';
+      const brand = document.querySelector('header .brand'), gear = document.getElementById('go-info');
+      const card = document.createElement('div'); card.style.cssText = 'flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 6px 10px 14px;margin-right:6px';
+      brand.before(card); card.append(brand, gear); gear.style.margin = '0 0 0 auto';
+    },
+    'P4-gear-in-progress-box': () => {
+      document.getElementById('go-info2').remove();
+      const head = document.querySelector('#home-sum .sumhead'); const g = document.createElement('button'); g.className = 'btn quiet'; g.setAttribute('aria-label', 'Cài đặt & Thông tin');
+      g.style.cssText = 'min-height:36px;width:40px;padding:0;margin-left:4px;color:var(--mute)'; g.innerHTML = '<svg class="ico" style="width:22px;height:22px"><use href="#i-gear"/></svg>';
+      const st = head.querySelector('#go-stats'); const box = document.createElement('div'); box.style.cssText = 'display:flex;align-items:center'; st.before(box); box.append(st, g);
+    },
+  };
+  for (const [name, fn] of Object.entries(variants)) {
+    await page.goto(PAGE);
+    await page.evaluate(fn);
+    await page.screenshot({ path: `review/out/${test.info().project.name}-S-${name}.png` });
+  }
+});
+
 test('weak dialog: none', async ({ page }) => {
   await page.goto(PAGE);
   await page.locator('#go-weak').click();
