@@ -65,7 +65,7 @@ Choices made without Pine's clear OK, newest first, one line each with why. Olde
 - **More community question sets** (other Quizlet sets) not read yet: read them, or keep the bank as is?
 - 1.9.1: README shows six screenshots (Tùy chỉnh đề added); the link preview is now made by the screenshot run. Why: Pine asked for screenshots that match the release.
 - **DUI** appears in 6 questions as just "DUI". The handbook writes "lái xe khi có ảnh hưởng (DUI)". Suggest writing it out the first time in each question, like BAC. Not changed: wording waits for Pine.
-- 1.10.0: the handbook's text by page is in the repo (`data/handbook/vi-2025-pages.json`) so CI can check every reference; the PDF itself is not. Why: the DMV licenses the handbook under CC BY-NC 4.0, which allows this with credit, and it makes the page check free and exact.
+- 1.10.0: the handbook's text by page is in the repo (`data/handbook/vi-2025-pages.json`) so CI can check every reference. Since Dec 20 the PDF is there too (`data/handbook/DL-600-V-2025-vietnamese-handbook.pdf`, Pine's ask). Why: the DMV licenses the handbook under CC BY-NC 4.0, which allows this with credit, and it makes the page check free and exact.
 - 1.10.0: for the 8 questions whose part was wrong, the section names now follow the handbook's headings (e.g. "Trốn tránh việc thi hành luật"). Why: matches what you see on that page.
 - 1.9.0: "Xem đáp án" replaces "Học (hiện đáp án)" on the Câu hỏi mode switch. Why: fits a phone beside "Tự kiểm tra" and says what it does.
 - 1.9.0: count buttons 10 / 20 / 36 / Tất cả plus a box for any number; 36 matches the real test. Why: one tap for common sizes.
