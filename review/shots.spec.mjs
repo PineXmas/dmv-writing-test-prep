@@ -20,8 +20,8 @@ test('tour', async ({ page }) => {
   await shot(page, 'F01-first-visit');                       // empty storage: no resume row, empty progress box
   await page.evaluate(() => {
     const row = document.getElementById('go-info2');
-    for (const [cap, ic] of [['Bánh răng', '#i-gear'], ['Thanh trượt', '#i-sliders'], ['Chữ i', '#i-info']]) {
-      const c = row.cloneNode(true); c.removeAttribute('id'); c.querySelector('use').setAttribute('href', ic); c.append(' (' + cap + ')'); row.before(c);
+    for (const [cap, ic] of [['1', '#i-gear'], ['2', '#i-sliders'], ['3', '#i-info'], ['4', '#i-dots'], ['5', '#i-menu'], ['6', '#i-wrench']]) {
+      const c = row.cloneNode(true); c.removeAttribute('id'); c.querySelector('use').setAttribute('href', ic); c.prepend(cap + '. '); row.before(c);
     }
     row.remove();
   });
