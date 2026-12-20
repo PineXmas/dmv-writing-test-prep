@@ -5322,9 +5322,9 @@
    "topic": "Rượu & ma túy",
    "q": "Khi lái xe ở California, bạn coi như đã đồng ý cho thử hơi thở, máu hoặc nước tiểu khi nào?",
    "options": [
-    "Khi cảnh sát nghi bạn lái xe lúc say (DUI)",
-    "Chỉ khi bạn thật sự có uống rượu",
-    "Chỉ khi bạn gây ra tai nạn có người bị thương"
+    "Khi cảnh sát nghi bạn lái xe dưới ảnh hưởng (DUI - rượu bia, ma túy hoặc thuốc)",
+    "Chỉ khi bạn thật sự có uống rượu và bị cảnh sát chặn lại",
+    "Chỉ khi bạn gây ra tai nạn có người bị thương hoặc chết"
    ],
    "answer": 0,
    "explain": "Luật đồng ý ngầm: lái xe ở California là coi như đồng ý cho thử khi bị nghi DUI.",
@@ -5348,7 +5348,7 @@
    "id": "q-2dd9f6",
    "no": 172,
    "topic": "Rượu & ma túy",
-   "q": "Nếu bạn từ chối thử nồng độ cồn khi bị nghi DUI thì:",
+   "q": "Nếu bạn từ chối thử nồng độ cồn khi bị nghi lái xe dưới ảnh hưởng (DUI - rượu bia, ma túy hoặc thuốc) thì:",
    "options": [
     "DMV sẽ đình chỉ hoặc thu hồi bằng lái 1 năm",
     "Không bị gì, nếu sau đó chứng minh được là không say",
@@ -5431,7 +5431,7 @@
    "id": "q-024eed",
    "no": 175,
    "topic": "Rượu & ma túy",
-   "q": "Nếu bị kết tội lái xe khi say (DUI), bạn có thể bị:",
+   "q": "Nếu bị kết tội lái xe dưới ảnh hưởng (DUI - rượu bia, ma túy hoặc thuốc), bạn có thể bị:",
    "options": [
     "Tù đến 6 tháng (lần đầu), kèm đình chỉ bằng",
     "Chỉ bị phạt $500, không bị tù hay mất bằng",
@@ -5462,7 +5462,7 @@
    "id": "q-2cbfd3",
    "no": 176,
    "topic": "Rượu & ma túy",
-   "q": "Sau khi bị bắt vì DUI, bạn có thể xin phiên điều trần hành chính của DMV trong vòng:",
+   "q": "Sau khi bị bắt vì lái xe dưới ảnh hưởng (DUI - rượu bia, ma túy hoặc thuốc), bạn có thể xin phiên điều trần hành chính của DMV trong vòng:",
    "options": [
     "10 ngày",
     "30 ngày",
@@ -5494,9 +5494,9 @@
    "topic": "Rượu & ma túy",
    "q": "Uống thuốc bác sĩ kê hoặc thuốc mua tự do làm buồn ngủ rồi lái xe:",
    "options": [
-    "Vẫn có thể bị kết tội DUI nếu lái xe không an toàn",
-    "Không sao vì thuốc do bác sĩ kê cho bạn",
-    "Không sao, chỉ thuốc cấm mới bị tính"
+    "Vẫn có thể bị kết tội lái xe dưới ảnh hưởng (DUI - rượu bia, ma túy hoặc thuốc)",
+    "Không sao, vì thuốc do bác sĩ kê đúng toa cho chính bạn",
+    "Không sao, chỉ ma túy và thuốc cấm mới bị tính là DUI"
    ],
    "answer": 0,
    "explain": "Luật không phân biệt thuốc cấm với thuốc bác sĩ kê hay mua ở nhà thuốc.",
@@ -5544,7 +5544,7 @@
    "id": "q-d2b1e7",
    "no": 179,
    "topic": "Rượu & ma túy",
-   "q": "Tội DUI được lưu trong hồ sơ lái xe bao lâu?",
+   "q": "Tội lái xe dưới ảnh hưởng (DUI - rượu bia, ma túy hoặc thuốc) được lưu trong hồ sơ lái xe bao lâu?",
    "options": [
     "10 năm",
     "3 năm",
