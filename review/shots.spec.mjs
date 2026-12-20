@@ -18,10 +18,14 @@ test('tour', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(PAGE);
   await shot(page, 'F01-first-visit');                       // empty storage: no resume row, empty progress box
-  await page.evaluate(() => { document.body.className = 'set-a'; });
-  await shot(page, 'F01a-settings-gear-top-right');            // settings option A: gear beside the theme icon
-  await page.evaluate(() => { document.body.className = 'set-c'; });
-  await shot(page, 'F01c-settings-gear-far-left');             // settings option C: gear before the title
+  await page.evaluate(() => {
+    const row = document.getElementById('go-info2');
+    for (const [cap, ic] of [['Bánh răng', '#i-gear'], ['Thanh trượt', '#i-sliders'], ['Chữ i', '#i-info']]) {
+      const c = row.cloneNode(true); c.removeAttribute('id'); c.querySelector('use').setAttribute('href', ic); c.append(' (' + cap + ')'); row.before(c);
+    }
+    row.remove();
+  });
+  await shot(page, 'F01b-settings-icon-options');              // icon choices for "Cài đặt & Thông tin"
   await page.reload();
   await page.locator('#go-rand').click();                     // tap "Làm 20 câu ngẫu nhiên": starts at once, no dialog
   await wrong(page);
@@ -64,6 +68,18 @@ test('tour', async ({ page }) => {
   await page.locator('#go-theme').click();
   await page.locator('nav.tabs button[data-v="home"]').click();
   await shot(page, 'F14-dark-home');
+});
+
+test('result: failed', async ({ page }) => {
+  const ids = BANK.questions.map(q => q.id).slice(0, 30);
+  await page.addInitScript(ids => { const S = {}; ids.forEach(id => S[id] = { s: 2, w: 2, l: 0, k: 0, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, ids);
+  await page.goto(PAGE);
+  await page.locator('#go-weak').click();
+  await page.locator('#weak-seg button', { hasText: 'Tự chọn' }).click();
+  await page.locator('#weak-n').fill('5');
+  await page.locator('#weak-yes').click();
+  for (let i = 0; i < 5; i++) { await ([1].includes(i) ? right(page) : wrong(page)); await page.locator('#q-next').click(); }
+  await shot(page, 'F09c-result-fail');
 });
 
 test('weak dialog: none', async ({ page }) => {

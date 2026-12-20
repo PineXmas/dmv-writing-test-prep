@@ -411,6 +411,23 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 .rgrp[open] > summary{border-bottom:1px solid var(--line)}
 .rgbody{display:flex;flex-direction:column;gap:8px;padding:10px 0}
 .rgbody .ritem{margin:0 10px}
+
+/* round 4 (Dec 20) */
+.setrow{margin:4px 0 8px}
+#home-sum{margin-top:0}
+#v-home .split{margin-bottom:0}
+#go-info2{margin-top:auto}
+.qchips .chip, .qchips .chip.l{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:.8rem;padding:3px 10px;border-radius:12px;font-weight:600}
+.qchips .chip.hot{background:var(--warn);color:#1a1a1a;border-color:var(--warn)}
+.rtop{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:12px}
+.rside{display:flex;flex-direction:column;gap:2px;justify-content:flex-start}
+.rname{font:800 1.2rem/1.2 var(--cond)}
+.rneed{color:var(--mute);font-size:.92rem}
+.rres{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font:800 1.6rem/1 var(--cond)}
+.rres .ico{width:28px;height:28px;stroke-width:3}
+.rres.pass{color:var(--ok)}.rres.fail{color:var(--bad)}
+.ring{width:112px;height:112px;align-self:center}
+.hblink{justify-content:center;text-decoration:none}
 </style>
 </head>
 <body class="set-b">
@@ -421,6 +438,7 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 16l4-5"/><circle cx="12" cy="16.5" r="1.2"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></symbol>
 <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
 <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5z"/></symbol>
 <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
@@ -459,8 +477,8 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>Ôn câu yếu</b></button>
 <button class="choice" id="go-custom"><b><svg class="ico"><use href="#i-pen"/></svg>Tự tạo đề</b></button>
 </div>
+<button class="btn quiet setrow" id="go-info2"><svg class="ico"><use href="#i-gear"/></svg>Cài đặt &amp; Thông tin</button>
 <div class="panel" id="home-sum"></div>
-<button class="btn quiet setrow" id="go-info2"><svg class="ico"><use href="#i-gear"/></svg>Cài đặt và nguồn</button>
 </section>
 
 <section id="v-quiz" class="hide">
@@ -530,8 +548,8 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 <p class="mute small" style="margin:10px 0 0">Cài đặt và thống kê chỉ lưu trên trình duyệt này.</p></div>
 <div class="panel"><h2>Sổ tay hướng dẫn lái xe dùng để đối chiếu</h2>
 <p class="small" id="a-hb"></p>
-<p><a class="btn" id="hb-link" target="_blank" rel="noopener"><svg class="ico"><use href="#i-book"/></svg>Mở sổ tay lái xe tiếng Việt (PDF)</a></p>
-<p class="small"><a id="hb-en" target="_blank" rel="noopener">Sổ tay lái xe tiếng Anh trực tuyến</a></p></div>
+<p style="margin:12px 0 0"><a class="btn block hblink" id="hb-link" target="_blank" rel="noopener"><svg class="ico"><use href="#i-book"/></svg>Mở sổ tay lái xe tiếng Việt (PDF)</a></p>
+</div>
 <div class="panel"><h2>Bài thi thật</h2><p class="small" id="a-fmt"></p></div>
 <div class="panel"><h2>Nguồn câu hỏi</h2><p class="mute small" id="a-count"></p><div class="srcs" id="a-src"></div></div>
 <details class="panel ritem" style="padding:0"><summary><b>Thông tin cũ hoặc sai đã loại ra</b><span class="mute small" id="a-flagn"></span></summary><div class="body" id="a-flags"></div></details>
@@ -670,7 +688,7 @@ document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => setTheme(b
 const F = M.testFormat, SRC = M.sources, URL_ = M.sourceUrls || {};
 $('edition').textContent = 'Hạng C, tiếng Việt. Sổ tay lái xe ' + M.handbook.edition.replace('© DMV ', '');
 $('a-hb').textContent = `Sổ tay hướng dẫn lái xe California bản tiếng Việt ${M.handbook.edition}. ${M.handbook.checked || ''} ${M.pageNote}`;
-$('hb-link').href = M.handbook.url; $('hb-en').href = M.handbook.englishOnline;
+$('hb-link').href = M.handbook.url;
 $('a-fmt').textContent = `DMV ghi điểm đạt là 80%. Từ 18 tuổi: ${F.adult.questions} câu, cần đúng ${F.adult.passCorrect}. Dưới 18 tuổi: ${F.minor.questions} câu, cần đúng ${F.minor.passCorrect}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.`;
 const topics = [...new Set([...Q].sort((a, b) => a.no - b.no).map(q => q.topic))]; // handbook order, same as the numbers
 for (const t of topics) { const o = el('option', null, t); o.value = t; $('b-topic').append(o); const c = el('button', null, t); c.type = 'button'; c.dataset.t = t; c.setAttribute('aria-pressed', 'false'); $('o-topics').append(c); }
@@ -770,8 +788,9 @@ const finish = () => {
   const h = $('r-head'), C = 2 * Math.PI * 40, ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   ring.setAttribute('viewBox', '0 0 100 100'); ring.setAttribute('class', 'ring ' + (passed ? 'pass' : 'fail'));
   ring.innerHTML = `<circle cx="50" cy="50" r="40" class="trk"/><circle cx="50" cy="50" r="40" class="val" stroke-dasharray="${C * nr / n} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="47" text-anchor="middle" class="big">${nr}</text><text x="50" y="66" text-anchor="middle" class="sm">/ ${n}</text>`;
-  const side = el('div', 'rside'); side.append(el('div', 'rname', quiz.label), el('span', 'badge ' + (passed ? 'pass' : 'fail'), passed ? 'Đạt' : 'Chưa đạt'), el('p', 'mute small', note));
-  const top = el('div', 'rtop'); top.append(ring, side); h.replaceChildren(top);
+  const side = el('div', 'rside'), res = el('div', 'rres ' + (passed ? 'pass' : 'fail')); res.append(icon(passed ? 'check' : 'x'), el('span', null, passed ? 'Đạt' : 'Chưa đạt'));
+  side.append(el('div', 'rname', quiz.label), el('div', 'rneed', `Cần đúng ${need}/${n} câu`)); if (quiz.early) side.append(el('div', 'rneed', `Bạn dừng sau ${n}/${quiz.early} câu.`)); side.append(res);
+  const top = el('div', 'rtop'); top.append(side, ring); h.replaceChildren(top);
   const wrong = quiz.list.filter(x => !right(x.q, x.pick)); $('r-wrong').disabled = !wrong.length;
   const l = $('r-list'); l.replaceChildren();
   const item = x => {
