@@ -23,13 +23,14 @@ test('tour', async ({ page }) => {
   await page.evaluate(() => { document.body.className = 'set-c'; });
   await shot(page, 'F01c-settings-gear-far-left');             // settings option C: gear before the title
   await page.evaluate(() => {
+    document.body.className = 'set-b';
     const cmp = document.createElement('div'); cmp.style.cssText = 'padding:8px 0';
     const rows = [['Bóng đèn', '#i-bulb', ''], ['Hình tròn nửa tô', '#i-contrast', ''], ['Mặt trăng / mặt trời có chữ', '#i-moon', 'Sáng / Tối']];
     for (const [cap, ic, lab] of rows) {
       const c = document.createElement('p'); c.textContent = cap; c.style.cssText = 'margin:14px 16px 0;color:var(--mute);font-size:.85rem'; cmp.append(c);
-      const hd = document.querySelector('header').cloneNode(true); hd.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+      const hd = document.querySelector('header').cloneNode(true); hd.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); hd.querySelector('.wrap').style.flexWrap = 'nowrap';
       const tb = hd.querySelectorAll('.hico'); const th = tb[tb.length - 1]; th.querySelector('use').setAttribute('href', ic);
-      if (lab) { const s = document.createElement('span'); s.textContent = lab; s.style.cssText = 'font-size:.8rem;margin-left:4px;color:var(--mute)'; th.append(s); th.style.padding = '0 8px'; }
+      if (lab) { const s = document.createElement('span'); s.textContent = lab; s.style.cssText = 'font-size:.8rem;margin-left:4px;color:var(--mute)'; th.append(s); th.style.padding = '0 8px'; th.style.flex = 'none'; th.style.whiteSpace = 'nowrap'; }
       cmp.append(hd);
     }
     document.querySelector('header').style.display = 'none'; document.querySelector('main').style.display = 'none'; document.querySelector('nav.tabs').style.display = 'none';
