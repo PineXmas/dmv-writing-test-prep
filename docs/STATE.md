@@ -47,6 +47,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Question tag chips: clear contrast with the page background (light and dark).
   - Result: text block left, ring right. Text: test name / "Cần đúng X/Y câu" / space / the result, emphasized, bottom left. Show pass and fail. Balanced, not much empty space.
   - Settings page: the English online handbook link looks out of place; rearrange or remove.
+  - Round 5 (Pine, Dec 19 7:05 PM): the settings row goes back below "Tiến độ"; more icon choices (6 shown: gear, sliders, i, three dots, three lines, wrench).
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
