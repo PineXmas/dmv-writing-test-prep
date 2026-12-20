@@ -32,7 +32,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Ôn câu yếu: 10, 20, 50, Tất cả, Tự chọn (type a number); unavailable ones greyed out; no red/orange text.
   - Tự tạo đề: topics in columns to make the dialog shorter.
   - Result: tidy top box, two buttons side by side and equal, question numbers in the list.
-  - *Pending (Claude's proposals):* sun/moon over bulb; gear placed right after the title block; "123" icon for Số cần nhớ; dots up to 40 (2 rows), above that a thin segmented bar in the same colors; extra bottom space so the floating button never covers the reference; 2 topic columns unless names get cramped.
+  - Agreed (Pine, Dec 19 4:49 PM): sun/moon theme icon; "123" icon for Số cần nhớ; gear right after the title block; 2 topic columns (1-column shown for comparison); floating button keeps the bottom room it already has. Dots up to 40 (2 rows), thin colored bar above 40: Pine asked to see it (round 2 F07, F18).
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
