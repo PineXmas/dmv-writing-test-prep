@@ -60,9 +60,6 @@ h2{font:700 1.08rem/1.25 var(--cond);margin:0 0 4px}
 .start{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:var(--sign);color:#fff;cursor:pointer;text-align:left;border-radius:12px;padding:18px 16px 16px 18px;min-height:96px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;align-items:center}
 .start b{font:700 1.35rem/1.1 var(--cond);display:block;margin-bottom:4px}
 .start span{font-size:.88rem;opacity:.92}
-details.opts summary{list-style:none;cursor:pointer;color:var(--mute);font-size:.9rem;min-height:44px;display:flex;align-items:center;gap:6px;grid-template-columns:16px auto 1fr;column-gap:8px;row-gap:0}
-details.opts summary::-webkit-details-marker{display:none}
-details.opts[open] summary .chev{transform:rotate(90deg)}
 .chev{transition:transform .15s}
 .field{display:flex;align-items:center;gap:10px;min-height:44px}
 .field input[type=checkbox]{width:20px;height:20px;accent-color:var(--sign)}
@@ -137,8 +134,6 @@ a{color:var(--sign)}
 .seg button[aria-pressed=true]{background:var(--sign);color:#fff;font-weight:600}
 .start .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--sign);align-self:center}
 .start .go .ico{width:22px;height:22px;margin-left:3px}
-details.opts summary .olbl{color:var(--ink);font-weight:600;white-space:nowrap}
-details.opts summary .osum{margin-left:auto;flex:1 1 auto;min-width:0;padding-left:8px;color:var(--mute);font-size:.84rem;grid-column:2 / -1;grid-row:2;margin:0;padding:0 0 2px;text-align:left}
 .qchips{margin:0 2px 10px}
 #v-quiz .sign{margin-bottom:16px}
 #v-quiz .options{margin-top:18px}
@@ -226,13 +221,6 @@ td.n{text-align:right;white-space:nowrap}
 #v-home > .panel:first-child{background:none;border:0;padding:0}
 .start b{font:800 1.5rem/1.1 var(--cond)}
 .start span{font-size:.86rem}
-details.opts{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-details.opts summary{padding:0 14px;min-height:52px;font-size:.95rem}
-details.opts summary .chev{color:var(--sign)}
-details.opts[open] summary{border-bottom:1px solid var(--line)}
-details.opts > :not(summary){margin-left:14px!important;margin-right:14px!important}
-details.opts > :last-child{margin-bottom:14px}
-details.opts .row:first-of-type{margin-top:12px}
 .choice + .choice{border-top:1px solid var(--line)}
 .choice::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
 .choice b{font:700 1.08rem/1.2 var(--cond)}
@@ -268,8 +256,6 @@ nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;le
 #b-list:has(> .tgrp){gap:0}
 .qchips .chip{font-size:.74rem}
 /* Tùy chỉnh đề header: arrow, name and "Về mặc định" on one line, what changed on the line under it */
-details.opts summary{display:grid;align-items:center;padding:8px 10px 8px 14px;min-height:52px}
-details.opts summary .osum:empty{display:none}
 .oreset{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--sign);font:600 .84rem/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .oreset .ico{width:16px;height:16px}
 .oreset:hover{background:var(--soft)}
@@ -285,7 +271,7 @@ header .hicons{display:flex;gap:2px;margin-left:auto}
 header .hico{min-width:44px;min-height:44px;padding:0 10px}
 header .hico[aria-current=page]{color:var(--sign)}
 .tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
-body.testing header .brand, body.testing #go-info{display:none}
+body.testing header .brand{display:none}
 body.testing .tname{display:block}
 .btn.stop{border:2px solid var(--bad);color:var(--bad);font-weight:700;min-height:44px;padding:0 14px}
 .btn.stop .ico{width:16px;height:16px}
@@ -307,7 +293,6 @@ dialog .ogrp{margin:12px 0}
 /* round 2 (Dec 20) */
 header .wrap{gap:4px}
 header .brand{flex:0 1 auto}
-#go-info{margin-right:auto}
 header .hico{min-width:48px;min-height:48px;padding:0}
 header .hico .ico{width:26px;height:26px}
 #go-theme{margin-left:auto}
@@ -361,12 +346,6 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 #o-topics.one{grid-template-columns:1fr}
 
 /* round 3 (Dec 20) */
-body.set-b #go-info{display:none}
-body:not(.set-b) #go-info2{display:none}
-body.set-a #go-info{order:5;margin-right:0} body.set-a #go-theme{order:4}
-body.set-c #go-info{order:-1;margin:0 2px 0 -10px} body.set-c header .brand{margin-right:auto}
-.setrow{align-self:center;margin:10px 0 0;color:var(--mute);font-size:.9rem;gap:6px;min-height:44px}
-.setrow .ico{width:18px;height:18px}
 .tname{font:800 1.45rem/1.15 var(--cond)}
 body.testing header{padding:16px 0 4px}
 #v-quiz .qtop{margin:14px 0 10px}
@@ -413,7 +392,6 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 .rgbody .ritem{margin:0 10px}
 
 /* round 4 (Dec 20) */
-.setrow{margin:4px 0 8px}
 #home-sum{margin-top:0}
 #v-home .split{margin-bottom:16px}
 #home-sum{margin-top:auto}
@@ -435,20 +413,12 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 .linkbtn .ico{width:15px;height:15px}
 </style>
 </head>
-<body class="set-b">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
 <symbol id="i-123" viewBox="0 0 24 24"><path d="M3 8.5l2-1.5v10M8.5 9a2 2 0 1 1 3.4 1.4L8.5 17h4M15.5 7h4l-2.4 3.4a2.6 2.6 0 1 1-1.9 4.7"/></symbol>
-<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 16l4-5"/><circle cx="12" cy="16.5" r="1.2"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></symbol>
-<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
-<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
-<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8a2.1 2.1 0 0 1-3-3l8-8-1.3-1.3a4 4 0 0 1-5-5l2.6 2.6 2.4-.6.6-2.4z"/></symbol>
-<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5z"/></symbol>
-<symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol>
@@ -468,7 +438,7 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 </svg>
-<header><div class="wrap"><div class="brand"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div><button class="btn quiet hico" id="go-info" aria-label="Cài đặt, nguồn và phiên bản" title="Cài đặt"><svg class="ico"><use href="#i-gear"/></svg></button><b class="tname" id="tname"></b><button class="btn quiet hico" id="go-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Sáng / tối"><svg class="ico"><use href="#i-moon"/></svg></button></div></header>
+<header><div class="wrap"><div class="brand"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div><b class="tname" id="tname"></b><button class="btn quiet hico" id="go-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Sáng / tối"><svg class="ico"><use href="#i-moon"/></svg></button></div></header>
 <nav class="tabs" aria-label="Mục chính"><div class="wrap">
 <button data-v="home" aria-current="page"><svg class="ico"><use href="#i-play"/></svg>Luyện thi</button>
 <button data-v="bank"><svg class="ico"><use href="#i-book"/></svg>Câu hỏi</button>
@@ -552,6 +522,7 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 </section>
 
 <section id="v-about" class="hide">
+<button class="btn quiet" id="about-back" style="margin-bottom:8px">‹ Luyện thi</button>
 <div class="panel"><h2>Giao diện</h2><div class="seg" role="group" aria-label="Giao diện"><button data-th="" aria-pressed="true">Theo máy</button><button data-th="light" aria-pressed="false">Sáng</button><button data-th="dark" aria-pressed="false">Tối</button></div>
 <p class="mute small" style="margin:10px 0 0">Cài đặt và thống kê chỉ lưu trên trình duyệt này.</p></div>
 <div class="panel"><h2>Sổ tay hướng dẫn lái xe dùng để đối chiếu</h2>
@@ -710,14 +681,13 @@ $('a-method').textContent = 'Câu hỏi lấy từ đề mẫu DMV và các bộ
 
 /* ---------- nav ---------- */
 const views = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about'];
-const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'home', nums: 'nums', about: '' }; tabOf.quiz = '';
+const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'home', nums: 'nums', about: 'home' }; tabOf.quiz = '';
 let cur = 'home';
 const show = (v, fromHash) => {
   if (v === 'quiz' && !(quiz && !quiz.done)) v = 'home';
   if (v === 'result' && !(quiz && quiz.done)) v = 'home';
   cur = v;
   views.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
-  if (v === 'about') $('go-info').setAttribute('aria-current', 'page'); else $('go-info').removeAttribute('aria-current');
   document.body.classList.toggle('testing', v === 'quiz'); $('tname').textContent = v === 'quiz' && quiz ? quiz.label : '';
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'quiz') renderQ(); if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'nums') renderNums(); if (v === 'home') renderHome();
@@ -728,8 +698,7 @@ const show = (v, fromHash) => {
 const fromHash = () => { const v = location.hash.slice(1); show(views.includes(v) ? v : 'home', true); };
 window.addEventListener('popstate', fromHash);
 let prevV = 'home';
-$('go-info').onclick = () => { if (cur === 'about') { show(prevV); return; } prevV = cur; show('about'); };
-$('stats-back').onclick = () => show('home');
+$('stats-back').onclick = () => show('home'); $('about-back').onclick = () => show('home');
 $('go-info2').onclick = () => { prevV = cur; show('about'); };
 // Theme icon: one tap switches light/dark (the info page still offers "Theo máy").
 const effTheme = () => document.documentElement.dataset.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

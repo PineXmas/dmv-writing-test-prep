@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
 const PAGE = pathToFileURL(resolve('dist/index.html')).href;
 const SEEDS = [11, 2026, 90210];
 const STEPS = 220;
-const VIEWS = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about', 'settings'];
+const VIEWS = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about'];
 
 const rng = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
 const WORDS = ['đèn', 'xe buýt', '59', '#12', 'zzz', 'bùng binh', ' ', 'dốc'];
@@ -78,13 +78,14 @@ for (const seed of SEEDS) {
       expect(errors, `no script errors (${where})`).toEqual([]);
       expect(s.shown.length, `exactly one screen shown, got ${s.shown.join(',')} (${where})`).toBe(1);
       expect(s.cur, `at most one bottom tab marked current (${where})`).toBeLessThanOrEqual(1);
-      if (!['settings', 'about'].includes(s.shown[0])) expect(s.cur, `a bottom tab is marked current (${where})`).toBe(1);
+      // The test page is its own page, so no tab is marked there; every other page marks one.
+      expect(s.cur, `the right number of tabs marked current (${where})`).toBe(s.shown[0] === 'quiz' ? 0 : 1);
       expect(s.wide, `nothing wider than the screen (${where})`).toBeLessThanOrEqual(1);
       expect(s.storeOk, `saved data still reads back (${where})`).toBe(true);
       expect(s.dialogs, `at most one dialog open (${where})`).toBeLessThanOrEqual(1);
       if (s.shown[0] === 'quiz') {
         expect(s.qtext, `a question is shown during a test (${where})`).not.toBe('');
-        const m = s.qpos.match(/^(\d+)\/(\d+)$/);
+        const m = s.qpos.match(/^Câu (\d+)\/(\d+)$/);
         expect(m && +m[1] >= 1 && +m[1] <= +m[2], `question position looks right: "${s.qpos}" (${where})`).toBeTruthy();
       }
     }

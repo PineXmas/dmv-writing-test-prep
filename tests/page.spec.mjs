@@ -21,6 +21,9 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(() => { expect(errors, 'no script errors on the page').toEqual([]); });
 
 const tab = (page, v) => page.locator(`nav.tabs button[data-v="${v}"]`);
+// Thống kê and Cài đặt & Thông tin are reached from Luyện thi.
+async function openStats(page) { await tab(page, 'home').click(); if (await page.locator('#v-quiz').isVisible()) await tab(page, 'home').click(); await page.locator('#go-stats').click(); }
+async function openSettings(page) { await tab(page, 'home').click(); if (await page.locator('#v-quiz').isVisible()) await tab(page, 'home').click(); await page.locator('#go-info2').click(); }
 const current = q => byText.get(q);
 async function answer(page, { correct = true } = {}) {
   const text = await page.locator('#qtext').textContent();
@@ -33,7 +36,7 @@ async function answer(page, { correct = true } = {}) {
 async function next(page) { await page.locator('#q-next').click(); }
 
 test('bottom tabs highlight the tab you are on, every time', async ({ page }) => {
-  for (const v of ['bank', 'stats', 'nums', 'home', 'bank', 'home']) {
+  for (const v of ['bank', 'nums', 'home', 'bank', 'home']) {
     await tab(page, v).click();
     await expect(page.locator('nav.tabs button[aria-current="page"]')).toHaveCount(1);
     await expect(tab(page, v)).toHaveAttribute('aria-current', 'page');
@@ -47,7 +50,7 @@ test('bottom tabs highlight the tab you are on, every time', async ({ page }) =>
 
 test('random 20: feedback after each question, score at the end', async ({ page }) => {
   await page.locator('#go-rand').click();
-  await expect(page.locator('#qpos')).toHaveText('1/20');
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
   for (let i = 0; i < 20; i++) {
     await answer(page, { correct: i % 4 !== 0 });
     await expect(page.locator('#qfb .verdict')).toBeVisible();
@@ -55,17 +58,18 @@ test('random 20: feedback after each question, score at the end', async ({ page 
     await next(page);
   }
   await expect(page.locator('#v-result')).toBeVisible();
-  await expect(page.locator('#r-head .score')).toHaveText('15/20');
+  await expect(page.locator('#r-head .ring .big')).toHaveText('15');
+  await expect(page.locator('#r-head .rres')).toHaveText('Đạt');
   await expect(page.locator('#r-list .ritem')).toHaveCount(20);
   await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
   // retry the wrong ones
   await page.locator('#r-wrong').click();
-  await expect(page.locator('#qpos')).toHaveText('1/5');
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/5');
 });
 
 test('real test: 36 questions, no answers shown until submit, 30 to pass', async ({ page }) => {
   await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
-  await expect(page.locator('#qpos')).toHaveText(`1/${ADULT.questions}`);
+  await expect(page.locator('#qpos')).toHaveText(`Câu 1/${ADULT.questions}`);
   for (let i = 0; i < ADULT.questions; i++) {
     await answer(page, { correct: i >= ADULT.questions - ADULT.passCorrect });
     await expect(page.locator('#qfb .verdict')).toHaveCount(0);
@@ -73,9 +77,10 @@ test('real test: 36 questions, no answers shown until submit, 30 to pass', async
     await expect(page.locator('#qopts .opt.sel')).toHaveCount(1);
     await next(page);
   }
-  await expect(page.locator('#r-head .score')).toHaveText(`${ADULT.passCorrect}/${ADULT.questions}`);
-  await expect(page.locator('#r-head')).toContainText('Đạt');
-  await expect(page.locator('#r-head .score')).toHaveClass(/pass/);
+  await expect(page.locator('#r-head .ring .big')).toHaveText(`${ADULT.passCorrect}`);
+  await expect(page.locator('#r-head')).toContainText(`Cần đúng ${ADULT.passCorrect}/${ADULT.questions} câu`);
+  await expect(page.locator('#r-head .rres')).toHaveText('Đạt');
+  await expect(page.locator('#r-head .ring')).toHaveClass(/pass/);
 });
 
 test('stopping a real test early grades only what was answered', async ({ page }) => {
@@ -90,23 +95,23 @@ test('stopping a real test early grades only what was answered', async ({ page }
   await expect(page.locator('#v-quiz')).toBeVisible();
   await page.locator('#q-quit').click();
   await page.locator('#quit-yes').click();
-  await expect(page.locator('#r-head .score')).toHaveText('5/5');
+  await expect(page.locator('#r-head .ring .big')).toHaveText('5');
   await expect(page.locator('#r-head')).toContainText(`5/${ADULT.questions}`);
-  await expect(page.locator('#r-head')).not.toContainText(`Cần đúng ${ADULT.passCorrect} câu`);
+  await expect(page.locator('#r-head')).not.toContainText(`Cần đúng ${ADULT.passCorrect}/`);
 });
 
 test('stopping before answering anything goes straight home', async ({ page }) => {
   await page.locator('#go-rand').click();
   await page.locator('#q-quit').click();
   await expect(page.locator('#v-home')).toBeVisible();
-  await expect(page.locator('#resume')).toBeHidden();
+  await expect(page.locator('#go-resume')).toBeHidden();
 });
 
 test('under-18 test is reachable and has the right length', async ({ page }) => {
   await page.locator('#go-adult').click();
   await page.locator('#age-seg [data-age="minor"]').click();
   await page.locator('#exam-yes').click();
-  await expect(page.locator('#qpos')).toHaveText(`1/${MINOR.questions}`);
+  await expect(page.locator('#qpos')).toHaveText(`Câu 1/${MINOR.questions}`);
 });
 
 test('choices are shuffled, so the right answer is not always A', async ({ page }) => {
@@ -125,7 +130,7 @@ test('keyboard: 1/2/3 pick an answer, Enter goes on', async ({ page }) => {
   await page.keyboard.press('2');
   await expect(page.locator('#qfb .verdict')).toBeVisible();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#qpos')).toHaveText('2/20');
+  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
 });
 
 test('an unfinished test survives a reload and can be continued', async ({ page }) => {
@@ -133,22 +138,22 @@ test('an unfinished test survives a reload and can be continued', async ({ page 
   for (let i = 0; i < 3; i++) { await answer(page); await next(page); }
   // reload keeps you in the test
   await page.reload();
-  await expect(page.locator('#qpos')).toHaveText('4/20');
+  await expect(page.locator('#qpos')).toHaveText('Câu 4/20');
   await expect(page.locator('#qdots i.ok')).toHaveCount(3);
   // opening the page fresh offers to continue
   await page.goto(PAGE);
   await expect(page.locator('#go-resume')).toContainText('3/20');
   await page.locator('#go-resume').click();
-  await expect(page.locator('#qpos')).toHaveText('4/20');
+  await expect(page.locator('#qpos')).toHaveText('Câu 4/20');
   // finishing clears the saved test
   for (let i = 3; i < 20; i++) { await answer(page); await next(page); }
   await page.goto(PAGE);
-  await expect(page.locator('#resume')).toBeHidden();
+  await expect(page.locator('#go-resume')).toBeHidden();
 });
 
 test('phone back button moves between tabs instead of leaving the page', async ({ page }) => {
   await tab(page, 'bank').click();
-  await tab(page, 'stats').click();
+  await tab(page, 'nums').click();
   await page.goBack();
   await expect(page.locator('#v-bank')).toBeVisible();
   await expect(tab(page, 'bank')).toHaveAttribute('aria-current', 'page');
@@ -211,11 +216,11 @@ test('every question with a picture draws it', async ({ page }) => {
 test('stats count what you did, survive reload, and can be cleared', async ({ page }) => {
   await page.locator('#go-rand').click();
   for (let i = 0; i < 20; i++) { await answer(page, { correct: i !== 0 }); await next(page); }
-  await tab(page, 'stats').click();
+  await openStats(page);
   await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
   await expect(page.locator('#s-topics .tbar').first()).toBeVisible();
   await page.reload();
-  await tab(page, 'stats').click();
+  await openStats(page);
   await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
   await page.locator('#v-stats details summary').click();
   await page.locator('#s-filter').selectOption('wrong');
@@ -227,7 +232,7 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await expect(page.locator('#b-count')).toHaveText('1 câu');
   await expect(page.locator('#b-list details').first()).toHaveAttribute('open', '');
   await expect(page.locator('#b-list details .qid').first()).toHaveText('#' + wid);
-  await tab(page, 'stats').click();
+  await openStats(page);
   await expect(page.locator('#s-reset')).toBeVisible(); // the per-question list stays open
   await page.locator('#s-reset').click();
   await page.locator('#s-yes').click();
@@ -237,14 +242,18 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
 });
 
 test('dark mode choice sticks after reload', async ({ page }) => {
-  await tab(page, 'bank').click();
-  await page.locator('#go-settings').click();
-  await expect(page.locator('#v-settings')).toBeVisible();
-  await expect(page.locator('nav.tabs [aria-current]')).toHaveCount(0);
+  // one tap on the sun/moon icon switches; Cài đặt & Thông tin has the full choice
+  await page.locator('#go-theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('#go-theme use')).toHaveAttribute('href', '#i-sun');
+  await page.locator('#go-theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await openSettings(page);
+  await expect(page.locator('#v-about')).toBeVisible();
+  await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
   await page.locator('[data-th="dark"]').click();
-  await page.locator('#set-back').click();
-  await expect(page.locator('#v-bank')).toBeVisible();
-  await expect(page.locator('#v-about')).not.toContainText('Giao diện');
+  await page.locator('#about-back').click();
+  await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -253,7 +262,9 @@ test('dark mode choice sticks after reload', async ({ page }) => {
 });
 
 test('source links open the real https pages in a new tab', async ({ page }) => {
-  await page.locator('#go-settings').click(); await page.locator('#go-about').click();
+  await openSettings(page);
+  // Pine (Dec 19): no English handbook link here
+  await expect(page.locator('#v-about')).not.toContainText('tiếng Anh');
   const links = page.locator('#v-about a[target="_blank"]');
   expect(await links.count()).toBeGreaterThan(5);
   for (const a of await links.all()) {
@@ -264,23 +275,25 @@ test('source links open the real https pages in a new tab', async ({ page }) => 
 });
 
 test('custom test: topic and count update the start button', async ({ page }) => {
-  await page.locator('details.opts summary').click();
+  await page.locator('#go-custom').click();
   const topic = BANK.questions[0].topic;
   const inTopic = BANK.questions.filter(q => q.topic === topic).length;
   await page.locator(`#o-topics button[data-t="${topic}"]`).click();
   await page.locator('#n').fill('100');
-  await expect(page.locator('#rand-title')).toHaveText(`Làm ${Math.min(100, inTopic)} câu về ${topic}`);
-  await page.locator('#go-rand').click();
-  await expect(page.locator('#qpos')).toHaveText(`1/${Math.min(100, inTopic)}`);
+  await expect(page.locator('#custom-yes')).toHaveText(`Bắt đầu (${Math.min(100, inTopic)} câu)`);
+  await page.locator('#custom-yes').click();
+  await expect(page.locator('#qpos')).toHaveText(`Câu 1/${Math.min(100, inTopic)}`);
 });
 
 test('nothing is wider than the screen', async ({ page }) => {
-  for (const v of ['home', 'bank', 'stats', 'nums']) {
+  for (const v of ['home', 'bank', 'nums']) {
     await tab(page, v).click();
     const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     expect(sw, `${v} fits the screen`).toBeLessThanOrEqual(iw);
   }
-  await page.locator('#go-settings').click(); await page.locator('#go-about').click();
+  await openStats(page);
+  { const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); expect(sw, 'Thống kê fits the screen').toBeLessThanOrEqual(iw); }
+  await openSettings(page);
   { const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); expect(sw, 'Nguồn fits the screen').toBeLessThanOrEqual(iw); }
   await tab(page, 'home').click();
   await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
@@ -322,7 +335,7 @@ test.describe('served over http like GitHub Pages', () => {
     await page.reload();
     await expect(page.locator('#go-rand')).toBeVisible();
     await page.locator('#go-rand').click();
-    await expect(page.locator('#qpos')).toHaveText('1/20');
+    await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
     await context.setOffline(false);
   });
 });
@@ -345,10 +358,10 @@ test('bank groups by topic, shows a fixed number per question, and the dot legen
 
 test('settings shows the release version from package.json', async ({ page }) => {
   const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
-  await page.locator('#go-settings').click();
-  await expect(page.locator('#set-version')).toBeVisible();
-  await expect(page.locator('#set-version')).toHaveText(`Phiên bản ${version}`);
-  await page.locator('#go-about').click();
+  // footer line at the bottom of Luyện thi (Pine picked it, Dec 19)
+  await expect(page.locator('#foot-ver')).toHaveText(`Phiên bản ${version}`);
+  await expect(page.locator('#go-info2')).toHaveText('Cài đặt & Thông tin');
+  await page.locator('#go-info2').click();
   await expect(page.locator('#version')).toHaveText(`Phiên bản ${version}`);
   expect(readFileSync(resolve('dist/index.html'), 'utf8')).not.toContain('__VERSION__');
 });
@@ -382,7 +395,7 @@ test('long question text stays readable on every list (no word-per-line squeeze)
     for (const w of boxes) expect(w, 'text column width').toBeGreaterThan(Math.min(vw, 720) * 0.55);
   };
   await check('#r-list .ritem > summary > div');
-  await tab(page, 'stats').click();
+  await openStats(page);
   await page.locator('#v-stats details summary').click();
   await check('#s-body .srow .qt');
   await tab(page, 'bank').click();
@@ -542,7 +555,6 @@ test('search and link-preview basics are in place', async ({ page }) => {
   expect(await meta('meta[property="og:title"]')).toBeTruthy();
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   expect(ld['@type']).toBe('WebApplication'); expect(ld.inLanguage).toBe('vi'); expect(ld.url).toBe(homepage); expect(ld.isAccessibleForFree).toBe(true);
-  await expect(page.locator('#home-about')).toBeVisible();
   // files at the site root
   const png = readFileSync(resolve('dist/og.png'));
   expect(png.subarray(1, 4).toString()).toBe('PNG');
@@ -581,28 +593,33 @@ test('"Hiện toàn bộ câu hỏi" shows only while the list is narrowed, and 
   expect(await reset.evaluate(e => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
 });
 
-test('start button and Tùy chỉnh đề line say what the test will be', async ({ page }) => {
-  await expect(page.locator('#rand-title')).toHaveText('Làm 20 câu ngẫu nhiên');
-  await expect(page.locator('#rand-sub')).toHaveText('Hiện đáp án và giải thích sau mỗi câu');
-  await expect(page.locator('#opts-sum')).toHaveText('');
-  await page.locator('details.opts summary').click();
-  await page.locator('label:has(#common)').click();
-  await page.locator('#o-inst-n').click();
-  await expect(page.locator('#rand-title')).toHaveText('Làm 20 câu thường gặp ngẫu nhiên');
-  await expect(page.locator('#rand-sub')).toHaveText('Không hiện đáp án, chấm điểm khi làm xong');
-  await expect(page.locator('#opts-sum')).toHaveText('câu thường gặp, chấm cuối bài');
+test('Luyện thi: the presets in Pine\'s order, no subtitles, quick ones start at once', async ({ page }) => {
+  const rows = await page.locator('#v-home button:visible').evaluateAll(bs => bs.map(b => b.textContent.trim()));
+  expect(rows.slice(0, 5)).toEqual(['Làm 20 câu ngẫu nhiên', 'Làm 20 câu số cần nhớ', 'Thi thử', 'Ôn câu yếu', 'Tự tạo đề']);
+  await expect(page.locator('#go-resume')).toBeHidden();
+  await page.locator('#go-rand').click();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
+  await expect(page.locator('#tname')).toHaveText('20 câu ngẫu nhiên');
+  await expect(page.locator('nav.tabs [aria-current]')).toHaveCount(0); // the test page is its own page
 });
 
 test('home progress has an empty-state line before any test', async ({ page }) => {
-  await expect(page.locator('#home-sum')).toContainText('Chưa có lịch sử làm bài. Làm một đề để bắt đầu theo dõi câu nào khó với bạn.');
+  await expect(page.locator('#home-sum')).toContainText('Tiến độ');
+  await expect(page.locator('#home-sum')).toContainText('Chưa có lịch sử. Làm một đề để bắt đầu.');
 });
 
-test('in a test the green box holds only the question; topic tags sit outside it', async ({ page }) => {
+test('in a test the green box holds only the question; its tags show under it on tap', async ({ page }) => {
   await page.locator('#go-rand').click();
   await expect(page.locator('.sign .chip')).toHaveCount(0);
+  await expect(page.locator('#qchips')).toBeHidden();
+  await page.locator('#q-info').click();
   await expect(page.locator('#qchips .chip').first()).toBeVisible();
   const [c, s] = await Promise.all([page.locator('#qchips').boundingBox(), page.locator('.sign').boundingBox()]);
-  expect(c.y + c.height).toBeLessThanOrEqual(s.y + 1);
+  expect(c.y).toBeGreaterThanOrEqual(s.y + s.height - 1);
+  // a new question starts with the tags folded again
+  await answer(page); await next(page);
+  await expect(page.locator('#qchips')).toBeHidden();
 });
 
 test('Câu hỏi "Danh sách" is the default view and shows every question with plain topic dividers, and is remembered', async ({ page }) => {
@@ -630,46 +647,44 @@ test('Câu hỏi "Danh sách" is the default view and shows every question with 
   await expect(page.locator('#b-list .tgrp')).toHaveCount(nT);
 });
 
-test('Tùy chỉnh đề: default is 20 random from all topics; topics, count and answer timing work together', async ({ page }) => {
+test('Tự tạo đề: default is 20 random from all topics; topics, count and answer timing work together', async ({ page }) => {
   const hot = BANK.questions.filter(q => q.hot);
   const T = [...new Set(BANK.questions.map(q => q.topic))];
-  await page.locator('details.opts summary').click();
+  await page.locator('#go-custom').click();
+  await expect(page.locator('#custom-ask')).toBeVisible();
   for (const id of ['o-tlab', 'o-nlab', 'o-ilab']) await expect(page.locator('#' + id)).toBeVisible();
   await expect(page.locator('#o-topics button[data-t=""]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#o-topics button')).toHaveCount(T.length + 1);
   await expect(page.locator('#o-nseg [data-n="20"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${BANK.questions.length} câu khớp.`);
   await expect(page.locator('#o-reset')).toBeHidden();
-  // two topics
   await page.locator(`#o-topics button[data-t="${T[0]}"]`).click();
   await page.locator(`#o-topics button[data-t="${T[1]}"]`).click();
   await expect(page.locator('#o-topics button[data-t=""]')).toHaveAttribute('aria-pressed', 'false');
   const Y = BANK.questions.filter(q => q.topic === T[0] || q.topic === T[1]).length;
-  await expect(page.locator('#rand-title')).toHaveText(`Làm 20 câu về 2 chủ đề`);
+  await expect(page.locator('#custom-yes')).toHaveText('Bắt đầu (20 câu)');
   await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${Y} câu khớp.`);
-  // asking for more than there are takes them all and says so
   await page.locator('#n').fill('150');
   await expect(page.locator('#o-count')).toHaveText(`Chỉ có ${Y} câu khớp, nên đề sẽ có cả ${Y} câu.`);
-  await expect(page.locator('#rand-title')).toHaveText(`Làm ${Y} câu về 2 chủ đề`);
-  // "Tất cả"
+  await expect(page.locator('#custom-yes')).toHaveText(`Bắt đầu (${Y} câu)`);
   await page.locator('#o-nseg [data-n="all"]').click();
-  await expect(page.locator('#rand-title')).toHaveText(`Làm tất cả ${Y} câu về 2 chủ đề`);
+  await expect(page.locator('#custom-yes')).toHaveText(`Bắt đầu (${Y} câu)`);
   await page.locator('#o-inst-n').click();
-  await expect(page.locator('#opts-sum')).toHaveText('tất cả câu, 2 chủ đề, chấm cuối bài');
-  await page.locator('#go-rand').click();
-  await expect(page.locator('#qpos')).toHaveText(`1/${Y}`);
+  await page.locator('#custom-yes').click();
+  await expect(page.locator('#qpos')).toHaveText(`Câu 1/${Y}`);
   await expect(page.locator('#qfb')).toBeEmpty();
   await page.locator('#q-quit').click(); if (await page.locator('#quit-ask[open]').count()) await page.locator('#quit-yes').click();
   await tab(page, 'home').click();
-  // back to defaults in one tap
+  // the choices are kept; back to defaults in one tap
+  await page.locator('#go-custom').click();
+  await expect(page.locator('#o-reset')).toBeVisible();
   await page.locator('#o-reset').click();
-  await expect(page.locator('#rand-title')).toHaveText('Làm 20 câu ngẫu nhiên');
-  await expect(page.locator('#opts-sum')).toHaveText('');
+  await expect(page.locator('#custom-yes')).toHaveText('Bắt đầu (20 câu)');
   await expect(page.locator('#o-reset')).toBeHidden();
-  // nothing matches: say so and disable start
+  // nothing matches: start is off
   await page.locator(`#o-topics button[data-t="${T[0]}"]`).click();
   await page.locator('label:has(#common)').click();
-  if (!hot.some(q => q.topic === T[0])) { await expect(page.locator('#go-rand')).toBeDisabled(); }
+  if (!hot.some(q => q.topic === T[0])) { await expect(page.locator('#custom-yes')).toBeDisabled(); }
 });
 
 test('Thi thử opens a short check first: age group, remembered, nothing starts by accident', async ({ page }) => {
@@ -693,7 +708,6 @@ test('Thi thử opens a short check first: age group, remembered, nothing starts
   await page.locator('#exam-no').click();
   await expect(ask).toBeHidden();
   await expect(page.locator('#v-home')).toBeVisible();
-  await expect(page.locator('#exam-sub')).toHaveText(`${MINOR.questions} câu, cần đúng ${MINOR.passCorrect}. Chấm điểm khi nộp bài.`);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.age.v1')))).toBe('minor');
   // Esc closes it too
   await page.locator('#go-adult').click(); await page.keyboard.press('Escape');
@@ -703,7 +717,7 @@ test('Thi thử opens a short check first: age group, remembered, nothing starts
   await expect(page.locator('#age-seg [data-age="minor"]')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#age-seg [data-age="adult"]').click();
   await page.locator('#exam-yes').click();
-  await expect(page.locator('#qpos')).toHaveText(`1/${adult.questions}`);
+  await expect(page.locator('#qpos')).toHaveText(`Câu 1/${adult.questions}`);
 });
 
 test('fonts are stored in the site: nothing loads from other sites, headings use Overpass', async ({ page }) => {
@@ -718,33 +732,28 @@ test('fonts are stored in the site: nothing loads from other sites, headings use
   for (const f of readdirSync(resolve('dist/fonts')).filter(f => f.endsWith('.woff2'))) expect(sw).toContain(`./fonts/${f}`);
 });
 
-test('Về mặc định sits in the Tùy chỉnh đề header, only when something changed', async ({ page }) => {
-  const sum = page.locator('details.opts summary'), reset = page.locator('details.opts summary #o-reset');
+test('Về mặc định sits in the Tự tạo đề header, only when something changed', async ({ page }) => {
+  const reset = page.locator('#o-reset');
+  await page.locator('#go-custom').click();
   await expect(reset).toBeHidden();
-  await sum.click();
   await page.locator('#o-inst-n').click();
   await expect(reset).toBeVisible();
-  // same line as the "Tùy chỉnh đề" label, at its right end
-  const lb = await page.locator('details.opts summary .olbl').boundingBox(), rb = await reset.boundingBox(), sb = await sum.boundingBox();
-  expect(Math.abs((rb.y + rb.height / 2) - (lb.y + lb.height / 2))).toBeLessThan(6);
-  expect(sb.x + sb.width - (rb.x + rb.width)).toBeLessThan(24);
+  const hb = await page.locator('#custom-h').boundingBox(), rb = await reset.boundingBox();
+  expect(Math.abs((rb.y + rb.height / 2) - (hb.y + hb.height / 2))).toBeLessThan(8);
+  expect(rb.x).toBeGreaterThan(hb.x + hb.width);
   expect(rb.height).toBeGreaterThanOrEqual(36);
-  // still there with the panel closed, and tapping it doesn't open or close the panel
-  await page.locator('details.opts summary .olbl').click();
-  await expect(page.locator('details.opts')).not.toHaveAttribute('open', '');
-  await expect(reset).toBeVisible();
   await reset.click();
-  await expect(page.locator('details.opts')).not.toHaveAttribute('open', '');
   await expect(reset).toBeHidden();
-  await expect(page.locator('#rand-sub')).toHaveText('Hiện đáp án và giải thích sau mỗi câu');
+  await expect(page.locator('#custom-ask')).toBeVisible();
 });
 
-test('test screen: progress dots are centered, with room around the question', async ({ page }) => {
+test('test screen: progress dots are centered, with room between the top, the question and the choices', async ({ page }) => {
   await page.locator('#go-rand').click();
-  const [d, first, last, c, s, o] = await Promise.all(['#qdots', '#qdots i:first-child', '#qdots i:last-child', '#qchips', '.sign', '#qopts'].map(x => page.locator(x).boundingBox()));
+  const [d, first, last, s, o, top] = await Promise.all(['#qdots', '#qdots i:first-child', '#qdots i:last-child', '.sign', '#qopts', '.qtop'].map(x => page.locator(x).boundingBox()));
   expect(Math.abs((first.x - d.x) - (d.x + d.width - (last.x + last.width)))).toBeLessThanOrEqual(2);
-  expect(c.y - (d.y + d.height)).toBeGreaterThanOrEqual(12);
-  expect(o.y - (s.y + s.height)).toBeGreaterThanOrEqual(14);
+  expect(s.y - (d.y + d.height)).toBeGreaterThanOrEqual(20);
+  expect(o.y - (s.y + s.height)).toBeGreaterThanOrEqual(20);
+  expect(d.y).toBeGreaterThan(top.y);
 });
 
 test('Câu hỏi tools: search (with icon) and Lọc on one line, mode switch full width under them, labels on one line', async ({ page }) => {
@@ -761,6 +770,7 @@ test('Câu hỏi tools: search (with icon) and Lọc on one line, mode switch fu
 
 test('tags sit on the right, in a test and in an opened question', async ({ page }) => {
   await page.locator('#go-rand').click();
+  await page.locator('#q-info').click();
   for (const sel of ['#qchips']) {
     const [box, last] = await Promise.all([page.locator(sel).boundingBox(), page.locator(`${sel} .chip`).last().boundingBox()]);
     expect(box.x + box.width - (last.x + last.width)).toBeLessThanOrEqual(2);
@@ -787,11 +797,73 @@ test('Số cần nhớ lists every number question once and its preset uses only
   for (const q of facts.slice(0, 5)) await expect(page.locator('#nums-list')).toContainText(q.fact.value);
   const byText = new Map(BANK.questions.map(q => [q.q, q]));
   await page.locator('#go-nums').click();
-  await expect(page.locator('#qpos')).toHaveText('1/20');
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
   for (let i = 0; i < 20; i++) {
     expect(byText.get(await page.locator('#qtext').textContent()).fact).toBeTruthy();
     await page.locator('#qopts .opt').first().click(); await page.locator('#q-next').click();
   }
   await tab(page, 'home').click();
-  await expect(page.locator('#go-nums2')).toBeVisible();
+  await expect(page.locator('#go-numsP')).toBeVisible();
+});
+
+// Redesign 1.15.0 (Pine, Dec 19)
+test('starting something while a test is unfinished asks first, and Quay lại keeps the old test', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await answer(page); await next(page);
+  await tab(page, 'home').click();
+  await expect(page.locator('#go-resume')).toBeVisible();
+  await expect(page.locator('#go-resume')).toContainText('Làm tiếp bài dang dở');
+  await page.locator('#go-numsP').click();
+  await expect(page.locator('#busy-ask')).toBeVisible();
+  await page.locator('#busy-no').click();
+  await page.locator('#go-resume').click();
+  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+  await tab(page, 'home').click();
+  await page.locator('#go-adult').click();
+  await page.locator('#busy-yes').click();
+  await expect(page.locator('#exam-ask')).toBeVisible(); // then that preset's own dialog
+  await page.locator('#exam-yes').click();
+  await expect(page.locator('#qpos')).toHaveText(`Câu 1/${ADULT.questions}`);
+});
+
+test('Ôn câu yếu offers only the counts there are enough weak questions for', async ({ page }) => {
+  await page.locator('#go-weak').click();
+  await expect(page.locator('#weak-p')).toContainText('Chưa có câu yếu');
+  await expect(page.locator('#weak-yes')).toBeHidden();
+  await page.locator('#weak-no').click();
+  const ids = BANK.questions.slice(0, 25).map(q => q.id);
+  await page.addInitScript(ids => { const S = {}; ids.forEach(id => S[id] = { s: 2, w: 2, l: 0, k: 0, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, ids);
+  await page.reload();
+  await page.locator('#go-weak').click();
+  const seg = page.locator('#weak-seg button');
+  await expect(seg).toHaveText(['10', '20', '50', 'Tất cả (25)', 'Tự chọn']);
+  await expect(seg.nth(2)).toBeDisabled();
+  await expect(seg.nth(0)).toBeEnabled();
+  await seg.nth(4).click();
+  await page.locator('#weak-n').fill('7');
+  await page.locator('#weak-yes').click();
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/7');
+});
+
+test('result: wrong ones open, right ones folded, numbers shown, retry starts at once', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  for (let i = 0; i < 20; i++) { await answer(page, { correct: i % 5 !== 0 }); await next(page); }
+  await expect(page.locator('.rgrp.bad > summary')).toContainText('Câu sai4');
+  await expect(page.locator('.rgrp.bad')).toHaveAttribute('open', '');
+  await expect(page.locator('.rgrp.good')).not.toHaveAttribute('open', '');
+  await expect(page.locator('.rgrp.bad .ritem .qid').first()).toHaveText(/^#\d+$/);
+  await page.locator('#r-wrong').click();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/4');
+});
+
+test('long tests show a thin bar instead of dots', async ({ page }) => {
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
+  await expect(page.locator('#qdots')).not.toHaveClass(/bar/); // 36 dots
+  await page.locator('#q-quit').click(); if (await page.locator('#quit-ask[open]').count()) await page.locator('#quit-yes').click();
+  await tab(page, 'home').click();
+  await page.locator('#go-custom').click();
+  await page.locator('#o-nseg [data-n="all"]').click();
+  await page.locator('#custom-yes').click();
+  await expect(page.locator('#qdots')).toHaveClass(/bar/);
 });

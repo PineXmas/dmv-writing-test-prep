@@ -2,6 +2,15 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.15.0 — 2026-12-20
+Redesign for easier use, especially for older drivers (Pine approved after 6 rounds of mockups).
+- 3 bottom tabs: Luyện thi, Câu hỏi, Số cần nhớ. The sun/moon icon at the top right switches light and dark.
+- Số cần nhớ: every number on the test (59), grouped by topic, each tied to the question that asks it; "Làm 20 câu số cần nhớ" practises only those.
+- Luyện thi lists ready-made tests: Làm 20 câu ngẫu nhiên (starts at once), Làm tiếp bài dang dở (when a test is unfinished), Làm 20 câu số cần nhớ, Thi thử, Ôn câu yếu (10, 20, 50, Tất cả or your own number) and Tự tạo đề (the old Tùy chỉnh đề, now in a box, with a "Chỉ câu số cần nhớ" choice). Starting a new test while one is unfinished asks first.
+- The test has its own page: test name, "Câu x/y", Dừng, progress dots (a thin bar for tests over 40), the question with a tag button for its topic, and a floating "Câu tiếp theo".
+- Result: score ring, "Cần đúng X/Y câu", a big Đạt or Chưa đạt; wrong answers open and right ones folded, with question numbers.
+- Thống kê is reached from the small "Tiến độ" box on Luyện thi; settings and sources from the "Cài đặt & Thông tin" line at the bottom, next to the version. The English handbook link is gone (Pine's call).
+
 ## 1.14.0 — 2026-12-19
 - 20 new questions (#187–#206), approved by Pine: warning drivers behind you, lane-end and yield lines, double white lines, bike lanes and cyclists, the dedicated right-turn lane, wheels straight while waiting to turn left, roundabouts, animals, the slow-moving triangle, hazmat trucks at tracks, reckless driving, evading police, stuck in snow, overheating. Each has a handbook page and quote. The bank has 203 questions.
 - "Thường gặp" has a new, stricter rule (Pine's choice): the question is in a current DMV sample test or the DMV 2014 booklet, or in 2+ Quizlet sets shared by people who took the test. 54 questions qualify (was 54 under the old "2+ sources" rule, a different set). Each question stores the label as `hot`, and the bank check enforces the rule.
