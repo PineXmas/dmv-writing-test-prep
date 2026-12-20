@@ -24,6 +24,10 @@ test('tour', async ({ page }) => {
   await shot(page, 'F02-test-page-answered');                 // Test page: no tab highlighted
   await page.locator('#q-info').click();
   await shot(page, 'F02b-question-tags-open');                // (i) on the question shows its tags
+  await page.evaluate(() => window.scrollTo(0, 260));
+  await page.waitForTimeout(300);
+  await shot(page, 'F02d-scrolled-top-stays');                 // top part stays put, soft edge under it
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.evaluate(() => window.scrollTo(0, 9999));
   await shot(page, 'F02c-scrolled-floating-next');            // reference stays clear of the floating button
   await page.locator('#q-quit').click();
@@ -38,6 +42,9 @@ test('tour', async ({ page }) => {
   await page.locator('#weak-no').click();
   await page.locator('#go-custom').click(); await page.locator('#busy-yes').click();
   await shot(page, 'F08-tu-tao-de-2-columns');
+  await page.evaluate(() => document.getElementById('o-topics').classList.add('three'));
+  await shot(page, 'F08c-tu-tao-de-3-columns');
+  await page.evaluate(() => document.getElementById('o-topics').classList.remove('three'));
   await page.locator('#custom-no').click();
   await page.locator('#go-resume').click();
   await page.locator('#q-next').click();
@@ -60,6 +67,12 @@ test('tour', async ({ page }) => {
   await page.locator('#go-theme').click();
   await page.locator('nav.tabs button[data-v="home"]').click();
   await shot(page, 'F14-dark-home');
+  await page.locator('#go-numsP').click();
+  if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();
+  await right(page);
+  await page.evaluate(() => window.scrollTo(0, 260));
+  await page.waitForTimeout(300);
+  await shot(page, 'F15b-dark-scrolled-top-stays');
 });
 
 test('result: failed', async ({ page }) => {
