@@ -48,6 +48,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Result: text block left, ring right. Text: test name / "Cần đúng X/Y câu" / space / the result, emphasized, bottom left. Show pass and fail. Balanced, not much empty space.
   - Settings page: the English online handbook link looks out of place; rearrange or remove.
   - Round 5 (Pine, Dec 19 7:05 PM): the settings row goes back below "Tiến độ"; more icon choices (6 shown: gear, sliders, i, three dots, three lines, wrench). Pine picked the gear (Dec 19 8:10 PM); the row's position is still open.
+  - Settings placement (Pine, Dec 19 8:46 PM): P2, a small footer line at the bottom of Luyện thi, "⚙ Cài đặt & Thông tin · Phiên bản x" (round 6 mockups).
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |

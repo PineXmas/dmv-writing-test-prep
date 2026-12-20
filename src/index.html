@@ -428,6 +428,11 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 .rres.pass{color:var(--ok)}.rres.fail{color:var(--bad)}
 .ring{width:112px;height:112px;align-self:center}
 .hblink{justify-content:center;text-decoration:none}
+
+/* settings = footer line (Pine, P2) */
+.footset{display:flex;justify-content:center;align-items:center;gap:6px;margin:12px 0 0;font-size:.8rem;color:var(--mute)}
+.linkbtn{background:none;border:0;padding:0;min-height:40px;display:inline-flex;align-items:center;gap:6px;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer}
+.linkbtn .ico{width:15px;height:15px}
 </style>
 </head>
 <body class="set-b">
@@ -481,7 +486,7 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 <button class="choice" id="go-custom"><b><svg class="ico"><use href="#i-pen"/></svg>Tự tạo đề</b></button>
 </div>
 <div class="panel" id="home-sum"></div>
-<button class="btn quiet setrow" id="go-info2"><svg class="ico"><use href="#i-gear"/></svg>Cài đặt &amp; Thông tin</button>
+<p class="footset"><button class="linkbtn" id="go-info2"><svg class="ico"><use href="#i-gear"/></svg>Cài đặt &amp; Thông tin</button><span>·</span><span id="foot-ver">Phiên bản __VERSION__</span></p>
 </section>
 
 <section id="v-quiz" class="hide">
