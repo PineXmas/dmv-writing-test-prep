@@ -44,11 +44,6 @@ test('tour', async ({ page }) => {
   await shot(page, 'F08-tu-tao-de-3-columns');
   await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
   await shot(page, 'F08d-tu-tao-de-small-topic');             // 6 questions: 10/20/36 greyed out
-  for (const [cls, name] of [['cs-a', 'F08-style-A-arrow'], ['', 'F08-style-B-tinted-box'], ['cs-c', 'F08-style-C-side-bar']]) {
-    await page.evaluate(c => { const d = document.getElementById('custom-ask'); d.classList.remove('cs-a', 'cs-c'); if (c) d.classList.add(c); }, cls);
-    await shot(page, name);
-  }
-  await page.evaluate(() => document.getElementById('custom-ask').classList.remove('cs-a', 'cs-c'));
   await page.locator('#o-reset').click();
   await page.locator('#o-nseg [data-n="all"]').click();
   await shot(page, 'F08e-tu-tao-de-all');                      // Tất cả chosen
@@ -85,7 +80,7 @@ test('tour', async ({ page }) => {
   await page.locator('#go-custom').click();
   if (await page.locator('#busy-ask[open]').count()) { await page.locator('#busy-yes').click(); }
   await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
-  await shot(page, 'F08-style-B-dark');
+  await shot(page, 'F08f-tu-tao-de-dark');
 });
 
 test('result: failed', async ({ page }) => {

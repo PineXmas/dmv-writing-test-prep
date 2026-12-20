@@ -10,6 +10,8 @@ Redesign for easier use, especially for older drivers (Pine approved after 6 rou
 - The test has its own page: test name, "Câu x/y", Dừng, progress dots (a thin bar for tests over 40), the question with a tag button for its topic, and a floating "Câu tiếp theo".
 - Result: score ring, "Cần đúng X/Y câu", a big Đạt or Chưa đạt; wrong answers open and right ones folded, with question numbers.
 - Thống kê is reached from the small "Tiến độ" box on Luyện thi; settings and sources from the "Cài đặt & Thông tin" line at the bottom, next to the version. The English handbook link is gone (Pine's call).
+- Test page: the top part (test name, Câu x/y, Dừng, progress) stays in place while you scroll, with a soft edge under it.
+- Tự tạo đề: topics in 3 columns, sections "Chọn chủ đề", "Chọn số câu", "Chọn cách hiện đáp án"; a green "→" line under each tells how many questions fit and what the test will have (Pine's wording); counts bigger than what fits are greyed out.
 
 ## 1.14.0 — 2026-12-19
 - 20 new questions (#187–#206), approved by Pine: warning drivers behind you, lane-end and yield lines, double white lines, bike lanes and cyclists, the dedicated right-turn lane, wheels straight while waiting to turn left, roundabouts, animals, the slow-moving triangle, hazmat trucks at tracks, reckless driving, evading police, stuck in snow, overheating. Each has a handbook page and quote. The bank has 203 questions.
