@@ -21,7 +21,7 @@ test('tour', async ({ page }) => {
   await page.evaluate(() => {
     const row = document.getElementById('go-info2');
     for (const [cap, ic] of [['1', '#i-gear'], ['2', '#i-sliders'], ['3', '#i-info'], ['4', '#i-dots'], ['5', '#i-menu'], ['6', '#i-wrench']]) {
-      const c = row.cloneNode(true); c.removeAttribute('id'); c.querySelector('use').setAttribute('href', ic); c.prepend(cap + '. '); row.before(c);
+      const c = row.cloneNode(true); c.removeAttribute('id'); c.querySelector('use').setAttribute('href', ic); c.prepend(cap + '. '); c.style.minHeight = '34px'; c.style.margin = '0'; row.before(c);
     }
     row.remove();
   });
