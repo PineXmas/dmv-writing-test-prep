@@ -359,14 +359,68 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 #o-topics button{width:100%;text-align:left;border-radius:10px;min-height:42px;padding:6px 10px;line-height:1.2}
 #o-topics button:first-child{grid-column:1 / -1}
 #o-topics.one{grid-template-columns:1fr}
+
+/* round 3 (Dec 20) */
+body.set-b #go-info{display:none}
+body:not(.set-b) #go-info2{display:none}
+body.set-a #go-info{order:5;margin-right:0} body.set-a #go-theme{order:4}
+body.set-c #go-info{order:-1;margin:0 2px 0 -10px} body.set-c header .brand{margin-right:auto}
+.setrow{align-self:center;margin:10px 0 0;color:var(--mute);font-size:.9rem;gap:6px;min-height:44px}
+.setrow .ico{width:18px;height:18px}
+.tname{font:800 1.45rem/1.15 var(--cond)}
+body.testing header{padding:16px 0 4px}
+#v-quiz .qtop{margin:14px 0 10px}
+#v-quiz .dots{margin-bottom:28px}
+#v-quiz .sign{margin-bottom:8px}
+#v-quiz .options{margin-top:28px}
+.qinfo{top:auto;bottom:10px;right:10px;width:36px;height:36px}
+.sign .qtext{padding-right:0;padding-bottom:22px}
+#home-sum{padding:10px 14px 12px}
+.sumhead{display:flex;align-items:center;justify-content:space-between}
+#home-sum h2{margin:0;font-size:.95rem}
+#home-sum #go-stats{margin:0;padding:0 4px;min-height:36px;font-size:.88rem;color:var(--sign)}
+#home-sum p{margin:4px 0 0}
+#home-sum .stats3{margin-top:6px}
+#home-sum .stats3 div b{font-size:1.1rem}
+#home-sum .stats3 div span{font-size:.74rem}
+#home-sum .meter{height:4px;margin-top:8px}
+button.resume{background:var(--soft)}
+button.resume .go{background:var(--surface)}
+@keyframes nudge{0%{box-shadow:0 0 0 0 rgb(0 105 62 / .35)}100%{box-shadow:0 0 0 12px rgb(0 105 62 / 0)}}
+button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
+@media(prefers-reduced-motion:reduce){button.resume{animation:none!important}}
+.rtop{display:flex;align-items:center;gap:16px}
+.ring{width:104px;height:104px;flex:none}
+.ring circle{fill:none;stroke-width:9}
+.ring .trk{stroke:var(--line)}
+.ring.pass .val{stroke:var(--ok)}.ring.fail .val{stroke:var(--bad)}
+.ring .val{stroke-linecap:round}
+.ring .big{font:800 30px var(--cond);fill:var(--ink)}
+.ring .sm{font:600 13px var(--cond);fill:var(--mute)}
+.rside{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.rside .rname{margin:0}
+.rside p{margin:0}
+.rgrp{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.rgrp > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 14px;min-height:52px;font:700 1.05rem var(--cond)}
+.rgrp > summary::-webkit-details-marker{display:none}
+.rgrp > summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(135deg);transition:transform .2s}
+.rgrp[open] > summary::after{transform:rotate(-45deg)}
+.rgrp > summary b{font-size:.85rem;min-width:28px;height:24px;border-radius:12px;display:grid;place-items:center;padding:0 8px}
+.rgrp.bad > summary b{background:#fde8e8;color:var(--bad)}.rgrp.good > summary b{background:var(--soft);color:var(--ok)}
+[data-theme=dark] .rgrp.bad > summary b{background:#3a1d1d}
+.rgrp[open] > summary{border-bottom:1px solid var(--line)}
+.rgbody{display:flex;flex-direction:column;gap:8px;padding:10px 0}
+.rgbody .ritem{margin:0 10px}
 </style>
 </head>
-<body>
+<body class="set-b">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
 <symbol id="i-123" viewBox="0 0 24 24"><path d="M3 8.5l2-1.5v10M8.5 9a2 2 0 1 1 3.4 1.4L8.5 17h4M15.5 7h4l-2.4 3.4a2.6 2.6 0 1 1-1.9 4.7"/></symbol>
 <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 16l4-5"/><circle cx="12" cy="16.5" r="1.2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
 <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5z"/></symbol>
 <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
@@ -397,7 +451,7 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 <main class="wrap">
 
 <section id="v-home">
-<button class="resume hide" id="go-resume"><span class="rtxt"><b>Làm tiếp bài đang dở</b><small id="resume-n"></small></span><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
+<button class="resume hide" id="go-resume"><span class="rtxt"><b>Làm tiếp bài dang dở</b><small id="resume-n"></small></span><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
 <button class="start" id="go-rand"><div><b>Làm 20 câu ngẫu nhiên</b></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
 <div class="split">
 <button class="choice" id="go-numsP"><b><svg class="ico"><use href="#i-123"/></svg>Làm 20 câu số cần nhớ</b></button>
@@ -406,13 +460,14 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 <button class="choice" id="go-custom"><b><svg class="ico"><use href="#i-pen"/></svg>Tự tạo đề</b></button>
 </div>
 <div class="panel" id="home-sum"></div>
+<button class="btn quiet setrow" id="go-info2"><svg class="ico"><use href="#i-gear"/></svg>Cài đặt và nguồn</button>
 </section>
 
 <section id="v-quiz" class="hide">
 <div class="qtop"><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>Dừng</button></div>
 <dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">Dừng bài thi?</h3><p id="quit-p"></p><div class="row"><button class="btn" id="quit-no">Làm tiếp</button><button class="btn primary" id="quit-yes">Dừng và chấm điểm</button></div></dialog>
 <div class="dots" id="qdots" aria-hidden="true"></div>
-<div class="sign"><div><p class="qtext" id="qtext"></p></div><button class="qinfo" id="q-info" aria-label="Xem chủ đề và nguồn của câu này" aria-expanded="false"><svg class="ico"><use href="#i-info"/></svg></button></div>
+<div class="sign"><div><p class="qtext" id="qtext"></p></div><button class="qinfo" id="q-info" aria-label="Xem chủ đề và nguồn của câu này" aria-expanded="false"><svg class="ico"><use href="#i-tag"/></svg></button></div>
 <div class="chips qchips hide" id="qchips"></div>
 <div id="qart"></div>
 <div class="options" id="qopts"></div>
@@ -649,6 +704,7 @@ window.addEventListener('popstate', fromHash);
 let prevV = 'home';
 $('go-info').onclick = () => { if (cur === 'about') { show(prevV); return; } prevV = cur; show('about'); };
 $('stats-back').onclick = () => show('home');
+$('go-info2').onclick = () => { prevV = cur; show('about'); };
 // Theme icon: one tap switches light/dark (the info page still offers "Theo máy").
 const effTheme = () => document.documentElement.dataset.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 const syncThemeIcon = () => { const dark = effTheme() === 'dark'; $('go-theme').querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon'); };
@@ -711,17 +767,21 @@ const finish = () => {
   quiz.done = true; clearQuiz();
   const n = quiz.list.length, nr = quiz.list.filter(x => right(x.q, x.pick)).length, need = quiz.early ? Math.ceil(n * .8) : (quiz.pass || Math.ceil(n * .8)), passed = nr >= need;
   const note = quiz.early ? `Bạn dừng sau ${n}/${quiz.early} câu. Tính theo mức 80%: cần đúng ${need}.` : `Cần đúng ${need} câu.`;
-  const h = $('r-head'), top = el('div', 'rtop'); top.append(el('div', 'score ' + (passed ? 'pass' : 'fail'), `${nr}/${n}`), el('span', 'badge ' + (passed ? 'pass' : 'fail'), passed ? 'Đạt' : 'Chưa đạt')); h.replaceChildren(el('div', 'rname', quiz.label), top, el('p', 'mute small', note));
+  const h = $('r-head'), C = 2 * Math.PI * 40, ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  ring.setAttribute('viewBox', '0 0 100 100'); ring.setAttribute('class', 'ring ' + (passed ? 'pass' : 'fail'));
+  ring.innerHTML = `<circle cx="50" cy="50" r="40" class="trk"/><circle cx="50" cy="50" r="40" class="val" stroke-dasharray="${C * nr / n} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="47" text-anchor="middle" class="big">${nr}</text><text x="50" y="66" text-anchor="middle" class="sm">/ ${n}</text>`;
+  const side = el('div', 'rside'); side.append(el('div', 'rname', quiz.label), el('span', 'badge ' + (passed ? 'pass' : 'fail'), passed ? 'Đạt' : 'Chưa đạt'), el('p', 'mute small', note));
+  const top = el('div', 'rtop'); top.append(ring, side); h.replaceChildren(top);
   const wrong = quiz.list.filter(x => !right(x.q, x.pick)); $('r-wrong').disabled = !wrong.length;
   const l = $('r-list'); l.replaceChildren();
-  if (wrong.length) l.append(el('h2', null, `Câu sai (${wrong.length})`));
-  for (const x of [...wrong, ...quiz.list.filter(x => right(x.q, x.pick))]) {
-    if (x === quiz.list.find(y => right(y.q, y.pick)) && wrong.length) l.append(el('h2', null, 'Câu đúng'));
+  const item = x => {
     const d = el('details', 'ritem'), s = el('summary'); const ok = right(x.q, x.pick);
     const ic = icon(ok ? 'check' : 'x'); ic.style.color = ok ? 'var(--ok)' : 'var(--bad)';
     const txt = el('div'); const qt = el('div'); qt.append(el('span', 'qid', '#' + x.q.no), ' ' + x.q.q); txt.append(qt); if (!ok) { const a = el('div', 'ans'); a.append(el('span', 'fail', 'Bạn chọn: ' + x.q.options[x.pick])); a.append(el('br'), el('span', 'pass', 'Đáp án: ' + x.q.options[x.q.answer])); txt.append(a); }
-    s.append(ic, txt); const body = el('div', 'body'); const art = artFor(x.q); if (art) body.append(art); if (ok) body.append(el('p', 'pass small', 'Đáp án: ' + x.q.options[x.q.answer])); body.append(el('p', 'small', x.q.explain), refFor(x.q)); d.append(s, body); l.append(d);
-  }
+    s.append(ic, txt); const body = el('div', 'body'); const art = artFor(x.q); if (art) body.append(art); if (ok) body.append(el('p', 'pass small', 'Đáp án: ' + x.q.options[x.q.answer])); body.append(el('p', 'small', x.q.explain), refFor(x.q)); d.append(s, body); return d;
+  };
+  const group = (title, list, open, cls) => { if (!list.length) return; const g = el('details', 'rgrp ' + cls); g.open = open; const s = el('summary'); s.append(el('span', null, title), el('b', null, String(list.length))); const box = el('div', 'rgbody'); list.forEach(x => box.append(item(x))); g.append(s, box); l.append(g); };
+  group('Câu sai', wrong, true, 'bad'); group('Câu đúng', quiz.list.filter(x => right(x.q, x.pick)), !wrong.length, 'good');
   quiz.lastWrong = wrong.map(x => x.q); show('result');
 };
 const goWrong = () => { const w = quiz.lastWrong; const f = () => start(shuffle(w), { instant: true, label: 'Làm lại câu sai', kind: 'wrong', again: f }); f(); };
@@ -762,7 +822,7 @@ const openWeak = () => {
   const W = weakList().length, seg = $('weak-seg'); seg.replaceChildren();
   $('weak-p').textContent = W ? `Bạn có ${W} câu yếu. Chọn số câu:` : 'Chưa có câu yếu. Làm vài đề trước, trang sẽ đánh dấu câu bạn hay sai.';
   seg.classList.toggle('hide', !W); $('weak-yes').classList.toggle('hide', !W); $('weak-no').textContent = W ? 'Hủy' : 'Đóng'; $('weak-own').classList.add('hide');
-  const opts = [10, 20, 50].map(n => ({ n, label: String(n), ok: W >= n })).concat([{ n: W, label: 'Tất cả', ok: W > 0 }, { n: 0, label: 'Tự chọn', ok: W > 0, own: true }]);
+  const opts = [10, 20, 50].map(n => ({ n, label: String(n), ok: W >= n })).concat([{ n: W, label: `Tất cả (${W})`, ok: W > 0 }, { n: 0, label: 'Tự chọn', ok: W > 0, own: true }]);
   let pick = [...opts.slice(0, 3)].reverse().find(o => o.ok && o.n <= 20) || opts[3];
   const inp = $('weak-n'); inp.max = W; inp.value = Math.min(W, 15);
   for (const o of opts) { const b = el('button', null, o.label); b.type = 'button'; b.disabled = !o.ok; b.setAttribute('aria-pressed', String(o === pick)); b.onclick = () => { pick = o; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('weak-own').classList.toggle('hide', !o.own); if (o.own) inp.focus(); }; seg.append(b); }
@@ -826,12 +886,12 @@ const renderHome = () => {
   syncRandTitle();
   const on = busy(); $('go-resume').classList.toggle('hide', !on);
   if (on) $('resume-n').textContent = `${quiz.label} · ${quiz.list.filter(x => x.pick != null).length}/${quiz.list.length}`;
-  const s = summary(), h = $('home-sum'); h.replaceChildren(el('h2', null, 'Tiến độ'));
-  if (!s.seen) { h.append(el('p', 'mute small', 'Chưa có lịch sử làm bài. Làm một đề để bắt đầu theo dõi câu nào khó với bạn.')); return; }
+  const s = summary(), h = $('home-sum'), head = el('div', 'sumhead'); head.append(el('h2', null, 'Tiến độ')); h.replaceChildren(head);
+  if (!s.seen) { h.append(el('p', 'mute small', 'Chưa có lịch sử. Làm một đề để bắt đầu.')); return; }
+  const b = el('button', 'btn quiet', 'Thống kê ›'); b.id = 'go-stats'; b.onclick = () => show('stats'); head.append(b);
   const g = el('div', 'stats3'); const box = (v, t) => { const d = el('div'); d.append(el('b', null, v), el('span', null, t)); g.append(d); };
   box(`${s.seen}/${Q.length}`, 'câu đã làm'); box(Math.round(100 * (1 - s.w / s.tot)) + '%', 'trả lời đúng'); box(String(weakList().length), 'câu yếu'); h.append(g);
   const m = el('div', 'meter'), i = el('i'); i.style.width = (100 * s.seen / Q.length) + '%'; m.append(i); h.append(m);
-  const b = el('button', 'btn quiet', 'Xem thống kê chi tiết ›'); b.id = 'go-stats'; b.onclick = () => show('stats'); h.append(b);
 };
 
 /* ---------- question bank ---------- */

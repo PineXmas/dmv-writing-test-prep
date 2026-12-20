@@ -18,8 +18,24 @@ test('tour', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(PAGE);
   await shot(page, 'F01-first-visit');                       // empty storage: no resume row, empty progress box
-  await page.evaluate(() => { document.querySelector('#go-theme use').setAttribute('href', '#i-bulb'); document.querySelectorAll('[data-v="nums"] use, #go-numsP use').forEach(u => u.setAttribute('href', '#i-gauge')); });
-  await shot(page, 'F01b-icon-options-bulb-gauge');           // other icon choices: light bulb, gauge
+  await page.evaluate(() => { document.body.className = 'set-a'; });
+  await shot(page, 'F01a-settings-gear-top-right');            // settings option A: gear beside the theme icon
+  await page.evaluate(() => { document.body.className = 'set-c'; });
+  await shot(page, 'F01c-settings-gear-far-left');             // settings option C: gear before the title
+  await page.evaluate(() => {
+    const cmp = document.createElement('div'); cmp.style.cssText = 'padding:8px 0';
+    const rows = [['Bóng đèn', '#i-bulb', ''], ['Hình tròn nửa tô', '#i-contrast', ''], ['Mặt trăng / mặt trời có chữ', '#i-moon', 'Sáng / Tối']];
+    for (const [cap, ic, lab] of rows) {
+      const c = document.createElement('p'); c.textContent = cap; c.style.cssText = 'margin:14px 16px 0;color:var(--mute);font-size:.85rem'; cmp.append(c);
+      const hd = document.querySelector('header').cloneNode(true); hd.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+      const tb = hd.querySelectorAll('.hico'); const th = tb[tb.length - 1]; th.querySelector('use').setAttribute('href', ic);
+      if (lab) { const s = document.createElement('span'); s.textContent = lab; s.style.cssText = 'font-size:.8rem;margin-left:4px;color:var(--mute)'; th.append(s); th.style.padding = '0 8px'; }
+      cmp.append(hd);
+    }
+    document.querySelector('header').style.display = 'none'; document.querySelector('main').style.display = 'none'; document.querySelector('nav.tabs').style.display = 'none';
+    document.body.prepend(cmp);
+  });
+  await shot(page, 'F01d-theme-icon-options');                 // theme icon choices for Pine
   await page.reload();
   await page.locator('#go-rand').click();                     // tap "Làm 20 câu ngẫu nhiên": starts at once, no dialog
   await wrong(page);
@@ -40,23 +56,24 @@ test('tour', async ({ page }) => {
   await page.locator('#weak-no').click();
   await page.locator('#go-custom').click(); await page.locator('#busy-yes').click();
   await shot(page, 'F08-tu-tao-de-2-columns');
-  await page.evaluate(() => document.getElementById('o-topics').classList.add('one'));
-  await shot(page, 'F08b-tu-tao-de-1-column');                // for comparison
   await page.locator('#custom-no').click();
   await page.locator('#go-resume').click();
   await page.locator('#q-next').click();
   for (let i = 1; i < 20; i++) { await ([4, 9].includes(i) ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot(page, 'F09-result');
+  await page.locator('.rgrp.good > summary').click();
+  await page.evaluate(() => document.querySelector('.rgrp.good').scrollIntoView());
+  await shot(page, 'F09b-result-correct-opened');
   await page.locator('nav.tabs button[data-v="home"]').click();
   await shot(page, 'F10-home-with-history');
   await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   await shot(page, 'F07-thi-thu-36-dots');                   // 36 questions: dots in 2 rows
   await page.locator('nav.tabs button[data-v="nums"]').click();
   await shot(page, 'F12-so-can-nho');
-  await page.locator('#go-info').click();
+  await page.locator('nav.tabs button[data-v="home"]').click();
+  await page.locator('#go-info2').click();
   await shot(page, 'F13-settings');
-  await page.locator('#go-info').click();
   await page.locator('#go-theme').click();
   await page.locator('nav.tabs button[data-v="home"]').click();
   await shot(page, 'F14-dark-home');
