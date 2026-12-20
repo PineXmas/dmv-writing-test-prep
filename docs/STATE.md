@@ -24,6 +24,15 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Tapping any preset while a test is unfinished: confirm first ("Bạn đang làm dở một bài" / "Bỏ bài đó để bắt đầu bài mới?" / "Bắt đầu bài mới" / "Quay lại"), then that preset's own dialog.
   - Test page is its own page: test name at top, progress dots, an emphasized Stop, theme icon top right, then question, choices, Next, and the 3 tabs. Progress is always saved.
   - *Pending:* sun/moon icon for the theme (a light bulb reads as "tips"); Thống kê becomes a short progress box on Luyện thi with a link to the full view; settings and version live in the info page; the old test is only dropped when the new one actually starts.
+- **Redesign round 2 (Pine, Dec 19 4:45 PM), on top of the spec above:**
+  - Header: top right holds only the theme icon, bigger to match the title block. A gear (replaces info) sits next to the title block. Fonts balanced across screens; the 3 tabs centered and evenly spaced.
+  - Số cần nhớ gets an icon other than "#" (options shown). Theme icon: Pine asked bulb vs sun/moon (both shown).
+  - Luyện thi: more space between the header and "Làm 20 câu ngẫu nhiên"; resume row laid out like the main button (text left, icon right), colors as now; progress box titled just "Tiến độ", at the bottom of the page.
+  - Test page: no tab highlighted (it's its own page; Luyện thi tab leaves it, progress is saved on every change). Order: test name + theme icon / "Câu x/y" + Dừng / progress / question with an (i) that shows its tags (hidden by default) / choices / answer and reference / floating "Câu tiếp theo" / 3 tabs.
+  - Ôn câu yếu: 10, 20, 50, Tất cả, Tự chọn (type a number); unavailable ones greyed out; no red/orange text.
+  - Tự tạo đề: topics in columns to make the dialog shorter.
+  - Result: tidy top box, two buttons side by side and equal, question numbers in the list.
+  - *Pending (Claude's proposals):* sun/moon over bulb; gear placed right after the title block; "123" icon for Số cần nhớ; dots up to 40 (2 rows), above that a thin segmented bar in the same colors; extra bottom space so the floating button never covers the reference; 2 topic columns unless names get cramped.
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |

@@ -285,7 +285,7 @@ header .hicons{display:flex;gap:2px;margin-left:auto}
 header .hico{min-width:44px;min-height:44px;padding:0 10px}
 header .hico[aria-current=page]{color:var(--sign)}
 .tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
-body.testing header .brand, body.testing #go-info, body.testing #qlbl, body.testing #qchips{display:none}
+body.testing header .brand, body.testing #go-info{display:none}
 body.testing .tname{display:block}
 .btn.stop{border:2px solid var(--bad);color:var(--bad);font-weight:700;min-height:44px;padding:0 14px}
 .btn.stop .ico{width:16px;height:16px}
@@ -303,12 +303,71 @@ dialog .ogrp{margin:12px 0}
 #home-sum h2{margin-bottom:12px}
 #home-sum .stats3{grid-template-columns:repeat(3,1fr);gap:10px}
 #custom-ask .ogrp .row{justify-content:flex-start}
+
+/* round 2 (Dec 20) */
+header .wrap{gap:4px}
+header .brand{flex:0 1 auto}
+#go-info{margin-right:auto}
+header .hico{min-width:48px;min-height:48px;padding:0}
+header .hico .ico{width:26px;height:26px}
+#go-theme{margin-left:auto}
+header h1{font-size:1.5rem}
+nav.tabs .wrap{grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto}
+nav.tabs button{font-size:.8rem}
+#v-home{display:flex;flex-direction:column;min-height:calc(100dvh - 160px)}
+#v-home.hide{display:none}
+#v-home > :first-child{margin-top:14px}
+#home-sum{margin-top:auto;margin-bottom:0}
+#v-home .split{margin-bottom:16px}
+.start b{font-size:1.32rem}
+.choice b{font-size:1.1rem}
+button.resume{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:2px solid var(--sign);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;padding:14px 16px 14px 18px;min-height:76px;margin-bottom:12px;font:inherit}
+button.resume .rtxt b{display:block;font:700 1.2rem/1.15 var(--cond)}
+button.resume .rtxt small{color:var(--mute);font-size:.86rem}
+button.resume .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--sign)}
+button.resume .go .ico{width:22px;height:22px;margin-left:3px}
+.qtop{margin:6px 0 10px}
+#qpos{font:700 1.05rem var(--cond)}
+.dots{margin:0 0 18px}
+.dots.bar{gap:1px;flex-wrap:nowrap;height:8px;border-radius:4px;overflow:hidden}
+.dots.bar i{flex:1;width:auto;height:100%;border-radius:0}
+.dots.bar i.cur{outline:0;background:var(--ink)}
+.sign{position:relative}
+.qinfo{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgb(255 255 255 / .16);color:#fff;display:grid;place-items:center;cursor:pointer}
+.qinfo .ico{width:20px;height:20px}
+.qinfo[aria-expanded=true]{background:#fff;color:var(--sign)}
+.sign .qtext{padding-right:34px}
+.qchips{margin:-4px 2px 12px}
+#v-quiz{padding-bottom:96px}
+.nextbar{position:fixed;left:0;right:0;bottom:62px;padding:12px 16px;background:linear-gradient(transparent,var(--bg) 35%);z-index:4}
+.nextbar .btn{max-width:640px;margin:0 auto;display:block;width:100%}
+@media(min-width:760px){.nextbar{position:sticky;bottom:0;padding:12px 0}}
+.rname{font:700 1.05rem var(--cond);margin-bottom:6px}
+.rtop{display:flex;align-items:center;gap:12px}
+.badge{font:700 .9rem var(--cond);padding:4px 10px;border-radius:20px}
+.badge.pass{background:var(--soft);color:var(--ok)}.badge.fail{background:#fde8e8;color:var(--bad)}
+[data-theme=dark] .badge.fail{background:#3a1d1d}
+.rtop + p{margin:6px 0 0}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rbtns .btn{width:100%;justify-content:center}
+.ritem .qid{color:var(--mute);font-weight:700;font-size:.85rem}
+#weak-seg button{flex:1 1 auto;padding:0 8px}
+#weak-seg button:disabled{opacity:.35;cursor:not-allowed}
+#weak-own{margin:-4px 0 12px}
+#weak-own input{width:90px}
+#o-topics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#o-topics button{width:100%;text-align:left;border-radius:10px;min-height:42px;padding:6px 10px;line-height:1.2}
+#o-topics button:first-child{grid-column:1 / -1}
+#o-topics.one{grid-template-columns:1fr}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-123" viewBox="0 0 24 24"><path d="M3 8.5l2-1.5v10M8.5 9a2 2 0 1 1 3.4 1.4L8.5 17h4M15.5 7h4l-2.4 3.4a2.6 2.6 0 1 1-1.9 4.7"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 16l4-5"/><circle cx="12" cy="16.5" r="1.2"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5z"/></symbol>
 <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
@@ -329,41 +388,41 @@ dialog .ogrp{margin:12px 0}
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 </svg>
-<header><div class="wrap"><div class="brand"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div><b class="tname" id="tname"></b><div class="hicons"><button class="btn quiet hico" id="go-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Sáng / tối"><svg class="ico"><use href="#i-moon"/></svg></button><button class="btn quiet hico" id="go-info" aria-label="Thông tin, nguồn và cài đặt" title="Thông tin"><svg class="ico"><use href="#i-info"/></svg></button></div></div></header>
+<header><div class="wrap"><div class="brand"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div><button class="btn quiet hico" id="go-info" aria-label="Cài đặt, nguồn và phiên bản" title="Cài đặt"><svg class="ico"><use href="#i-gear"/></svg></button><b class="tname" id="tname"></b><button class="btn quiet hico" id="go-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Sáng / tối"><svg class="ico"><use href="#i-moon"/></svg></button></div></header>
 <nav class="tabs" aria-label="Mục chính"><div class="wrap">
 <button data-v="home" aria-current="page"><svg class="ico"><use href="#i-play"/></svg>Luyện thi</button>
 <button data-v="bank"><svg class="ico"><use href="#i-book"/></svg>Câu hỏi</button>
-<button data-v="nums"><svg class="ico"><use href="#i-hash"/></svg>Số cần nhớ</button>
+<button data-v="nums"><svg class="ico"><use href="#i-123"/></svg>Số cần nhớ</button>
 </div></nav>
 <main class="wrap">
 
 <section id="v-home">
-<button class="choice resume hide" id="go-resume"><b><svg class="ico"><use href="#i-play"/></svg>Làm tiếp bài đang dở</b><small id="resume-n"></small></button>
+<button class="resume hide" id="go-resume"><span class="rtxt"><b>Làm tiếp bài đang dở</b><small id="resume-n"></small></span><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
 <button class="start" id="go-rand"><div><b>Làm 20 câu ngẫu nhiên</b></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
 <div class="split">
-<button class="choice" id="go-numsP"><b><svg class="ico"><use href="#i-hash"/></svg>Làm 20 câu số cần nhớ</b></button>
+<button class="choice" id="go-numsP"><b><svg class="ico"><use href="#i-123"/></svg>Làm 20 câu số cần nhớ</b></button>
 <button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>Thi thử</b></button>
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>Ôn câu yếu</b></button>
 <button class="choice" id="go-custom"><b><svg class="ico"><use href="#i-pen"/></svg>Tự tạo đề</b></button>
 </div>
-<div class="panel" id="home-sum" style="margin-top:12px"></div>
+<div class="panel" id="home-sum"></div>
 </section>
 
 <section id="v-quiz" class="hide">
-<div class="qtop"><span class="lbl" id="qlbl"></span><span class="mute" id="qpos"></span><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>Dừng</button></div>
+<div class="qtop"><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>Dừng</button></div>
 <dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">Dừng bài thi?</h3><p id="quit-p"></p><div class="row"><button class="btn" id="quit-no">Làm tiếp</button><button class="btn primary" id="quit-yes">Dừng và chấm điểm</button></div></dialog>
 <div class="dots" id="qdots" aria-hidden="true"></div>
-<div class="chips qchips" id="qchips"></div>
-<div class="sign"><div><p class="qtext" id="qtext"></p></div></div>
+<div class="sign"><div><p class="qtext" id="qtext"></p></div><button class="qinfo" id="q-info" aria-label="Xem chủ đề và nguồn của câu này" aria-expanded="false"><svg class="ico"><use href="#i-info"/></svg></button></div>
+<div class="chips qchips hide" id="qchips"></div>
 <div id="qart"></div>
 <div class="options" id="qopts"></div>
 <div id="qfb"></div>
-<div class="nextbar"><button class="btn primary block" id="q-next" disabled>Câu tiếp</button></div>
+<div class="nextbar"><button class="btn primary block" id="q-next" disabled>Câu tiếp theo</button></div>
 </section>
 
 <section id="v-result" class="hide">
 <div class="panel"><div id="r-head"></div>
-<div class="row" style="margin-top:12px"><button class="btn primary" id="r-again">Làm đề khác</button><button class="btn" id="r-wrong">Làm lại câu sai</button></div></div>
+<div class="rbtns"><button class="btn primary" id="r-again">Làm đề khác</button><button class="btn" id="r-wrong">Làm lại câu sai</button></div></div>
 <div class="rlist" id="r-list"></div>
 </section>
 
@@ -426,7 +485,7 @@ dialog .ogrp{margin:12px 0}
 <p class="mute small" id="version">Phiên bản __VERSION__</p>
 </section>
 <dialog class="ask" id="busy-ask" aria-labelledby="busy-h"><h3 id="busy-h">Bạn đang làm dở một bài</h3><p id="busy-p">Bỏ bài đó để bắt đầu bài mới?</p><div class="row"><button class="btn" id="busy-no">Quay lại</button><button class="btn primary" id="busy-yes">Bắt đầu bài mới</button></div></dialog>
-<dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">Ôn câu yếu</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="Số câu"></div><div class="row"><button class="btn" id="weak-no">Hủy</button><button class="btn primary" id="weak-yes">Bắt đầu</button></div></dialog>
+<dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">Ôn câu yếu</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="Số câu"></div><label class="field hide" id="weak-own">Số câu: <input type="number" id="weak-n" min="1" inputmode="numeric"></label><div class="row"><button class="btn" id="weak-no">Hủy</button><button class="btn primary" id="weak-yes">Bắt đầu</button></div></dialog>
 <dialog class="ask wide" id="custom-ask" aria-labelledby="custom-h"><div class="dhead"><h3 id="custom-h">Tự tạo đề</h3><button type="button" class="oreset hide" id="o-reset"><svg class="ico"><use href="#i-reset"/></svg>Về mặc định</button></div>
 <div class="ogrp"><p class="olab" id="o-tlab">Chủ đề</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div>
 <label class="field"><input type="checkbox" id="common"> Chỉ câu thường gặp</label><label class="field"><input type="checkbox" id="o-nums"> Chỉ câu số cần nhớ</label></div>
@@ -570,7 +629,7 @@ $('a-method').textContent = 'Câu hỏi lấy từ đề mẫu DMV và các bộ
 
 /* ---------- nav ---------- */
 const views = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about'];
-const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'home', nums: 'nums', about: '' };
+const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'home', nums: 'nums', about: '' }; tabOf.quiz = '';
 let cur = 'home';
 const show = (v, fromHash) => {
   if (v === 'quiz' && !(quiz && !quiz.done)) v = 'home';
@@ -613,15 +672,15 @@ try { ['vndmv.stats.v1', 'vndmv.quiz.v1'].forEach(k => localStorage.removeItem(k
 const saveQuiz = () => { if (!quiz || quiz.done) return; try { localStorage.setItem(QKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), i: quiz.i, instant: quiz.instant, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '' })); } catch (e) {} };
 const clearQuiz = () => { try { localStorage.removeItem(QKEY); } catch (e) {} };
 const start = (list, o) => { if (!list.length) return; quiz = { list: list.map(q => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null })), i: 0, ...o, done: false }; saveQuiz(); show('quiz'); };
-const renderDots = () => { const d = $('qdots'); d.replaceChildren(); quiz.list.forEach((x, i) => { const c = el('i'); if (x.pick != null) c.className = quiz.instant ? (right(x.q, x.pick) ? 'ok' : 'no') : 'done'; if (i === quiz.i) c.classList.add('cur'); d.append(c); }); };
+const renderDots = () => { const d = $('qdots'); d.replaceChildren(); d.classList.toggle('bar', quiz.list.length > 40); quiz.list.forEach((x, i) => { const c = el('i'); if (x.pick != null) c.className = quiz.instant ? (right(x.q, x.pick) ? 'ok' : 'no') : 'done'; if (i === quiz.i) c.classList.add('cur'); d.append(c); }); };
 const renderQ = () => {
   const it = quiz.list[quiz.i], q = it.q, n = quiz.list.length;
-  $('qlbl').textContent = quiz.label; $('qpos').textContent = `${quiz.i + 1}/${n}`; renderDots();
+  $('qlbl').textContent = quiz.label; $('qpos').textContent = `Câu ${quiz.i + 1}/${n}`; renderDots(); $('qchips').classList.add('hide'); $('q-info').setAttribute('aria-expanded', 'false');
   $('qchips').replaceChildren(...chipsFor(q, true).children); $('qtext').textContent = q.q;
   const art = artFor(q); $('qart').replaceChildren(...(art ? [art] : []));
   const box = $('qopts'); box.replaceChildren(); $('qfb').replaceChildren();
   it.order.forEach((oi, k) => { const b = optBtn(q, oi, k); b.onclick = () => pick(oi); box.append(b); });
-  $('q-next').disabled = it.pick == null; $('q-next').textContent = quiz.i === n - 1 ? 'Nộp bài' : 'Câu tiếp';
+  $('q-next').disabled = it.pick == null; $('q-next').textContent = quiz.i === n - 1 ? 'Nộp bài' : 'Câu tiếp theo';
   if (it.pick != null) paint(it);
 };
 const paint = it => {
@@ -652,7 +711,7 @@ const finish = () => {
   quiz.done = true; clearQuiz();
   const n = quiz.list.length, nr = quiz.list.filter(x => right(x.q, x.pick)).length, need = quiz.early ? Math.ceil(n * .8) : (quiz.pass || Math.ceil(n * .8)), passed = nr >= need;
   const note = quiz.early ? `Bạn dừng sau ${n}/${quiz.early} câu. Tính theo mức 80%: cần đúng ${need}.` : `Cần đúng ${need} câu.`;
-  const h = $('r-head'); h.replaceChildren(el('div', 'mute small', quiz.label), el('div', 'score ' + (passed ? 'pass' : 'fail'), `${nr}/${n}`), el('p', null, (passed ? 'Đạt. ' : 'Chưa đạt. ') + note));
+  const h = $('r-head'), top = el('div', 'rtop'); top.append(el('div', 'score ' + (passed ? 'pass' : 'fail'), `${nr}/${n}`), el('span', 'badge ' + (passed ? 'pass' : 'fail'), passed ? 'Đạt' : 'Chưa đạt')); h.replaceChildren(el('div', 'rname', quiz.label), top, el('p', 'mute small', note));
   const wrong = quiz.list.filter(x => !right(x.q, x.pick)); $('r-wrong').disabled = !wrong.length;
   const l = $('r-list'); l.replaceChildren();
   if (wrong.length) l.append(el('h2', null, `Câu sai (${wrong.length})`));
@@ -660,7 +719,7 @@ const finish = () => {
     if (x === quiz.list.find(y => right(y.q, y.pick)) && wrong.length) l.append(el('h2', null, 'Câu đúng'));
     const d = el('details', 'ritem'), s = el('summary'); const ok = right(x.q, x.pick);
     const ic = icon(ok ? 'check' : 'x'); ic.style.color = ok ? 'var(--ok)' : 'var(--bad)';
-    const txt = el('div'); txt.append(el('div', null, x.q.q)); if (!ok) { const a = el('div', 'ans'); a.append(el('span', 'fail', 'Bạn chọn: ' + x.q.options[x.pick])); a.append(el('br'), el('span', 'pass', 'Đáp án: ' + x.q.options[x.q.answer])); txt.append(a); }
+    const txt = el('div'); const qt = el('div'); qt.append(el('span', 'qid', '#' + x.q.no), ' ' + x.q.q); txt.append(qt); if (!ok) { const a = el('div', 'ans'); a.append(el('span', 'fail', 'Bạn chọn: ' + x.q.options[x.pick])); a.append(el('br'), el('span', 'pass', 'Đáp án: ' + x.q.options[x.q.answer])); txt.append(a); }
     s.append(ic, txt); const body = el('div', 'body'); const art = artFor(x.q); if (art) body.append(art); if (ok) body.append(el('p', 'pass small', 'Đáp án: ' + x.q.options[x.q.answer])); body.append(el('p', 'small', x.q.explain), refFor(x.q)); d.append(s, body); l.append(d);
   }
   quiz.lastWrong = wrong.map(x => x.q); show('result');
@@ -701,12 +760,13 @@ let weakN = 20;
 const goWeakN = n => { const f = () => start(shuffle(weakList()).slice(0, n), { instant: true, label: 'Ôn câu yếu', kind: 'weak', again: f }); weakN = n; f(); };
 const openWeak = () => {
   const W = weakList().length, seg = $('weak-seg'); seg.replaceChildren();
-  $('weak-p').textContent = W ? `Bạn có ${W} câu hay sai (chấm đỏ hoặc cam). Đề lấy ngẫu nhiên từ các câu này, hiện đáp án sau mỗi câu.` : 'Chưa có câu yếu. Làm vài đề trước, trang sẽ đánh dấu câu bạn hay sai.';
-  seg.classList.toggle('hide', !W); $('weak-yes').classList.toggle('hide', !W); $('weak-no').textContent = W ? 'Hủy' : 'Đóng';
-  const opts = [10, 20, 40].map(n => ({ n, label: String(n), ok: W >= n })).concat([{ n: W, label: `Tất cả (${W})`, ok: W > 0 }]);
-  let pick = [...opts].reverse().find(o => o.ok && o.n <= 20) || opts[3];
-  for (const o of opts) { const b = el('button', null, o.label); b.type = 'button'; b.disabled = !o.ok; b.setAttribute('aria-pressed', String(o === pick)); b.onclick = () => { pick = o; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }; seg.append(b); }
-  $('weak-yes').onclick = () => { $('weak-ask').close(); goWeakN(pick.n); };
+  $('weak-p').textContent = W ? `Bạn có ${W} câu yếu. Chọn số câu:` : 'Chưa có câu yếu. Làm vài đề trước, trang sẽ đánh dấu câu bạn hay sai.';
+  seg.classList.toggle('hide', !W); $('weak-yes').classList.toggle('hide', !W); $('weak-no').textContent = W ? 'Hủy' : 'Đóng'; $('weak-own').classList.add('hide');
+  const opts = [10, 20, 50].map(n => ({ n, label: String(n), ok: W >= n })).concat([{ n: W, label: 'Tất cả', ok: W > 0 }, { n: 0, label: 'Tự chọn', ok: W > 0, own: true }]);
+  let pick = [...opts.slice(0, 3)].reverse().find(o => o.ok && o.n <= 20) || opts[3];
+  const inp = $('weak-n'); inp.max = W; inp.value = Math.min(W, 15);
+  for (const o of opts) { const b = el('button', null, o.label); b.type = 'button'; b.disabled = !o.ok; b.setAttribute('aria-pressed', String(o === pick)); b.onclick = () => { pick = o; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('weak-own').classList.toggle('hide', !o.own); if (o.own) inp.focus(); }; seg.append(b); }
+  $('weak-yes').onclick = () => { const n = pick.own ? Math.max(1, Math.min(W, Math.round(+inp.value || 0))) : pick.n; $('weak-ask').close(); goWeakN(n); };
   $('weak-ask').showModal();
 };
 $('weak-no').onclick = () => $('weak-ask').close();
@@ -717,6 +777,7 @@ $('o-nums').addEventListener('input', () => syncRandTitle());
 $('go-rand').onclick = guard(goRand); $('go-numsP').onclick = guard(goNums); $('go-nums').onclick = guard(goNums);
 $('go-weak').onclick = guard(openWeak); $('go-custom').onclick = guard(openCustom);
 $('go-resume').onclick = () => show('quiz');
+$('q-info').onclick = () => { const open = $('qchips').classList.toggle('hide') === false; $('q-info').setAttribute('aria-expanded', String(open)); };
 const AGAIN = { rand: goRand, custom: goCustom, weak: () => goWeakN(weakN), nums: goNums, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
 // Thi thử opens a short check first: pick the age group (remembered), then start. Nothing starts by accident.
 const AGE = 'vndmv.age.v1';
@@ -765,7 +826,7 @@ const renderHome = () => {
   syncRandTitle();
   const on = busy(); $('go-resume').classList.toggle('hide', !on);
   if (on) $('resume-n').textContent = `${quiz.label} · ${quiz.list.filter(x => x.pick != null).length}/${quiz.list.length}`;
-  const s = summary(), h = $('home-sum'); h.replaceChildren(el('h2', null, 'Tiến độ trên máy này'));
+  const s = summary(), h = $('home-sum'); h.replaceChildren(el('h2', null, 'Tiến độ'));
   if (!s.seen) { h.append(el('p', 'mute small', 'Chưa có lịch sử làm bài. Làm một đề để bắt đầu theo dõi câu nào khó với bạn.')); return; }
   const g = el('div', 'stats3'); const box = (v, t) => { const d = el('div'); d.append(el('b', null, v), el('span', null, t)); g.append(d); };
   box(`${s.seen}/${Q.length}`, 'câu đã làm'); box(Math.round(100 * (1 - s.w / s.tot)) + '%', 'trả lời đúng'); box(String(weakList().length), 'câu yếu'); h.append(g);
