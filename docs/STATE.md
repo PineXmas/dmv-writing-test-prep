@@ -42,7 +42,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Resume row: "Làm tiếp bài dang dở", a subtle highlight so it ranks second after "Làm 20 câu ngẫu nhiên"; the rest stay plain.
   - Keep as is: F07 (dots), F08 (2-column topics), F17b (own number), F18 (bar). Result: keep the top box's content and two buttons; find a more creative layout for the rest. Result list: "Câu sai (N)" open and "Câu đúng (N)" folded, same style, tap to open.
   - Theme icon: sun/moon, final (Pine, Dec 19 6:07 PM).
-- **Redesign round 4 (Pine, Dec 19 6:43 PM):**
+- **Redesign round 4 (Pine, Dec 19 6:43 PM)** (mockups in project files review/redesign/round4; English handbook link removed, pending Pine's OK):
   - Settings = option B, with changes: the row sits above "Tiến độ", label "Cài đặt & Thông tin", a better icon (options shown, Pine picks).
   - Question tag chips: clear contrast with the page background (light and dark).
   - Result: text block left, ring right. Text: test name / "Cần đúng X/Y câu" / space / the result, emphasized, bottom left. Show pass and fail. Balanced, not much empty space.
