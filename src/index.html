@@ -316,7 +316,7 @@ nav.tabs .wrap{grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto
 nav.tabs button{font-size:.8rem}
 #v-home{display:flex;flex-direction:column;min-height:calc(100dvh - 160px)}
 #v-home.hide{display:none}
-#v-home > :first-child{margin-top:14px}
+#v-home{padding-top:16px}
 #home-sum{margin-top:auto;margin-bottom:0}
 #v-home .split{margin-bottom:16px}
 .start b{font-size:1.32rem}
@@ -340,7 +340,7 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 .qchips{margin:-4px 2px 12px}
 #v-quiz{padding-bottom:96px}
 .nextbar{position:fixed;left:0;right:0;bottom:62px;padding:12px 16px;background:linear-gradient(transparent,var(--bg) 35%);z-index:4}
-.nextbar .btn{max-width:640px;margin:0 auto;display:block;width:100%}
+.nextbar .btn{max-width:640px;margin:0 auto;display:flex;justify-content:center;width:100%}
 @media(min-width:760px){.nextbar{position:sticky;bottom:0;padding:12px 0}}
 .rname{font:700 1.05rem var(--cond);margin-bottom:6px}
 .rtop{display:flex;align-items:center;gap:12px}
@@ -385,7 +385,7 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
 <symbol id="i-group" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 </svg>
 <header><div class="wrap"><div class="brand"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div><button class="btn quiet hico" id="go-info" aria-label="Cài đặt, nguồn và phiên bản" title="Cài đặt"><svg class="ico"><use href="#i-gear"/></svg></button><b class="tname" id="tname"></b><button class="btn quiet hico" id="go-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Sáng / tối"><svg class="ico"><use href="#i-moon"/></svg></button></div></header>
