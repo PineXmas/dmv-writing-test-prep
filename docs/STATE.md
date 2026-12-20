@@ -55,13 +55,14 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 | ID | Task | Size | Needs |
 |---|---|---|---|
 | T-007 | Compare the 10 remaining self-drawn scenes with handbook figures; redraw only where a figure backs it, list the rest | medium | dmv.ca.gov via the cloud browser |
-| T-008 | 3 sign questions (no U-turn, no left turn, steep hill), drawn from the official figures; Pine reviews before shipping | medium | handbook p36-37 |
+| T-008 | 3 sign questions drafted on the branch as #207-209 (no U-turn, no left turn, yield to uphill traffic), drawn from the handbook p36 figures; waiting for Pine's review, not live | medium | handbook p36, p42 |
 | T-009 | Số cần nhớ wrong-answer pools (Pine's design, Dec 20): one time, carefully write about 10 realistic wrong values per Số cần nhớ question by value type (fewer where few believable values exist, at least 4, e.g. BAC); never close enough to be a second right answer; the app picks 2 at random each time | medium (one AI pass) | later |
 | T-010 | Push checks for those pools: right answer never in the pool, no repeats, at least 4, same unit and format as the right answer (push time only) | small | after T-009 |
 | T-004 | AI real-user review on the live site | small per run | only when Pine asks ([AI-REVIEW](AI-REVIEW.md)) |
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
+- T-008 (draft): the handbook has no steep-hill sign (p36-37 show none), so I swapped it for the p36 "YIELD TO UPHILL TRAFFIC" sign with the p42 mountain-road rule. The 3 questions' wording and wrong answers are mine; source is handbook only, so none is Thường gặp
 - 1.14.0: the 20 new questions' wording and wrong answers are mine (Pine approved the list). Quizlet sources QS1–QS4 are recorded only where I matched them by reading; they decide Thường gặp only for #16, #90 and the bike-lane question. Why: a full card-by-card mapping of four sets costs a lot and changes no label.
 - 1.13.0: #186 wording "ra khỏi mặt đường (ví dụ chạy lên lề)" follows the handbook (p25), not the DMV's "ra khỏi làn đường", which reads like changing lanes. Why: the DMV's Vietnamese is ambiguous; same rule, clearer words.
 - **GitHub About box** (Pine's step): GitHub refused the change from the work session. On the repo page, the gear next to About: paste the site link, add a one-line description and topics like dmv, california, vietnamese.

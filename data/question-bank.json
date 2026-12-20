@@ -68,7 +68,7 @@
   },
   "imageNote": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
   "numbering": {
-   "lastNo": 206,
+   "lastNo": 209,
    "retiredNos": [
     47,
     77,
@@ -5743,6 +5743,90 @@
     "what": "Va chạm khi không có bảo hiểm: đình chỉ bằng đến",
     "value": "4 năm"
    }
+  },
+  {
+   "id": "q-eec890",
+   "no": 207,
+   "topic": "Đèn & biển báo",
+   "q": "Gặp biển này ở ngã tư, bạn không được:",
+   "options": [
+    "Quay đầu",
+    "Rẽ trái",
+    "Rẽ phải"
+   ],
+   "answer": 0,
+   "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên hình chữ U là quay đầu.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Biển báo quy định màu đỏ trắng",
+    "page": 36,
+    "quote": "Không Quay Đầu"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok",
+   "img": "no-uturn",
+   "imgKind": "sign"
+  },
+  {
+   "id": "q-7957a6",
+   "no": 208,
+   "topic": "Đèn & biển báo",
+   "q": "Biển báo này có nghĩa là gì?",
+   "options": [
+    "Không được rẽ trái",
+    "Chỉ được rẽ trái",
+    "Không được quay đầu"
+   ],
+   "answer": 0,
+   "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên quẹo sang trái là rẽ trái.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Biển báo quy định màu đỏ trắng",
+    "page": 36,
+    "quote": "Không Rẽ Trái"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok",
+   "img": "no-left",
+   "imgKind": "sign"
+  },
+  {
+   "id": "q-8748b3",
+   "no": 209,
+   "topic": "Quyền ưu tiên",
+   "q": "Trên đường núi dốc và hẹp có biển này, xe bạn đang xuống dốc thì gặp một xe đang lên dốc, và không xe nào qua được. Bạn phải:",
+   "options": [
+    "Lùi lại cho đến khi xe lên dốc qua được",
+    "Đứng yên, xe lên dốc phải lùi lại",
+    "Bấm còi để xe lên dốc nhường đường"
+   ],
+   "answer": 0,
+   "explain": "Xe lên dốc được quyền ưu tiên, vì xe đang xuống dốc dễ điều khiển hơn khi lùi ngược lên dốc.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Đường núi",
+    "page": 42,
+    "quote": "thì xe lên dốc được quyền ưu tiên"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok",
+   "img": "yield-uphill",
+   "imgKind": "sign"
   }
  ],
  "flags": [

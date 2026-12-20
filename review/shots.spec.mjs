@@ -125,3 +125,17 @@ test('scenes sheet', async ({ page }) => {
   });
   await page.screenshot({ path: `review/out/${test.info().project.name}-08-scenes.png`, fullPage: true });
 });
+
+test('new sign questions (T-008)', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.locator('nav [data-v="bank"]').click();
+  for (const n of [207, 208, 209]) {
+    await page.locator('#b-q').fill('#' + n);
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: `review/out/${test.info().project.name}-S${n}.png`, fullPage: true });
+  }
+  await page.evaluate(() => {
+    document.body.innerHTML = `<div style="display:flex;gap:16px;padding:12px;background:#fff">${['no-uturn', 'no-left', 'yield-uphill'].map(k => `<div style="width:120px">${window.__ART[k]}</div>`).join('')}</div>`;
+  });
+  await page.screenshot({ path: `review/out/${test.info().project.name}-S-signs.png` });
+});
