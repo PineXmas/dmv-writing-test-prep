@@ -41,7 +41,7 @@ test('tour', async ({ page }) => {
   await shot(page, 'F06-weak-few');                           // 1 weak question: 10/20/50 greyed out
   await page.locator('#weak-no').click();
   await page.locator('#go-custom').click(); await page.locator('#busy-yes').click();
-  await shot(page, 'F08-tu-tao-de-2-columns');
+  await shot(page, 'F08-tu-tao-de-3-columns');
   await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
   await shot(page, 'F08d-tu-tao-de-small-topic');             // 6 questions: 10/20/36 greyed out
   await page.locator('#o-reset').click();
