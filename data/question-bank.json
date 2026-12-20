@@ -5806,9 +5806,9 @@
    "topic": "Quyền ưu tiên",
    "q": "Trên đường núi dốc và hẹp có biển này, xe bạn đang xuống dốc thì gặp một xe đang lên dốc, và không xe nào qua được. Bạn phải:",
    "options": [
-    "Lùi lại cho đến khi xe lên dốc qua được",
-    "Đứng yên, xe lên dốc phải lùi lại",
-    "Bấm còi để xe lên dốc nhường đường"
+    "Lùi lại cho đến khi xe đang lên dốc qua được",
+    "Đứng yên, chờ xe đang lên dốc lùi lại",
+    "Bấm còi để xe đang lên dốc nhường đường"
    ],
    "answer": 0,
    "explain": "Xe lên dốc được quyền ưu tiên, vì xe đang xuống dốc dễ điều khiển hơn khi lùi ngược lên dốc.",

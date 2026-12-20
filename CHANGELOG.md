@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.16.0 — 2026-12-20
+- 3 new sign questions with pictures drawn from the handbook p36 figures: #207 no U-turn, #208 no left turn, #209 yield to uphill traffic (mountain-road rule, p42). Bank: 206 questions.
+
 ## 1.15.0 — 2026-12-20
 Redesign for easier use, especially for older drivers (Pine approved after 6 rounds of mockups).
 - 3 bottom tabs: Luyện thi, Câu hỏi, Số cần nhớ. The sun/moon icon at the top right switches light and dark.
