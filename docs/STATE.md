@@ -33,6 +33,13 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Tự tạo đề: topics in columns to make the dialog shorter.
   - Result: tidy top box, two buttons side by side and equal, question numbers in the list.
   - Agreed (Pine, Dec 19 4:49 PM): sun/moon theme icon; "123" icon for Số cần nhớ; gear right after the title block; 2 topic columns (1-column shown for comparison); floating button keeps the bottom room it already has. Dots up to 40 (2 rows), thin colored bar above 40: Pine asked to see it (round 2 F07, F18).
+- **Redesign round 3 (Pine, Dec 19 5:47-5:53 PM, typed + voice):**
+  - Gear next to the title looks bad: show other ways to reach settings, Pine picks.
+  - Test page: test name more noticeable; clear space between 3 blocks (top, question, choices + answer).
+  - "Tiến độ" box smaller and less noticeable; tighter around the stats link ("Thống kê" is enough); tight but still easy to read. Fonts stay.
+  - Ôn câu yếu: "Tất cả (N)" with the real count.
+  - Question tags button: bottom right of the question box, tag icon instead of (i).
+  - Resume row: "Làm tiếp bài dang dở", a subtle highlight so it ranks second after "Làm 20 câu ngẫu nhiên"; the rest stay plain.
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
