@@ -423,6 +423,7 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 .footset{margin:8px 0 0}
 
 /* Tự tạo đề (Pine, Dec 20) */
+.ocount, .ocount.small{color:var(--ink);font-weight:600}
 #o-topics button:first-child{grid-column:auto;font-weight:700}
 #o-nseg button:disabled{opacity:.35;cursor:not-allowed}
 .ocount{margin:8px 0 0;color:var(--mute)}
@@ -874,10 +875,10 @@ const syncRandTitle = () => {
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
   const tp = T.length === 1 ? ` về ${T[0]}` : T.length > 1 ? ` về ${T.length} chủ đề` : '';
   $('custom-yes').textContent = !Y ? 'Bắt đầu' : `Bắt đầu (${n} câu)`;
-  $('o-tcount').textContent = Y ? `Có ${Y} câu phù hợp.` : 'Không có câu nào phù hợp. Chọn thêm chủ đề hoặc bỏ bớt dấu chọn.';
+  $('o-tcount').textContent = Y ? `Có ${Y} câu phù hợp.` : 'Không có câu nào phù hợp. Chọn thêm chủ đề hoặc bỏ bớt dấu chọn (check box).';
   $('o-count').textContent = !Y ? ''
-    : opt.all ? `Đề có cả ${Y} câu, xếp ngẫu nhiên.`
-    : want() > Y ? `Chỉ có ${Y} câu, nên đề sẽ có cả ${Y} câu.` : `Lấy ngẫu nhiên ${n} trong ${Y} câu.`;
+    : opt.all ? `Đề sẽ có ${Y} câu.`
+    : want() > Y ? `Không đủ số câu yêu cầu, đề sẽ chỉ có ${Y} câu.` : `Lấy ngẫu nhiên ${n} trong ${Y} câu.`;
   // counts larger than what's there are greyed out; the test then takes them all
   const effAll = opt.all || (Y && want() > Y);
   $('o-nseg').querySelectorAll('button').forEach(b => { const v = b.dataset.n; b.disabled = v !== 'all' && +v > Y; b.setAttribute('aria-pressed', String(effAll ? v === 'all' : +v === want())); });

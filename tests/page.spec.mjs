@@ -668,10 +668,11 @@ test('Tự tạo đề: default is 20 random from all topics; topics, count and 
   await expect(page.locator('#o-count')).toHaveText(`Lấy ngẫu nhiên 20 trong ${Y} câu.`);
   for (const n of [10, 20, 36]) await expect(page.locator(`#o-nseg [data-n="${n}"]`)).toBeEnabled({ enabled: n <= Y });
   await page.locator('#n').fill('150');
-  await expect(page.locator('#o-count')).toHaveText(`Chỉ có ${Y} câu, nên đề sẽ có cả ${Y} câu.`);
+  await expect(page.locator('#o-count')).toHaveText(`Không đủ số câu yêu cầu, đề sẽ chỉ có ${Y} câu.`);
   await expect(page.locator('#custom-yes')).toHaveText(`Bắt đầu (${Y} câu)`);
   await page.locator('#o-nseg [data-n="all"]').click();
   await expect(page.locator('#custom-yes')).toHaveText(`Bắt đầu (${Y} câu)`);
+  await expect(page.locator('#o-count')).toHaveText(`Đề sẽ có ${Y} câu.`);
   await page.locator('#o-inst-n').click();
   await page.locator('#custom-yes').click();
   await expect(page.locator('#qpos')).toHaveText(`Câu 1/${Y}`);

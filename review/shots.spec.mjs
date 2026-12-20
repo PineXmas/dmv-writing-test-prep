@@ -45,6 +45,9 @@ test('tour', async ({ page }) => {
   await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
   await shot(page, 'F08d-tu-tao-de-small-topic');             // 6 questions: 10/20/36 greyed out
   await page.locator('#o-reset').click();
+  await page.locator('#o-nseg [data-n="all"]').click();
+  await shot(page, 'F08e-tu-tao-de-all');                      // Tất cả chosen
+  await page.locator('#o-reset').click();
   await page.locator('#custom-no').click();
   await page.locator('#go-resume').click();
   await page.locator('#q-next').click();
