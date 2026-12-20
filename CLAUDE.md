@@ -19,7 +19,7 @@ Owner: Pine. Works for any developer or AI agent; nothing here needs a special t
 - **UI/UX and wording standards**, including natural Vietnamese (never word by word) and the handbook name
   "Sổ tay hướng dẫn lái xe" / "sổ tay lái xe". ([UI-UX](docs/UI-UX.md))
 - **Self-drawn pictures follow official figures** (handbook, or federal MUTCD for signs); invent nothing. No official
-  figure: keep the current picture and list it for Pine; only Pine drops one (as for #95). ([UI-UX](docs/UI-UX.md#pictures))
+  figure: keep the current picture and list it for Pine; only Pine drops one (as for #101). ([UI-UX](docs/UI-UX.md#pictures))
 - **Choices made without Pine's clear OK** go on the list in [STATE](docs/STATE.md#waiting-on-pine), one line each with why.
 - **SemVer** for every release, with a CHANGELOG entry. The page shows its version in Cài đặt.
 - **Mind usage.** Read only what the task needs; for big AI passes, work in batches and check usage between them.

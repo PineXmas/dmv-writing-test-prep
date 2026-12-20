@@ -781,9 +781,9 @@ test('tags sit on the right, in a test and in an opened question', async ({ page
   }
 });
 
-// Pine (Dec 19): references must point to the right handbook page (#36 is page 41).
+// Pine (Dec 19): references must point to the right handbook page (the crosswalk question is page 41).
 test('reference box shows the printed handbook page', async ({ page }) => {
-  const q = BANK.questions.find(x => x.no === 36);
+  const q = BANK.questions.find(x => x.id === 'q-a5f563');
   await tab(page, 'bank').click();
   await page.locator('#m-learn').click();
   await page.locator('#b-q').fill('#' + q.no);
@@ -880,4 +880,20 @@ test('long tests show a thin bar instead of dots', async ({ page }) => {
   await page.locator('#o-nseg [data-n="all"]').click();
   await page.locator('#custom-yes').click();
   await expect(page.locator('#qdots')).toHaveClass(/bar/);
+});
+
+// Renumbering (1.18.0): progress is saved by the hidden id, so it follows a question whatever its shown number is.
+test('saved progress follows the hidden id, not the shown number', async ({ page }) => {
+  const q = BANK.questions[BANK.questions.length - 1];
+  await page.addInitScript(id => { localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 2, w: 2, l: 0, k: 0, t: 1 } })); }, q.id);
+  await page.goto(PAGE);
+  await tab(page, 'bank').click();
+  await page.locator('#b-q').fill('#' + q.no);
+  await expect(page.locator('#b-list .qid')).toHaveText('#' + q.no);
+  await expect(page.locator('#b-list i.dot')).toHaveClass(/\br\b/);
+});
+
+test('bank file lists questions by shown number', () => {
+  const nos = BANK.questions.map(q => q.no);
+  expect(nos).toEqual([...nos].sort((a, b) => a - b));
 });

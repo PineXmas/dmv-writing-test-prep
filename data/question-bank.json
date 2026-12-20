@@ -68,13 +68,9 @@
   },
   "imageNote": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
   "numbering": {
-   "lastNo": 209,
-   "retiredNos": [
-    47,
-    77,
-    83
-   ],
-   "rule": "id = hidden permanent key (stats and saved tests use it; never change or reuse). no = number shown to people (#59); assigned once, new questions get lastNo+1, removed questions put their no in retiredNos and it is never reused. See docs/question-ids.md."
+   "lastNo": 206,
+   "retiredNos": [],
+   "rule": "id = hidden permanent key (stats and saved tests use it; never change or reuse). no = number shown to people (#59). Renumbered once on Dec 20, 2026 (1.18.0): 1-206 in topic order, no gaps. New questions get lastNo+1; removed questions put their no in retiredNos and it is never reused. See docs/question-ids.md."
   }
  },
  "questions": [
@@ -611,8 +607,64 @@
    "status": "ok"
   },
   {
-   "id": "q-86876c",
+   "id": "q-eec890",
    "no": 20,
+   "topic": "Đèn & biển báo",
+   "q": "Gặp biển này ở ngã tư, bạn không được:",
+   "options": [
+    "Quay đầu",
+    "Rẽ trái",
+    "Rẽ phải"
+   ],
+   "answer": 0,
+   "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên hình chữ U là quay đầu.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Biển báo quy định màu đỏ trắng",
+    "page": 36,
+    "quote": "Không Quay Đầu"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok",
+   "img": "no-uturn",
+   "imgKind": "sign"
+  },
+  {
+   "id": "q-7957a6",
+   "no": 21,
+   "topic": "Đèn & biển báo",
+   "q": "Biển báo này có nghĩa là gì?",
+   "options": [
+    "Không được rẽ trái",
+    "Chỉ được rẽ trái",
+    "Không được quay đầu"
+   ],
+   "answer": 0,
+   "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên quẹo sang trái là rẽ trái.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Biển báo quy định màu đỏ trắng",
+    "page": 36,
+    "quote": "Không Rẽ Trái"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok",
+   "img": "no-left",
+   "imgKind": "sign"
+  },
+  {
+   "id": "q-86876c",
+   "no": 22,
    "topic": "Vạch kẻ & làn đường",
    "q": "Hai vạch đôi màu vàng liền cách nhau từ 2 feet trở lên có nghĩa là gì?",
    "options": [
@@ -640,7 +692,7 @@
   },
   {
    "id": "q-fffd9c",
-   "no": 21,
+   "no": 23,
    "topic": "Vạch kẻ & làn đường",
    "q": "Vạch vàng đứt nằm ở phía làn bạn đang chạy cho biết:",
    "options": [
@@ -669,7 +721,7 @@
   },
   {
    "id": "q-ca2015",
-   "no": 22,
+   "no": 24,
    "topic": "Vạch kẻ & làn đường",
    "q": "Vạch vàng liền nằm ở phía làn bạn đang chạy cho biết:",
    "options": [
@@ -698,7 +750,7 @@
   },
   {
    "id": "q-25b8fe",
-   "no": 23,
+   "no": 25,
    "topic": "Vạch kẻ & làn đường",
    "q": "Hai vạch liền màu vàng ở giữa đường có nghĩa là:",
    "options": [
@@ -726,7 +778,7 @@
   },
   {
    "id": "q-d068dc",
-   "no": 24,
+   "no": 26,
    "topic": "Vạch kẻ & làn đường",
    "q": "Vạch trắng đứt khúc dùng để:",
    "options": [
@@ -754,7 +806,7 @@
   },
   {
    "id": "q-824a34",
-   "no": 25,
+   "no": 27,
    "topic": "Vạch kẻ & làn đường",
    "q": "Làn rẽ trái ở giữa đường hai chiều được dùng để:",
    "options": [
@@ -782,7 +834,7 @@
   },
   {
    "id": "q-6736f8",
-   "no": 26,
+   "no": 28,
    "topic": "Vạch kẻ & làn đường",
    "q": "Làn HOV (carpool) trên xa lộ dành cho:",
    "options": [
@@ -808,7 +860,7 @@
   },
   {
    "id": "q-38785b",
-   "no": 27,
+   "no": 29,
    "topic": "Vạch kẻ & làn đường",
    "q": "Bạn muốn rẽ phải ở ngã tư sắp tới và có làn xe đạp. Bạn nên:",
    "options": [
@@ -838,7 +890,7 @@
   },
   {
    "id": "q-53942e",
-   "no": 28,
+   "no": 30,
    "topic": "Vạch kẻ & làn đường",
    "q": "Làn bên trái trên đường nhiều làn thường dùng để:",
    "options": [
@@ -865,7 +917,7 @@
   },
   {
    "id": "q-f8f705",
-   "no": 29,
+   "no": 31,
    "topic": "Vạch kẻ & làn đường",
    "q": "Cách đổi làn đúng nhất là:",
    "options": [
@@ -892,7 +944,7 @@
   },
   {
    "id": "q-8a9694",
-   "no": 30,
+   "no": 32,
    "topic": "Vạch kẻ & làn đường",
    "q": "Bạn đang chạy ở làn trái của đường hai làn cùng chiều, nhiều xe vượt bạn bên phải và xe sau muốn chạy nhanh hơn. Bạn nên:",
    "options": [
@@ -919,7 +971,7 @@
   },
   {
    "id": "q-275ebe",
-   "no": 190,
+   "no": 33,
    "topic": "Vạch kẻ & làn đường",
    "q": "Làn bạn đang chạy được kẻ bằng các vạch trắng đứt đoạn to và dày. Điều đó cho biết:",
    "options": [
@@ -945,7 +997,7 @@
   },
   {
    "id": "q-7bced8",
-   "no": 191,
+   "no": 34,
    "topic": "Vạch kẻ & làn đường",
    "q": "Hai vạch liền màu trắng giữa làn thường và làn HOV (carpool) có nghĩa là:",
    "options": [
@@ -971,7 +1023,7 @@
   },
   {
    "id": "q-59f32c",
-   "no": 192,
+   "no": 35,
    "topic": "Vạch kẻ & làn đường",
    "q": "Một hàng hình tam giác trắng vẽ ngang làn đường (vạch nhường đường) cho biết:",
    "options": [
@@ -997,7 +1049,7 @@
   },
   {
    "id": "q-7d48fc",
-   "no": 31,
+   "no": 36,
    "topic": "Quyền ưu tiên",
    "q": "Ở giao lộ không có biển STOP hay YIELD, ai được đi trước?",
    "options": [
@@ -1026,7 +1078,7 @@
   },
   {
    "id": "q-d49050",
-   "no": 32,
+   "no": 37,
    "topic": "Quyền ưu tiên",
    "q": "Ở ngã tư có biển STOP ở cả bốn góc, bạn làm gì?",
    "options": [
@@ -1054,7 +1106,7 @@
   },
   {
    "id": "q-502735",
-   "no": 33,
+   "no": 38,
    "topic": "Quyền ưu tiên",
    "q": "Ở ngã ba chữ T không có biển STOP hay YIELD, ai được đi trước?",
    "options": [
@@ -1082,7 +1134,7 @@
   },
   {
    "id": "q-3d466a",
-   "no": 34,
+   "no": 39,
    "topic": "Quyền ưu tiên",
    "q": "Khi vào bùng binh (roundabout), bạn phải:",
    "options": [
@@ -1110,7 +1162,7 @@
   },
   {
    "id": "q-1438dc",
-   "no": 35,
+   "no": 40,
    "topic": "Quyền ưu tiên",
    "q": "Bạn đang dừng ở ngã tư và muốn rẽ trái. Bạn nên:",
    "options": [
@@ -1139,7 +1191,7 @@
   },
   {
    "id": "q-a5f563",
-   "no": 36,
+   "no": 41,
    "topic": "Quyền ưu tiên",
    "q": "Người đi bộ đang băng qua trước xe bạn ở lối qua đường không kẻ vạch. Bạn nên:",
    "options": [
@@ -1166,7 +1218,7 @@
   },
   {
    "id": "q-184be6",
-   "no": 37,
+   "no": 42,
    "topic": "Quyền ưu tiên",
    "q": "Người đi bộ cầm gậy trắng hoặc có chó dẫn đường chuẩn bị qua đường. Bạn nên:",
    "options": [
@@ -1192,7 +1244,7 @@
   },
   {
    "id": "q-d529a8",
-   "no": 38,
+   "no": 43,
    "topic": "Quyền ưu tiên",
    "q": "Một người đi xe lăn điện đã vào lối qua đường ở giao lộ. Bạn nên:",
    "options": [
@@ -1218,7 +1270,7 @@
   },
   {
    "id": "q-e2464b",
-   "no": 39,
+   "no": 44,
    "topic": "Quyền ưu tiên",
    "q": "Đèn đang xanh nhưng phía bên kia ngã tư đang kẹt xe. Bạn nên:",
    "options": [
@@ -1248,7 +1300,7 @@
   },
   {
    "id": "q-db69db",
-   "no": 40,
+   "no": 45,
    "topic": "Quyền ưu tiên",
    "q": "Xe cấp cứu hú còi, chớp đèn đỏ đang chạy tới gần. Bạn phải:",
    "options": [
@@ -1275,7 +1327,7 @@
   },
   {
    "id": "q-fb5810",
-   "no": 41,
+   "no": 46,
    "topic": "Quyền ưu tiên",
    "q": "Khi chạy sau xe cứu hỏa đang làm nhiệm vụ, bạn phải giữ cách xa ít nhất bao nhiêu?",
    "options": [
@@ -1305,7 +1357,7 @@
   },
   {
    "id": "q-6e26a4",
-   "no": 42,
+   "no": 47,
    "topic": "Quyền ưu tiên",
    "q": "Bạn đang ở trong giao lộ thì nghe còi xe cấp cứu phía sau. Bạn nên:",
    "options": [
@@ -1331,7 +1383,7 @@
   },
   {
    "id": "q-6d650e",
-   "no": 43,
+   "no": 48,
    "topic": "Quyền ưu tiên",
    "q": "Phía trước có xe cấp cứu hoặc xe công trình đang dừng bên đường, bật đèn cảnh báo. Theo luật “Move Over” bạn phải:",
    "options": [
@@ -1357,7 +1409,7 @@
   },
   {
    "id": "q-c319cf",
-   "no": 44,
+   "no": 49,
    "topic": "Quyền ưu tiên",
    "q": "Xe buýt trường học phía trước bắt đầu chớp đèn vàng. Bạn nên:",
    "options": [
@@ -1384,7 +1436,7 @@
   },
   {
    "id": "q-326a64",
-   "no": 45,
+   "no": 50,
    "topic": "Quyền ưu tiên",
    "q": "Xe buýt trường học dừng và nhấp nháy đèn đỏ. Bạn phải:",
    "options": [
@@ -1412,7 +1464,7 @@
   },
   {
    "id": "q-509797",
-   "no": 46,
+   "no": 51,
    "topic": "Quyền ưu tiên",
    "q": "Xe buýt trường học nhấp nháy đèn đỏ ở phía bên kia đường có dải phân cách. Bạn:",
    "options": [
@@ -1440,7 +1492,7 @@
   },
   {
    "id": "q-d3876b",
-   "no": 196,
+   "no": 52,
    "topic": "Quyền ưu tiên",
    "q": "Ở bùng binh có nhiều làn, muốn rẽ phải bạn nên:",
    "options": [
@@ -1466,7 +1518,7 @@
   },
   {
    "id": "q-970175",
-   "no": 197,
+   "no": 53,
    "topic": "Quyền ưu tiên",
    "q": "Bạn lỡ (huốt) lối ra trong bùng binh. Bạn nên:",
    "options": [
@@ -1492,7 +1544,7 @@
   },
   {
    "id": "q-936e46",
-   "no": 202,
+   "no": 54,
    "topic": "Quyền ưu tiên",
    "q": "Xe nào bắt buộc phải dừng trước khi băng qua đường ray?",
    "options": [
@@ -1517,8 +1569,36 @@
    "status": "ok"
   },
   {
+   "id": "q-8748b3",
+   "no": 55,
+   "topic": "Quyền ưu tiên",
+   "q": "Trên đường núi dốc và hẹp có biển này, xe bạn đang xuống dốc thì gặp một xe đang lên dốc, và không xe nào qua được. Bạn phải:",
+   "options": [
+    "Lùi lại cho đến khi xe đang lên dốc qua được",
+    "Đứng yên, chờ xe đang lên dốc lùi lại",
+    "Bấm còi để xe đang lên dốc nhường đường"
+   ],
+   "answer": 0,
+   "explain": "Xe lên dốc được quyền ưu tiên, vì xe đang xuống dốc dễ điều khiển hơn khi lùi ngược lên dốc.",
+   "ref": {
+    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
+    "section": "Đường núi",
+    "page": 42,
+    "quote": "thì xe lên dốc được quyền ưu tiên"
+   },
+   "sources": [
+    "HB"
+   ],
+   "sourceCount": 0,
+   "official": false,
+   "hot": false,
+   "status": "ok",
+   "img": "yield-uphill",
+   "imgKind": "sign"
+  },
+  {
    "id": "q-6c982a",
-   "no": 48,
+   "no": 56,
    "topic": "Tốc độ",
    "q": "Luật Tốc độ Căn bản của California yêu cầu điều gì?",
    "options": [
@@ -1545,7 +1625,7 @@
   },
   {
    "id": "q-8e6401",
-   "no": 49,
+   "no": 57,
    "topic": "Tốc độ",
    "q": "Khi nào bạn có thể bị phạt chạy quá nhanh dù vẫn dưới tốc độ ghi trên biển?",
    "options": [
@@ -1571,7 +1651,7 @@
   },
   {
    "id": "q-cfaa26",
-   "no": 50,
+   "no": 58,
    "topic": "Tốc độ",
    "q": "Xa lộ có biển giới hạn 65 dặm/giờ nghĩa là:",
    "options": [
@@ -1597,7 +1677,7 @@
   },
   {
    "id": "q-9d5f95",
-   "no": 51,
+   "no": 59,
    "topic": "Tốc độ",
    "q": "Trừ khi có biển khác, tốc độ tối đa trên hầu hết xa lộ California là:",
    "options": [
@@ -1627,7 +1707,7 @@
   },
   {
    "id": "q-64efc7",
-   "no": 52,
+   "no": 60,
    "topic": "Tốc độ",
    "q": "Trên xa lộ hai làn không có dải phân cách, tốc độ tối đa (nếu không có biển) là:",
    "options": [
@@ -1657,7 +1737,7 @@
   },
   {
    "id": "q-6f5fb6",
-   "no": 53,
+   "no": 61,
    "topic": "Tốc độ",
    "q": "Khi kéo rơ-moóc, bạn phải:",
    "options": [
@@ -1687,7 +1767,7 @@
   },
   {
    "id": "q-361e61",
-   "no": 54,
+   "no": 62,
    "topic": "Tốc độ",
    "q": "Ở khu dân cư hoặc khu thương mại, nếu không có biển, tốc độ giới hạn là:",
    "options": [
@@ -1718,7 +1798,7 @@
   },
   {
    "id": "q-5974e8",
-   "no": 55,
+   "no": 63,
    "topic": "Tốc độ",
    "q": "Khi có trẻ em, trong vòng 500 feet quanh trường học, tốc độ tối đa (nếu không có biển khác) là:",
    "options": [
@@ -1749,7 +1829,7 @@
   },
   {
    "id": "q-fb8627",
-   "no": 56,
+   "no": 64,
    "topic": "Tốc độ",
    "q": "Trong 100 feet cuối trước một giao lộ không có đèn hay biển, nếu bạn không nhìn được 100 feet về hai phía đường ngang, tốc độ tối đa là:",
    "options": [
@@ -1780,7 +1860,7 @@
   },
   {
    "id": "q-58440f",
-   "no": 57,
+   "no": 65,
    "topic": "Tốc độ",
    "q": "Tốc độ giới hạn trong đường hẻm (alley) là:",
    "options": [
@@ -1810,7 +1890,7 @@
   },
   {
    "id": "q-40b96c",
-   "no": 58,
+   "no": 66,
    "topic": "Tốc độ",
    "q": "Theo sổ tay lái xe, đường hẻm là đường rộng dưới bao nhiêu?",
    "options": [
@@ -1840,7 +1920,7 @@
   },
   {
    "id": "q-959cb8",
-   "no": 59,
+   "no": 67,
    "topic": "Tốc độ",
    "q": "Trong vòng 100 feet trước đường ray không có đèn hay cổng chắn, nếu bạn không nhìn được 400 feet về cả hai phía, tốc độ tối đa là:",
    "options": [
@@ -1872,7 +1952,7 @@
   },
   {
    "id": "q-1d5d7b",
-   "no": 60,
+   "no": 68,
    "topic": "Tốc độ",
    "q": "Lái xe quá chậm có thể bị phạt không?",
    "options": [
@@ -1898,7 +1978,7 @@
   },
   {
    "id": "q-b1f14d",
-   "no": 61,
+   "no": 69,
    "topic": "Tốc độ",
    "q": "Va chạm thường xảy ra nhiều hơn khi:",
    "options": [
@@ -1925,7 +2005,7 @@
   },
   {
    "id": "q-3e9167",
-   "no": 62,
+   "no": 70,
    "topic": "Tốc độ",
    "q": "Khi vượt xe buýt hoặc xe điện đang dừng đón khách có khu an toàn cho hành khách, tốc độ tối đa là:",
    "options": [
@@ -1955,7 +2035,7 @@
   },
   {
    "id": "q-d88c99",
-   "no": 63,
+   "no": 71,
    "topic": "Tốc độ",
    "q": "Đường ướt, bạn nên giảm tốc độ khoảng:",
    "options": [
@@ -1985,7 +2065,7 @@
   },
   {
    "id": "q-94c17c",
-   "no": 64,
+   "no": 72,
    "topic": "Tốc độ",
    "q": "Trên đường có tuyết đóng cứng, bạn nên:",
    "options": [
@@ -2015,7 +2095,7 @@
   },
   {
    "id": "q-c13918",
-   "no": 65,
+   "no": 73,
    "topic": "Tốc độ",
    "q": "Trên mặt đường có băng, tốc độ không nên quá:",
    "options": [
@@ -2045,7 +2125,7 @@
   },
   {
    "id": "q-255c87",
-   "no": 66,
+   "no": 74,
    "topic": "Tốc độ",
    "q": "Sương mù hoặc mưa lớn khiến bạn chỉ nhìn được dưới 100 feet. Chạy nhanh hơn bao nhiêu thì không an toàn?",
    "options": [
@@ -2075,7 +2155,7 @@
   },
   {
    "id": "q-c849d5",
-   "no": 67,
+   "no": 75,
    "topic": "Quan sát & khoảng cách",
    "q": "Trong điều kiện bình thường, nên giữ khoảng cách với xe phía trước ít nhất:",
    "options": [
@@ -2106,7 +2186,7 @@
   },
   {
    "id": "q-f91748",
-   "no": 68,
+   "no": 76,
    "topic": "Quan sát & khoảng cách",
    "q": "Khi theo sau xe mô tô, nên giữ khoảng cách:",
    "options": [
@@ -2136,7 +2216,7 @@
   },
   {
    "id": "q-53c6d2",
-   "no": 69,
+   "no": 77,
    "topic": "Quan sát & khoảng cách",
    "q": "Bạn nên nhìn xa về phía trước khoảng bao nhiêu?",
    "options": [
@@ -2167,7 +2247,7 @@
   },
   {
    "id": "q-74620c",
-   "no": 70,
+   "no": 78,
    "topic": "Quan sát & khoảng cách",
    "q": "Điều nào là thói quen lái xe an toàn?",
    "options": [
@@ -2193,7 +2273,7 @@
   },
   {
    "id": "q-baad6a",
-   "no": 71,
+   "no": 79,
    "topic": "Quan sát & khoảng cách",
    "q": "Một xe bất ngờ chen vào ngay trước đầu xe bạn. Bạn nên:",
    "options": [
@@ -2219,7 +2299,7 @@
   },
   {
    "id": "q-63888d",
-   "no": 72,
+   "no": 80,
    "topic": "Quan sát & khoảng cách",
    "q": "Có xe bám sát đuôi bạn. Bạn nên:",
    "options": [
@@ -2246,7 +2326,7 @@
   },
   {
    "id": "q-790f38",
-   "no": 73,
+   "no": 81,
    "topic": "Quan sát & khoảng cách",
    "q": "Bạn nên tăng khoảng cách với xe phía trước khi:",
    "options": [
@@ -2272,7 +2352,7 @@
   },
   {
    "id": "q-eff475",
-   "no": 74,
+   "no": 82,
    "topic": "Quan sát & khoảng cách",
    "q": "Ba lúc quan trọng nhất cần nhìn ra phía sau là trước khi:",
    "options": [
@@ -2298,7 +2378,7 @@
   },
   {
    "id": "q-9191af",
-   "no": 75,
+   "no": 83,
    "topic": "Quan sát & khoảng cách",
    "q": "Khi kiểm tra điểm mù, bạn nên:",
    "options": [
@@ -2324,7 +2404,7 @@
   },
   {
    "id": "q-4b5795",
-   "no": 76,
+   "no": 84,
    "topic": "Quan sát & khoảng cách",
    "q": "Khi đi qua khu vực công trường, bạn nên:",
    "options": [
@@ -2350,7 +2430,7 @@
   },
   {
    "id": "q-1e21d4",
-   "no": 78,
+   "no": 85,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi vào xa lộ, bạn nên chạy với tốc độ:",
    "options": [
@@ -2377,7 +2457,7 @@
   },
   {
    "id": "q-d9d9fd",
-   "no": 79,
+   "no": 86,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi vào xa lộ, ai được đi trước?",
    "options": [
@@ -2404,7 +2484,7 @@
   },
   {
    "id": "q-630c97",
-   "no": 80,
+   "no": 87,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi sắp ra khỏi xa lộ, bạn nên bật đèn báo trước khoảng:",
    "options": [
@@ -2434,7 +2514,7 @@
   },
   {
    "id": "q-ffaa76",
-   "no": 81,
+   "no": 88,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Trên xa lộ 5 làn, bạn đang ở làn trong cùng (sát dải phân cách) và muốn ra lối ra bên phải. Bạn nên:",
    "options": [
@@ -2460,7 +2540,7 @@
   },
   {
    "id": "q-26ddb2",
-   "no": 82,
+   "no": 89,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi rời chỗ đỗ bên lề để chạy vào dòng xe, bạn cần:",
    "options": [
@@ -2487,7 +2567,7 @@
   },
   {
    "id": "q-4c4c04",
-   "no": 84,
+   "no": 90,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Bạn không được vượt xe khi:",
    "options": [
@@ -2517,7 +2597,7 @@
   },
   {
    "id": "q-ddc57d",
-   "no": 85,
+   "no": 91,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi nào bạn được vượt xe khác bên phải?",
    "options": [
@@ -2542,34 +2622,8 @@
    "status": "ok"
   },
   {
-   "id": "q-b9ab48",
-   "no": 186,
-   "topic": "Xa lộ, vượt & rẽ",
-   "q": "Khi nào được lái xe ra khỏi mặt đường (ví dụ chạy lên lề) để vượt xe khác?",
-   "options": [
-    "Khi xe phía trước đang rẽ trái",
-    "Không bao giờ được",
-    "Khi có từ hai làn cùng chiều trở lên"
-   ],
-   "answer": 1,
-   "explain": "Không bao giờ lái ra khỏi mặt đường trải nhựa hoặc phần đường chính để vượt xe khác, kể cả khi lề đủ rộng.",
-   "ref": {
-    "part": "Phần 6 – Lưu thông trên đường",
-    "section": "Cách vượt",
-    "page": 25,
-    "quote": "không bao giờ lái xe ra khỏi mặt đường trải nhựa"
-   },
-   "sources": [
-    "DMV1"
-   ],
-   "sourceCount": 1,
-   "official": true,
-   "hot": true,
-   "status": "ok"
-  },
-  {
    "id": "q-bc2177",
-   "no": 86,
+   "no": 92,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Vượt xe bằng cách chạy trên lề (shoulder) có được không?",
    "options": [
@@ -2595,7 +2649,7 @@
   },
   {
    "id": "q-3ec431",
-   "no": 87,
+   "no": 93,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi có xe đang vượt bạn, bạn nên:",
    "options": [
@@ -2621,7 +2675,7 @@
   },
   {
    "id": "q-56e7df",
-   "no": 88,
+   "no": 94,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi rẽ phải, bạn nên kết thúc vòng rẽ ở làn nào?",
    "options": [
@@ -2647,7 +2701,7 @@
   },
   {
    "id": "q-cd2b13",
-   "no": 89,
+   "no": 95,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi rẽ trái từ đường một chiều sang đường một chiều, bạn bắt đầu từ:",
    "options": [
@@ -2675,7 +2729,7 @@
   },
   {
    "id": "q-59925d",
-   "no": 90,
+   "no": 96,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Bạn phải bật đèn báo rẽ trước khi rẽ ít nhất:",
    "options": [
@@ -2708,7 +2762,7 @@
   },
   {
    "id": "q-4ea3c5",
-   "no": 91,
+   "no": 97,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Ở khu thương mại, bạn được quay đầu (U-turn) ở đâu?",
    "options": [
@@ -2734,7 +2788,7 @@
   },
   {
    "id": "q-c4b471",
-   "no": 92,
+   "no": 98,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Quay đầu ở khu dân cư là hợp pháp khi:",
    "options": [
@@ -2765,7 +2819,7 @@
   },
   {
    "id": "q-32ecca",
-   "no": 93,
+   "no": 99,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Bạn không được quay đầu ở nơi nào?",
    "options": [
@@ -2795,7 +2849,7 @@
   },
   {
    "id": "q-a80ae6",
-   "no": 94,
+   "no": 100,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Bạn đã gần qua hết giao lộ thì mới nhớ ra cần rẽ trái (lỡ/huốt chỗ rẽ). Bạn nên:",
    "options": [
@@ -2821,7 +2875,7 @@
   },
   {
    "id": "q-810b8d",
-   "no": 95,
+   "no": 101,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Bạn đã dừng ở giao lộ nhưng nhà cửa hoặc xe đậu che khuất tầm nhìn. Bạn nên:",
    "options": [
@@ -2847,7 +2901,7 @@
   },
   {
    "id": "q-072910",
-   "no": 96,
+   "no": 102,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Bạn phải băng qua đường ray để tới ngã tư phía trước, nhưng xe cộ đông và nhích chậm. Bạn nên:",
    "options": [
@@ -2875,7 +2929,7 @@
   },
   {
    "id": "q-d1c919",
-   "no": 97,
+   "no": 103,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi phải dừng trước đường ray, bạn dừng cách đường ray gần nhất ít nhất:",
    "options": [
@@ -2905,7 +2959,7 @@
   },
   {
    "id": "q-8a7dad",
-   "no": 98,
+   "no": 104,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Xe bạn chết máy trên đường ray và có tàu đang đến. Bạn nên:",
    "options": [
@@ -2930,8 +2984,34 @@
    "status": "ok"
   },
   {
+   "id": "q-b9ab48",
+   "no": 105,
+   "topic": "Xa lộ, vượt & rẽ",
+   "q": "Khi nào được lái xe ra khỏi mặt đường (ví dụ chạy lên lề) để vượt xe khác?",
+   "options": [
+    "Khi xe phía trước đang rẽ trái",
+    "Không bao giờ được",
+    "Khi có từ hai làn cùng chiều trở lên"
+   ],
+   "answer": 1,
+   "explain": "Không bao giờ lái ra khỏi mặt đường trải nhựa hoặc phần đường chính để vượt xe khác, kể cả khi lề đủ rộng.",
+   "ref": {
+    "part": "Phần 6 – Lưu thông trên đường",
+    "section": "Cách vượt",
+    "page": 25,
+    "quote": "không bao giờ lái xe ra khỏi mặt đường trải nhựa"
+   },
+   "sources": [
+    "DMV1"
+   ],
+   "sourceCount": 1,
+   "official": true,
+   "hot": true,
+   "status": "ok"
+  },
+  {
    "id": "q-629ba7",
-   "no": 194,
+   "no": 106,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Làn rẽ phải dành riêng (không nhập vào làn khác) cho phép bạn:",
    "options": [
@@ -2957,7 +3037,7 @@
   },
   {
    "id": "q-09f5d5",
-   "no": 195,
+   "no": 107,
    "topic": "Xa lộ, vượt & rẽ",
    "q": "Khi dừng chờ rẽ trái, bánh xe của bạn nên:",
    "options": [
@@ -2983,7 +3063,7 @@
   },
   {
    "id": "q-292652",
-   "no": 99,
+   "no": 108,
    "topic": "Đỗ xe",
    "q": "Lề đường sơn màu gì cấm dừng, đứng đợi và đỗ xe?",
    "options": [
@@ -3012,7 +3092,7 @@
   },
   {
    "id": "q-5b002b",
-   "no": 100,
+   "no": 109,
    "topic": "Đỗ xe",
    "q": "Ai được đỗ xe hợp pháp ở lề đường sơn màu xanh dương?",
    "options": [
@@ -3042,7 +3122,7 @@
   },
   {
    "id": "q-e9ba28",
-   "no": 101,
+   "no": 110,
    "topic": "Đỗ xe",
    "q": "Lề đường sơn màu trắng cho phép:",
    "options": [
@@ -3070,7 +3150,7 @@
   },
   {
    "id": "q-5cd04b",
-   "no": 102,
+   "no": 111,
    "topic": "Đỗ xe",
    "q": "Lề đường sơn màu vàng cho phép:",
    "options": [
@@ -3098,7 +3178,7 @@
   },
   {
    "id": "q-ab603d",
-   "no": 103,
+   "no": 112,
    "topic": "Đỗ xe",
    "q": "Lề đường sơn màu xanh lá cây có nghĩa là:",
    "options": [
@@ -3126,7 +3206,7 @@
   },
   {
    "id": "q-32434b",
-   "no": 104,
+   "no": 113,
    "topic": "Đỗ xe",
    "q": "Đỗ xe dọc lề (song song) thế nào là đúng?",
    "options": [
@@ -3158,7 +3238,7 @@
   },
   {
    "id": "q-f42345",
-   "no": 105,
+   "no": 114,
    "topic": "Đỗ xe",
    "q": "Khi đỗ song song, chỗ trống cần dài hơn xe bạn ít nhất:",
    "options": [
@@ -3188,7 +3268,7 @@
   },
   {
    "id": "q-16f2e3",
-   "no": 106,
+   "no": 115,
    "topic": "Đỗ xe",
    "q": "Đỗ xe xuống dốc có lề đường, bạn quay bánh trước:",
    "options": [
@@ -3218,7 +3298,7 @@
   },
   {
    "id": "q-38cf13",
-   "no": 107,
+   "no": 116,
    "topic": "Đỗ xe",
    "q": "Đỗ xe lên dốc có lề đường, bạn quay bánh trước:",
    "options": [
@@ -3247,7 +3327,7 @@
   },
   {
    "id": "q-4f2d13",
-   "no": 108,
+   "no": 117,
    "topic": "Đỗ xe",
    "q": "Đỗ xe trên dốc (lên hay xuống) nơi không có lề đường, bạn quay bánh trước:",
    "options": [
@@ -3275,7 +3355,7 @@
   },
   {
    "id": "q-bf868f",
-   "no": 109,
+   "no": 118,
    "topic": "Đỗ xe",
    "q": "Ngoài việc kéo phanh tay, khi đỗ xe trên dốc bạn nên:",
    "options": [
@@ -3301,7 +3381,7 @@
   },
   {
    "id": "q-846216",
-   "no": 110,
+   "no": 119,
    "topic": "Đỗ xe",
    "q": "Không được đỗ xe trong vòng bao nhiêu feet tính từ trụ nước cứu hỏa?",
    "options": [
@@ -3332,7 +3412,7 @@
   },
   {
    "id": "q-b3330e",
-   "no": 111,
+   "no": 120,
    "topic": "Đỗ xe",
    "q": "Không được đỗ xe trong vòng bao nhiêu feet cách lối qua đường cho người đi bộ (có hoặc không có vạch)?",
    "options": [
@@ -3362,7 +3442,7 @@
   },
   {
    "id": "q-7a1483",
-   "no": 112,
+   "no": 121,
    "topic": "Đỗ xe",
    "q": "Không được đỗ xe trong vòng bao nhiêu feet cách đường dốc lên lề dành cho người khuyết tật?",
    "options": [
@@ -3392,7 +3472,7 @@
   },
   {
    "id": "q-4b9f31",
-   "no": 113,
+   "no": 122,
    "topic": "Đỗ xe",
    "q": "Khi nào được phép đỗ xe ở khu vực có vạch kẻ chéo (crosshatch)?",
    "options": [
@@ -3420,7 +3500,7 @@
   },
   {
    "id": "q-64f1ff",
-   "no": 114,
+   "no": 123,
    "topic": "Đỗ xe",
    "q": "Xe dừng hoặc đỗ trên xa lộ lâu hơn bao lâu có thể bị kéo đi?",
    "options": [
@@ -3450,7 +3530,7 @@
   },
   {
    "id": "q-9ec470",
-   "no": 115,
+   "no": 124,
    "topic": "Đèn xe & còi",
    "q": "Bạn phải chuyển từ đèn pha (chiếu xa) sang đèn cốt khi xe ngược chiều cách bạn trong vòng:",
    "options": [
@@ -3482,7 +3562,7 @@
   },
   {
    "id": "q-f2ff60",
-   "no": 116,
+   "no": 125,
    "topic": "Đèn xe & còi",
    "q": "Khi chạy sau một xe khác, bạn phải chuyển sang đèn cốt nếu cách xe đó dưới:",
    "options": [
@@ -3513,7 +3593,7 @@
   },
   {
    "id": "q-e5c618",
-   "no": 117,
+   "no": 126,
    "topic": "Đèn xe & còi",
    "q": "Bạn phải bật đèn khi trời tối đến mức không nhìn rõ được xa:",
    "options": [
@@ -3544,7 +3624,7 @@
   },
   {
    "id": "q-b408bd",
-   "no": 118,
+   "no": 127,
    "topic": "Đèn xe & còi",
    "q": "Khi phải bật cần gạt nước vì mưa, sương mù hoặc tuyết, bạn cũng phải:",
    "options": [
@@ -3571,7 +3651,7 @@
   },
   {
    "id": "q-fc9060",
-   "no": 119,
+   "no": 128,
    "topic": "Đèn xe & còi",
    "q": "Khi nào được lái xe chỉ với đèn đỗ xe (parking lights)?",
    "options": [
@@ -3597,7 +3677,7 @@
   },
   {
    "id": "q-7cf0a8",
-   "no": 120,
+   "no": 129,
    "topic": "Đèn xe & còi",
    "q": "Khói hoặc sương mù làm khó nhìn thấy xe khác. Bạn nên dùng đèn nào?",
    "options": [
@@ -3624,7 +3704,7 @@
   },
   {
    "id": "q-7622b9",
-   "no": 121,
+   "no": 130,
    "topic": "Đèn xe & còi",
    "q": "Ban đêm, xe ngược chiều bật đèn pha chiếu xa làm bạn chói mắt. Bạn nên:",
    "options": [
@@ -3651,7 +3731,7 @@
   },
   {
    "id": "q-a5c29e",
-   "no": 122,
+   "no": 131,
    "topic": "Đèn xe & còi",
    "q": "Lái xe ban đêm trên đường thiếu ánh sáng, bạn nên:",
    "options": [
@@ -3677,7 +3757,7 @@
   },
   {
    "id": "q-6305a0",
-   "no": 123,
+   "no": 132,
    "topic": "Đèn xe & còi",
    "q": "Dùng còi xe khi nào là đúng?",
    "options": [
@@ -3703,7 +3783,7 @@
   },
   {
    "id": "q-52fa68",
-   "no": 124,
+   "no": 133,
    "topic": "Đèn xe & còi",
    "q": "Bạn phải báo hiệu (đèn hoặc tay) khi nào?",
    "options": [
@@ -3729,7 +3809,7 @@
   },
   {
    "id": "q-63e22b",
-   "no": 125,
+   "no": 134,
    "topic": "Đèn xe & còi",
    "q": "Tín hiệu tay: cánh tay trái duỗi thẳng ra ngoài cửa sổ có nghĩa là:",
    "options": [
@@ -3755,7 +3835,7 @@
   },
   {
    "id": "q-6db703",
-   "no": 126,
+   "no": 135,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Vào ngày nóng, khi trời bắt đầu mưa, lúc nào đường trơn nhất?",
    "options": [
@@ -3782,7 +3862,7 @@
   },
   {
    "id": "q-977325",
-   "no": 127,
+   "no": 136,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Khi đường trơn trượt, bạn nên:",
    "options": [
@@ -3808,7 +3888,7 @@
   },
   {
    "id": "q-f25160",
-   "no": 128,
+   "no": 137,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Khi trời lạnh có băng, nơi nào thường trơn nhất?",
    "options": [
@@ -3834,7 +3914,7 @@
   },
   {
    "id": "q-83896f",
-   "no": 129,
+   "no": 138,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Xe bắt đầu lướt trên nước (hydroplaning). Bạn nên:",
    "options": [
@@ -3861,7 +3941,7 @@
   },
   {
    "id": "q-24e715",
-   "no": 130,
+   "no": 139,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Xe bị trượt trên đường trơn. Bạn nên:",
    "options": [
@@ -3887,7 +3967,7 @@
   },
   {
    "id": "q-8d7af8",
-   "no": 131,
+   "no": 140,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Xe có phanh ABS bốn bánh, khi cần dừng gấp bạn nên:",
    "options": [
@@ -3913,7 +3993,7 @@
   },
   {
    "id": "q-edc6a5",
-   "no": 132,
+   "no": 141,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Lốp xe bị nổ khi đang chạy. Bạn nên:",
    "options": [
@@ -3939,7 +4019,7 @@
   },
   {
    "id": "q-506735",
-   "no": 133,
+   "no": 142,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Bánh xe bị trượt ra khỏi mép đường nhựa. Bạn nên:",
    "options": [
@@ -3965,7 +4045,7 @@
   },
   {
    "id": "q-708f8f",
-   "no": 134,
+   "no": 143,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Khi có gió mạnh, bạn nên:",
    "options": [
@@ -3991,7 +4071,7 @@
   },
   {
    "id": "q-e8dbd6",
-   "no": 135,
+   "no": 144,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Gặp đoạn đường ngập nước sâu, bạn nên:",
    "options": [
@@ -4017,7 +4097,7 @@
   },
   {
    "id": "q-fc2d4e",
-   "no": 136,
+   "no": 145,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Xe bị hỏng trên xa lộ. Bạn nên:",
    "options": [
@@ -4043,7 +4123,7 @@
   },
   {
    "id": "q-f72e06",
-   "no": 137,
+   "no": 146,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Cảnh sát bật đèn ra hiệu cho bạn dừng xe. Bạn nên:",
    "options": [
@@ -4069,7 +4149,7 @@
   },
   {
    "id": "q-e9b189",
-   "no": 138,
+   "no": 147,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Sương mù dày đến mức không lái tiếp được. Bạn nên:",
    "options": [
@@ -4095,7 +4175,7 @@
   },
   {
    "id": "q-a5a990",
-   "no": 187,
+   "no": 148,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Bạn thấy một vụ va chạm phía trước. Cách nào để báo cho các xe phía sau?",
    "options": [
@@ -4121,7 +4201,7 @@
   },
   {
    "id": "q-e27eb0",
-   "no": 188,
+   "no": 149,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Xe bị sự cố phải dừng bên đường nhưng không có đèn nháy khẩn cấp. Bạn nên:",
    "options": [
@@ -4147,7 +4227,7 @@
   },
   {
    "id": "q-b8f9fd",
-   "no": 189,
+   "no": 150,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Xe bị sự cố và bạn phải dừng. Không nên dừng ở đâu?",
    "options": [
@@ -4173,7 +4253,7 @@
   },
   {
    "id": "q-5be2ba",
-   "no": 205,
+   "no": 151,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Xe bị kẹt trong tuyết hoặc bùn. Bạn nên:",
    "options": [
@@ -4199,7 +4279,7 @@
   },
   {
    "id": "q-a14529",
-   "no": 206,
+   "no": 152,
    "topic": "Thời tiết & khẩn cấp",
    "q": "Trời cực nóng. Để xe không bị quá nóng, bạn nên:",
    "options": [
@@ -4225,7 +4305,7 @@
   },
   {
    "id": "q-6e196f",
-   "no": 139,
+   "no": 153,
    "topic": "Chia sẻ đường",
    "q": "Điều nào đúng về xe tải cỡ lớn?",
    "options": [
@@ -4252,7 +4332,7 @@
   },
   {
    "id": "q-c3b181",
-   "no": 140,
+   "no": 154,
    "topic": "Chia sẻ đường",
    "q": "Cần chừa thêm khoảng trống phía trước xe tải lớn vì:",
    "options": [
@@ -4278,7 +4358,7 @@
   },
   {
    "id": "q-889399",
-   "no": 141,
+   "no": 155,
    "topic": "Chia sẻ đường",
    "q": "Nếu bạn không thấy được gương chiếu hậu hai bên của xe tải, điều đó có nghĩa là:",
    "options": [
@@ -4304,7 +4384,7 @@
   },
   {
    "id": "q-75a5f8",
-   "no": 142,
+   "no": 156,
    "topic": "Chia sẻ đường",
    "q": "Khi vượt người đi xe đạp, bạn phải giữ khoảng cách ít nhất:",
    "options": [
@@ -4334,7 +4414,7 @@
   },
   {
    "id": "q-428a95",
-   "no": 143,
+   "no": 157,
    "topic": "Chia sẻ đường",
    "q": "Với tàu điện chạy trên đường ray (light rail), bạn không bao giờ được:",
    "options": [
@@ -4360,7 +4440,7 @@
   },
   {
    "id": "q-c1487e",
-   "no": 144,
+   "no": 158,
    "topic": "Chia sẻ đường",
    "q": "Hút thuốc trong xe khi có người dưới 18 tuổi ngồi trong xe là:",
    "options": [
@@ -4386,7 +4466,7 @@
   },
   {
    "id": "q-fbac72",
-   "no": 145,
+   "no": 159,
    "topic": "Chia sẻ đường",
    "q": "Chở thú vật ở thùng sau xe bán tải (pickup) thì:",
    "options": [
@@ -4412,7 +4492,7 @@
   },
   {
    "id": "q-ce5e61",
-   "no": 146,
+   "no": 160,
    "topic": "Chia sẻ đường",
    "q": "Bỏ rơi thú vật trên đường có thể bị phạt:",
    "options": [
@@ -4442,7 +4522,7 @@
   },
   {
    "id": "q-8ea397",
-   "no": 193,
+   "no": 161,
    "topic": "Chia sẻ đường",
    "q": "Bạn chỉ được lái xe vào làn xe đạp khi:",
    "options": [
@@ -4473,7 +4553,7 @@
   },
   {
    "id": "q-147605",
-   "no": 198,
+   "no": 162,
    "topic": "Chia sẻ đường",
    "q": "Hình tam giác màu cam và đỏ phía sau một xe cho biết:",
    "options": [
@@ -4499,7 +4579,7 @@
   },
   {
    "id": "q-0a7a08",
-   "no": 199,
+   "no": 163,
    "topic": "Chia sẻ đường",
    "q": "Gần người cưỡi ngựa hoặc đàn gia súc trên đường, bạn nên:",
    "options": [
@@ -4525,7 +4605,7 @@
   },
   {
    "id": "q-5c2163",
-   "no": 200,
+   "no": 164,
    "topic": "Chia sẻ đường",
    "q": "Người đi xe đạp phải chạy:",
    "options": [
@@ -4551,7 +4631,7 @@
   },
   {
    "id": "q-8add10",
-   "no": 201,
+   "no": 165,
    "topic": "Chia sẻ đường",
    "q": "Người đi xe đạp muốn rẽ trái. Họ có thể:",
    "options": [
@@ -4577,7 +4657,7 @@
   },
   {
    "id": "q-ccf8d4",
-   "no": 147,
+   "no": 166,
    "topic": "An toàn & điện thoại",
    "q": "Khi nào bạn bắt buộc phải thắt dây an toàn?",
    "options": [
@@ -4603,7 +4683,7 @@
   },
   {
    "id": "q-7b4a8a",
-   "no": 148,
+   "no": 167,
    "topic": "An toàn & điện thoại",
    "q": "Người lái có thể bị phạt nếu hành khách nào không thắt dây an toàn?",
    "options": [
@@ -4633,7 +4713,7 @@
   },
   {
    "id": "q-de2f00",
-   "no": 149,
+   "no": 168,
    "topic": "An toàn & điện thoại",
    "q": "Cách đeo dây an toàn đúng là:",
    "options": [
@@ -4659,7 +4739,7 @@
   },
   {
    "id": "q-0dffba",
-   "no": 150,
+   "no": 169,
    "topic": "An toàn & điện thoại",
    "q": "Trẻ em dưới 8 tuổi hoặc thấp hơn 4 feet 9 inch phải:",
    "options": [
@@ -4685,7 +4765,7 @@
   },
   {
    "id": "q-3e0d3b",
-   "no": 151,
+   "no": 170,
    "topic": "An toàn & điện thoại",
    "q": "Trẻ dưới 2 tuổi (dưới 40 pound và dưới 3'4\") phải ngồi:",
    "options": [
@@ -4711,7 +4791,7 @@
   },
   {
    "id": "q-824736",
-   "no": 152,
+   "no": 171,
    "topic": "An toàn & điện thoại",
    "q": "Người lái nên ngồi cách nắp túi khí trên vô lăng ít nhất:",
    "options": [
@@ -4741,7 +4821,7 @@
   },
   {
    "id": "q-e41cfb",
-   "no": 153,
+   "no": 172,
    "topic": "An toàn & điện thoại",
    "q": "Để trẻ em từ 6 tuổi trở xuống ở một mình trong xe là:",
    "options": [
@@ -4771,7 +4851,7 @@
   },
   {
    "id": "q-10be1d",
-   "no": 154,
+   "no": 173,
    "topic": "An toàn & điện thoại",
    "q": "Điện thoại di động đổ chuông khi bạn đang lái và không có thiết bị rảnh tay. Bạn nên:",
    "options": [
@@ -4797,7 +4877,7 @@
   },
   {
    "id": "q-640a89",
-   "no": 155,
+   "no": 174,
    "topic": "An toàn & điện thoại",
    "q": "Người từ 18 tuổi trở lên được dùng điện thoại khi lái xe như thế nào?",
    "options": [
@@ -4823,7 +4903,7 @@
   },
   {
    "id": "q-8b79d8",
-   "no": 156,
+   "no": 175,
    "topic": "An toàn & điện thoại",
    "q": "Gửi hoặc đọc tin nhắn khi đang lái xe có được không?",
    "options": [
@@ -4849,7 +4929,7 @@
   },
   {
    "id": "q-aac700",
-   "no": 157,
+   "no": 176,
    "topic": "An toàn & điện thoại",
    "q": "Điều nào là phạm luật khi đang lái xe?",
    "options": [
@@ -4876,7 +4956,7 @@
   },
   {
    "id": "q-d03169",
-   "no": 158,
+   "no": 177,
    "topic": "An toàn & điện thoại",
    "q": "Một trong những nguyên nhân phổ biến nhất gây va chạm giao thông là:",
    "options": [
@@ -4902,7 +4982,7 @@
   },
   {
    "id": "q-16f13c",
-   "no": 203,
+   "no": 178,
    "topic": "An toàn & điện thoại",
    "q": "Lái xe ẩu hoặc đua xe gây thương tích cho người khác có thể bị:",
    "options": [
@@ -4928,7 +5008,7 @@
   },
   {
    "id": "q-5b67ea",
-   "no": 204,
+   "no": 179,
    "topic": "An toàn & điện thoại",
    "q": "Dùng xe bỏ chạy khỏi cảnh sát (không ai bị thương) có thể bị:",
    "options": [
@@ -4937,7 +5017,7 @@
     "Không bị gì nếu dừng lại sau đó"
    ],
    "answer": 0,
-   "explain": "Đây là tội nhẹ. Nếu làm người khác bị thương nặng, có thể bị tù tiểu bang đến 7 năm (#167).",
+   "explain": "Đây là tội nhẹ. Nếu làm người khác bị thương nặng, có thể bị tù tiểu bang đến 7 năm (#188).",
    "ref": {
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Trốn tránh việc thi hành luật",
@@ -4958,7 +5038,7 @@
   },
   {
    "id": "q-9d2e44",
-   "no": 159,
+   "no": 180,
    "topic": "Giấy phép & DMV",
    "q": "Bạn dưới 18 tuổi và có bằng lái được tám tháng. Bạn được tự lái một mình trong khoảng giờ nào?",
    "options": [
@@ -4988,7 +5068,7 @@
   },
   {
    "id": "q-738857",
-   "no": 160,
+   "no": 181,
    "topic": "Giấy phép & DMV",
    "q": "Trong 12 tháng đầu có bằng (dưới 18 tuổi), bạn không được chở hành khách dưới bao nhiêu tuổi nếu không có người lớn đủ điều kiện đi cùng?",
    "options": [
@@ -5018,7 +5098,7 @@
   },
   {
    "id": "q-d9d648",
-   "no": 161,
+   "no": 182,
    "topic": "Giấy phép & DMV",
    "q": "Người dưới 18 tuổi cần tập lái tối thiểu bao nhiêu giờ có người lớn giám sát?",
    "options": [
@@ -5048,7 +5128,7 @@
   },
   {
    "id": "q-fdca97",
-   "no": 162,
+   "no": 183,
    "topic": "Giấy phép & DMV",
    "q": "Khi dọn nhà, bạn phải báo địa chỉ mới cho DMV trong vòng:",
    "options": [
@@ -5078,7 +5158,7 @@
   },
   {
    "id": "q-516aff",
-   "no": 163,
+   "no": 184,
    "topic": "Giấy phép & DMV",
    "q": "Bạn phải thông báo cho DMV trong vòng 5 ngày nếu bạn:",
    "options": [
@@ -5106,7 +5186,7 @@
   },
   {
    "id": "q-aa6484",
-   "no": 164,
+   "no": 185,
    "topic": "Giấy phép & DMV",
    "q": "Với một bộ hồ sơ, bạn được thi viết tối đa mấy lần trước khi phải nộp hồ sơ lại?",
    "options": [
@@ -5136,7 +5216,7 @@
   },
   {
    "id": "q-85863f",
-   "no": 165,
+   "no": 186,
    "topic": "Giấy phép & DMV",
    "q": "Người dưới 18 tuổi thi viết trượt phải chờ bao lâu để thi lại?",
    "options": [
@@ -5166,7 +5246,7 @@
   },
   {
    "id": "q-23115f",
-   "no": 166,
+   "no": 187,
    "topic": "Giấy phép & DMV",
    "q": "Người lớn có thể bị DMV coi là tài xế cẩu thả (và bị đình chỉ bằng) khi có:",
    "options": [
@@ -5196,7 +5276,7 @@
   },
   {
    "id": "q-985fc9",
-   "no": 167,
+   "no": 188,
    "topic": "Giấy phép & DMV",
    "q": "Tài xế cố ý chạy trốn cảnh sát và làm người khác bị thương nặng có thể bị:",
    "options": [
@@ -5227,7 +5307,7 @@
   },
   {
    "id": "q-a69e7a",
-   "no": 168,
+   "no": 189,
    "topic": "Rượu & ma túy",
    "q": "Người lái từ 21 tuổi trở lên phạm luật khi nồng độ cồn trong máu (BAC) từ:",
    "options": [
@@ -5258,7 +5338,7 @@
   },
   {
    "id": "q-7de035",
-   "no": 169,
+   "no": 190,
    "topic": "Rượu & ma túy",
    "q": "Người lái dưới 21 tuổi phạm luật khi nồng độ cồn trong máu (BAC) từ:",
    "options": [
@@ -5288,7 +5368,7 @@
   },
   {
    "id": "q-28afe1",
-   "no": 170,
+   "no": 191,
    "topic": "Rượu & ma túy",
    "q": "Người lái xe chở khách lấy tiền (hoặc xe cần bằng lái thương mại) phạm luật khi nồng độ cồn trong máu (BAC) từ:",
    "options": [
@@ -5318,7 +5398,7 @@
   },
   {
    "id": "q-89eb82",
-   "no": 171,
+   "no": 192,
    "topic": "Rượu & ma túy",
    "q": "Khi lái xe ở California, bạn coi như đã đồng ý cho thử hơi thở, máu hoặc nước tiểu khi nào?",
    "options": [
@@ -5346,7 +5426,7 @@
   },
   {
    "id": "q-2dd9f6",
-   "no": 172,
+   "no": 193,
    "topic": "Rượu & ma túy",
    "q": "Nếu bạn từ chối thử nồng độ cồn khi bị nghi DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc) thì:",
    "options": [
@@ -5376,7 +5456,7 @@
   },
   {
    "id": "q-669fc6",
-   "no": 173,
+   "no": 194,
    "topic": "Rượu & ma túy",
    "q": "Chai rượu đã mở nắp chỉ được để trong xe ở đâu?",
    "options": [
@@ -5403,7 +5483,7 @@
   },
   {
    "id": "q-c02267",
-   "no": 174,
+   "no": 195,
    "topic": "Rượu & ma túy",
    "q": "Người lái dưới 21 tuổi được chở đồ uống có cồn trong xe khi:",
    "options": [
@@ -5429,7 +5509,7 @@
   },
   {
    "id": "q-024eed",
-   "no": 175,
+   "no": 196,
    "topic": "Rượu & ma túy",
    "q": "Nếu bị kết tội DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc), bạn có thể bị:",
    "options": [
@@ -5460,7 +5540,7 @@
   },
   {
    "id": "q-2cbfd3",
-   "no": 176,
+   "no": 197,
    "topic": "Rượu & ma túy",
    "q": "Sau khi bị bắt vì DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc), bạn có thể xin phiên điều trần hành chính của DMV trong vòng:",
    "options": [
@@ -5490,7 +5570,7 @@
   },
   {
    "id": "q-07fada",
-   "no": 177,
+   "no": 198,
    "topic": "Rượu & ma túy",
    "q": "Uống thuốc bác sĩ kê hoặc thuốc mua tự do làm buồn ngủ rồi lái xe:",
    "options": [
@@ -5516,7 +5596,7 @@
   },
   {
    "id": "q-f6b94e",
-   "no": 178,
+   "no": 199,
    "topic": "Rượu & ma túy",
    "q": "Hút hoặc ăn sản phẩm cần sa khi đang lái xe:",
    "options": [
@@ -5542,7 +5622,7 @@
   },
   {
    "id": "q-d2b1e7",
-   "no": 179,
+   "no": 200,
    "topic": "Rượu & ma túy",
    "q": "Tội DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc) được lưu trong hồ sơ lái xe bao lâu?",
    "options": [
@@ -5572,7 +5652,7 @@
   },
   {
    "id": "q-4b6484",
-   "no": 180,
+   "no": 201,
    "topic": "Bảo hiểm & va chạm",
    "q": "Mức bảo hiểm trách nhiệm tối thiểu hiện nay ở California là:",
    "options": [
@@ -5602,7 +5682,7 @@
   },
   {
    "id": "q-f4b7e4",
-   "no": 181,
+   "no": 202,
    "topic": "Bảo hiểm & va chạm",
    "q": "Bạn phải nộp mẫu SR-1 cho DMV trong vòng 10 ngày khi:",
    "options": [
@@ -5634,7 +5714,7 @@
   },
   {
    "id": "q-e59f21",
-   "no": 182,
+   "no": 203,
    "topic": "Bảo hiểm & va chạm",
    "q": "Ai phải nộp báo cáo SR-1 sau va chạm thuộc diện phải báo?",
    "options": [
@@ -5660,7 +5740,7 @@
   },
   {
    "id": "q-9e63e9",
-   "no": 183,
+   "no": 204,
    "topic": "Bảo hiểm & va chạm",
    "q": "Nếu có người bị thương hoặc chết trong va chạm, phải báo cảnh sát trong vòng:",
    "options": [
@@ -5690,7 +5770,7 @@
   },
   {
    "id": "q-70b12a",
-   "no": 184,
+   "no": 205,
    "topic": "Bảo hiểm & va chạm",
    "q": "Bạn đụng vào một xe đang đậu và không tìm được chủ xe. Bạn phải:",
    "options": [
@@ -5716,7 +5796,7 @@
   },
   {
    "id": "q-335511",
-   "no": 185,
+   "no": 206,
    "topic": "Bảo hiểm & va chạm",
    "q": "Nếu bạn bị va chạm khi lái xe không có bảo hiểm (kể cả không có lỗi), bằng lái có thể bị đình chỉ bao lâu?",
    "options": [
@@ -5743,90 +5823,6 @@
     "what": "Va chạm khi không có bảo hiểm: đình chỉ bằng đến",
     "value": "4 năm"
    }
-  },
-  {
-   "id": "q-eec890",
-   "no": 207,
-   "topic": "Đèn & biển báo",
-   "q": "Gặp biển này ở ngã tư, bạn không được:",
-   "options": [
-    "Quay đầu",
-    "Rẽ trái",
-    "Rẽ phải"
-   ],
-   "answer": 0,
-   "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên hình chữ U là quay đầu.",
-   "ref": {
-    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
-    "section": "Biển báo quy định màu đỏ trắng",
-    "page": 36,
-    "quote": "Không Quay Đầu"
-   },
-   "sources": [
-    "HB"
-   ],
-   "sourceCount": 0,
-   "official": false,
-   "hot": false,
-   "status": "ok",
-   "img": "no-uturn",
-   "imgKind": "sign"
-  },
-  {
-   "id": "q-7957a6",
-   "no": 208,
-   "topic": "Đèn & biển báo",
-   "q": "Biển báo này có nghĩa là gì?",
-   "options": [
-    "Không được rẽ trái",
-    "Chỉ được rẽ trái",
-    "Không được quay đầu"
-   ],
-   "answer": 0,
-   "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên quẹo sang trái là rẽ trái.",
-   "ref": {
-    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
-    "section": "Biển báo quy định màu đỏ trắng",
-    "page": 36,
-    "quote": "Không Rẽ Trái"
-   },
-   "sources": [
-    "HB"
-   ],
-   "sourceCount": 0,
-   "official": false,
-   "hot": false,
-   "status": "ok",
-   "img": "no-left",
-   "imgKind": "sign"
-  },
-  {
-   "id": "q-8748b3",
-   "no": 209,
-   "topic": "Quyền ưu tiên",
-   "q": "Trên đường núi dốc và hẹp có biển này, xe bạn đang xuống dốc thì gặp một xe đang lên dốc, và không xe nào qua được. Bạn phải:",
-   "options": [
-    "Lùi lại cho đến khi xe đang lên dốc qua được",
-    "Đứng yên, chờ xe đang lên dốc lùi lại",
-    "Bấm còi để xe đang lên dốc nhường đường"
-   ],
-   "answer": 0,
-   "explain": "Xe lên dốc được quyền ưu tiên, vì xe đang xuống dốc dễ điều khiển hơn khi lùi ngược lên dốc.",
-   "ref": {
-    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
-    "section": "Đường núi",
-    "page": 42,
-    "quote": "thì xe lên dốc được quyền ưu tiên"
-   },
-   "sources": [
-    "HB"
-   ],
-   "sourceCount": 0,
-   "official": false,
-   "hot": false,
-   "status": "ok",
-   "img": "yield-uphill",
-   "imgKind": "sign"
   }
  ],
  "flags": [

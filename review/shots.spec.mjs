@@ -129,7 +129,7 @@ test('scenes sheet', async ({ page }) => {
 test('new sign questions (T-008)', async ({ page }) => {
   await page.goto(PAGE);
   await page.locator('nav [data-v="bank"]').click();
-  for (const n of [207, 208, 209]) {
+  for (const n of ['no-uturn', 'no-left', 'yield-uphill'].map(k => BANK.questions.find(q => q.img === k).no)) {
     await page.locator('#b-q').fill('#' + n);
     await page.waitForTimeout(150);
     await page.screenshot({ path: `review/out/${test.info().project.name}-S${n}.png`, fullPage: true });

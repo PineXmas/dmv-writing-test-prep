@@ -17,6 +17,8 @@ const cases = [
   ['shown number used twice', b => { b.questions[1].no = b.questions[0].no; }, 'used twice'],
   ['shown number missing', b => { delete b.questions[0].no; }, 'whole number'],
   ['shown number above lastNo', b => { b.questions[0].no = b.meta.numbering.lastNo + 1; }, 'above meta.numbering.lastNo'],
+  ['number skipped without being retired', b => { b.meta.numbering.lastNo += 1; }, 'neither used nor in retiredNos'],
+  ['text points to a number that does not exist', b => { b.questions[0].explain += ' (#999)'; }, 'which is not another question'],
   ['retired number reused', b => { b.meta.numbering.retiredNos.push(b.questions[0].no); }, 'retired'],
   ['right answer gives itself away by length', b => { const q = b.questions[0]; q.options = q.options.map((o, i) => i === q.answer ? o + ' '.repeat(0) + 'x'.repeat(120) : 'ngắn'); }, 'much longer'],
   ['answer out of range', b => { b.questions[0].answer = 9; }, 'answer index'],

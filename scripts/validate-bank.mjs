@@ -97,6 +97,9 @@ for (const q of Q) {
     if (!['sign', 'scene'].includes(q.imgKind)) err(id, 'imgKind must be sign or scene');
   } else if (q.imgKind) err(id, 'imgKind without img');
 }
+// Numbers: every number up to lastNo is used or retired (no silent gaps), and a "#N" in a question's text points to a question that exists.
+for (let n = 1; n <= NUM.lastNo; n++) if (!nos.has(n) && !NUM.retiredNos.includes(n)) errors.push(`#${n} is neither used nor in retiredNos`);
+for (const q of Q) for (const t of [q.q, q.explain, ...(q.options || [])]) for (const m of String(t).matchAll(/#(\d+)/g)) if (!nos.has(+m[1]) || +m[1] === q.no) errors.push(`${q.id}: text points to #${m[1]}, which is not another question`);
 // Each current DMV Vietnamese sample test (DMV1-DMV4, 10 questions each on dmv.ca.gov) must be fully in the bank.
 for (const s of ['DMV1', 'DMV2', 'DMV3', 'DMV4']) {
   const n = Q.filter(q => (q.sources || []).includes(s)).length;
