@@ -411,6 +411,21 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 .footset{display:flex;justify-content:center;align-items:center;gap:6px;margin:12px 0 0;font-size:.8rem;color:var(--mute)}
 .linkbtn{background:none;border:0;padding:0;min-height:40px;display:inline-flex;align-items:center;gap:6px;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer}
 .linkbtn .ico{width:15px;height:15px}
+
+/* test page top stays put (Pine, Dec 20) */
+body.testing header{position:sticky;top:0;z-index:6;background:var(--bg)}
+.qhead{position:sticky;top:var(--hh,64px);z-index:5;background:var(--bg);margin:0 -14px;padding:0 14px 2px;transition:box-shadow .2s}
+body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-bottom:1px solid var(--line)}
+[data-theme=dark] body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .6)}
+@media(prefers-reduced-motion:reduce){.qhead{transition:none}}
+#v-quiz .dots{margin-bottom:14px}
+#v-quiz .qhead + .sign{margin-top:14px}
+/* less space under the footer line */
+#v-home{min-height:calc(100dvh - 128px)}
+.footset{margin:8px 0 0}
+/* mockup: 3 topic columns */
+#o-topics.three{grid-template-columns:repeat(3,1fr)}
+#o-topics.three button{font-size:.8rem;padding:6px 8px}
 </style>
 </head>
 <body>
@@ -460,9 +475,9 @@ button.resume:not(.hide){animation:nudge 1.8s ease-out 2}
 </section>
 
 <section id="v-quiz" class="hide">
-<div class="qtop"><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>Dừng</button></div>
+<div class="qhead" id="qhead"><div class="qtop"><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>Dừng</button></div>
 <dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">Dừng bài thi?</h3><p id="quit-p"></p><div class="row"><button class="btn" id="quit-no">Làm tiếp</button><button class="btn primary" id="quit-yes">Dừng và chấm điểm</button></div></dialog>
-<div class="dots" id="qdots" aria-hidden="true"></div>
+<div class="dots" id="qdots" aria-hidden="true"></div></div>
 <div class="sign"><div><p class="qtext" id="qtext"></p></div><button class="qinfo" id="q-info" aria-label="Xem chủ đề và nguồn của câu này" aria-expanded="false"><svg class="ico"><use href="#i-tag"/></svg></button></div>
 <div class="chips qchips hide" id="qchips"></div>
 <div id="qart"></div>
@@ -688,7 +703,7 @@ const show = (v, fromHash) => {
   if (v === 'result' && !(quiz && quiz.done)) v = 'home';
   cur = v;
   views.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
-  document.body.classList.toggle('testing', v === 'quiz'); $('tname').textContent = v === 'quiz' && quiz ? quiz.label : '';
+  document.body.classList.toggle('testing', v === 'quiz'); if (v === 'quiz') requestAnimationFrame(() => { syncHead(); syncScroll(); }); $('tname').textContent = v === 'quiz' && quiz ? quiz.label : '';
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'quiz') renderQ(); if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'nums') renderNums(); if (v === 'home') renderHome();
   const want = v === 'home' ? '' : '#' + v;
@@ -833,6 +848,11 @@ $('o-nums').addEventListener('input', () => syncRandTitle());
 $('go-rand').onclick = guard(goRand); $('go-numsP').onclick = guard(goNums); $('go-nums').onclick = guard(goNums);
 $('go-weak').onclick = guard(openWeak); $('go-custom').onclick = guard(openCustom);
 $('go-resume').onclick = () => show('quiz');
+// Test page: the header and the top block (down to the dots) stay put; a soft edge shows once the page scrolls under them.
+const hdr = document.querySelector('header');
+const syncHead = () => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px');
+const syncScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 4);
+addEventListener('resize', syncHead); addEventListener('scroll', syncScroll, { passive: true });
 $('q-info').onclick = () => { const open = $('qchips').classList.toggle('hide') === false; $('q-info').setAttribute('aria-expanded', String(open)); };
 const AGAIN = { rand: goRand, custom: goCustom, weak: () => goWeakN(weakN), nums: goNums, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
 // Thi thử opens a short check first: pick the age group (remembered), then start. Nothing starts by accident.
