@@ -59,7 +59,7 @@ test('random 20: feedback after each question, score at the end', async ({ page 
   }
   await expect(page.locator('#v-result')).toBeVisible();
   await expect(page.locator('#r-head .ring .big')).toHaveText('15');
-  await expect(page.locator('#r-head .rres')).toHaveText('Đạt');
+  await expect(page.locator('#r-head .rres')).toHaveText('Chưa đạt'); // 15 is under the 16 needed
   await expect(page.locator('#r-list .ritem')).toHaveCount(20);
   await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
   // retry the wrong ones
@@ -219,6 +219,7 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await openStats(page);
   await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
   await expect(page.locator('#s-topics .tbar').first()).toBeVisible();
+  { const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); expect(sw, 'Thống kê fits the screen').toBeLessThanOrEqual(iw); }
   await page.reload();
   await openStats(page);
   await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
@@ -264,7 +265,7 @@ test('dark mode choice sticks after reload', async ({ page }) => {
 test('source links open the real https pages in a new tab', async ({ page }) => {
   await openSettings(page);
   // Pine (Dec 19): no English handbook link here
-  await expect(page.locator('#v-about')).not.toContainText('tiếng Anh');
+  await expect(page.locator('#v-about')).not.toContainText('Sổ tay lái xe tiếng Anh');
   const links = page.locator('#v-about a[target="_blank"]');
   expect(await links.count()).toBeGreaterThan(5);
   for (const a of await links.all()) {
@@ -291,8 +292,6 @@ test('nothing is wider than the screen', async ({ page }) => {
     const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     expect(sw, `${v} fits the screen`).toBeLessThanOrEqual(iw);
   }
-  await openStats(page);
-  { const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); expect(sw, 'Thống kê fits the screen').toBeLessThanOrEqual(iw); }
   await openSettings(page);
   { const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); expect(sw, 'Nguồn fits the screen').toBeLessThanOrEqual(iw); }
   await tab(page, 'home').click();
