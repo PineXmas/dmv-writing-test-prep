@@ -181,6 +181,7 @@ test('"‹ Luyện thi" on the test page keeps the test and says so; on the resu
   await expect(page.locator('#toast-t')).toHaveText('Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.');
   await expect(page.locator('#toast')).toBeHidden({ timeout: 8000 });
   await tab(page, 'home').click();
+  await page.locator('#go-resume').click();
   await finish(page, 0);
   await expect(page.locator('#h-back')).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'))).not.toBeNull();
