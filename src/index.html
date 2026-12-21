@@ -456,7 +456,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 .tsep:has(.tgt){padding-bottom:0;margin-bottom:6px}
 /* Test and result pages: a small "‹ Luyện thi" on its own line above the title. */
 .hback{display:none;flex-basis:100%;min-height:36px;font-size:.92rem;color:var(--sign);text-decoration:none;font-weight:600}
-body.testing .hback,body.onresult .hback{display:inline-flex}body.onresult header .brand{display:none}
+body.testing .hback,body.onresult .hback{display:inline-flex}body.onresult header .brand{display:none}body.onresult .hback{flex-basis:auto}
 /* Toast: noticeable, closes itself after 5 seconds, never blocks the page. */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:min(92vw,480px);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f2321;color:#fff;font-size:.92rem;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .toast{pointer-events:none}.toast[hidden]{display:none}.toast button{pointer-events:auto;background:none;border:0;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.toast button .ico{width:18px;height:18px}
@@ -750,6 +750,7 @@ const show = (v, fromHash) => {
   // Leaving an unfinished test: a short note says it was kept (Pine, Dec 21).
   if (was === 'quiz' && v !== 'quiz' && quiz && !quiz.done) toast(v === 'home' ? 'Bài thi đã được lưu. Bấm "Làm tiếp bài dang dở" để làm tiếp.' : 'Bài thi đã được lưu. Vào Luyện thi để làm tiếp.');
   document.body.classList.toggle('onresult', v === 'result');
+  if (v === 'quiz' || v === 'result') { clearTimeout(toastT); $('toast').hidden = true; } // the test is back on screen, or finished
   views.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
   document.body.classList.toggle('testing', v === 'quiz'); if (v === 'quiz') requestAnimationFrame(() => { syncHead(); syncScroll(); }); $('tname').textContent = v === 'quiz' && quiz ? quiz.label : '';
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
