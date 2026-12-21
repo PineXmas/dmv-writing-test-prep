@@ -67,6 +67,8 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 
 - **Dec 21 later (Pine), branch only:** test page top in 3 rows ("‹ Luyện thi" + sun/moon; test name + Dừng spanning two rows; Câu x/y). Test names from a fixed short list: 20 câu ngẫu nhiên, 20 câu số cần nhớ, Thi thử, Làm câu sai, Đề tự chọn (with an (i) that shows its settings), Ôn X câu yếu (Pine OK'd). Làm tiếp keeps the saved test's name. Note text is always "Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp." Result page lights no tab. Câu hỏi: filter groups are a title over a control; Chủ đề shows the chosen names and opens to at most 3 rows that scroll; Sắp xếp theo is a dropdown; Mở/Thu gọn tất cả are icon buttons; the "Đang lọc" bar sits under the white block, above the count row. "Làm tiếp bài dang dở" glows slowly (off when the phone asks for less motion).
 
+- **Dec 21 (Pine), B10/B02/B04:** Đề tự chọn (i) is a small popup that closes on a tap elsewhere; Chủ đề shows the chosen topics as chips ("đã chọn N", scroll after 3 rows, "Chọn" to change); one count bar: plain with no filter, green with "Đang lọc: x/206 câu" and "Hiện toàn bộ câu hỏi" while filtering, open/close-all icons in its first row; a sort alone keeps the plain bar.
+
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
 - 1.19.0: Thi thử drops "(từ 18 tuổi)" as a test name, since the result shows the pass mark
