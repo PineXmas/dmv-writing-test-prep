@@ -164,9 +164,7 @@ test('phone back button moves between tabs instead of leaving the page', async (
 
 test('question bank: self-check hides answers, learn mode shows them', async ({ page }) => {
   await tab(page, 'bank').click();
-  await page.locator('#v-group').click(); // these checks are about the grouped view
   await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
-  await page.locator('#b-list .tgt').first().click();
   const first = page.locator('#b-list details').first();
   await first.locator('summary').click();
   await expect(first.locator('.opt')).toHaveCount(3);
@@ -343,10 +341,9 @@ test.describe('served over http like GitHub Pages', () => {
 /* ---- UI/UX standards (docs/UI-UX.md) turned into checks ---- */
 test('bank groups by topic, shows a fixed number per question, and the dot legend without opening filters', async ({ page }) => {
   await tab(page, 'bank').click();
-  await page.locator('#v-group').click(); // these checks are about the grouped view
   const topics = [...new Set(BANK.questions.map(q => q.topic))];
-  await expect(page.locator('#b-list h3.tgh')).toHaveCount(topics.length);
-  await expect(page.locator('#b-list h3.tgh').first()).toContainText(topics[0]);
+  await expect(page.locator('#b-list h3.tsep')).toHaveCount(topics.length);
+  await expect(page.locator('#b-list h3.tsep').first()).toContainText(topics[0]);
   await expect(page.locator('#b-legend')).toBeVisible();
   await expect(page.locator('#b-legend')).toContainText('Chưa làm');
   await expect(page.locator('#b-legend')).toContainText('Hay sai');
@@ -399,8 +396,6 @@ test('long question text stays readable on every list (no word-per-line squeeze)
   await page.locator('#v-stats details summary').click();
   await check('#s-body .srow .qt');
   await tab(page, 'bank').click();
-  await page.locator('#v-group').click(); // these checks are about the grouped view
-  await page.locator('#b-list .tgt').first().click();
   await check('#b-list .ritem > summary > div');
 });
 
@@ -444,8 +439,6 @@ test('text in drawn pictures stays inside the picture', async ({ page }) => {
 test('opened questions in the bank read as separate cards', async ({ page }) => {
   await page.goto(PAGE);
   await tab(page, 'bank').click();
-  await page.locator('#v-group').click(); // these checks are about the grouped view
-  await page.locator('#b-list .tgt').first().click();
   const items = page.locator('#b-list details.ritem');
   await items.nth(0).locator('summary').click();
   await items.nth(1).locator('summary').click();
@@ -487,8 +480,6 @@ test('divided-highway school bus picture shows a named median and two lanes each
 // Pine (Dec 16): the question must read differently from its choices, and topics must look like headed groups.
 test('bank: question text stands apart from the choices, and each topic is a headed group', async ({ page }) => {
   await tab(page, 'bank').click();
-  await page.locator('#v-group').click(); // these checks are about the grouped view
-  await page.locator('#b-list .tgt').first().click();
   const first = page.locator('#b-list details.ritem').first();
   await first.locator('summary').click();
   await expect(first.locator('.optcap')).toHaveText('Chọn một đáp án');
@@ -499,41 +490,38 @@ test('bank: question text stands apart from the choices, and each topic is a hea
   expect(look.qw).toBeGreaterThanOrEqual(600);
   expect(look.qw).toBeGreaterThan(look.ow);
   const topics = [...new Set(BANK.questions.map(q => q.topic))];
-  await expect(page.locator('#b-list > section.tgrp')).toHaveCount(topics.length);
-  const g = await page.locator('#b-list > section.tgrp').first().evaluate(s => {
-    const cs = getComputedStyle(s), h = getComputedStyle(s.querySelector('h3.tgh')), body = getComputedStyle(document.body);
-    return { edge: parseFloat(cs.borderRightWidth) + parseFloat(cs.borderBottomWidth), hSize: parseFloat(h.fontSize), bodySize: parseFloat(body.fontSize), items: s.querySelectorAll(':scope > details.ritem').length };
+  await expect(page.locator('#b-list > section.tblk')).toHaveCount(topics.length);
+  const g = await page.locator('#b-list > section.tblk').first().evaluate(s => {
+    const h = getComputedStyle(s.querySelector('h3.tsep')), body = getComputedStyle(document.body);
+    return { hSize: parseFloat(h.fontSize), bodySize: parseFloat(body.fontSize), items: s.querySelectorAll(':scope > details.ritem').length };
   });
-  expect(g.edge).toBeGreaterThanOrEqual(2); // a bordered section (1.9.0 look: thin border all round)
   expect(g.hSize).toBeGreaterThan(g.bodySize);
   expect(g.items).toBe(BANK.questions.filter(q => q.topic === topics[0]).length);
 });
 
-// Pine (Dec 16): topics in Câu hỏi open and close. Closed at first, one tap on the heading, state kept, search opens matches.
-test('bank topics start closed, open with one tap on the heading, and start closed again next visit', async ({ page }) => {
+// Pine (Dec 21): one list grouped by topic; every topic opens and closes with one tap, plus Mở tất cả / Thu gọn tất cả.
+test('bank topics start open, close and open with one tap, and Thu gọn tất cả / Mở tất cả work', async ({ page }) => {
   await tab(page, 'bank').click();
-  await page.locator('#v-group').click(); // these checks are about the grouped view
   const topics = [...new Set(BANK.questions.map(q => q.topic))];
   const heads = page.locator('#b-list .tgt');
   await expect(heads).toHaveCount(topics.length);
-  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
-  const h1 = heads.nth(1);
-  await expect(h1).toHaveAttribute('aria-expanded', 'false');
-  await expect(h1).toContainText(`${BANK.questions.filter(q => q.topic === topics[1]).length} câu`);
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(N);
+  const h1 = heads.nth(1), n1 = BANK.questions.filter(q => q.topic === topics[1]).length;
+  await expect(h1).toHaveAttribute('aria-expanded', 'true');
+  await expect(h1).toContainText(`${n1} câu`);
   expect((await h1.boundingBox()).height).toBeGreaterThanOrEqual(44); // easy tap target on a phone
   await h1.click();
-  await expect(h1).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(BANK.questions.filter(q => q.topic === topics[1]).length);
-  await page.reload(); await tab(page, 'bank').click();
-  await expect(page.locator('#v-group')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#b-list .tgt').nth(1)).toHaveAttribute('aria-expanded', 'false');
+  await expect(h1).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(N - n1);
+  await page.locator('#b-closeall').click();
   await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
-  // a search opens the topics that have matches, without changing what is saved
+  // a search opens the topics that have matches
   await page.locator('#b-q').fill('bùng binh');
   const n = BANK.questions.filter(q => (q.q + ' ' + q.options.join(' ')).toLowerCase().includes('bùng binh')).length;
   await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(n);
   await page.locator('#b-q').fill('');
-  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
+  await page.locator('#b-openall').click();
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(N);
 });
 
 // Pine (Dec 16): basic on-page SEO so search engines and link previews describe the page well.
@@ -581,14 +569,15 @@ test('"Hiện toàn bộ câu hỏi" shows only while the list is narrowed, and 
   await expect(reset).toHaveText('Hiện toàn bộ câu hỏi');
   await page.locator('#b-ftoggle').click();
   await page.locator('[data-f="img"]').click();
-  await page.locator('#b-sort').selectOption('hard');
+  await page.locator('[data-s="freq"]').click();
   await reset.click();
   await expect(reset).toBeHidden();
   await expect(page.locator('#b-q')).toHaveValue('');
-  await expect(page.locator('#b-sort')).toHaveValue('id');
+  await expect(page.locator('[data-s="id"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-f="img"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
-  await page.locator('#b-topic').selectOption({ index: 1 });
+  await page.locator('#b-tdet summary').click();
+  await page.locator('#b-topics button').nth(1).click();
   await expect(reset).toBeVisible();
   expect(await reset.evaluate(e => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
 });
@@ -622,29 +611,44 @@ test('in a test the green box holds only the question; its tags show under it on
   await expect(page.locator('#qchips')).toBeHidden();
 });
 
-test('Câu hỏi "Danh sách" is the default view and shows every question with plain topic dividers, and is remembered', async ({ page }) => {
+test('Câu hỏi: one list; Số câu keeps topic groups, other sorts drop them; filter groups have titles', async ({ page }) => {
   await tab(page, 'bank').click();
-  // Danh sách is the default view (Pine's call), and each view button has an icon and a visible label.
-  await expect(page.locator('#v-flat')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#v-group')).toHaveAttribute('aria-pressed', 'false');
-  // the default sort has its own name, never the same as a view (Pine, Dec 19)
-  await expect(page.locator('#b-sort option[value="id"]')).toHaveText('Theo số câu');
-  for (const [id, label] of [['v-flat', 'Danh sách'], ['v-group', 'Theo chủ đề']]) {
-    await expect(page.locator(`#${id} svg`)).toHaveCount(1);
-    await expect(page.locator(`#${id}`)).toHaveText(label);
-  }
+  await expect(page.locator('#v-flat, #v-group')).toHaveCount(0); // the view switch is gone (Pine, Dec 21)
   const nT = new Set(BANK.questions.map(q => q.topic)).size;
   await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
-  await expect(page.locator('#b-list .tgrp')).toHaveCount(0);
-  await expect(page.locator('#b-list .tgt')).toHaveCount(0);
   await expect(page.locator('#b-list details.ritem')).toHaveCount(BANK.questions.length);
-  await expect(page.locator('#b-list details.ritem').last()).toBeVisible();
-  await page.reload(); await tab(page, 'bank').click();
-  await expect(page.locator('#v-flat')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
-  await page.locator('#v-group').click();
+  await expect(page.locator('#b-fold')).toBeVisible();
+  await page.locator('#b-ftoggle').click();
+  for (const t of ['Chủ đề', 'Sắp xếp theo', 'Loại câu hỏi']) await expect(page.locator('#b-filters .olab', { hasText: t })).toBeVisible();
+  await expect(page.locator('#b-topics')).toBeHidden(); // Chủ đề starts folded
+  await page.locator('[data-s="freq"]').click();
   await expect(page.locator('#b-list .tsep')).toHaveCount(0);
-  await expect(page.locator('#b-list .tgrp')).toHaveCount(nT);
+  await expect(page.locator('#b-fold')).toBeHidden();
+  await expect(page.locator('#b-list details.ritem')).toHaveCount(BANK.questions.length);
+  await page.locator('[data-s="id"]').click();
+  await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
+  // Ghi chú: one titled legend; questions with pictures show only the icon
+  await expect(page.locator('#b-legend .glab')).toHaveText('Ghi chú');
+  await expect(page.locator('#b-list .qmeta').first()).toHaveText('');
+});
+
+test('Câu hỏi: Sai nhiều nhất and Hay sai are greyed with a fitting hint until there is a wrong answer', async ({ page }) => {
+  await tab(page, 'bank').click();
+  await page.locator('#b-ftoggle').click();
+  await expect(page.locator('[data-s="hard"]')).toBeDisabled();
+  await expect(page.locator('[data-f="weak"]')).toBeDisabled();
+  await expect(page.locator('#b-nohist')).toBeVisible();
+  await page.evaluate(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 1, w: 0, l: 1, k: 1, t: 1 } })), BANK.questions[0].id);
+  await page.reload(); await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click();
+  // history but never wrong: still greyed, with its own hint
+  await expect(page.locator('[data-s="hard"]')).toBeDisabled();
+  await expect(page.locator('#b-nohist')).toContainText('Bạn chưa sai câu nào');
+  await page.evaluate(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 1, w: 1, l: 0, k: 0, t: 1 } })), BANK.questions[0].id);
+  await page.reload(); await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click();
+  await expect(page.locator('[data-s="hard"]')).toBeEnabled();
+  await expect(page.locator('#b-nohist')).toBeHidden();
+  await page.locator('[data-f="weak"]').click();
+  await expect(page.locator('#b-count')).toHaveText('1 câu');
 });
 
 test('Tự tạo đề: default is 20 random from all topics; topics, count and answer timing work together', async ({ page }) => {

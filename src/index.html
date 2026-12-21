@@ -438,6 +438,30 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 nav.tabs button{font-size:1rem;min-height:48px;padding:0 16px;border-radius:0;background:none}
 nav.tabs button[aria-current=page]{background:none}
 nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:10px;height:3px;border-radius:3px 3px 0 0}}
+/* Câu hỏi (Dec 21 redesign): titled filter groups, one list grouped by topic, a clear "filtered" bar. */
+.gnote{display:grid;gap:6px;margin-top:12px;font-size:.8rem}.gnote .glab{color:var(--ink);font-size:.82rem}.gnote .grow1{display:flex;gap:12px;flex-wrap:wrap}.gnote svg{width:15px;height:15px;flex:none}
+#b-filters{margin-top:12px;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:12px}#b-filters.hide{display:none}
+.fgrp .olab{margin:0 0 6px}
+#b-tdet summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}#b-tdet summary::-webkit-details-marker{display:none}
+#b-tdet summary .olab{margin:0}#b-tdet summary .chev{width:16px;height:16px;margin-left:auto;color:var(--mute)}#b-tdet[open] summary .chev{transform:rotate(90deg)}
+#b-topics{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px;margin-top:6px}
+#b-topics button{width:100%;text-align:left;border-radius:10px;min-height:48px;padding:6px 8px;line-height:1.2;font-size:.88rem}#b-topics button:first-child{font-weight:700}
+.wrapseg{flex-wrap:wrap}.wrapseg button:disabled,.fchips button:disabled{opacity:.45;cursor:not-allowed}
+.bfold{display:flex;gap:14px}.bfold.hide{display:none}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:8px 8px 8px 14px;border-radius:12px;background:color-mix(in srgb,var(--sign) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--sign) 35%,transparent);font-size:.9rem;font-weight:600;color:var(--sign)}.fbar.hide{display:none}
+.fbar .btn{min-height:40px;padding:0 12px;font-size:.88rem;background:var(--surface);border-color:var(--sign);color:var(--sign)}
+.tblk.shut > details.ritem{display:none}
+.tsep .tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;min-height:44px}.tsep .tgt .tname{flex:1}.tsep .tgt > span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
+.tsep .tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}
+.tsep:has(.tgt){padding-bottom:0;margin-bottom:6px}
+/* Test and result pages: a small "‹ Luyện thi" on its own line above the title. */
+.hback{display:none;flex-basis:100%;min-height:36px;font-size:.92rem;color:var(--sign);text-decoration:none;font-weight:600}
+body.testing .hback,body.onresult .hback{display:inline-flex}body.onresult header .brand{display:none}
+/* Toast: noticeable, closes itself after 5 seconds, never blocks the page. */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:min(92vw,480px);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f2321;color:#fff;font-size:.92rem;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}.toast button{background:none;border:0;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.toast button .ico{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.toast:not([hidden]){animation:toastin .2s ease-out}}@keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}}
+@media(min-width:760px){.toast{bottom:24px}}
 </style>
 </head>
 <body>
@@ -465,7 +489,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 </svg>
-<header><div class="wrap"><div class="brand"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div><b class="tname" id="tname"></b><button class="btn quiet hico" id="go-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Sáng / tối"><svg class="ico"><use href="#i-moon"/></svg></button></div></header>
+<header><div class="wrap"><div class="brand"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div><button type="button" class="linkbtn hback" id="h-back">‹ Luyện thi</button><b class="tname" id="tname"></b><button class="btn quiet hico" id="go-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Sáng / tối"><svg class="ico"><use href="#i-moon"/></svg></button></div></header>
 <nav class="tabs" aria-label="Mục chính"><div class="wrap">
 <button data-v="home" aria-current="page"><svg class="ico"><use href="#i-play"/></svg>Luyện thi</button>
 <button data-v="bank"><svg class="ico"><use href="#i-book"/></svg>Câu hỏi</button>
@@ -511,18 +535,16 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 <button class="btn" id="b-ftoggle" aria-expanded="false"><svg class="ico"><use href="#i-filter"/></svg>Lọc<span id="b-fn"></span></button>
 </div>
 <div class="seg grow" role="group" aria-label="Chế độ" style="margin-top:10px"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Xem đáp án</button></div>
-<button class="btn hide" id="b-reset" type="button" style="margin-top:10px">Hiện toàn bộ câu hỏi</button>
-<div class="legend blegend" id="b-legend" aria-label="Ý nghĩa chấm màu"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div>
+<div class="legend gnote" id="b-legend"><b class="glab">Ghi chú</b><div class="grow1"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div><span><svg class="ico"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe.</span></div>
 <div id="b-filters" class="hide">
-<div class="row" style="margin-top:10px">
-<select id="b-topic" aria-label="Chủ đề"><option value="">Mọi chủ đề</option></select>
-<select id="b-sort" aria-label="Sắp xếp"><option value="id">Theo số câu</option><option value="hard">Sai nhiều nhất</option><option value="unseen">Chưa làm trước</option><option value="freq">Thường gặp trước</option></select>
-</div>
-<div class="fchips" style="margin-top:10px"><button data-f="img" aria-pressed="false">Có hình</button><button data-f="hot" aria-pressed="false">Thường gặp</button><button data-f="weak" aria-pressed="false">Bạn hay sai</button><button data-f="dmv" aria-pressed="false">Đề mẫu DMV</button><button data-f="scene" aria-pressed="false">Hình tình huống tự vẽ</button></div>
-<div class="legend" style="margin-top:10px"><span><svg class="ico" style="width:15px;height:15px"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico" style="width:15px;height:15px"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe</span></div>
+<details class="fgrp" id="b-tdet"><summary><span class="olab">Chủ đề</span><span class="mute small" id="b-tsum">Tất cả</span><svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="tchips" id="b-topics" role="group" aria-label="Chủ đề"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div></details>
+<div class="fgrp"><p class="olab" id="b-slab">Sắp xếp theo</p><div class="seg sm wrapseg" id="b-sortseg" role="group" aria-labelledby="b-slab"><button type="button" data-s="id" aria-pressed="true">Số câu</button><button type="button" data-s="hard" aria-pressed="false">Sai nhiều nhất</button><button type="button" data-s="unseen" aria-pressed="false">Chưa làm trước</button><button type="button" data-s="freq" aria-pressed="false">Thường gặp trước</button></div></div>
+<div class="fgrp"><p class="olab" id="b-klab">Loại câu hỏi</p><div class="fchips" role="group" aria-labelledby="b-klab"><button data-f="img" aria-pressed="false">Có hình</button><button data-f="hot" aria-pressed="false">Thường gặp</button><button data-f="weak" aria-pressed="false">Hay sai</button><button data-f="dmv" aria-pressed="false">Đề mẫu DMV</button><button data-f="scene" aria-pressed="false">Hình tình huống tự vẽ</button></div></div>
+<p class="mute small hide" id="b-nohist"></p>
 </div>
 </div>
-<div class="row bview"><span class="mute small" id="b-count"></span><div class="seg sm" role="group" aria-label="Cách xem"><button id="v-flat" aria-pressed="true"><svg class="ico"><use href="#i-list"/></svg>Danh sách</button><button id="v-group" aria-pressed="false"><svg class="ico"><use href="#i-group"/></svg>Theo chủ đề</button></div></div>
+<div class="row bview"><span class="mute small" id="b-count"></span><div class="bfold" id="b-fold"><button type="button" class="linkbtn" id="b-openall">Mở tất cả</button><button type="button" class="linkbtn" id="b-closeall">Thu gọn tất cả</button></div></div>
+<div class="fbar hide" id="b-fbar"><span id="b-fbar-t"></span><button type="button" class="btn" id="b-reset">Hiện toàn bộ câu hỏi</button></div>
 <div class="rlist" id="b-list"></div>
 </section>
 
@@ -575,6 +597,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 <div class="row"><button class="btn" id="custom-no">Hủy</button><button class="btn primary" id="custom-yes">Bắt đầu</button></div></dialog>
 <dialog class="ask" id="exam-ask" aria-labelledby="exam-h"><h3 id="exam-h">Thi thử</h3><p>Đề thi khác nhau theo độ tuổi của bạn.</p><div class="seg sm grow" id="age-seg" role="group" aria-label="Độ tuổi"><button type="button" data-age="adult" aria-pressed="true">Từ 18 tuổi trở lên</button><button type="button" data-age="minor" aria-pressed="false">Dưới 18 tuổi</button></div><p class="small mute" id="exam-fmt"></p><div class="row"><button class="btn" id="exam-no">Hủy</button><button class="btn primary" id="exam-yes">Bắt đầu thi</button></div></dialog>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-t"></span><button type="button" id="toast-x" aria-label="Đóng thông báo"><svg class="ico"><use href="#i-x"/></svg></button></div>
 
 <script type="application/json" id="bank">/*BANK*/</script>
 <script>
@@ -702,7 +725,7 @@ $('a-hb').textContent = `Sổ tay hướng dẫn lái xe California bản tiến
 $('hb-link').href = M.handbook.url;
 $('a-fmt').textContent = `DMV ghi điểm đạt là 80%. Từ 18 tuổi: ${F.adult.questions} câu, cần đúng ${F.adult.passCorrect}. Dưới 18 tuổi: ${F.minor.questions} câu, cần đúng ${F.minor.passCorrect}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.`;
 const topics = [...new Set([...Q].sort((a, b) => a.no - b.no).map(q => q.topic))]; // handbook order, same as the numbers
-for (const t of topics) { const o = el('option', null, t); o.value = t; $('b-topic').append(o); const c = el('button', null, t); c.type = 'button'; c.dataset.t = t; c.setAttribute('aria-pressed', 'false'); $('o-topics').append(c); }
+for (const t of topics) { const bc = el('button', null, t); bc.type = 'button'; bc.dataset.t = t; bc.setAttribute('aria-pressed', 'false'); $('b-topics').append(bc); const c = el('button', null, t); c.type = 'button'; c.dataset.t = t; c.setAttribute('aria-pressed', 'false'); $('o-topics').append(c); }
 $('a-count').textContent = `${Q.length} câu, ${topics.length} chủ đề. ${Q.filter(q => q.hot).length} câu thường gặp (có trong đề mẫu DMV, hoặc ở 2 bộ đề người thi chia sẻ trở lên), ${Q.filter(q => q.official).length} câu có trong đề mẫu DMV, ${Q.filter(q => q.img).length} câu có hình.`;
 const srcLink = (k, full) => { const name = full ? (SRC[k] || k) : k; if (URL_[k]) { const a = el('a', null, name); a.href = URL_[k]; a.target = '_blank'; a.rel = 'noopener'; return a; } return el('span', null, name); };
 for (const k of Object.keys(SRC)) { const p = el('p', 'small'); const n = Q.filter(q => q.sources.includes(k)).length; p.append(srcLink(k, true), el('span', 'mute', `  ${n} câu` + (URL_[k] ? '' : ' (không có đường dẫn cố định)'))); $('a-src').append(p); }
@@ -715,10 +738,18 @@ $('a-method').textContent = 'Câu hỏi lấy từ đề mẫu DMV và các bộ
 const views = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about'];
 const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'home', nums: 'nums', about: '' }; tabOf.quiz = ''; // the test page and Cài đặt & Thông tin are pages of their own: no tab marked
 let cur = 'home';
+let toastT = 0;
+const toast = txt => { const t = $('toast'); $('toast-t').textContent = txt; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 5000); };
+$('toast-x').onclick = () => { clearTimeout(toastT); $('toast').hidden = true; };
+// "‹ Luyện thi" on the test page keeps the test; on the result page it ends the session (the saved settings are cleared).
+$('h-back').onclick = () => { if (cur === 'result') { setup = null; try { localStorage.removeItem(SKEY); } catch (e) {} } show('home'); };
 const show = (v, fromHash) => {
   if (v === 'quiz' && !(quiz && !quiz.done)) v = 'home';
   if (v === 'result' && !(quiz && quiz.done)) v = 'home';
-  cur = v;
+  const was = cur; cur = v;
+  // Leaving an unfinished test: a short note says it was kept (Pine, Dec 21).
+  if (was === 'quiz' && v !== 'quiz' && quiz && !quiz.done) toast(v === 'home' ? 'Bài thi đã được lưu. Bấm "Làm tiếp bài dang dở" để làm tiếp.' : 'Bài thi đã được lưu. Vào Luyện thi để làm tiếp.');
+  document.body.classList.toggle('onresult', v === 'result');
   views.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
   document.body.classList.toggle('testing', v === 'quiz'); if (v === 'quiz') requestAnimationFrame(() => { syncHead(); syncScroll(); }); $('tname').textContent = v === 'quiz' && quiz ? quiz.label : '';
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -945,10 +976,7 @@ const renderHome = () => {
 };
 
 /* ---------- question bank ---------- */
-const BVIEW = 'vndmv.bankView.v1'; let flat = true; try { flat = JSON.parse(localStorage.getItem(BVIEW) || '"flat"') !== 'group'; } catch (e) {}
-const setView = f => { flat = f; openTopics = new Set(); $('v-group').setAttribute('aria-pressed', String(!f)); $('v-flat').setAttribute('aria-pressed', String(f)); try { localStorage.setItem(BVIEW, JSON.stringify(f ? 'flat' : 'group')); } catch (e) {} renderBank(); };
-$('v-group').setAttribute('aria-pressed', String(!flat)); $('v-flat').setAttribute('aria-pressed', String(flat));
-$('v-group').onclick = () => setView(false); $('v-flat').onclick = () => setView(true);
+try { localStorage.removeItem('vndmv.bankView.v1'); } catch (e) {} // the Theo chủ đề view was dropped (Pine, Dec 21)
 let learn = false; const filt = { img: false, hot: false, weak: false, dmv: false, scene: false };
 $('b-ftoggle').onclick = () => { const h = $('b-filters').classList.toggle('hide'); $('b-ftoggle').setAttribute('aria-expanded', String(!h)); };
 $('m-test').onclick = () => { learn = false; $('m-test').setAttribute('aria-pressed', 'true'); $('m-learn').setAttribute('aria-pressed', 'false'); renderBank(); };
@@ -963,44 +991,63 @@ const bankBody = (q, body) => {
   if (learn) { markOpts(box, -1, q); const v = el('div', 'verdict'); v.append(el('p', null, q.explain), more(q)); body.append(v); }
   const x = st(q.id); if (x.s) body.append(el('p', 'mute small', `Bạn đã làm ${x.s} lần, sai ${x.w} lần.`));
 };
-const BOPEN = 'vndmv.bank.open.v1';
-// Theo chủ đề: every topic starts closed (Pine); what you open stays open only while you are on the page.
-let openTopics = new Set(); try { localStorage.removeItem(BOPEN); } catch (e) {}
+try { localStorage.removeItem('vndmv.bank.open.v1'); } catch (e) {}
+const btopics = new Set(); let bsort = 'id'; const shutTopics = new Set();
+const syncBankControls = () => {
+  $('b-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t ? btopics.has(x.dataset.t) : !btopics.size)));
+  $('b-tsum').textContent = btopics.size ? `Đã chọn ${btopics.size}` : 'Tất cả';
+  // "Sai nhiều nhất" and "Hay sai" need practice history: greyed, with one hint, only while there is none.
+  // Also greyed, with its own hint, when there is history but no wrong answer yet (Pine, Dec 21).
+  const sm = summary(), off = !sm.seen || !sm.w; $('b-nohist').classList.toggle('hide', !off);
+  $('b-nohist').textContent = !sm.seen ? '"Sai nhiều nhất" và "Hay sai" dùng được sau khi bạn làm bài.' : 'Bạn chưa sai câu nào, nên "Sai nhiều nhất" và "Hay sai" chưa dùng được.';
+  if (off) { if (bsort === 'hard') bsort = 'id'; filt.weak = false; }
+  $('b-sortseg').querySelector('[data-s="hard"]').disabled = off; document.querySelector('[data-f="weak"]').disabled = off;
+  $('b-sortseg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.s === bsort)));
+  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', String(filt[b.dataset.f])));
+};
 const renderBank = () => {
-  const term = $('b-q').value.trim().toLowerCase(), tp = $('b-topic').value, so = $('b-sort').value;
+  syncBankControls();
+  const term = $('b-q').value.trim().toLowerCase(), so = bsort;
   const idm = term.match(/^#?(\d{1,3})$/), byNum = idm ? +idm[1] : null;
-  let L = Q.filter(q => (!tp || q.topic === tp) && (!term || (byNum != null ? q.no === byNum : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))) && (!filt.img || q.img) && (!filt.hot || q.hot) && (!filt.weak || isWeak(q.id)) && (!filt.dmv || q.official) && (!filt.scene || q.imgKind === 'scene'));
-  const nf = Object.values(filt).filter(Boolean).length + ($('b-topic').value ? 1 : 0) + ($('b-sort').value !== 'id' ? 1 : 0); $('b-fn').textContent = nf ? ` (${nf})` : ''; $('b-reset').classList.toggle('hide', !(term || nf));
-  if (so === 'id') { const ti = new Map(topics.map((t, i) => [t, i])); L.sort((a, b) => ti.get(a.topic) - ti.get(b.topic) || a.no - b.no); }
+  let L = Q.filter(q => (!btopics.size || btopics.has(q.topic)) && (!term || (byNum != null ? q.no === byNum : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))) && (!filt.img || q.img) && (!filt.hot || q.hot) && (!filt.weak || isWeak(q.id)) && (!filt.dmv || q.official) && (!filt.scene || q.imgKind === 'scene'));
+  const nf = Object.values(filt).filter(Boolean).length + (btopics.size ? 1 : 0) + (so !== 'id' ? 1 : 0); $('b-fn').textContent = nf ? ` (${nf})` : '';
+  const narrowed = !!(term || nf);
+  $('b-fbar').classList.toggle('hide', !narrowed); $('b-fbar-t').textContent = `Đang lọc: ${L.length}/${Q.length} câu`;
+  L.sort((a, b) => a.no - b.no);
   if (so === 'hard') L.sort((a, b) => (rate(b.id) ?? -1) - (rate(a.id) ?? -1) || st(b.id).w - st(a.id).w);
   if (so === 'unseen') L.sort((a, b) => st(a.id).s - st(b.id).s);
   if (so === 'freq') L.sort((a, b) => b.hot - a.hot || b.official - a.official || b.sourceCount - a.sourceCount);
   $('b-count').textContent = L.length + ' câu';
+  // Theo số câu keeps the topic groups (each opens and closes); every other sort is one plain list (Pine, Dec 21).
+  const grouped = so === 'id' && L.length > 1; $('b-fold').classList.toggle('hide', !grouped);
   const list = $('b-list'); list.replaceChildren();
-  if (!L.length) { list.append(el('p', 'mute', 'Không có câu nào khớp. Bỏ bớt bộ lọc để xem thêm.')); return; }
-  const grouped = so === 'id' && L.length > 1, narrowed = !!(term || tp || nf); let lastT = null, grp = list;
+  if (!L.length) { list.append(el('p', 'mute', filt.weak && !term && nf === 1 ? 'Chưa có câu nào bạn hay sai. Tốt lắm!' : 'Không có câu nào khớp. Bỏ bớt bộ lọc để xem thêm.')); return; }
+  let lastT = null, grp = list;
   for (const q of L) {
-    // "Danh sách": every question in one list, each topic marked by a plain divider (nothing to open).
-    if (grouped && flat && q.topic !== lastT) { lastT = q.topic; const n = L.filter(x => x.topic === q.topic).length, hd = el('h3', 'tsep'); hd.append(el('span', null, q.topic), el('span', 'mute', `${n} câu`)); list.append(hd); }
-    else if (grouped && !flat && q.topic !== lastT) {
-      lastT = q.topic; const topic = q.topic, all = L.filter(x => x.topic === topic), done = all.filter(x => st(x.id).s).length;
-      // Topics open and close with one tap; a search or filter opens every topic that has a match (not saved).
-      const open = narrowed || openTopics.has(topic), hd = el('h3', 'tgh'), b = el('button', 'tgt');
-      b.type = 'button'; b.setAttribute('aria-expanded', String(open)); b.append(icon('chev', 'chev'), el('span', 'tname', topic), el('span', null, `${all.length} câu` + (done ? ` · đã làm ${done}` : '')));
-      hd.append(b); grp = el('section', 'tgrp' + (open ? '' : ' shut')); grp.dataset.topic = topic; grp.append(hd); list.append(grp);
-      const g = grp; b.onclick = () => { const now = g.classList.toggle('shut'); b.setAttribute('aria-expanded', String(!now)); if (!narrowed) { if (now) openTopics.delete(topic); else openTopics.add(topic); } };
+    if (grouped && q.topic !== lastT) {
+      lastT = q.topic; const topic = q.topic, n = L.filter(x => x.topic === topic).length, open = narrowed || !shutTopics.has(topic);
+      const hd = el('h3', 'tsep'), b = el('button', 'tgt'); b.type = 'button'; b.setAttribute('aria-expanded', String(open));
+      b.append(icon('chev', 'chev'), el('span', 'tname', topic), el('span', null, `${n} câu`)); hd.append(b);
+      grp = el('section', 'tblk' + (open ? '' : ' shut')); grp.dataset.topic = topic; grp.append(hd); list.append(grp);
+      const g = grp; b.onclick = () => { const shut = g.classList.toggle('shut'); b.setAttribute('aria-expanded', String(!shut)); if (shut) shutTopics.add(topic); else shutTopics.delete(topic); };
     }
     const d = el('details', 'ritem'), s = el('summary'), lv = level(q.id);
     const t = el('div'); t.append(document.createTextNode(q.q));
-    if (q.img) { const sc = q.imgKind === 'scene', m = el('span', 'qmeta'); m.title = sc ? 'Hình tình huống tự vẽ' : 'Hình biển báo vẽ lại theo mẫu chuẩn'; m.append(icon(sc ? 'pen' : 'img')); if (sc) m.append(document.createTextNode('tự vẽ')); t.append(m); }
+    // Only the icon: the Ghi chú legend says what each icon means.
+    if (q.img) { const sc = q.imgKind === 'scene', m = el('span', 'qmeta'); m.title = sc ? 'Hình tình huống tự vẽ' : 'Hình biển báo vẽ lại theo mẫu chuẩn'; m.setAttribute('aria-label', m.title); m.append(icon(sc ? 'pen' : 'img')); t.append(m); }
     s.append(el('span', 'qid', '#' + q.no), el('i', 'dot' + (lv ? ' ' + lv : '')), t); const body = el('div', 'body');
     d.append(s, body); d.addEventListener('toggle', () => { if (d.open) bankBody(q, body); });
     grp.append(d);
   }
 };
-['b-q', 'b-topic', 'b-sort'].forEach(id => $(id).addEventListener('input', renderBank));
-// One tap clears search, topic, sort and every filter chip (Pine's wording for the button).
-$('b-reset').onclick = () => { $('b-q').value = ''; $('b-topic').value = ''; $('b-sort').value = 'id'; Object.keys(filt).forEach(k => { filt[k] = false; }); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', 'false')); renderBank(); };
+$('b-q').addEventListener('input', renderBank);
+$('b-topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t; if (!t) btopics.clear(); else if (btopics.has(t)) btopics.delete(t); else btopics.add(t); renderBank(); });
+$('b-sortseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; bsort = b.dataset.s; renderBank(); });
+$('b-openall').onclick = () => { shutTopics.clear(); renderBank(); };
+$('b-closeall').onclick = () => { topics.forEach(t => shutTopics.add(t)); renderBank(); };
+// One tap clears search, topics, sort and every filter chip (Pine's wording for the button).
+const resetBank = () => { $('b-q').value = ''; btopics.clear(); bsort = 'id'; Object.keys(filt).forEach(k => { filt[k] = false; }); };
+$('b-reset').onclick = () => { resetBank(); renderBank(); };
 
 /* ---------- stats ---------- */
 const renderStats = () => {
@@ -1026,7 +1073,7 @@ const renderStats = () => {
     b.onclick = () => openInBank(r.q); tb.append(b);
   }
 };
-const openInBank = q => { Object.keys(filt).forEach(k => { filt[k] = false; }); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', 'false')); $('b-q').value = '#' + q.no; $('b-topic').value = ''; $('b-sort').value = 'id'; show('bank'); const first = $('b-list').querySelector('details'); if (first) first.open = true; };
+const openInBank = q => { resetBank(); $('b-q').value = '#' + q.no; show('bank'); const first = $('b-list').querySelector('details'); if (first) first.open = true; };
 $('s-sort').oninput = renderStats;
 $('s-filter').oninput = renderStats;
 $('s-reset').onclick = () => { $('s-confirm').classList.remove('hide'); $('s-reset').classList.add('hide'); };

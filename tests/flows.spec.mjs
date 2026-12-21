@@ -157,3 +157,30 @@ test('starting another Luyện thi choice mid-test asks first, then replaces the
   await page.locator('#r-again').click();
   await expectTest(page, 'Số cần nhớ', 20);
 });
+
+test('"‹ Luyện thi" on the test page keeps the test and says so; on the result page it ends the session', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await answer(page, true); await page.locator('#q-next').click();
+  await page.locator('#h-back').click();
+  await expect(page.locator('#v-home')).toBeVisible();
+  await expect(page.locator('#toast')).toBeVisible();
+  await expect(page.locator('#toast')).toHaveAttribute('role', 'status');
+  await expect(page.locator('#toast-t')).toContainText('Bài thi đã được lưu');
+  await page.locator('#toast-x').click();
+  await expect(page.locator('#toast')).toBeHidden();
+  await page.locator('#go-resume').click();
+  await expect(pos(page)).toHaveText('Câu 2/20');
+  // switching tab mid-test shows the note too, and it closes by itself
+  await tab(page, 'nums').click();
+  await expect(page.locator('#toast-t')).toHaveText('Bài thi đã được lưu. Vào Luyện thi để làm tiếp.');
+  await expect(page.locator('#toast')).toBeHidden({ timeout: 8000 });
+  await tab(page, 'home').click();
+  await finish(page, 0);
+  await expect(page.locator('#h-back')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'))).not.toBeNull();
+  await page.locator('#h-back').click();
+  await expect(page.locator('#v-home')).toBeVisible();
+  await expect(page.locator('#toast')).toBeHidden();
+  await expect(page.locator('#go-resume')).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'))).toBeNull();
+});

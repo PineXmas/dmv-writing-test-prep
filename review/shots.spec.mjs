@@ -140,3 +140,34 @@ test('new sign questions (T-008)', async ({ page }) => {
   });
   await page.screenshot({ path: `review/out/${test.info().project.name}-S-signs.png` });
 });
+
+test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.locator('nav.tabs button[data-v="bank"]').click();
+  await shot(page, 'B01-bank');
+  await page.locator('#b-ftoggle').click();
+  await shot(page, 'B02-filters-no-history');
+  await page.locator('#b-tdet summary').click();
+  await shot(page, 'B03-filters-topics-open');
+  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-ftoggle').click();
+  await shot(page, 'B04-filtered-bar-A');
+  // option B: the same "Hiện toàn bộ câu hỏi" bar, moved up under the search line
+  await page.evaluate(() => { const b = document.getElementById('b-fbar'); document.querySelector('#v-bank .btools').after(b); b.style.marginTop = '10px'; });
+  await shot(page, 'B05-filtered-bar-B');
+  await page.goto(PAGE);
+  await page.evaluate(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 1, w: 0, l: 1, k: 1, t: 1 } })), BANK.questions[0].id);
+  await page.reload();
+  await page.locator('nav.tabs button[data-v="bank"]').click();
+  await page.locator('#b-ftoggle').click();
+  await shot(page, 'B06-filters-never-wrong');
+  await page.locator('[data-s="freq"]').click();
+  await page.locator('#b-ftoggle').click();
+  await shot(page, 'B07-sorted-flat');
+  await page.goto(PAGE);
+  await page.locator('#go-rand').click();
+  await page.locator('#qopts .opt').first().click();
+  await shot(page, 'B08-test-page-back');
+  await page.locator('#h-back').click();
+  await shot(page, 'B09-toast-on-luyen-thi');
+});
