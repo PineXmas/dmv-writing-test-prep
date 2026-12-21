@@ -2,6 +2,16 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.19.0 — 2026-12-21
+Smaller fixes after using 1.18.0 (Pine approved the screenshots).
+- A test's settings stay fixed from the moment it starts on Luyện thi. "Làm lại câu sai" only repeats the last round's wrong questions; "Làm đề khác" always uses the saved settings (a 36-question Thi thử stays 36). The test name always matches the test: 20 câu ngẫu nhiên, 20 câu số cần nhớ, Thi thử, Ôn X câu yếu, Đề tự chọn, Làm câu sai.
+- Test page top: "‹ Luyện thi" and the sun/moon on row 1, the test name and Dừng on row 2, "Câu x/y" on row 3. Đề tự chọn has an (i) that shows its settings in a small popup.
+- "‹ Luyện thi" on the test and result pages. Leaving an unfinished test shows a short note, "Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.", that closes by itself. "Làm tiếp bài dang dở" glows softly (off when the phone asks for less motion).
+- Test, result and Cài đặt & Thông tin are pages of their own: no bottom tab is lit there. Cài đặt & Thông tin has a heading and no back button.
+- Desktop: the 3 tabs sit in one underlined row lined up with the page.
+- Câu hỏi: one list grouped by topic, each topic folds; expand-all and collapse-all icons. Filter in groups: Chủ đề (chosen topics as chips, tap to change), Sắp xếp theo (a dropdown; only "Số câu" keeps the topic groups), Loại câu hỏi. "Sai nhiều nhất" and "Hay sai" are greyed with a hint until you have a wrong answer. One count bar: plain without a filter, green with "Hiện toàn bộ câu hỏi" when filtering. A "Ghi chú" legend explains the picture icons.
+- New automatic flow tests click through whole test sessions (retry, another test, leaving and coming back, reload, Dừng) and check the count, name and saved settings at each step.
+
 ## 1.18.0 — 2026-12-21
 - Questions renumbered once (Pine's call): #1–#206 in topic order, no gaps. 187 numbers changed (e.g. #36 → #41, #177 → #198, #207 → #20, #209 → #55). Saved progress, stats and tests in progress are kept (they use the hidden id). Old-to-new list in project files.
 - Bank check: every number up to the highest is used or retired, and a "#N" inside a question points to another question. New page test: saved progress follows the hidden id.
