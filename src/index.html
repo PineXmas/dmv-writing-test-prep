@@ -484,7 +484,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .qpop div + div{border-top:1px solid var(--line);padding-top:4px}.qpop.hide{display:none}
 /* Chủ đề: the chosen topics as chips, at most 3 rows then scroll; "Chọn" opens the full list. */
 #b-tdet summary.tpick{display:flex;align-items:flex-start;gap:8px;list-style:none;cursor:pointer;padding:8px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}#b-tdet summary.tpick::-webkit-details-marker{display:none}
-.tsel{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;max-height:calc(3 * 34px + 2 * 6px);overflow-y:auto}
+.tsel{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;max-height:calc(3 * 34px + 2 * 6px);overflow-y:auto;scrollbar-width:thin}#b-tn{font-weight:400;margin-left:4px}
 .tch{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--sign) 12%,var(--surface));color:var(--sign);font-size:.88rem;font-weight:600}
 .tedit{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;color:var(--sign);font-size:.88rem;font-weight:700}.tedit .ico{width:15px;height:15px}
 #b-tdet[open] summary.tpick{border-style:solid;border-color:var(--sign)}
@@ -564,7 +564,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 <div class="seg grow" role="group" aria-label="Chế độ" style="margin-top:10px"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Xem đáp án</button></div>
 <div class="legend gnote" id="b-legend"><b class="glab">Ghi chú</b><div class="grow1"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div><span><svg class="ico"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe.</span></div>
 <div id="b-filters" class="hide">
-<div class="fgrp"><p class="olab" id="b-tlab">Chủ đề</p><details id="b-tdet"><summary class="tpick" aria-label="Chọn chủ đề"><span class="tsel" id="b-tsum"><span class="tch">Tất cả</span></span><span class="tedit"><svg class="ico"><use href="#i-pen"/></svg>Chọn</span></summary><div class="tchips" id="b-topics" role="group" aria-labelledby="b-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div></details></div>
+<div class="fgrp"><p class="olab" id="b-tlab">Chủ đề<span class="mute small" id="b-tn"></span></p><details id="b-tdet"><summary class="tpick" aria-label="Chọn chủ đề"><span class="tsel" id="b-tsum"><span class="tch">Tất cả</span></span><span class="tedit"><svg class="ico"><use href="#i-pen"/></svg>Chọn</span></summary><div class="tchips" id="b-topics" role="group" aria-labelledby="b-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div></details></div>
 <div class="fgrp"><label class="olab" for="b-sort">Sắp xếp theo</label><select id="b-sort" class="fsel"><option value="id">Số câu</option><option value="hard">Sai nhiều nhất</option><option value="unseen">Chưa làm trước</option><option value="freq">Thường gặp trước</option></select></div>
 <div class="fgrp"><p class="olab" id="b-klab">Loại câu hỏi</p><div class="fchips" role="group" aria-labelledby="b-klab"><button data-f="img" aria-pressed="false">Có hình</button><button data-f="hot" aria-pressed="false">Thường gặp</button><button data-f="weak" aria-pressed="false">Hay sai</button><button data-f="dmv" aria-pressed="false">Đề mẫu DMV</button><button data-f="scene" aria-pressed="false">Hình tình huống tự vẽ</button></div></div>
 <p class="mute small hide" id="b-nohist"></p>
@@ -1034,6 +1034,7 @@ try { localStorage.removeItem('vndmv.bank.open.v1'); } catch (e) {}
 const btopics = new Set(); let bsort = 'id'; const shutTopics = new Set();
 const syncBankControls = () => {
   $('b-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t ? btopics.has(x.dataset.t) : !btopics.size)));
+  $('b-tn').textContent = btopics.size ? ` · đã chọn ${btopics.size}` : ''; // so a scrolled chip list still says how many
   $('b-tsum').replaceChildren(...(btopics.size ? topics.filter(t => btopics.has(t)) : ['Tất cả']).map(t => el('span', 'tch', t)));
   $('b-tdet').querySelector('.tedit').lastChild.textContent = $('b-tdet').open ? 'Xong' : 'Chọn';
   // "Sai nhiều nhất" and "Hay sai" need practice history: greyed, with one hint, only while there is none.
