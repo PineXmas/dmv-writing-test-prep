@@ -475,7 +475,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .fsel{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;padding:0 12px}
 #b-tdet summary.fsel{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}#b-tdet summary.fsel::-webkit-details-marker{display:none}
 #b-tsum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#b-tdet summary .chev{width:16px;height:16px;margin-left:0;color:var(--mute)}#b-tdet[open] summary .chev{transform:rotate(90deg)}
-#b-topics{max-height:calc(3 * 48px + 2 * 6px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+#b-topics{grid-auto-rows:64px;max-height:calc(3 * 64px + 2 * 6px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}#b-topics button{min-height:0;height:64px}
 .bfold{gap:6px}.fbtn{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer}.fbtn .ico{width:20px;height:20px}
 .fbar{margin:12px 0 0}
 </style>
