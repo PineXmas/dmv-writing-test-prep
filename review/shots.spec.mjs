@@ -7,7 +7,9 @@ import { readFileSync } from 'node:fs';
 const PAGE = pathToFileURL(resolve('dist/index.html')).href;
 const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
 const byText = new Map(BANK.questions.map(q => [q.q, q]));
-const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, fullPage: false });
+const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, fullPage: false, animations: 'disabled' });
+// Same random questions on every run, so two runs can be compared picture by picture (e.g. "a tidy-up changed nothing").
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => { let s = 20261221; Math.random = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; }); });
 
 // Redesign flow (Dec 19 mockup). File names: F<step>-<what>; the step before says what triggers it.
 const right = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click(); };
