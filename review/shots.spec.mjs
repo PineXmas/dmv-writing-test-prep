@@ -150,7 +150,17 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   await page.locator('#b-tdet summary').click();
   await page.locator('#b-topics button').nth(1).click();
   await page.locator('#b-topics button').nth(4).click();
+  await page.locator('#b-tdet summary').click(); // close the list: the chosen topics show as chips
+  await shot(page, 'B02b-topics-few');
+  await page.locator('#b-tdet summary').click();
+  for (const k of [2, 3, 5, 6, 7, 8, 9, 10, 11]) await page.locator('#b-topics button').nth(k).click();
+  await page.locator('#b-tdet summary').click();
+  await shot(page, 'B02c-topics-many');
+  await page.locator('#b-tdet summary').click();
   await shot(page, 'B03-filters-topics-open');
+  await page.locator('#b-topics button').first().click();
+  await page.locator('#b-topics button').nth(1).click();
+  await page.locator('#b-tdet summary').click();
   await page.locator('[data-f="img"]').click();
   await page.locator('#b-ftoggle').click();
   await shot(page, 'B04-filtered-bar-A');

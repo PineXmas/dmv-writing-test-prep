@@ -565,9 +565,12 @@ test('"Hiện toàn bộ câu hỏi" shows only while the list is narrowed, and 
   await tab(page, 'bank').click();
   const reset = page.locator('#b-reset');
   await expect(reset).toBeHidden();
+  await expect(page.locator('#b-count')).toBeVisible(); // one count only: the plain line when nothing is filtered...
   await page.locator('#b-q').fill('đèn');
   await expect(reset).toBeVisible();
   await expect(reset).toHaveText('Hiện toàn bộ câu hỏi');
+  await expect(page.locator('#b-count')).toBeHidden(); // ...and the Đang lọc bar while filtering
+  await expect(page.locator('#b-fbar-t')).toContainText('Đang lọc:');
   await page.locator('#b-ftoggle').click();
   await page.locator('[data-f="img"]').click();
   await page.locator('#b-sort').selectOption('freq');

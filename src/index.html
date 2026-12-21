@@ -478,6 +478,17 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 #b-topics{grid-auto-rows:64px;max-height:calc(3 * 64px + 2 * 6px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}#b-topics button{min-height:0;height:64px}
 .bfold{gap:6px}.fbtn{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer}.fbtn .ico{width:20px;height:20px}
 .fbar{margin:12px 0 0}
+/* Đề tự chọn (i): a small popup under the name. */
+.qtl{position:relative}.qpop{position:absolute;top:calc(100% + 6px);left:0;z-index:12;min-width:220px;max-width:min(320px,84vw);display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgb(0 0 0 / .18);font-size:.9rem;color:var(--ink);line-height:1.35}
+.qpop::before{content:"";position:absolute;top:-7px;left:calc(var(--pl,0px) + 12px);width:12px;height:12px;background:var(--surface);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.qpop div + div{border-top:1px solid var(--line);padding-top:4px}.qpop.hide{display:none}
+/* Chủ đề: the chosen topics as chips, at most 3 rows then scroll; "Chọn" opens the full list. */
+#b-tdet summary.tpick{display:flex;align-items:flex-start;gap:8px;list-style:none;cursor:pointer;padding:8px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}#b-tdet summary.tpick::-webkit-details-marker{display:none}
+.tsel{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;max-height:calc(3 * 34px + 2 * 6px);overflow-y:auto}
+.tch{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--sign) 12%,var(--surface));color:var(--sign);font-size:.88rem;font-weight:600}
+.tedit{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;color:var(--sign);font-size:.88rem;font-weight:700}.tedit .ico{width:15px;height:15px}
+#b-tdet[open] summary.tpick{border-style:solid;border-color:var(--sign)}
+#b-count.hide{display:none}.bview:has(#b-count.hide){justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -527,7 +538,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 </section>
 
 <section id="v-quiz" class="hide">
-<div class="qhead" id="qhead"><div class="qtop"><div class="qtl"><b class="tname" id="tname"></b><button type="button" class="qset hide" id="q-set" aria-expanded="false" aria-controls="q-setinfo" aria-label="Xem cài đặt của đề"><svg class="ico"><use href="#i-info"/></svg></button></div><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>Dừng</button></div><p class="qsetinfo hide" id="q-setinfo"></p>
+<div class="qhead" id="qhead"><div class="qtop"><div class="qtl"><b class="tname" id="tname"></b><button type="button" class="qset hide" id="q-set" aria-expanded="false" aria-controls="q-setinfo" aria-label="Xem cài đặt của đề"><svg class="ico"><use href="#i-info"/></svg></button><div class="qpop hide" id="q-setinfo" role="dialog" aria-label="Cài đặt của đề"></div></div><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>Dừng</button></div>
 <dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">Dừng bài thi?</h3><p id="quit-p"></p><div class="row"><button class="btn" id="quit-no">Làm tiếp</button><button class="btn primary" id="quit-yes">Dừng và chấm điểm</button></div></dialog>
 <div class="dots" id="qdots" aria-hidden="true"></div></div>
 <div class="sign"><div><p class="qtext" id="qtext"></p></div><button class="qinfo" id="q-info" aria-label="Xem chủ đề và nguồn của câu này" aria-expanded="false"><svg class="ico"><use href="#i-tag"/></svg></button></div>
@@ -553,7 +564,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 <div class="seg grow" role="group" aria-label="Chế độ" style="margin-top:10px"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Xem đáp án</button></div>
 <div class="legend gnote" id="b-legend"><b class="glab">Ghi chú</b><div class="grow1"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div><span><svg class="ico"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe.</span></div>
 <div id="b-filters" class="hide">
-<div class="fgrp"><p class="olab" id="b-tlab">Chủ đề</p><details id="b-tdet"><summary class="fsel"><span id="b-tsum">Tất cả</span><svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="tchips" id="b-topics" role="group" aria-labelledby="b-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div></details></div>
+<div class="fgrp"><p class="olab" id="b-tlab">Chủ đề</p><details id="b-tdet"><summary class="tpick" aria-label="Chọn chủ đề"><span class="tsel" id="b-tsum"><span class="tch">Tất cả</span></span><span class="tedit"><svg class="ico"><use href="#i-pen"/></svg>Chọn</span></summary><div class="tchips" id="b-topics" role="group" aria-labelledby="b-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div></details></div>
 <div class="fgrp"><label class="olab" for="b-sort">Sắp xếp theo</label><select id="b-sort" class="fsel"><option value="id">Số câu</option><option value="hard">Sai nhiều nhất</option><option value="unseen">Chưa làm trước</option><option value="freq">Thường gặp trước</option></select></div>
 <div class="fgrp"><p class="olab" id="b-klab">Loại câu hỏi</p><div class="fchips" role="group" aria-labelledby="b-klab"><button data-f="img" aria-pressed="false">Có hình</button><button data-f="hot" aria-pressed="false">Thường gặp</button><button data-f="weak" aria-pressed="false">Hay sai</button><button data-f="dmv" aria-pressed="false">Đề mẫu DMV</button><button data-f="scene" aria-pressed="false">Hình tình huống tự vẽ</button></div></div>
 <p class="mute small hide" id="b-nohist"></p>
@@ -807,7 +818,7 @@ const start = (list, o) => { if (!list.length) return; quiz = { list: list.map(q
 const renderDots = () => { const d = $('qdots'); d.replaceChildren(); d.classList.toggle('bar', quiz.list.length > 40); quiz.list.forEach((x, i) => { const c = el('i'); if (x.pick != null) c.className = quiz.instant ? (right(x.q, x.pick) ? 'ok' : 'no') : 'done'; if (i === quiz.i) c.classList.add('cur'); d.append(c); }); };
 const renderQ = () => {
   const it = quiz.list[quiz.i], q = it.q, n = quiz.list.length;
-  $('q-set').classList.toggle('hide', !quiz.info); $('q-setinfo').textContent = quiz.info || ''; $('q-setinfo').classList.add('hide'); $('q-set').setAttribute('aria-expanded', 'false');
+  $('q-set').classList.toggle('hide', !quiz.info); $('q-setinfo').replaceChildren(...(quiz.info || '').split(' · ').filter(Boolean).map(x => el('div', null, x))); $('q-setinfo').classList.add('hide'); $('q-set').setAttribute('aria-expanded', 'false');
   $('qlbl').textContent = quiz.label; $('qpos').textContent = `Câu ${quiz.i + 1}/${n}`; renderDots(); $('qchips').classList.add('hide'); $('q-info').setAttribute('aria-expanded', 'false');
   $('qchips').replaceChildren(...chipsFor(q, true).children); $('qtext').textContent = q.q;
   const art = artFor(q); $('qart').replaceChildren(...(art ? [art] : []));
@@ -938,7 +949,11 @@ const hdr = document.querySelector('header');
 const syncHead = () => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px');
 const syncScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 4);
 addEventListener('resize', syncHead); addEventListener('scroll', syncScroll, { passive: true });
-$('q-set').onclick = () => { const open = $('q-setinfo').classList.toggle('hide') === false; $('q-set').setAttribute('aria-expanded', String(open)); syncHead(); };
+// The (i) next to "Đề tự chọn": a small popup that closes on a tap anywhere else or on Esc.
+const closePop = () => { $('q-setinfo').classList.add('hide'); $('q-set').setAttribute('aria-expanded', 'false'); };
+$('q-set').onclick = e => { e.stopPropagation(); const open = $('q-setinfo').classList.toggle('hide') === false; $('q-set').setAttribute('aria-expanded', String(open)); };
+document.addEventListener('click', e => { if (!e.target.closest('#q-setinfo')) closePop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 $('q-info').onclick = () => { const open = $('qchips').classList.toggle('hide') === false; $('q-info').setAttribute('aria-expanded', String(open)); };
 // Thi thử opens a short check first: pick the age group (remembered), then start. Nothing starts by accident.
 const AGE = 'vndmv.age.v1';
@@ -1019,7 +1034,8 @@ try { localStorage.removeItem('vndmv.bank.open.v1'); } catch (e) {}
 const btopics = new Set(); let bsort = 'id'; const shutTopics = new Set();
 const syncBankControls = () => {
   $('b-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t ? btopics.has(x.dataset.t) : !btopics.size)));
-  $('b-tsum').textContent = btopics.size ? topics.filter(t => btopics.has(t)).join(', ') : 'Tất cả';
+  $('b-tsum').replaceChildren(...(btopics.size ? topics.filter(t => btopics.has(t)) : ['Tất cả']).map(t => el('span', 'tch', t)));
+  $('b-tdet').querySelector('.tedit').lastChild.textContent = $('b-tdet').open ? 'Xong' : 'Chọn';
   // "Sai nhiều nhất" and "Hay sai" need practice history: greyed, with one hint, only while there is none.
   // Also greyed, with its own hint, when there is history but no wrong answer yet (Pine, Dec 21).
   const sm = summary(), off = !sm.seen || !sm.w; $('b-nohist').classList.toggle('hide', !off);
@@ -1041,7 +1057,7 @@ const renderBank = () => {
   if (so === 'hard') L.sort((a, b) => (rate(b.id) ?? -1) - (rate(a.id) ?? -1) || st(b.id).w - st(a.id).w);
   if (so === 'unseen') L.sort((a, b) => st(a.id).s - st(b.id).s);
   if (so === 'freq') L.sort((a, b) => b.hot - a.hot || b.official - a.official || b.sourceCount - a.sourceCount);
-  $('b-count').textContent = L.length + ' câu';
+  $('b-count').textContent = L.length + ' câu'; $('b-count').classList.toggle('hide', narrowed); // while filtering, the Đang lọc bar carries the count
   // Theo số câu keeps the topic groups (each opens and closes); every other sort is one plain list (Pine, Dec 21).
   const grouped = so === 'id' && L.length > 1; $('b-fold').classList.toggle('hide', !grouped);
   const list = $('b-list'); list.replaceChildren();
@@ -1065,6 +1081,7 @@ const renderBank = () => {
   }
 };
 $('b-q').addEventListener('input', renderBank);
+$('b-tdet').addEventListener('toggle', () => { $('b-tdet').querySelector('.tedit').lastChild.textContent = $('b-tdet').open ? 'Xong' : 'Chọn'; });
 $('b-topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t; if (!t) btopics.clear(); else if (btopics.has(t)) btopics.delete(t); else btopics.add(t); renderBank(); });
 $('b-sort').addEventListener('change', () => { bsort = $('b-sort').value; renderBank(); });
 $('b-openall').onclick = () => { shutTopics.clear(); renderBank(); };
