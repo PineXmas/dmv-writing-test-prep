@@ -251,9 +251,10 @@ test('dark mode choice sticks after reload', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await openSettings(page);
   await expect(page.locator('#v-about')).toBeVisible();
-  await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('nav.tabs button[aria-current="page"]')).toHaveCount(0);
+  await expect(page.locator('#about-back')).toHaveCount(0);
   await page.locator('[data-th="dark"]').click();
-  await page.locator('#about-back').click();
+  await tab(page, 'home').click();
   await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();

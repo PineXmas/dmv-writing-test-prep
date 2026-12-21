@@ -542,7 +542,7 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 </section>
 
 <section id="v-about" class="hide">
-<button class="btn quiet" id="about-back" style="margin-bottom:8px">‹ Luyện thi</button>
+
 <div class="panel"><h2>Giao diện</h2><div class="seg" role="group" aria-label="Giao diện"><button data-th="" aria-pressed="true">Theo máy</button><button data-th="light" aria-pressed="false">Sáng</button><button data-th="dark" aria-pressed="false">Tối</button></div>
 <p class="mute small" style="margin:10px 0 0">Cài đặt và thống kê chỉ lưu trên trình duyệt này.</p></div>
 <div class="panel"><h2>Sổ tay hướng dẫn lái xe dùng để đối chiếu</h2>
@@ -705,7 +705,7 @@ $('a-method').textContent = 'Câu hỏi lấy từ đề mẫu DMV và các bộ
 
 /* ---------- nav ---------- */
 const views = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about'];
-const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'home', nums: 'nums', about: 'home' }; tabOf.quiz = '';
+const tabOf = { home: 'home', quiz: 'home', result: 'home', bank: 'bank', stats: 'home', nums: 'nums', about: '' }; tabOf.quiz = ''; // the test page and Cài đặt & Thông tin are pages of their own: no tab marked
 let cur = 'home';
 const show = (v, fromHash) => {
   if (v === 'quiz' && !(quiz && !quiz.done)) v = 'home';
@@ -722,7 +722,7 @@ const show = (v, fromHash) => {
 const fromHash = () => { const v = location.hash.slice(1); show(views.includes(v) ? v : 'home', true); };
 window.addEventListener('popstate', fromHash);
 let prevV = 'home';
-$('stats-back').onclick = () => show('home'); $('about-back').onclick = () => show('home');
+$('stats-back').onclick = () => show('home');
 $('go-info2').onclick = () => { prevV = cur; show('about'); };
 // Theme icon: one tap switches light/dark (the info page still offers "Theo máy").
 const effTheme = () => document.documentElement.dataset.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
