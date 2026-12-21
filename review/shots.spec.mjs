@@ -164,6 +164,17 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   await page.locator('[data-f="img"]').click();
   await page.locator('#b-ftoggle').click();
   await shot(page, 'B04-filtered-bar-A');
+  // the closest one-row layout: a short reset label instead of "Hiện toàn bộ câu hỏi"
+  await page.evaluate(() => { const b = document.getElementById('b-reset'); b.textContent = 'Bỏ lọc'; b.style.flexBasis = 'auto'; b.style.margin = '0'; document.getElementById('b-fold').before(b); });
+  await shot(page, 'B04b-one-row-short-label');
+  await page.reload();
+  await page.locator('nav.tabs button[data-v="bank"]').click();
+  await page.locator('#b-ftoggle').click();
+  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-ftoggle').click();
+  await page.locator('#go-theme').click();
+  await shot(page, 'B04c-filtered-dark');
+  await page.locator('#go-theme').click();
   await page.goto(PAGE);
   await page.evaluate(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 1, w: 0, l: 1, k: 1, t: 1 } })), BANK.questions[0].id);
   await page.reload();

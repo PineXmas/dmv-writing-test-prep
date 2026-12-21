@@ -489,6 +489,14 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .tedit{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;color:var(--sign);font-size:.88rem;font-weight:700}.tedit .ico{width:15px;height:15px}
 #b-tdet[open] summary.tpick{border-style:solid;border-color:var(--sign)}
 #b-count.hide{display:none}.bview:has(#b-count.hide){justify-content:flex-end}
+/* The count bar: one row with the count and the fold icons; while filtering it turns green and the reset button sits on its own line inside it. */
+.cbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:12px 0 0;padding:6px 6px 6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);min-height:58px}
+.cbar #b-count{flex:1;min-width:0;font-size:.92rem;color:var(--mute)}
+.cbar.on{background:color-mix(in srgb,var(--sign) 10%,var(--surface));border-color:color-mix(in srgb,var(--sign) 35%,transparent)}
+.cbar.on #b-count{color:var(--sign);font-weight:700}
+.cbar .fbtn{border-color:transparent;background:transparent}.cbar .fbtn:hover{border-color:var(--line)}
+.cbar #b-reset{flex-basis:100%;margin:0 8px 2px 0;min-height:44px;background:var(--surface);border-color:var(--sign);color:var(--sign);font-size:.92rem}.cbar #b-reset[hidden]{display:none}
+.cbar:not(:has(.bfold:not(.hide))){padding-right:14px}
 </style>
 </head>
 <body>
@@ -570,8 +578,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 <p class="mute small hide" id="b-nohist"></p>
 </div>
 </div>
-<div class="fbar hide" id="b-fbar"><span id="b-fbar-t"></span><button type="button" class="btn" id="b-reset">Hiện toàn bộ câu hỏi</button></div>
-<div class="row bview"><span class="mute small" id="b-count"></span><div class="bfold" id="b-fold"><button type="button" class="fbtn" id="b-openall" aria-label="Mở tất cả chủ đề" title="Mở tất cả"><svg class="ico"><use href="#i-unfold"/></svg></button><button type="button" class="fbtn" id="b-closeall" aria-label="Thu gọn tất cả chủ đề" title="Thu gọn tất cả"><svg class="ico"><use href="#i-fold"/></svg></button></div></div>
+<div class="cbar" id="b-cbar"><span id="b-count" aria-live="polite"></span><div class="bfold" id="b-fold"><button type="button" class="fbtn" id="b-openall" aria-label="Mở tất cả chủ đề" title="Mở tất cả"><svg class="ico"><use href="#i-unfold"/></svg></button><button type="button" class="fbtn" id="b-closeall" aria-label="Thu gọn tất cả chủ đề" title="Thu gọn tất cả"><svg class="ico"><use href="#i-fold"/></svg></button></div><button type="button" class="btn" id="b-reset" hidden>Hiện toàn bộ câu hỏi</button></div>
 <div class="rlist" id="b-list"></div>
 </section>
 
@@ -1053,12 +1060,12 @@ const renderBank = () => {
   let L = Q.filter(q => (!btopics.size || btopics.has(q.topic)) && (!term || (byNum != null ? q.no === byNum : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))) && (!filt.img || q.img) && (!filt.hot || q.hot) && (!filt.weak || isWeak(q.id)) && (!filt.dmv || q.official) && (!filt.scene || q.imgKind === 'scene'));
   const nf = Object.values(filt).filter(Boolean).length + (btopics.size ? 1 : 0) + (so !== 'id' ? 1 : 0); $('b-fn').textContent = nf ? ` (${nf})` : '';
   const narrowed = !!(term || nf);
-  $('b-fbar').classList.toggle('hide', !narrowed); $('b-fbar-t').textContent = `Đang lọc: ${L.length}/${Q.length} câu`;
   L.sort((a, b) => a.no - b.no);
   if (so === 'hard') L.sort((a, b) => (rate(b.id) ?? -1) - (rate(a.id) ?? -1) || st(b.id).w - st(a.id).w);
   if (so === 'unseen') L.sort((a, b) => st(a.id).s - st(b.id).s);
   if (so === 'freq') L.sort((a, b) => b.hot - a.hot || b.official - a.official || b.sourceCount - a.sourceCount);
-  $('b-count').textContent = L.length + ' câu'; $('b-count').classList.toggle('hide', narrowed); // while filtering, the Đang lọc bar carries the count
+  // One count bar (Pine, Dec 21): plain with no filter; tinted, with the reset button, while filtering.
+  $('b-count').textContent = narrowed ? `Đang lọc: ${L.length}/${Q.length} câu` : `${L.length} câu`; $('b-cbar').classList.toggle('on', narrowed); $('b-reset').hidden = !narrowed;
   // Theo số câu keeps the topic groups (each opens and closes); every other sort is one plain list (Pine, Dec 21).
   const grouped = so === 'id' && L.length > 1; $('b-fold').classList.toggle('hide', !grouped);
   const list = $('b-list'); list.replaceChildren();

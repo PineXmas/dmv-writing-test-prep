@@ -183,14 +183,14 @@ test('question bank filters and search', async ({ page }) => {
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();
   await page.locator('[data-f="img"]').click();
-  await expect(page.locator('#b-count')).toHaveText(`${BANK.questions.filter(q => q.img).length} câu`);
+  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: ${BANK.questions.filter(q => q.img).length}/${N} câu`);
   await page.locator('[data-f="img"]').click();
   await page.locator('[data-f="scene"]').click();
-  await expect(page.locator('#b-count')).toHaveText(`${BANK.questions.filter(q => q.imgKind === 'scene').length} câu`);
+  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: ${BANK.questions.filter(q => q.imgKind === 'scene').length}/${N} câu`);
   await page.locator('[data-f="scene"]').click();
   await page.locator('#b-q').fill('bùng binh');
   const n = BANK.questions.filter(q => (q.q + ' ' + q.options.join(' ')).toLowerCase().includes('bùng binh')).length;
-  await expect(page.locator('#b-count')).toHaveText(`${n} câu`);
+  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: ${n}/${N} câu`);
   await page.locator('#b-q').fill('zzzz không có');
   await expect(page.locator('#b-list')).toContainText('Không có câu nào khớp');
 });
@@ -228,7 +228,7 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await expect(page.locator('#s-body .srow .sline').first()).toContainText('Sai 1 (100%)');
   await page.locator('#s-body .srow').first().click();
   await expect(page.locator('#v-bank')).toBeVisible();
-  await expect(page.locator('#b-count')).toHaveText('1 câu');
+  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: 1/${N} câu`);
   await expect(page.locator('#b-list details').first()).toHaveAttribute('open', '');
   await expect(page.locator('#b-list details .qid').first()).toHaveText('#' + wid);
   await openStats(page);
@@ -350,7 +350,7 @@ test('bank groups by topic, shows a fixed number per question, and the dot legen
   await expect(page.locator('#b-legend')).toContainText('Hay sai');
   await expect(page.locator('#b-list .qid').first()).toHaveText('#' + BANK.questions[0].no);
   await page.locator('#b-q').fill('59');
-  await expect(page.locator('#b-count')).toHaveText('1 câu');
+  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: 1/${N} câu`);
   await expect(page.locator('#b-list .qid')).toHaveText('#59');
 });
 
@@ -565,12 +565,12 @@ test('"Hiện toàn bộ câu hỏi" shows only while the list is narrowed, and 
   await tab(page, 'bank').click();
   const reset = page.locator('#b-reset');
   await expect(reset).toBeHidden();
-  await expect(page.locator('#b-count')).toBeVisible(); // one count only: the plain line when nothing is filtered...
+  await expect(page.locator('#b-cbar')).not.toHaveClass(/\bon\b/); // one count bar: plain when nothing is filtered...
   await page.locator('#b-q').fill('đèn');
   await expect(reset).toBeVisible();
   await expect(reset).toHaveText('Hiện toàn bộ câu hỏi');
-  await expect(page.locator('#b-count')).toBeHidden(); // ...and the Đang lọc bar while filtering
-  await expect(page.locator('#b-fbar-t')).toContainText('Đang lọc:');
+  await expect(page.locator('#b-cbar')).toHaveClass(/\bon\b/); // ...tinted, with the reset button, while filtering
+  await expect(page.locator('#b-count')).toContainText('Đang lọc:');
   await page.locator('#b-ftoggle').click();
   await page.locator('[data-f="img"]').click();
   await page.locator('#b-sort').selectOption('freq');
@@ -659,7 +659,7 @@ test('Câu hỏi: Sai nhiều nhất and Hay sai are greyed with a fitting hint 
   await expect(page.locator('#b-sort option[value="hard"]')).toBeEnabled();
   await expect(page.locator('#b-nohist')).toBeHidden();
   await page.locator('[data-f="weak"]').click();
-  await expect(page.locator('#b-count')).toHaveText('1 câu');
+  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: 1/${N} câu`);
 });
 
 test('Tự tạo đề: default is 20 random from all topics; topics, count and answer timing work together', async ({ page }) => {
