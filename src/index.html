@@ -863,7 +863,7 @@ const finish = () => {
   quiz.lastWrong = wrong.map(x => x.q); show('result');
 };
 // Làm lại câu sai only repeats the last round's wrong questions; it never changes the saved test settings (Pine, Dec 21).
-const goWrong = () => { const w = quiz.lastWrong; if (w && w.length) start(shuffle(w), { instant: true, label: 'Làm lại câu sai', kind: 'wrong' }); };
+const goWrong = () => { const w = quiz.lastWrong; if (w && w.length) start(shuffle(w), { instant: true, label: LABEL.wrong, kind: 'wrong' }); };
 $('r-wrong').onclick = goWrong;
 // Làm đề khác always runs the saved settings again.
 $('r-again').onclick = () => (setup ? runSetup(setup) : show('home'));
@@ -879,13 +879,14 @@ const NUMS = Q.filter(q => q.fact);
 const SKEY = 'vndmv.setup.v1'; let setup = null;
 try { setup = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { setup = null; }
 // Test names come from this fixed list so they stay short on the test page (Pine, Dec 21).
-const LABEL = { rand: '20 câu ngẫu nhiên', nums: '20 câu số cần nhớ', weak: 'Ôn câu yếu', custom: 'Đề tự chọn', adult: 'Thi thử', minor: 'Thi thử', wrong: 'Làm lại câu sai' };
+const LABEL = { rand: '20 câu ngẫu nhiên', nums: '20 câu số cần nhớ', custom: 'Đề tự chọn', adult: 'Thi thử', minor: 'Thi thử', wrong: 'Làm câu sai' };
+const weakLabel = n => `Ôn ${n} câu yếu`; // Pine, Dec 21
 const customPool = c => Q.filter(q => (!c.topics.length || c.topics.includes(q.topic)) && (!c.common || q.hot) && (!c.nums || q.fact));
 const runSetup = s => {
   const o = { label: LABEL[s.kind], kind: s.kind, instant: true };
   if (s.kind === 'rand') return start(shuffle(Q).slice(0, 20), o);
   if (s.kind === 'nums') return start(shuffle(NUMS).slice(0, 20), o);
-  if (s.kind === 'weak') return start(shuffle(weakList()).slice(0, s.n), o);
+  if (s.kind === 'weak') { const L = shuffle(weakList()).slice(0, s.n); return start(L, { ...o, label: weakLabel(L.length) }); }
   if (s.kind === 'adult' || s.kind === 'minor') return start(shuffle(Q).slice(0, F[s.kind].questions), { ...o, instant: false, pass: F[s.kind].passCorrect });
   if (s.kind === 'custom') { const p = customPool(s.c), n = s.c.all ? p.length : Math.min(s.c.n, p.length); return start(shuffle(p).slice(0, n), { ...o, instant: s.c.instant, info: customInfo(s.c, n) }); }
   show('home');
@@ -1105,7 +1106,7 @@ $('s-yes').onclick = () => { S = {}; save(); $('s-no').onclick(); renderStats();
 
 try { const r = JSON.parse(localStorage.getItem(QKEY) || 'null'); const byId = new Map(Q.map(q => [q.id, q]));
   if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => byId.has(id))) {
-    quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: LABEL[r.kind] || r.label || 'Bài đang làm', kind: r.kind, info: r.info || '', done: false };
+    quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.kind === 'weak' ? weakLabel(r.ids.length) : LABEL[r.kind] || r.label || 'Bài đang làm', kind: r.kind, info: r.info || '', done: false };
   } } catch (e) { clearQuiz(); }
 fromHash();
 // Offline + "add to home screen" only on the GitHub Pages copy (and localhost, for the offline test). Other copies (opened from disk or in a frame) skip it.

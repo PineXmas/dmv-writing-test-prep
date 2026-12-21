@@ -48,12 +48,12 @@ test("Pine's case: Thi thử, retry the wrong ones, then Làm đề khác is a f
   await finish(page, 14);
   await expect(wrongCount(page)).toHaveText('14');
   await page.locator('#r-wrong').click();
-  await expectTest(page, 'Làm lại câu sai', 14);
+  await expectTest(page, 'Làm câu sai', 14);
   await finish(page, 3);
   await expect(wrongCount(page)).toHaveText('3');
   // A second retry repeats only the last round's wrong ones.
   await page.locator('#r-wrong').click();
-  await expectTest(page, 'Làm lại câu sai', 3);
+  await expectTest(page, 'Làm câu sai', 3);
   await finish(page, 0);
   await expect(page.locator('#r-wrong')).toBeDisabled();
   await page.locator('#r-again').click();
@@ -69,7 +69,7 @@ for (const [name, open, label, n] of [
     await expectTest(page, label, n);
     await finish(page, 5);
     await page.locator('#r-wrong').click();
-    await expectTest(page, 'Làm lại câu sai', 5);
+    await expectTest(page, 'Làm câu sai', 5);
     await finish(page, 2);
     await page.locator('#r-again').click();
     await expectTest(page, label, n);
@@ -88,7 +88,7 @@ test('Tự tạo đề: the settings stay after a retry, after a reload mid-test
   await expect(page.locator('#q-setinfo')).toContainText('10 câu');
   await finish(page, 4);
   await page.locator('#r-wrong').click();
-  await expectTest(page, 'Làm lại câu sai', 4);
+  await expectTest(page, 'Làm câu sai', 4);
   await finish(page, 1);
   await page.locator('#r-again').click();
   await expectTest(page, 'Đề tự chọn', 10);
@@ -115,13 +115,13 @@ test('Ôn câu yếu: Làm đề khác keeps the chosen count', async ({ page })
   await page.locator('#go-weak').click();
   await page.locator('#weak-seg button', { hasText: /^10$/ }).click();
   await page.locator('#weak-yes').click();
-  await expectTest(page, 'Ôn câu yếu', 10);
+  await expectTest(page, 'Ôn 10 câu yếu', 10);
   await finish(page, 6);
   await page.locator('#r-wrong').click();
-  await expectTest(page, 'Làm lại câu sai', 6);
+  await expectTest(page, 'Làm câu sai', 6);
   await finish(page, 6);
   await page.locator('#r-again').click();
-  await expectTest(page, 'Ôn câu yếu', 10);
+  await expectTest(page, 'Ôn 10 câu yếu', 10);
 });
 
 test('Dừng & chấm điểm: only answered questions are scored, then Làm đề khác is a full test again', async ({ page }) => {
