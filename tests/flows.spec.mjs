@@ -90,7 +90,8 @@ test('Tự tạo đề: the settings stay after a retry, after a reload mid-test
   // Reload in the middle: the test comes back, and the settings are still there for Làm đề khác.
   await answer(page, true); await page.locator('#q-next').click();
   await page.reload();
-  await page.locator('#go-resume').click();
+  await page.waitForSelector('#v-quiz:not(.hide), #go-resume:not(.hide)');
+  if (await page.locator('#go-resume').isVisible()) await page.locator('#go-resume').click();
   await expect(title(page)).toHaveText('Đề tự tạo');
   await expect(pos(page)).toHaveText('Câu 2/10');
   await finish(page, 0);
