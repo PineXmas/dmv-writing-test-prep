@@ -115,7 +115,7 @@ a{color:var(--sign)}
 .nextbar{position:sticky;bottom:72px;padding:10px 0 0;background:linear-gradient(transparent,var(--bg) 30%)}
 @media(min-width:760px){.nextbar{bottom:0}}
 /* result */
-.score{font:700 2.4rem/1 var(--cond)}
+
 .pass{color:var(--ok)}.fail{color:var(--bad)}
 .rlist{display:flex;flex-direction:column;gap:8px}
 .ritem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
@@ -137,7 +137,6 @@ a{color:var(--sign)}
 .qchips{margin:0 2px 10px}
 #v-quiz .sign{margin-bottom:16px}
 #v-quiz .options{margin-top:18px}
-.bview{justify-content:space-between;align-items:center;margin:14px 2px 0}
 .seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
 .seg.sm .ico{width:18px;height:18px}
 .ogrp{margin:14px 0 0}
@@ -175,20 +174,11 @@ a{color:var(--sign)}
 .qmeta svg{width:15px;height:15px}
 .hide{display:none!important}
 header .wrap{position:relative;padding-right:60px}
-header .gear{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:44px;min-width:44px;padding:0 10px}
-header .gear[aria-current=page]{color:var(--sign)}
-.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
-.qid{flex:none;font:700 .8rem/1.6 var(--cond);color:var(--mute);min-width:2.6em;font-variant-numeric:tabular-nums}
-.tgrp{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border-left:0;background:var(--surface);border:1px solid var(--line);border-top:0}
-.tgh{font:700 1.15rem/1.25 var(--cond);color:var(--sign);margin:0 0 2px;padding:8px 10px;background:var(--soft);border-radius:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.tgh span{font:500 .8rem system-ui,sans-serif;color:var(--mute);flex:none}
-.tgh{padding:0;background:none;border-radius:0;font:700 1.02rem/1.3 var(--cond);color:var(--ink)}.tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;border-radius:8px;min-height:54px;padding:10px 14px}
+.qid{flex:none;font:700 .8rem/1.6 var(--cond);color:var(--mute);min-width:2.6em;font-variant-numeric:tabular-nums}.tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;border-radius:8px;min-height:54px;padding:10px 14px}
 .tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}.tgt .tname{flex:1;font:inherit;color:inherit}
 .tgt .chev{width:18px;height:18px;flex:none}.tgt[aria-expanded="true"] .chev{transform:rotate(90deg)}
-.tgrp.shut{gap:0}.tgrp.shut > details.ritem{display:none}
 #b-list .ritem>summary>div{font-weight:600}
 .optcap{margin:12px 0 6px;font-size:.85rem;color:var(--mute);font-weight:600;text-transform:none}
-.blegend{margin:10px 0 0;margin-top:8px}
 .srow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer;color:inherit}
 .srow .qt{flex:1;min-width:0}
 .srow .sline{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
@@ -227,7 +217,6 @@ td.n{text-align:right;white-space:nowrap}
 .choice b .ico{color:var(--sign)}
 #home-sum{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 #home-sum h2, #home-sum h3{font:700 1rem var(--cond);margin:0 0 2px}
-#home-about{margin:18px 2px 0}
 /* Test: the question is the sign; tags sit above it, not on it. */
 .sign > div{border:0!important}
 .qtext{font:700 1.22rem/1.38 var(--cond);letter-spacing:.005em}
@@ -239,21 +228,15 @@ td.n{text-align:right;white-space:nowrap}
 #v-bank > .panel{padding:14px}
 .seg button{min-height:40px;font-size:.92rem}
 #b-count{font-size:.85rem}
-.tgrp{gap:0}
-.tgrp:first-of-type{border-top:1px solid var(--line);border-radius:12px 12px 0 0;margin-top:12px}
-.tgrp:last-of-type{border-radius:0 0 12px 12px}
 .tsep{margin:22px 2px 8px}
 .tgt .chev{color:var(--sign)}
 .tgt span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
-.tgrp:not(.shut){padding-bottom:10px}
-.tgrp:not(.shut) .tgh{border-bottom:1px solid var(--line);margin-bottom:8px;color:var(--sign)}
 .ritem{margin:0 10px 8px}
 /* Bottom tabs: a green bar marks where you are. */
 nav.tabs button{font-size:.74rem}
 nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
 /* Tùy chỉnh đề groups */
 .ogrp + .ogrp{border-top:1px solid var(--line);padding-top:14px}
-#b-list:has(> .tgrp){gap:0}
 .qchips .chip{font-size:.74rem}
 /* Tùy chỉnh đề header: arrow, name and "Về mặc định" on one line, what changed on the line under it */
 .oreset{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--sign);font:600 .84rem/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
@@ -267,7 +250,6 @@ nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;le
 header .wrap{display:flex;align-items:center;gap:8px;padding-right:0;position:static}
 header .brand{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
 header .brand .edition{font-size:.78rem;line-height:1.2}
-header .hicons{display:flex;gap:2px;margin-left:auto}
 header .hico{min-width:44px;min-height:44px;padding:0 10px}
 header .hico[aria-current=page]{color:var(--sign)}
 .tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
@@ -329,9 +311,6 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 @media(min-width:760px){.nextbar{position:sticky;bottom:0;padding:12px 0}}
 .rname{font:700 1.05rem var(--cond);margin-bottom:6px}
 .rtop{display:flex;align-items:center;gap:12px}
-.badge{font:700 .9rem var(--cond);padding:4px 10px;border-radius:20px}
-.badge.pass{background:var(--soft);color:var(--ok)}.badge.fail{background:#fde8e8;color:var(--bad)}
-[data-theme=dark] .badge.fail{background:#3a1d1d}
 .rtop + p{margin:6px 0 0}
 .rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .rbtns .btn{width:100%;justify-content:center}
@@ -446,11 +425,8 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 #b-tdet summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}#b-tdet summary::-webkit-details-marker{display:none}
 #b-tdet summary .olab{margin:0}#b-tdet summary .chev{width:16px;height:16px;margin-left:auto;color:var(--mute)}#b-tdet[open] summary .chev{transform:rotate(90deg)}
 #b-topics{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px;margin-top:6px}
-#b-topics button{width:100%;text-align:left;border-radius:10px;min-height:48px;padding:6px 8px;line-height:1.2;font-size:.88rem}#b-topics button:first-child{font-weight:700}
-.wrapseg{flex-wrap:wrap}.wrapseg button:disabled,.fchips button:disabled{opacity:.45;cursor:not-allowed}
+#b-topics button{width:100%;text-align:left;border-radius:10px;min-height:48px;padding:6px 8px;line-height:1.2;font-size:.88rem}#b-topics button:first-child{font-weight:700}.fchips button:disabled{opacity:.45;cursor:not-allowed}
 .bfold{display:flex;gap:14px}.bfold.hide{display:none}
-.fbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:8px 8px 8px 14px;border-radius:12px;background:color-mix(in srgb,var(--sign) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--sign) 35%,transparent);font-size:.9rem;font-weight:600;color:var(--sign)}.fbar.hide{display:none}
-.fbar .btn{min-height:44px;padding:0 12px;font-size:.88rem;background:var(--surface);border-color:var(--sign);color:var(--sign)}
 .tblk{display:flex;flex-direction:column;gap:inherit}.tblk.shut > details.ritem{display:none}
 .tsep .tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;min-height:44px}.tsep .tgt .ttl{flex:1}.tsep .tgt > span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
 .tsep .tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}
@@ -469,7 +445,6 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .qtl{grid-area:name;display:flex;align-items:center;gap:4px;min-width:0}.qtl .tname{display:block;font:800 1.45rem/1.15 var(--cond);flex:0 1 auto}
 #qpos{grid-area:pos}#q-quit{grid-area:stop;align-self:center}
 .qset{background:none;border:0;color:var(--mute);min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px;padding:0}.qset .ico{width:20px;height:20px}.qset[aria-expanded=true]{color:var(--sign)}.qset.hide{display:none}
-.qsetinfo{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.88rem;color:var(--mute)}.qsetinfo.hide{display:none}
 /* Câu hỏi filters (Pine, Dec 21): each group is a title over its control; topics show what is chosen and open to at most 3 rows that scroll. */
 #b-filters .fgrp{display:grid;gap:6px}#b-filters .olab{margin:0;font-weight:700;font-size:.92rem;color:var(--ink)}
 .fsel{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;padding:0 12px}
@@ -477,7 +452,6 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 #b-tsum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#b-tdet summary .chev{width:16px;height:16px;margin-left:0;color:var(--mute)}#b-tdet[open] summary .chev{transform:rotate(90deg)}
 #b-topics{grid-auto-rows:64px;max-height:calc(3 * 64px + 2 * 6px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}#b-topics button{min-height:0;height:64px}
 .bfold{gap:6px}.fbtn{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer}.fbtn .ico{width:20px;height:20px}
-.fbar{margin:12px 0 0}
 /* Đề tự chọn (i): a small popup under the name. */
 .qtl{position:relative}.qpop{position:absolute;top:calc(100% + 6px);left:0;z-index:12;min-width:220px;max-width:min(320px,84vw);display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgb(0 0 0 / .18);font-size:.9rem;color:var(--ink);line-height:1.35}
 .qpop::before{content:"";position:absolute;top:-7px;left:calc(var(--pl,0px) + 12px);width:12px;height:12px;background:var(--surface);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
@@ -488,7 +462,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .tch{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--sign) 12%,var(--surface));color:var(--sign);font-size:.88rem;font-weight:600}
 .tedit{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;color:var(--sign);font-size:.88rem;font-weight:700}.tedit .ico{width:15px;height:15px}
 #b-tdet[open] summary.tpick{border-style:solid;border-color:var(--sign)}
-#b-count.hide{display:none}.bview:has(#b-count.hide){justify-content:flex-end}
+#b-count.hide{display:none}
 /* The count bar: one row with the count and the fold icons; while filtering it turns green and the reset button sits on its own line inside it. */
 .cbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:12px 0 10px;padding:6px 6px 6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);min-height:58px}
 .cbar #b-count{flex:1;min-width:0;font-size:.92rem;color:var(--mute)}
@@ -509,7 +483,6 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M19 19v2H6"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -519,10 +492,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
-<symbol id="i-group" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
 </svg>
 <header><div class="wrap"><div class="brand"><h1>Luyện thi viết DMV</h1><span class="edition" id="edition"></span></div><button type="button" class="linkbtn hback" id="h-back">‹ Luyện thi</button><button class="btn quiet hico" id="go-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Sáng / tối"><svg class="ico"><use href="#i-moon"/></svg></button></div></header>
 <nav class="tabs" aria-label="Mục chính"><div class="wrap">
@@ -653,8 +623,6 @@ const level = id => { const r = rate(id); if (r == null) return ''; if (r >= .5 
 const isWeak = id => { const x = st(id); return x.s && (x.l === 0 || x.w / x.s >= .34); };
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const weight = q => { const x = st(q.id); if (!x.s) return 2.5; return Math.max(1 + 5 * (x.w / x.s) + (x.l === 0 ? 2 : 0) - Math.min(x.k, 4) * .35, .15); };
-const wsample = (pool, n) => { pool = pool.slice(); const out = []; while (out.length < n && pool.length) { const ws = pool.map(weight), tot = ws.reduce((a, b) => a + b, 0); let r = Math.random() * tot, i = 0; while (i < ws.length - 1 && r > ws[i]) { r -= ws[i]; i++; } out.push(pool.splice(i, 1)[0]); } return out; };
 
 /* ---------- drawings (own SVG, not copied) ---------- */
 const ART = (() => {
@@ -770,7 +738,7 @@ $('a-method').textContent = 'Câu hỏi lấy từ đề mẫu DMV và các bộ
 
 /* ---------- nav ---------- */
 const views = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about'];
-const tabOf = { home: 'home', quiz: 'home', result: '', bank: 'bank', stats: 'home', nums: 'nums', about: '' }; tabOf.quiz = ''; // the test page, the result page and Cài đặt & Thông tin are pages of their own: no tab marked
+const tabOf = { home: 'home', quiz: '', result: '', bank: 'bank', stats: 'home', nums: 'nums', about: '' }; // the test page, the result page and Cài đặt & Thông tin are pages of their own: no tab marked
 let cur = 'home';
 let toastT = 0;
 const toast = txt => { const t = $('toast'); $('toast-t').textContent = txt; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 5000); };
@@ -796,9 +764,8 @@ const show = (v, fromHash) => {
 };
 const fromHash = () => { const v = location.hash.slice(1); show(views.includes(v) ? v : 'home', true); };
 window.addEventListener('popstate', fromHash);
-let prevV = 'home';
 $('stats-back').onclick = () => show('home');
-$('go-info2').onclick = () => { prevV = cur; show('about'); };
+$('go-info2').onclick = () => show('about');
 // Theme icon: one tap switches light/dark (the info page still offers "Theo máy").
 const effTheme = () => document.documentElement.dataset.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 const syncThemeIcon = () => { const dark = effTheme() === 'dark'; $('go-theme').querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon'); };
