@@ -634,6 +634,8 @@ test('Câu hỏi: one list; Số câu keeps topic groups, other sorts drop them;
   await page.locator('#b-topics button').first().click();
   await page.locator('#b-sort').selectOption('freq');
   await expect(page.locator('#b-list .tsep')).toHaveCount(0);
+  await expect(page.locator('#b-count')).toHaveText(`${BANK.questions.length} câu`); // a sort hides nothing: plain bar, no reset
+  await expect(page.locator('#b-reset')).toBeHidden();
   await expect(page.locator('#b-fold')).toBeHidden();
   await expect(page.locator('#b-list details.ritem')).toHaveCount(BANK.questions.length);
   await page.locator('#b-sort').selectOption('id');
