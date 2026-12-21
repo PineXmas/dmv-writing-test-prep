@@ -140,31 +140,3 @@ test('new sign questions (T-008)', async ({ page }) => {
   });
   await page.screenshot({ path: `review/out/${test.info().project.name}-S-signs.png` });
 });
-
-// Desktop bottom-tab options (mockup only: styles added here, the page itself is unchanged).
-const TABOPT = {
-  A: `nav.tabs .wrap{max-width:692px!important;padding:0!important;margin:2px auto 16px!important;display:flex!important;gap:4px!important;border-bottom:1px solid var(--line)}
-nav.tabs button{font-size:1rem!important;min-height:48px!important;padding:0 16px!important;border-radius:0!important;background:none!important}
-nav.tabs button[aria-current=page]::before{top:auto!important;bottom:-1px!important;left:10px!important;right:10px!important;height:3px!important;border-radius:3px 3px 0 0!important}`,
-  B: `header .wrap{flex-wrap:nowrap!important}nav.tabs{margin-left:auto}nav.tabs .wrap{max-width:none!important;padding:0!important;margin:0!important;display:flex!important;gap:2px!important}
-nav.tabs button{font-size:1rem!important;min-height:44px!important;padding:0 14px!important;border-radius:10px!important;background:none!important}
-nav.tabs button[aria-current=page]{background:color-mix(in srgb,var(--sign) 12%,transparent)!important}nav.tabs button[aria-current=page]::before{display:none}#go-theme{margin-left:8px!important}`,
-  C: `nav.tabs .wrap{width:fit-content!important;max-width:none!important;margin:6px auto 16px!important;display:flex!important;gap:4px!important;padding:4px!important;background:var(--surface);border:1px solid var(--line);border-radius:14px}
-nav.tabs button{font-size:1rem!important;min-height:44px!important;padding:0 20px!important;border-radius:10px!important;background:none!important}
-nav.tabs button[aria-current=page]{background:var(--sign)!important;color:#fff!important}nav.tabs button[aria-current=page]::before{display:none}`,
-};
-test('desktop tab options', async ({ page }) => {
-  test.skip(test.info().project.name !== 'desktop', 'desktop only');
-  for (const v of ['home', 'bank']) {
-    await page.goto(PAGE);
-    if (v !== 'home') await page.locator(`nav.tabs button[data-v="${v}"]`).click();
-    await shot(page, `T0-now-${v}`);
-    for (const k of Object.keys(TABOPT)) {
-      await page.goto(PAGE);
-      if (k === 'B') await page.evaluate(() => { const h = document.querySelector('header .wrap'); h.insertBefore(document.querySelector('nav.tabs'), document.getElementById('go-theme')); });
-      await page.addStyleTag({ content: TABOPT[k] });
-      if (v !== 'home') await page.locator(`nav.tabs button[data-v="${v}"]`).click();
-      await shot(page, `T${k}-${v}`);
-    }
-  }
-});

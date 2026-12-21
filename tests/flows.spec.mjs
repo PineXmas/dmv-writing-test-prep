@@ -1,0 +1,158 @@
+// Multi-step test flows (Pine, Dec 21): start a test from Luyện thi, finish it, retry the wrong ones,
+// then start another, and check the count, the title and the saved settings at every step.
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const PAGE = pathToFileURL(resolve('dist/index.html')).href;
+const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
+const byText = new Map(BANK.questions.map(q => [q.q, q]));
+const ADULT = BANK.meta.testFormat.adult;
+
+let errors;
+test.beforeEach(async ({ page }) => {
+  errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto(PAGE);
+});
+test.afterEach(() => { expect(errors, 'no script errors on the page').toEqual([]); });
+
+const tab = (page, v) => page.locator(`nav.tabs button[data-v="${v}"]`);
+const title = page => page.locator('#tname');
+const pos = page => page.locator('#qpos');
+
+// Answers one question, right or wrong on purpose.
+async function answer(page, correct) {
+  const q = byText.get(await page.locator('#qtext').textContent());
+  expect(q).toBeTruthy();
+  await page.locator(`#qopts .opt[data-oi="${correct ? q.answer : (q.answer + 1) % q.options.length}"]`).click();
+}
+// Answers questions until the result page shows; the first `wrong` answers are wrong.
+async function finish(page, wrong) {
+  for (let k = 0; await page.locator('#v-quiz').isVisible(); k++) { await answer(page, k >= wrong); await page.locator('#q-next').click(); }
+  await expect(page.locator('#v-result')).toBeVisible();
+}
+async function expectTest(page, name, n) {
+  await expect(page.locator('#v-quiz')).toBeVisible();
+  await expect(title(page)).toHaveText(name);
+  await expect(pos(page)).toHaveText(`Câu 1/${n}`);
+}
+const wrongCount = page => page.locator('.rgrp.bad > summary b');
+
+test("Pine's case: Thi thử, retry the wrong ones, then Làm đề khác is a full Thi thử again", async ({ page }) => {
+  await page.locator('#go-adult').click();
+  await page.locator('#exam-yes').click();
+  await expectTest(page, 'Thi thử (từ 18 tuổi)', ADULT.questions);
+  await finish(page, 14);
+  await expect(wrongCount(page)).toHaveText('14');
+  await page.locator('#r-wrong').click();
+  await expectTest(page, 'Làm lại câu sai', 14);
+  await finish(page, 3);
+  await expect(wrongCount(page)).toHaveText('3');
+  // A second retry repeats only the last round's wrong ones.
+  await page.locator('#r-wrong').click();
+  await expectTest(page, 'Làm lại câu sai', 3);
+  await finish(page, 0);
+  await expect(page.locator('#r-wrong')).toBeDisabled();
+  await page.locator('#r-again').click();
+  await expectTest(page, 'Thi thử (từ 18 tuổi)', ADULT.questions);
+});
+
+for (const [name, open, label, n] of [
+  ['Làm 20 câu ngẫu nhiên', '#go-rand', '20 câu ngẫu nhiên', 20],
+  ['Làm 20 câu số cần nhớ', '#go-numsP', 'Số cần nhớ', 20],
+]) {
+  test(`${name}: result, retry, Làm đề khác keeps ${n} questions and the title`, async ({ page }) => {
+    await page.locator(open).click();
+    await expectTest(page, label, n);
+    await finish(page, 5);
+    await page.locator('#r-wrong').click();
+    await expectTest(page, 'Làm lại câu sai', 5);
+    await finish(page, 2);
+    await page.locator('#r-again').click();
+    await expectTest(page, label, n);
+  });
+}
+
+test('Tự tạo đề: the settings stay after a retry, after a reload mid-test, and after a cancelled dialog', async ({ page }) => {
+  await page.locator('#go-custom').click();
+  await page.locator('#o-nseg button[data-n="10"]').click();
+  await page.locator('#custom-yes').click();
+  await expectTest(page, 'Đề tự tạo', 10);
+  await finish(page, 4);
+  await page.locator('#r-wrong').click();
+  await expectTest(page, 'Làm lại câu sai', 4);
+  await finish(page, 1);
+  await page.locator('#r-again').click();
+  await expectTest(page, 'Đề tự tạo', 10);
+  // Reload in the middle: the test comes back, and the settings are still there for Làm đề khác.
+  await answer(page, true); await page.locator('#q-next').click();
+  await page.reload();
+  await page.locator('#go-resume').click();
+  await expect(title(page)).toHaveText('Đề tự tạo');
+  await expect(pos(page)).toHaveText('Câu 2/10');
+  await finish(page, 0);
+  // Opening Tự tạo đề and cancelling changes nothing.
+  await tab(page, 'home').click();
+  await page.locator('#go-custom').click();
+  await page.locator('#o-nseg button[data-n="36"]').click();
+  await page.locator('#custom-no').click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.setup.v1')).c.n)).toBe(10);
+});
+
+test('Ôn câu yếu: Làm đề khác keeps the chosen count', async ({ page }) => {
+  const ids = BANK.questions.slice(0, 30).map(q => q.id);
+  await page.addInitScript(ids => { const S = {}; ids.forEach(id => S[id] = { s: 2, w: 2, l: 0, k: 0, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, ids);
+  await page.reload();
+  await page.locator('#go-weak').click();
+  await page.locator('#weak-seg button', { hasText: /^10$/ }).click();
+  await page.locator('#weak-yes').click();
+  await expectTest(page, 'Ôn câu yếu', 10);
+  await finish(page, 6);
+  await page.locator('#r-wrong').click();
+  await expectTest(page, 'Làm lại câu sai', 6);
+  await finish(page, 6);
+  await page.locator('#r-again').click();
+  await expectTest(page, 'Ôn câu yếu', 10);
+});
+
+test('Dừng & chấm điểm: only answered questions are scored, then Làm đề khác is a full test again', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  for (let k = 0; k < 3; k++) { await answer(page, k > 0); await page.locator('#q-next').click(); }
+  await page.locator('#q-quit').click();
+  await page.locator('#quit-yes').click();
+  await expect(page.locator('#v-result')).toBeVisible();
+  await expect(page.locator('.rgrp.bad > summary b')).toHaveText('1');
+  await page.locator('#r-again').click();
+  await expectTest(page, '20 câu ngẫu nhiên', 20);
+});
+
+test('leaving a test through the tabs keeps it; Làm tiếp brings it back where it was', async ({ page }) => {
+  await page.locator('#go-numsP').click();
+  await answer(page, true); await page.locator('#q-next').click();
+  await answer(page, false);
+  await tab(page, 'bank').click();
+  await expect(page.locator('#v-bank')).toBeVisible();
+  await tab(page, 'home').click(); // goes back to the unfinished test
+  await expect(pos(page)).toHaveText('Câu 2/20');
+  await tab(page, 'home').click(); // then to Luyện thi
+  await expect(page.locator('#go-resume')).toBeVisible();
+  await page.locator('#go-resume').click();
+  await expect(title(page)).toHaveText('Số cần nhớ');
+  await expect(pos(page)).toHaveText('Câu 2/20');
+});
+
+test('starting another Luyện thi choice mid-test asks first, then replaces the settings', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await answer(page, true);
+  await tab(page, 'home').click(); await tab(page, 'home').click();
+  await page.locator('#go-numsP').click();
+  await expect(page.locator('#busy-ask')).toBeVisible();
+  await page.locator('#busy-yes').click();
+  await expectTest(page, 'Số cần nhớ', 20);
+  await finish(page, 0);
+  await page.locator('#r-again').click();
+  await expectTest(page, 'Số cần nhớ', 20);
+});

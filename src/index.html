@@ -431,6 +431,13 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 #o-topics button:first-child{grid-column:auto;font-weight:700}
 #o-nseg button:disabled{opacity:.35;cursor:not-allowed}
 .ocount{margin:8px 0 0;color:var(--mute)}
+/* Cài đặt & Thông tin is a page of its own, so it carries its own title. */
+.ptitle{font:800 1.3rem/1.2 var(--cond);margin:4px 2px 12px}
+/* Desktop: tabs as one underlined row lined up with the page (Pine picked option A, Dec 21). Phone keeps the bottom bar. */
+@media(min-width:760px){nav.tabs .wrap{display:flex;max-width:692px;padding:0;margin:2px auto 16px;gap:4px;border-bottom:1px solid var(--line)}
+nav.tabs button{font-size:1rem;min-height:48px;padding:0 16px;border-radius:0;background:none}
+nav.tabs button[aria-current=page]{background:none}
+nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:10px;height:3px;border-radius:3px 3px 0 0}}
 </style>
 </head>
 <body>
@@ -542,6 +549,7 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 </section>
 
 <section id="v-about" class="hide">
+<h2 class="ptitle">Cài đặt &amp; Thông tin</h2>
 
 <div class="panel"><h2>Giao diện</h2><div class="seg" role="group" aria-label="Giao diện"><button data-th="" aria-pressed="true">Theo máy</button><button data-th="light" aria-pressed="false">Sáng</button><button data-th="dark" aria-pressed="false">Tối</button></div>
 <p class="mute small" style="margin:10px 0 0">Cài đặt và thống kê chỉ lưu trên trình duyệt này.</p></div>
@@ -804,9 +812,11 @@ const finish = () => {
   group('Câu sai', wrong, true, 'bad'); group('Câu đúng', quiz.list.filter(x => right(x.q, x.pick)), !wrong.length, 'good');
   quiz.lastWrong = wrong.map(x => x.q); show('result');
 };
-const goWrong = () => { const w = quiz.lastWrong; const f = () => start(shuffle(w), { instant: true, label: 'Làm lại câu sai', kind: 'wrong', again: f }); f(); };
+// Làm lại câu sai only repeats the last round's wrong questions; it never changes the saved test settings (Pine, Dec 21).
+const goWrong = () => { const w = quiz.lastWrong; if (w && w.length) start(shuffle(w), { instant: true, label: 'Làm lại câu sai', kind: 'wrong' }); };
 $('r-wrong').onclick = goWrong;
-$('r-again').onclick = () => (quiz && quiz.again ? quiz.again() : show('home'));
+// Làm đề khác always runs the saved settings again.
+$('r-again').onclick = () => (setup ? runSetup(setup) : show('home'));
 
 // Tùy chỉnh đề state. Default (Pine): 20 random questions from every topic, answers after each question.
 const opt = { topics: new Set(), all: false, instant: true };
@@ -814,12 +824,25 @@ const pool = () => Q.filter(q => (!opt.topics.size || opt.topics.has(q.topic)) &
 $('n').max = Q.length;
 const want = () => Math.max(1, Math.min(parseInt($('n').value, 10) || 20, Q.length));
 const num = () => opt.all ? pool().length : Math.min(want(), pool().length);
-const goRand = () => { start(shuffle(Q).slice(0, 20), { instant: true, label: '20 câu ngẫu nhiên', kind: 'rand', again: goRand }); };
-const goCustom = () => { start(shuffle(pool()).slice(0, num()), { instant: opt.instant, label: 'Đề tự tạo', kind: 'custom', again: goCustom }); };
-const goWeak = () => { const p = pool(); start(wsample(p, Math.min(num(), p.length)), { instant: true, label: 'Ôn câu yếu', kind: 'weak', again: goWeak }); };
-const goReal = (n, pass, label, kind) => { const f = () => start(shuffle(Q).slice(0, n), { instant: false, pass, label, kind, again: f }); return f; };
 const NUMS = Q.filter(q => q.fact);
-const goNums = () => { start(shuffle(NUMS).slice(0, 20), { instant: true, label: 'Số cần nhớ', kind: 'nums', again: goNums }); };
+// Test settings: fixed when a test starts from a Luyện thi choice, kept (also across reloads) until another Luyện thi choice starts a test.
+const SKEY = 'vndmv.setup.v1'; let setup = null;
+try { setup = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { setup = null; }
+const LABEL = { rand: '20 câu ngẫu nhiên', nums: 'Số cần nhớ', weak: 'Ôn câu yếu', custom: 'Đề tự tạo', adult: 'Thi thử (từ 18 tuổi)', minor: 'Thi thử (dưới 18 tuổi)' };
+const customPool = c => Q.filter(q => (!c.topics.length || c.topics.includes(q.topic)) && (!c.common || q.hot) && (!c.nums || q.fact));
+const runSetup = s => {
+  const o = { label: LABEL[s.kind], kind: s.kind, instant: true };
+  if (s.kind === 'rand') return start(shuffle(Q).slice(0, 20), o);
+  if (s.kind === 'nums') return start(shuffle(NUMS).slice(0, 20), o);
+  if (s.kind === 'weak') return start(shuffle(weakList()).slice(0, s.n), o);
+  if (s.kind === 'adult' || s.kind === 'minor') return start(shuffle(Q).slice(0, F[s.kind].questions), { ...o, instant: false, pass: F[s.kind].passCorrect });
+  if (s.kind === 'custom') { const p = customPool(s.c); return start(shuffle(p).slice(0, s.c.all ? p.length : Math.min(s.c.n, p.length)), { ...o, instant: s.c.instant }); }
+  show('home');
+};
+const startSetup = s => { setup = s; try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} runSetup(s); };
+const goRand = () => startSetup({ kind: 'rand' });
+const goNums = () => startSetup({ kind: 'nums' });
+const goCustom = () => startSetup({ kind: 'custom', c: { topics: [...opt.topics], all: opt.all, n: want(), instant: opt.instant, common: $('common').checked, nums: $('o-nums').checked } });
 const renderNums = () => {
   $('nums-intro').textContent = `${NUMS.length} con số trong sổ tay lái xe. Mỗi số có một câu hỏi để luyện.`;
   const box = $('nums-list'); box.textContent = '';
@@ -836,8 +859,7 @@ $('busy-no').onclick = () => { pending = null; $('busy-ask').close(); };
 $('busy-yes').onclick = () => { $('busy-ask').close(); const f = pending; pending = null; if (f) f(); };
 // Ôn câu yếu: only red/orange questions; each count is offered only when there are enough of them.
 const weakList = () => Q.filter(q => ['r', 'y'].includes(level(q.id)));
-let weakN = 20;
-const goWeakN = n => { const f = () => start(shuffle(weakList()).slice(0, n), { instant: true, label: 'Ôn câu yếu', kind: 'weak', again: f }); weakN = n; f(); };
+const goWeakN = n => startSetup({ kind: 'weak', n });
 const openWeak = () => {
   const W = weakList().length, seg = $('weak-seg'); seg.replaceChildren();
   $('weak-p').textContent = W ? `Bạn có ${W} câu yếu. Chọn số câu:` : 'Chưa có câu yếu. Làm vài đề trước, trang sẽ đánh dấu câu bạn hay sai.';
@@ -863,7 +885,6 @@ const syncHead = () => document.documentElement.style.setProperty('--hh', hdr.of
 const syncScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 4);
 addEventListener('resize', syncHead); addEventListener('scroll', syncScroll, { passive: true });
 $('q-info').onclick = () => { const open = $('qchips').classList.toggle('hide') === false; $('q-info').setAttribute('aria-expanded', String(open)); };
-const AGAIN = { rand: goRand, custom: goCustom, weak: () => goWeakN(weakN), nums: goNums, adult: goReal(F.adult.questions, F.adult.passCorrect, 'Thi thử (từ 18 tuổi)', 'adult'), minor: goReal(F.minor.questions, F.minor.passCorrect, 'Thi thử (dưới 18 tuổi)', 'minor') };
 // Thi thử opens a short check first: pick the age group (remembered), then start. Nothing starts by accident.
 const AGE = 'vndmv.age.v1';
 let age = 'adult'; try { age = JSON.parse(localStorage.getItem(AGE) || '"adult"') === 'minor' ? 'minor' : 'adult'; } catch (e) {}
@@ -877,7 +898,7 @@ $('age-seg').addEventListener('click', e => { const b = e.target.closest('button
 setAge(age);
 $('go-adult').onclick = guard(() => { $('exam-ask').showModal(); $('exam-yes').focus(); });
 $('exam-no').onclick = () => $('exam-ask').close();
-$('exam-yes').onclick = () => { $('exam-ask').close(); AGAIN[age](); };
+$('exam-yes').onclick = () => { $('exam-ask').close(); startSetup({ kind: age }); };
 // The main button says what it will start; the line under "Số câu" says how many match and what the test will take.
 const syncRandTitle = () => {
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
@@ -1014,7 +1035,7 @@ $('s-yes').onclick = () => { S = {}; save(); $('s-no').onclick(); renderStats();
 
 try { const r = JSON.parse(localStorage.getItem(QKEY) || 'null'); const byId = new Map(Q.map(q => [q.id, q]));
   if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => byId.has(id))) {
-    quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.label || 'Bài đang làm', kind: r.kind, again: AGAIN[r.kind], done: false };
+    quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.label || 'Bài đang làm', kind: r.kind, done: false };
   } } catch (e) { clearQuiz(); }
 fromHash();
 // Offline + "add to home screen" only on the GitHub Pages copy (and localhost, for the offline test). Other copies (opened from disk or in a frame) skip it.
