@@ -169,5 +169,6 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   await page.locator('#qopts .opt').first().click();
   await shot(page, 'B08-test-page-back');
   await page.locator('#h-back').click();
+  await page.waitForTimeout(400);
   await shot(page, 'B09-toast-on-luyen-thi');
 });

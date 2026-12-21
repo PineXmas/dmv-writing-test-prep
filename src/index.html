@@ -451,7 +451,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 .fbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:8px 8px 8px 14px;border-radius:12px;background:color-mix(in srgb,var(--sign) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--sign) 35%,transparent);font-size:.9rem;font-weight:600;color:var(--sign)}.fbar.hide{display:none}
 .fbar .btn{min-height:44px;padding:0 12px;font-size:.88rem;background:var(--surface);border-color:var(--sign);color:var(--sign)}
 .tblk{display:flex;flex-direction:column;gap:inherit}.tblk.shut > details.ritem{display:none}
-.tsep .tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;min-height:44px}.tsep .tgt .tname{flex:1}.tsep .tgt > span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
+.tsep .tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;min-height:44px}.tsep .tgt .ttl{flex:1}.tsep .tgt > span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
 .tsep .tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}
 .tsep:has(.tgt){padding-bottom:0;margin-bottom:6px}
 /* Test and result pages: a small "‹ Luyện thi" on its own line above the title. */
@@ -1027,7 +1027,7 @@ const renderBank = () => {
     if (grouped && q.topic !== lastT) {
       lastT = q.topic; const topic = q.topic, n = L.filter(x => x.topic === topic).length, open = narrowed || !shutTopics.has(topic);
       const hd = el('h3', 'tsep'), b = el('button', 'tgt'); b.type = 'button'; b.setAttribute('aria-expanded', String(open));
-      b.append(icon('chev', 'chev'), el('span', 'tname', topic), el('span', null, `${n} câu`)); hd.append(b);
+      b.append(icon('chev', 'chev'), el('span', 'ttl', topic), el('span', null, `${n} câu`)); hd.append(b);
       grp = el('section', 'tblk' + (open ? '' : ' shut')); grp.dataset.topic = topic; grp.append(hd); list.append(grp);
       const g = grp; b.onclick = () => { const shut = g.classList.toggle('shut'); b.setAttribute('aria-expanded', String(!shut)); if (shut) shutTopics.add(topic); else shutTopics.delete(topic); };
     }

@@ -63,6 +63,8 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 
 - **DUI wording** (Pine, Dec 20 1:11 PM): first mention in each question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", plain "DUI" after. #198 keeps its long right answer (only exception in the length check).
 
+- **Dec 21 (Pine), on the branch for review:** desktop tabs as an underlined row lined up with the page (option A); Cài đặt & Thông tin is its own page (title, no back button, no tab marked); test settings are fixed when a Luyện thi choice starts a test and kept across reloads, Làm lại câu sai never changes them, Làm đề khác reruns them; "‹ Luyện thi" on the test page keeps the test, on the result page ends the session; a 5-second note "Bài thi đã được lưu…" when a test is left; Câu hỏi: one list by topic (each opens and closes, Mở/Thu gọn tất cả), filter groups Chủ đề (folded) / Sắp xếp theo / Loại câu hỏi, only Số câu keeps topic groups, Sai nhiều nhất and Hay sai greyed with a hint until there is a wrong answer, a titled Ghi chú, a "Đang lọc" bar with Hiện toàn bộ câu hỏi. Flow tests in tests/flows.spec.mjs.
+
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
 - 1.17.0: #192's longer wrong answers ("…và bị cảnh sát chặn xe lại", "…có người bị thương hoặc chết") are mine, so the spelled-out right answer doesn't stand out

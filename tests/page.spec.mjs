@@ -344,6 +344,7 @@ test('bank groups by topic, shows a fixed number per question, and the dot legen
   const topics = [...new Set(BANK.questions.map(q => q.topic))];
   await expect(page.locator('#b-list h3.tsep')).toHaveCount(topics.length);
   await expect(page.locator('#b-list h3.tsep').first()).toContainText(topics[0]);
+  await expect(page.locator('#b-list h3.tsep .ttl').first()).toBeVisible(); // the topic name shows, not only its count
   await expect(page.locator('#b-legend')).toBeVisible();
   await expect(page.locator('#b-legend')).toContainText('Chưa làm');
   await expect(page.locator('#b-legend')).toContainText('Hay sai');
