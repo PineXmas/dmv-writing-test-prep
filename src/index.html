@@ -459,7 +459,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 body.testing .hback,body.onresult .hback{display:inline-flex}body.onresult header .brand{display:none}
 /* Toast: noticeable, closes itself after 5 seconds, never blocks the page. */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:min(92vw,480px);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f2321;color:#fff;font-size:.92rem;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.toast[hidden]{display:none}.toast button{background:none;border:0;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.toast button .ico{width:18px;height:18px}
+.toast{pointer-events:none}.toast[hidden]{display:none}.toast button{pointer-events:auto;background:none;border:0;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.toast button .ico{width:18px;height:18px}
 @media(prefers-reduced-motion:no-preference){.toast:not([hidden]){animation:toastin .2s ease-out}}@keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}}
 @media(min-width:760px){.toast{bottom:24px}}
 </style>
