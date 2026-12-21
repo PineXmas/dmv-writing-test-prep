@@ -763,6 +763,7 @@ const show = (v, fromHash) => {
   if (v === 'quiz' && !(quiz && !quiz.done)) v = 'home';
   if (v === 'result' && !(quiz && quiz.done)) v = 'home';
   const was = cur; cur = v;
+  if (was !== v) document.querySelectorAll('dialog[open]').forEach(d => d.close()); // e.g. the phone's back button while a dialog is open
   // Leaving an unfinished test: a short note says it was kept (Pine, Dec 21).
   if (was === 'quiz' && v !== 'quiz' && quiz && !quiz.done) toast('Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.');
   document.body.classList.toggle('onresult', v === 'result');
