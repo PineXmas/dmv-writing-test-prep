@@ -148,20 +148,19 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   await page.locator('#b-ftoggle').click();
   await shot(page, 'B02-filters-no-history');
   await page.locator('#b-tdet summary').click();
+  await page.locator('#b-topics button').nth(1).click();
+  await page.locator('#b-topics button').nth(4).click();
   await shot(page, 'B03-filters-topics-open');
   await page.locator('[data-f="img"]').click();
   await page.locator('#b-ftoggle').click();
   await shot(page, 'B04-filtered-bar-A');
-  // option B: the same "Hiện toàn bộ câu hỏi" bar, moved up under the search line
-  await page.evaluate(() => { const b = document.getElementById('b-fbar'); document.querySelector('#v-bank .btools').after(b); b.style.marginTop = '10px'; });
-  await shot(page, 'B05-filtered-bar-B');
   await page.goto(PAGE);
   await page.evaluate(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 1, w: 0, l: 1, k: 1, t: 1 } })), BANK.questions[0].id);
   await page.reload();
   await page.locator('nav.tabs button[data-v="bank"]').click();
   await page.locator('#b-ftoggle').click();
   await shot(page, 'B06-filters-never-wrong');
-  await page.locator('[data-s="freq"]').click();
+  await page.locator('#b-sort').selectOption('freq');
   await page.locator('#b-ftoggle').click();
   await shot(page, 'B07-sorted-flat');
   await page.goto(PAGE);
@@ -171,4 +170,13 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   await page.locator('#h-back').click();
   await page.waitForTimeout(400);
   await shot(page, 'B09-toast-on-luyen-thi');
+  // Đề tự chọn with its (i) open
+  await page.goto(PAGE);
+  await page.locator('#go-custom').click();
+  if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();
+  await page.locator('#o-topics button').nth(1).click();
+  await page.locator('#o-nseg button[data-n="10"]').click();
+  await page.locator('#custom-yes').click();
+  await page.locator('#q-set').click();
+  await shot(page, 'B10-custom-test-info');
 });

@@ -44,7 +44,7 @@ const wrongCount = page => page.locator('.rgrp.bad > summary b');
 test("Pine's case: Thi thử, retry the wrong ones, then Làm đề khác is a full Thi thử again", async ({ page }) => {
   await page.locator('#go-adult').click();
   await page.locator('#exam-yes').click();
-  await expectTest(page, 'Thi thử (từ 18 tuổi)', ADULT.questions);
+  await expectTest(page, 'Thi thử', ADULT.questions);
   await finish(page, 14);
   await expect(wrongCount(page)).toHaveText('14');
   await page.locator('#r-wrong').click();
@@ -57,12 +57,12 @@ test("Pine's case: Thi thử, retry the wrong ones, then Làm đề khác is a f
   await finish(page, 0);
   await expect(page.locator('#r-wrong')).toBeDisabled();
   await page.locator('#r-again').click();
-  await expectTest(page, 'Thi thử (từ 18 tuổi)', ADULT.questions);
+  await expectTest(page, 'Thi thử', ADULT.questions);
 });
 
 for (const [name, open, label, n] of [
   ['Làm 20 câu ngẫu nhiên', '#go-rand', '20 câu ngẫu nhiên', 20],
-  ['Làm 20 câu số cần nhớ', '#go-numsP', 'Số cần nhớ', 20],
+  ['Làm 20 câu số cần nhớ', '#go-numsP', '20 câu số cần nhớ', 20],
 ]) {
   test(`${name}: result, retry, Làm đề khác keeps ${n} questions and the title`, async ({ page }) => {
     await page.locator(open).click();
@@ -80,19 +80,24 @@ test('Tự tạo đề: the settings stay after a retry, after a reload mid-test
   await page.locator('#go-custom').click();
   await page.locator('#o-nseg button[data-n="10"]').click();
   await page.locator('#custom-yes').click();
-  await expectTest(page, 'Đề tự tạo', 10);
+  await expectTest(page, 'Đề tự chọn', 10);
+  // the (i) next to the name shows this test's settings
+  await expect(page.locator('#q-setinfo')).toBeHidden();
+  await page.locator('#q-set').click();
+  await expect(page.locator('#q-setinfo')).toContainText('Chủ đề: Tất cả');
+  await expect(page.locator('#q-setinfo')).toContainText('10 câu');
   await finish(page, 4);
   await page.locator('#r-wrong').click();
   await expectTest(page, 'Làm lại câu sai', 4);
   await finish(page, 1);
   await page.locator('#r-again').click();
-  await expectTest(page, 'Đề tự tạo', 10);
+  await expectTest(page, 'Đề tự chọn', 10);
   // Reload in the middle: the test comes back, and the settings are still there for Làm đề khác.
   await answer(page, true); await page.locator('#q-next').click();
   await page.reload();
   await page.waitForSelector('#v-quiz:not(.hide), #go-resume:not(.hide)');
   if (await page.locator('#go-resume').isVisible()) await page.locator('#go-resume').click();
-  await expect(title(page)).toHaveText('Đề tự tạo');
+  await expect(title(page)).toHaveText('Đề tự chọn');
   await expect(pos(page)).toHaveText('Câu 2/10');
   await finish(page, 0);
   // Opening Tự tạo đề and cancelling changes nothing.
@@ -141,7 +146,7 @@ test('leaving a test through the tabs keeps it; Làm tiếp brings it back where
   await tab(page, 'home').click(); // then to Luyện thi
   await expect(page.locator('#go-resume')).toBeVisible();
   await page.locator('#go-resume').click();
-  await expect(title(page)).toHaveText('Số cần nhớ');
+  await expect(title(page)).toHaveText('20 câu số cần nhớ');
   await expect(pos(page)).toHaveText('Câu 2/20');
 });
 
@@ -152,10 +157,10 @@ test('starting another Luyện thi choice mid-test asks first, then replaces the
   await page.locator('#go-numsP').click();
   await expect(page.locator('#busy-ask')).toBeVisible();
   await page.locator('#busy-yes').click();
-  await expectTest(page, 'Số cần nhớ', 20);
+  await expectTest(page, '20 câu số cần nhớ', 20);
   await finish(page, 0);
   await page.locator('#r-again').click();
-  await expectTest(page, 'Số cần nhớ', 20);
+  await expectTest(page, '20 câu số cần nhớ', 20);
 });
 
 test('"‹ Luyện thi" on the test page keeps the test and says so; on the result page it ends the session', async ({ page }) => {
@@ -165,14 +170,14 @@ test('"‹ Luyện thi" on the test page keeps the test and says so; on the resu
   await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('#toast')).toBeVisible();
   await expect(page.locator('#toast')).toHaveAttribute('role', 'status');
-  await expect(page.locator('#toast-t')).toContainText('Bài thi đã được lưu');
+  await expect(page.locator('#toast-t')).toHaveText('Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.'); // same words on every page
   await page.locator('#toast-x').click();
   await expect(page.locator('#toast')).toBeHidden();
   await page.locator('#go-resume').click();
   await expect(pos(page)).toHaveText('Câu 2/20');
   // switching tab mid-test shows the note too, and it closes by itself
   await tab(page, 'nums').click();
-  await expect(page.locator('#toast-t')).toHaveText('Bài thi đã được lưu. Vào Luyện thi để làm tiếp.');
+  await expect(page.locator('#toast-t')).toHaveText('Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.');
   await expect(page.locator('#toast')).toBeHidden({ timeout: 8000 });
   await tab(page, 'home').click();
   await finish(page, 0);
@@ -183,4 +188,18 @@ test('"‹ Luyện thi" on the test page keeps the test and says so; on the resu
   await expect(page.locator('#toast')).toBeHidden();
   await expect(page.locator('#go-resume')).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'))).toBeNull();
+});
+
+test('test, result and Cài đặt & Thông tin are pages of their own: no tab is lit there', async ({ page }) => {
+  const lit = () => page.locator('nav.tabs button[aria-current="page"]');
+  await page.locator('#go-rand').click();
+  await expect(page.locator('#v-quiz')).toBeVisible();
+  await expect(lit()).toHaveCount(0);
+  await expect(page.locator('#q-set')).toBeHidden(); // only Đề tự chọn has the (i)
+  await finish(page, 0);
+  await expect(lit()).toHaveCount(0);
+  await page.locator('#h-back').click();
+  await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
+  await page.locator('#go-info2').click();
+  await expect(lit()).toHaveCount(0);
 });

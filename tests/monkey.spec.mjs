@@ -78,8 +78,8 @@ for (const seed of SEEDS) {
       expect(errors, `no script errors (${where})`).toEqual([]);
       expect(s.shown.length, `exactly one screen shown, got ${s.shown.join(',')} (${where})`).toBe(1);
       expect(s.cur, `at most one bottom tab marked current (${where})`).toBeLessThanOrEqual(1);
-      // The test page and Cài đặt & Thông tin are pages of their own, so no tab is marked there; every other page marks one.
-      expect(s.cur, `the right number of tabs marked current (${where})`).toBe(['quiz', 'about'].includes(s.shown[0]) ? 0 : 1);
+      // The test page, the result page and Cài đặt & Thông tin are pages of their own, so no tab is marked there; every other page marks one.
+      expect(s.cur, `the right number of tabs marked current (${where})`).toBe(['quiz', 'result', 'about'].includes(s.shown[0]) ? 0 : 1);
       expect(s.wide, `nothing wider than the screen (${where})`).toBeLessThanOrEqual(1);
       expect(s.storeOk, `saved data still reads back (${where})`).toBe(true);
       expect(s.dialogs, `at most one dialog open (${where})`).toBeLessThanOrEqual(1);

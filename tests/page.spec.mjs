@@ -61,7 +61,7 @@ test('random 20: feedback after each question, score at the end', async ({ page 
   await expect(page.locator('#r-head .ring .big')).toHaveText('15');
   await expect(page.locator('#r-head .rres')).toHaveText('Chưa đạt'); // 15 is under the 16 needed
   await expect(page.locator('#r-list .ritem')).toHaveCount(20);
-  await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('nav.tabs button[aria-current="page"]')).toHaveCount(0); // the result page is its own page
   // retry the wrong ones
   await page.locator('#r-wrong').click();
   await expect(page.locator('#qpos')).toHaveText('Câu 1/5');
@@ -570,11 +570,11 @@ test('"Hiện toàn bộ câu hỏi" shows only while the list is narrowed, and 
   await expect(reset).toHaveText('Hiện toàn bộ câu hỏi');
   await page.locator('#b-ftoggle').click();
   await page.locator('[data-f="img"]').click();
-  await page.locator('[data-s="freq"]').click();
+  await page.locator('#b-sort').selectOption('freq');
   await reset.click();
   await expect(reset).toBeHidden();
   await expect(page.locator('#b-q')).toHaveValue('');
-  await expect(page.locator('[data-s="id"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#b-sort')).toHaveValue('id');
   await expect(page.locator('[data-f="img"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
   await page.locator('#b-tdet summary').click();
@@ -622,11 +622,18 @@ test('Câu hỏi: one list; Số câu keeps topic groups, other sorts drop them;
   await page.locator('#b-ftoggle').click();
   for (const t of ['Chủ đề', 'Sắp xếp theo', 'Loại câu hỏi']) await expect(page.locator('#b-filters .olab', { hasText: t })).toBeVisible();
   await expect(page.locator('#b-topics')).toBeHidden(); // Chủ đề starts folded
-  await page.locator('[data-s="freq"]').click();
+  await page.locator('#b-tdet summary').click();
+  const box = await page.locator('#b-topics').evaluate(e => ({ h: e.clientHeight, sh: e.scrollHeight, row: e.querySelector('button').offsetHeight }));
+  expect(box.h).toBeLessThanOrEqual(box.row * 3 + 14); // at most 3 rows show
+  expect(box.sh).toBeGreaterThan(box.h); // the rest scrolls
+  await page.locator('#b-topics button').nth(2).click();
+  await expect(page.locator('#b-tsum')).toHaveText(BANK.questions.map(q => q.topic).filter((x, i, a) => a.indexOf(x) === i)[1]); // the chosen topic shows by name
+  await page.locator('#b-topics button').first().click();
+  await page.locator('#b-sort').selectOption('freq');
   await expect(page.locator('#b-list .tsep')).toHaveCount(0);
   await expect(page.locator('#b-fold')).toBeHidden();
   await expect(page.locator('#b-list details.ritem')).toHaveCount(BANK.questions.length);
-  await page.locator('[data-s="id"]').click();
+  await page.locator('#b-sort').selectOption('id');
   await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
   // Ghi chú: one titled legend; questions with pictures show only the icon
   await expect(page.locator('#b-legend .glab')).toHaveText('Ghi chú');
@@ -636,17 +643,17 @@ test('Câu hỏi: one list; Số câu keeps topic groups, other sorts drop them;
 test('Câu hỏi: Sai nhiều nhất and Hay sai are greyed with a fitting hint until there is a wrong answer', async ({ page }) => {
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();
-  await expect(page.locator('[data-s="hard"]')).toBeDisabled();
+  await expect(page.locator('#b-sort option[value="hard"]')).toBeDisabled();
   await expect(page.locator('[data-f="weak"]')).toBeDisabled();
   await expect(page.locator('#b-nohist')).toBeVisible();
   await page.evaluate(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 1, w: 0, l: 1, k: 1, t: 1 } })), BANK.questions[0].id);
   await page.reload(); await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click();
   // history but never wrong: still greyed, with its own hint
-  await expect(page.locator('[data-s="hard"]')).toBeDisabled();
+  await expect(page.locator('#b-sort option[value="hard"]')).toBeDisabled();
   await expect(page.locator('#b-nohist')).toContainText('Bạn chưa sai câu nào');
   await page.evaluate(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 1, w: 1, l: 0, k: 0, t: 1 } })), BANK.questions[0].id);
   await page.reload(); await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click();
-  await expect(page.locator('[data-s="hard"]')).toBeEnabled();
+  await expect(page.locator('#b-sort option[value="hard"]')).toBeEnabled();
   await expect(page.locator('#b-nohist')).toBeHidden();
   await page.locator('[data-f="weak"]').click();
   await expect(page.locator('#b-count')).toHaveText('1 câu');
