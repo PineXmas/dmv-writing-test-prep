@@ -143,9 +143,8 @@ test('leaving a test through the tabs keeps it; Làm tiếp brings it back where
   await answer(page, false);
   await tab(page, 'bank').click();
   await expect(page.locator('#v-bank')).toBeVisible();
-  await tab(page, 'home').click(); // goes back to the unfinished test
-  await expect(pos(page)).toHaveText('Câu 2/20');
-  await tab(page, 'home').click(); // then to Luyện thi
+  await tab(page, 'home').click(); // Luyện thi itself, not the test
+  await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('#go-resume')).toBeVisible();
   await page.locator('#go-resume').click();
   await expect(title(page)).toHaveText('20 câu số cần nhớ');
@@ -155,7 +154,7 @@ test('leaving a test through the tabs keeps it; Làm tiếp brings it back where
 test('starting another Luyện thi choice mid-test asks first, then replaces the settings', async ({ page }) => {
   await page.locator('#go-rand').click();
   await answer(page, true);
-  await tab(page, 'home').click(); await tab(page, 'home').click();
+  await tab(page, 'home').click();
   await page.locator('#go-numsP').click();
   await expect(page.locator('#busy-ask')).toBeVisible();
   await page.locator('#busy-yes').click();
@@ -204,4 +203,24 @@ test('test, result and Cài đặt & Thông tin are pages of their own: no tab i
   await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
   await page.locator('#go-info2').click();
   await expect(lit()).toHaveCount(0);
+});
+
+test('Luyện thi tab always opens Luyện thi, even with a test in progress (Pine bug, Dec 21)', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await answer(page, true); await page.locator('#q-next').click();
+  for (const v of ['bank', 'nums']) {
+    await tab(page, v).click();
+    await expect(page.locator('#v-' + v)).toBeVisible();
+    await tab(page, 'home').click();
+    await expect(page.locator('#v-home')).toBeVisible();
+    await expect(page.locator('#v-quiz')).toBeHidden();
+    await expect(page.locator('#go-resume')).toBeVisible();
+    await expect(tab(page, 'home')).toHaveAttribute('aria-current', 'page');
+  }
+  await page.locator('#go-resume').click();
+  await expect(pos(page)).toHaveText('Câu 2/20');
+  await finish(page, 0);
+  await expect(page.locator('#v-result')).toBeVisible();
+  await tab(page, 'home').click();
+  await expect(page.locator('#v-home')).toBeVisible();
 });

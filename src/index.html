@@ -804,7 +804,7 @@ const effTheme = () => document.documentElement.dataset.theme || (window.matchMe
 const syncThemeIcon = () => { const dark = effTheme() === 'dark'; $('go-theme').querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon'); };
 $('go-theme').onclick = () => { setTheme(effTheme() === 'dark' ? 'light' : 'dark'); syncThemeIcon(); };
 document.querySelectorAll('[data-th]').forEach(b => b.addEventListener('click', syncThemeIcon)); syncThemeIcon();
-document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { if (b.dataset.v === 'home' && quiz && !quiz.done && cur !== 'home' && cur !== 'quiz') { show('quiz'); return; } show(b.dataset.v); });
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.v)); // a tab always opens its own page; an unfinished test comes back only through "Làm tiếp bài dang dở" (Pine, Dec 21)
 
 /* ---------- shared bits ---------- */
 const chipsFor = (q, light) => { const d = el('div', 'chips'); const c = (t, hot) => d.append(el('span', 'chip' + (light ? ' l' : '') + (hot ? ' hot' : ''), t)); c(q.topic); if (q.hot) c('Thường gặp', 1); if (q.official) c('Đề mẫu DMV'); return d; };

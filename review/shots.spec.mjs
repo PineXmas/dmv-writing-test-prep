@@ -63,13 +63,11 @@ test('tour', async ({ page }) => {
   await shot(page, 'F07-thi-thu-36-dots');                   // 36 questions: dots in 2 rows
   await page.locator('nav.tabs button[data-v="nums"]').click();
   await shot(page, 'F12-so-can-nho');
-  await page.locator('nav.tabs button[data-v="home"]').click(); // back to the unfinished test
-  await page.locator('nav.tabs button[data-v="home"]').click(); // then to Luyện thi
+  await page.locator('nav.tabs button[data-v="home"]').click();
   await page.locator('#go-info2').click();
   await shot(page, 'F13-settings');
   await page.locator('#go-theme').click();
-  await page.locator('nav.tabs button[data-v="home"]').click(); // back to the unfinished test
-  await page.locator('nav.tabs button[data-v="home"]').click(); // then to Luyện thi
+  await page.locator('nav.tabs button[data-v="home"]').click();
   await shot(page, 'F14-dark-home');
   await page.locator('#go-numsP').click();
   if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();

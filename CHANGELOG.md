@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.19.1 — 2026-12-21
+- Fix (Pine's report): with a test unfinished, tapping the Luyện thi tab from Câu hỏi or Số cần nhớ reopened the test. The tab now always opens Luyện thi; the test comes back only through "Làm tiếp bài dang dở". New flow test for this.
+
 ## 1.19.0 — 2026-12-21
 Smaller fixes after using 1.18.0 (Pine approved the screenshots).
 - A test's settings stay fixed from the moment it starts on Luyện thi. "Làm lại câu sai" only repeats the last round's wrong questions; "Làm đề khác" always uses the saved settings (a 36-question Thi thử stays 36). The test name always matches the test: 20 câu ngẫu nhiên, 20 câu số cần nhớ, Thi thử, Ôn X câu yếu, Đề tự chọn, Làm câu sai.
