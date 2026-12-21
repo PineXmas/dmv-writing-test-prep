@@ -49,7 +49,7 @@ for (const seed of SEEDS) {
           });
           els.forEach((e, i) => e.setAttribute('data-monkey', i)); return els.length;
         });
-        expect(n, `something to tap at step ${step}`).toBeGreaterThan(0);
+        expect(n, `something to tap at step ${step}\n${log.slice(-12).join('\n')}\n${await page.evaluate(() => [...document.querySelectorAll('dialog[open]')].map(d => d.id).join(',') + ' | ' + location.hash)}`).toBeGreaterThan(0);
         const el = page.locator(`[data-monkey="${Math.floor(r() * n)}"]`);
         const desc = await el.evaluate(e => `${e.tagName.toLowerCase()}#${e.id || ''} "${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 40)}"`);
         const tag = desc.split('#')[0];
