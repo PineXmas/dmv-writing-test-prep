@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-20 (v1.17.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-21 (v1.18.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.17.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Live:** v1.18.0 (206 questions, renumbered) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 206 questions, 14 topics, numbers #1–206 in topic order with no gaps (renumbered once in 1.18.0; old-to-new list in project files). 54 Thường gặp under the 1.14.0 rule. All 40 questions of the 4 current DMV Vietnamese sample tests are in, tagged Đề mẫu DMV, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).

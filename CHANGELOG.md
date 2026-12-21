@@ -2,6 +2,10 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.18.0 — 2026-12-21
+- Questions renumbered once (Pine's call): #1–#206 in topic order, no gaps. 187 numbers changed (e.g. #36 → #41, #177 → #198, #207 → #20, #209 → #55). Saved progress, stats and tests in progress are kept (they use the hidden id). Old-to-new list in project files.
+- Bank check: every number up to the highest is used or retired, and a "#N" inside a question points to another question. New page test: saved progress follows the hidden id.
+
 ## 1.17.0 — 2026-12-20
 - DUI is spelled out the first time in each question that uses it (#171, #172, #175, #176, #177, #179): "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)" (Pine's wording). #171's wrong answers are a little longer so the right one doesn't stand out; #177 is the one question where Pine accepted a longer right answer (exception in the bank check).
 
