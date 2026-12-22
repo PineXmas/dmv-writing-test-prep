@@ -71,6 +71,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
+- Branch (code review): Dừng with nothing answered says "Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ." and its button reads "Dừng" (not "Dừng và chấm điểm"), since nothing gets graded
 - 1.19.0: Thi thử drops "(từ 18 tuổi)" as a test name, since the result shows the pass mark
 - 1.17.0: #192's longer wrong answers ("…và bị cảnh sát chặn xe lại", "…có người bị thương hoặc chết") are mine, so the spelled-out right answer doesn't stand out
 - 1.16.0: the handbook has no steep-hill sign (p36-37 show none), so I swapped it for the p36 "YIELD TO UPHILL TRAFFIC" sign with the p42 mountain-road rule. The 3 questions' wording and wrong answers are mine; source is handbook only, so none is Thường gặp

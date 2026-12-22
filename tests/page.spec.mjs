@@ -100,9 +100,15 @@ test('stopping a real test early grades only what was answered', async ({ page }
   await expect(page.locator('#r-head')).not.toContainText(`Cần đúng ${ADULT.passCorrect}/`);
 });
 
-test('stopping before answering anything goes straight home', async ({ page }) => {
+test('stopping before answering anything asks first, then goes home and drops the test', async ({ page }) => {
   await page.locator('#go-rand').click();
   await page.locator('#q-quit').click();
+  await expect(page.locator('#quit-ask')).toBeVisible();
+  await expect(page.locator('#quit-p')).toHaveText('Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ.');
+  await page.locator('#quit-no').click();
+  await expect(page.locator('#v-quiz')).toBeVisible();
+  await page.locator('#q-quit').click();
+  await page.locator('#quit-yes').click();
   await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('#go-resume')).toBeHidden();
 });

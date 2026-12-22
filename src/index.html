@@ -620,7 +620,6 @@ const st = id => S[id] || { s: 0, w: 0, l: null, k: 0 };
 const rate = id => { const x = st(id); return x.s ? x.w / x.s : null; };
 const record = (id, ok) => { const x = { ...st(id) }; x.s++; if (!ok) x.w++; x.l = ok ? 1 : 0; x.k = ok ? x.k + 1 : 0; x.t = Date.now(); S[id] = x; save(); };
 const level = id => { const r = rate(id); if (r == null) return ''; if (r >= .5 || (st(id).l === 0 && st(id).s < 3)) return 'r'; if (r >= .2) return 'y'; return 'g'; };
-const isWeak = id => { const x = st(id); return x.s && (x.l === 0 || x.w / x.s >= .34); };
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -815,9 +814,10 @@ $('q-next').onclick = next;
 // Stopping a test with answers asks first in a regular confirm dialog, so one stray tap can't end it.
 const stopNow = () => { if (quiz.list.some(x => x.pick != null)) { quiz.early = quiz.list.length; quiz.list = quiz.list.filter(x => x.pick != null); finish(); } else { quiz = null; clearQuiz(); show('home'); } };
 $('q-quit').onclick = () => {
+  // Always asks first, even with nothing answered (Pine, Dec 21).
   const n = quiz.list.filter(x => x.pick != null).length;
-  if (!n) return stopNow();
-  $('quit-p').textContent = `Bạn đã trả lời ${n}/${quiz.list.length} câu. Chỉ những câu đã trả lời được chấm điểm.`;
+  $('quit-p').textContent = n ? `Bạn đã trả lời ${n}/${quiz.list.length} câu. Chỉ những câu đã trả lời được chấm điểm.` : 'Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ.';
+  $('quit-yes').textContent = n ? 'Dừng và chấm điểm' : 'Dừng';
   $('quit-ask').showModal(); $('quit-no').focus();
 };
 $('quit-no').onclick = () => $('quit-ask').close();
@@ -975,7 +975,7 @@ $('common').addEventListener('input', syncRandTitle);
 
 
 /* ---------- home summary ---------- */
-const summary = () => { const seen = Q.filter(q => st(q.id).s), tot = seen.reduce((a, q) => a + st(q.id).s, 0), w = seen.reduce((a, q) => a + st(q.id).w, 0); return { seen: seen.length, tot, w, mastered: Q.filter(q => st(q.id).k >= 2).length, weak: Q.filter(q => isWeak(q.id)).length }; };
+const summary = () => { const seen = Q.filter(q => st(q.id).s), tot = seen.reduce((a, q) => a + st(q.id).s, 0), w = seen.reduce((a, q) => a + st(q.id).w, 0); return { seen: seen.length, tot, w, mastered: Q.filter(q => st(q.id).k >= 2).length }; };
 const renderHome = () => {
   syncRandTitle();
   const on = busy(); $('go-resume').classList.toggle('hide', !on);
@@ -1024,7 +1024,7 @@ const renderBank = () => {
   syncBankControls();
   const term = $('b-q').value.trim().toLowerCase(), so = bsort;
   const idm = term.match(/^#?(\d{1,3})$/), byNum = idm ? +idm[1] : null;
-  let L = Q.filter(q => (!btopics.size || btopics.has(q.topic)) && (!term || (byNum != null ? q.no === byNum : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))) && (!filt.img || q.img) && (!filt.hot || q.hot) && (!filt.weak || isWeak(q.id)) && (!filt.dmv || q.official) && (!filt.scene || q.imgKind === 'scene'));
+  let L = Q.filter(q => (!btopics.size || btopics.has(q.topic)) && (!term || (byNum != null ? q.no === byNum : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))) && (!filt.img || q.img) && (!filt.hot || q.hot) && (!filt.weak || ['r', 'y'].includes(level(q.id))) && (!filt.dmv || q.official) && (!filt.scene || q.imgKind === 'scene'));
   const nf = Object.values(filt).filter(Boolean).length + (btopics.size ? 1 : 0) + (so !== 'id' ? 1 : 0); $('b-fn').textContent = nf ? ` (${nf})` : '';
   const narrowed = !!(term || nf);
   L.sort((a, b) => a.no - b.no);
@@ -1071,7 +1071,7 @@ $('b-reset').onclick = () => { resetBank(); renderBank(); };
 const renderStats = () => {
   const s = summary(), h = $('s-sum'); h.replaceChildren(el('h2', null, 'Tổng quan'));
   if (!s.seen) h.append(el('p', 'mute small', 'Chưa có dữ liệu trên máy này.'));
-  else { const g = el('div', 'stats3'); const box = (v, t) => { const d = el('div'); d.append(el('b', null, v), el('span', null, t)); g.append(d); }; box(`${s.seen}/${Q.length}`, 'câu đã làm'); box(String(s.tot), 'lượt trả lời'); box(Math.round(100 * s.w / s.tot) + '%', 'lượt sai'); box(String(s.weak), 'câu đang yếu'); h.append(g); }
+  else { const g = el('div', 'stats3'); const box = (v, t) => { const d = el('div'); d.append(el('b', null, v), el('span', null, t)); g.append(d); }; box(`${s.seen}/${Q.length}`, 'câu đã làm'); box(String(s.tot), 'lượt trả lời'); box(Math.round(100 * s.w / s.tot) + '%', 'lượt sai'); box(String(weakList().length), 'câu đang yếu'); h.append(g); }
   const tp = $('s-topics'); tp.replaceChildren(el('h2', null, 'Chủ đề hay sai'));
   const bt = topics.map(t => { const qs = Q.filter(q => q.topic === t && st(q.id).s), tot = qs.reduce((a, q) => a + st(q.id).s, 0), w = qs.reduce((a, q) => a + st(q.id).w, 0); return { t, tot, r: tot ? w / tot : 0 }; }).filter(x => x.tot).sort((a, b) => b.r - a.r);
   if (!bt.length) tp.append(el('p', 'mute small', 'Sẽ hiện sau khi bạn làm bài.'));
