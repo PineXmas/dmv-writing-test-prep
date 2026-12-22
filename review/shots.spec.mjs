@@ -32,6 +32,9 @@ test('tour', async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.evaluate(() => window.scrollTo(0, 9999));
   await shot(page, 'F02c-scrolled-floating-next');            // reference stays clear of the floating button
+  await page.locator('#qfb details.more > summary').click();
+  await page.evaluate(() => window.scrollTo(0, 9999));
+  await shot(page, 'U05-reference-open');                     // only part, page, link and quote
   await page.locator('#q-quit').click();
   await shot(page, 'F03-stop-confirm');
   await page.locator('#quit-no').click();
@@ -61,6 +64,7 @@ test('tour', async ({ page }) => {
   await shot(page, 'F09b-result-correct-opened');
   await page.locator('nav.tabs button[data-v="home"]').click();
   await shot(page, 'F10-home-with-history');
+  if (test.info().project.name === 'phone') { await page.locator('#home-sum summary').click(); await shot(page, 'U01-tien-do-open'); await page.locator('#home-sum summary').click(); }
   await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   await shot(page, 'F07-thi-thu-36-dots');                   // 36 questions: dots in 2 rows
   await page.locator('nav.tabs button[data-v="nums"]').click();
