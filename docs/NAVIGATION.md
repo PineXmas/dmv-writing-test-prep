@@ -1,0 +1,54 @@
+# Pages and moves (state map)
+
+Part of the rulebook ([BEHAVIOR](BEHAVIOR.md)). Drawn from the code as it is on the work branch (Dec 22). **?N** marks a move nobody has decided yet; the numbers match the questions to Pine.
+
+**Works the same everywhere (not drawn):** a tab opens its own page; sun/moon only switches the theme; reload stays on the same page; leaving an unfinished test shows the "Bài thi đã được lưu…" note.
+
+```mermaid
+stateDiagram-v2
+  direction TB
+  state "Luyện thi" as Home
+  state "Hộp chọn đề (Thi thử, Ôn câu yếu, Tự tạo đề)" as Pick
+  state "Hỏi: bỏ bài đang làm?" as Busy
+  state "Bài đang làm" as Test
+  state "Hỏi: Dừng?" as Stop
+  state "Kết quả" as Result
+  state "Thống kê" as Stats
+  state "Câu hỏi" as Bank
+  state "Số cần nhớ" as Nums
+  state "Cài đặt & Thông tin" as About
+
+  [*] --> Home: mở trang
+  Home --> Busy: chọn đề khi có bài dở
+  Busy --> Home: Quay lại
+  Busy --> Pick: Bắt đầu bài mới
+  Home --> Pick: Thi thử / Ôn câu yếu / Tự tạo đề
+  Home --> Test: 20 câu ngẫu nhiên / 20 câu số cần nhớ
+  Pick --> Test: Bắt đầu
+  Pick --> Home: Hủy
+  Home --> Test: Làm tiếp bài dang dở
+  Test --> Home: ‹ Luyện thi (giữ bài)
+  Test --> Stop: Dừng
+  Stop --> Test: Làm tiếp
+  Stop --> Result: Dừng và chấm điểm
+  Stop --> Home: Dừng (chưa trả lời câu nào)
+  Test --> Result: câu cuối
+  Result --> Test: Làm lại câu sai / Làm đề khác
+  Result --> Home: ‹ Luyện thi (xóa cài đặt đề)
+  Home --> Stats: Thống kê ›
+  Stats --> Home: ‹
+  Stats --> Bank: chạm một câu
+  Home --> About: Cài đặt & Thông tin
+  Nums --> Busy: Làm 20 câu số cần nhớ
+```
+
+| Open | Where | What the code does today |
+|---|---|---|
+| ?1 | Back after leaving a test | Back walks the page history, so it can reopen the test page |
+| ?2 | Back with a box open | Back changes the page under the box, and the box closes |
+| ?3 | Back to a result after "‹ Luyện thi" | The result shows again, but "Làm đề khác" goes to Luyện thi |
+| ?4 | Reload or reopen on the result page | The result is gone; lands on Luyện thi |
+| ?5 | Leaving the result by a tab | Keeps the test settings ("‹ Luyện thi" clears them) |
+| ?6 | Câu hỏi search and filters | Kept while switching tabs, cleared by reload or by a Thống kê row |
+| ?7 | Tự tạo đề choices | Kept during a visit, back to default after reload |
+| ?8 | The site open in two browser tabs | The last change wins; the other tab updates on reload |
