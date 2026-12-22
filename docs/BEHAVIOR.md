@@ -15,7 +15,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.
 - The phone's back button moves between pages (address `#bank`, `#nums`, …) instead of leaving the site, by the rules under "Moving between pages". Any open box closes when the page changes.
-- Leaving an unfinished test for another page shows the saved note for 5 s; only "Làm tiếp bài dang dở" brings the test back.
+- Leaving an unfinished test for another page shows the saved note for 4 s; only "Làm tiếp bài dang dở" brings the test back.
 
 ## Luyện thi
 - **Làm 20 câu ngẫu nhiên:** 20 random questions from all 206, answer shown after each. No dialog.
@@ -25,11 +25,12 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. Choices are kept in the dialog; "Về mặc định" resets.
 - **Starting anything while a test is unfinished** asks first ("… đã làm x/y câu. Bỏ bài đó …?"); "Quay lại" keeps the old test, "Bắt đầu bài mới" drops it. What a dropped test leaves in the stats follows the stats rule under Test page.
 - **Làm tiếp bài dang dở** shows only with an unfinished test, with its name and x/y answered.
-- **Tiến độ:** before any answer "Chưa có lịch sử…"; after: x/206 câu đã làm, % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›".
+- **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line "Tiến độ · x/206 câu đã làm", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
 
 ## Test page
 - Name from the fixed list; "Câu x/y"; dots (a bar over 40 questions) colour each answered question.
 - **Stats follow answer visibility, not the test's kind (Pine, Dec 21).** Answer shown after each question: the first pick is final and counts at once (a dropped test keeps what was answered); the answer, explanation and reference show. Answers hidden until the end (Thi thử, or Tự tạo đề's choice): picks can change, nothing shows, and nothing counts until the test is graded at the end or by Dừng; a dropped one counts nothing.
+- "Tài liệu tham khảo" under an answer shows only the handbook part, page, link and the quote that holds the right answer (Pine, Dec 21).
 - Keys: 1/2/3 or A/B/C pick, Enter goes on. "Câu tiếp theo" works only after a pick.
 - **Dừng** always asks first. With no answer: "Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ." and "Dừng" drops the test. With answers: "yes" grades only the answered ones at an 80% mark.
 - The test is saved after every pick and move, and survives a reload or closing the browser.
@@ -45,7 +46,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Modes: tự kiểm tra (answer hidden until a pick) and học (answer shown).
 - Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống).
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
-- Count bar: "206 câu" with no filter; "Đang lọc: x/206 câu" and "Hiện toàn bộ câu hỏi" while filtering (a sort alone is not filtering).
+- Count bar: "206 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/206 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
 - Answering in tự kiểm tra mode counts in the stats, like a test (Pine, Dec 21).
 - "Hay sai" shows the red and orange questions.
 

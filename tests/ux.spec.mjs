@@ -56,7 +56,7 @@ test('2 Câu hỏi count bar: the reset button shows only while filtering, on it
 test('3 Đề tự chọn (i): the chosen topics show as pills', async ({ page }) => {
   await page.locator('#go-custom').click();
   const names = [];
-  for (const k of [0, 3]) { const b = page.locator('#o-topics button[data-t]').nth(k); names.push(await b.getAttribute('data-t')); await b.click(); }
+  for (const k of [1, 3]) { const b = page.locator('#o-topics button[data-t]').nth(k); names.push(await b.getAttribute('data-t')); await b.click(); }
   await page.locator('#custom-yes').click();
   await page.locator('#q-set').click();
   await expect(page.locator('#q-setinfo .pills span')).toHaveText(names);

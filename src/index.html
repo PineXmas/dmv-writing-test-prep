@@ -713,7 +713,7 @@ document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => setTheme(b
 /* ---------- static info ---------- */
 const F = M.testFormat, SRC = M.sources, URL_ = M.sourceUrls || {};
 $('edition').textContent = 'Hạng C, tiếng Việt. Sổ tay lái xe ' + M.handbook.edition.replace('© DMV ', '');
-$('a-hb').textContent = `Bản tiếng Việt ${M.handbook.edition}, bản mới nhất DMV đang có. Số trang trong mỗi câu là số in trên trang sổ tay.`;
+$('a-hb').textContent = `Bản tiếng Việt ${M.handbook.edition}, bản mới nhất DMV đang có. Số trang trong mỗi câu là số in trên trang sổ tay lái xe.`;
 $('hb-link').href = M.handbook.url;
 $('a-fmt').textContent = `DMV ghi điểm đạt là 80%. Từ 18 tuổi: ${F.adult.questions} câu, cần đúng ${F.adult.passCorrect}. Dưới 18 tuổi: ${F.minor.questions} câu, cần đúng ${F.minor.passCorrect}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.`;
 const topics = [...new Set([...Q].sort((a, b) => a.no - b.no).map(q => q.topic))]; // handbook order, same as the numbers
