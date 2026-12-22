@@ -30,7 +30,7 @@ test('mockups', async ({ page }) => {
   await page.locator('#custom-yes').click();
   await page.locator('#q-set').click();
   await shot(page, 'M3-de-tu-chon-info-pills');
-  await page.locator('#qtext').click();
+  await page.keyboard.press('Escape');
   await answer(page, false);
   await page.locator('#qfb details summary').first().click().catch(() => {});
   await page.evaluate(() => window.scrollTo(0, 9999));
