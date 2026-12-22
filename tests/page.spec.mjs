@@ -22,7 +22,7 @@ test.afterEach(() => { expect(errors, 'no script errors on the page').toEqual([]
 
 const tab = (page, v) => page.locator(`nav.tabs button[data-v="${v}"]`);
 // Thống kê and Cài đặt & Thông tin are reached from Luyện thi.
-async function openStats(page) { await tab(page, 'home').click(); await page.locator('#go-stats').click(); }
+async function openStats(page) { await tab(page, 'home').click(); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); }
 async function openSettings(page) { await tab(page, 'home').click(); await page.locator('#go-info2').click(); }
 const current = q => byText.get(q);
 async function answer(page, { correct = true } = {}) {

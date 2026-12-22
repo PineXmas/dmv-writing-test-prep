@@ -122,7 +122,7 @@ test('one meaning of "câu yếu": the red/orange dots, the same count on every 
   await page.locator('#go-weak').click();
   await expect(page.locator('#weak-p')).toHaveText(`Bạn có ${WEAK} câu yếu. Chọn số câu:`);
   await page.locator('#weak-no').click();
-  await page.locator('#go-stats').click();
+  if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
   await expect(page.locator('#s-sum .stats3 div').nth(3)).toContainText('câu đang yếu');
   await expect(page.locator('#s-sum .stats3 div').nth(3).locator('b')).toHaveText(String(WEAK));
   await tab(page, 'bank').click();
@@ -133,7 +133,7 @@ test('one meaning of "câu yếu": the red/orange dots, the same count on every 
 
 test('question dots: red, orange, green and none follow the level rule', async ({ page }) => {
   await seed(page, [[Q[0].id, 3, 2, 1, 1], [Q[1].id, 4, 1, 1, 3], [Q[2].id, 10, 1, 1, 9], [Q[3].id, 1, 1, 0, 0]]);
-  await page.locator('#go-stats').click();
+  if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
   await page.locator('#v-stats details summary').click();
   await page.locator('#s-filter').selectOption('all');
   const dot = no => page.locator(`#s-body .srow[data-no="${no}"] i.dot`);
@@ -169,7 +169,7 @@ const LIT = { home: 'home', bank: 'bank', nums: 'nums', stats: 'home', quiz: '',
 async function goTo(page, from) {
   if (['home', 'bank', 'nums'].includes(from)) return tab(page, from).click();
   await tab(page, 'home').click();
-  if (from === 'stats') return page.locator('#go-stats').click();
+  if (from === 'stats') { if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); return page.locator('#go-stats').click(); }
   if (from === 'about') return page.locator('#go-info2').click();
   if (from === 'quiz') return page.locator('#go-resume').click();
 }

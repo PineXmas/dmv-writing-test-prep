@@ -43,6 +43,6 @@ test('readme screenshots', async ({ page, browser }) => {
   await page.locator('#b-list details summary').first().click();
   await shot(page, '5-questions');
   await page.locator('nav.tabs button[data-v="home"]').click();
-  await page.locator('#go-stats').click();
+  if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
   await shot(page, '6-stats');
 });

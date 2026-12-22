@@ -56,7 +56,7 @@ test('stats with odd numbers in them still show sensible levels and counts', asy
   await page.goto(PAGE);
   await expect(page.locator('#home-sum .stats3 b').first()).toHaveText(`1/${N}`); // only the one sane row counts
   await expect(page.locator('#home-sum .stats3 b').nth(1)).toHaveText('0%'); // wrong capped at seen: 3 of 3
-  await page.locator('#go-stats').click();
+  if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
   await expect(page.locator('#s-sum')).not.toContainText('NaN');
   await expect(page.locator('#v-stats')).toBeVisible();
   await tab(page, 'bank').click();
@@ -110,7 +110,7 @@ test('a long history (every question tried many times) keeps every page working'
   await page.addInitScript(ids => { const S = {}; ids.forEach((id, i) => S[id] = { s: 30 + i, w: i % 7, l: i % 2, k: i % 4, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, Q.map(q => q.id));
   await page.goto(PAGE);
   await expect(page.locator('#home-sum .stats3 b').first()).toHaveText(`${N}/${N}`);
-  await page.locator('#go-stats').click();
+  if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
   await page.locator('#v-stats details summary').click();
   await page.locator('#s-filter').selectOption('all');
   await expect(page.locator('#s-body .srow')).toHaveCount(N);

@@ -1,0 +1,110 @@
+// The 10 UX review items Pine asked to build (Dec 22). Layout facts a script can measure.
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const PAGE = pathToFileURL(resolve('dist/index.html')).href;
+const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
+const Q = BANK.questions, N = Q.length;
+const byText = new Map(Q.map(q => [q.q, q]));
+
+let errors;
+test.beforeEach(async ({ page }) => {
+  errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto(PAGE);
+});
+test.afterEach(() => { expect(errors, 'no script errors on the page').toEqual([]); });
+const tab = (page, v) => page.locator(`nav.tabs button[data-v="${v}"]`);
+const phone = () => test.info().project.name === 'phone';
+const box = l => l.boundingBox();
+async function answer(page, correct = true) {
+  const q = byText.get(await page.locator('#qtext').textContent());
+  await page.locator(`#qopts .opt[data-oi="${correct ? q.answer : (q.answer + 1) % q.options.length}"]`).click();
+  return q;
+}
+const seed = async page => { await page.addInitScript(ids => { const S = {}; ids.slice(0, 30).forEach(id => S[id] = { s: 2, w: 1, l: 1, k: 1, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, Q.map(q => q.id)); await page.reload(); };
+
+test('1 Luyện thi: the 4 test types are a 2x2 grid; Tiến độ folds to one line on phones, open on desktop', async ({ page }) => {
+  await seed(page);
+  const t = await Promise.all(['go-numsP', 'go-adult', 'go-weak', 'go-custom'].map(id => box(page.locator('#' + id))));
+  expect(Math.abs(t[0].y - t[1].y)).toBeLessThan(2); expect(Math.abs(t[2].y - t[3].y)).toBeLessThan(2);
+  expect(t[2].y).toBeGreaterThan(t[0].y + t[0].height - 2);
+  for (const b of t) expect(b.height).toBeGreaterThanOrEqual(44);
+  const sum = page.locator('#home-sum summary');
+  await expect(sum).toHaveText(`Tiến độ · 30/${N} câu đã làm`);
+  await expect(page.locator('#go-stats')).toBeVisible({ visible: !phone() });
+  if (phone()) { await sum.click(); await expect(page.locator('#go-stats')).toBeVisible(); await expect(page.locator('#home-sum .stats3')).toBeVisible(); }
+  else { const r = await box(page.locator('#go-rand')), s = await box(page.locator('#home-sum')); expect(s.x).toBeGreaterThan(r.x + r.width); }
+});
+
+test('2 Câu hỏi count bar: the reset button shows only while filtering, on its own row above the count', async ({ page }) => {
+  await tab(page, 'bank').click();
+  await expect(page.locator('#b-reset')).toBeHidden();
+  await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
+  await page.locator('#b-ftoggle').click();
+  await page.locator('[data-f="img"]').click();
+  const n = Q.filter(q => q.img).length;
+  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: ${n}/${N} câu`); // "Đang lọc" is read out, the eye sees the filter icon
+  await expect(page.locator('#b-count .fmark svg')).toHaveCount(1);
+  const r = await box(page.locator('#b-reset')), c = await box(page.locator('#b-count'));
+  expect(r.y + r.height).toBeLessThanOrEqual(c.y + 1);
+});
+
+test('3 Đề tự chọn (i): the chosen topics show as pills', async ({ page }) => {
+  await page.locator('#go-custom').click();
+  const names = [];
+  for (const k of [0, 3]) { const b = page.locator('#o-topics button[data-t]').nth(k); names.push(await b.getAttribute('data-t')); await b.click(); }
+  await page.locator('#custom-yes').click();
+  await page.locator('#q-set').click();
+  await expect(page.locator('#q-setinfo .pills span')).toHaveText(names);
+});
+
+test('5 Tài liệu tham khảo: only the handbook part, page, link and quote', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  const q = await answer(page, false);
+  const ref = page.locator('#qfb .refbox');
+  await expect(ref).not.toContainText('Cũng có trong');
+  if (q.ref.quote) await expect(ref.locator('.quote')).toHaveText(`“${q.ref.quote}”`);
+});
+
+test('6 Số cần nhớ: its start button has the same name as on Luyện thi', async ({ page }) => {
+  await tab(page, 'nums').click();
+  await expect(page.locator('#go-nums')).toHaveText('Làm 20 câu số cần nhớ');
+  await expect(page.locator('#go-numsP')).toHaveText('Làm 20 câu số cần nhớ');
+});
+
+test('7 Ghi chú stays visible, "Ghi chú" on the same line as the dots', async ({ page }) => {
+  await tab(page, 'bank').click();
+  const l = await box(page.locator('#b-legend .glab')), d = await box(page.locator('#b-legend .grow1'));
+  expect(Math.abs(l.y - d.y)).toBeLessThan(12);
+  await expect(page.locator('#b-legend')).toContainText('Hình tình huống tự vẽ');
+});
+
+test('8 Cài đặt: the handbook note is short and plain', async ({ page }) => {
+  await page.locator('#go-info2').click();
+  const t = await page.locator('#a-hb').textContent();
+  expect(t.length).toBeLessThan(140);
+  expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}|PDF/);
+});
+
+test('9 "‹ Luyện thi": in the header on phones; under the tab row on desktop', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  const b = await box(page.locator('#h-back')), nav = await box(page.locator('nav.tabs'));
+  if (phone()) expect(b.y).toBeLessThan(nav.y);
+  else expect(b.y).toBeGreaterThanOrEqual(nav.y + nav.height - 1);
+  await page.locator('#h-back').click();
+  await expect(page.locator('#v-home')).toBeVisible();
+  await expect(page.locator('header #h-back')).toHaveCount(1); // back in the header when not needed
+});
+
+test('10 the saved-test note closes by itself after about 4 seconds', async ({ page }) => {
+  await page.locator('#go-rand').click(); await answer(page);
+  await tab(page, 'bank').click();
+  await expect(page.locator('#toast')).toBeVisible();
+  await page.waitForTimeout(3000);
+  await expect(page.locator('#toast')).toBeVisible();
+  await expect(page.locator('#toast')).toBeHidden({ timeout: 2500 });
+});
