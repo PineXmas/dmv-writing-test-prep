@@ -296,6 +296,7 @@ test('?7 Tự tạo đề remembers its choices, also after a reload', async ({ 
   await page.locator('#o-nseg [data-n="10"]').click();
   await page.locator('#o-inst-n').click();
   await page.locator('#custom-no').click();
+  await page.waitForFunction(() => !(history.state && history.state.dlg)); // the box's history step is gone
   await page.reload();
   await page.locator('#go-custom').click();
   await expect(page.locator(`#o-topics button[data-t="${name}"]`)).toHaveAttribute('aria-pressed', 'true');

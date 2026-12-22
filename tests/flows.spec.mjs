@@ -102,12 +102,10 @@ test('Tự tạo đề: the settings stay after a retry, after a reload mid-test
   await expect(title(page)).toHaveText('Đề tự chọn');
   await expect(pos(page)).toHaveText('Câu 2/10');
   await finish(page, 0);
-  // Opening Tự tạo đề and cancelling changes nothing.
-  await tab(page, 'home').click();
-  await page.locator('#go-custom').click();
-  await page.locator('#o-nseg button[data-n="36"]').click();
-  await page.locator('#custom-no').click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.setup.v1')).c.n)).toBe(10);
+  // Leaving the result page ends the test: its settings go (Pine, Dec 22).
+  await tab(page, 'home').click();
+  expect(await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'))).toBeNull();
 });
 
 test('Ôn câu yếu: Làm đề khác keeps the chosen count', async ({ page }) => {
