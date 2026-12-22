@@ -44,13 +44,13 @@ stateDiagram-v2
   Nums --> Busy: Làm 20 câu số cần nhớ
 ```
 
-| Open | Where | What the code does today |
-|---|---|---|
-| ?1 | Back after leaving a test | Back walks the page history, so it can reopen the test page |
-| ?2 | Back with a box open | Back changes the page under the box, and the box closes |
-| ?3 | Back to a result after "‹ Luyện thi" | The result shows again, but "Làm đề khác" goes to Luyện thi |
-| ?4 | Reload or reopen on the result page | The result is gone; lands on Luyện thi |
-| ?5 | Leaving the result by a tab | Keeps the test settings ("‹ Luyện thi" clears them) |
-| ?6 | Câu hỏi search and filters | Kept while switching tabs, cleared by reload or by a Thống kê row |
-| ?7 | Tự tạo đề choices | Kept during a visit, back to default after reload |
-| ?8 | The site open in two browser tabs | The last change wins; the other tab updates on reload |
+| Open | Where | Today | Decided (Pine, Dec 22) |
+|---|---|---|---|
+| ?1 | Back after leaving a test | Back walks the page history, so it can reopen the test page | still open |
+| ?2 | Back with a box open | Back changes the page under the box, and the box closes | Back closes the box and stays on the page |
+| ?3 | Back to a result after "‹ Luyện thi" | The result shows again, but "Làm đề khác" goes to Luyện thi | still open (depends on ?7) |
+| ?4 | Reload or reopen on the result page | The result is gone; lands on Luyện thi | Save it: a reload keeps the result (closing the window: still open) |
+| ?5 | Leaving the result by a tab | Keeps the test settings ("‹ Luyện thi" clears them) | Both ways clear them: leaving the result ends the test |
+| ?6 | Câu hỏi search and filters | Kept while switching tabs, cleared by reload or by a Thống kê row | Keep as is |
+| ?7 | Tự tạo đề choices | Kept during a visit, back to default after reload | Save the choices while setting up. Once a test starts, its settings stay with that test until it ends: by leaving its result page, or by confirming a new test over it |
+| ?8 | The site open in two browser tabs | The last change wins; the other tab updates on reload | Keep as is |

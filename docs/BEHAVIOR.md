@@ -57,5 +57,12 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 ## Cài đặt & Thông tin
 - Theme (also the sun/moon icon), sources and handbook links, version.
 
+## Decided, not built yet (Pine, Dec 22; from the DRAFT [NAVIGATION](NAVIGATION.md) map)
+- Back with a box open closes the box and stays on the page.
+- A reload on the result page keeps the result.
+- Leaving the result page any way (tab or "‹ Luyện thi") ends the test and clears its settings.
+- Tự tạo đề remembers its choices (also after a reload). A started test keeps its settings until it ends: its result page is left, or a new test is confirmed over it.
+- Kept as is: Câu hỏi search and filters (kept while switching tabs), two browser tabs (last change wins).
+
 ## Open points for Pine
 - None. Batch 1 answered Dec 21: Q1 one weak rule (red/orange), Q2 80% kept, Q3 kept, Q4 stats by answer visibility, Q5 kept, Q6 Dừng always asks.
