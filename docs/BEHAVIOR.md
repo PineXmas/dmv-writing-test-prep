@@ -21,13 +21,13 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
 - **Ôn câu yếu:** dialog. Weak = red or orange questions. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
 - **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. Choices are kept in the dialog; "Về mặc định" resets.
-- **Starting anything while a test is unfinished** asks first ("… đã làm x/y câu. Bỏ bài đó …?"); "Quay lại" keeps the old test, "Bắt đầu bài mới" drops it. A dropped test never counts in the stats, whatever its kind **[?] Q4 (today answer-after-each tests count each answer when it is picked)**.
+- **Starting anything while a test is unfinished** asks first ("… đã làm x/y câu. Bỏ bài đó …?"); "Quay lại" keeps the old test, "Bắt đầu bài mới" drops it. What a dropped test leaves in the stats follows the stats rule under Test page.
 - **Làm tiếp bài dang dở** shows only with an unfinished test, with its name and x/y answered.
 - **Tiến độ:** before any answer "Chưa có lịch sử…"; after: x/206 câu đã làm, % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›".
 
 ## Test page
 - Name from the fixed list; "Câu x/y"; dots (a bar over 40 questions) colour each answered question.
-- Answer-after-each tests: the first pick is final and counts in the stats at once; the answer, explanation and reference show. Thi thử and "at the end" tests: picks can change, nothing shows, stats count at the end.
+- **Stats follow answer visibility, not the test's kind (Pine, Dec 21).** Answer shown after each question: the first pick is final and counts at once (a dropped test keeps what was answered); the answer, explanation and reference show. Answers hidden until the end (Thi thử, or Tự tạo đề's choice): picks can change, nothing shows, and nothing counts until the test is graded at the end or by Dừng; a dropped one counts nothing.
 - Keys: 1/2/3 or A/B/C pick, Enter goes on. "Câu tiếp theo" works only after a pick.
 - **Dừng** always asks first. With no answer: "Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ." and "Dừng" drops the test. With answers: "yes" grades only the answered ones at an 80% mark.
 - The test is saved after every pick and move, and survives a reload or closing the browser.
@@ -58,5 +58,4 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - Theme (also the sun/moon icon), sources and handbook links, version.
 
 ## Open points for Pine
-- **Q4** On hold (Pine deciding): do answers count the moment they are picked, or only when a test ends or Dừng grades it, and the same for every test or Thi thử special? No change until Pine decides.
-- Batch 1 answered Dec 21: Q1 one weak rule (red/orange), Q2 80% kept, Q3 kept, Q5 kept, Q6 Dừng always asks.
+- None. Batch 1 answered Dec 21: Q1 one weak rule (red/orange), Q2 80% kept, Q3 kept, Q4 stats by answer visibility, Q5 kept, Q6 Dừng always asks.
