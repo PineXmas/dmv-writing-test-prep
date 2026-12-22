@@ -193,13 +193,13 @@ for (const [name, S] of Object.entries(STATES)) {
   });
 }
 test('navigation, result page: every tab opens its own page; the result page lights no tab', async ({ page }) => {
-  await page.locator('#go-rand').click();
-  for (let k = 0; k < 20; k++) { await answer(page, k > 0); await next(page); }
   for (const to of ['home', 'bank', 'nums']) {
+    await tab(page, 'home').click();
+    await page.locator('#go-rand').click();
+    for (let k = 0; k < 20; k++) { await answer(page, k > 0); await next(page); }
     await expectOnly(page, 'result', { lit: '' });
     await tab(page, to).click();
     await expectOnly(page, to, { lit: to, resume: false });
-    await page.goBack(); // Back returns to the result page
   }
 });
 test('switching the theme mid-test keeps the test where it was', async ({ page }) => {
@@ -220,4 +220,85 @@ test('reload on any page with an unfinished test keeps that page; the test waits
     await page.reload();
     await expectOnly(page, v, { lit: v, resume: true });
   }
+});
+
+// Pine's decisions of Dec 22 (NAVIGATION.md ?1-?8).
+const SKEY = 'vndmv.setup.v1';
+const saved = (page, k) => page.evaluate(k => localStorage.getItem(k), k);
+async function finishRand(page) { await page.locator('#go-rand').click(); for (let k = 0; k < 20; k++) { await answer(page, k > 0); await next(page); } await expect(page.locator('#v-result')).toBeVisible(); }
+
+test('?2 Back with a box open closes the box and stays on the page', async ({ page }) => {
+  await tab(page, 'bank').click(); await tab(page, 'home').click();
+  await page.locator('#go-adult').click();
+  await expect(page.locator('#exam-ask')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('#exam-ask')).toBeHidden();
+  await expectOnly(page, 'home', { lit: 'home', resume: false });
+  // a box closed by its own button leaves no extra step: the next Back goes to the page before
+  await page.locator('#go-custom').click(); await page.locator('#custom-no').click();
+  await page.goBack();
+  await expectOnly(page, 'bank', { lit: 'bank' });
+  // the same on the test page: Back closes the Dừng box, the test stays
+  await tab(page, 'home').click();
+  await page.locator('#go-rand').click(); await answer(page, true);
+  await page.locator('#q-quit').click();
+  await page.goBack();
+  await expect(page.locator('#quit-ask')).toBeHidden();
+  await expectOnly(page, 'quiz', { lit: '' });
+});
+
+test('?1 Back never reopens the test page; only Làm tiếp does', async ({ page }) => {
+  await page.locator('#go-rand').click(); await answer(page, true); await next(page);
+  await tab(page, 'bank').click();
+  await page.goBack(); // skips the test page, lands on Luyện thi
+  await expectOnly(page, 'home', { lit: 'home', resume: true });
+  await page.locator('#go-resume').click();
+  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+  await page.goBack(); // Back from the test page itself: the page before, test kept
+  await expectOnly(page, 'home', { lit: 'home', resume: true });
+});
+
+test('?3 ?5 leaving the result any way ends the test: settings cleared, Back never brings it back', async ({ page }) => {
+  await finishRand(page);
+  expect(await saved(page, SKEY)).not.toBeNull();
+  await tab(page, 'bank').click();
+  expect(await saved(page, SKEY)).toBeNull();
+  await page.goBack();
+  await expectOnly(page, 'home', { lit: 'home', resume: false });
+  // Làm đề khác and Làm lại câu sai keep the settings, however many times
+  await finishRand(page);
+  await page.locator('#r-wrong').click(); for (let k = 0; k < 1; k++) { await answer(page, true); await next(page); }
+  await page.locator('#r-again').click();
+  await expect(page.locator('#tname')).toHaveText('20 câu ngẫu nhiên');
+  expect(JSON.parse(await saved(page, SKEY))).toEqual({ kind: 'rand' });
+});
+
+test('?4 the result stays on a reload and on a new visit, until the result page is left', async ({ page }) => {
+  await finishRand(page);
+  const score = await page.locator('#r-head .ring .big').textContent();
+  await page.reload();
+  await expectOnly(page, 'result', { lit: '' });
+  await expect(page.locator('#r-head .ring .big')).toHaveText(score);
+  await page.goto(PAGE);
+  await expectOnly(page, 'result', { lit: '' });
+  await page.locator('#r-again').click(); // its own buttons still work after a reload
+  await expect(page.locator('#tname')).toHaveText('20 câu ngẫu nhiên');
+  await page.goto(PAGE); // the result was left: a new visit opens Luyện thi, with the new test waiting
+  await expectOnly(page, 'home', { lit: 'home', resume: true });
+});
+
+test('?7 Tự tạo đề remembers its choices, also after a reload', async ({ page }) => {
+  await page.locator('#go-custom').click();
+  const count = {}; for (const q of Q) count[q.topic] = (count[q.topic] || 0) + 1;
+  const name = Object.keys(count).sort((a, b) => count[b] - count[a])[0]; // big enough for 10
+  const t1 = page.locator(`#o-topics button[data-t="${name}"]`);
+  await t1.click();
+  await page.locator('#o-nseg [data-n="10"]').click();
+  await page.locator('#o-inst-n').click();
+  await page.locator('#custom-no').click();
+  await page.reload();
+  await page.locator('#go-custom').click();
+  await expect(page.locator(`#o-topics button[data-t="${name}"]`)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#o-nseg [data-n="10"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#o-inst-n')).toHaveAttribute('aria-pressed', 'true');
 });

@@ -743,11 +743,14 @@ let toastT = 0;
 const toast = txt => { const t = $('toast'); $('toast-t').textContent = txt; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 5000); };
 $('toast-x').onclick = () => { clearTimeout(toastT); $('toast').hidden = true; };
 // "‹ Luyện thi" on the test page keeps the test; on the result page it ends the session (the saved settings are cleared).
-$('h-back').onclick = () => { if (cur === 'result') { setup = null; try { localStorage.removeItem(SKEY); } catch (e) {} } show('home'); };
+$('h-back').onclick = () => show('home');
 const show = (v, fromHash) => {
   if (v === 'quiz' && !(quiz && !quiz.done)) v = 'home';
   if (v === 'result' && !(quiz && quiz.done)) v = 'home';
   const was = cur; cur = v;
+  // Leaving the result page ends the test (Pine, Dec 22): its saved result goes; its settings go too,
+  // unless one of its own buttons (Làm lại câu sai, Làm đề khác) starts the next test.
+  if (was === 'result' && v !== 'result') { clearResult(); if (v !== 'quiz') { setup = null; try { localStorage.removeItem(SKEY); } catch (e) {} } }
   if (was !== v) document.querySelectorAll('dialog[open]').forEach(d => d.close()); // e.g. the phone's back button while a dialog is open
   // Leaving an unfinished test: a short note says it was kept (Pine, Dec 21).
   if (was === 'quiz' && v !== 'quiz' && quiz && !quiz.done) toast('Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.');
@@ -758,11 +761,23 @@ const show = (v, fromHash) => {
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'quiz') renderQ(); if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'nums') renderNums(); if (v === 'home') renderHome();
   const want = v === 'home' ? '' : '#' + v;
-  if (!fromHash && location.hash !== want) { try { history.pushState(null, '', want || location.pathname + location.search); } catch (e) {} }
+  if (!fromHash && location.hash !== want) { try { history[history.state && history.state.dlg ? 'replaceState' : 'pushState'](null, '', want || location.pathname + location.search); } catch (e) {} }
   window.scrollTo(0, 0);
 };
 const fromHash = () => { const v = location.hash.slice(1); show(views.includes(v) ? v : 'home', true); };
-window.addEventListener('popstate', fromHash);
+// Back and Forward (Pine, Dec 22): with a box open, Back closes the box and stays on the page; Back never brings
+// back the test page (only "Làm tiếp bài dang dở" does) or a result that was left. A reload still stays put.
+let skipPop = false;
+window.addEventListener('popstate', () => {
+  if (skipPop) { skipPop = false; return; }
+  const open = document.querySelector('dialog[open]'); if (open) { open.close(); return; }
+  let v = location.hash.slice(1); if (!views.includes(v)) v = 'home';
+  if (v === 'quiz' || (v === 'result' && cur !== 'result')) { history.back(); return; } // skip it: one step further back
+  show(v, true);
+});
+// Every box gets one history entry while open, so the phone's Back closes it; closing it any other way takes the entry back off.
+const openBox = d => { d.showModal(); if (!(history.state && history.state.dlg)) { try { history.pushState({ dlg: 1 }, '', location.href); } catch (e) {} } };
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (history.state && history.state.dlg && !document.querySelector('dialog[open]')) { skipPop = true; history.back(); } }));
 $('stats-back').onclick = () => show('home');
 $('go-info2').onclick = () => show('about');
 // Theme icon: one tap switches light/dark (the info page still offers "Theo máy").
@@ -818,15 +833,21 @@ $('q-quit').onclick = () => {
   const n = quiz.list.filter(x => x.pick != null).length;
   $('quit-p').textContent = n ? `Bạn đã trả lời ${n}/${quiz.list.length} câu. Chỉ những câu đã trả lời được chấm điểm.` : 'Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ.';
   $('quit-yes').textContent = n ? 'Dừng và chấm điểm' : 'Dừng';
-  $('quit-ask').showModal(); $('quit-no').focus();
+  openBox($('quit-ask')); $('quit-no').focus();
 };
 $('quit-no').onclick = () => $('quit-ask').close();
 $('quit-yes').onclick = () => { $('quit-ask').close(); stopNow(); };
 document.addEventListener('keydown', e => { if ($('v-quiz').classList.contains('hide') || !quiz) return; const m = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 }[e.key.toLowerCase()]; if (m != null) { const b = $('qopts').children[m]; if (b && !b.disabled) b.click(); } else if (e.key === 'Enter' && !$('q-next').disabled && !(e.target.closest && e.target.closest('summary'))) { e.preventDefault(); next(); } });
 
+const RKEY = 'vndmv.result.v1';
+const clearResult = () => { try { localStorage.removeItem(RKEY); } catch (e) {} };
+const saveResult = () => { try { localStorage.setItem(RKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), early: quiz.early || 0, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
 const finish = () => {
   if (!quiz.instant) quiz.list.forEach(x => record(x.q.id, right(x.q, x.pick)));
-  quiz.done = true; clearQuiz();
+  quiz.done = true; clearQuiz(); saveResult(); renderResult(); show('result');
+};
+// The result page, kept on a reload or a new visit until it is left (Pine, Dec 22).
+const renderResult = () => {
   const n = quiz.list.length, nr = quiz.list.filter(x => right(x.q, x.pick)).length, need = quiz.early ? Math.ceil(n * .8) : (quiz.pass || Math.ceil(n * .8)), passed = nr >= need;
   const note = quiz.early ? `Bạn dừng sau ${n}/${quiz.early} câu. Tính theo mức 80%: cần đúng ${need}.` : `Cần đúng ${need} câu.`;
   const h = $('r-head'), C = 2 * Math.PI * 40, ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -845,7 +866,7 @@ const finish = () => {
   };
   const group = (title, list, open, cls) => { if (!list.length) return; const g = el('details', 'rgrp ' + cls); g.open = open; const s = el('summary'); s.append(el('span', null, title), el('b', null, String(list.length))); const box = el('div', 'rgbody'); list.forEach(x => box.append(item(x))); g.append(s, box); l.append(g); };
   group('Câu sai', wrong, true, 'bad'); group('Câu đúng', quiz.list.filter(x => right(x.q, x.pick)), !wrong.length, 'good');
-  quiz.lastWrong = wrong.map(x => x.q); show('result');
+  quiz.lastWrong = wrong.map(x => x.q);
 };
 // Làm lại câu sai only repeats the last round's wrong questions; it never changes the saved test settings (Pine, Dec 21).
 const goWrong = () => { const w = quiz.lastWrong; if (w && w.length) start(shuffle(w), { instant: true, label: LABEL.wrong, kind: 'wrong' }); };
@@ -893,7 +914,7 @@ const renderNums = () => {
 };
 // Starting anything while a test is unfinished asks first; the old test is dropped only when the new one starts.
 const busy = () => !!(quiz && !quiz.done); let pending = null;
-const guard = f => () => { if (busy()) { pending = f; $('busy-p').textContent = `"${quiz.label}", đã làm ${quiz.list.filter(x => x.pick != null).length}/${quiz.list.length} câu. Bỏ bài đó để bắt đầu bài mới?`; $('busy-ask').showModal(); $('busy-no').focus(); } else f(); };
+const guard = f => () => { if (busy()) { pending = f; $('busy-p').textContent = `"${quiz.label}", đã làm ${quiz.list.filter(x => x.pick != null).length}/${quiz.list.length} câu. Bỏ bài đó để bắt đầu bài mới?`; openBox($('busy-ask')); $('busy-no').focus(); } else f(); };
 $('busy-no').onclick = () => { pending = null; $('busy-ask').close(); };
 $('busy-yes').onclick = () => { $('busy-ask').close(); const f = pending; pending = null; if (f) f(); };
 // Ôn câu yếu: only red/orange questions; each count is offered only when there are enough of them.
@@ -908,10 +929,10 @@ const openWeak = () => {
   const inp = $('weak-n'); inp.max = W; inp.value = Math.min(W, 15);
   for (const o of opts) { const b = el('button', null, o.label); b.type = 'button'; b.disabled = !o.ok; b.setAttribute('aria-pressed', String(o === pick)); b.onclick = () => { pick = o; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('weak-own').classList.toggle('hide', !o.own); if (o.own) inp.focus(); }; seg.append(b); }
   $('weak-yes').onclick = () => { const n = pick.own ? Math.max(1, Math.min(W, Math.round(+inp.value || 0))) : pick.n; $('weak-ask').close(); goWeakN(n); };
-  $('weak-ask').showModal();
+  openBox($('weak-ask'));
 };
 $('weak-no').onclick = () => $('weak-ask').close();
-const openCustom = () => { syncRandTitle(); $('custom-ask').showModal(); };
+const openCustom = () => { syncRandTitle(); openBox($('custom-ask')); };
 $('custom-no').onclick = () => $('custom-ask').close();
 $('custom-yes').onclick = () => { $('custom-ask').close(); goCustom(); };
 $('o-nums').addEventListener('input', () => syncRandTitle());
@@ -940,11 +961,14 @@ const setAge = a => {
 };
 $('age-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setAge(b.dataset.age); });
 setAge(age);
-$('go-adult').onclick = guard(() => { $('exam-ask').showModal(); $('exam-yes').focus(); });
+$('go-adult').onclick = guard(() => { openBox($('exam-ask')); $('exam-yes').focus(); });
 $('exam-no').onclick = () => $('exam-ask').close();
 $('exam-yes').onclick = () => { $('exam-ask').close(); startSetup({ kind: age }); };
 // The main button says what it will start; the line under "Số câu" says how many match and what the test will take.
+const OKEY = 'vndmv.custom.v1';
+const saveOpt = () => { try { localStorage.setItem(OKEY, JSON.stringify({ topics: [...opt.topics], all: opt.all, n: want(), common: $('common').checked, nums: $('o-nums').checked, instant: opt.instant })); } catch (e) {} };
 const syncRandTitle = () => {
+  saveOpt();
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
   const tp = T.length === 1 ? ` về ${T[0]}` : T.length > 1 ? ` về ${T.length} chủ đề` : '';
   $('custom-yes').textContent = !Y ? 'Bắt đầu' : `Bắt đầu (${n} câu)`;
@@ -1102,6 +1126,15 @@ try { const r = JSON.parse(localStorage.getItem(QKEY) || 'null'); const byId = n
   if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => byId.has(id))) {
     quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.kind === 'weak' ? weakLabel(r.ids.length) : LABEL[r.kind] || r.label || 'Bài đang làm', kind: r.kind, info: r.info || '', done: false };
   } } catch (e) { clearQuiz(); }
+// Restore: the saved result (it wins over the address), the Tự tạo đề choices.
+try { const r = JSON.parse(localStorage.getItem(RKEY) || 'null'); const byId = new Map(Q.map(q => [q.id, q]));
+  if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => byId.has(id)) && !busy()) {
+    quiz = { list: r.ids.map((id, k) => ({ q: byId.get(id), order: r.order[k], pick: r.picks[k] })), i: 0, instant: true, pass: r.pass || undefined, early: r.early || 0, label: r.label, kind: r.kind, info: r.info, done: true };
+    renderResult(); try { history.replaceState(null, '', '#result'); } catch (e) {}
+  } else clearResult(); } catch (e) { clearResult(); }
+try { const o = JSON.parse(localStorage.getItem(OKEY) || 'null');
+  if (o) { opt.topics = new Set((o.topics || []).filter(t => topics.includes(t))); opt.all = !!o.all; $('n').value = String(Math.max(1, Math.min(+o.n || 20, Q.length))); $('common').checked = !!o.common; $('o-nums').checked = !!o.nums;
+    $('o-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t ? opt.topics.has(x.dataset.t) : !opt.topics.size))); setInstant(o.instant !== false); } } catch (e) {}
 fromHash();
 // Offline + "add to home screen" only on the GitHub Pages copy (and localhost, for the offline test). Other copies (opened from disk or in a frame) skip it.
 if ((location.protocol === 'https:' && /\.github\.io$/.test(location.hostname)) || location.hostname === 'localhost') {
