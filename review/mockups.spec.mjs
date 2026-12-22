@@ -19,8 +19,7 @@ test('mockups', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(PAGE);
   await shot(page, 'M1-luyen-thi-grid');
-  await page.locator('#home-sum summary').click();
-  await shot(page, 'M1b-tien-do-open');
+  if (test.info().project.name === 'phone') { await page.locator('#home-sum summary').click(); await shot(page, 'M1b-tien-do-open'); }
   await page.emulateMedia({ colorScheme: 'dark' });
   await shot(page, 'M1c-luyen-thi-dark');
   await page.emulateMedia({ colorScheme: 'light' });

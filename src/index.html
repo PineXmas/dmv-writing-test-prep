@@ -438,11 +438,11 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .split .choice b .ico{width:26px;height:26px;padding:6px;border-radius:10px;background:var(--okbg);box-sizing:content-box}
 #home-sum details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;font-weight:600}
 #home-sum details summary::-webkit-details-marker{display:none}
-#home-sum details summary .chev{transition:transform .2s}
-#home-sum details[open] summary .chev{transform:rotate(180deg)}
+#home-sum details summary .chev{transition:transform .2s;transform:rotate(90deg)}
+#home-sum details[open] summary .chev{transform:rotate(-90deg)}
 /* M6 desktop: presets on the left, Tiến độ open on the right */
-@media(min-width:760px){#v-home:not(.hide){display:grid;grid-template-columns:3fr 2fr;column-gap:16px;align-items:start}
-#v-home>*{grid-column:1}#v-home>#home-sum{grid-column:2;grid-row:1 / span 3;margin-top:0}#v-home>.footset{grid-column:1 / -1}}
+@media(min-width:760px){#v-home:not(.hide){display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto auto auto 1fr;column-gap:16px;align-items:start}
+#v-home>*{grid-column:1}#v-home>#home-sum{grid-column:2;grid-row:1 / span 4;margin-top:0}#v-home>.footset{grid-column:1 / -1}}
 /* M2 Câu hỏi count bar: row 1 the reset button (only when filtering), row 2 count + fold icons */
 .cbar{flex-wrap:wrap}.cbar #b-reset{order:-1;width:100%;margin:0 0 8px;font-weight:700}
 .cbar .fmark{display:inline-flex;align-items:center;gap:6px}.cbar .fmark .ico{width:18px;height:18px}
