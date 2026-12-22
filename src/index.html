@@ -615,6 +615,10 @@ const icon = (n, cls) => { const s = document.createElementNS('http://www.w3.org
 /* ---------- stats on this device ---------- */
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+// Keep only sane rows for questions that still exist (old or damaged data never shows as NaN or -200%).
+{ const ids = new Set(Q.map(q => q.id)), T = {}; const n = v => Number.isFinite(+v) && +v >= 0 ? Math.floor(+v) : 0;
+  if (S && typeof S === 'object' && !Array.isArray(S)) for (const [id, x] of Object.entries(S)) { if (!ids.has(id) || !x || typeof x !== 'object') continue; const s = n(x.s); if (!s) continue; T[id] = { s, w: Math.min(n(x.w), s), l: x.l === 0 || x.l === 1 ? x.l : null, k: n(x.k), t: n(x.t) }; }
+  S = T; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const st = id => S[id] || { s: 0, w: 0, l: null, k: 0 };
 const rate = id => { const x = st(id); return x.s ? x.w / x.s : null; };
