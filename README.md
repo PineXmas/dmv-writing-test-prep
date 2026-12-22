@@ -13,7 +13,7 @@ One static HTML page, no server, no sign-in. Progress and stats stay in the brow
 
 <p>
 <img src="docs/screenshots/1-home.png" width="150" alt="Trang chính">
-<img src="docs/screenshots/2-options.png" width="150" alt="Tùy chỉnh đề">
+<img src="docs/screenshots/2-options.png" width="150" alt="Tự tạo đề">
 <img src="docs/screenshots/3-test.png" width="150" alt="Đang làm bài">
 <img src="docs/screenshots/4-result.png" width="150" alt="Kết quả">
 <img src="docs/screenshots/5-questions.png" width="150" alt="Tab Câu hỏi">
@@ -35,9 +35,9 @@ Current state and open tasks: [docs/STATE.md](docs/STATE.md). How to change, tes
 | `data/question-bank.json` | The 206 questions, checked against the 2025 Vietnamese handbook. |
 | `data/handbook/` | The 2025 Vietnamese handbook PDF and its text by printed page (DMV, CC BY-NC 4.0); the text is used to check every reference. |
 | `scripts/` | `build.mjs` (writes `dist/`), `validate-bank.mjs` and its proof test, `check.sh`. |
-| `tests/` | Playwright browser tests and the random-tap stress test. |
+| `tests/` | Playwright tests: screens, rulebook, whole sessions, real-life cases, random-tap stress. |
 | `review/` | Screenshot runs (README pictures and the debug tour). |
-| `docs/` | State, protocol, UI/UX rules, question ids, sources and method, AI review idea, screenshots, `archive/`. |
+| `docs/` | State, protocol, UI/UX rules and style standard, behavior rulebook and page map, question ids, sources and method, AI review idea, screenshots, `archive/`. |
 | `CHANGELOG.md` | Versions (SemVer). |
 
 ```
