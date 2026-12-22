@@ -55,8 +55,9 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 | ID | Task | Size | Needs |
 |---|---|---|---|
 | T-011 | Finish the page-and-move map: Pine answers ?1–?8 in [NAVIGATION](NAVIGATION.md) (DRAFT); then make it final, drop the draft mark, put the decided moves in [BEHAVIOR](BEHAVIOR.md), add their tests, fix what they catch | small | after Pine's answers; work branch has the code review (not live) |
+| T-012 | Merge the style rules written 2-5 times across redesign layers into one shared set (Pine, Dec 22), and write that set into [UI-UX](UI-UX.md) as the style standard; check with the before/after screenshot compare and list any difference | medium | after T-011 |
 | T-007 | Compare the 10 remaining self-drawn scenes with handbook figures; redraw only where a figure backs it, list the rest | medium | dmv.ca.gov via the cloud browser |
-| T-009 | Số cần nhớ wrong-answer pools (Pine's design, Dec 20): one time, carefully write about 10 realistic wrong values per Số cần nhớ question by value type (fewer where few believable values exist, at least 4, e.g. BAC); never close enough to be a second right answer; the app picks 2 at random each time | medium (one AI pass) | later |
+| T-009 | Số cần nhớ wrong-answer pools (Pine's design, Dec 20; OK to build, Dec 22; after T-012): one time, carefully write about 10 realistic wrong values per Số cần nhớ question by value type (fewer where few believable values exist, at least 4, e.g. BAC); never close enough to be a second right answer; the app picks 2 at random each time | medium (one AI pass) | later |
 | T-010 | Push checks for those pools: right answer never in the pool, no repeats, at least 4, same unit and format as the right answer (push time only) | small | after T-009 |
 | T-004 | AI real-user review on the live site | small per run | only when Pine asks ([AI-REVIEW](AI-REVIEW.md)) |
 
@@ -72,7 +73,6 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
-- Branch (code review): Dừng with nothing answered says "Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ." and its button reads "Dừng" (not "Dừng và chấm điểm"), since nothing gets graded
 - 1.19.0: Thi thử drops "(từ 18 tuổi)" as a test name, since the result shows the pass mark
 - 1.17.0: #192's longer wrong answers ("…và bị cảnh sát chặn xe lại", "…có người bị thương hoặc chết") are mine, so the spelled-out right answer doesn't stand out
 - 1.16.0: the handbook has no steep-hill sign (p36-37 show none), so I swapped it for the p36 "YIELD TO UPHILL TRAFFIC" sign with the p42 mountain-road rule. The 3 questions' wording and wrong answers are mine; source is handbook only, so none is Thường gặp
