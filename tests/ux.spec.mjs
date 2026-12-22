@@ -52,6 +52,10 @@ test('2 Câu hỏi count bar: the reset button shows only while filtering, on it
   await expect(page.locator('#b-count .fmark svg')).toHaveCount(1);
   const r = await box(page.locator('#b-reset')), c = await box(page.locator('#b-count'));
   expect(r.y + r.height).toBeLessThanOrEqual(c.y + 1);
+  // Pine picked M2d3: full width, pale green, thick green border, reset icon; the bar itself stays white (one box)
+  const st = await page.locator('#b-reset').evaluate(b => { const s = getComputedStyle(b), bar = getComputedStyle(b.parentElement); return { bw: s.borderTopWidth, bc: s.borderTopColor, bg: s.backgroundColor, barbg: bar.backgroundColor, ico: !!b.querySelector('svg'), full: b.getBoundingClientRect().width / b.parentElement.clientWidth }; });
+  expect(st).toMatchObject({ bw: '2px', ico: true }); expect(st.full).toBeGreaterThan(0.9); expect(st.bg).not.toBe(st.barbg);
+  expect(st.barbg).toBe(await page.evaluate(() => { const d = document.createElement('div'); d.style.background = 'var(--surface)'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; })); // white box, no tint
 });
 
 test('3 Đề tự chọn (i): the chosen topics show as pills', async ({ page }) => {
