@@ -85,7 +85,6 @@ test('Tự tạo đề: the settings stay after a retry, after a reload mid-test
   await expect(page.locator('#q-setinfo')).toBeHidden();
   await page.locator('#q-set').click();
   await expect(page.locator('#q-setinfo .pills')).toHaveText('Tất cả');
-  await expect(page.locator('#q-setinfo')).toContainText('10 câu');
   await page.locator('body').click({ position: { x: 4, y: 4 } }); // a tap anywhere else closes it (the popup may cover the question on phones)
   await expect(page.locator('#q-setinfo')).toBeHidden();
   await finish(page, 4);

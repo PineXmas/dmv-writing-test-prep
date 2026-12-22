@@ -60,6 +60,7 @@ test('3 Đề tự chọn (i): the chosen topics show as pills', async ({ page }
   await page.locator('#custom-yes').click();
   await page.locator('#q-set').click();
   await expect(page.locator('#q-setinfo .pills span')).toHaveText(names);
+  await expect(page.locator('#q-setinfo')).not.toContainText('câu'); // topics only (Pine, Dec 22)
 });
 
 test('5 Tài liệu tham khảo: only the handbook part, page, link and quote', async ({ page }) => {
@@ -67,7 +68,7 @@ test('5 Tài liệu tham khảo: only the handbook part, page, link and quote', 
   const q = await answer(page, false);
   const ref = page.locator('#qfb .refbox');
   await expect(ref).not.toContainText('Cũng có trong');
-  if (q.ref.quote) await expect(ref.locator('.quote')).toHaveText(`“${q.ref.quote}”`);
+  await expect(ref.locator('p')).toHaveText([/^Mở Sổ tay lái xe DMV \d{4}$/, `${[q.ref.part, q.ref.section].filter(Boolean).join(', ')}, trang ${q.ref.page}`, ...(q.ref.quote ? [`Trích dẫn: “${q.ref.quote}”`] : [])]);
 });
 
 test('6 Số cần nhớ: its start button has the same name as on Luyện thi', async ({ page }) => {

@@ -30,7 +30,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 ## Test page
 - Name from the fixed list; "Câu x/y"; dots (a bar over 40 questions) colour each answered question.
 - **Stats follow answer visibility, not the test's kind (Pine, Dec 21).** Answer shown after each question: the first pick is final and counts at once (a dropped test keeps what was answered); the answer, explanation and reference show. Answers hidden until the end (Thi thử, or Tự tạo đề's choice): picks can change, nothing shows, and nothing counts until the test is graded at the end or by Dừng; a dropped one counts nothing.
-- "Tài liệu tham khảo" under an answer shows only the handbook part, page, link and the quote that holds the right answer (Pine, Dec 21).
+- "Tài liệu tham khảo" under an answer shows three lines only (Pine, Dec 21-22): "Mở Sổ tay lái xe DMV 2025" (link), the part and section with "trang N", and "Trích dẫn: “…”" with the quote that holds the right answer.
 - Keys: 1/2/3 or A/B/C pick, Enter goes on. "Câu tiếp theo" works only after a pick.
 - **Dừng** always asks first. With no answer: "Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ." and "Dừng" drops the test. With answers: "yes" grades only the answered ones at an 80% mark.
 - The test is saved after every pick and move, and survives a reload or closing the browser.

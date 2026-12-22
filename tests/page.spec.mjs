@@ -384,7 +384,7 @@ test('reference link is labelled plainly and names the handbook year', async ({ 
   await expect(more.locator('summary')).toHaveText('Tài liệu tham khảo');
   await more.locator('summary').click();
   const year = BANK.meta.handbook.edition.match(/\d{4}/)[0];
-  await expect(more).toContainText(`Sổ tay hướng dẫn lái xe ${year} - Tài liệu chính thức`);
+  await expect(more.locator('.ropen')).toHaveText(`Mở Sổ tay lái xe DMV ${year}`); // Pine's format, Dec 22
   await expect(page.locator('body')).not.toContainText('như thật');
 });
 
