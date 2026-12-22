@@ -46,8 +46,11 @@ for (const [name, value] of Object.entries(BAD)) {
     await expect(page.locator('#go-resume')).toBeHidden();
     await openTabsWork(page);
     await answer(page); await next(page);
+    const look = () => page.evaluate(() => ({ url: location.href.split('/').pop(), quiz: (localStorage.getItem('vndmv.quiz.v2') || '').slice(0, 60), seeded: localStorage.getItem('test.seeded'), views: [...document.querySelectorAll('main > section, [id^="v-"]')].filter(x => !x.classList.contains('hide')).map(x => x.id).join(','), qpos: document.getElementById('qpos').textContent }));
+    const before = await look();
     await page.reload();
-    await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+    try { await expect(page.locator('#qpos')).toHaveText('Câu 2/20'); }
+    catch (e) { console.log('DIAG ' + JSON.stringify({ before, after: await look(), errors })); throw e; } // why a reload sometimes loses the test
   });
 }
 
