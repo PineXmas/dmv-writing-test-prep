@@ -1,10 +1,8 @@
-# Pages and moves (state map): DRAFT
+# Pages and moves (state map)
 
-> **DRAFT, under discussion with Pine (Dec 22).** Not a rule yet. Once Pine answers ?1–?8, this file becomes final, the draft mark goes, and the decided moves go into [BEHAVIOR](BEHAVIOR.md) with tests (task T-011 in [STATE](STATE.md)).
+Part of the rulebook: the rules are written in [BEHAVIOR](BEHAVIOR.md#moving-between-pages-pine-dec-22-map-in-navigation) and checked by `tests/behavior.spec.mjs`. Final, Pine's answers of Dec 22.
 
-Drawn from the code as it is on the work branch (Dec 22). **?N** marks a move nobody has decided yet; the numbers match the questions to Pine. Phone pictures of the same map: project files, `vietnamese-dmv/review/state-diagram/`.
-
-**Works the same everywhere (not drawn):** a tab opens its own page; sun/moon only switches the theme; reload stays on the same page; leaving an unfinished test shows the "Bài thi đã được lưu…" note.
+**Works the same everywhere (not drawn):** a tab opens its own page; sun/moon only switches the theme; reload stays on the same page; leaving an unfinished test shows the "Bài thi đã được lưu…" note; Back with a box open closes the box; Back skips the test page and a result that was left.
 
 ```mermaid
 stateDiagram-v2
@@ -36,7 +34,7 @@ stateDiagram-v2
   Stop --> Home: Dừng (chưa trả lời câu nào)
   Test --> Result: câu cuối
   Result --> Test: Làm lại câu sai / Làm đề khác
-  Result --> Home: ‹ Luyện thi (xóa cài đặt đề)
+  Result --> Home: ‹ Luyện thi hoặc tab (bài kết thúc, xóa cài đặt đề)
   Home --> Stats: Thống kê ›
   Stats --> Home: ‹
   Stats --> Bank: chạm một câu
@@ -44,13 +42,15 @@ stateDiagram-v2
   Nums --> Busy: Làm 20 câu số cần nhớ
 ```
 
-| Open | Where | Today | Decided (Pine, Dec 22) |
-|---|---|---|---|
-| ?1 | Back after leaving a test | Back walks the page history, so it can reopen the test page | still open |
-| ?2 | Back with a box open | Back changes the page under the box, and the box closes | Back closes the box and stays on the page |
-| ?3 | Back to a result after "‹ Luyện thi" | The result shows again, but "Làm đề khác" goes to Luyện thi | still open (depends on ?7) |
-| ?4 | Reload or reopen on the result page | The result is gone; lands on Luyện thi | Save it: a reload keeps the result (closing the window: still open) |
-| ?5 | Leaving the result by a tab | Keeps the test settings ("‹ Luyện thi" clears them) | Both ways clear them: leaving the result ends the test |
-| ?6 | Câu hỏi search and filters | Kept while switching tabs, cleared by reload or by a Thống kê row | Keep as is |
-| ?7 | Tự tạo đề choices | Kept during a visit, back to default after reload | Save the choices while setting up. Once a test starts, its settings stay with that test until it ends: by leaving its result page, or by confirming a new test over it |
-| ?8 | The site open in two browser tabs | The last change wins; the other tab updates on reload | Keep as is |
+| # | Where | Decided (Pine, Dec 22) |
+|---|---|---|
+| 1 | Back after leaving a test | Back skips the test page; only "Làm tiếp bài dang dở" reopens it |
+| 2 | Back with a box open | Back closes the box and stays on the page |
+| 3 | Back to a result that was left | Never: Back skips it |
+| 4 | Reload or reopen on the result page | The result stays until the result page is left |
+| 5 | Leaving the result | By any tab or "‹ Luyện thi": the test ends, its settings are cleared |
+| 6 | Câu hỏi search and filters | Kept while switching tabs, cleared by reload or a Thống kê row |
+| 7 | Tự tạo đề choices | Remembered, also after reload; a started test keeps its settings until it ends |
+| 8 | The site open in two browser tabs | The last change wins; the other tab updates on reload |
+
+Phone pictures of this map: project files, `vietnamese-dmv/review/state-diagram/`.

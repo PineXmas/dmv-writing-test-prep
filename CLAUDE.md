@@ -7,7 +7,7 @@ Owner: Pine. Works for any developer or AI agent; nothing here needs a special t
 ## Read in this order
 1. [docs/STATE.md](docs/STATE.md): where things stand, open tasks, what waits on Pine. Start here for "next task".
 2. [docs/PROTOCOL.md](docs/PROTOCOL.md): how to make a change, test it and release it.
-3. Only for the kind of work you're doing: [docs/UI-UX.md](docs/UI-UX.md) (any screen or wording change), [docs/BEHAVIOR.md](docs/BEHAVIOR.md) and [NAVIGATION](docs/NAVIGATION.md) (what each page does; NAVIGATION is a DRAFT map of how pages connect; tests follow them),
+3. Only for the kind of work you're doing: [docs/UI-UX.md](docs/UI-UX.md) (any screen or wording change), [docs/BEHAVIOR.md](docs/BEHAVIOR.md) and [NAVIGATION](docs/NAVIGATION.md) (what each page does and how pages connect; tests follow them),
    [docs/question-ids.md](docs/question-ids.md) (adding or removing questions),
    [docs/sources-and-method.md](docs/sources-and-method.md) (where questions come from), [docs/AI-REVIEW.md](docs/AI-REVIEW.md).
 4. `docs/archive/` is cold storage. Don't read it unless Pine asks or you truly need a past detail.

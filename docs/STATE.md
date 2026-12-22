@@ -54,8 +54,7 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
 |---|---|---|---|
-| T-011 | Finish the page-and-move map: Pine answers ?1–?8 in [NAVIGATION](NAVIGATION.md) (DRAFT); then make it final, drop the draft mark, put the decided moves in [BEHAVIOR](BEHAVIOR.md), add their tests, fix what they catch | small | after Pine's answers; work branch has the code review (not live) |
-| T-012 | Merge the style rules written 2-5 times across redesign layers into one shared set (Pine, Dec 22), and write that set into [UI-UX](UI-UX.md) as the style standard; check with the before/after screenshot compare and list any difference | medium | after T-011 |
+| T-012 | Merge the style rules written 2-5 times across redesign layers into one shared set (Pine, Dec 22), and write that set into [UI-UX](UI-UX.md) as the style standard; check with the before/after screenshot compare and list any difference | medium | next |
 | T-007 | Compare the 10 remaining self-drawn scenes with handbook figures; redraw only where a figure backs it, list the rest | medium | dmv.ca.gov via the cloud browser |
 | T-009 | Số cần nhớ wrong-answer pools (Pine's design, Dec 20; OK to build, Dec 22; after T-012): one time, carefully write about 10 realistic wrong values per Số cần nhớ question by value type (fewer where few believable values exist, at least 4, e.g. BAC); never close enough to be a second right answer; the app picks 2 at random each time | medium (one AI pass) | later |
 | T-010 | Push checks for those pools: right answer never in the pool, no repeats, at least 4, same unit and format as the right answer (push time only) | small | after T-009 |

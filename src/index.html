@@ -761,23 +761,20 @@ const show = (v, fromHash) => {
   document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.v === tabOf[v]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'quiz') renderQ(); if (v === 'bank') renderBank(); if (v === 'stats') renderStats(); if (v === 'nums') renderNums(); if (v === 'home') renderHome();
   const want = v === 'home' ? '' : '#' + v;
-  if (!fromHash && location.hash !== want) { try { history[history.state && history.state.dlg ? 'replaceState' : 'pushState'](null, '', want || location.pathname + location.search); } catch (e) {} }
+  if (!fromHash && location.hash !== want) { try { history.pushState(null, '', want || location.pathname + location.search); } catch (e) {} }
   window.scrollTo(0, 0);
 };
 const fromHash = () => { const v = location.hash.slice(1); show(views.includes(v) ? v : 'home', true); };
 // Back and Forward (Pine, Dec 22): with a box open, Back closes the box and stays on the page; Back never brings
 // back the test page (only "Làm tiếp bài dang dở" does) or a result that was left. A reload still stays put.
-let skipPop = false;
 window.addEventListener('popstate', () => {
-  if (skipPop) { skipPop = false; return; }
-  const open = document.querySelector('dialog[open]'); if (open) { open.close(); return; }
+  // Back with a box open: close the box, and put the page's own step back, so the page stays and nothing is lost.
+  const open = document.querySelector('dialog[open]'); if (open) { open.close(); try { history.pushState(null, '', cur === 'home' ? location.pathname + location.search : '#' + cur); } catch (e) {} return; }
   let v = location.hash.slice(1); if (!views.includes(v)) v = 'home';
   if (v === 'quiz' || (v === 'result' && cur !== 'result')) { history.back(); return; } // skip it: one step further back
   show(v, true);
 });
-// Every box gets one history entry while open, so the phone's Back closes it; closing it any other way takes the entry back off.
-const openBox = d => { d.showModal(); if (!(history.state && history.state.dlg)) { try { history.pushState({ dlg: 1 }, '', location.href); } catch (e) {} } };
-document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (history.state && history.state.dlg && !document.querySelector('dialog[open]')) { skipPop = true; history.back(); } }));
+const openBox = d => d.showModal();
 $('stats-back').onclick = () => show('home');
 $('go-info2').onclick = () => show('about');
 // Theme icon: one tap switches light/dark (the info page still offers "Theo máy").

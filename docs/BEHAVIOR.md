@@ -6,13 +6,15 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 ## Saved data
 - `vndmv.stats.v2`: per question (hidden id) times seen, times wrong, last answer right or wrong, right answers in a row, time.
 - `vndmv.quiz.v2`: the unfinished test (questions, choice order, answers, position, name, settings line). Removed when the test ends.
-- `vndmv.setup.v1`: the settings of the last test started from Luyện thi. Removed by "‹ Luyện thi" on the result page.
+- `vndmv.setup.v1`: the settings of the test started from Luyện thi. Removed when its result page is left (not by its own buttons).
+- `vndmv.result.v1`: the result on screen, so a reload or new visit shows it again. Removed when the result page is left.
+- `vndmv.custom.v1`: the Tự tạo đề choices.
 - `vndmv.age.v1` (Thi thử age group), theme. Damaged data is ignored, never breaks the page.
 - **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried.
 
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.
-- The phone's back button moves between pages (address `#bank`, `#nums`, …) instead of leaving the site. Any open dialog closes when the page changes.
+- The phone's back button moves between pages (address `#bank`, `#nums`, …) instead of leaving the site, by the rules under "Moving between pages". Any open box closes when the page changes.
 - Leaving an unfinished test for another page shows the saved note for 5 s; only "Làm tiếp bài dang dở" brings the test back.
 
 ## Luyện thi
@@ -37,7 +39,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - "Câu sai (N)" open, "Câu đúng (N)" folded (open when nothing is wrong); each row has #number, your pick and the answer, explanation and reference.
 - **Làm lại câu sai:** only this round's wrong ones, answer after each (also after Thi thử), name "Làm câu sai"; greyed when none. The saved settings stay.
 - **Làm đề khác:** a new test from the saved settings (same kind and count).
-- **‹ Luyện thi:** ends the session (saved settings cleared).
+- **‹ Luyện thi** or any tab: ends the test (saved settings and result cleared).
 
 ## Câu hỏi
 - All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Modes: tự kiểm tra (answer hidden until a pick) and học (answer shown).
@@ -57,12 +59,13 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 ## Cài đặt & Thông tin
 - Theme (also the sun/moon icon), sources and handbook links, version.
 
-## Decided, not built yet (Pine, Dec 22; from the DRAFT [NAVIGATION](NAVIGATION.md) map)
-- Back with a box open closes the box and stays on the page.
-- A reload on the result page keeps the result.
-- Leaving the result page any way (tab or "‹ Luyện thi") ends the test and clears its settings.
-- Tự tạo đề remembers its choices (also after a reload). A started test keeps its settings until it ends: its result page is left, or a new test is confirmed over it.
-- Kept as is: Câu hỏi search and filters (kept while switching tabs), two browser tabs (last change wins).
+## Moving between pages (Pine, Dec 22; map in [NAVIGATION](NAVIGATION.md))
+- **Back with a box open** closes the box and stays on the page. A box closed by its own button leaves no extra Back step.
+- **Back never reopens the test page** (only "Làm tiếp bài dang dở" does) and never brings back a result that was left; it skips them to the page before.
+- **The result page stays** on a reload and on a new visit, until it is left.
+- **Leaving the result page ends the test:** any tab or "‹ Luyện thi" clears its settings. Its own buttons (Làm lại câu sai, Làm đề khác) keep them, however many times.
+- **Tự tạo đề remembers its choices**, also after a reload. A started test keeps its settings until it ends (its result page is left, or a new test is confirmed over it).
+- **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them); with the site open in two browser tabs, the last change wins.
 
 ## Open points for Pine
 - None. Batch 1 answered Dec 21: Q1 one weak rule (red/orange), Q2 80% kept, Q3 kept, Q4 stats by answer visibility, Q5 kept, Q6 Dừng always asks.
