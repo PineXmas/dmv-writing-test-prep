@@ -127,3 +127,15 @@ test('4 "Chọn" sits flat on the Chủ đề title line, and the chips get the 
   expect(s.x + s.width).toBeGreaterThan(b.x); // the chips run under it
   await e.click(); await expect(page.locator('#b-tdet')).toHaveAttribute('open', '');
 });
+
+test('2b the count-bar button text is easy to read, light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme }); await page.goto(PAGE);
+    await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click(); await page.locator('[data-f="img"]').click(); await page.locator('#b-ftoggle').click();
+    const ratio = await page.locator('#b-reset').evaluate(b => {
+      const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, bl] = rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+      const s = getComputedStyle(b), a = lum(s.color), z = lum(s.backgroundColor); return (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05);
+    });
+    expect(ratio, scheme).toBeGreaterThanOrEqual(4.5);
+  }
+});
