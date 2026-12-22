@@ -155,3 +155,69 @@ test('Ôn câu yếu: default count is 20, else 10, else Tất cả', async ({ p
     await page.evaluate(() => localStorage.clear());
   }
 });
+
+// Navigation (Pine, Dec 22): a tab always opens its own page, from every page and in every state;
+// an unfinished test comes back only through "Làm tiếp bài dang dở".
+const VIEWS = ['home', 'quiz', 'result', 'bank', 'stats', 'nums', 'about'];
+async function expectOnly(page, v, { lit, resume }) {
+  for (const x of VIEWS) await expect(page.locator('#v-' + x), `only ${v} shows`).toBeVisible({ visible: x === v });
+  await expect(page.locator('nav.tabs button[aria-current="page"]')).toHaveCount(lit ? 1 : 0);
+  if (lit) await expect(tab(page, lit)).toHaveAttribute('aria-current', 'page');
+  if (v === 'home') await expect(page.locator('#go-resume')).toBeVisible({ visible: resume });
+}
+const LIT = { home: 'home', bank: 'bank', nums: 'nums', stats: 'home', quiz: '', result: '', about: '' };
+async function goTo(page, from) {
+  if (['home', 'bank', 'nums'].includes(from)) return tab(page, from).click();
+  await tab(page, 'home').click();
+  if (from === 'stats') return page.locator('#go-stats').click();
+  if (from === 'about') return page.locator('#go-info2').click();
+  if (from === 'quiz') return page.locator('#go-resume').click();
+}
+const STATES = {
+  'no test': { from: ['home', 'bank', 'nums', 'about'], resume: false, setup: async () => {} },
+  'answers shown, unfinished': { from: ['home', 'bank', 'nums', 'stats', 'about', 'quiz'], resume: true, setup: async page => { await page.locator('#go-rand').click(); await answer(page, false); await next(page); } },
+  'answers hidden, unfinished': { from: ['home', 'bank', 'nums', 'about', 'quiz'], resume: true, setup: async page => { await page.locator('#go-adult').click(); await page.locator('#exam-yes').click(); await answer(page, true); await next(page); } },
+  'Đề tự chọn with its (i) open': { from: ['quiz'], resume: true, setup: async page => { await page.locator('#go-custom').click(); await page.locator('#custom-yes').click(); await page.locator('#q-set').click(); } },
+};
+for (const [name, S] of Object.entries(STATES)) {
+  test(`navigation, ${name}: every tab opens its own page from every page`, async ({ page }) => {
+    test.setTimeout(60000);
+    await S.setup(page);
+    for (const from of S.from) for (const to of ['home', 'bank', 'nums']) {
+      await goTo(page, from);
+      await expectOnly(page, from, { lit: LIT[from], resume: S.resume });
+      await tab(page, to).click();
+      await expectOnly(page, to, { lit: to, resume: S.resume });
+    }
+    if (name.startsWith('Đề tự chọn')) { await goTo(page, 'quiz'); await expect(page.locator('#q-setinfo')).toBeHidden(); }
+  });
+}
+test('navigation, result page: every tab opens its own page; the result page lights no tab', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  for (let k = 0; k < 20; k++) { await answer(page, k > 0); await next(page); }
+  for (const to of ['home', 'bank', 'nums']) {
+    await expectOnly(page, 'result', { lit: '' });
+    await tab(page, to).click();
+    await expectOnly(page, to, { lit: to, resume: false });
+    await page.goBack(); // Back returns to the result page
+  }
+});
+test('switching the theme mid-test keeps the test where it was', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await answer(page, true); await next(page);
+  await page.locator('#go-theme').click();
+  await expectOnly(page, 'quiz', { lit: '' });
+  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(page.locator('#toast')).toBeHidden();
+  await page.locator('#go-theme').click();
+  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+});
+test('reload on any page with an unfinished test keeps that page; the test waits behind Làm tiếp', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await answer(page, true); await next(page);
+  for (const v of ['bank', 'nums', 'home']) {
+    await tab(page, v).click();
+    await page.reload();
+    await expectOnly(page, v, { lit: v, resume: true });
+  }
+});
