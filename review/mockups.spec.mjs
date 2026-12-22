@@ -48,3 +48,13 @@ test('mockups', async ({ page }) => {
   await shot(page, 'M8-so-can-nho-button');
 });
 // run 1797926671
+
+test('theme directions', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop');
+  await page.setViewportSize({ width: 1240, height: 872 });
+  for (const k of ['A', 'B', 'C']) for (const m of ['light', 'dark']) {
+    await page.goto(pathToFileURL(resolve(`review/theme/${k}-${m}.html`)).href);
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: `review/out/T-${k}-${m}.png` });
+  }
+});
