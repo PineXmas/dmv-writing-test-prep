@@ -25,7 +25,7 @@ Progress note, updated after each part so a stop loses at most one step.
 - [x] 2. Real-case tests (tests/real.spec.mjs, 20 cases): fixed NaN/negative stats from damaged data, and a double tap on Câu tiếp theo answering the next question. 206 checks pass.
 - [x] 3. T-012: 33 repeated style rules merged, screens identical in the screenshot compare (89 pictures; 2 differ only by scroll timing). 16 base-plus-override pairs left on purpose (merging them changed desktop). Style standard in UI-UX.md.
 - [x] 4. Docs: STATE cut to current facts (design rounds archived in archive/redesign-2026-12.md, 4 stale waiting items removed); PROTOCOL lists all test files and the rulebook rule; README and CLAUDE updated.
-- [ ] 5. Visual UX review + saved tweaks as mockups (review/overnight-dec22/5-ux/). Next step: look at the latest review shots, phone first; list issues; build mockups on a separate branch claude/mockups-dec22 (never merged without Pine).
+- [ ] 5. Visual UX review + saved tweaks as mockups (review/overnight-dec22/5-ux/). Mockups built on branch claude/mockups-dec22 (never merged without Pine). Next step: fetch its review shots, write the ranked issue list into review/overnight-dec22/5-ux/FLOW.md.
 - [ ] 6. US road theme directions as mockups (review/overnight-dec22/6-theme/).
 
 ## Open tasks (in order)
