@@ -85,3 +85,20 @@ test('M7 Ghi chú folded', async ({ page }) => {
     await shot(page, name);
   }
 });
+
+// 3 and 5 as built on the work branch (same app code)
+test('built 3 and 5', async ({ page }) => {
+  const byText = new Map(BANK.questions.map(q => [q.q, q]));
+  await fresh(page);
+  await page.locator('#go-custom').click();
+  for (const k of [1, 3]) await page.locator('#o-topics button[data-t]').nth(k).click();
+  await page.locator('#custom-yes').click();
+  await page.locator('#q-set').click();
+  await shot(page, 'X3-de-tu-chon-chi-chu-de');
+  await page.keyboard.press('Escape');
+  const q = byText.get(await page.locator('#qtext').textContent());
+  await page.locator(`#qopts .opt[data-oi="${(q.answer + 1) % q.options.length}"]`).click();
+  await page.locator('#qfb details.more > summary').click();
+  await page.evaluate(() => window.scrollTo(0, 9999));
+  await shot(page, 'X5-tai-lieu-tham-khao-3-dong');
+});
