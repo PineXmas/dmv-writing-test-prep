@@ -812,7 +812,7 @@ const renderQ = () => {
   $('qchips').replaceChildren(...chipsFor(q, true).children); $('qtext').textContent = q.q;
   const art = artFor(q); $('qart').replaceChildren(...(art ? [art] : []));
   const box = $('qopts'); box.replaceChildren(); $('qfb').replaceChildren();
-  it.order.forEach((oi, k) => { const b = optBtn(q, oi, k); b.onclick = () => pick(oi); box.append(b); });
+  it.order.forEach((oi, k) => { const b = optBtn(q, oi, k); b.onclick = e => { if (e.detail > 1) return; pick(oi); }; // the second tap of a double tap on Câu tiếp theo must not answer the next question box.append(b); });
   $('q-next').disabled = it.pick == null; $('q-next').textContent = quiz.i === n - 1 ? 'Nộp bài' : 'Câu tiếp theo';
   if (it.pick != null) paint(it);
 };

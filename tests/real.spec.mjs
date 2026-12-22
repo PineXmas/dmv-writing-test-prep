@@ -86,6 +86,7 @@ test('fast double taps: a preset starts one test, an answer counts once, Câu ti
   expect(Object.values(s).reduce((a, x) => a + x.s, 0)).toBe(1);
   await page.locator('#q-next').dblclick();
   await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(page.locator('#qfb')).toBeEmpty(); // the second tap must not answer the new question
   for (let k = 1; k < 20; k++) { await answer(page); await next(page); }
   await page.locator('#r-again').dblclick();
   await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
