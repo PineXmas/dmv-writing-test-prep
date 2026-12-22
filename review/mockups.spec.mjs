@@ -17,44 +17,24 @@ test.beforeEach(async ({ page }) => {
 const fresh = async page => { await page.goto(PAGE); await page.emulateMedia({ colorScheme: 'light' }); };
 
 
-async function bankFiltered(page, on) {
+async function bankFiltered(page) {
   await tab(page, 'bank').click();
-  if (on) { await page.locator('#b-ftoggle').click(); await page.locator('[data-f="img"]').click(); await page.locator('#b-ftoggle').click(); }
+  await page.locator('#b-ftoggle').click(); await page.locator('[data-f="img"]').click(); await page.locator('#b-ftoggle').click();
 }
-// Built on the work branch: items 1 (ring) and 7 (Ghi chú folded)
-test('built 1 and 7', async ({ page }) => {
-  await fresh(page);
-  await shot(page, 'X1-tien-do-vong');
-  await tab(page, 'bank').click();
-  await shot(page, 'X7-ghi-chu-gap');
-  await page.locator('#b-gfold summary').click();
-  await shot(page, 'X7b-ghi-chu-mo');
-});
-// 2: one white box holds the button, the count and the fold buttons; no second box
-test('M2 count bar, round 2', async ({ page }) => {
-  const base = `#b-cbar.on{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;background:var(--surface);border-color:var(--line);padding:8px}
-    #b-cbar.on .mgrp{display:grid;gap:8px}#b-cbar.on .mgrp #b-reset{width:100%;margin:0;order:0}#b-cbar.on #b-fold{grid-column:2;align-self:end}`;
+// M2d, round 3: one white box; "Hiện toàn bộ câu hỏi" spans the full width; ways to make it stand out
+test('M2d variants', async ({ page }) => {
+  const base = `#b-cbar.on{background:var(--surface);border-color:var(--line);padding:8px 8px 6px}#b-cbar.on #b-reset{width:100%;margin:0 0 6px;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px}#b-cbar.on #b-reset .ico{width:18px;height:18px}#b-cbar.on #b-count{color:var(--ok);font-weight:800;padding-left:6px}`;
   const V = {
-    // D: the button is filled green, the count is green and bold with the filter icon: colour and weight tie them, no box
-    'M2d-nut-dac-so-xanh': base + `#b-cbar.on .mgrp #b-reset{background:var(--sign);color:#fff;border-color:var(--sign)}#b-cbar.on #b-count{color:var(--ok);font-weight:800;padding-left:6px}`,
-    // E: a green line on the left runs beside the button and the count, like a bracket
-    'M2e-vach-trai': base + `#b-cbar.on .mgrp{border-left:4px solid var(--sign);padding-left:10px;border-radius:2px}#b-cbar.on .mgrp #b-reset{color:var(--sign);border-color:var(--sign)}#b-cbar.on #b-count{color:var(--ok);font-weight:800}`,
+    'M2d1-nen-xanh': `#b-cbar.on #b-reset{background:var(--sign);border-color:var(--sign);color:#fff}`,
+    'M2d2-nen-xanh-bieu-tuong': `#b-cbar.on #b-reset{background:var(--sign);border-color:var(--sign);color:#fff}`,
+    'M2d3-nen-nhat-vien-dam': `#b-cbar.on #b-reset{background:var(--okbg);border:2px solid var(--sign);color:var(--sign)}`,
+    'M2d4-nen-xanh-noi': `#b-cbar.on #b-reset{background:var(--sign);border-color:var(--sign);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--sign) 55%,#000)}`,
   };
   for (const [name, css] of Object.entries(V)) {
-    await fresh(page); await page.addStyleTag({ content: css });
-    await page.evaluate(() => { const g = document.createElement('div'); g.className = 'mgrp'; const c = document.getElementById('b-cbar'); g.append(document.getElementById('b-reset'), document.getElementById('b-count')); c.prepend(g); });
-    await bankFiltered(page, true);
+    await fresh(page); await page.addStyleTag({ content: base + css });
+    if (name !== 'M2d1-nen-xanh') await page.evaluate(() => { const b = document.getElementById('b-reset'); b.insertAdjacentHTML('afterbegin', '<svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>'); });
+    await bankFiltered(page);
     await shot(page, name);
+    if (name === 'M2d2-nen-xanh-bieu-tuong') { await page.emulateMedia({ colorScheme: 'dark' }); await shot(page, name + '-toi'); }
   }
-});
-// 4: "Chọn" on the title line, flat (green text and pencil, no frame), tap area still 44 px
-test('M4 flat Chọn', async ({ page }) => {
-  await fresh(page);
-  await page.addStyleTag({ content: `.fgrp:has(#b-tdet){position:relative}#b-tdet summary.tpick .tedit{position:absolute;top:-12px;right:-6px;border:0;background:none;padding:0 6px;min-height:44px;margin:0;font-size:.92rem}#b-tdet summary.tpick{padding:10px 12px}` });
-  await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click();
-  await page.locator('#b-tdet summary').click();
-  for (const k of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) await page.locator('#b-topics button').nth(k).click();
-  await page.locator('#b-tdet summary').click();
-  await page.evaluate(() => document.getElementById('b-tdet').scrollIntoView({ block: 'center' }));
-  await shot(page, 'M4b-chon-phang');
 });
