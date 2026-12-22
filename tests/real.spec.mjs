@@ -40,17 +40,14 @@ const BAD = {
 };
 for (const [name, value] of Object.entries(BAD)) {
   test(`saved data that is ${name} never breaks the page`, async ({ page }) => {
-    await page.addInitScript(([keys, v]) => { if (!localStorage.getItem('test.seeded')) { keys.forEach(k => localStorage.setItem(k, v)); localStorage.setItem('test.seeded', '1'); } }, [KEYS, value]);
-    await page.goto(PAGE);
+    // plant the bad data once, then load the page on it (an init script could plant it again on the later reload)
+    await page.goto(PAGE); await page.evaluate(([keys, v]) => keys.forEach(k => localStorage.setItem(k, v)), [KEYS, value]); await page.reload();
     await expect(page.locator('#v-home')).toBeVisible();
     await expect(page.locator('#go-resume')).toBeHidden();
     await openTabsWork(page);
     await answer(page); await next(page);
-    const look = () => page.evaluate(() => ({ url: location.href.split('/').pop(), quiz: (localStorage.getItem('vndmv.quiz.v2') || '').slice(0, 60), seeded: localStorage.getItem('test.seeded'), views: [...document.querySelectorAll('main > section, [id^="v-"]')].filter(x => !x.classList.contains('hide')).map(x => x.id).join(','), qpos: document.getElementById('qpos').textContent }));
-    const before = await look();
     await page.reload();
-    try { await expect(page.locator('#qpos')).toHaveText('Câu 2/20'); }
-    catch (e) { console.log('DIAG ' + JSON.stringify({ before, after: await look(), errors })); throw e; } // why a reload sometimes loses the test
+    await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
   });
 }
 
