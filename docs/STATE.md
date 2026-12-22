@@ -38,6 +38,7 @@ Progress note, updated after each part so a stop loses at most one step.
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
+- Dec 22 review: items 3 and 5 rebuilt to Pine's words; mockups for 1, 2, 4, 7 wait on Pine's pick (pictures in review/ux-review-dec22b). Theme A after that.
 - 1.20.0 UX items (Pine said build all 10; details mine): Settings handbook line reworded short; Ghi chú kept visible (legend rule) and only made one line shorter; "Thống kê" sits inside Tiến độ, so on phones it shows after a tap; "Hiện toàn bộ câu hỏi" is a full-width white button with a green border; on desktop "‹ Luyện thi" moved under the tab row; the saved note closes after 4 s (was 5)
 - 1.19.0: Thi thử drops "(từ 18 tuổi)" as a test name, since the result shows the pass mark
 - 1.17.0: #192's longer wrong answers ("…và bị cảnh sát chặn xe lại", "…có người bị thương hoặc chết") are mine, so the spelled-out right answer doesn't stand out
