@@ -113,3 +113,13 @@ test('10 the saved-test note closes by itself after about 4 seconds', async ({ p
   await expect(page.locator('#toast')).toBeVisible();
   await expect(page.locator('#toast')).toBeHidden({ timeout: 2500 });
 });
+
+test('4 "Chọn" sits flat on the Chủ đề title line, and the chips get the full width', async ({ page }) => {
+  await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click();
+  const e = page.locator('#b-tdet .tedit'), l = await box(page.locator('#b-tlab')), b = await box(e), s = await box(page.locator('#b-tsum'));
+  expect(Math.abs((b.y + b.height / 2) - (l.y + l.height / 2))).toBeLessThan(10); // same line as the title
+  expect(b.height).toBeGreaterThanOrEqual(44);
+  expect(await e.evaluate(x => getComputedStyle(x).borderTopWidth)).toBe('0px');
+  expect(s.x + s.width).toBeGreaterThan(b.x); // the chips run under it
+  await e.click(); await expect(page.locator('#b-tdet')).toHaveAttribute('open', '');
+});
