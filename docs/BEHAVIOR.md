@@ -18,7 +18,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 ## Luyện thi
 - **Làm 20 câu ngẫu nhiên:** 20 random questions from all 206, answer shown after each. No dialog.
 - **Làm 20 câu số cần nhớ:** 20 random from the 59 number questions, answer after each. No dialog.
-- **Thi thử:** dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
+- **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
 - **Ôn câu yếu:** dialog. Weak = red or orange questions. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
 - **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. Choices are kept in the dialog; "Về mặc định" resets.
 - **Starting anything while a test is unfinished** asks first ("… đã làm x/y câu. Bỏ bài đó …?"); "Quay lại" keeps the old test, "Bắt đầu bài mới" drops it. A dropped test never counts in the stats, whatever its kind **[?] Q4 (today answer-after-each tests count each answer when it is picked)**.
@@ -44,7 +44,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống).
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
 - Count bar: "206 câu" with no filter; "Đang lọc: x/206 câu" and "Hiện toàn bộ câu hỏi" while filtering (a sort alone is not filtering).
-- Answering in tự kiểm tra mode counts in the stats, like a test. **[?] Q5**
+- Answering in tự kiểm tra mode counts in the stats, like a test (Pine, Dec 21).
 - "Hay sai" shows the red and orange questions.
 
 ## Số cần nhớ
@@ -58,6 +58,5 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - Theme (also the sun/moon icon), sources and handbook links, version.
 
 ## Open points for Pine
-- **Q4** (answered Dec 21: a dropped test never counts, for every kind of test). Today a test that shows the answer after each question counts each answer the moment it is picked. Following the rule means counting those answers when the test ends or Dừng grades it. Waiting on Pine's OK for that change.
-- **Q5** Answering in Câu hỏi (tự kiểm tra) counts in the stats. Waiting on Pine.
-- Batch 1 answered Dec 21: Q1 one weak rule (red/orange), Q2 80% kept, Q3 kept, Q6 Dừng always asks.
+- **Q4** On hold (Pine deciding): do answers count the moment they are picked, or only when a test ends or Dừng grades it, and the same for every test or Thi thử special? No change until Pine decides.
+- Batch 1 answered Dec 21: Q1 one weak rule (red/orange), Q2 80% kept, Q3 kept, Q5 kept, Q6 Dừng always asks.
