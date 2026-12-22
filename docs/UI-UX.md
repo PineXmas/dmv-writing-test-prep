@@ -30,6 +30,16 @@ Every rule that a script can measure gets a test in `tests/page.spec.mjs` (testi
 - A setting's reset ("Về mặc định") sits at the right end of its section header and shows only when something differs from the default.
 - A choice that changes what a test is (like the age group for Thi thử) is made in the short check before it starts, never by a tap on the home screen that could start the wrong test.
 
+## Style standard (shared styles, T-012, Dec 22)
+Use these; don't invent a new size or colour for one screen. All live in `src/index.html` `<style>`.
+- **Colours** are CSS variables with a light and a dark value (`light-dark()`): `--bg` page, `--surface` cards and boxes, `--soft` quiet fills, `--line` borders, `--ink` text, `--mute` secondary text, `--sign` the freeway-sign green (main action, the question box, the lit tab), `--ok`/`--okbg` right, `--bad`/`--badbg` wrong, `--warn` road-sign yellow, `--focus` keyboard ring. Never a fixed colour for text or backgrounds.
+- **Type:** Overpass (`--cond`) for headings, test names and big numbers; Be Vietnam Pro for everything else. Body 1rem; secondary text .88rem; small notes .8rem; nothing under .74rem.
+- **Corners:** 12px cards, choices and list rows; 10px buttons; 14px boxes (dialogs); 999px pills (filter chips, the toast's ×); 50% round icon buttons.
+- **Spacing:** steps of 4px (4, 6, 8, 10, 12, 14). 8px between items in a group, 12–14px inside cards.
+- **Tap size:** 48px main buttons, 44px other buttons and rows, 36–40px chips; never under 36px.
+- **Pieces:** `.btn` (white, line border), `.btn.primary` (sign green, white text, one per screen), `.btn.quiet` (no border, muted); `.opt` answer choice (letter key + text, green or red when answered); `.fchips`/`.tchips` pills (chosen = green fill or green border); `dialog.ask` boxes (title as a question, then the buttons, main one on the right); `.toast` (dark, bottom centre, × to close).
+- **One rule per piece.** A selector is written once; a later rule for the same selector is allowed only inside a screen-size (`@media`) or state block, or where it must come after a related rule. 16 such base-plus-override pairs remain on purpose (`nav.tabs`, `.opt`, `.seg button`, `.qtop`, …); merging them changed the desktop layout in the screenshot compare.
+
 ## Visual cues
 - **Sparse icons**: only for main actions, sections and often-used controls.
 - **Opened items read as their own card.** When several questions are open, each has an accent edge, a tinted header that stays in view while you scroll it, and a clear gap before the next. Check: test "opened questions in the bank read as separate cards".

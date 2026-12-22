@@ -55,15 +55,14 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 Progress note, updated after each part so a stop loses at most one step.
 - [x] 1. T-011 navigation rules built, in BEHAVIOR/NAVIGATION, tested (186 checks pass).
 - [x] 2. Real-case tests (tests/real.spec.mjs, 20 cases): fixed NaN/negative stats from damaged data, and a double tap on Câu tiếp theo answering the next question. 206 checks pass.
-- [ ] 3. T-012 style merge + screenshot compare. Next step: run /tmp-style merge script (merge repeated plain selectors where no related rule sits between), compare seeded review shots with the run before.
-- [ ] 4. Doc consolidation.
+- [x] 3. T-012: 33 repeated style rules merged, screens identical in the screenshot compare (89 pictures; 2 differ only by scroll timing). 16 base-plus-override pairs left on purpose (merging them changed desktop). Style standard in UI-UX.md.
+- [ ] 4. Doc consolidation. Next step: read every doc once, cut repeats and stale lines, keep links working.
 - [ ] 5. Visual UX review + saved tweaks as mockups (review/overnight-dec22/5-ux/).
 - [ ] 6. US road theme directions as mockups (review/overnight-dec22/6-theme/).
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
 |---|---|---|---|
-| T-012 | Merge the style rules written 2-5 times across redesign layers into one shared set (Pine, Dec 22), and write that set into [UI-UX](UI-UX.md) as the style standard; check with the before/after screenshot compare and list any difference | medium | next |
 | T-007 | Compare the 10 remaining self-drawn scenes with handbook figures; redraw only where a figure backs it, list the rest | medium | dmv.ca.gov via the cloud browser |
 | T-009 | Số cần nhớ wrong-answer pools (Pine's design, Dec 20; OK to build, Dec 22; after T-012): one time, carefully write about 10 realistic wrong values per Số cần nhớ question by value type (fewer where few believable values exist, at least 4, e.g. BAC); never close enough to be a second right answer; the app picks 2 at random each time | medium (one AI pass) | later |
 | T-010 | Push checks for those pools: right answer never in the pool, no repeats, at least 4, same unit and format as the right answer (push time only) | small | after T-009 |
