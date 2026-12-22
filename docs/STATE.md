@@ -51,6 +51,15 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
   - Settings placement (Pine, Dec 19 8:46 PM): P2, a small footer line at the bottom of Luyện thi, "⚙ Cài đặt & Thông tin · Phiên bản x" (round 6 mockups).
 - **1.15.0 last tweaks (Pine, Dec 19 10:42 PM to 11:02 PM):** test page top (down to the dots) stays put with a soft edge when scrolled; less space under the footer line; Tự tạo đề topics in 3 columns at normal text size, "Tất cả" same size and bold, titles "Chọn chủ đề" / "Chọn số câu" / "Chọn cách hiện đáp án", counts that don't fit greyed out, "khớp" dropped. Pine's wording (Dec 19 11:17 PM): none fit "...bỏ bớt dấu chọn (check box).", Tất cả "Đề sẽ có X câu.", too few "Không đủ số câu yêu cầu, đề sẽ chỉ có X câu.", both result lines bold; keep the name "Quan sát & khoảng cách". Result lines in style A (green, arrow), Pine's pick; shipped in 1.15.0. Confirmed by Pine (Dec 20 9:45 AM): "Có N câu phù hợp." and the full stops at the ends of Pine's lines.
 
+## Overnight run, Dec 22 (work branch only, nothing live; Pine's OK needed before release)
+Progress note, updated after each part so a stop loses at most one step.
+- [x] 1. T-011 navigation rules built, in BEHAVIOR/NAVIGATION, tested (186 checks pass).
+- [ ] 2. Real-case test scenarios (tests/real.spec.mjs). Next step: write and push it.
+- [ ] 3. T-012 style merge + screenshot compare.
+- [ ] 4. Doc consolidation.
+- [ ] 5. Visual UX review + saved tweaks as mockups (review/overnight-dec22/5-ux/).
+- [ ] 6. US road theme directions as mockups (review/overnight-dec22/6-theme/).
+
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
 |---|---|---|---|
