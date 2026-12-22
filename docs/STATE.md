@@ -54,8 +54,8 @@ Pine's rule: agreements are written here first, then discussed. Items marked *pe
 ## Overnight run, Dec 22 (work branch only, nothing live; Pine's OK needed before release)
 Progress note, updated after each part so a stop loses at most one step.
 - [x] 1. T-011 navigation rules built, in BEHAVIOR/NAVIGATION, tested (186 checks pass).
-- [ ] 2. Real-case test scenarios (tests/real.spec.mjs). Next step: write and push it.
-- [ ] 3. T-012 style merge + screenshot compare.
+- [x] 2. Real-case tests (tests/real.spec.mjs, 20 cases): fixed NaN/negative stats from damaged data, and a double tap on Câu tiếp theo answering the next question. 206 checks pass.
+- [ ] 3. T-012 style merge + screenshot compare. Next step: run /tmp-style merge script (merge repeated plain selectors where no related rule sits between), compare seeded review shots with the run before.
 - [ ] 4. Doc consolidation.
 - [ ] 5. Visual UX review + saved tweaks as mockups (review/overnight-dec22/5-ux/).
 - [ ] 6. US road theme directions as mockups (review/overnight-dec22/6-theme/).
