@@ -34,7 +34,8 @@ test('1 Luyện thi: the 4 test types are a 2x2 grid; Tiến độ folds to one 
   expect(t[2].y).toBeGreaterThan(t[0].y + t[0].height - 2);
   for (const b of t) expect(b.height).toBeGreaterThanOrEqual(44);
   const sum = page.locator('#home-sum summary');
-  await expect(sum).toHaveText(`Tiến độ · 30/${N} câu đã làm`);
+  await expect(sum).toHaveText(`Tiến độ30/${N} câu`); // ring, "Tiến độ", count (Pine picked M1b)
+  await expect(sum.locator('svg.sring .f')).toHaveAttribute('stroke-dasharray', `${(30 / N * 94.25).toFixed(2)} 94.25`);
   await expect(page.locator('#go-stats')).toBeVisible({ visible: !phone() });
   if (phone()) { await sum.click(); await expect(page.locator('#go-stats')).toBeVisible(); await expect(page.locator('#home-sum .stats3')).toBeVisible(); }
   else { const r = await box(page.locator('#go-rand')), s = await box(page.locator('#home-sum')); expect(s.x).toBeGreaterThan(r.x + r.width); }
@@ -77,10 +78,13 @@ test('6 Số cần nhớ: its start button has the same name as on Luyện thi',
   await expect(page.locator('#go-numsP')).toHaveText('Làm 20 câu số cần nhớ');
 });
 
-test('7 Ghi chú stays visible, "Ghi chú" on the same line as the dots', async ({ page }) => {
+test('7 Ghi chú folds to one line; its dots and icons sit by the arrow; a tap shows the legend', async ({ page }) => {
   await tab(page, 'bank').click();
-  const l = await box(page.locator('#b-legend .glab')), d = await box(page.locator('#b-legend .grow1'));
-  expect(Math.abs(l.y - d.y)).toBeLessThan(12);
+  await expect(page.locator('#b-legend')).toBeHidden();
+  const p = await box(page.locator('#b-gfold .gprev')), c = await box(page.locator('#b-gfold summary .chev')), s = await box(page.locator('#b-gfold summary'));
+  expect(c.x - (p.x + p.width)).toBeGreaterThanOrEqual(6); expect(c.x - (p.x + p.width)).toBeLessThan(30); // close to the arrow, still apart
+  expect(s.height).toBeGreaterThanOrEqual(44);
+  await page.locator('#b-gfold summary').click();
   await expect(page.locator('#b-legend')).toContainText('Hình tình huống tự vẽ');
 });
 

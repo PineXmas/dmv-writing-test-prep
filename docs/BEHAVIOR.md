@@ -25,7 +25,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. Choices are kept in the dialog; "Về mặc định" resets.
 - **Starting anything while a test is unfinished** asks first ("… đã làm x/y câu. Bỏ bài đó …?"); "Quay lại" keeps the old test, "Bắt đầu bài mới" drops it. What a dropped test leaves in the stats follows the stats rule under Test page.
 - **Làm tiếp bài dang dở** shows only with an unfinished test, with its name and x/y answered.
-- **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line "Tiến độ · x/206 câu đã làm", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
+- **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line with a small ring, "Tiến độ" and "x/206 câu", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
 
 ## Test page
 - Name from the fixed list; "Câu x/y"; dots (a bar over 40 questions) colour each answered question.

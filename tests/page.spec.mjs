@@ -351,6 +351,7 @@ test('bank groups by topic, shows a fixed number per question, and the dot legen
   await expect(page.locator('#b-list h3.tsep')).toHaveCount(topics.length);
   await expect(page.locator('#b-list h3.tsep').first()).toContainText(topics[0]);
   await expect(page.locator('#b-list h3.tsep .ttl').first()).toBeVisible(); // the topic name shows, not only its count
+  await page.locator('#b-gfold summary').click(); // Ghi chú folds, its dots show in the folded line (Pine, Dec 22)
   await expect(page.locator('#b-legend')).toBeVisible();
   await expect(page.locator('#b-legend')).toContainText('Chưa làm');
   await expect(page.locator('#b-legend')).toContainText('Hay sai');
@@ -647,7 +648,7 @@ test('Câu hỏi: one list; Số câu keeps topic groups, other sorts drop them;
   await page.locator('#b-sort').selectOption('id');
   await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
   // Ghi chú: one titled legend; questions with pictures show only the icon
-  await expect(page.locator('#b-legend .glab')).toHaveText('Ghi chú');
+  await expect(page.locator('#b-gfold .gsum')).toHaveText('Ghi chú');
   await expect(page.locator('#b-list .qmeta').first()).toHaveText('');
 });
 

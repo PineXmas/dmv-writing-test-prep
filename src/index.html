@@ -436,7 +436,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .split .choice::after{display:none}
 .split .choice b{flex-direction:column;align-items:flex-start;gap:10px;font-size:1.02rem}
 .split .choice b .ico{width:26px;height:26px;padding:6px;border-radius:10px;background:var(--okbg);box-sizing:content-box}
-#home-sum details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;font:700 1rem var(--cond)}
+#home-sum details>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font:700 1rem var(--cond)}
 #home-sum details>summary::-webkit-details-marker{display:none}
 #home-sum details>summary .chev{transition:transform .2s;transform:rotate(90deg);flex:none}
 #home-sum details[open]>summary .chev{transform:rotate(-90deg)}
@@ -458,6 +458,12 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .gnote{grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:baseline}.gnote>span{grid-column:1 / -1}
 /* 9 desktop: on the test and result pages "‹ Luyện thi" sits under the tab row, above the page */
 .pback{margin:4px 0 6px}
+.sring{width:30px;height:30px;flex:none;transform:rotate(-90deg)}.sring circle{fill:none;stroke:var(--line);stroke-width:5}.sring .f{stroke:var(--ok);stroke-linecap:round}
+#home-sum .snum{margin-left:auto;font-variant-numeric:tabular-nums}
+.gfold{margin-top:12px}.gfold>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;cursor:pointer;font-size:.82rem}.gfold>summary::-webkit-details-marker{display:none}
+.gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold .chev{width:16px;height:16px;margin-left:8px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.gfold[open] .chev{transform:rotate(-90deg)}.gfold[open] .gprev{visibility:hidden}
+.gfold .gnote{margin-top:2px;grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){.gfold .chev{transition:none}}
 </style>
 </head>
 <body>
@@ -527,7 +533,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 <button class="btn" id="b-ftoggle" aria-expanded="false"><svg class="ico"><use href="#i-filter"/></svg>Lọc<span id="b-fn"></span></button>
 </div>
 <div class="seg grow" role="group" aria-label="Chế độ" style="margin-top:10px"><button id="m-test" aria-pressed="true">Tự kiểm tra</button><button id="m-learn" aria-pressed="false">Xem đáp án</button></div>
-<div class="legend gnote" id="b-legend"><b class="glab">Ghi chú</b><div class="grow1"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div><span><svg class="ico"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe.</span></div>
+<details class="gfold" id="b-gfold"><summary><b class="gsum">Ghi chú</b><span class="gprev" aria-hidden="true"><i class="dot"></i><i class="dot g"></i><i class="dot y"></i><i class="dot r"></i><svg class="ico"><use href="#i-img"/></svg><svg class="ico"><use href="#i-pen"/></svg></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="legend gnote" id="b-legend"><div class="grow1"><span><i class="dot"></i>Chưa làm</span><span><i class="dot g"></i>Ít sai</span><span><i class="dot y"></i>Sai đôi khi</span><span><i class="dot r"></i>Hay sai</span></div><span><svg class="ico"><use href="#i-img"/></svg>Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn</span><span><svg class="ico"><use href="#i-pen"/></svg>Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe.</span></div></details>
 <div id="b-filters" class="hide">
 <div class="fgrp"><p class="olab" id="b-tlab">Chủ đề<span class="mute small" id="b-tn"></span></p><details id="b-tdet"><summary class="tpick" aria-label="Chọn chủ đề"><span class="tsel" id="b-tsum"><span class="tch">Tất cả</span></span><span class="tedit"><svg class="ico"><use href="#i-pen"/></svg>Chọn</span></summary><div class="tchips" id="b-topics" role="group" aria-labelledby="b-tlab"><button type="button" data-t="" aria-pressed="true">Tất cả</button></div></details></div>
 <div class="fgrp"><label class="olab" for="b-sort">Sắp xếp theo</label><select id="b-sort" class="fsel"><option value="id">Số câu</option><option value="hard">Sai nhiều nhất</option><option value="unseen">Chưa làm trước</option><option value="freq">Thường gặp trước</option></select></div>
@@ -1009,7 +1015,9 @@ const renderHome = () => {
   const m = el('div', 'meter'), i = el('i'); i.style.width = (100 * s.seen / Q.length) + '%'; m.append(i); h.append(m);
   // Tiến độ folds to one line (Pine, Dec 22); open on desktop, and it stays as the person left it during a visit.
   const d = el('details'); d.open = homeOpen ?? wide.matches; d.ontoggle = () => { homeOpen = d.open; };
-  const sm = el('summary'); sm.append(el('span', null, `Tiến độ · ${s.seen}/${Q.length} câu đã làm`), icon('chev', 'chev'));
+  const sm = el('summary'), pc = s.seen / Q.length, ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ring.setAttribute('class', 'sring'); ring.setAttribute('viewBox', '0 0 36 36'); ring.setAttribute('aria-hidden', 'true');
+  ring.innerHTML = `<circle cx="18" cy="18" r="15"/><circle class="f" cx="18" cy="18" r="15" stroke-dasharray="${(pc * 94.25).toFixed(2)} 94.25"/>`; // a small ring for x/206 (Pine picked M1b, Dec 22)
+  sm.append(ring, el('b', null, 'Tiến độ'), el('span', 'snum', `${s.seen}/${Q.length} câu`), icon('chev', 'chev'));
   const foot = el('div', 'sumfoot'); foot.append(b); d.append(sm, g, m, foot); h.replaceChildren(d);
 };
 let homeOpen = null;

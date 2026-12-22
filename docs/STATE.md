@@ -38,7 +38,8 @@ Progress note, updated after each part so a stop loses at most one step.
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
-- 1.20.0 UX items (Pine said build all 10; details mine): Settings handbook line reworded short; Ghi chú kept visible (legend rule) and only made one line shorter; "Thống kê" sits inside Tiến độ, so on phones it shows after a tap; "Hiện toàn bộ câu hỏi" is a full-width white button with a green border; on desktop "‹ Luyện thi" moved under the tab row; the saved note closes after 4 s (was 5)
+- Dec 22 review: 3, 5 rebuilt to Pine's words; Pine picked M1b (ring) and M7b (Ghi chú folded, preview by the arrow), built; my picks there: preview hidden while open, ring green. Items 2 and 4 in a new mockup round. Theme A after that.
+- 1.20.0 UX items (Pine said build all 10; details mine): Settings handbook line reworded short; "Thống kê" sits inside Tiến độ, so on phones it shows after a tap; "Hiện toàn bộ câu hỏi" is a full-width white button with a green border; on desktop "‹ Luyện thi" moved under the tab row; the saved note closes after 4 s (was 5)
 - 1.19.0: Thi thử drops "(từ 18 tuổi)" as a test name, since the result shows the pass mark
 - 1.17.0: #192's longer wrong answers ("…và bị cảnh sát chặn xe lại", "…có người bị thương hoặc chết") are mine, so the spelled-out right answer doesn't stand out
 - 1.16.0: the handbook has no steep-hill sign (p36-37 show none), so I swapped it for the p36 "YIELD TO UPHILL TRAFFIC" sign with the p42 mountain-road rule. The 3 questions' wording and wrong answers are mine; source is handbook only, so none is Thường gặp
