@@ -52,7 +52,7 @@ Use these; don't invent a new size or colour for one screen. All live in `src/in
 - **Self-drawn pictures follow an official figure** (CA handbook, or federal MUTCD for signs). Invent nothing. If no official figure is found, keep the current picture and list it for Pine; never drop it on your own. Pine may choose to drop one when nothing shows the real DMV test uses a picture for that question (done for #101, Dec 17 2026). Which scenes are checked: [STATE](STATE.md).
 - **Labels never cover the thing they label** (e.g. "Bạn" beside the car, not on it), and no text runs past the picture's edge. Checked by tests.
 
-## Pages (live design, 1.19.1)
+## Pages (live design, 1.20.0)
 - **Header:** title with "Hạng C, …" right under it as one group; sun/moon theme icon alone at the top right.
 - **3 tabs:** Luyện thi, Câu hỏi, Số cần nhớ ("123" icon). Phone: bottom bar, centred. Desktop (760 px+): one underlined row lined up with the page.
 - **A tab always opens its own page.** The test, result and "Cài đặt & Thông tin" pages are pages of their own: no tab is lit there, and they have no back button except "‹ Luyện thi" on test and result.

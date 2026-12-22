@@ -2,6 +2,18 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.20.0 — 2026-12-22
+Clearer pages and the "Biển xa lộ" road look (Pine approved every item from screenshots).
+- Luyện thi: the four other tests in a 2x2 grid. Tiến độ folds to one line with a small ring and "x/206 câu" on phones; it's open in a right column on desktop, with "Thống kê" inside.
+- Câu hỏi: "Ghi chú" folds to one line that previews its dots and icons. While filtering, one white box holds a full-width "↺ Hiện toàn bộ câu hỏi" button (pale green, thick green border) and the count in bold green. "Chọn" sits flat on the Chủ đề title line; chosen topics use the full width.
+- Tài liệu tham khảo: three lines only, "Mở Sổ tay lái xe DMV 2025", the part and page, and "Trích dẫn:" with the quote. "Cũng có trong" is gone.
+- Đề tự chọn (i) shows only the chosen topics. Số cần nhớ's button reads "Làm 20 câu số cần nhớ", the same as on Luyện thi. The handbook note in Cài đặt is shorter. On desktop, "‹ Luyện thi" sits under the tab row on the test and result pages. The saved-test note closes after 4 seconds.
+- Theme A "Biển xa lộ": a reflective yellow edge and slow yellow glow on "Làm tiếp bài dang dở"; progress bars look like a road lane (asphalt, dashed white centre line); dark mode is asphalt grey; colours slightly cooler.
+- One meaning of "câu yếu" everywhere (red/orange); Dừng always asks first; stats follow whether answers are shown.
+- Moving between pages (Pine's rules): Back closes an open box first, never reopens a left test page or an ended result; the result survives a reload until you leave it; Tự tạo đề choices are remembered.
+- Fixes: odd saved numbers no longer show "NaN%"; a fast double tap no longer answers the next question.
+- Many new automatic tests: the rulebook, moving between pages, 20 real-life cases (broken saved data, reloads, double taps), the layout of each item above, and text contrast in light and dark.
+
 ## 1.19.1 — 2026-12-21
 - Fix (Pine's report): with a test unfinished, tapping the Luyện thi tab from Câu hỏi or Số cần nhớ reopened the test. The tab now always opens Luyện thi; the test comes back only through "Làm tiếp bài dang dở". New flow test for this.
 
