@@ -468,6 +468,17 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 /* "Chọn" sits flat on the Chủ đề title line (Pine picked M4b, Dec 22); the whole topic box still opens the list */
 .fgrp:has(#b-tdet){position:relative}#b-tdet summary.tpick .tedit{position:absolute;top:-12px;right:-6px;border:0;background:none;padding:0 6px;min-height:44px;margin:0;font-size:.92rem}#b-tdet summary.tpick{padding:10px 12px}
 @media(prefers-reduced-motion:reduce){.gfold .chev{transition:none}}
+
+/* ===== Theme A "Biển xa lộ" (Pine's pick, Dec 22): freeway guide-sign green, reflective yellow, asphalt ===== */
+:root{--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#ffffff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--mute:light-dark(#5b6a63,#9aaba3);--line:light-dark(#d5ddd8,#2c3833);--soft:light-dark(#f3f6f4,#212b27);--road:light-dark(#2e3532,#0b0e0d);--stripe:light-dark(#ffffff,#e8e8e8)}
+/* progress bars are a lane: asphalt with a dashed white centre line, filled green as you go */
+#home-sum .meter,.dots.bar{position:relative;height:10px;border-radius:5px;background:var(--road);overflow:hidden}
+#home-sum .meter::after,.dots.bar::after{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:repeating-linear-gradient(90deg,var(--stripe) 0 14px,transparent 14px 26px);pointer-events:none;opacity:.9}
+#home-sum .meter i{background:var(--ok);border-radius:5px 0 0 5px}
+.dots.bar i{background:transparent}.dots.bar i.ok{background:var(--ok)}.dots.bar i.no{background:var(--bad)}.dots.bar i.done{background:var(--mute)}.dots.bar i.cur{background:var(--stripe)}
+/* "Làm tiếp bài dang dở": reflective yellow edge, the slow breathing glow in yellow */
+button.resume{border-color:var(--warn)}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgb(246 195 0 / .14)}50%{box-shadow:0 0 0 8px rgb(246 195 0 / .32)}}
 </style>
 </head>
 <body>

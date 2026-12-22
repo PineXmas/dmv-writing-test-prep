@@ -33,6 +33,7 @@ Every rule that a script can measure gets a test in `tests/page.spec.mjs` (testi
 ## Style standard (shared styles, T-012, Dec 22)
 Use these; don't invent a new size or colour for one screen. All live in `src/index.html` `<style>`.
 - **Colours** are CSS variables with a light and a dark value (`light-dark()`): `--bg` page, `--surface` cards and boxes, `--soft` quiet fills, `--line` borders, `--ink` text, `--mute` secondary text, `--sign` the freeway-sign green (main action, the question box, the lit tab), `--ok`/`--okbg` right, `--bad`/`--badbg` wrong, `--warn` road-sign yellow, `--focus` keyboard ring. Never a fixed colour for text or backgrounds.
+- **Theme A "Biển xa lộ" (Pine, Dec 22):** guide-sign green (`--sign`) with a white inner edge on the main button and the question; reflective yellow (`--warn`) only as an edge or glow, never for text; asphalt (`--road`) with a dashed white centre line (`--stripe`) for progress bars; dark mode is asphalt grey, not black. Road signs drawn only from official figures.
 - **Type:** Overpass (`--cond`) for headings, test names and big numbers; Be Vietnam Pro for everything else. Body 1rem; secondary text .88rem; small notes .8rem; nothing under .74rem.
 - **Corners:** 12px cards, choices and list rows; 10px buttons; 14px boxes (dialogs); 999px pills (filter chips, the toast's ×); 50% round icon buttons.
 - **Spacing:** steps of 4px (4, 6, 8, 10, 12, 14). 8px between items in a group, 12–14px inside cards.
