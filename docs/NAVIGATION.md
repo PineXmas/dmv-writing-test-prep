@@ -1,6 +1,8 @@
-# Pages and moves (state map)
+# Pages and moves (state map): DRAFT
 
-Part of the rulebook ([BEHAVIOR](BEHAVIOR.md)). Drawn from the code as it is on the work branch (Dec 22). **?N** marks a move nobody has decided yet; the numbers match the questions to Pine.
+> **DRAFT, under discussion with Pine (Dec 22).** Not a rule yet. Once Pine answers ?1–?8, this file becomes final, the draft mark goes, and the decided moves go into [BEHAVIOR](BEHAVIOR.md) with tests (task T-011 in [STATE](STATE.md)).
+
+Drawn from the code as it is on the work branch (Dec 22). **?N** marks a move nobody has decided yet; the numbers match the questions to Pine. Phone pictures of the same map: project files, `vietnamese-dmv/review/state-diagram/`.
 
 **Works the same everywhere (not drawn):** a tab opens its own page; sun/moon only switches the theme; reload stays on the same page; leaving an unfinished test shows the "Bài thi đã được lưu…" note.
 
