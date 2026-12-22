@@ -9,6 +9,7 @@ const byText = new Map(BANK.questions.map(q => [q.q, q]));
 const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, animations: 'disabled' });
 const tab = (page, v) => page.locator(`nav.tabs button[data-v="${v}"]`);
 const answer = async (page, ok) => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
+test.use({ actionTimeout: 8000 });
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => { let s = 20261222; Math.random = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; });
   await page.addInitScript(ids => { if (localStorage.getItem('vndmv.stats.v2')) return; const S = {}; ids.slice(0, 40).forEach((id, i) => S[id] = { s: 2, w: i % 5 === 0 ? 1 : 0, l: i % 5 === 0 ? 0 : 1, k: 1, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, BANK.questions.map(q => q.id));
