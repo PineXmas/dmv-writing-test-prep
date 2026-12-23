@@ -21,25 +21,24 @@ const byId = new Map(BANK.questions.map(q => [q.id, q]));
 const pickIt = async (page, ok) => { const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.quiz.v2'))); const q = byId.get(s.ids[s.i]); await page.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
 // Road-theme marks for tests of 40 or fewer (Pine, Dec 22). CSS only: the same #qdots items, each drawn another way.
 const CSS = {
-  // A: a two-lamp traffic light per question; red lamp on top, green below, as on a real signal
-  A: `#qdots{gap:5px;margin-bottom:14px}#qdots i{width:11px;height:20px;border-radius:3px;background:var(--road);position:relative;outline:0}
-    #qdots i::before,#qdots i::after{content:"";position:absolute;left:2.5px;width:6px;height:6px;border-radius:50%;background:#5a625e}#qdots i::before{top:3px}#qdots i::after{bottom:3px}
-    #qdots i.no::before{background:#ff4d4d;box-shadow:0 0 4px #ff4d4d}#qdots i.ok::after{background:#3ddc7a;box-shadow:0 0 4px #3ddc7a}
-    #qdots i.done::before,#qdots i.done::after{background:#d9dfdb}
-    #qdots i.cur{outline:2px solid var(--warn);outline-offset:2px}`,
-  // B: sign shapes by class (generic shapes, no sign text): blank white rectangle = not answered, green guide rectangle = right,
-  // red octagon = wrong, yellow diamond = the current question, grey square = answered while answers are hidden
-  B: `#qdots{gap:4px;margin-bottom:14px;align-items:center}#qdots i{width:13px;height:13px;border-radius:2px;background:var(--surface);border:1.5px solid var(--mute);outline:0}
-    #qdots i.ok{background:var(--ok);border-color:var(--ok);border-radius:3px}
-    #qdots i.no{background:var(--bad);border:0;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
-    #qdots i.done{background:var(--mute);border-color:var(--mute)}
-    #qdots i.cur{background:var(--warn);border:1.5px solid #1a1a1a;transform:rotate(45deg) scale(.82);border-radius:2px}`,
-  // C: one lane; each question a dash; right = green dash, wrong = red-and-white barricade, current = yellow
-  C: `#qdots{flex-wrap:nowrap;gap:3px;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:var(--road);margin-bottom:14px}
-    #qdots i{flex:1;width:auto;height:3px;border-radius:1px;background:rgb(255 255 255 / .35);outline:0}
-    #qdots i.ok{height:5px;background:#3ddc7a}#qdots i.done{height:5px;background:#e8e8e8}
-    #qdots i.no{height:10px;background:repeating-linear-gradient(135deg,#ff4d4d 0 3px,#fff 3px 6px)}
-    #qdots i.cur{height:10px;background:var(--warn)}`,
+  // D: one dark signal housing holding a lamp per question; lit green = right, lit red = wrong, warm white = answered (hidden)
+  D: `#qdots{display:flex;width:max-content;max-width:100%;margin:0 auto 14px;gap:5px;padding:5px 9px;border-radius:14px;background:var(--road);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .06)}
+    #qdots i{width:10px;height:10px;border-radius:50%;background:#3a423e;box-shadow:inset 0 1px 2px rgb(0 0 0 / .6);outline:0}
+    #qdots i.ok{background:radial-gradient(circle at 40% 35%,#b8ffd2,#2fd36d 60%);box-shadow:0 0 6px #2fd36d}
+    #qdots i.no{background:radial-gradient(circle at 40% 35%,#ffc4c4,#ff3b3b 60%);box-shadow:0 0 6px #ff3b3b}
+    #qdots i.done{background:radial-gradient(circle at 40% 35%,#fff,#d7dcd9 65%);box-shadow:0 0 4px rgb(255 255 255 / .5)}
+    #qdots i.cur{background:radial-gradient(circle at 40% 35%,#fff3b0,#f6c300 60%);box-shadow:0 0 7px #f6c300;transform:scale(1.25)}`,
+  // E: little sign plates with a white inner edge; green ✓ = right, red ✕ = wrong, grey = answered (hidden), yellow diamond = current
+  E: `#qdots{gap:4px;margin-bottom:14px;align-items:center}#qdots i{width:14px;height:14px;border-radius:3px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);outline:0;position:relative;display:grid;place-items:center}
+    #qdots i.ok,#qdots i.no,#qdots i.done{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px var(--c)}#qdots i.ok{--c:var(--sign);background:var(--sign)}#qdots i.no{--c:var(--bad);background:var(--bad)}#qdots i.done{--c:var(--mute);background:var(--mute)}
+    #qdots i.ok::after{content:"✓";color:#fff;font:800 9px/1 system-ui}#qdots i.no::after{content:"✕";color:#fff;font:800 8px/1 system-ui}
+    #qdots i.cur{background:var(--warn);box-shadow:inset 0 0 0 1.5px #1a1a1a;transform:rotate(45deg) scale(.86);border-radius:2px}`,
+  // F: small rounded signals with two glowing lamps; the current one sits on a yellow backplate
+  F: `#qdots{gap:4px;margin-bottom:14px}#qdots i{width:12px;height:22px;border-radius:6px;background:var(--road);position:relative;outline:0}
+    #qdots i::before,#qdots i::after{content:"";position:absolute;left:3px;width:6px;height:6px;border-radius:50%;background:#434b47}#qdots i::before{top:3.5px}#qdots i::after{bottom:3.5px}
+    #qdots i.no::before{background:radial-gradient(circle at 40% 35%,#ffc4c4,#ff3b3b 65%);box-shadow:0 0 5px 1px #ff3b3b}#qdots i.ok::after{background:radial-gradient(circle at 40% 35%,#b8ffd2,#2fd36d 65%);box-shadow:0 0 5px 1px #2fd36d}
+    #qdots i.done::before,#qdots i.done::after{background:#e3e7e5}
+    #qdots i.cur{box-shadow:0 0 0 2.5px var(--warn)}`,
 };
 async function twenty(page) { await page.goto(PAGE); await page.locator('#go-rand').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); for (let k = 0; k < 7; k++) { await pickIt(page, ![2, 5].includes(k)); await page.locator('#q-next').click(); } }
 async function thithu(page) { await page.goto(PAGE); await page.locator('#go-adult').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); await page.locator('#exam-yes').click(); for (let k = 0; k < 12; k++) { await pickIt(page, k % 4 !== 1); await page.locator('#q-next').click(); } }
@@ -47,7 +46,7 @@ for (const project of ['phone', 'desktop']) test(`marks ${project}`, async ({ pa
   test.skip(test.info().project.name !== project);
   test.setTimeout(120000);
   const top = async (name) => { const b = await page.locator('#qhead').boundingBox(); await page.screenshot({ path: `review/out/${project}-${name}.png`, clip: { x: 0, y: 0, width: page.viewportSize().width, height: Math.min(page.viewportSize().height, b.y + b.height + 130) }, animations: 'disabled' }); };
-  const kinds = project === 'phone' ? ['0', 'A', 'B', 'C'] : ['0', 'A'];
+  const kinds = project === 'phone' ? ['0', 'D', 'E', 'F'] : ['0', 'D', 'E'];
   for (const scheme of project === 'phone' ? ['light', 'dark'] : ['light']) for (const k of kinds) {
     if (scheme === 'dark' && k === '0') continue;
     await page.emulateMedia({ colorScheme: scheme });
