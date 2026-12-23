@@ -634,7 +634,7 @@ const D = JSON.parse(document.getElementById('bank').textContent);
 const Q = D.questions, M = D.meta;
 const KEY = 'vndmv.stats.v2', $ = id => document.getElementById(id);
 // One active tab (Pine, Dec 23): the newest tab claims the app; an older tab pauses and never saves.
-const TAB = 'vndmv.tab.v1', me = Date.now().toString(36) + Math.random().toString(36).slice(2);
+const TAB = 'vndmv.tab.v1', me = JSON.stringify(Date.now().toString(36) + Math.random().toString(36).slice(2)); // saved as JSON like every other key
 let paused = false, claimed = false;
 const put = (k, v) => { if (!paused) localStorage.setItem(k, v); }, drop = k => { if (!paused) localStorage.removeItem(k); };
 try { localStorage.setItem(TAB, me); claimed = true; } catch (e) {}
