@@ -137,8 +137,8 @@
    "topic": "Đèn & biển báo",
    "q": "Đèn vàng (không nhấp nháy) có nghĩa là gì?",
    "options": [
-    "Đèn sắp chuyển đỏ; dừng lại nếu bạn có thể dừng an toàn",
-    "Tăng tốc để qua giao lộ trước khi đèn đỏ",
+    "Đèn sắp chuyển đỏ; dừng lại nếu có thể dừng an toàn",
+    "Tăng tốc để kịp qua giao lộ trước khi đèn chuyển đỏ",
     "Đèn sắp chuyển sang xanh; chuẩn bị chạy"
    ],
    "answer": 0,
@@ -166,7 +166,7 @@
    "q": "Bạn đang dừng ở đèn mũi tên đỏ và muốn rẽ phải. Bạn phải:",
    "options": [
     "Chờ, không được rẽ khi mũi tên còn đỏ",
-    "Rẽ sau khi dừng hẳn nếu đường vắng",
+    "Rẽ sau khi dừng hẳn nếu không có xe tới",
     "Rẽ nếu không có người đi bộ"
    ],
    "answer": 0,
@@ -194,8 +194,8 @@
    "q": "Mũi tên vàng (không nhấp nháy) cho biết điều gì?",
    "options": [
     "Sắp hết lượt rẽ ưu tiên, chuẩn bị dừng",
-    "Được rẽ và xe ngược chiều phải dừng",
-    "Phải quay đầu xe"
+    "Được rẽ và xe ngược chiều phải dừng lại",
+    "Chỉ được quay đầu, không được rẽ"
    ],
    "answer": 0,
    "explain": "Mũi tên vàng: lượt rẽ ưu tiên (xe ngược chiều đang phải dừng) sắp hết; chuẩn bị dừng.",
@@ -223,7 +223,7 @@
    "options": [
     "Được rẽ, nhưng phải nhường xe ngược chiều và người đi bộ",
     "Được rẽ ưu tiên, các xe khác phải dừng",
-    "Cấm rẽ theo hướng mũi tên cho tới đèn xanh"
+    "Cấm rẽ theo hướng mũi tên, phải chờ đến khi đèn chuyển xanh"
    ],
    "answer": 0,
    "explain": "Mũi tên vàng nhấp nháy: được rẽ, nhưng xe khác không phải dừng cho bạn, nên bạn phải nhường.",
@@ -309,7 +309,7 @@
    "options": [
     "Có, sau khi dừng hẳn và nhường đường, trừ khi có biển cấm",
     "Không, ở California không được rẽ phải khi đèn đỏ",
-    "Có, chỉ cần giảm tốc và không cần dừng nếu đường vắng"
+    "Có, chỉ cần giảm tốc độ, không cần dừng lại nếu đường vắng"
    ],
    "answer": 0,
    "explain": "Được rẽ phải khi đèn đỏ sau khi dừng hẳn, trừ khi có biển NO TURN ON RED.",
@@ -335,7 +335,7 @@
    "options": [
     "Khi rẽ từ đường một chiều vào đường một chiều, sau khi dừng hẳn",
     "Bất cứ khi nào đường vắng và không có người đi bộ",
-    "Không bao giờ, kể cả từ đường một chiều sang một chiều"
+    "Không bao giờ, kể cả khi rẽ từ đường một chiều sang đường một chiều"
    ],
    "answer": 0,
    "explain": "Chỉ được rẽ trái khi đèn đỏ từ đường một chiều sang đường một chiều (trừ khi có biển cấm).",
@@ -360,7 +360,7 @@
    "q": "Gặp biển STOP, bạn phải dừng ở đâu?",
    "options": [
     "Dừng hẳn trước vạch dừng hoặc trước lối qua đường",
-    "Giảm tốc và đi tiếp nếu đường vắng xe",
+    "Giảm tốc độ và đi tiếp nếu không thấy xe nào tới gần",
     "Dừng ngay giữa giao lộ để nhìn cho rõ"
    ],
    "answer": 0,
@@ -389,7 +389,7 @@
    "options": [
     "Chậm lại, sẵn sàng dừng để nhường xe và người đi bộ",
     "Luôn dừng hẳn như gặp biển STOP",
-    "Đi trước vì xe trên đường kia phải nhường bạn"
+    "Đi trước, vì xe trên đường kia phải dừng để nhường bạn"
    ],
    "answer": 0,
    "explain": "Biển YIELD: chậm lại và sẵn sàng dừng để nhường đường.",
@@ -416,7 +416,7 @@
    "q": "Biển báo hình năm cạnh cho biết:",
    "options": [
     "Bạn đang ở gần trường học; lái chậm và dừng cho trẻ em qua đường",
-    "Khu vực công trường phía trước; chạy chậm và chú ý công nhân",
+    "Khu vực công trường phía trước; chạy chậm và chú ý công nhân làm đường",
     "Có đường ray xe lửa phía trước; chuẩn bị dừng"
    ],
    "answer": 0,
@@ -445,7 +445,7 @@
    "options": [
     "Sắp đến chỗ giao cắt với đường sắt",
     "Sắp đến ngã tư có đèn",
-    "Sắp đến khu vực bệnh viện"
+    "Sắp đến khu vực bệnh viện, cần giữ yên lặng"
    ],
    "answer": 0,
    "explain": "Biển tròn vàng-đen hoặc chữ X báo đường sắt phía trước.",
@@ -472,7 +472,7 @@
    "q": "Biển hình thoi màu vàng thường dùng để:",
    "options": [
     "Cảnh báo tình trạng đường hoặc nguy hiểm phía trước",
-    "Ra lệnh bắt buộc mà người lái phải tuân theo",
+    "Ra lệnh bắt buộc mà mọi người lái xe đều phải tuân theo",
     "Chỉ dẫn dịch vụ như trạm xăng, chỗ ăn uống"
    ],
    "answer": 0,
@@ -614,7 +614,7 @@
    "options": [
     "Quay đầu",
     "Rẽ trái",
-    "Rẽ phải"
+    "Rẽ sang phải"
    ],
    "answer": 0,
    "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên hình chữ U là quay đầu.",
@@ -698,7 +698,7 @@
    "options": [
     "Bạn được vượt xe nếu an toàn",
     "Cấm vượt xe",
-    "Làn dành riêng cho xe buýt"
+    "Làn này dành riêng cho xe buýt"
    ],
    "answer": 0,
    "explain": "Vạch đứt vàng ở phía bạn: được phép vượt khi an toàn.",
@@ -755,7 +755,7 @@
    "q": "Hai vạch liền màu vàng ở giữa đường có nghĩa là:",
    "options": [
     "Không được lấn qua để vượt xe",
-    "Được vượt khi an toàn",
+    "Được lấn qua để vượt khi thấy an toàn",
     "Đây là làn rẽ trái"
    ],
    "answer": 0,
@@ -783,7 +783,7 @@
    "q": "Vạch trắng đứt khúc dùng để:",
    "options": [
     "Chia các làn xe chạy cùng chiều; được đổi làn khi an toàn",
-    "Chia hai chiều xe ngược nhau; được vượt khi an toàn",
+    "Chia hai chiều xe ngược nhau; được lấn qua để vượt khi an toàn",
     "Báo cấm đổi làn, trừ khi có xe cấp cứu"
    ],
    "answer": 0,

@@ -132,4 +132,7 @@ for (const s of ['DMV1', 'DMV2', 'DMV3', 'DMV4']) {
 for (const f of flags) if (!f.claim || !f.status) errors.push('flag entry missing claim or status');
 
 if (errors.length) { console.error(`Question bank: ${errors.length} problem(s)\n` + errors.join('\n')); process.exit(1); }
+// Review item 3 (Dec 23): how often the right answer is the longest choice (a give-away). Reported, not a failure yet.
+{ const L = Q.filter(q => !q.pool && Array.isArray(q.options)), longest = L.filter(q => q.options.every((o, i) => i === q.answer || String(q.options[q.answer]).length > String(o).length));
+  console.log(`right answer is the longest choice in ${longest.length} of ${L.length} non-number questions (${Math.round(100 * longest.length / L.length)}%)`); }
 console.log(`question bank OK: ${Q.length} questions, ${new Set(Q.map(q => q.topic)).size} topics, ${Q.filter(q => q.img).length} images, ${artKeys.size} drawable images, ${flags.length} flagged claims`);
