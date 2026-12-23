@@ -15,8 +15,8 @@ match its question.
 - Usage is checked before and after; stop early if usage is getting high.
 
 ## Chunks (Pine, Dec 22 2026)
-Run one chunk at a time, on the live site. After each chunk, report its problems, screenshots and the usage it
-took; Pine then decides whether to go on now or wait.
+Run one chunk at a time, on the live site. After each chunk, report its problems, screenshots, the usage it
+took and the time it took (start to finish); Pine then decides whether to go on now or wait.
 1. First visit on a phone: home, a 20-question test, results.
 2. Thi thử: a full 36-question run.
 3. Câu hỏi: browsing, filters, Tài liệu tham khảo.
