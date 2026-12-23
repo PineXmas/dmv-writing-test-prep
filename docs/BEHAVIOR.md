@@ -14,6 +14,9 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 
 - **The test is locked to one tab (Pine, Dec 23):** one unfinished test is saved, and the tab that last starts it or taps "Làm tiếp bài dang dở" holds its key (`vndmv.lock.v1`). A tab without the key saves nothing to the test (no answer, grading or stats) and, on the test page, shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi". A reload on the test page takes the key. Starting a test, Làm lại câu sai and Làm đề khác read the saved test fresh and ask "Bỏ bài đó?" if one is there. Leaving an old result page while another tab has a test going keeps that tab's settings. Only the latest result is kept. Everything else (Câu hỏi, stats) has no lock: the last change wins. Private tabs keep their own storage and aren't covered.
 
+## Loading (Pine, Dec 23)
+- After the first visit the site opens without a connection. On a slow connection it waits about 3 seconds for the network, then shows the saved copy; the newer copy still arrives in the background and shows on the next visit.
+
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.
 - The phone's back button moves between pages (address `#bank`, `#nums`, …) instead of leaving the site, by the rules under "Moving between pages". Any open box closes when the page changes.

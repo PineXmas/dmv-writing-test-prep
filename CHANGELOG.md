@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## Unreleased (next: 1.26.0)
+- Slow connection: the page waits about 3 seconds for the network, then opens the saved copy; the newer copy is saved in the background for next time.
+
 ## 1.25.0 — 2026-12-23
 - The test is locked to one tab (Pine, Dec 23): the tab that last starts or continues the test saves it; another tab saves nothing to it and shows "Bài thi đang mở ở nhiều tab" with "Tiếp tục ở tab này" or "Về Luyện thi". Câu hỏi and stats keep "the last change wins". Replaces the unreleased two-tab stats fix.
 - README: "Built by PineXmas with Claude (AI)."

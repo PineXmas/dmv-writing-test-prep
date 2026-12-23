@@ -315,14 +315,16 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
 });
 
 test.describe('served over http like GitHub Pages', () => {
-  let server, base;
+  let server, base, delay = 0, mark = '';
   test.beforeAll(async () => {
     const http = await import('node:http');
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
     server = http.createServer((req, res) => {
       const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
       const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
-      try { const body = readFileSync(file); res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }
+      try { let body = readFileSync(file); if (mark && file.endsWith('index.html')) body = Buffer.from(body.toString().replace('</body>', mark + '</body>'));
+        if (delay) return setTimeout(() => { res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }, delay);
+        res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }
       catch { res.writeHead(404); res.end(); }
     });
     await new Promise(r => server.listen(0, 'localhost', r));
@@ -341,6 +343,25 @@ test.describe('served over http like GitHub Pages', () => {
     await page.locator('#go-rand').click();
     await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
     await context.setOffline(false);
+  });
+
+  test('a slow connection shows the saved copy after about 3 seconds and saves the newer one for next time', async ({ page }) => {
+    test.setTimeout(60000);
+    await page.goto(base);
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    delay = 8000; mark = '<!--newer-copy-->';
+    try {
+      const t0 = Date.now();
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#go-rand')).toBeVisible();
+      const took = Date.now() - t0;
+      expect(took).toBeGreaterThan(2500);
+      expect(took).toBeLessThan(7000); // the saved copy, not the 8 s network answer
+      expect(await page.content()).not.toContain('newer-copy');
+      await expect.poll(() => page.evaluate(async () => { const m = await caches.match(location.href); return m ? (await m.text()).includes('newer-copy') : false; }), { timeout: 20000 }).toBe(true);
+    } finally { delay = 0; mark = ''; }
   });
 });
 
