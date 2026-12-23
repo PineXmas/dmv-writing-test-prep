@@ -86,6 +86,8 @@ test('tour', async ({ page }) => {
   if (await page.locator('#busy-ask[open]').count()) { await page.locator('#busy-yes').click(); }
   await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
   await shot(page, 'F08f-tu-tao-de-dark');
+  await page.goto(PAGE); await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); // Thống kê with this tour's history
+  await shot(page, 'F11-thong-ke');
 });
 
 test('result: failed', async ({ page }) => {
