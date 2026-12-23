@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.24.1 — 2026-12-23
+- Picture #29 (bike lane) redrawn after the sổ tay lái xe page 18 right-turn figure: no turn path across the solid bike-lane line; the line turns dashed before the corner (MUTCD) and your car shows its right blinker. The other 9 pictures checked against the handbook figures (T-007): matched or no figure.
+
 ## 1.24.0 — 2026-12-23
 Fixes from the AI user review (docs/AI-REVIEW.md, Pine's picks):
 - Answer choices: the right answer is the longest choice in 21% of non-number questions, down from 73% (76 questions reworded; DMV sample questions untouched). The bank check reports the share.
