@@ -17,7 +17,7 @@ const fresh = async page => { await page.goto(PAGE); await page.emulateMedia({ c
 
 
 const byText = new Map(BANK.questions.map(q => [q.q, q]));
-const pickIt = async (page, ok) => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
+const pickIt = async (page, ok) => { const [a, n] = await page.evaluate(() => { const q = quiz.list[quiz.i].q; return [q.answer, q.options.length]; }); await page.locator(`#qopts .opt[data-oi="${ok ? a : (a + 1) % n}"]`).click(); };
 // Road-theme marks for tests of 40 or fewer (Pine, Dec 22). CSS only: the same #qdots items, each drawn another way.
 const CSS = {
   // A: a two-lamp traffic light per question; red lamp on top, green below, as on a real signal
@@ -40,8 +40,8 @@ const CSS = {
     #qdots i.no{height:10px;background:repeating-linear-gradient(135deg,#ff4d4d 0 3px,#fff 3px 6px)}
     #qdots i.cur{height:10px;background:var(--warn)}`,
 };
-async function twenty(page) { await page.goto(PAGE); await page.locator('#go-rand').click(); for (let k = 0; k < 7; k++) { await pickIt(page, ![2, 5].includes(k)); await page.locator('#q-next').click(); } }
-async function thithu(page) { await page.goto(PAGE); await page.locator('#go-adult').click(); await page.locator('#exam-yes').click(); for (let k = 0; k < 12; k++) { await pickIt(page, k % 4 !== 1); await page.locator('#q-next').click(); } }
+async function twenty(page) { await page.goto(PAGE); await page.locator('#go-rand').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); for (let k = 0; k < 7; k++) { await pickIt(page, ![2, 5].includes(k)); await page.locator('#q-next').click(); } }
+async function thithu(page) { await page.goto(PAGE); await page.locator('#go-adult').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); await page.locator('#exam-yes').click(); for (let k = 0; k < 12; k++) { await pickIt(page, k % 4 !== 1); await page.locator('#q-next').click(); } }
 for (const project of ['phone', 'desktop']) test(`marks ${project}`, async ({ page }) => {
   test.skip(test.info().project.name !== project);
   test.setTimeout(120000);
