@@ -18,6 +18,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - Leaving an unfinished test for another page shows the saved note for 4 s; only "Làm tiếp bài dang dở" brings the test back.
 
 ## Luyện thi
+- **Age-only questions (Pine's OK, Dec 23):** a question tagged for one age group (`age` in the bank) appears in that age's Thi thử only; every other test can show it.
 - **Làm 20 câu ngẫu nhiên:** 20 random questions from all 206, answer shown after each. No dialog.
 - **Làm 20 câu số cần nhớ:** 20 random from the 59 number questions, answer after each. No dialog.
 - **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
@@ -43,7 +44,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **‹ Luyện thi** or any tab: ends the test (saved settings and result cleared).
 
 ## Câu hỏi
-- All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Modes: tự kiểm tra (answer hidden until a pick) and học (answer shown).
+- All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Topics start folded; a search or filter opens the topics with matches (Pine's OK, Dec 23). Modes: tự kiểm tra (answer hidden until a pick) and học (answer shown).
 - Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống).
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
 - Count bar: "206 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/206 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
@@ -55,7 +56,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **Wrong-answer pools (Pine, Dec 20/22):** in any test, a number question shows its right answer and 2 wrong values drawn at random from its pool (4 to 7 values, same wording with only the numbers changed), so the number has to be remembered. A saved test, its result and a reload keep the same two; a retry or a new test draws again. Câu hỏi keeps each question's own fixed choices.
 
 ## Thống kê (from Tiến độ)
-- Tổng quan: câu đã làm, lượt trả lời, % lượt sai, câu đang yếu (red and orange). Chủ đề hay sai: topics by % wrong.
+- Tổng quan (2x2 on a phone, one row on desktop): câu đã làm, lượt trả lời, % trả lời đúng (the same measure as Tiến độ), câu đang yếu (red and orange). Topics never tried are not listed. Chủ đề hay sai: topics by % wrong.
 - Per-question list with sort and filter; a row opens that question in Câu hỏi. "Xóa thống kê" asks inline, then clears all stats.
 
 ## Cài đặt & Thông tin

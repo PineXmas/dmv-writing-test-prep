@@ -29,6 +29,7 @@ const cases = [
   ['reference part does not match its page', b => { const q = b.questions.find(q => q.ref.page === 41); q.ref.part = 'Phần 6 – x'; }, 'is in Phần 7'],
   ['DMV sample test question missing', b => { const q = b.questions.find(q => q.sources.includes('DMV1')); q.sources = q.sources.filter(s => s !== 'DMV1').concat('HB'); q.sourceCount = q.sources.filter(s => s !== 'HB').length; q.official = q.sources.some(s => /^DMV\\d$/.test(s) || s === 'D5S'); q.hot = q.official; }, 'DMV1: 9 questions tagged'],
   ['Thường gặp label that breaks the rule', b => { b.questions.find(q => !q.hot).hot = true; }, 'Thường gặp rule'],
+  ['age tag that is not adult or minor', b => { b.questions[0].age = 'teen'; }, 'must be adult or minor'],
   ['number in Số cần nhớ not asked by its question', b => { b.questions.find(q => q.fact).fact.value = '999 feet'; }, 'is not in the right answer'],
   ['Số cần nhớ question without a pool', b => { delete b.questions.find(q => q.fact).pool; }, 'needs a pool'],
   ['pool holds the right answer', b => { const q = b.questions.find(q => q.fact); q.pool[0] = q.options[q.answer]; }, 'holds the right answer'],

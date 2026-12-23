@@ -77,7 +77,7 @@ test('Tự tạo đề with answers at the end follows the same rule as Thi th�
 });
 
 test('answering in Câu hỏi (tự kiểm tra) counts in the stats', async ({ page }) => {
-  await tab(page, 'bank').click();
+  await tab(page, 'bank').click(); await page.locator('#b-openall').click(); // topics start folded (review item 13)
   const first = page.locator('#b-list details').first();
   await first.locator('summary').click();
   await first.locator('.opt').first().click();
@@ -302,4 +302,16 @@ test('?7 Tự tạo đề remembers its choices, also after a reload', async ({ 
   await expect(page.locator(`#o-topics button[data-t="${name}"]`)).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#o-nseg [data-n="10"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#o-inst-n')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('Thi thử for 18+ never asks an under-18-only question (review item 10)', async ({ page }) => {
+  const minorOnly = new Set(Q.filter(q => q.age === 'minor').map(q => q.id));
+  expect(minorOnly.size).toBeGreaterThan(0);
+  for (let run = 0; run < 6; run++) {
+    await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
+    const ids = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.quiz.v2')).ids);
+    expect(ids.length).toBe(ADULT.questions);
+    expect(ids.filter(id => minorOnly.has(id))).toEqual([]);
+    await page.evaluate(() => localStorage.removeItem('vndmv.quiz.v2')); await page.goto(PAGE);
+  }
 });

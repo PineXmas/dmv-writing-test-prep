@@ -90,6 +90,7 @@ for (const q of Q) {
     if (q.hot !== hot) err(id, `hot=${q.hot} but the Thường gặp rule says ${hot}`);
   }
   // Số cần nhớ: a question with a fact asks exactly that number, so the numbers table maps 1:1 to questions.
+  if (q.age != null && q.age !== 'adult' && q.age !== 'minor') err(id, `age "${q.age}" must be adult or minor`);
   if (q.fact != null) {
     const f = q.fact, ans = String(q.options?.[q.answer] ?? '');
     if (typeof f.what !== 'string' || f.what.length < 4 || typeof f.value !== 'string' || !f.value) err(id, 'fact needs what and value');

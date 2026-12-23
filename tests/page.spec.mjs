@@ -170,7 +170,7 @@ test('phone back button moves between tabs instead of leaving the page', async (
 
 test('question bank: self-check hides answers, learn mode shows them', async ({ page }) => {
   await tab(page, 'bank').click();
-  await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
+  await expect(page.locator('#b-count')).toHaveText(`${N} câu`); await page.locator('#b-openall').click(); // topics start folded (review item 13)
   const first = page.locator('#b-list details').first();
   await first.locator('summary').click();
   await expect(first.locator('.opt')).toHaveCount(3);
@@ -403,7 +403,7 @@ test('long question text stays readable on every list (no word-per-line squeeze)
   await openStats(page);
   await page.locator('#v-stats details summary').click();
   await check('#s-body .srow .qt');
-  await tab(page, 'bank').click();
+  await tab(page, 'bank').click(); await page.locator('#b-openall').click(); // topics start folded (review item 13)
   await check('#b-list .ritem > summary > div');
 });
 
@@ -446,7 +446,7 @@ test('text in drawn pictures stays inside the picture', async ({ page }) => {
 
 test('opened questions in the bank read as separate cards', async ({ page }) => {
   await page.goto(PAGE);
-  await tab(page, 'bank').click();
+  await tab(page, 'bank').click(); await page.locator('#b-openall').click(); // topics start folded (review item 13)
   const items = page.locator('#b-list details.ritem');
   await items.nth(0).locator('summary').click();
   await items.nth(1).locator('summary').click();
@@ -487,7 +487,7 @@ test('divided-highway school bus picture shows a named median and two lanes each
 
 // Pine (Dec 16): the question must read differently from its choices, and topics must look like headed groups.
 test('bank: question text stands apart from the choices, and each topic is a headed group', async ({ page }) => {
-  await tab(page, 'bank').click();
+  await tab(page, 'bank').click(); await page.locator('#b-openall').click(); // topics start folded (review item 13)
   const first = page.locator('#b-list details.ritem').first();
   await first.locator('summary').click();
   await expect(first.locator('.optcap')).toHaveText('Chọn một đáp án');
@@ -508,11 +508,15 @@ test('bank: question text stands apart from the choices, and each topic is a hea
 });
 
 // Pine (Dec 21): one list grouped by topic; every topic opens and closes with one tap, plus Mở tất cả / Thu gọn tất cả.
-test('bank topics start open, close and open with one tap, and Thu gọn tất cả / Mở tất cả work', async ({ page }) => {
+// Dec 23 (review item 13, Pine's OK): topics start folded.
+test('bank topics start folded, open and close with one tap, and Mở tất cả / Thu gọn tất cả work', async ({ page }) => {
   await tab(page, 'bank').click();
   const topics = [...new Set(BANK.questions.map(q => q.topic))];
   const heads = page.locator('#b-list .tgt');
   await expect(heads).toHaveCount(topics.length);
+  await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(0);
+  await expect(heads.first()).toHaveAttribute('aria-expanded', 'false');
+  await page.locator('#b-openall').click();
   await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(N);
   const h1 = heads.nth(1), n1 = BANK.questions.filter(q => q.topic === topics[1]).length;
   await expect(h1).toHaveAttribute('aria-expanded', 'true');

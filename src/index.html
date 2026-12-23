@@ -104,6 +104,11 @@ select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;bo
 .verdict .v.ok{color:var(--ok)}.verdict .v.no{color:var(--bad)}
 details.more{margin-top:8px}
 details.more summary{cursor:pointer;color:var(--sign);font-size:.88rem;font-weight:600;min-height:36px;display:flex;align-items:center}
+details.more summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 4px 9px;transition:transform .15s}
+details.more[open] summary::after{transform:rotate(225deg);margin:4px 0 0 9px}
+#r-list .ritem>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:6px 4px 0 0;transition:transform .15s}
+#r-list .ritem[open]>summary::after{transform:rotate(225deg);margin-top:10px}
+@media(prefers-reduced-motion:reduce){details.more summary::after,#r-list .ritem>summary::after{transition:none}}
 .refbox{font-size:.88rem;border-left:3px solid var(--sign);padding:4px 0 4px 10px;margin-top:4px}
 .refbox p{margin:0 0 4px}
 a{color:var(--sign)}
@@ -306,6 +311,7 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 #home-sum #go-stats{margin-top:8px;padding-left:0;margin:0;padding:0 4px;min-height:36px;font-size:.88rem;color:var(--sign)}
 #home-sum p{margin:4px 0 0}
 #home-sum .stats3{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+#s-sum .stats3{grid-template-columns:repeat(2,1fr)}@media(min-width:760px){#s-sum .stats3{grid-template-columns:repeat(4,1fr)}}
 #home-sum .stats3 div b{font-size:1.1rem}
 #home-sum .stats3 div span{font-size:.74rem}
 #home-sum .meter{height:4px;margin-top:8px}
@@ -925,7 +931,7 @@ const runSetup = s => {
   if (s.kind === 'rand') return start(shuffle(Q).slice(0, 20), o);
   if (s.kind === 'nums') return start(shuffle(NUMS).slice(0, 20), o);
   if (s.kind === 'weak') { const L = shuffle(weakList()).slice(0, s.n); return start(L, { ...o, label: weakLabel(L.length) }); }
-  if (s.kind === 'adult' || s.kind === 'minor') return start(shuffle(Q).slice(0, F[s.kind].questions), { ...o, instant: false, pass: F[s.kind].passCorrect });
+  if (s.kind === 'adult' || s.kind === 'minor') return start(shuffle(Q.filter(q => !q.age || q.age === s.kind)).slice(0, F[s.kind].questions) /* age-only questions stay in their own age's Thi thử (review item 10) */, { ...o, instant: false, pass: F[s.kind].passCorrect });
   if (s.kind === 'custom') { const p = customPool(s.c), n = s.c.all ? p.length : Math.min(s.c.n, p.length); return start(shuffle(p).slice(0, n), { ...o, instant: s.c.instant, info: customInfo(s.c, n) }); }
   show('home');
 };
@@ -1068,7 +1074,7 @@ const bankBody = (q, body) => {
   const x = st(q.id); if (x.s) body.append(el('p', 'mute small', `Bạn đã làm ${x.s} lần, sai ${x.w} lần.`));
 };
 try { localStorage.removeItem('vndmv.bank.open.v1'); } catch (e) {}
-const btopics = new Set(); let bsort = 'id'; const shutTopics = new Set();
+const btopics = new Set(); let bsort = 'id'; const shutTopics = new Set(topics); // topics start folded (review item 13); a search or filter opens them
 const syncBankControls = () => {
   $('b-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t ? btopics.has(x.dataset.t) : !btopics.size)));
   $('b-tn').textContent = btopics.size ? ` · đã chọn ${btopics.size}` : ''; // so a scrolled chip list still says how many
@@ -1134,7 +1140,7 @@ $('b-reset').onclick = () => { resetBank(); renderBank(); };
 const renderStats = () => {
   const s = summary(), h = $('s-sum'); h.replaceChildren(el('h2', null, 'Tổng quan'));
   if (!s.seen) h.append(el('p', 'mute small', 'Chưa có dữ liệu trên máy này.'));
-  else { const g = el('div', 'stats3'); const box = (v, t) => { const d = el('div'); d.append(el('b', null, v), el('span', null, t)); g.append(d); }; box(`${s.seen}/${Q.length}`, 'câu đã làm'); box(String(s.tot), 'lượt trả lời'); box(Math.round(100 * s.w / s.tot) + '%', 'lượt sai'); box(String(weakList().length), 'câu đang yếu'); h.append(g); }
+  else { const g = el('div', 'stats3'); const box = (v, t) => { const d = el('div'); d.append(el('b', null, v), el('span', null, t)); g.append(d); }; box(`${s.seen}/${Q.length}`, 'câu đã làm'); box(String(s.tot), 'lượt trả lời'); box(Math.round(100 * (1 - s.w / s.tot)) + '%', 'trả lời đúng') /* same measure as Tiến độ (review item 20) */; box(String(weakList().length), 'câu đang yếu'); h.append(g); }
   const tp = $('s-topics'); tp.replaceChildren(el('h2', null, 'Chủ đề hay sai'));
   const bt = topics.map(t => { const qs = Q.filter(q => q.topic === t && st(q.id).s), tot = qs.reduce((a, q) => a + st(q.id).s, 0), w = qs.reduce((a, q) => a + st(q.id).w, 0); return { t, tot, r: tot ? w / tot : 0 }; }).filter(x => x.tot).sort((a, b) => b.r - a.r);
   if (!bt.length) tp.append(el('p', 'mute small', 'Sẽ hiện sau khi bạn làm bài.'));

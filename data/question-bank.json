@@ -5218,7 +5218,8 @@
    "sourceCount": 1,
    "official": false,
    "hot": false,
-   "status": "ok"
+   "status": "ok",
+   "age": "adult"
   },
   {
    "id": "q-8b79d8",
@@ -5398,7 +5399,8 @@
     "Từ 5 giờ sáng đến 10 giờ tối",
     "Từ 7 giờ sáng đến 8 giờ tối",
     "Từ 4 giờ sáng đến 12 giờ tối"
-   ]
+   ],
+   "age": "minor"
   },
   {
    "id": "q-738857",
@@ -5436,7 +5438,8 @@
     "19 tuổi",
     "21 tuổi",
     "25 tuổi"
-   ]
+   ],
+   "age": "minor"
   },
   {
    "id": "q-d9d648",
@@ -5474,7 +5477,8 @@
     "50 giờ, trong đó 20 giờ ban đêm",
     "60 giờ, trong đó 10 giờ ban đêm",
     "100 giờ, trong đó 20 giờ ban đêm"
-   ]
+   ],
+   "age": "minor"
   },
   {
    "id": "q-fdca97",
@@ -5616,7 +5620,8 @@
     "10 ngày (không tính ngày trượt)",
     "14 ngày (không tính ngày trượt)",
     "30 ngày (không tính ngày trượt)"
-   ]
+   ],
+   "age": "minor"
   },
   {
    "id": "q-23115f",
