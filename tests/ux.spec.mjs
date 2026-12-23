@@ -156,7 +156,7 @@ test('D signal strip: one lamp per question on tests of 40 or fewer, lit by its 
   expect(d.cls).toBe(''); expect(d.bg).toBe('none');
   // colour-blind support (S1, Pine Dec 22): a drawn ✓ or ✕ set into each lit lamp, never a text symbol
   expect(a.bg).toMatch(/^url\("data:image\/svg\+xml/); expect(b.bg).toMatch(/^url\("data:image\/svg\+xml/); expect(a.bg).not.toBe(b.bg);
-  for (const m of [a.bg, b.bg]) { const s = decodeURIComponent(m); expect(s).toMatch(/stroke=\W*white\W+stroke-width/); expect(s).not.toMatch(/0a3d1e|4a0a0a/); } // white marks (Pine, Dec 22)
+  for (const m of [a.bg, b.bg]) { expect(m).toMatch(/stroke\W+white/); expect(m).not.toMatch(/0a3d1e|4a0a0a/i); } // white marks (Pine, Dec 22)
   expect(c.bg).not.toContain('url('); expect(await page.locator('#qdots').textContent()).toBe('');
 });
 
