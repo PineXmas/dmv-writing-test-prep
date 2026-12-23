@@ -31,3 +31,25 @@ screens and screenshots the run looks at.
 ## What it doesn't cover
 Anything already in the automatic tests (`tests/`, `scripts/validate-bank*.mjs`) or the random-tap stress test.
 Those are free and run on every push.
+
+## Findings (Dec 23 2026 run, all open until Pine decides)
+One line each: chunk, problem, suggested fix. Script-checkable ones become automatic tests before any fix.
+1. (1, 2) The floating "Câu tiếp theo" button covers the third choice and the feedback box. Fix: leave room
+   under the last choice equal to the button's height, or put the button in the page flow after the feedback.
+2. (1) The small sticky test title clips stacked accents (the tilde in "ngẫu"). Fix: more line height.
+3. (1) The right answer is strictly the longest choice in 107 of 147 non-number questions (73%). Fix: even out
+   choice lengths batch by batch; a script can report the share.
+4. (1) Wording: "Đèn pha chiếu xa (đèn pha)" repeats itself. Fix: reword.
+5. (1) Wording: "cruise control" stays in English. Fix: Vietnamese with the English in brackets.
+6. (1) Tài liệu tham khảo has nothing that shows it opens. Fix: an arrow like other folding rows.
+7. (1) The result page shows bank numbers (#124) that mean nothing inside a test. Fix: show "Câu 5" or both.
+8. (1) First visit: an empty gap on Luyện thi where history would go. Fix: tighten it when there is no history.
+9. (1, 4) sc-gridlock (#44): a waiting car sits inside the intersection. Fix: move the queue past it.
+10. (2) The 18+ Thi thử asked an under-18-only question. Fix: tag age-only questions and leave them out of
+    the other age's Thi thử (testable).
+11. (2) Wrong rows on the result page open when tapped, but nothing shows it. Fix: a small arrow.
+12. (2) Wording: "Bật đèn (đèn cốt)" is vague. Fix: "Bật đèn pha (đèn cốt)".
+13. (3) Câu hỏi opens with all 14 topics expanded, one 206-question scroll. Fix: start folded, or first open.
+14. (3) An opened question repeats its topic label under that topic's header. Fix: hide it when grouped.
+15. (4) sc-left-turn (#40): your car sits on the yellow centre line. Fix: move it into its lane.
+16. (4) sc-oneway (#95): no "Bạn" car, so the start point is unclear. Fix: add it in the left-most lane.
