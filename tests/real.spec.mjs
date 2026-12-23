@@ -157,6 +157,6 @@ test('one active tab (Pine, Dec 23): the newest tab works, the older one pauses 
   await page.close(); // closing the active tab, then reloading the paused one, never leaves the note stuck
   await b.reload();
   await expect(b.locator('#tab-ask')).toBeHidden();
-  await b.evaluate(() => { localStorage.setItem('vndmv.tab.v1', 'newer-tab'); document.dispatchEvent(new Event('visibilitychange')); });
+  await b.evaluate(() => { localStorage.setItem('vndmv.tab.v1', '"newer-tab"'); document.dispatchEvent(new Event('visibilitychange')); });
   await expect(b.locator('#tab-ask')).toBeVisible(); // a tab that missed the news (phone kept it asleep) pauses when shown
 });
