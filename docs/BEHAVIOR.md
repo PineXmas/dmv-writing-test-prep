@@ -12,6 +12,9 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - `vndmv.age.v1` (Thi thử age group), theme. Damaged data is ignored, never breaks the page. With the page open in two tabs, each answer is added to the latest saved stats, so neither tab wipes the other's.
 - **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried.
 
+## Loading (Pine, Dec 23)
+- After the first visit the site opens without a connection. On a slow connection it waits about 3 seconds for the network, then shows the saved copy; the newer copy still arrives in the background and shows on the next visit.
+
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.
 - The phone's back button moves between pages (address `#bank`, `#nums`, …) instead of leaving the site, by the rules under "Moving between pages". Any open box closes when the page changes.

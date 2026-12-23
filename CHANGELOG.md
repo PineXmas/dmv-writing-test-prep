@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## Unreleased (after 1.24.2, branch claude/sw-fallback)
+- Slow connection: the page waits about 3 seconds for the network, then opens the saved copy; the newer copy is saved in the background for next time.
+
 ## Unreleased (next: 1.24.2)
 - Stats: with the site open in two tabs, an answer in one no longer wipes the other's (waits for Pine: it differs from the Dec 21 "last change wins" rule).
 - MIT license for the code; the handbook and its quotes keep the DMV's CC BY-NC 4.0, the fonts the SIL Open Font License.
