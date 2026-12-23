@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-22 (live v1.22.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-22 (live v1.23.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
 - **Live:** v1.22.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
@@ -57,4 +57,4 @@ Choices made without Pine's clear OK, newest first, one line each with why. Olde
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine (overnight run: `overnight-dec22/`). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: 1.22.0 is live (Dec 22) with the pools. Then T-007 or what Pine picks. Follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.23.0 is live (Dec 22) with colour-blind support (white marks, level shapes) and the full DMV credit. Then T-007 or what Pine picks. Follow [PROTOCOL](PROTOCOL.md) for any change.

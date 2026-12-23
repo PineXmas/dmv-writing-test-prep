@@ -2,6 +2,11 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.23.0 — 2026-12-22
+- Colour is never the only sign: each lit lamp in the signal strip carries a drawn white ✓ (right) or ✕ (wrong) set into it; the lamps are a little bigger (12px) and 20 still fit one row. Question levels have shapes: ring chưa làm, circle ít sai, triangle sai đôi khi, square hay sai. The lane bar over 40 is unchanged (Pine's picks).
+- Cài đặt: the DMV's full credit line for the handbook, as its CC BY-NC 4.0 license asks.
+- New tests for the marks and the level shapes.
+
 ## 1.22.0 — 2026-12-22
 - Số cần nhớ: in every test, a number question shows the right answer and 2 wrong values picked at random from its own pool (4 to 7 values, the same wording with only the numbers changed), so the number has to be remembered, not guessed. A saved test, its result and a reload keep the same two. Câu hỏi keeps each question's fixed choices (Pine's design and OK).
 - Bank check: every Số cần nhớ question has a pool; a pool never holds the right answer, never repeats, has 4 to 12 values and keeps the right answer's wording. New page tests for the pools.
