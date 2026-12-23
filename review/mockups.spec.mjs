@@ -17,7 +17,8 @@ const fresh = async page => { await page.goto(PAGE); await page.emulateMedia({ c
 
 
 const byText = new Map(BANK.questions.map(q => [q.q, q]));
-const pickIt = async (page, ok) => { const [a, n] = await page.evaluate(() => { const q = quiz.list[quiz.i].q; return [q.answer, q.options.length]; }); await page.locator(`#qopts .opt[data-oi="${ok ? a : (a + 1) % n}"]`).click(); };
+const byId = new Map(BANK.questions.map(q => [q.id, q]));
+const pickIt = async (page, ok) => { const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.quiz.v2'))); const q = byId.get(s.ids[s.i]); await page.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
 // Road-theme marks for tests of 40 or fewer (Pine, Dec 22). CSS only: the same #qdots items, each drawn another way.
 const CSS = {
   // A: a two-lamp traffic light per question; red lamp on top, green below, as on a real signal
