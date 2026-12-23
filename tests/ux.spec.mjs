@@ -154,6 +154,9 @@ test('D signal strip: one lamp per question on tests of 40 or fewer, lit by its 
   expect(b.cls).toBe('no'); expect(b.bg).toContain('rgb(255, 59, 59)');
   expect(c.cls).toBe('cur'); expect(c.bg).toContain('rgb(246, 195, 0)');
   expect(d.cls).toBe(''); expect(d.bg).toBe('none');
+  // colour-blind support (S1, Pine Dec 22): a drawn ✓ or ✕ set into each lit lamp, never a text symbol
+  expect(a.bg).toMatch(/^url\("data:image\/svg\+xml/); expect(b.bg).toMatch(/^url\("data:image\/svg\+xml/); expect(a.bg).not.toBe(b.bg);
+  expect(c.bg).not.toContain('url('); expect(await page.locator('#qdots').textContent()).toBe('');
 });
 
 test('D signal strip: Thi thử keeps answers hidden, so answered lamps are warm white, in 2 rows at most', async ({ page }) => {
@@ -195,4 +198,15 @@ test('pools: Câu hỏi still lists each question with its own fixed choices', a
   await tab(page, 'bank').click(); await page.locator('#b-q').fill('#' + q.no);
   await page.locator('#b-list details.ritem summary').first().click();
   for (const o of q.options) await expect(page.locator('#b-list details.ritem').first()).toContainText(o);
+});
+
+// Colour-blind support (V, Pine Dec 22): each question level has its own shape, not only its colour.
+test('V: question levels differ by shape: ring, circle, triangle, square', async ({ page }) => {
+  await page.locator('nav.tabs button[data-v="bank"]').click(); await page.locator('#b-gfold summary').click();
+  const s = await page.locator('#b-legend .dot').evaluateAll(d => d.map(e => { const c = getComputedStyle(e); return [e.className, c.borderRadius, c.clipPath, c.backgroundColor]; }));
+  const by = Object.fromEntries(s.map(x => [x[0], x]));
+  expect(by['dot'][3]).toBe('rgba(0, 0, 0, 0)');            // ring: chưa làm
+  expect(by['dot g'][1]).toBe('50%');                        // circle: ít sai
+  expect(by['dot y'][2]).toContain('polygon');               // triangle: sai đôi khi
+  expect(by['dot r'][1]).toBe('2px'); expect(by['dot r'][2]).toBe('none'); // square: hay sai
 });

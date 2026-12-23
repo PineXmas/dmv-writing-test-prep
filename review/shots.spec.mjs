@@ -240,4 +240,6 @@ for (const scheme of ['light', 'dark']) test(`signal strip, ${scheme}`, async ({
   await page.locator('#go-adult').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); await page.locator('#exam-yes').click();
   for (let k = 0; k < 12; k++) { await (k % 4 === 1 ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
   await top(`D36-signal-strip-${scheme}`);
+  await page.locator('nav.tabs button[data-v="bank"]').click(); await page.locator('#b-gfold summary').click();
+  await page.screenshot({ path: `review/out/${test.info().project.name}-V-levels-${scheme}.png`, animations: 'disabled' });
 });
