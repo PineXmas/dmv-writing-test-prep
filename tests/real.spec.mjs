@@ -132,3 +132,13 @@ test('under 18: the whole test runs to a result with its own pass mark', async (
   for (let k = 0; k < M.questions; k++) { await answer(page); await next(page); }
   await expect(page.locator('#r-head')).toContainText(`Cần đúng ${M.passCorrect}/${M.questions} câu`);
 });
+
+// Code review (Dec 23): with the page open in two tabs, an answer in one tab must not wipe the other tab's answers.
+test('two open tabs both keep their answers in the stats', async ({ page, context }) => {
+  const byNo = [...Q].sort((a, b) => a.no - b.no);
+  await page.goto(PAGE); const other = await context.newPage(); await other.goto(PAGE);
+  for (const p of [page, other]) { await tab(p, 'bank').click(); await p.locator('#b-openall').click(); }
+  for (const [p, k] of [[page, 0], [other, 1]]) { const d = p.locator('#b-list details.ritem').nth(k); await d.locator('summary').click(); await d.locator('.opt').first().click(); }
+  const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.stats.v2')));
+  expect(Object.keys(s)).toEqual(expect.arrayContaining([byNo[0].id, byNo[1].id]));
+});
