@@ -227,3 +227,14 @@ test('green text and icons have at least 4.5:1 contrast, light and dark', async 
     expect(await ratioOf(link), `${scheme} link`).toBeGreaterThanOrEqual(4.5);
   }
 });
+
+// Review item 2 (Dec 23, Pine): once the test top sticks while scrolling, the header must not cover the accents above the test name (the ~ of "ngẫu").
+test('scrolled test page: the test name keeps room above it for stacked accents', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 520 });
+  await page.locator('#go-rand').click();
+  await page.evaluate(() => { const s = document.createElement('div'); s.style.height = '1500px'; document.getElementById('v-quiz').append(s); window.scrollTo(0, 400); }); // long enough to scroll on any question
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  const gap = await page.evaluate(() => { const n = document.getElementById('tname'), hd = document.querySelector('header'); return { room: n.getBoundingClientRect().top - hd.getBoundingClientRect().bottom, fs: parseFloat(getComputedStyle(n).fontSize) }; });
+  expect(gap.room).toBeGreaterThanOrEqual(0.2 * gap.fs);
+});

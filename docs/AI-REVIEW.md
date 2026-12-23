@@ -33,7 +33,7 @@ Anything already in the automatic tests (`tests/`, `scripts/validate-bank*.mjs`)
 Those are free and run on every push.
 
 ## Findings (Dec 23 2026 run; Pine decided Dec 23)
-Pine kept as is: 1, 2, 7, 8, 14, 16, 17, 25. Not needed: 18 (untried topics were already left out). Fixed: the rest.
+Pine kept as is: 1, 7, 8, 14, 16, 17, 25. Item 2 fixed after all (Pine, Dec 23): the sticky header covered the ~ above the test name once scrolled. Not needed: 18 (untried topics were already left out). Fixed: the rest.
 One line each: chunk, problem, suggested fix. Script-checkable ones become automatic tests before any fix.
 1. (1, 2) The floating "Câu tiếp theo" button covers the third choice and the feedback box. Fix: leave room
    under the last choice equal to the button's height, or put the button in the page flow after the feedback.
