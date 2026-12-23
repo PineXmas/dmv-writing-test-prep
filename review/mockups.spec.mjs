@@ -16,12 +16,12 @@ test.beforeEach(async ({ page }) => {
 });
 const CSS = {
   // S1: a small mark inside each lit lamp: ✓ on green, ✕ on red (lamps a little bigger)
-  S1: `#qdots:not(.bar) i{width:13px;height:13px;display:grid;place-items:center}#qdots:not(.bar) i::after{font:900 9px/1 system-ui;color:#0b2a17}
+  S1: `#qdots:not(.bar){gap:4px}#qdots:not(.bar) i{width:12px;height:12px;display:grid;place-items:center}#qdots:not(.bar) i::after{font:900 9px/1 system-ui;color:#0b2a17}
     #qdots:not(.bar) i.ok::after{content:"✓"}#qdots:not(.bar) i.no::after{content:"✕";color:#3a0b0b}`,
   // S2: like a real signal, red sits high and green sits low: a wrong lamp moves up, a right lamp moves down
   S2: `#qdots:not(.bar){padding:8px 9px;align-items:center}#qdots:not(.bar) i.ok{transform:translateY(4px)}#qdots:not(.bar) i.no{transform:translateY(-4px)}`,
   // L: the lane bar over 40 the same way: wrong fills the top half, right the bottom half
-  L: `.dots.bar{height:12px}.dots.bar i.ok{background:linear-gradient(transparent 50%,var(--ok) 50%)}.dots.bar i.no{background:linear-gradient(var(--bad) 50%,transparent 50%)}`,
+  L: `.dots.bar{overflow:visible;margin-top:8px}.dots.bar i{position:relative}.dots.bar i.no::before{content:"";position:absolute;left:50%;top:-8px;width:8px;height:7px;margin-left:-4px;background:var(--bad);clip-path:polygon(0 0,100% 0,50% 100%)}`,
   // V: question levels get a shape too: circle = ít sai, triangle = sai đôi khi, square = hay sai, ring = chưa làm
   V: `.dot.y{border-radius:0;border:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:11px;height:11px}.dot.r{border-radius:2px;width:10px;height:10px}`,
 };
@@ -50,4 +50,4 @@ for (const scheme of ['light', 'dark']) test(`colour-blind ${scheme}`, async ({ 
     await shot(page, `C-levels-${k}-${scheme}`);
   }
 });
-// run 1797999552
+// run 2
