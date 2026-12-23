@@ -161,6 +161,6 @@ test('D signal strip: Thi thử keeps answers hidden, so answered lamps are warm
   await expect(page.locator('#qdots i')).toHaveCount(36);
   const bg = await page.locator('#qdots i').first().evaluate(e => [e.className, getComputedStyle(e).backgroundImage]);
   expect(bg[0]).toBe('done'); expect(bg[1]).toContain('rgb(255, 255, 255)');
-  const rows = await page.locator('#qdots').evaluate(e => new Set([...e.children].map(x => Math.round(x.getBoundingClientRect().top))).size);
+  const rows = await page.locator('#qdots').evaluate(e => new Set([...e.children].map(x => x.offsetTop)).size);
   expect(rows).toBeLessThanOrEqual(2);
 });
