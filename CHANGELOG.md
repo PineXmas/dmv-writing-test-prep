@@ -3,8 +3,9 @@
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
 ## Unreleased (next: 1.25.0)
-- One active tab (Pine, Dec 23): with the site open in a second tab, the older tab pauses with a short note and "Dùng ở tab này", and never saves; replaces "the last change wins".
+- One active tab (Pine, Dec 23, the common pattern of WhatsApp Web and Element): the tab opened last works; an older tab shows "Trang này đang mở ở nhiều tab" with "Tiếp tục ở tab này", never saves, and checks again when it comes to the front. Replaces "the last change wins" and the unreleased two-tab stats fix.
 - README: "Built by PineXmas with Claude (AI)."
+- Docs tidied (finished review list to the archive, test table, counts line).
 - MIT license for the code; the handbook and its quotes keep the DMV's CC BY-NC 4.0, the fonts the SIL Open Font License.
 
 ## 1.24.1 — 2026-12-23

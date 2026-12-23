@@ -12,7 +12,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - `vndmv.age.v1` (Thi thử age group), theme. Damaged data is ignored, never breaks the page.
 - **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried.
 
-- **One active tab (Pine, Dec 23, replaces "last change wins"):** the newest tab works; an older one shows "Trang đang mở ở tab khác" with "Dùng ở tab này" and never saves. That button reloads it with the latest saved data (an unfinished test included) and pauses the other. Esc and Back don't close the note; a reload makes that tab the active one.
+- **One active tab (Pine, Dec 23, replaces "last change wins"; the common WhatsApp Web / Element pattern):** the newest tab works; an older one shows "Trang này đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (Pine's wording, Dec 23) and never saves. That button reloads it with the latest saved data (an unfinished test included) and pauses the other. Esc and Back don't close the note; a reload makes that tab the active one.
 
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.
@@ -66,7 +66,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - Theme (also the sun/moon icon), sources and handbook links, version.
 
 ## Moving between pages (Pine, Dec 22; map in [NAVIGATION](NAVIGATION.md))
-- **Back with a box open** closes the box and stays on the page. A box closed by its own button leaves no extra Back step.
+- **Back with a box open** closes the box and stays on the page (not the one-tab note: only its button closes it). A box closed by its own button leaves no extra Back step.
 - **Back never reopens the test page** (only "Làm tiếp bài dang dở" does) and never brings back a result that was left; it skips them to the page before.
 - **The result page stays** on a reload and on a new visit, until it is left.
 - **Leaving the result page ends the test:** any tab or "‹ Luyện thi" clears its settings. Its own buttons (Làm lại câu sai, Làm đề khác) keep them, however many times.
