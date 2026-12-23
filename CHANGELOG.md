@@ -2,6 +2,10 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.21.0 — 2026-12-22
+- Tests of 40 questions or fewer show a signal strip instead of dots: one lamp per question, glowing green for right and red for wrong, warm white once answered while answers are hidden (Thi thử), and a bigger yellow lamp for the question on screen. Tests over 40 keep the lane bar. No legend line, as the lamps use traffic-light colours (Pine's OK).
+- New automatic tests for each lamp state; one test fixed that sometimes re-planted broken saved data on a reload.
+
 ## 1.20.0 — 2026-12-22
 Clearer pages and the "Biển xa lộ" road look (Pine approved every item from screenshots).
 - Luyện thi: the four other tests in a 2x2 grid. Tiến độ folds to one line with a small ring and "x/206 câu" on phones; it's open in a right column on desktop, with "Thống kê" inside.
