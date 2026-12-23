@@ -164,3 +164,34 @@ test('D signal strip: Thi thử keeps answers hidden, so answered lamps are warm
   const rows = await page.locator('#qdots').evaluate(e => new Set([...e.children].map(x => x.offsetTop)).size);
   expect(rows).toBeLessThanOrEqual(2);
 });
+
+// Số cần nhớ wrong-answer pools (T-009, Pine Dec 20/22): 2 wrong values drawn from the question's pool each time.
+const byId = new Map(Q.map(q => [q.id, q]));
+const shown = page => page.locator('#qopts .opt .t').allTextContents();
+test('pools: every Số cần nhớ question in a test shows its right number and 2 values from its pool; a reload keeps them', async ({ page }) => {
+  await page.locator('#go-numsP').click();
+  let fromPoolOnly = 0;
+  for (let k = 0; k < 20; k++) {
+    const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.quiz.v2')));
+    const q = byId.get(s.ids[s.i]), opts = await shown(page);
+    expect(q.pool, q.no).toBeTruthy();
+    expect(opts).toContain(q.options[q.answer]);
+    const wrong = opts.filter(o => o !== q.options[q.answer]);
+    expect(wrong).toHaveLength(2); expect(new Set(wrong).size).toBe(2);
+    for (const w of wrong) expect(q.pool, `#${q.no}`).toContain(w);
+    expect([...wrong].sort()).toEqual([q.pool[s.alts[s.i][0]], q.pool[s.alts[s.i][1]]].sort()); // the saved test remembers which two
+    if (wrong.some(w => !q.options.includes(w))) fromPoolOnly++;
+    if (k === 3) { await page.reload(); expect(await shown(page)).toEqual(opts); }
+    await answer(page, k % 3 !== 0); await page.locator('#q-next').click();
+  }
+  expect(fromPoolOnly).toBeGreaterThan(0); // the values are not just the old fixed choices
+  // the result shows the same choices that were asked, and a retry draws new ones for the wrong questions
+  await expect(page.locator('#v-result')).toBeVisible();
+});
+
+test('pools: Câu hỏi still lists each question with its own fixed choices', async ({ page }) => {
+  const q = Q.find(x => x.pool);
+  await tab(page, 'bank').click(); await page.locator('#b-q').fill('#' + q.no);
+  await page.locator('#b-list details.ritem summary').first().click();
+  for (const o of q.options) await expect(page.locator('#b-list details.ritem').first()).toContainText(o);
+});

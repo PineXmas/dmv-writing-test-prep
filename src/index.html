@@ -826,9 +826,14 @@ const markOpts = (box, pick, q) => { [...box.children].forEach(b => { const oi =
 let quiz = null;
 const QKEY = 'vndmv.quiz.v2';
 try { ['vndmv.stats.v1', 'vndmv.quiz.v1'].forEach(k => localStorage.removeItem(k)); } catch (e) {} // numbering changed in 1.5.0
-const saveQuiz = () => { if (!quiz || quiz.done) return; try { localStorage.setItem(QKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), i: quiz.i, instant: quiz.instant, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
+const saveQuiz = () => { if (!quiz || quiz.done) return; try { localStorage.setItem(QKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), alts: quiz.list.map(x => x.alt || null), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), i: quiz.i, instant: quiz.instant, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
 const clearQuiz = () => { try { localStorage.removeItem(QKEY); } catch (e) {} };
-const start = (list, o) => { if (!list.length) return; quiz = { list: list.map(q => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null })), i: 0, ...o, done: false }; saveQuiz(); show('quiz'); };
+// Số cần nhớ questions draw their 2 wrong answers from a pool each time (Pine, Dec 20/22), so the right number has to be remembered, not guessed.
+const okAlt = (q, a) => !!(q.pool && Array.isArray(a) && a.length === 2 && a[0] !== a[1] && a.every(n => Number.isInteger(n) && n >= 0 && n < q.pool.length));
+const pickAlt = q => { if (!q.pool || q.pool.length < 2) return null; const i = Math.floor(Math.random() * q.pool.length); let j = Math.floor(Math.random() * (q.pool.length - 1)); if (j >= i) j++; return [i, j]; };
+const withPool = (q, alt) => okAlt(q, alt) ? Object.assign(Object.create(q), { options: [q.options[q.answer], q.pool[alt[0]], q.pool[alt[1]]], answer: 0, base: q }) : q;
+const qItem = (b, alt, order, pick) => { const q = withPool(b, alt); return { q, alt: q === b ? null : alt, order: Array.isArray(order) && order.length === q.options.length ? order : shuffle(q.options.map((_, i) => i)), pick: pick ?? null }; };
+const start = (list, o) => { if (!list.length) return; quiz = { list: list.map(q => { const b = q.base || q; return qItem(b, pickAlt(b)); }), i: 0, ...o, done: false }; saveQuiz(); show('quiz'); };
 const renderDots = () => { const d = $('qdots'); d.replaceChildren(); d.classList.toggle('bar', quiz.list.length > 40); quiz.list.forEach((x, i) => { const c = el('i'); if (x.pick != null) c.className = quiz.instant ? (right(x.q, x.pick) ? 'ok' : 'no') : 'done'; if (i === quiz.i) c.classList.add('cur'); d.append(c); }); };
 const renderQ = () => {
   const it = quiz.list[quiz.i], q = it.q, n = quiz.list.length;
@@ -867,7 +872,7 @@ document.addEventListener('keydown', e => { if ($('v-quiz').classList.contains('
 
 const RKEY = 'vndmv.result.v1';
 const clearResult = () => { try { localStorage.removeItem(RKEY); } catch (e) {} };
-const saveResult = () => { try { localStorage.setItem(RKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), early: quiz.early || 0, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
+const saveResult = () => { try { localStorage.setItem(RKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), alts: quiz.list.map(x => x.alt || null), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), early: quiz.early || 0, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
 const finish = () => {
   if (!quiz.instant) quiz.list.forEach(x => record(x.q.id, right(x.q, x.pick)));
   quiz.done = true; clearQuiz(); saveResult(); renderResult(); show('result');
@@ -1157,12 +1162,12 @@ $('s-yes').onclick = () => { S = {}; save(); $('s-no').onclick(); renderStats();
 
 try { const r = JSON.parse(localStorage.getItem(QKEY) || 'null'); const byId = new Map(Q.map(q => [q.id, q]));
   if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => byId.has(id))) {
-    quiz = { list: r.ids.map((id, k) => { const q = byId.get(id), o = r.order[k]; return { q, order: Array.isArray(o) && o.length === q.options.length ? o : shuffle(q.options.map((_, i) => i)), pick: r.picks[k] ?? null }; }), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.kind === 'weak' ? weakLabel(r.ids.length) : LABEL[r.kind] || r.label || 'Bài đang làm', kind: r.kind, info: r.info || '', done: false };
+    quiz = { list: r.ids.map((id, k) => qItem(byId.get(id), (r.alts || [])[k], r.order[k], r.picks[k])), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.kind === 'weak' ? weakLabel(r.ids.length) : LABEL[r.kind] || r.label || 'Bài đang làm', kind: r.kind, info: r.info || '', done: false };
   } } catch (e) { clearQuiz(); }
 // Restore: the saved result (it wins over the address), the Tự tạo đề choices.
 try { const r = JSON.parse(localStorage.getItem(RKEY) || 'null'); const byId = new Map(Q.map(q => [q.id, q]));
   if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => byId.has(id)) && !busy()) {
-    quiz = { list: r.ids.map((id, k) => ({ q: byId.get(id), order: r.order[k], pick: r.picks[k] })), i: 0, instant: true, pass: r.pass || undefined, early: r.early || 0, label: r.label, kind: r.kind, info: r.info, done: true };
+    quiz = { list: r.ids.map((id, k) => qItem(byId.get(id), (r.alts || [])[k], r.order[k], r.picks[k])), i: 0, instant: true, pass: r.pass || undefined, early: r.early || 0, label: r.label, kind: r.kind, info: r.info, done: true };
     renderResult(); try { history.replaceState(null, '', '#result'); } catch (e) {}
   } else clearResult(); } catch (e) { clearResult(); }
 try { const o = JSON.parse(localStorage.getItem(OKEY) || 'null');

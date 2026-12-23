@@ -1353,7 +1353,16 @@
    "fact": {
     "what": "Cách xe cứu hỏa, xe cấp cứu đang làm nhiệm vụ",
     "value": "300 feet"
-   }
+   },
+   "pool": [
+    "100 feet",
+    "200 feet",
+    "250 feet",
+    "400 feet",
+    "500 feet",
+    "600 feet",
+    "1.000 feet"
+   ]
   },
   {
    "id": "q-6e26a4",
@@ -1703,7 +1712,15 @@
    "fact": {
     "what": "Tốc độ tối đa trên hầu hết xa lộ",
     "value": "65 dặm/giờ"
-   }
+   },
+   "pool": [
+    "50 dặm/giờ",
+    "55 dặm/giờ",
+    "60 dặm/giờ",
+    "70 dặm/giờ",
+    "75 dặm/giờ",
+    "80 dặm/giờ"
+   ]
   },
   {
    "id": "q-64efc7",
@@ -1733,7 +1750,16 @@
    "fact": {
     "what": "Xa lộ hai làn không có dải phân cách",
     "value": "55 dặm/giờ"
-   }
+   },
+   "pool": [
+    "35 dặm/giờ",
+    "40 dặm/giờ",
+    "45 dặm/giờ",
+    "50 dặm/giờ",
+    "60 dặm/giờ",
+    "65 dặm/giờ",
+    "70 dặm/giờ"
+   ]
   },
   {
    "id": "q-6f5fb6",
@@ -1763,7 +1789,16 @@
    "fact": {
     "what": "Khi kéo rơ-moóc",
     "value": "55 dặm/giờ"
-   }
+   },
+   "pool": [
+    "Chạy tối đa 35 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+    "Chạy tối đa 40 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+    "Chạy tối đa 45 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+    "Chạy tối đa 50 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+    "Chạy tối đa 60 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+    "Chạy tối đa 65 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+    "Chạy tối đa 70 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm"
+   ]
   },
   {
    "id": "q-361e61",
@@ -1794,7 +1829,15 @@
    "fact": {
     "what": "Khu dân cư, khu thương mại",
     "value": "25 dặm/giờ"
-   }
+   },
+   "pool": [
+    "15 dặm/giờ",
+    "20 dặm/giờ",
+    "30 dặm/giờ",
+    "35 dặm/giờ",
+    "40 dặm/giờ",
+    "45 dặm/giờ"
+   ]
   },
   {
    "id": "q-5974e8",
@@ -1825,7 +1868,15 @@
    "fact": {
     "what": "Gần trường học khi có trẻ em (trong 500 feet)",
     "value": "25 dặm/giờ"
-   }
+   },
+   "pool": [
+    "10 dặm/giờ",
+    "15 dặm/giờ",
+    "20 dặm/giờ",
+    "30 dặm/giờ",
+    "35 dặm/giờ",
+    "40 dặm/giờ"
+   ]
   },
   {
    "id": "q-fb8627",
@@ -1856,7 +1907,15 @@
    "fact": {
     "what": "Giao lộ khuất tầm nhìn (100 feet cuối)",
     "value": "15 dặm/giờ"
-   }
+   },
+   "pool": [
+    "5 dặm/giờ",
+    "10 dặm/giờ",
+    "20 dặm/giờ",
+    "25 dặm/giờ",
+    "30 dặm/giờ",
+    "35 dặm/giờ"
+   ]
   },
   {
    "id": "q-58440f",
@@ -1886,7 +1945,15 @@
    "fact": {
     "what": "Đường hẻm (alley)",
     "value": "15 dặm/giờ"
-   }
+   },
+   "pool": [
+    "5 dặm/giờ",
+    "10 dặm/giờ",
+    "20 dặm/giờ",
+    "25 dặm/giờ",
+    "30 dặm/giờ",
+    "35 dặm/giờ"
+   ]
   },
   {
    "id": "q-40b96c",
@@ -1916,7 +1983,16 @@
    "fact": {
     "what": "Đường hẻm là đường rộng dưới",
     "value": "25 feet"
-   }
+   },
+   "pool": [
+    "10 feet",
+    "15 feet",
+    "20 feet",
+    "30 feet",
+    "35 feet",
+    "40 feet",
+    "50 feet"
+   ]
   },
   {
    "id": "q-959cb8",
@@ -1948,7 +2024,15 @@
    "fact": {
     "what": "Đường ray khuất tầm nhìn (100 feet cuối)",
     "value": "15 dặm/giờ"
-   }
+   },
+   "pool": [
+    "5 dặm/giờ",
+    "10 dặm/giờ",
+    "20 dặm/giờ",
+    "25 dặm/giờ",
+    "30 dặm/giờ",
+    "35 dặm/giờ"
+   ]
   },
   {
    "id": "q-1d5d7b",
@@ -2031,7 +2115,14 @@
    "fact": {
     "what": "Vượt xe buýt, xe điện đang đón khách có khu an toàn",
     "value": "10 dặm/giờ"
-   }
+   },
+   "pool": [
+    "5 dặm/giờ",
+    "15 dặm/giờ",
+    "20 dặm/giờ",
+    "25 dặm/giờ",
+    "30 dặm/giờ"
+   ]
   },
   {
    "id": "q-d88c99",
@@ -2061,7 +2152,15 @@
    "fact": {
     "what": "Đường ướt: giảm khoảng",
     "value": "5 đến 10 dặm/giờ"
-   }
+   },
+   "pool": [
+    "1 đến 2 dặm/giờ",
+    "2 đến 5 dặm/giờ",
+    "10 đến 15 dặm/giờ",
+    "15 đến 20 dặm/giờ",
+    "20 đến 25 dặm/giờ",
+    "25 đến 30 dặm/giờ"
+   ]
   },
   {
    "id": "q-94c17c",
@@ -2091,7 +2190,14 @@
    "fact": {
     "what": "Tuyết đóng cứng",
     "value": "một nửa"
-   }
+   },
+   "pool": [
+    "Giảm một phần ba tốc độ",
+    "Giảm một phần tư tốc độ",
+    "Giảm một phần năm tốc độ",
+    "Giảm hai phần ba tốc độ",
+    "Giảm ba phần tư tốc độ"
+   ]
   },
   {
    "id": "q-c13918",
@@ -2121,7 +2227,14 @@
    "fact": {
     "what": "Đường đóng băng: không quá",
     "value": "5 dặm/giờ"
-   }
+   },
+   "pool": [
+    "10 dặm/giờ",
+    "15 dặm/giờ",
+    "20 dặm/giờ",
+    "25 dặm/giờ",
+    "30 dặm/giờ"
+   ]
   },
   {
    "id": "q-255c87",
@@ -2151,7 +2264,16 @@
    "fact": {
     "what": "Sương mù, mưa lớn, nhìn dưới 100 feet: không nhanh hơn",
     "value": "30 dặm/giờ"
-   }
+   },
+   "pool": [
+    "10 dặm/giờ",
+    "15 dặm/giờ",
+    "20 dặm/giờ",
+    "25 dặm/giờ",
+    "35 dặm/giờ",
+    "40 dặm/giờ",
+    "45 dặm/giờ"
+   ]
   },
   {
    "id": "q-c849d5",
@@ -2182,7 +2304,15 @@
    "fact": {
     "what": "Khoảng cách với xe phía trước",
     "value": "Ba giây"
-   }
+   },
+   "pool": [
+    "Một giây",
+    "Hai giây",
+    "Bốn giây",
+    "Năm giây",
+    "Sáu giây",
+    "Mười giây"
+   ]
   },
   {
    "id": "q-f91748",
@@ -2212,7 +2342,15 @@
    "fact": {
     "what": "Khoảng cách khi theo sau xe mô tô",
     "value": "Bốn giây"
-   }
+   },
+   "pool": [
+    "Một giây",
+    "Hai giây",
+    "Ba giây",
+    "Năm giây",
+    "Sáu giây",
+    "Mười giây"
+   ]
   },
   {
    "id": "q-53c6d2",
@@ -2243,7 +2381,16 @@
    "fact": {
     "what": "Nhìn xa phía trước",
     "value": "10 giây"
-   }
+   },
+   "pool": [
+    "Đoạn đường xe chạy trong khoảng 2 giây trở lên",
+    "Đoạn đường xe chạy trong khoảng 3 giây trở lên",
+    "Đoạn đường xe chạy trong khoảng 4 giây trở lên",
+    "Đoạn đường xe chạy trong khoảng 5 giây trở lên",
+    "Đoạn đường xe chạy trong khoảng 15 giây trở lên",
+    "Đoạn đường xe chạy trong khoảng 20 giây trở lên",
+    "Đoạn đường xe chạy trong khoảng 30 giây trở lên"
+   ]
   },
   {
    "id": "q-74620c",
@@ -2510,7 +2657,15 @@
    "fact": {
     "what": "Bật đèn báo trước lối ra xa lộ",
     "value": "5 giây"
-   }
+   },
+   "pool": [
+    "1 giây (khoảng 100 feet)",
+    "2 giây (khoảng 150 feet)",
+    "3 giây (khoảng 250 feet)",
+    "8 giây (khoảng 650 feet)",
+    "10 giây (khoảng 800 feet)",
+    "15 giây (khoảng 1.200 feet)"
+   ]
   },
   {
    "id": "q-ffaa76",
@@ -2593,7 +2748,15 @@
    "fact": {
     "what": "Không vượt xe trước giao lộ, cầu, hầm, đường ray trong",
     "value": "100 feet"
-   }
+   },
+   "pool": [
+    "Trong vòng 25 feet trước giao lộ, cầu, hầm hoặc đường ray",
+    "Trong vòng 50 feet trước giao lộ, cầu, hầm hoặc đường ray",
+    "Trong vòng 150 feet trước giao lộ, cầu, hầm hoặc đường ray",
+    "Trong vòng 200 feet trước giao lộ, cầu, hầm hoặc đường ray",
+    "Trong vòng 300 feet trước giao lộ, cầu, hầm hoặc đường ray",
+    "Trong vòng 500 feet trước giao lộ, cầu, hầm hoặc đường ray"
+   ]
   },
   {
    "id": "q-ddc57d",
@@ -2758,7 +2921,16 @@
    "fact": {
     "what": "Bật đèn báo trước khi rẽ",
     "value": "100 feet"
-   }
+   },
+   "pool": [
+    "20 feet",
+    "25 feet",
+    "50 feet",
+    "150 feet",
+    "200 feet",
+    "300 feet",
+    "500 feet"
+   ]
   },
   {
    "id": "q-4ea3c5",
@@ -2815,7 +2987,15 @@
    "fact": {
     "what": "Quay đầu ở khu dân cư: không xe nào đến gần trong",
     "value": "200 feet"
-   }
+   },
+   "pool": [
+    "Không có xe nào đến gần trong phạm vi 50 feet",
+    "Không có xe nào đến gần trong phạm vi 100 feet",
+    "Không có xe nào đến gần trong phạm vi 150 feet",
+    "Không có xe nào đến gần trong phạm vi 300 feet",
+    "Không có xe nào đến gần trong phạm vi 400 feet",
+    "Không có xe nào đến gần trong phạm vi 500 feet"
+   ]
   },
   {
    "id": "q-32ecca",
@@ -2845,7 +3025,15 @@
    "fact": {
     "what": "Không quay đầu khi không nhìn thấy mỗi hướng",
     "value": "200 feet"
-   }
+   },
+   "pool": [
+    "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 50 feet mỗi hướng",
+    "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 100 feet mỗi hướng",
+    "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 150 feet mỗi hướng",
+    "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 300 feet mỗi hướng",
+    "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 400 feet mỗi hướng",
+    "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 500 feet mỗi hướng"
+   ]
   },
   {
    "id": "q-a80ae6",
@@ -2955,7 +3143,16 @@
    "fact": {
     "what": "Dừng cách đường ray gần nhất ít nhất",
     "value": "15 feet"
-   }
+   },
+   "pool": [
+    "3 feet",
+    "5 feet",
+    "10 feet",
+    "20 feet",
+    "25 feet",
+    "30 feet",
+    "50 feet"
+   ]
   },
   {
    "id": "q-8a7dad",
@@ -3234,7 +3431,15 @@
    "fact": {
     "what": "Đỗ song song: bánh xe cách lề không quá",
     "value": "18 inch"
-   }
+   },
+   "pool": [
+    "Bánh trước và bánh sau cách lề không quá 6 inch",
+    "Bánh trước và bánh sau cách lề không quá 10 inch",
+    "Bánh trước và bánh sau cách lề không quá 12 inch",
+    "Bánh trước và bánh sau cách lề không quá 24 inch",
+    "Bánh trước và bánh sau cách lề không quá 30 inch",
+    "Bánh trước và bánh sau cách lề không quá 36 inch"
+   ]
   },
   {
    "id": "q-f42345",
@@ -3264,7 +3469,16 @@
    "fact": {
     "what": "Đỗ song song: chỗ trống dài hơn xe ít nhất",
     "value": "3 feet"
-   }
+   },
+   "pool": [
+    "1 feet",
+    "2 feet",
+    "4 feet",
+    "5 feet",
+    "6 feet",
+    "8 feet",
+    "10 feet"
+   ]
   },
   {
    "id": "q-16f2e3",
@@ -3408,7 +3622,16 @@
    "fact": {
     "what": "Không đỗ gần trụ nước cứu hỏa",
     "value": "15 feet"
-   }
+   },
+   "pool": [
+    "3 feet",
+    "5 feet",
+    "10 feet",
+    "20 feet",
+    "25 feet",
+    "30 feet",
+    "50 feet"
+   ]
   },
   {
    "id": "q-b3330e",
@@ -3438,7 +3661,15 @@
    "fact": {
     "what": "Không đỗ gần lối qua đường",
     "value": "20 feet"
-   }
+   },
+   "pool": [
+    "5 feet",
+    "10 feet",
+    "15 feet",
+    "25 feet",
+    "30 feet",
+    "50 feet"
+   ]
   },
   {
    "id": "q-7a1483",
@@ -3468,7 +3699,15 @@
    "fact": {
     "what": "Không đỗ gần dốc lên lề cho người khuyết tật",
     "value": "3 feet"
-   }
+   },
+   "pool": [
+    "1 feet",
+    "2 feet",
+    "5 feet",
+    "10 feet",
+    "15 feet",
+    "20 feet"
+   ]
   },
   {
    "id": "q-4b9f31",
@@ -3526,7 +3765,16 @@
    "fact": {
     "what": "Xe đỗ trên xa lộ có thể bị kéo sau",
     "value": "4 tiếng"
-   }
+   },
+   "pool": [
+    "1 tiếng",
+    "2 tiếng",
+    "3 tiếng",
+    "6 tiếng",
+    "8 tiếng",
+    "12 tiếng",
+    "24 tiếng"
+   ]
   },
   {
    "id": "q-9ec470",
@@ -3558,7 +3806,15 @@
    "fact": {
     "what": "Chuyển sang đèn cốt khi xe ngược chiều cách",
     "value": "500 feet"
-   }
+   },
+   "pool": [
+    "100 feet",
+    "200 feet",
+    "300 feet",
+    "700 feet",
+    "900 feet",
+    "1.000 feet"
+   ]
   },
   {
    "id": "q-f2ff60",
@@ -3589,7 +3845,15 @@
    "fact": {
     "what": "Chuyển sang đèn cốt khi theo sau xe khác dưới",
     "value": "300 feet"
-   }
+   },
+   "pool": [
+    "100 feet",
+    "200 feet",
+    "400 feet",
+    "500 feet",
+    "700 feet",
+    "1.000 feet"
+   ]
   },
   {
    "id": "q-e5c618",
@@ -3620,7 +3884,15 @@
    "fact": {
     "what": "Bật đèn khi không nhìn rõ xa",
     "value": "1.000 feet"
-   }
+   },
+   "pool": [
+    "100 feet",
+    "200 feet",
+    "300 feet",
+    "500 feet",
+    "1.500 feet",
+    "2.000 feet"
+   ]
   },
   {
    "id": "q-b408bd",
@@ -4410,7 +4682,15 @@
    "fact": {
     "what": "Khoảng cách khi vượt người đi xe đạp",
     "value": "3 feet"
-   }
+   },
+   "pool": [
+    "1 feet",
+    "2 feet",
+    "4 feet",
+    "5 feet",
+    "6 feet",
+    "10 feet"
+   ]
   },
   {
    "id": "q-428a95",
@@ -4518,7 +4798,15 @@
    "fact": {
     "what": "Bỏ rơi thú vật trên đường",
     "value": "$1.000, 6 tháng tù"
-   }
+   },
+   "pool": [
+    "Đến $100, 1 tháng tù, hoặc cả hai",
+    "Đến $500, 3 tháng tù, hoặc cả hai",
+    "Đến $2.000, 6 tháng tù, hoặc cả hai",
+    "Đến $1.000, 12 tháng tù, hoặc cả hai",
+    "Đến $5.000, 12 tháng tù, hoặc cả hai",
+    "Đến $500, 6 tháng tù, hoặc cả hai"
+   ]
   },
   {
    "id": "q-8ea397",
@@ -4549,7 +4837,14 @@
    "fact": {
     "what": "Được lái vào làn xe đạp để rẽ trong",
     "value": "200 feet"
-   }
+   },
+   "pool": [
+    "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 50 feet",
+    "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 100 feet",
+    "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 300 feet",
+    "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 400 feet",
+    "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 500 feet"
+   ]
   },
   {
    "id": "q-147605",
@@ -4709,7 +5004,15 @@
    "fact": {
     "what": "Tài xế bị phạt nếu hành khách không thắt dây an toàn",
     "value": "dưới 16 tuổi"
-   }
+   },
+   "pool": [
+    "Người dưới 8 tuổi",
+    "Người dưới 10 tuổi",
+    "Người dưới 12 tuổi",
+    "Người dưới 14 tuổi",
+    "Người dưới 18 tuổi",
+    "Người dưới 21 tuổi"
+   ]
   },
   {
    "id": "q-de2f00",
@@ -4817,7 +5120,16 @@
    "fact": {
     "what": "Ngồi cách nắp túi khí ít nhất",
     "value": "10 inch"
-   }
+   },
+   "pool": [
+    "2 inch",
+    "4 inch",
+    "5 inch",
+    "6 inch",
+    "8 inch",
+    "12 inch",
+    "18 inch"
+   ]
   },
   {
    "id": "q-e41cfb",
@@ -4847,7 +5159,14 @@
    "fact": {
     "what": "Trẻ 6 tuổi trở xuống trong xe cần người trông từ",
     "value": "12 tuổi"
-   }
+   },
+   "pool": [
+    "Phạm luật (trừ khi có người từ 10 tuổi trở lên trông)",
+    "Phạm luật (trừ khi có người từ 14 tuổi trở lên trông)",
+    "Phạm luật (trừ khi có người từ 16 tuổi trở lên trông)",
+    "Phạm luật (trừ khi có người từ 18 tuổi trở lên trông)",
+    "Phạm luật (trừ khi có người từ 21 tuổi trở lên trông)"
+   ]
   },
   {
    "id": "q-10be1d",
@@ -5034,7 +5353,14 @@
    "fact": {
     "what": "Chạy trốn cảnh sát, không ai bị thương",
     "value": "1 năm"
-   }
+   },
+   "pool": [
+    "Tù ở nhà tù quận đến 2 năm",
+    "Tù ở nhà tù quận đến 3 năm",
+    "Tù ở nhà tù quận đến 4 năm",
+    "Tù ở nhà tù quận đến 5 năm",
+    "Tù ở nhà tù quận đến 7 năm"
+   ]
   },
   {
    "id": "q-9d2e44",
@@ -5064,7 +5390,15 @@
    "fact": {
     "what": "Dưới 18 tuổi, có bằng chưa đủ 12 tháng: được tự lái",
     "value": "5 giờ sáng đến 11 giờ tối"
-   }
+   },
+   "pool": [
+    "Từ 6 giờ sáng đến 10 giờ tối",
+    "Từ 7 giờ sáng đến 9 giờ tối",
+    "Từ 6 giờ sáng đến 11 giờ tối",
+    "Từ 5 giờ sáng đến 10 giờ tối",
+    "Từ 7 giờ sáng đến 8 giờ tối",
+    "Từ 4 giờ sáng đến 12 giờ tối"
+   ]
   },
   {
    "id": "q-738857",
@@ -5094,7 +5428,15 @@
    "fact": {
     "what": "Dưới 18 tuổi, 12 tháng đầu: không chở người dưới",
     "value": "20 tuổi"
-   }
+   },
+   "pool": [
+    "16 tuổi",
+    "17 tuổi",
+    "18 tuổi",
+    "19 tuổi",
+    "21 tuổi",
+    "25 tuổi"
+   ]
   },
   {
    "id": "q-d9d648",
@@ -5124,7 +5466,15 @@
    "fact": {
     "what": "Giờ tập lái có người lớn (dưới 18 tuổi)",
     "value": "50 giờ, trong đó 10 giờ ban đêm"
-   }
+   },
+   "pool": [
+    "20 giờ, trong đó 5 giờ ban đêm",
+    "30 giờ, trong đó 5 giờ ban đêm",
+    "40 giờ, trong đó 10 giờ ban đêm",
+    "50 giờ, trong đó 20 giờ ban đêm",
+    "60 giờ, trong đó 10 giờ ban đêm",
+    "100 giờ, trong đó 20 giờ ban đêm"
+   ]
   },
   {
    "id": "q-fdca97",
@@ -5154,7 +5504,15 @@
    "fact": {
     "what": "Báo địa chỉ mới cho DMV trong",
     "value": "10 ngày"
-   }
+   },
+   "pool": [
+    "3 ngày",
+    "5 ngày",
+    "7 ngày",
+    "14 ngày",
+    "15 ngày",
+    "30 ngày"
+   ]
   },
   {
    "id": "q-516aff",
@@ -5212,7 +5570,15 @@
    "fact": {
     "what": "Số lần thi viết cho một bộ hồ sơ",
     "value": "3 lần"
-   }
+   },
+   "pool": [
+    "1 lần",
+    "2 lần",
+    "4 lần",
+    "5 lần",
+    "6 lần",
+    "10 lần"
+   ]
   },
   {
    "id": "q-85863f",
@@ -5242,7 +5608,15 @@
    "fact": {
     "what": "Dưới 18 tuổi thi trượt: chờ thi lại",
     "value": "7 ngày"
-   }
+   },
+   "pool": [
+    "1 ngày (không tính ngày trượt)",
+    "3 ngày (không tính ngày trượt)",
+    "5 ngày (không tính ngày trượt)",
+    "10 ngày (không tính ngày trượt)",
+    "14 ngày (không tính ngày trượt)",
+    "30 ngày (không tính ngày trượt)"
+   ]
   },
   {
    "id": "q-23115f",
@@ -5272,7 +5646,15 @@
    "fact": {
     "what": "Điểm phạt bị coi là tài xế cẩu thả",
     "value": "4 điểm trong 12 tháng, 6 trong 24 tháng, hoặc 8 trong 36 tháng"
-   }
+   },
+   "pool": [
+    "2 điểm trong 12 tháng, 3 trong 24 tháng, hoặc 4 trong 36 tháng",
+    "3 điểm trong 12 tháng, 5 trong 24 tháng, hoặc 7 trong 36 tháng",
+    "5 điểm trong 12 tháng, 7 trong 24 tháng, hoặc 9 trong 36 tháng",
+    "6 điểm trong 12 tháng, 8 trong 24 tháng, hoặc 10 trong 36 tháng",
+    "4 điểm trong 12 tháng, 5 trong 24 tháng, hoặc 6 trong 36 tháng",
+    "3 điểm trong 12 tháng, 4 trong 24 tháng, hoặc 5 trong 36 tháng"
+   ]
   },
   {
    "id": "q-985fc9",
@@ -5303,7 +5685,15 @@
    "fact": {
     "what": "Chạy trốn cảnh sát, có người bị thương nặng",
     "value": "7 năm"
-   }
+   },
+   "pool": [
+    "Tù tiểu bang đến 1 năm",
+    "Tù tiểu bang đến 2 năm",
+    "Tù tiểu bang đến 3 năm",
+    "Tù tiểu bang đến 5 năm",
+    "Tù tiểu bang đến 10 năm",
+    "Tù tiểu bang đến 15 năm"
+   ]
   },
   {
    "id": "q-a69e7a",
@@ -5334,7 +5724,15 @@
    "fact": {
     "what": "BAC tối đa, từ 21 tuổi",
     "value": "0,08%"
-   }
+   },
+   "pool": [
+    "0,01% trở lên",
+    "0,04% trở lên",
+    "0,05% trở lên",
+    "0,06% trở lên",
+    "0,10% trở lên",
+    "0,12% trở lên"
+   ]
   },
   {
    "id": "q-7de035",
@@ -5364,7 +5762,14 @@
    "fact": {
     "what": "BAC tối đa, dưới 21 tuổi",
     "value": "0,01%"
-   }
+   },
+   "pool": [
+    "0,02% trở lên",
+    "0,03% trở lên",
+    "0,04% trở lên",
+    "0,05% trở lên",
+    "0,08% trở lên"
+   ]
   },
   {
    "id": "q-28afe1",
@@ -5394,7 +5799,15 @@
    "fact": {
     "what": "BAC tối đa, xe chở khách lấy tiền hoặc xe thương mại",
     "value": "0,04%"
-   }
+   },
+   "pool": [
+    "0,01% trở lên",
+    "0,02% trở lên",
+    "0,05% trở lên",
+    "0,06% trở lên",
+    "0,08% trở lên",
+    "0,10% trở lên"
+   ]
   },
   {
    "id": "q-89eb82",
@@ -5452,7 +5865,13 @@
    "fact": {
     "what": "Từ chối thử nồng độ cồn: mất bằng",
     "value": "1 năm"
-   }
+   },
+   "pool": [
+    "DMV sẽ đình chỉ hoặc thu hồi bằng lái 2 năm",
+    "DMV sẽ đình chỉ hoặc thu hồi bằng lái 3 năm",
+    "DMV sẽ đình chỉ hoặc thu hồi bằng lái 4 năm",
+    "DMV sẽ đình chỉ hoặc thu hồi bằng lái 5 năm"
+   ]
   },
   {
    "id": "q-669fc6",
@@ -5536,7 +5955,14 @@
    "fact": {
     "what": "DUI lần đầu: tù đến",
     "value": "6 tháng"
-   }
+   },
+   "pool": [
+    "Tù đến 1 tháng (lần đầu), kèm đình chỉ bằng",
+    "Tù đến 2 tháng (lần đầu), kèm đình chỉ bằng",
+    "Tù đến 3 tháng (lần đầu), kèm đình chỉ bằng",
+    "Tù đến 9 tháng (lần đầu), kèm đình chỉ bằng",
+    "Tù đến 12 tháng (lần đầu), kèm đình chỉ bằng"
+   ]
   },
   {
    "id": "q-2cbfd3",
@@ -5566,7 +5992,15 @@
    "fact": {
     "what": "Xin phiên điều trần DMV sau khi bị bắt vì DUI",
     "value": "10 ngày"
-   }
+   },
+   "pool": [
+    "3 ngày",
+    "5 ngày",
+    "7 ngày",
+    "14 ngày",
+    "15 ngày",
+    "30 ngày"
+   ]
   },
   {
    "id": "q-07fada",
@@ -5648,7 +6082,15 @@
    "fact": {
     "what": "DUI lưu trong hồ sơ lái xe",
     "value": "10 năm"
-   }
+   },
+   "pool": [
+    "1 năm",
+    "3 năm",
+    "5 năm",
+    "7 năm",
+    "15 năm",
+    "20 năm"
+   ]
   },
   {
    "id": "q-4b6484",
@@ -5678,7 +6120,15 @@
    "fact": {
     "what": "Bảo hiểm tối thiểu",
     "value": "$30.000 một người / $60.000 nhiều người / $15.000 tài sản"
-   }
+   },
+   "pool": [
+    "$15.000 một người / $30.000 nhiều người / $5.000 tài sản",
+    "$25.000 một người / $50.000 nhiều người / $10.000 tài sản",
+    "$50.000 một người / $100.000 nhiều người / $25.000 tài sản",
+    "$20.000 một người / $40.000 nhiều người / $10.000 tài sản",
+    "$30.000 một người / $50.000 nhiều người / $10.000 tài sản",
+    "$100.000 một người / $300.000 nhiều người / $50.000 tài sản"
+   ]
   },
   {
    "id": "q-f4b7e4",
@@ -5710,7 +6160,15 @@
    "fact": {
     "what": "Nộp SR-1 khi thiệt hại hơn",
     "value": "$1.000"
-   }
+   },
+   "pool": [
+    "Va chạm gây thiệt hại hơn $200, hoặc có người bị thương hay tử vong",
+    "Va chạm gây thiệt hại hơn $500, hoặc có người bị thương hay tử vong",
+    "Va chạm gây thiệt hại hơn $750, hoặc có người bị thương hay tử vong",
+    "Va chạm gây thiệt hại hơn $1.500, hoặc có người bị thương hay tử vong",
+    "Va chạm gây thiệt hại hơn $2.000, hoặc có người bị thương hay tử vong",
+    "Va chạm gây thiệt hại hơn $2.500, hoặc có người bị thương hay tử vong"
+   ]
   },
   {
    "id": "q-e59f21",
@@ -5766,7 +6224,15 @@
    "fact": {
     "what": "Báo cảnh sát khi có người bị thương hoặc chết trong",
     "value": "24 giờ"
-   }
+   },
+   "pool": [
+    "1 giờ",
+    "6 giờ",
+    "12 giờ",
+    "36 giờ",
+    "48 giờ",
+    "72 giờ"
+   ]
   },
   {
    "id": "q-70b12a",
@@ -5822,7 +6288,14 @@
    "fact": {
     "what": "Va chạm khi không có bảo hiểm: đình chỉ bằng đến",
     "value": "4 năm"
-   }
+   },
+   "pool": [
+    "Đến 1 năm",
+    "Đến 2 năm",
+    "Đến 3 năm",
+    "Đến 5 năm",
+    "Đến 6 năm"
+   ]
   }
  ],
  "flags": [

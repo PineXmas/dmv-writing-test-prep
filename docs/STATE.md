@@ -26,12 +26,11 @@ Navigation rules (T-011), 20 real-case tests, style merge (T-012), docs trimmed,
 | ID | Task | Size | Needs |
 |---|---|---|---|
 | T-007 | Compare the 10 remaining self-drawn scenes with handbook figures; redraw only where a figure backs it, list the rest | medium | dmv.ca.gov via the cloud browser |
-| T-009 | Số cần nhớ wrong-answer pools (Pine's design, Dec 20; OK to build, Dec 22): one time, carefully write about 10 realistic wrong values per Số cần nhớ question by value type (fewer where few believable values exist, at least 4, e.g. BAC); never close enough to be a second right answer; the app picks 2 at random each time | medium (one AI pass) | later |
-| T-010 | Push checks for those pools: right answer never in the pool, no repeats, at least 4, same unit and format as the right answer (push time only) | small | after T-009 |
 | T-004 | AI real-user review on the live site | small per run | only when Pine asks ([AI-REVIEW](AI-REVIEW.md)) |
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
+- Pools (T-009/T-010, on the work branch, not live): the wrong values are mine, written once and checked by script; 4 to 7 per question rather than 10, since more stop being believable; every pool value is the right answer's wording with only the numbers changed (old non-number wrong choices like "Không bị gì" left out); Câu hỏi keeps the fixed 3 choices; Tự kiểm tra in Câu hỏi doesn't use pools.
 - Dec 22 review: 3, 5 rebuilt to Pine's words; Pine picked M1b (ring) and M7b (Ghi chú folded, preview by the arrow), built; preview hidden while open and green ring OK'd by Pine; M4b flat "Chọn" and M2d3 count-bar button built. All 10 decided; theme A on Pine's go. Items 2 and 4 in a new mockup round. Theme A after that.
 - 1.20.0 UX items (Pine said build all 10; details mine): Settings handbook line reworded short; "Thống kê" sits inside Tiến độ, so on phones it shows after a tap; on desktop "‹ Luyện thi" moved under the tab row; the saved note closes after 4 s (was 5)
 - 1.19.0: Thi thử drops "(từ 18 tuổi)" as a test name, since the result shows the pass mark
@@ -58,4 +57,4 @@ Choices made without Pine's clear OK, newest first, one line each with why. Olde
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine (overnight run: `overnight-dec22/`). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: 1.21.0 is live (Dec 22). Then T-007 or T-009 as Pine picks. Follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.21.0 is live (Dec 22). Pools (T-009/T-010) built on the work branch, waiting on Pine's check. Then T-007. Follow [PROTOCOL](PROTOCOL.md) for any change.

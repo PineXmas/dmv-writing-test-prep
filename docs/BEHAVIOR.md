@@ -52,6 +52,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 
 ## Số cần nhớ
 - Every number question (59) by topic: what, value, #number. "Làm 20 câu số cần nhớ" from Luyện thi practises them.
+- **Wrong-answer pools (Pine, Dec 20/22):** in any test, a number question shows its right answer and 2 wrong values drawn at random from its pool (4 to 7 values, same wording with only the numbers changed), so the number has to be remembered. A saved test, its result and a reload keep the same two; a retry or a new test draws again. Câu hỏi keeps each question's own fixed choices.
 
 ## Thống kê (from Tiến độ)
 - Tổng quan: câu đã làm, lượt trả lời, % lượt sai, câu đang yếu (red and orange). Chủ đề hay sai: topics by % wrong.
