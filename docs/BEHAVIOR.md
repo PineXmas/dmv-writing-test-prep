@@ -28,7 +28,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line with a small ring, "Tiến độ" and "x/206 câu", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
 
 ## Test page
-- Name from the fixed list; "Câu x/y"; dots (a bar over 40 questions) colour each answered question.
+- Name from the fixed list; "Câu x/y"; a signal strip (a lane bar over 40 questions) lights each answered question: green right, red wrong, warm white when answers are hidden; the current one is yellow.
 - **Stats follow answer visibility, not the test's kind (Pine, Dec 21).** Answer shown after each question: the first pick is final and counts at once (a dropped test keeps what was answered); the answer, explanation and reference show. Answers hidden until the end (Thi thử, or Tự tạo đề's choice): picks can change, nothing shows, and nothing counts until the test is graded at the end or by Dừng; a dropped one counts nothing.
 - "Tài liệu tham khảo" under an answer shows three lines only (Pine, Dec 21-22): "Mở Sổ tay lái xe DMV 2025" (link), the part and section with "trang N", and "Trích dẫn: “…”" with the quote that holds the right answer.
 - Keys: 1/2/3 or A/B/C pick, Enter goes on. "Câu tiếp theo" works only after a pick.

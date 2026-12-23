@@ -139,3 +139,28 @@ test('2b the count-bar button text is easy to read, light and dark', async ({ pa
     expect(ratio, scheme).toBeGreaterThanOrEqual(4.5);
   }
 });
+
+test('D signal strip: one lamp per question on tests of 40 or fewer, lit by its state', async ({ page }) => {
+  const lamp = (k) => page.locator('#qdots i').nth(k).evaluate(e => { const s = getComputedStyle(e); return { cls: e.className, bg: s.backgroundImage, glow: s.boxShadow }; });
+  await page.locator('#go-rand').click();
+  await answer(page, true); await page.locator('#q-next').click();
+  await answer(page, false); await page.locator('#q-next').click();
+  await expect(page.locator('#qdots i')).toHaveCount(20);
+  const strip = await page.locator('#qdots').evaluate(e => ({ bg: getComputedStyle(e).backgroundColor, h: e.getBoundingClientRect().height, road: (() => { const d = document.createElement('div'); d.style.background = 'var(--road)'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; })() }));
+  expect(strip.bg).toBe(strip.road); expect(strip.h).toBeLessThanOrEqual(22); // one dark row
+  const [a, b, c, d] = [await lamp(0), await lamp(1), await lamp(2), await lamp(3)];
+  expect(a.cls).toBe('ok'); expect(a.bg).toContain('rgb(47, 211, 109)'); expect(a.glow).toContain('rgb(47, 211, 109)');
+  expect(b.cls).toBe('no'); expect(b.bg).toContain('rgb(255, 59, 59)');
+  expect(c.cls).toBe('cur'); expect(c.bg).toContain('rgb(246, 195, 0)');
+  expect(d.cls).toBe(''); expect(d.bg).toBe('none');
+});
+
+test('D signal strip: Thi thử keeps answers hidden, so answered lamps are warm white, in 2 rows at most', async ({ page }) => {
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
+  await answer(page, false); await page.locator('#q-next').click();
+  await expect(page.locator('#qdots i')).toHaveCount(36);
+  const bg = await page.locator('#qdots i').first().evaluate(e => [e.className, getComputedStyle(e).backgroundImage]);
+  expect(bg[0]).toBe('done'); expect(bg[1]).toContain('rgb(255, 255, 255)');
+  const rows = await page.locator('#qdots').evaluate(e => new Set([...e.children].map(x => Math.round(x.getBoundingClientRect().top))).size);
+  expect(rows).toBeLessThanOrEqual(2);
+});

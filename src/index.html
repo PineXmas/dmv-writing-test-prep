@@ -479,6 +479,14 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 /* "Làm tiếp bài dang dở": reflective yellow edge, the slow breathing glow in yellow */
 button.resume{border-color:var(--warn)}
 @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgb(246 195 0 / .14)}50%{box-shadow:0 0 0 8px rgb(246 195 0 / .32)}}
+/* Tests of 40 or fewer: a signal strip, one lamp per question (Pine picked D, Dec 22): green = right, red = wrong,
+   warm white = answered with answers hidden, bigger yellow = the question on screen, dark = not yet */
+#qdots:not(.bar){display:flex;width:max-content;max-width:100%;margin:0 auto 14px;gap:5px;padding:5px 9px;border-radius:14px;background:var(--road);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .06)}
+#qdots:not(.bar) i{width:10px;height:10px;border-radius:50%;background:#3a423e;box-shadow:inset 0 1px 2px rgb(0 0 0 / .6);outline:0}
+#qdots:not(.bar) i.ok{background:radial-gradient(circle at 40% 35%,#b8ffd2,#2fd36d 60%);box-shadow:0 0 6px #2fd36d}
+#qdots:not(.bar) i.no{background:radial-gradient(circle at 40% 35%,#ffc4c4,#ff3b3b 60%);box-shadow:0 0 6px #ff3b3b}
+#qdots:not(.bar) i.done{background:radial-gradient(circle at 40% 35%,#fff,#d7dcd9 65%);box-shadow:0 0 4px rgb(255 255 255 / .5)}
+#qdots:not(.bar) i.cur{background:radial-gradient(circle at 40% 35%,#fff3b0,#f6c300 60%);box-shadow:0 0 7px #f6c300;transform:scale(1.25)}
 </style>
 </head>
 <body>
