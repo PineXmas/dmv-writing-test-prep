@@ -227,3 +227,17 @@ for (const scheme of ['light', 'dark']) test(`theme pages, ${scheme}`, async ({ 
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot(page, `TH-result-${scheme}`);
 });
+
+// Signal strip (Pine picked D, Dec 22): 20 at question 8 with 2 wrong, Thi thử 36 at question 13, light and dark.
+for (const scheme of ['light', 'dark']) test(`signal strip, ${scheme}`, async ({ page }) => {
+  await page.emulateMedia({ colorScheme: scheme });
+  await page.goto(PAGE);
+  const top = async name => { const b = await page.locator('#qhead').boundingBox(); await page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, clip: { x: 0, y: 0, width: page.viewportSize().width, height: Math.min(page.viewportSize().height, b.y + b.height + 140) }, animations: 'disabled' }); };
+  await page.locator('#go-rand').click();
+  for (let k = 0; k < 7; k++) { await ([2, 5].includes(k) ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
+  await top(`D20-signal-strip-${scheme}`);
+  await page.locator('nav.tabs button[data-v="home"]').click();
+  await page.locator('#go-adult').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); await page.locator('#exam-yes').click();
+  for (let k = 0; k < 12; k++) { await (k % 4 === 1 ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
+  await top(`D36-signal-strip-${scheme}`);
+});

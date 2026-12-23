@@ -13,6 +13,11 @@ const errors = [];
 const HB = JSON.parse(readFileSync(join(root, 'data/handbook/vi-2025-pages.json'), 'utf8'));
 const hbNorm = s => s.normalize('NFC').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/-\s*\n\s*/g, '').replace(/\s+/g, ' ').trim();
 const err = (id, msg) => errors.push(`${id}: ${msg}`);
+const pnorm = s => s.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+// The words of an answer with every number taken out: "300 feet" and "1.000 feet" share it, "Ba giây" and "Mười giây" too.
+const NUMW = 'một|hai|ba|bốn|tư|năm|sáu|bảy|tám|chín|mười|mươi|trăm|nghìn|nửa|phần';
+const form = s => pnorm(s).replace(/\bfoot\b/g, 'feet').replace(/\$?\d+(?:[.,]\d+)*%?/g, '#')
+  .replace(new RegExp(`(^|[\\s(])(?:${NUMW})(?=$|[\\s,.)])`, 'gu'), '$1#').replace(/#(?:\s+#)+/g, '#');
 
 // Image keys the page can draw: keys of the ART object in src/index.html.
 const artStart = page.indexOf('const ART = (() => {');
@@ -91,6 +96,24 @@ for (const q of Q) {
     else if (!/\d|một nửa|ba |bốn /i.test(f.value + ' ')) err(id, `fact value "${f.value}" has no number`);
     else if (!ans.toLowerCase().includes(f.value.toLowerCase())) err(id, `fact value "${f.value}" is not in the right answer`);
     else if (seenFact.has(f.what)) err(id, `fact "${f.what}" also on ${seenFact.get(f.what)}`); else seenFact.set(f.what, id);
+  }
+  // Wrong-answer pools (T-009/T-010, Pine Dec 20/22): every Số cần nhớ question has one; the app shows 2 of them each time.
+  // Each wrong value has the right answer's exact form with only the numbers changed, so only memory tells them apart.
+  if (q.pool != null || q.fact != null) {
+    const ans = String(q.options?.[q.answer] ?? ''), P = q.pool;
+    if (q.fact == null) err(id, 'pool on a question that is not in Số cần nhớ');
+    else if (!Array.isArray(P)) err(id, 'Số cần nhớ question needs a pool of wrong values');
+    else {
+      const seen = new Set();
+      if (P.length < 4 || P.length > 12) err(id, `pool has ${P.length} wrong values (4 to 12)`);
+      for (const v of P) {
+        const n = typeof v === 'string' ? pnorm(v) : '';
+        if (!n) { err(id, 'pool value must be text'); continue; }
+        if (n === pnorm(ans)) err(id, `pool holds the right answer "${v}"`);
+        if (seen.has(n)) err(id, `pool repeats "${v}"`); seen.add(n);
+        if (form(v) !== form(ans)) err(id, `pool value "${v}" is not in the form of "${ans}"`);
+      }
+    }
   }
   if (q.img != null) {
     if (!artKeys.has(q.img)) err(id, `image "${q.img}" is not drawn by the page`);

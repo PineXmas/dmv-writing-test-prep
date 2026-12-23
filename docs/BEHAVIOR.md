@@ -28,7 +28,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line with a small ring, "Tiến độ" and "x/206 câu", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
 
 ## Test page
-- Name from the fixed list; "Câu x/y"; dots (a bar over 40 questions) colour each answered question.
+- Name from the fixed list; "Câu x/y"; a signal strip (a lane bar over 40 questions) lights each answered question: green right, red wrong, warm white when answers are hidden; the current one is yellow.
 - **Stats follow answer visibility, not the test's kind (Pine, Dec 21).** Answer shown after each question: the first pick is final and counts at once (a dropped test keeps what was answered); the answer, explanation and reference show. Answers hidden until the end (Thi thử, or Tự tạo đề's choice): picks can change, nothing shows, and nothing counts until the test is graded at the end or by Dừng; a dropped one counts nothing.
 - "Tài liệu tham khảo" under an answer shows three lines only (Pine, Dec 21-22): "Mở Sổ tay lái xe DMV 2025" (link), the part and section with "trang N", and "Trích dẫn: “…”" with the quote that holds the right answer.
 - Keys: 1/2/3 or A/B/C pick, Enter goes on. "Câu tiếp theo" works only after a pick.
@@ -52,6 +52,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 
 ## Số cần nhớ
 - Every number question (59) by topic: what, value, #number. "Làm 20 câu số cần nhớ" from Luyện thi practises them.
+- **Wrong-answer pools (Pine, Dec 20/22):** in any test, a number question shows its right answer and 2 wrong values drawn at random from its pool (4 to 7 values, same wording with only the numbers changed), so the number has to be remembered. A saved test, its result and a reload keep the same two; a retry or a new test draws again. Câu hỏi keeps each question's own fixed choices.
 
 ## Thống kê (from Tiến độ)
 - Tổng quan: câu đã làm, lượt trả lời, % lượt sai, câu đang yếu (red and orange). Chủ đề hay sai: topics by % wrong.

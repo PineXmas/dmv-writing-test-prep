@@ -30,6 +30,11 @@ const cases = [
   ['DMV sample test question missing', b => { const q = b.questions.find(q => q.sources.includes('DMV1')); q.sources = q.sources.filter(s => s !== 'DMV1').concat('HB'); q.sourceCount = q.sources.filter(s => s !== 'HB').length; q.official = q.sources.some(s => /^DMV\\d$/.test(s) || s === 'D5S'); q.hot = q.official; }, 'DMV1: 9 questions tagged'],
   ['Thường gặp label that breaks the rule', b => { b.questions.find(q => !q.hot).hot = true; }, 'Thường gặp rule'],
   ['number in Số cần nhớ not asked by its question', b => { b.questions.find(q => q.fact).fact.value = '999 feet'; }, 'is not in the right answer'],
+  ['Số cần nhớ question without a pool', b => { delete b.questions.find(q => q.fact).pool; }, 'needs a pool'],
+  ['pool holds the right answer', b => { const q = b.questions.find(q => q.fact); q.pool[0] = q.options[q.answer]; }, 'holds the right answer'],
+  ['pool too small', b => { const q = b.questions.find(q => q.fact); q.pool = q.pool.slice(0, 3); }, 'wrong values (4 to 12)'],
+  ['pool repeats a value', b => { const q = b.questions.find(q => q.fact); q.pool[1] = q.pool[0]; }, 'repeats'],
+  ['pool value in another form', b => { const q = b.questions.find(q => q.fact && q.pool[0].endsWith('feet')); q.pool[0] = q.pool[0].replace('feet', 'mét'); }, 'is not in the form'],
   ['unknown picture', b => { b.questions.find(q => q.img).img = 'no-such-picture'; }, 'is not drawn'],
 ];
 

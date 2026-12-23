@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-22 (live v1.20.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-22 (live v1.22.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.20.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Live:** v1.22.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 206 questions, 14 topics, numbers #1–206 in topic order with no gaps (renumbered once in 1.18.0; old-to-new list in project files). 54 Thường gặp under the 1.14.0 rule. All 40 questions of the 4 current DMV Vietnamese sample tests are in, tagged Đề mẫu DMV, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
@@ -15,6 +15,7 @@ Content rules that still apply. The page design and behavior live in [UI-UX](UI-
 - **Thường gặp:** a question is in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2+ Quizlet sets shared by real test takers. Other practice sites don't count. Stored as `hot`, enforced by the bank check.
 - **Quizlet survey:** California only, any language; match by the rule tested, not the wording; the handbook decides; never reopen a set already seen (list in project files); quit a set early once it's clearly not useful; check ratings on the set page; results stay in project files, not the repo.
 - **Wording:** missing an exit or turn = "lỡ (huốt)"; missing a step = "lỡ" or "quên". Handbook name rule unchanged.
+- **Wrong-answer pools (1.22.0, Pine OK'd):** 4 to 7 wrong values per Số cần nhớ question, written once by Claude and checked by script; number-less old wrong choices left out; Câu hỏi keeps fixed choices.
 - **Số cần nhớ:** a table of every number, grouped by topic; each row maps 1:1 to the question that asks it (`fact`, enforced by the bank check); a preset of 20 random number questions.
 - **Question bank is done** (Pine, Dec 20): no more Quizlet reading.
 - **DUI:** first mention in each question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", plain "DUI" after; #198 keeps its longer right answer (the one length-check exception).
@@ -26,8 +27,6 @@ Navigation rules (T-011), 20 real-case tests, style merge (T-012), docs trimmed,
 | ID | Task | Size | Needs |
 |---|---|---|---|
 | T-007 | Compare the 10 remaining self-drawn scenes with handbook figures; redraw only where a figure backs it, list the rest | medium | dmv.ca.gov via the cloud browser |
-| T-009 | Số cần nhớ wrong-answer pools (Pine's design, Dec 20; OK to build, Dec 22): one time, carefully write about 10 realistic wrong values per Số cần nhớ question by value type (fewer where few believable values exist, at least 4, e.g. BAC); never close enough to be a second right answer; the app picks 2 at random each time | medium (one AI pass) | later |
-| T-010 | Push checks for those pools: right answer never in the pool, no repeats, at least 4, same unit and format as the right answer (push time only) | small | after T-009 |
 | T-004 | AI real-user review on the live site | small per run | only when Pine asks ([AI-REVIEW](AI-REVIEW.md)) |
 
 ## Waiting on Pine
@@ -58,4 +57,4 @@ Choices made without Pine's clear OK, newest first, one line each with why. Olde
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine (overnight run: `overnight-dec22/`). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: 1.20.0 is live (Dec 22). Then T-007 or T-009 as Pine picks. Follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.22.0 is live (Dec 22) with the pools. Then T-007 or what Pine picks. Follow [PROTOCOL](PROTOCOL.md) for any change.

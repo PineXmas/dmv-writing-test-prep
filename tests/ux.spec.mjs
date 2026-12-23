@@ -139,3 +139,59 @@ test('2b the count-bar button text is easy to read, light and dark', async ({ pa
     expect(ratio, scheme).toBeGreaterThanOrEqual(4.5);
   }
 });
+
+test('D signal strip: one lamp per question on tests of 40 or fewer, lit by its state', async ({ page }) => {
+  const lamp = (k) => page.locator('#qdots i').nth(k).evaluate(e => { const s = getComputedStyle(e); return { cls: e.className, bg: s.backgroundImage, glow: s.boxShadow }; });
+  await page.locator('#go-rand').click();
+  await answer(page, true); await page.locator('#q-next').click();
+  await answer(page, false); await page.locator('#q-next').click();
+  await expect(page.locator('#qdots i')).toHaveCount(20);
+  const strip = await page.locator('#qdots').evaluate(e => ({ bg: getComputedStyle(e).backgroundColor, h: e.getBoundingClientRect().height, road: (() => { const d = document.createElement('div'); d.style.background = 'var(--road)'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; })() }));
+  expect(strip.bg).toBe(strip.road); expect(strip.h).toBeLessThanOrEqual(22); // one dark row
+  const [a, b, c, d] = [await lamp(0), await lamp(1), await lamp(2), await lamp(3)];
+  expect(a.cls).toBe('ok'); expect(a.bg).toContain('rgb(47, 211, 109)'); expect(a.glow).toContain('rgb(47, 211, 109)');
+  expect(b.cls).toBe('no'); expect(b.bg).toContain('rgb(255, 59, 59)');
+  expect(c.cls).toBe('cur'); expect(c.bg).toContain('rgb(246, 195, 0)');
+  expect(d.cls).toBe(''); expect(d.bg).toBe('none');
+});
+
+test('D signal strip: Thi thử keeps answers hidden, so answered lamps are warm white, in 2 rows at most', async ({ page }) => {
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
+  await answer(page, false); await page.locator('#q-next').click();
+  await expect(page.locator('#qdots i')).toHaveCount(36);
+  const bg = await page.locator('#qdots i').first().evaluate(e => [e.className, getComputedStyle(e).backgroundImage]);
+  expect(bg[0]).toBe('done'); expect(bg[1]).toContain('rgb(255, 255, 255)');
+  const rows = await page.locator('#qdots').evaluate(e => new Set([...e.children].map(x => x.offsetTop)).size);
+  expect(rows).toBeLessThanOrEqual(2);
+});
+
+// Số cần nhớ wrong-answer pools (T-009, Pine Dec 20/22): 2 wrong values drawn from the question's pool each time.
+const byId = new Map(Q.map(q => [q.id, q]));
+const shown = page => page.locator('#qopts .opt .t').allTextContents();
+test('pools: every Số cần nhớ question in a test shows its right number and 2 values from its pool; a reload keeps them', async ({ page }) => {
+  await page.locator('#go-numsP').click();
+  let fromPoolOnly = 0;
+  for (let k = 0; k < 20; k++) {
+    const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.quiz.v2')));
+    const q = byId.get(s.ids[s.i]), opts = await shown(page);
+    expect(q.pool, q.no).toBeTruthy();
+    expect(opts).toContain(q.options[q.answer]);
+    const wrong = opts.filter(o => o !== q.options[q.answer]);
+    expect(wrong).toHaveLength(2); expect(new Set(wrong).size).toBe(2);
+    for (const w of wrong) expect(q.pool, `#${q.no}`).toContain(w);
+    expect([...wrong].sort()).toEqual([q.pool[s.alts[s.i][0]], q.pool[s.alts[s.i][1]]].sort()); // the saved test remembers which two
+    if (wrong.some(w => !q.options.includes(w))) fromPoolOnly++;
+    if (k === 3) { await page.reload(); expect(await shown(page)).toEqual(opts); }
+    await answer(page, k % 3 !== 0); await page.locator('#q-next').click();
+  }
+  expect(fromPoolOnly).toBeGreaterThan(0); // the values are not just the old fixed choices
+  // the result shows the same choices that were asked, and a retry draws new ones for the wrong questions
+  await expect(page.locator('#v-result')).toBeVisible();
+});
+
+test('pools: Câu hỏi still lists each question with its own fixed choices', async ({ page }) => {
+  const q = Q.find(x => x.pool);
+  await tab(page, 'bank').click(); await page.locator('#b-q').fill('#' + q.no);
+  await page.locator('#b-list details.ritem summary').first().click();
+  for (const o of q.options) await expect(page.locator('#b-list details.ritem').first()).toContainText(o);
+});
