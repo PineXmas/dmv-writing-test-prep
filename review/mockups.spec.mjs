@@ -29,7 +29,7 @@ const CSS = {
     #qdots i.cur{outline:2px solid var(--warn);outline-offset:2px}`,
   // B: sign shapes by class (generic shapes, no sign text): blank white rectangle = not answered, green guide rectangle = right,
   // red octagon = wrong, yellow diamond = the current question, grey square = answered while answers are hidden
-  B: `#qdots{gap:5px;margin-bottom:14px;align-items:center}#qdots i{width:14px;height:14px;border-radius:2px;background:var(--surface);border:1.5px solid var(--mute);outline:0}
+  B: `#qdots{gap:4px;margin-bottom:14px;align-items:center}#qdots i{width:13px;height:13px;border-radius:2px;background:var(--surface);border:1.5px solid var(--mute);outline:0}
     #qdots i.ok{background:var(--ok);border-color:var(--ok);border-radius:3px}
     #qdots i.no{background:var(--bad);border:0;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
     #qdots i.done{background:var(--mute);border-color:var(--mute)}
