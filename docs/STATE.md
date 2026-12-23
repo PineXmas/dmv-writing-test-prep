@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-22 (live v1.21.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-22 (live v1.22.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.21.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Live:** v1.22.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 206 questions, 14 topics, numbers #1–206 in topic order with no gaps (renumbered once in 1.18.0; old-to-new list in project files). 54 Thường gặp under the 1.14.0 rule. All 40 questions of the 4 current DMV Vietnamese sample tests are in, tagged Đề mẫu DMV, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
@@ -15,6 +15,7 @@ Content rules that still apply. The page design and behavior live in [UI-UX](UI-
 - **Thường gặp:** a question is in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2+ Quizlet sets shared by real test takers. Other practice sites don't count. Stored as `hot`, enforced by the bank check.
 - **Quizlet survey:** California only, any language; match by the rule tested, not the wording; the handbook decides; never reopen a set already seen (list in project files); quit a set early once it's clearly not useful; check ratings on the set page; results stay in project files, not the repo.
 - **Wording:** missing an exit or turn = "lỡ (huốt)"; missing a step = "lỡ" or "quên". Handbook name rule unchanged.
+- **Wrong-answer pools (1.22.0, Pine OK'd):** 4 to 7 wrong values per Số cần nhớ question, written once by Claude and checked by script; number-less old wrong choices left out; Câu hỏi keeps fixed choices.
 - **Số cần nhớ:** a table of every number, grouped by topic; each row maps 1:1 to the question that asks it (`fact`, enforced by the bank check); a preset of 20 random number questions.
 - **Question bank is done** (Pine, Dec 20): no more Quizlet reading.
 - **DUI:** first mention in each question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", plain "DUI" after; #198 keeps its longer right answer (the one length-check exception).
@@ -30,7 +31,6 @@ Navigation rules (T-011), 20 real-case tests, style merge (T-012), docs trimmed,
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
-- Pools (T-009/T-010, on the work branch, not live): the wrong values are mine, written once and checked by script; 4 to 7 per question rather than 10, since more stop being believable; every pool value is the right answer's wording with only the numbers changed (old non-number wrong choices like "Không bị gì" left out); Câu hỏi keeps the fixed 3 choices; Tự kiểm tra in Câu hỏi doesn't use pools.
 - Dec 22 review: 3, 5 rebuilt to Pine's words; Pine picked M1b (ring) and M7b (Ghi chú folded, preview by the arrow), built; preview hidden while open and green ring OK'd by Pine; M4b flat "Chọn" and M2d3 count-bar button built. All 10 decided; theme A on Pine's go. Items 2 and 4 in a new mockup round. Theme A after that.
 - 1.20.0 UX items (Pine said build all 10; details mine): Settings handbook line reworded short; "Thống kê" sits inside Tiến độ, so on phones it shows after a tap; on desktop "‹ Luyện thi" moved under the tab row; the saved note closes after 4 s (was 5)
 - 1.19.0: Thi thử drops "(từ 18 tuổi)" as a test name, since the result shows the pass mark
@@ -57,4 +57,4 @@ Choices made without Pine's clear OK, newest first, one line each with why. Olde
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine (overnight run: `overnight-dec22/`). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: 1.21.0 is live (Dec 22). Pools (T-009/T-010) built on the work branch, waiting on Pine's check. Then T-007. Follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.22.0 is live (Dec 22) with the pools. Then T-007 or what Pine picks. Follow [PROTOCOL](PROTOCOL.md) for any change.
