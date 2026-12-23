@@ -8,7 +8,7 @@ Last updated: 2026-12-23 (live v1.24.0). Current facts only; history is in `CHAN
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
 - **Pictures:** 15 self-drawn scenes. Matched to official figures: #95, #115, #116, #117. No official figure, drawn by
-  Pine's pick: #51 (planted median). #101 is text only since 1.8.3 (Pine's call). Not yet compared: #27 #29 #36 #37 #38 #39 #40 #44 #50 #102.
+  Pine's pick: #51 (planted median). #101 is text only since 1.8.3 (Pine's call). Compared Dec 23 (T-007): #27 matches the p16 figure (solid and broken yellow edges, two-way arrows); #39 matches the p40 figure in essence; #29 redrawn after the p18 right-turn figure and MUTCD (no path across the solid bike-lane line, line broken before the corner). No handbook figure, kept as drawn: #36 #37 #38 #40 #44 #50 #102.
 
 ## Lasting decisions (Pine)
 Content rules that still apply. The page design and behavior live in [UI-UX](UI-UX.md) and [BEHAVIOR](BEHAVIOR.md); the Dec 19-21 design rounds are in [archive/redesign-2026-12.md](archive/redesign-2026-12.md).
@@ -26,7 +26,6 @@ Navigation rules (T-011), 20 real-case tests, style merge (T-012), docs trimmed,
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
 |---|---|---|---|
-| T-007 | Compare the 10 remaining self-drawn scenes with handbook figures; redraw only where a figure backs it, list the rest | medium | dmv.ca.gov via the cloud browser |
 | T-004 | AI real-user review on the live site (all 6 chunks ran Dec 22-23; findings decided and fixed in 1.24.0) | small per run | only when Pine asks ([AI-REVIEW](AI-REVIEW.md)) |
 
 ## Waiting on Pine
@@ -39,7 +38,6 @@ Choices made without Pine's clear OK, newest first, one line each with why. Olde
 - 1.16.0: the handbook has no steep-hill sign (p36-37 show none), so I swapped it for the p36 "YIELD TO UPHILL TRAFFIC" sign with the p42 mountain-road rule. The 3 questions' wording and wrong answers are mine; source is handbook only, so none is Thường gặp
 - 1.14.0: the 20 new questions' wording and wrong answers are mine (Pine approved the list). Quizlet sources QS1–QS4 are recorded only where I matched them by reading; they decide Thường gặp only for #16, #96 and the bike-lane question. Why: a full card-by-card mapping of four sets costs a lot and changes no label.
 - 1.13.0: #105 wording "ra khỏi mặt đường (ví dụ chạy lên lề)" follows the handbook (p25), not the DMV's "ra khỏi làn đường", which reads like changing lanes. Why: the DMV's Vietnamese is ambiguous; same rule, clearer words.
-- **GitHub About box** (Pine's step): GitHub refused the change from the work session. On the repo page, the gear next to About: paste the site link, add a one-line description and topics like dmv, california, vietnamese.
 - 1.9.1: README shows six screenshots (Tùy chỉnh đề added); the link preview is now made by the screenshot run. Why: Pine asked for screenshots that match the release.
 - 1.10.0: the handbook's text by page is in the repo (`data/handbook/vi-2025-pages.json`) so CI can check every reference. Since Dec 20 the PDF is there too (`data/handbook/DL-600-V-2025-vietnamese-handbook.pdf`, Pine's ask). Why: the DMV licenses the handbook under CC BY-NC 4.0, which allows this with credit, and it makes the page check free and exact.
 - 1.10.0: for the 8 questions whose part was wrong, the section names now follow the handbook's headings (e.g. "Trốn tránh việc thi hành luật"). Why: matches what you see on that page.
