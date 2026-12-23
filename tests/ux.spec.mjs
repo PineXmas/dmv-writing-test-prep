@@ -52,6 +52,10 @@ test('2 Câu hỏi count bar: the reset button shows only while filtering, on it
   await expect(page.locator('#b-count .fmark svg')).toHaveCount(1);
   const r = await box(page.locator('#b-reset')), c = await box(page.locator('#b-count'));
   expect(r.y + r.height).toBeLessThanOrEqual(c.y + 1);
+  // Pine picked M2d3: full width, pale green, thick green border, reset icon; the bar itself stays white (one box)
+  const st = await page.locator('#b-reset').evaluate(b => { const s = getComputedStyle(b), bar = getComputedStyle(b.parentElement); return { bw: s.borderTopWidth, bc: s.borderTopColor, bg: s.backgroundColor, barbg: bar.backgroundColor, ico: !!b.querySelector('svg'), full: b.getBoundingClientRect().width / b.parentElement.clientWidth }; });
+  expect(st).toMatchObject({ bw: '2px', ico: true }); expect(st.full).toBeGreaterThan(0.9); expect(st.bg).not.toBe(st.barbg);
+  expect(st.barbg).toBe(await page.evaluate(() => { const d = document.createElement('div'); d.style.background = 'var(--surface)'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; })); // white box, no tint
 });
 
 test('3 Đề tự chọn (i): the chosen topics show as pills', async ({ page }) => {
@@ -122,4 +126,16 @@ test('4 "Chọn" sits flat on the Chủ đề title line, and the chips get the 
   expect(await e.evaluate(x => getComputedStyle(x).borderTopWidth)).toBe('0px');
   expect(s.x + s.width).toBeGreaterThan(b.x); // the chips run under it
   await e.click(); await expect(page.locator('#b-tdet')).toHaveAttribute('open', '');
+});
+
+test('2b the count-bar button text is easy to read, light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme }); await page.goto(PAGE);
+    await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click(); await page.locator('[data-f="img"]').click(); await page.locator('#b-ftoggle').click();
+    const ratio = await page.locator('#b-reset').evaluate(b => {
+      const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, bl] = rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+      const s = getComputedStyle(b), a = lum(s.color), z = lum(s.backgroundColor); return (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05);
+    });
+    expect(ratio, scheme).toBeGreaterThanOrEqual(4.5);
+  }
 });

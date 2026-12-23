@@ -40,8 +40,8 @@ const BAD = {
 };
 for (const [name, value] of Object.entries(BAD)) {
   test(`saved data that is ${name} never breaks the page`, async ({ page }) => {
-    await page.addInitScript(([keys, v]) => { if (!localStorage.getItem('test.seeded')) { keys.forEach(k => localStorage.setItem(k, v)); localStorage.setItem('test.seeded', '1'); } }, [KEYS, value]);
-    await page.goto(PAGE);
+    // plant the bad data once, then load the page on it (an init script could plant it again on the later reload)
+    await page.goto(PAGE); await page.evaluate(([keys, v]) => keys.forEach(k => localStorage.setItem(k, v)), [KEYS, value]); await page.reload();
     await expect(page.locator('#v-home')).toBeVisible();
     await expect(page.locator('#go-resume')).toBeHidden();
     await openTabsWork(page);

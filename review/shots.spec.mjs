@@ -205,3 +205,25 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   await page.locator('#q-set').click();
   await shot(page, 'B10-custom-test-info');
 });
+
+// Theme check (Dec 22): the main pages in light and dark, TH-<page>-<scheme>. Same seed, so before/after compare.
+for (const scheme of ['light', 'dark']) test(`theme pages, ${scheme}`, async ({ page }) => {
+  test.setTimeout(90000);
+  await page.addInitScript(ids => { if (localStorage.getItem('vndmv.stats.v2')) return; const S = {}; ids.slice(0, 20).forEach((id, i) => S[id] = { s: 2, w: i % 6 === 0 ? 1 : 0, l: i % 6 === 0 ? 0 : 1, k: 1, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, BANK.questions.map(q => q.id));
+  await page.emulateMedia({ colorScheme: scheme });
+  await page.goto(PAGE);
+  const tab = v => page.locator(`nav.tabs button[data-v="${v}"]`);
+  await page.locator('#go-rand').click(); await wrong(page);
+  await shot(page, `TH-test-${scheme}`);
+  await tab('home').click(); await page.locator('#toast-x').click();
+  await shot(page, `TH-home-${scheme}`);
+  if (test.info().project.name === 'phone') { await page.locator('#home-sum summary').click(); await shot(page, `TH-home-tien-do-${scheme}`); await page.locator('#home-sum summary').click(); }
+  await tab('bank').click(); await shot(page, `TH-bank-${scheme}`);
+  await tab('nums').click(); await shot(page, `TH-nums-${scheme}`);
+  await tab('home').click(); await page.locator('#go-info2').click(); await shot(page, `TH-settings-${scheme}`);
+  await tab('home').click(); await page.locator('#go-resume').click();
+  await page.locator('#q-next').click();
+  for (let i = 1; i < 20; i++) { await ([3, 8].includes(i) ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot(page, `TH-result-${scheme}`);
+});

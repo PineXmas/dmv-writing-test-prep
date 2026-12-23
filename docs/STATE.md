@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-22 (live v1.19.1; work branch has the 1.20.0 candidate, not released). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-22 (live v1.20.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.19.1 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Live:** v1.20.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 206 questions, 14 topics, numbers #1–206 in topic order with no gaps (renumbered once in 1.18.0; old-to-new list in project files). 54 Thường gặp under the 1.14.0 rule. All 40 questions of the 4 current DMV Vietnamese sample tests are in, tagged Đề mẫu DMV, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
@@ -19,14 +19,8 @@ Content rules that still apply. The page design and behavior live in [UI-UX](UI-
 - **Question bank is done** (Pine, Dec 20): no more Quizlet reading.
 - **DUI:** first mention in each question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", plain "DUI" after; #198 keeps its longer right answer (the one length-check exception).
 
-## Overnight run, Dec 22 (work branch only, nothing live; Pine's OK needed before release)
-Progress note, updated after each part so a stop loses at most one step.
-- [x] 1. T-011 navigation rules built, in BEHAVIOR/NAVIGATION, tested (186 checks pass).
-- [x] 2. Real-case tests (tests/real.spec.mjs, 20 cases): fixed NaN/negative stats from damaged data, and a double tap on Câu tiếp theo answering the next question. 206 checks pass.
-- [x] 3. T-012: 33 repeated style rules merged, screens identical in the screenshot compare (89 pictures; 2 differ only by scroll timing). 16 base-plus-override pairs left on purpose (merging them changed desktop). Style standard in UI-UX.md.
-- [x] 4. Docs: STATE cut to current facts (design rounds archived in archive/redesign-2026-12.md, 4 stale waiting items removed); PROTOCOL lists all test files and the rulebook rule; README and CLAUDE updated.
-- [x] 5. Visual UX review: 10 ranked issues + 18 mockup pictures (branch claude/mockups-dec22, never merged; pictures and FLOW.md in project files review/overnight-dec22/5-ux/).
-- [x] 6. Theme: 3 directions (A freeway guide, B lane lines, C night drive), light and dark, in review/overnight-dec22/6-theme/. Waiting on Pine's pick.
+## Done Dec 22 (released in 1.20.0)
+Navigation rules (T-011), 20 real-case tests, style merge (T-012), docs trimmed, the 10 UX items and theme A, each item picked by Pine from screenshots. Mockups stay on branch claude/mockups-dec22 and claude/mockups-dec22b (never merged).
 
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
@@ -38,8 +32,8 @@ Progress note, updated after each part so a stop loses at most one step.
 
 ## Waiting on Pine
 Choices made without Pine's clear OK, newest first, one line each with why. Older ones (1.3.0–1.7.1): [archive/decisions-2026-12.md](archive/decisions-2026-12.md).
-- Dec 22 review: 3, 5 rebuilt to Pine's words; Pine picked M1b (ring) and M7b (Ghi chú folded, preview by the arrow), built; preview hidden while open and green ring OK'd by Pine; M4b flat "Chọn" built. Items 2 and 4 in a new mockup round. Theme A after that.
-- 1.20.0 UX items (Pine said build all 10; details mine): Settings handbook line reworded short; "Thống kê" sits inside Tiến độ, so on phones it shows after a tap; "Hiện toàn bộ câu hỏi" is a full-width white button with a green border; on desktop "‹ Luyện thi" moved under the tab row; the saved note closes after 4 s (was 5)
+- Dec 22 review: 3, 5 rebuilt to Pine's words; Pine picked M1b (ring) and M7b (Ghi chú folded, preview by the arrow), built; preview hidden while open and green ring OK'd by Pine; M4b flat "Chọn" and M2d3 count-bar button built. All 10 decided; theme A on Pine's go. Items 2 and 4 in a new mockup round. Theme A after that.
+- 1.20.0 UX items (Pine said build all 10; details mine): Settings handbook line reworded short; "Thống kê" sits inside Tiến độ, so on phones it shows after a tap; on desktop "‹ Luyện thi" moved under the tab row; the saved note closes after 4 s (was 5)
 - 1.19.0: Thi thử drops "(từ 18 tuổi)" as a test name, since the result shows the pass mark
 - 1.17.0: #192's longer wrong answers ("…và bị cảnh sát chặn xe lại", "…có người bị thương hoặc chết") are mine, so the spelled-out right answer doesn't stand out
 - 1.16.0: the handbook has no steep-hill sign (p36-37 show none), so I swapped it for the p36 "YIELD TO UPHILL TRAFFIC" sign with the p42 mountain-road rule. The 3 questions' wording and wrong answers are mine; source is handbook only, so none is Thường gặp
@@ -64,4 +58,4 @@ Choices made without Pine's clear OK, newest first, one line each with why. Olde
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine (overnight run: `overnight-dec22/`). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: finish the overnight run list above; then Pine decides on releasing 1.20.0; then T-007 or T-009 as Pine picks. Follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.20.0 is live (Dec 22). Then T-007 or T-009 as Pine picks. Follow [PROTOCOL](PROTOCOL.md) for any change.
