@@ -1,4 +1,4 @@
-# AI real-user review (idea, not running)
+# AI real-user review (runs only on Pine's word)
 
 **Rule (Pine, Dec 17 2026): this review never runs automatically. No CI trigger, no schedule. It runs only when Pine says so.**
 
@@ -13,6 +13,16 @@ match its question.
 - Screenshots of what it saw, a short list of problems, and a suggested fix for each.
 - Every problem that a script could catch becomes a deterministic test before it's fixed, so it's never paid for twice.
 - Usage is checked before and after; stop early if usage is getting high.
+
+## Chunks (Pine, Dec 22 2026)
+Run one chunk at a time, on the live site. After each chunk, report its problems, screenshots and the usage it
+took; Pine then decides whether to go on now or wait.
+1. First visit on a phone: home, a 20-question test, results.
+2. Thi thử: a full 36-question run.
+3. Câu hỏi: browsing, filters, Tài liệu tham khảo.
+4. Self-drawn pictures, each checked against its question.
+5. Progress: Thống kê, câu yếu, Số cần nhớ.
+6. Cài đặt, dark mode, desktop.
 
 ## Rough cost
 About $5 to $20 of Claude usage per short run. This is a low-confidence estimate: it depends on how many
