@@ -812,7 +812,7 @@
    "options": [
     "Chuẩn bị rẽ trái (hoặc quay đầu nơi được phép)",
     "Vượt qua các xe chạy chậm phía trước",
-    "Chạy thẳng tới ngã tư kế khi bị kẹt xe"
+    "Chạy thẳng tới ngã tư kế tiếp khi đường bị kẹt xe"
    ],
    "answer": 0,
    "explain": "Làn rẽ trái ở giữa không được dùng để lưu thông thẳng hay vượt.",
@@ -839,7 +839,7 @@
    "q": "Làn HOV (carpool) trên xa lộ dành cho:",
    "options": [
     "Xe chở nhiều người, xe buýt, mô tô và xe có nhãn được phép",
-    "Mọi loại xe, nhưng chỉ vào giờ cao điểm buổi sáng",
+    "Mọi loại xe, nhưng chỉ được chạy vào giờ cao điểm buổi sáng",
     "Chỉ xe tải lớn và xe kéo rơ-moóc chạy chậm"
    ],
    "answer": 0,
@@ -895,7 +895,7 @@
    "q": "Làn bên trái trên đường nhiều làn thường dùng để:",
    "options": [
     "Vượt xe hoặc rẽ trái",
-    "Xe chạy chậm",
+    "Xe chạy chậm hơn dòng xe",
     "Dừng đỗ tạm"
    ],
    "answer": 0,
@@ -923,7 +923,7 @@
    "options": [
     "Bật đèn báo, nhìn gương, quay đầu kiểm tra điểm mù rồi đổi làn",
     "Bật đèn báo, nhìn hai gương rồi đổi làn ngay",
-    "Nhìn gương, quay đầu nhìn qua vai rồi đổi làn"
+    "Nhìn gương, quay đầu nhìn qua vai rồi đổi làn mà không cần bật đèn"
    ],
    "answer": 0,
    "explain": "Phải báo hiệu, nhìn gương và kiểm tra điểm mù.",
@@ -976,7 +976,7 @@
    "q": "Làn bạn đang chạy được kẻ bằng các vạch trắng đứt đoạn to và dày. Điều đó cho biết:",
    "options": [
     "Làn sắp hết hoặc là làn ra khỏi xa lộ",
-    "Làn dành cho xe chạy nhanh",
+    "Làn dành riêng cho các xe muốn chạy nhanh",
     "Được dừng xe tạm thời"
    ],
    "answer": 0,
@@ -1002,7 +1002,7 @@
    "q": "Hai vạch liền màu trắng giữa làn thường và làn HOV (carpool) có nghĩa là:",
    "options": [
     "Không được chuyển làn qua vạch này",
-    "Được chuyển làn nếu an toàn",
+    "Được chuyển làn qua vạch nếu thấy an toàn",
     "Chỉ xe máy được chạy qua"
    ],
    "answer": 0,
@@ -1029,7 +1029,7 @@
    "options": [
     "Chỗ bạn phải nhường đường hoặc dừng lại",
     "Chỗ được phép vượt xe",
-    "Phía trước có gờ giảm tốc"
+    "Phía trước có gờ giảm tốc, cần chạy chậm lại"
    ],
    "answer": 0,
    "explain": "Các tam giác chĩa về phía xe đang tới, chỉ chỗ phải nhường đường hoặc dừng.",
@@ -1054,7 +1054,7 @@
    "q": "Ở giao lộ không có biển STOP hay YIELD, ai được đi trước?",
    "options": [
     "Xe đến trước; nếu đến cùng lúc thì nhường xe bên phải",
-    "Xe bên trái luôn được đi trước xe bên phải",
+    "Xe bên trái luôn được đi trước, còn xe bên phải phải chờ",
     "Xe lớn hơn, vì cần nhiều chỗ để dừng"
    ],
    "answer": 0,
@@ -1084,7 +1084,7 @@
    "options": [
     "Dừng hẳn, xe đến trước đi trước; cùng lúc thì nhường xe bên phải",
     "Dừng hẳn; xe đi thẳng luôn được đi trước xe rẽ",
-    "Chỉ cần chạy chậm, không cần dừng nếu đường vắng"
+    "Chỉ cần chạy chậm lại, không cần dừng hẳn nếu không thấy xe nào tới"
    ],
    "answer": 0,
    "explain": "Ngã tư 4 biển STOP: dừng trước, rồi theo quy tắc ưu tiên như giao lộ thường.",
@@ -1111,7 +1111,7 @@
    "q": "Ở ngã ba chữ T không có biển STOP hay YIELD, ai được đi trước?",
    "options": [
     "Xe và người trên đường chạy xuyên suốt (đường không bị cắt ngang)",
-    "Xe từ đường cụt đi ra, vì họ đã phải chờ lâu hơn",
+    "Xe từ đường cụt đi ra, vì họ đã phải dừng chờ lâu hơn các xe khác",
     "Xe nào tới giao lộ trước thì được quyền đi trước"
    ],
    "answer": 0,
@@ -1139,7 +1139,7 @@
    "q": "Khi vào bùng binh (roundabout), bạn phải:",
    "options": [
     "Nhường đường cho các xe đã ở trong bùng binh",
-    "Đi trước vì xe trong bùng binh phải nhường",
+    "Đi trước, vì xe đang ở trong bùng binh phải nhường xe mới vào",
     "Dừng hẳn trong bùng binh để xe khác vào"
    ],
    "answer": 0,
@@ -1224,7 +1224,7 @@
    "options": [
     "Dừng lại và chờ, họ luôn có quyền ưu tiên",
     "Bấm còi để họ biết có xe đang tới",
-    "Lái thật chậm và vòng qua phía sau họ"
+    "Lái thật chậm và vòng qua phía sau lưng họ"
    ],
    "answer": 0,
    "explain": "Người khiếm thị dùng gậy trắng hoặc có chó dẫn đường luôn được ưu tiên. Đừng bấm còi.",
@@ -1306,7 +1306,7 @@
    "options": [
     "Lái sát vào lề phải và dừng cho đến khi xe cấp cứu đi qua",
     "Dừng ngay tại chỗ, ở giữa làn của bạn",
-    "Tăng tốc chạy trước để mở đường cho xe cấp cứu"
+    "Tăng tốc chạy lên phía trước để mở đường cho xe cấp cứu đi"
    ],
    "answer": 0,
    "explain": "Nhường cho xe cấp cứu: tấp sát lề phải và dừng.",
@@ -1371,7 +1371,7 @@
    "q": "Bạn đang ở trong giao lộ thì nghe còi xe cấp cứu phía sau. Bạn nên:",
    "options": [
     "Đi hết qua giao lộ rồi mới tấp vào lề phải và dừng",
-    "Dừng ngay trong giao lộ cho xe cấp cứu vượt",
+    "Dừng ngay trong giao lộ để xe cấp cứu có thể vượt qua",
     "Lùi xe ra khỏi giao lộ rồi tấp vào lề"
    ],
    "answer": 0,
@@ -1397,7 +1397,7 @@
    "q": "Phía trước có xe cấp cứu hoặc xe công trình đang dừng bên đường, bật đèn cảnh báo. Theo luật “Move Over” bạn phải:",
    "options": [
     "Chuyển sang làn khác nếu an toàn; nếu không được thì giảm tốc độ",
-    "Giữ nguyên tốc độ và làn, vì xe đó đã ở ngoài lề",
+    "Giữ nguyên tốc độ và làn đường của mình, vì xe đó đã đỗ ở ngoài lề",
     "Dừng hẳn trên làn của mình cho đến khi xe đó đi"
    ],
    "answer": 0,
@@ -1450,7 +1450,7 @@
    "q": "Xe buýt trường học dừng và nhấp nháy đèn đỏ. Bạn phải:",
    "options": [
     "Dừng lại, dù bạn đi từ hướng nào, cho đến khi đèn đỏ tắt",
-    "Giảm xuống 25 dặm/giờ và vượt qua thật cẩn thận",
+    "Giảm xuống 25 dặm/giờ rồi vượt qua xe buýt thật cẩn thận",
     "Chỉ dừng nếu bạn chạy cùng chiều với xe buýt"
    ],
    "answer": 0,
@@ -1479,7 +1479,7 @@
    "options": [
     "Không cần dừng, nhưng vẫn quan sát cẩn thận",
     "Phải dừng hẳn cho đến khi đèn đỏ tắt",
-    "Chạy chậm và bấm còi báo cho học sinh biết"
+    "Chạy chậm lại và bấm còi báo cho học sinh biết"
    ],
    "answer": 0,
    "explain": "Nếu xe buýt ở bên kia đường có dải phân cách, hoặc đường mỗi chiều có từ hai làn trở lên, bạn không phải dừng.",
@@ -1506,7 +1506,7 @@
    "q": "Ở bùng binh có nhiều làn, muốn rẽ phải bạn nên:",
    "options": [
     "Vào làn bên phải và ra ở làn bên phải",
-    "Vào làn bên trái rồi cắt sang phải",
+    "Vào làn bên trái rồi cắt sang phải ở lối ra",
     "Vào làn nào cũng được"
    ],
    "answer": 0,
@@ -1533,7 +1533,7 @@
    "options": [
     "Tiếp tục đi vòng đến khi trở lại lối ra",
     "Dừng lại rồi lùi xe",
-    "Đi ngược chiều cho nhanh"
+    "Đi ngược chiều một đoạn ngắn cho nhanh tới lối ra"
    ],
    "answer": 0,
    "explain": "Không dừng, không lùi; đi thêm một vòng.",
@@ -1559,7 +1559,7 @@
    "options": [
     "Xe có biển báo vật liệu nguy hiểm hình thoi",
     "Xe bán tải kéo thuyền",
-    "Mọi xe có từ ba trục trở lên"
+    "Mọi xe có từ ba trục bánh trở lên, kể cả xe khách"
    ],
    "answer": 0,
    "explain": "Xe buýt, xe buýt trường học và xe chở vật liệu nguy hiểm phải dừng trước đường ray; hãy để ý khi chạy sau chúng.",
@@ -1585,7 +1585,7 @@
    "options": [
     "Lùi lại cho đến khi xe đang lên dốc qua được",
     "Đứng yên, chờ xe đang lên dốc lùi lại",
-    "Bấm còi để xe đang lên dốc nhường đường"
+    "Bấm còi để xe đang lên dốc biết và nhường đường"
    ],
    "answer": 0,
    "explain": "Xe lên dốc được quyền ưu tiên, vì xe đang xuống dốc dễ điều khiển hơn khi lùi ngược lên dốc.",
@@ -2531,7 +2531,7 @@
    "options": [
     "Chỉ quay đầu nhìn qua vai, không xoay cả người hay tay lái",
     "Chỉ nhìn gương chiếu hậu, không cần quay đầu",
-    "Xoay cả người và tay lái để nhìn cho rõ phía sau"
+    "Xoay cả người lẫn tay lái ra phía sau để có thể nhìn cho thật rõ"
    ],
    "answer": 0,
    "explain": "Chỉ quay đầu nhìn qua vai; đừng xoay người hay xoay tay lái.",
@@ -2674,7 +2674,7 @@
    "q": "Trên xa lộ 5 làn, bạn đang ở làn trong cùng (sát dải phân cách) và muốn ra lối ra bên phải. Bạn nên:",
    "options": [
     "Chuyển từng làn một cho tới làn ra",
-    "Cắt ngang qua hết các làn một lần",
+    "Cắt ngang qua hết các làn trong một lần",
     "Giảm tốc trước mỗi lần đổi làn"
    ],
    "answer": 0,
@@ -2766,7 +2766,7 @@
    "options": [
     "Khi có từ hai làn cùng chiều trở lên",
     "Khi xe phía trước đang rẽ phải",
-    "Không bao giờ được"
+    "Không bao giờ, kể cả trên đường nhiều làn"
    ],
    "answer": 0,
    "explain": "Được vượt bên phải trên đường có 2 làn trở lên cùng chiều (hoặc xe trước rẽ trái).",
@@ -2817,7 +2817,7 @@
    "q": "Khi có xe đang vượt bạn, bạn nên:",
    "options": [
     "Giữ tốc độ, không tăng tốc, để xe đó vượt an toàn",
-    "Tăng tốc để xe đó không vượt được bạn",
+    "Tăng tốc để giữ khoảng cách, không cho xe đó vượt qua bạn",
     "Lấn ra giữa đường"
    ],
    "answer": 0,
@@ -2939,7 +2939,7 @@
    "q": "Ở khu thương mại, bạn được quay đầu (U-turn) ở đâu?",
    "options": [
     "Ở giao lộ hoặc chỗ mở dải phân cách, trừ khi có biển cấm",
-    "Không được quay đầu ở bất cứ đâu trong khu thương mại",
+    "Không được quay đầu ở bất cứ chỗ nào trong khu thương mại",
     "Ở bất cứ đâu nếu xe ngược chiều không nguy hiểm"
    ],
    "answer": 0,
@@ -3042,7 +3042,7 @@
    "q": "Bạn đã gần qua hết giao lộ thì mới nhớ ra cần rẽ trái (lỡ/huốt chỗ rẽ). Bạn nên:",
    "options": [
     "Đi tiếp đến giao lộ kế và tìm đường quay lại",
-    "Dừng lại trong giao lộ chờ tới lúc rẽ được",
+    "Dừng lại ngay trong giao lộ và chờ tới lúc rẽ được",
     "Lùi xe lại một đoạn ngắn rồi rẽ trái"
    ],
    "answer": 0,
@@ -3068,7 +3068,7 @@
    "q": "Bạn đã dừng ở giao lộ nhưng nhà cửa hoặc xe đậu che khuất tầm nhìn. Bạn nên:",
    "options": [
     "Nhích xe từ từ tới khi nhìn rõ hai bên rồi mới đi",
-    "Đi ngay nếu đường ngang cũng có biển STOP",
+    "Đi ngay nếu đường ngang cũng có biển STOP ở cả hai phía",
     "Đi nhanh qua giao lộ"
    ],
    "answer": 0,
@@ -3162,7 +3162,7 @@
    "options": [
     "Ra khỏi xe ngay, chạy ra xa, rồi gọi 911",
     "Ở trong xe và cố nổ máy lại cho kịp",
-    "Bật đèn khẩn cấp và ngồi chờ tàu dừng"
+    "Bật đèn khẩn cấp và ngồi trong xe chờ tàu dừng lại"
    ],
    "answer": 0,
    "explain": "Ra khỏi xe ngay, chạy xa khỏi đường ray, rồi gọi 911.",
@@ -3214,7 +3214,7 @@
    "options": [
     "Rẽ phải không cần dừng, kể cả khi đèn đỏ",
     "Rẽ mà không phải nhường người đi bộ",
-    "Đi thẳng qua giao lộ nếu đường trống"
+    "Đi thẳng qua giao lộ mà không cần dừng nếu đường trống"
    ],
    "answer": 0,
    "explain": "Trừ khi làn đó có đèn hoặc biển riêng; luôn nhường người đi bộ.",
@@ -3239,7 +3239,7 @@
    "q": "Khi dừng chờ rẽ trái, bánh xe của bạn nên:",
    "options": [
     "Hướng thẳng về phía trước cho đến lúc rẽ",
-    "Bẻ sẵn sang trái để rẽ cho nhanh",
+    "Bẻ sẵn sang trái để khi rẽ được thì rẽ cho nhanh",
     "Bẻ sẵn sang phải để tránh xe tới"
    ],
    "answer": 0,
@@ -3325,7 +3325,7 @@
    "options": [
     "Chỉ dừng đủ lâu để đón trả khách hoặc bỏ thư",
     "Đỗ xe thời gian hạn chế",
-    "Bốc dỡ hàng hóa không giới hạn thời gian"
+    "Bốc dỡ hàng hóa bao lâu cũng được, không giới hạn thời gian"
    ],
    "answer": 0,
    "explain": "Trắng: chỉ dừng vừa đủ đón/trả khách hoặc bỏ thư.",
@@ -3353,7 +3353,7 @@
    "options": [
     "Đón trả khách và bốc dỡ hàng, không quá thời gian ghi",
     "Đỗ xe cả ngày nếu có giấy phép khu phố",
-    "Chỉ người khuyết tật có thẻ mới được đỗ"
+    "Chỉ người khuyết tật có thẻ hoặc bảng số riêng mới được đỗ xe"
    ],
    "answer": 0,
    "explain": "Vàng: đón trả hành khách, bốc dỡ hàng trong thời gian ghi.",
@@ -3518,7 +3518,7 @@
    "options": [
     "Ra khỏi lề (về phía giữa đường)",
     "Vào phía lề (về bên phải)",
-    "Để thẳng, song song với lề"
+    "Để thẳng bánh, song song với mép lề đường"
    ],
    "answer": 0,
    "explain": "Lên dốc có lề: quay bánh ra xa lề (sang trái).",
@@ -4034,7 +4034,7 @@
    "q": "Dùng còi xe khi nào là đúng?",
    "options": [
     "Để báo cho người lái khác biết bạn đang ở đó, tránh va chạm",
-    "Để tỏ ý bực bội với người lái chậm phía trước",
+    "Để tỏ ý bực bội với người lái xe đang chạy chậm ở phía trước bạn",
     "Để giục người đi bộ qua đường nhanh hơn"
    ],
    "answer": 0,
@@ -4060,7 +4060,7 @@
    "q": "Bạn phải báo hiệu (đèn hoặc tay) khi nào?",
    "options": [
     "Khi rẽ, đổi làn, giảm tốc hoặc dừng lại",
-    "Chỉ khi rẽ ở giao lộ có đèn giao thông",
+    "Chỉ khi rẽ ở những giao lộ có đèn giao thông",
     "Chỉ khi thấy có xe ở phía sau"
    ],
    "answer": 0,
@@ -4166,7 +4166,7 @@
    "options": [
     "Chỗ có bóng râm, trên cầu và cầu vượt",
     "Đỉnh đồi có nắng chiếu cả ngày",
-    "Đường nhựa mới trải lúc giữa trưa"
+    "Đường nhựa mới trải vào lúc giữa trưa nắng nóng"
    ],
    "answer": 0,
    "explain": "Băng thường còn ở chỗ bóng râm, cầu, cầu vượt.",
@@ -4219,7 +4219,7 @@
    "options": [
     "Từ từ nhả chân ga, không đạp phanh",
     "Đạp phanh thật mạnh",
-    "Đánh lái thật mạnh ngược lại"
+    "Đánh lái thật mạnh về hướng ngược lại"
    ],
    "answer": 0,
    "explain": "Từ từ nhả ga và đừng đạp phanh.",
@@ -4244,7 +4244,7 @@
    "q": "Xe có phanh ABS bốn bánh, khi cần dừng gấp bạn nên:",
    "options": [
     "Đạp mạnh và giữ chân trên bàn đạp phanh",
-    "Nhấp nhả bàn đạp phanh liên tục",
+    "Nhấp nhả bàn đạp phanh liên tục nhiều lần",
     "Kéo phanh tay để xe dừng nhanh"
    ],
    "answer": 0,
@@ -4271,7 +4271,7 @@
    "options": [
     "Giữ chặt vô lăng bằng hai tay và nhả ga từ từ",
     "Đạp phanh gấp cho xe dừng ngay",
-    "Đánh lái mạnh để đưa xe vào lề ngay"
+    "Đánh lái thật mạnh để đưa xe vào lề đường ngay lập tức"
    ],
    "answer": 0,
    "explain": "Giữ vô lăng bằng cả hai tay, nhả ga từ từ.",
@@ -4296,7 +4296,7 @@
    "q": "Bánh xe bị trượt ra khỏi mép đường nhựa. Bạn nên:",
    "options": [
     "Giữ chắc vô lăng, giảm tốc rồi từ từ lái trở lại đường",
-    "Giật mạnh vô lăng để đưa xe lên đường ngay",
+    "Giật mạnh vô lăng để đưa xe trở lại mặt đường ngay lập tức",
     "Đạp phanh hết cỡ cho xe dừng lại"
    ],
    "answer": 0,
@@ -4323,7 +4323,7 @@
    "options": [
     "Giảm tốc độ và không dùng chế độ giữ tốc độ (cruise control)",
     "Tăng tốc để qua nhanh đoạn đường có gió",
-    "Bật chế độ giữ tốc độ (cruise control) cho xe ổn định"
+    "Bật chế độ giữ tốc độ (cruise control) để xe chạy ổn định hơn"
    ],
    "answer": 0,
    "explain": "Gió mạnh: chạy chậm lại, tắt chế độ giữ tốc độ (cruise control).",
@@ -4348,7 +4348,7 @@
    "q": "Gặp đoạn đường ngập nước sâu, bạn nên:",
    "options": [
     "Tìm đường khác; sau khi lội nước thì kiểm tra phanh",
-    "Chạy nhanh qua để nước không kịp vào máy",
+    "Chạy thật nhanh qua đoạn ngập để nước không kịp vào máy",
     "Tắt máy rồi đẩy xe qua đoạn ngập"
    ],
    "answer": 0,
@@ -4375,7 +4375,7 @@
    "options": [
     "Tấp vào lề phải, gọi 511 hoặc dùng hộp điện thoại khẩn, ngồi trong xe thắt dây an toàn",
     "Dừng ngay giữa làn, bật đèn khẩn cấp rồi đi bộ đi tìm người giúp",
-    "Đẩy xe sang lề trái, rồi đứng chờ bên ngoài xe cho người khác dễ thấy"
+    "Đẩy xe sang lề trái, rồi đứng chờ bên ngoài xe, gần dòng xe, để người khác dễ thấy bạn"
    ],
    "answer": 0,
    "explain": "Tấp vào lề phải, gọi 511, ngồi lại trong xe và thắt dây an toàn.",
@@ -4401,7 +4401,7 @@
    "options": [
     "Bật đèn báo, tấp an toàn vào lề phải, không phanh gấp",
     "Dừng ngay giữa làn và đạp phanh gấp",
-    "Chạy nhanh lên tìm chỗ rộng hơn ở xa"
+    "Chạy nhanh lên phía trước để tìm chỗ rộng hơn ở xa mới dừng"
    ],
    "answer": 0,
    "explain": "Tấp vào lề phải an toàn; không phanh gấp trừ khi cần.",
@@ -4427,7 +4427,7 @@
    "options": [
     "Tấp vào lề, bật đèn khẩn cấp và chờ thời tiết tốt hơn",
     "Dừng lại giữa làn đường và bật đèn chiếu xa",
-    "Bật đèn chiếu xa để nhìn rõ hơn và chạy tiếp"
+    "Bật đèn pha chiếu xa để nhìn rõ hơn rồi tiếp tục chạy như cũ"
    ],
    "answer": 0,
    "explain": "Tấp vào lề, bật đèn khẩn cấp và chờ sương tan bớt.",
@@ -4452,7 +4452,7 @@
    "q": "Bạn thấy một vụ va chạm phía trước. Cách nào để báo cho các xe phía sau?",
    "options": [
     "Bật đèn nháy khẩn cấp hoặc đạp nhẹ phanh vài lần",
-    "Bấm còi liên tục cho đến khi qua chỗ đó",
+    "Bấm còi liên tục cho đến khi đã chạy qua hẳn chỗ đó",
     "Bật đèn pha chiếu xa và chạy chậm lại"
    ],
    "answer": 0,
@@ -4505,7 +4505,7 @@
    "options": [
     "Ngay sau đỉnh dốc hoặc khúc quanh",
     "Sát lề phải, xa dòng xe",
-    "Nơi xe phía sau nhìn thấy rõ"
+    "Ở nơi các xe phía sau nhìn thấy rõ"
    ],
    "answer": 0,
    "explain": "Xe phía sau có thể không kịp thấy bạn sau đỉnh dốc hay khúc quanh.",
@@ -4530,7 +4530,7 @@
    "q": "Xe bị kẹt trong tuyết hoặc bùn. Bạn nên:",
    "options": [
     "Về số thấp, giữ bánh thẳng, đạp ga nhẹ",
-    "Đạp mạnh ga cho bánh quay thật nhanh",
+    "Đạp mạnh ga cho bánh xe quay thật nhanh",
     "Tắt máy và đẩy xe ra"
    ],
    "answer": 0,
@@ -4556,7 +4556,7 @@
    "q": "Trời cực nóng. Để xe không bị quá nóng, bạn nên:",
    "options": [
     "Xem đồng hồ nhiệt độ và tắt điều hòa",
-    "Chạy tốc độ cao cho gió làm mát máy",
+    "Chạy tốc độ cao để gió thổi làm mát máy",
     "Mở điều hòa ở mức lạnh nhất"
    ],
    "answer": 0,
@@ -4635,7 +4635,7 @@
    "q": "Nếu bạn không thấy được gương chiếu hậu hai bên của xe tải, điều đó có nghĩa là:",
    "options": [
     "Tài xế xe tải không nhìn thấy bạn",
-    "Tài xế vẫn thấy bạn qua camera",
+    "Tài xế vẫn thấy bạn qua camera sau xe",
     "Bạn đang ở khoảng cách an toàn"
    ],
    "answer": 0,
@@ -4700,7 +4700,7 @@
    "options": [
     "Rẽ ngay trước đầu tàu điện đang tới",
     "Chạy song song với đường ray",
-    "Dừng chờ ở đèn đỏ gần đường ray"
+    "Dừng lại chờ ở đèn đỏ gần đường ray"
    ],
    "answer": 0,
    "explain": "Không bao giờ rẽ trước đầu tàu điện đang đi tới.",
@@ -4726,7 +4726,7 @@
    "options": [
     "Phạm luật, có thể bị phạt",
     "Được nếu mở cửa sổ",
-    "Được nếu xe đang dừng"
+    "Được, nếu xe đang dừng hẳn"
    ],
    "answer": 0,
    "explain": "Không hút thuốc khi có người dưới 18 tuổi trong xe; có thể bị phạt.",
@@ -4752,7 +4752,7 @@
    "options": [
     "Chỉ được khi thú được buộc giữ hoặc nhốt chắc chắn",
     "Luôn được phép, miễn là thùng xe có thành",
-    "Chỉ được khi chạy chậm trên đường nội thành"
+    "Chỉ được khi chạy chậm trên các con đường trong nội thành"
    ],
    "answer": 0,
    "explain": "Không chở thú ở thùng sau trừ khi được buộc giữ hoặc nhốt an toàn.",
@@ -4880,7 +4880,7 @@
    "options": [
     "Giảm tốc hoặc dừng, đi tiếp khi an toàn",
     "Bấm còi để chúng tránh đường",
-    "Tăng tốc vượt qua thật nhanh"
+    "Tăng tốc để vượt qua chỗ chúng thật nhanh"
    ],
    "answer": 0,
    "explain": "Không được cố tình làm ngựa hoặc gia súc hoảng sợ; làm theo chỉ dẫn của người chăn thả.",
@@ -5021,7 +5021,7 @@
    "q": "Cách đeo dây an toàn đúng là:",
    "options": [
     "Dây vai qua vai và ngực, không để dưới cánh tay hay sau lưng",
-    "Dây vai để sau lưng hoặc dưới cánh tay cho thoải mái",
+    "Dây vai để ra sau lưng hoặc dưới cánh tay cho thoải mái hơn khi lái",
     "Chỉ cần dây bụng, dây vai có thể bỏ qua"
    ],
    "answer": 0,
@@ -5047,7 +5047,7 @@
    "q": "Trẻ em dưới 8 tuổi hoặc thấp hơn 4 feet 9 inch phải:",
    "options": [
     "Ngồi ghế an toàn trẻ em được liên bang chấp thuận, ở ghế sau",
-    "Chỉ cần thắt dây an toàn của người lớn ở ghế sau",
+    "Chỉ cần thắt dây an toàn của người lớn khi ngồi ở hàng ghế sau",
     "Được ngồi ghế trước nếu xe có túi khí phía trước"
    ],
    "answer": 0,
@@ -5073,7 +5073,7 @@
    "q": "Trẻ dưới 2 tuổi (dưới 40 pound và dưới 3'4\") phải ngồi:",
    "options": [
     "Ghế an toàn quay mặt về phía sau, không đặt trước túi khí",
-    "Ghế an toàn quay mặt về phía trước, ở ghế trước",
+    "Ghế an toàn quay mặt về phía trước, đặt ở ghế trước cạnh tài xế",
     "Trên đùi người lớn có thắt dây an toàn"
    ],
    "answer": 0,
@@ -5308,7 +5308,7 @@
    "options": [
     "Phạt tù, phạt tiền hoặc cả hai",
     "Chỉ bị cảnh cáo",
-    "Chỉ bị trừ một điểm"
+    "Chỉ bị trừ một điểm trên bằng lái"
    ],
    "answer": 0,
    "explain": "Đây là tội có thể bị phạt tù.",
@@ -6246,7 +6246,7 @@
    "q": "Bạn đụng vào một xe đang đậu và không tìm được chủ xe. Bạn phải:",
    "options": [
     "Để lại giấy ghi tên, địa chỉ và báo cảnh sát",
-    "Lái đi nếu vết trầy nhỏ và không ai thấy",
+    "Lái đi nếu vết trầy nhỏ và không có ai nhìn thấy",
     "Chụp ảnh lại hiện trường rồi lái đi"
    ],
    "answer": 0,
