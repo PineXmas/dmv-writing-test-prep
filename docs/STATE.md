@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-22 (live v1.23.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-23 (live v1.24.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
 - **Live:** v1.22.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).

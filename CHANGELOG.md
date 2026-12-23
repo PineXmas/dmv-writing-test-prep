@@ -2,6 +2,19 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.24.0 — 2026-12-23
+Fixes from the AI user review (docs/AI-REVIEW.md, Pine's picks):
+- Answer choices: the right answer is the longest choice in 21% of non-number questions, down from 73% (76 questions reworded; DMV sample questions untouched). The bank check reports the share.
+- Thi thử: under-18-only questions stay out of the 18+ test, and the 18+-only question out of the under-18 one (`age` tag).
+- Test page: the ~ of "ngẫu" no longer gets cut off by the top bar when scrolling.
+- Câu hỏi: topics start folded; a search or filter opens the ones with matches.
+- Arrows show that Tài liệu tham khảo and the wrong rows on the result page open.
+- Thống kê: Tổng quan 2x2 on a phone, "% trả lời đúng" like Tiến độ.
+- Dark mode: lighter green for text, links and icons (4.5:1 contrast or better).
+- Wording: "Đèn pha chiếu xa", "Bật đèn pha (đèn cốt)", "chế độ giữ tốc độ (cruise control)", digits in Số cần nhớ ("3 giây"), clearer snow and fine lines.
+- Pictures #40 and #44 fixed; Cài đặt no longer lists a source with 0 questions.
+- New tests for the age rule, contrast and the test-name accents.
+
 ## 1.23.0 — 2026-12-22
 - Colour is never the only sign: each lit lamp in the signal strip carries a drawn white ✓ (right) or ✕ (wrong) set into it; the lamps are a little bigger (12px) and 20 still fit one row. Question levels have shapes: ring chưa làm, circle ít sai, triangle sai đôi khi, square hay sai. The lane bar over 40 is unchanged (Pine's picks).
 - Cài đặt: the DMV's full credit line for the handbook, as its CC BY-NC 4.0 license asks.
