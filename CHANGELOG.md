@@ -2,8 +2,8 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
-## Unreleased (next: 1.25.0)
-- One active tab (Pine, Dec 23): with the site open in a second tab, the older tab pauses with a short note and "Dùng ở tab này", and never saves; replaces "the last change wins".
+## Unreleased (next: 1.24.2)
+- Stats: with the site open in two tabs, an answer in one no longer wipes the other's (waits for Pine: it differs from the Dec 21 "last change wins" rule).
 - README: "Built by PineXmas with Claude (AI)."
 - MIT license for the code; the handbook and its quotes keep the DMV's CC BY-NC 4.0, the fonts the SIL Open Font License.
 

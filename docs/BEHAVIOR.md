@@ -9,10 +9,8 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - `vndmv.setup.v1`: the settings of the test started from Luyện thi. Removed when its result page is left (not by its own buttons).
 - `vndmv.result.v1`: the result on screen, so a reload or new visit shows it again. Removed when the result page is left.
 - `vndmv.custom.v1`: the Tự tạo đề choices.
-- `vndmv.age.v1` (Thi thử age group), theme. Damaged data is ignored, never breaks the page.
+- `vndmv.age.v1` (Thi thử age group), theme. Damaged data is ignored, never breaks the page. With the page open in two tabs, each answer is added to the latest saved stats, so neither tab wipes the other's.
 - **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried.
-
-- **One active tab (Pine, Dec 23, replaces "last change wins"):** the newest tab works; an older one shows "Trang đang mở ở tab khác" with "Dùng ở tab này" and never saves. That button reloads it with the latest saved data (an unfinished test included) and pauses the other. Esc and Back don't close the note; a reload makes that tab the active one.
 
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.
@@ -71,7 +69,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **The result page stays** on a reload and on a new visit, until it is left.
 - **Leaving the result page ends the test:** any tab or "‹ Luyện thi" clears its settings. Its own buttons (Làm lại câu sai, Làm đề khác) keep them, however many times.
 - **Tự tạo đề remembers its choices**, also after a reload. A started test keeps its settings until it ends (its result page is left, or a new test is confirmed over it).
-- **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them).
+- **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them); with the site open in two browser tabs, the last change wins.
 
 ## Open points for Pine
 - None. Batch 1 answered Dec 21: Q1 one weak rule (red/orange), Q2 80% kept, Q3 kept, Q4 stats by answer visibility, Q5 kept, Q6 Dừng always asks.

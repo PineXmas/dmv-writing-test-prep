@@ -133,30 +133,12 @@ test('under 18: the whole test runs to a result with its own pass mark', async (
   await expect(page.locator('#r-head')).toContainText(`Cần đúng ${M.passCorrect}/${M.questions} câu`);
 });
 
-test('one active tab (Pine, Dec 23): the newest tab works, the older one pauses and never saves, and takes over with one tap', async ({ page, context }) => {
-  await page.goto(PAGE);
-  await page.locator('#go-rand').click();
-  await answer(page); await next(page); await answer(page, false); await next(page);
-  await expect(page.locator('#qpos')).toHaveText('Câu 3/20');
-  const b = await context.newPage();
-  b.on('pageerror', e => errors.push(e.message));
-  await b.goto(PAGE);
-  await expect(page.locator('#tab-ask')).toBeVisible();
-  await expect(b.locator('#tab-ask')).toBeHidden();
-  await page.keyboard.press('Escape'); await page.goBack().catch(() => {});
-  await expect(page.locator('#tab-ask')).toBeVisible(); // Esc and Back don't close the note
-  const saved = () => b.evaluate(() => [localStorage.getItem('vndmv.stats.v2'), localStorage.getItem('vndmv.quiz.v2')]);
-  const before = await saved();
-  await page.evaluate(() => document.querySelector('#qopts .opt').click()); // even a tap that slips through
-  expect(await saved()).toEqual(before);
-  await b.locator('#go-resume').click(); // the unfinished test carries over
-  await expect(b.locator('#qpos')).toHaveText('Câu 3/20');
-  await page.locator('#tab-here').click();
-  await expect(page.locator('#tab-ask')).toBeHidden();
-  await expect(b.locator('#tab-ask')).toBeVisible();
-  await page.close(); // closing the active tab, then reloading the paused one, never leaves the note stuck
-  await b.reload();
-  await expect(b.locator('#tab-ask')).toBeHidden();
-  await b.evaluate(() => { localStorage.setItem('vndmv.tab.v1', 'newer-tab'); document.dispatchEvent(new Event('visibilitychange')); });
-  await expect(b.locator('#tab-ask')).toBeVisible(); // a tab that missed the news (phone kept it asleep) pauses when shown
+// Code review (Dec 23): with the page open in two tabs, an answer in one tab must not wipe the other tab's answers.
+test('two open tabs both keep their answers in the stats', async ({ page, context }) => {
+  const byNo = [...Q].sort((a, b) => a.no - b.no);
+  await page.goto(PAGE); const other = await context.newPage(); await other.goto(PAGE);
+  for (const p of [page, other]) { await tab(p, 'bank').click(); await p.locator('#b-openall').click(); }
+  for (const [p, k] of [[page, 0], [other, 1]]) { const d = p.locator('#b-list details.ritem').nth(k); await d.locator('summary').click(); await d.locator('.opt').first().click(); }
+  const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.stats.v2')));
+  expect(Object.keys(s)).toEqual(expect.arrayContaining([byNo[0].id, byNo[1].id]));
 });
