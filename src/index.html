@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6a3e%22/%3E%3Cpath d=%22M9 17l5 5 9-11%22 stroke=%22white%22 stroke-width=%224%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <title>Luyện thi viết DMV California bằng tiếng Việt, đề thi thử miễn phí</title>
 <style>
-:root{color-scheme:light dark;--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);--mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);--sign:light-dark(#00653a,#0f7a49);--warn:#f6c300;--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
+:root{color-scheme:light dark;--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);--mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);--sign:light-dark(#00653a,#0f7a49);--signtx:light-dark(#00653a,#3fb57a);--warn:#f6c300;--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:84px;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.005em}
@@ -36,7 +36,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border
 nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 nav.tabs button{background:none;border:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.76rem;color:var(--mute);cursor:pointer;position:relative}
 nav.tabs button svg{width:22px;height:22px}
-nav.tabs button[aria-current=page]{color:var(--sign);font-weight:700}
+nav.tabs button[aria-current=page]{color:var(--signtx);font-weight:700}
 @media(min-width:760px){body{padding-bottom:20px}nav.tabs{position:static;background:none;border:0}nav.tabs .wrap{display:flex;gap:4px}nav.tabs button{flex-direction:row;min-height:44px;font-size:.95rem;padding:0 12px;border-radius:10px;gap:6px}nav.tabs button[aria-current=page]{background:var(--surface)}}
 main{padding-top:8px}
 .ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -103,7 +103,7 @@ select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;bo
 .verdict .v{font:700 1rem var(--cond);display:flex;align-items:center;gap:6px;margin-bottom:2px}
 .verdict .v.ok{color:var(--ok)}.verdict .v.no{color:var(--bad)}
 details.more{margin-top:8px}
-details.more summary{cursor:pointer;color:var(--sign);font-size:.88rem;font-weight:600;min-height:36px;display:flex;align-items:center}
+details.more summary{cursor:pointer;color:var(--signtx);font-size:.88rem;font-weight:600;min-height:36px;display:flex;align-items:center}
 details.more summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 4px 9px;transition:transform .15s}
 details.more[open] summary::after{transform:rotate(225deg);margin:4px 0 0 9px}
 #r-list .ritem>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:6px 4px 0 0;transition:transform .15s}
@@ -111,7 +111,7 @@ details.more[open] summary::after{transform:rotate(225deg);margin:4px 0 0 9px}
 @media(prefers-reduced-motion:reduce){details.more summary::after,#r-list .ritem>summary::after{transition:none}}
 .refbox{font-size:.88rem;border-left:3px solid var(--sign);padding:4px 0 4px 10px;margin-top:4px}
 .refbox p{margin:0 0 4px}
-a{color:var(--sign)}
+a{color:var(--signtx)}
 @media(min-width:760px){.nextbar{bottom:0}}
 /* result */
 .pass{color:var(--ok)}.fail{color:var(--bad)}
@@ -156,7 +156,7 @@ a{color:var(--sign)}
 .tsep .mute{font-size:.82rem;font-weight:400;font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .fchips{display:flex;gap:6px;flex-wrap:wrap}
 .fchips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.88rem}
-.fchips button[aria-pressed=true]{border-color:var(--sign);color:var(--sign);font-weight:700}
+.fchips button[aria-pressed=true]{border-color:var(--sign);color:var(--signtx);font-weight:700}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;border:1.5px solid var(--mute)}
 .dot.g{background:var(--ok);border-color:var(--ok)}.dot.y{background:var(--warn);border-color:var(--warn)}.dot.r{background:var(--bad);border-color:var(--bad)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
@@ -206,7 +206,7 @@ td.n{text-align:right;white-space:nowrap}
 .choice + .choice{border-top:1px solid var(--line)}
 .choice::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
 .choice b{font:700 1.08rem/1.2 var(--cond)}
-.choice b .ico{color:var(--sign)}
+.choice b .ico{color:var(--signtx)}
 #home-sum h2, #home-sum h3{font:700 1rem var(--cond);margin:0 0 2px}
 /* Test: the question is the sign; tags sit above it, not on it. */
 .sign > div{border:0!important}
@@ -219,8 +219,8 @@ td.n{text-align:right;white-space:nowrap}
 #v-bank > .panel{padding:14px}
 .seg button{min-height:40px;font-size:.92rem}
 #b-count{font-size:.85rem}
-.tsep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:2px solid var(--sign);font-size:1.02rem;color:var(--sign);font:700 1.02rem/1.3 var(--cond);margin:22px 2px 8px}
-.tgt .chev{width:18px;height:18px;flex:none;color:var(--sign)}
+.tsep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:2px solid var(--sign);font-size:1.02rem;color:var(--signtx);font:700 1.02rem/1.3 var(--cond);margin:22px 2px 8px}
+.tgt .chev{width:18px;height:18px;flex:none;color:var(--signtx)}
 .tgt span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
 .ritem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0;margin:0 10px 8px}
 /* Bottom tabs: a green bar marks where you are. */
@@ -230,7 +230,7 @@ nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;le
 .ogrp + .ogrp{border-top:1px solid var(--line);padding-top:14px}
 .qchips .chip{font-size:.74rem}
 /* Tùy chỉnh đề header: arrow, name and "Về mặc định" on one line, what changed on the line under it */
-.oreset{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--sign);font:600 .84rem/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.oreset{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--signtx);font:600 .84rem/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .oreset .ico{width:16px;height:16px}
 .oreset:hover{background:var(--soft)}
 /* Thi thử check before starting */
@@ -239,7 +239,7 @@ nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;le
 /* redesign mockup (Dec 19): grouped title, two icons top right, test page */
 header .brand{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
 header .brand .edition{font-size:.78rem;line-height:1.2}
-header .hico[aria-current=page]{color:var(--sign)}
+header .hico[aria-current=page]{color:var(--signtx)}
 .tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
 body.testing header .brand{display:none}
 body.testing .tname{display:block}
@@ -308,7 +308,7 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 .sign .qtext{padding-right:0;padding-bottom:22px}
 .sumhead{display:flex;align-items:center;justify-content:space-between}
 #home-sum h2{margin-bottom:12px;margin:0;font-size:.95rem}
-#home-sum #go-stats{margin-top:8px;padding-left:0;margin:0;padding:0 4px;min-height:36px;font-size:.88rem;color:var(--sign)}
+#home-sum #go-stats{margin-top:8px;padding-left:0;margin:0;padding:0 4px;min-height:36px;font-size:.88rem;color:var(--signtx)}
 #home-sum p{margin:4px 0 0}
 #home-sum .stats3{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 #s-sum .stats3{grid-template-columns:repeat(2,1fr)}@media(min-width:760px){#s-sum .stats3{grid-template-columns:repeat(4,1fr)}}
@@ -316,7 +316,7 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 #home-sum .stats3 div span{font-size:.74rem}
 #home-sum .meter{height:4px;margin-top:8px}
 button.resume{background:var(--soft)}
-button.resume .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--sign);background:var(--surface)}
+button.resume .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--signtx);background:var(--surface)}
 @keyframes nudge{0%{box-shadow:0 0 0 0 rgb(0 105 62 / .35)}100%{box-shadow:0 0 0 12px rgb(0 105 62 / 0)}}
 button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgb(0 105 62 / .10)}50%{box-shadow:0 0 0 8px rgb(0 105 62 / .22)}}
@@ -372,7 +372,7 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 .ocount, .ocount.small{color:var(--ink);font-weight:500}
 /* result lines: green with an arrow (Pine picked style A) */
 .ocount:empty{display:none}
-#custom-ask .ocount{position:relative;padding-left:20px;color:var(--sign)}
+#custom-ask .ocount{position:relative;padding-left:20px;color:var(--signtx)}
 #custom-ask .ocount::before{content:"→";position:absolute;left:0;top:0;font-weight:700}
 #o-topics button:first-child{grid-column:auto;font-weight:700}
 #o-nseg button:disabled{opacity:.35;cursor:not-allowed}
@@ -397,7 +397,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 .tsep .tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}
 .tsep:has(.tgt){padding-bottom:0;margin-bottom:6px}
 /* Test and result pages: a small "‹ Luyện thi" on its own line above the title. */
-.hback{display:none;flex-basis:100%;min-height:36px;font-size:.92rem;color:var(--sign);text-decoration:none;font-weight:600}
+.hback{display:none;flex-basis:100%;min-height:36px;font-size:.92rem;color:var(--signtx);text-decoration:none;font-weight:600}
 body.testing .hback,body.onresult .hback{display:inline-flex}body.onresult header .brand{display:none}body.onresult .hback{flex-basis:auto}
 /* Toast: noticeable, closes itself after 5 seconds, never blocks the page. */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:min(92vw,480px);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f2321;color:#fff;font-size:.92rem;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}.toast[hidden]{display:none}.toast button{pointer-events:auto;background:none;border:0;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.toast button .ico{width:18px;height:18px}
@@ -408,7 +408,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .qtop{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name stop" "pos stop";column-gap:12px;row-gap:4px;align-items:center}
 .qtl .tname{display:block;font:800 1.45rem/1.15 var(--cond);flex:0 1 auto}
 #qpos{font:700 1.05rem var(--cond);grid-area:pos}#q-quit{grid-area:stop;align-self:center}
-.qset{background:none;border:0;color:var(--mute);min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px;padding:0}.qset .ico{width:20px;height:20px}.qset[aria-expanded=true]{color:var(--sign)}.qset.hide{display:none}
+.qset{background:none;border:0;color:var(--mute);min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px;padding:0}.qset .ico{width:20px;height:20px}.qset[aria-expanded=true]{color:var(--signtx)}.qset.hide{display:none}
 /* Câu hỏi filters (Pine, Dec 21): each group is a title over its control; topics show what is chosen and open to at most 3 rows that scroll. */
 #b-filters .fgrp{display:grid;gap:6px}#b-filters .olab{margin:0;font-weight:700;font-size:.92rem;color:var(--ink)}
 .fsel{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;padding:0 12px}
@@ -423,8 +423,8 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 /* Chủ đề: the chosen topics as chips, at most 3 rows then scroll; "Chọn" opens the full list. */
 #b-tdet summary.tpick{display:flex;align-items:flex-start;gap:8px;list-style:none;cursor:pointer;padding:8px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}#b-tdet summary.tpick::-webkit-details-marker{display:none}
 .tsel{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;max-height:calc(3 * 34px + 2 * 6px);overflow-y:auto;scrollbar-width:thin}#b-tn{font-weight:400;margin-left:4px}
-.tch{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--sign) 12%,var(--surface));color:var(--sign);font-size:.88rem;font-weight:600}
-.tedit{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;color:var(--sign);font-size:.88rem;font-weight:700}.tedit .ico{width:15px;height:15px}
+.tch{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--sign) 12%,var(--surface));color:var(--signtx);font-size:.88rem;font-weight:600}
+.tedit{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;color:var(--signtx);font-size:.88rem;font-weight:700}.tedit .ico{width:15px;height:15px}
 #b-tdet[open] summary.tpick{border-style:solid;border-color:var(--sign)}
 #b-count.hide{display:none}
 /* The count bar: one row with the count and the fold icons; while filtering it turns green and the reset button sits on its own line inside it. */
@@ -452,7 +452,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 @media(min-width:760px){#v-home:not(.hide){display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto auto auto 1fr;column-gap:16px;align-items:start}
 #v-home>*{grid-column:1}#v-home>#home-sum{grid-column:2;grid-row:1 / span 4;margin-top:0}#v-home>.footset{grid-column:1 / -1}}
 /* 2 Câu hỏi count bar: "Hiện toàn bộ câu hỏi" on its own top row while filtering; count + fold icons below */
-.cbar{flex-wrap:wrap}.cbar #b-reset{order:-1;width:100%;margin:0 0 8px;font-weight:700;border-color:var(--sign);color:var(--sign)}
+.cbar{flex-wrap:wrap}.cbar #b-reset{order:-1;width:100%;margin:0 0 8px;font-weight:700;border-color:var(--sign);color:var(--signtx)}
 .cbar .fmark{display:inline-flex;align-items:center;gap:6px}.cbar .fmark .ico{width:18px;height:18px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* 3 Đề tự chọn (i): topics as pills */
@@ -711,8 +711,8 @@ const ART = (() => {
     'sc-4way-stop': W('0 0 200 200', cross(stopMini(140, 145) + stopMini(55, 140) + stopMini(60, 55) + stopMini(145, 60) + car(115, 160, -90, YOU, 1) + car(160, 85, 180, OTHER) + car(85, 40, 90, OTHER)), 'Ngã tư có biển STOP ở cả bốn góc'),
     'sc-t': W('0 0 200 200', `<rect width="200" height="200" fill="${GRASS}"/><rect x="0" y="40" width="200" height="60" fill="${ROAD}"/><rect x="70" y="100" width="60" height="100" fill="${ROAD}"/><path d="M0 70H200M100 106V200" stroke="#f2c230" stroke-width="2" stroke-dasharray="8 6"/>` + car(115, 160, -90, YOU, 1) + car(40, 85, 0, OTHER), 'Giao lộ chữ T'),
     'sc-roundabout': W('0 0 200 200', `<rect width="200" height="200" fill="${GRASS}"/><circle cx="100" cy="100" r="62" fill="${ROAD}"/><rect x="78" y="150" width="44" height="50" fill="${ROAD}"/><rect x="78" y="0" width="44" height="50" fill="${ROAD}"/><rect x="0" y="78" width="50" height="44" fill="${ROAD}"/><rect x="150" y="78" width="50" height="44" fill="${ROAD}"/><circle cx="100" cy="100" r="30" fill="${GRASS}" stroke="#fff" stroke-width="2"/><path d="M100 60a40 40 0 1 0 0.1 0" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>` + car(112, 166, -90, YOU, 1) + car(148, 112, -60, OTHER), 'Bùng binh'),
-    'sc-left-turn': W('0 0 200 200', cross(car(110, 160, -90, YOU, 1) + '<circle cx="103" cy="144" r="3" fill="#ffb300" class="blink"/>' + '<path d="M110 128 C110 100 95 92 70 92" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/>' + car(88, 40, 90, OTHER)), 'Bạn chờ rẽ trái, có xe ngược chiều'),
-    'sc-gridlock': W('0 0 200 200', cross(car(115, 165, -90, YOU, 1) + car(115, 50, -90, OTHER) + car(115, 18, -90, OTHER) + car(115, 82, -90, OTHER) + `<rect x="150" y="140" width="16" height="40" rx="3" fill="#1f2321"/><circle cx="158" cy="148" r="4" fill="#3b3f3c"/><circle cx="158" cy="160" r="4" fill="#3b3f3c"/><circle cx="158" cy="172" r="4" fill="#2e9d4d"/>`), 'Đèn xanh nhưng phía bên kia ngã tư đang kẹt xe'),
+    'sc-left-turn': W('0 0 200 200', cross(car(115, 160, -90, YOU, 1) + '<circle cx="108" cy="144" r="3" fill="#ffb300" class="blink"/>' + '<path d="M115 128 C115 100 95 92 70 92" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/>' + car(88, 40, 90, OTHER)), 'Bạn chờ rẽ trái, có xe ngược chiều'),
+    'sc-gridlock': W('0 0 200 200', cross(car(115, 165, -90, YOU, 1) + car(115, 52, -90, OTHER) + car(115, 19, -90, OTHER) /* the queue waits past the crossing, none inside it (review item 9) */ + `<rect x="150" y="140" width="16" height="40" rx="3" fill="#1f2321"/><circle cx="158" cy="148" r="4" fill="#3b3f3c"/><circle cx="158" cy="160" r="4" fill="#3b3f3c"/><circle cx="158" cy="172" r="4" fill="#2e9d4d"/>`), 'Đèn xanh nhưng phía bên kia ngã tư đang kẹt xe'),
     'sc-school-bus': W('0 0 220 120', `<rect width="220" height="120" fill="${ROAD}"/><path d="M0 8H220M0 112H220" stroke="#fff" stroke-width="3"/>${yl(56) + yl(64)}${bus(110, 32, 180)}<circle cx="70" cy="16" r="5" fill="#ff8a65"/>${car(190, 32, 180, OTHER) + car(40, 88, 0, YOU, 1)}`, 'Xe buýt trường học dừng, nhấp nháy đèn đỏ, xe bạn đi ngược chiều'),
     'sc-school-bus-divided': W('0 0 220 128', `<rect width="220" height="128" fill="${ROAD}"/>` +
       // Divided highway, 2 lanes each way, as the handbook's rule describes; planted median (Pine's pick, Dec 16); markings per MUTCD (yellow edge line beside the median, white outer edge lines, white dashed lane lines).

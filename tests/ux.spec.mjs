@@ -211,3 +211,19 @@ test('V: question levels differ by shape: ring, circle, triangle, square', async
   expect(by['dot y'][2]).toContain('polygon');               // triangle: sai đôi khi
   expect(by['dot r'][1]).toBe('2px'); expect(by['dot r'][2]).toBe('none'); // square: hay sai
 });
+
+// Review item 24 (Dec 23): green text and icons stay easy to read in dark mode too.
+test('green text and icons have at least 4.5:1 contrast, light and dark', async ({ page }) => {
+  const ratioOf = loc => loc.evaluate(e => {
+    const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, b] = rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    let bgEl = e, bg; while (bgEl && (bg = getComputedStyle(bgEl).backgroundColor).match(/rgba\(.*,\s*0\)$|transparent/)) bgEl = bgEl.parentElement;
+    const a = lum(getComputedStyle(e).color), z = lum(bg || 'rgb(255,255,255)'); return (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05);
+  });
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme }); await page.goto(PAGE);
+    expect(await ratioOf(page.locator('#go-numsP .ico')), `${scheme} tile icon`).toBeGreaterThanOrEqual(4.5);
+    await page.locator('#go-info2').click();
+    const link = page.locator('#v-about a').first(); await expect(link).toBeVisible();
+    expect(await ratioOf(link), `${scheme} link`).toBeGreaterThanOrEqual(4.5);
+  }
+});
