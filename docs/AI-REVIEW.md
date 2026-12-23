@@ -53,3 +53,17 @@ One line each: chunk, problem, suggested fix. Script-checkable ones become autom
 14. (3) An opened question repeats its topic label under that topic's header. Fix: hide it when grouped.
 15. (4) sc-left-turn (#40): your car sits on the yellow centre line. Fix: move it into its lane.
 16. (4) sc-oneway (#95): no "Bạn" car, so the start point is unclear. Fix: add it in the left-most lane.
+17. (5) Luyện thi keeps a large empty gap above Tiến độ on a phone, with or without history (it sits at the
+    bottom). Fix: put Tiến độ right under the four tiles. Replaces item 8's "first visit only".
+18. (5) Thống kê shows 0% for topics with no wrong answers and for topics never tried alike. Fix: "Chưa làm".
+19. (5) Tổng quan lays out 4 numbers in 3 columns, leaving "câu đang yếu" alone on a second row. Fix: 2x2.
+20. (5) Tiến độ says "89% trả lời đúng" while Thống kê says "11% lượt sai". Fix: use one measure in both.
+21. (5) Số cần nhớ writes "Ba giây", "Bốn giây" in words beside "10 giây", "5 giây". Fix: digits throughout
+    (the wrong-answer pools use the same values, so change both together).
+22. (5) Số cần nhớ: "Tuyết đóng cứng: một nửa" and "$1.000, 6 tháng tù" read unclear. Fix: "giảm một nửa tốc
+    độ", "phạt đến $1.000, tù đến 6 tháng" (check the handbook wording first).
+23. (6) Cài đặt lists a Quizlet source with "0 câu". Fix: drop sources that gave no question.
+24. (6) Dark mode: the tile icons on Luyện thi and the "Thống kê ›" and PDF links look dim. The contrast test
+    passes, so this is a judgment call. Fix: lighter green in dark mode.
+25. (6) Desktop: "Làm 20 câu số cần nhớ" wraps to 2 lines, so the four tiles' icons don't line up. Fix: align
+    tile contents to the top.
