@@ -359,7 +359,7 @@ button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 .linkbtn .ico{width:15px;height:15px}
 /* test page top stays put (Pine, Dec 20) */
 body.testing header{padding:16px 0 4px;position:sticky;top:0;z-index:6;background:var(--bg)}
-.qhead{position:sticky;top:var(--hh,64px);z-index:5;background:var(--bg);margin:0 -14px;padding:14px 14px 2px;transition:box-shadow .2s} /* room above the test name inside the sticky box, so the header never covers stacked accents like ẫ (review item 2) */
+.qhead{position:sticky;top:var(--hh,64px);z-index:5;background:var(--bg);margin:8px -14px 0;padding:6px 14px 2px;transition:box-shadow .2s} /* 6px of room above the test name inside the sticky box (8px more outside it, same 14px as before at rest), so the header never covers stacked accents like ẫ (review item 2) */
 body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-bottom:1px solid var(--line)}
 [data-theme=dark] body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .6)}
 @media(prefers-reduced-motion:reduce){.qhead{transition:none}}
