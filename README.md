@@ -33,7 +33,7 @@ Current state and open tasks: [docs/STATE.md](docs/STATE.md). How to change, tes
 | `src/static/` | Extra GitHub Pages files: offline worker, manifest, icon, robots.txt, sitemap.xml. |
 | `src/fonts/` | The two web fonts, stored in the site so offline use keeps them (SIL Open Font License). |
 | `data/question-bank.json` | The 206 questions, checked against the 2025 Vietnamese handbook. |
-| `data/handbook/` | The 2025 Vietnamese handbook PDF and its text by printed page (DMV, CC BY-NC 4.0); the text is used to check every reference. |
+| `data/handbook/` | The 2025 Vietnamese handbook PDF and its text by printed page; the text is used to check every reference. California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0. |
 | `scripts/` | `build.mjs` (writes `dist/`), `validate-bank.mjs` and its proof test, `check.sh`. |
 | `tests/` | Playwright tests: screens, rulebook, whole sessions, real-life cases, random-tap stress. |
 | `review/` | Screenshot runs (README pictures and the debug tour). |
