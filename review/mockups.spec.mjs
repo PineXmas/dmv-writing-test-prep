@@ -1,59 +1,52 @@
-// Mockups for Pine's review of the 10 UX items (Dec 22, branch claude/mockups-dec22b only; never merge).
+// Colour-blind mockups (Dec 22, branch claude/mockups-dec22b only; never merge). CSS only on the live 1.22.0 page.
 import { test } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 const PAGE = pathToFileURL(resolve('dist/index.html')).href;
 const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
-const N = BANK.questions.length;
-const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, animations: 'disabled' });
-const tab = (page, v) => page.locator(`nav.tabs button[data-v="${v}"]`);
-test.use({ actionTimeout: 8000 });
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => { let s = 20261222; Math.random = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; });
-  await page.addInitScript(ids => { const S = {}; ids.slice(0, 20).forEach((id, i) => S[id] = { s: 2, w: i % 6 === 0 ? 1 : 0, l: i % 6 === 0 ? 0 : 1, k: 1, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, BANK.questions.map(q => q.id));
-});
-const fresh = async page => { await page.goto(PAGE); await page.emulateMedia({ colorScheme: 'light' }); };
-
-
-const byText = new Map(BANK.questions.map(q => [q.q, q]));
 const byId = new Map(BANK.questions.map(q => [q.id, q]));
-const pickIt = async (page, ok) => { const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.quiz.v2'))); const q = byId.get(s.ids[s.i]); await page.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
-// Road-theme marks for tests of 40 or fewer (Pine, Dec 22). CSS only: the same #qdots items, each drawn another way.
+test.use({ actionTimeout: 8000 });
+const pickIt = async (page, ok) => { const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.quiz.v2'))); const q = byId.get(s.ids[s.i]); const opts = await page.locator('#qopts .opt').evaluateAll(b => b.map(x => [x.dataset.oi, x.querySelector('.t').textContent])); const r = opts.find(([, t]) => t === q.options[q.answer]); const w = opts.find(([, t]) => t !== q.options[q.answer]); await page.locator(`#qopts .opt[data-oi="${(ok ? r : w)[0]}"]`).click(); };
+// Stats with every level: 30 questions, a mix of right and wrong
+const seed = ids => { const S = {}; ids.slice(0, 60).forEach((id, i) => S[id] = i % 4 === 0 ? { s: 2, w: 2, l: 0, k: 0, t: 1 } : i % 4 === 1 ? { s: 3, w: 1, l: 1, k: 0, t: 1 } : { s: 2, w: 0, l: 1, k: 2, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); };
+test.beforeEach(async ({ page }) => {
+  test.skip(test.info().project.name !== 'phone');
+  await page.addInitScript(() => { let s = 20261222; Math.random = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; });
+});
 const CSS = {
-  // D: one dark signal housing holding a lamp per question; lit green = right, lit red = wrong, warm white = answered (hidden)
-  D: `#qdots{display:flex;width:max-content;max-width:100%;margin:0 auto 14px;gap:5px;padding:5px 9px;border-radius:14px;background:var(--road);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .06)}
-    #qdots i{width:10px;height:10px;border-radius:50%;background:#3a423e;box-shadow:inset 0 1px 2px rgb(0 0 0 / .6);outline:0}
-    #qdots i.ok{background:radial-gradient(circle at 40% 35%,#b8ffd2,#2fd36d 60%);box-shadow:0 0 6px #2fd36d}
-    #qdots i.no{background:radial-gradient(circle at 40% 35%,#ffc4c4,#ff3b3b 60%);box-shadow:0 0 6px #ff3b3b}
-    #qdots i.done{background:radial-gradient(circle at 40% 35%,#fff,#d7dcd9 65%);box-shadow:0 0 4px rgb(255 255 255 / .5)}
-    #qdots i.cur{background:radial-gradient(circle at 40% 35%,#fff3b0,#f6c300 60%);box-shadow:0 0 7px #f6c300;transform:scale(1.25)}`,
-  // E: little sign plates with a white inner edge; green ✓ = right, red ✕ = wrong, grey = answered (hidden), yellow diamond = current
-  E: `#qdots{gap:4px;margin-bottom:14px;align-items:center}#qdots i{width:14px;height:14px;border-radius:3px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);outline:0;position:relative;display:grid;place-items:center}
-    #qdots i.ok,#qdots i.no,#qdots i.done{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px var(--c)}#qdots i.ok{--c:var(--sign);background:var(--sign)}#qdots i.no{--c:var(--bad);background:var(--bad)}#qdots i.done{--c:var(--mute);background:var(--mute)}
-    #qdots i.ok::after{content:"✓";color:#fff;font:800 9px/1 system-ui}#qdots i.no::after{content:"✕";color:#fff;font:800 8px/1 system-ui}
-    #qdots i.cur{background:var(--warn);box-shadow:inset 0 0 0 1.5px #1a1a1a;transform:rotate(45deg) scale(.86);border-radius:2px}`,
-  // F: small rounded signals with two glowing lamps; the current one sits on a yellow backplate
-  F: `#qdots{gap:4px;margin-bottom:14px}#qdots i{width:12px;height:22px;border-radius:6px;background:var(--road);position:relative;outline:0}
-    #qdots i::before,#qdots i::after{content:"";position:absolute;left:3px;width:6px;height:6px;border-radius:50%;background:#434b47}#qdots i::before{top:3.5px}#qdots i::after{bottom:3.5px}
-    #qdots i.no::before{background:radial-gradient(circle at 40% 35%,#ffc4c4,#ff3b3b 65%);box-shadow:0 0 5px 1px #ff3b3b}#qdots i.ok::after{background:radial-gradient(circle at 40% 35%,#b8ffd2,#2fd36d 65%);box-shadow:0 0 5px 1px #2fd36d}
-    #qdots i.done::before,#qdots i.done::after{background:#e3e7e5}
-    #qdots i.cur{box-shadow:0 0 0 2.5px var(--warn)}`,
+  // S1: a small mark inside each lit lamp: ✓ on green, ✕ on red (lamps a little bigger)
+  S1: `#qdots:not(.bar) i{width:13px;height:13px;display:grid;place-items:center}#qdots:not(.bar) i::after{font:900 9px/1 system-ui;color:#0b2a17}
+    #qdots:not(.bar) i.ok::after{content:"✓"}#qdots:not(.bar) i.no::after{content:"✕";color:#3a0b0b}`,
+  // S2: like a real signal, red sits high and green sits low: a wrong lamp moves up, a right lamp moves down
+  S2: `#qdots:not(.bar){padding:8px 9px;align-items:center}#qdots:not(.bar) i.ok{transform:translateY(4px)}#qdots:not(.bar) i.no{transform:translateY(-4px)}`,
+  // L: the lane bar over 40 the same way: wrong fills the top half, right the bottom half
+  L: `.dots.bar{height:12px}.dots.bar i.ok{background:linear-gradient(transparent 50%,var(--ok) 50%)}.dots.bar i.no{background:linear-gradient(var(--bad) 50%,transparent 50%)}`,
+  // V: question levels get a shape too: circle = ít sai, triangle = sai đôi khi, square = hay sai, ring = chưa làm
+  V: `.dot.y{border-radius:0;border:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:11px;height:11px}.dot.r{border-radius:2px;width:10px;height:10px}`,
 };
-async function twenty(page) { await page.goto(PAGE); await page.locator('#go-rand').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); for (let k = 0; k < 7; k++) { await pickIt(page, ![2, 5].includes(k)); await page.locator('#q-next').click(); } }
-async function thithu(page) { await page.goto(PAGE); await page.locator('#go-adult').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); await page.locator('#exam-yes').click(); for (let k = 0; k < 12; k++) { await pickIt(page, k % 4 !== 1); await page.locator('#q-next').click(); } }
-for (const project of ['phone', 'desktop']) test(`marks ${project}`, async ({ page }) => {
-  test.skip(test.info().project.name !== project);
-  test.setTimeout(120000);
-  const top = async (name) => { const b = await page.locator('#qhead').boundingBox(); await page.screenshot({ path: `review/out/${project}-${name}.png`, clip: { x: 0, y: 0, width: page.viewportSize().width, height: Math.min(page.viewportSize().height, b.y + b.height + 130) }, animations: 'disabled' }); };
-  const kinds = project === 'phone' ? ['0', 'D', 'E', 'F'] : ['0', 'D', 'E'];
-  for (const scheme of project === 'phone' ? ['light', 'dark'] : ['light']) for (const k of kinds) {
-    if (scheme === 'dark' && k === '0') continue;
-    await page.emulateMedia({ colorScheme: scheme });
-    for (const [n, go] of [['20', twenty], ['36', thithu]]) {
-      await go(page); if (k !== '0') await page.addStyleTag({ content: CSS[k] });
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await top(`P${k}-${n}-${scheme}`);
-    }
+const shot = (page, name) => page.screenshot({ path: `review/out/phone-${name}.png`, animations: 'disabled' });
+for (const scheme of ['light', 'dark']) test(`colour-blind ${scheme}`, async ({ page }) => {
+  test.setTimeout(150000);
+  await page.emulateMedia({ colorScheme: scheme });
+  await page.addInitScript(seed, BANK.questions.map(q => q.id));
+  for (const k of ['0', 'S1', 'S2']) {
+    await page.goto(PAGE); await page.locator('#go-rand').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();
+    for (let n = 0; n < 7; n++) { await pickIt(page, ![2, 5].includes(n)); await page.locator('#q-next').click(); }
+    if (k !== '0') await page.addStyleTag({ content: CSS[k] });
+    await shot(page, `C-strip-${k}-${scheme}`);
+  }
+  for (const k of ['0', 'L']) {
+    await page.goto(PAGE); await page.locator('#go-custom').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();
+    await page.locator('#o-nseg button', { hasText: 'Tất cả' }).click().catch(async () => { await page.locator('#n').fill('60'); });
+    await page.locator('#custom-yes').click();
+    for (let n = 0; n < 14; n++) { await pickIt(page, n % 3 !== 1); await page.locator('#q-next').click(); }
+    if (k !== '0') await page.addStyleTag({ content: CSS[k] });
+    await shot(page, `C-lane-${k}-${scheme}`);
+  }
+  for (const k of ['0', 'V']) {
+    await page.goto(PAGE); if (k !== '0') await page.addStyleTag({ content: CSS[k] });
+    await page.locator('nav.tabs button[data-v="bank"]').click(); await page.locator('#b-gfold summary').click();
+    await shot(page, `C-levels-${k}-${scheme}`);
   }
 });
