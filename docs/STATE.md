@@ -26,10 +26,12 @@ Content rules that still apply. The page design and behavior live in [UI-UX](UI-
 | T-004 | AI real-user review on the live site (all 6 chunks ran Dec 22-23; findings decided and fixed in 1.24.0) | small per run | only when Pine asks ([AI-REVIEW](AI-REVIEW.md)) |
 
 ## Waiting on Pine
-Nothing. Pine kept every small choice up to 1.24.1 on Dec 23 ("Keep all"); the list is in [archive/decisions-2026-12.md](archive/decisions-2026-12.md). Add new ones here, one line each with why.
+Pine kept every small choice up to 1.24.1 on Dec 23 ("Keep all"); the list is in [archive/decisions-2026-12.md](archive/decisions-2026-12.md). Add new ones here, one line each with why.
+- **Two open tabs (code review, Dec 23):** the branch keeps both tabs' answers in the stats, but BEHAVIOR and NAVIGATION row 8 say "the last change wins" (Pine, Dec 21). Pine decides which stays before 1.24.2 ships.
+- **License wording:** MIT covers the code and the project's own writing; the handbook quotes and DMV sample questions in the bank keep the DMV's terms (my pick, to stay within CC BY-NC).
 
 ## Outside the repo
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine. Old branches claude/review-base, claude/mockups-dec22 and claude/mockups-dec22b are not needed (Pine can delete them on GitHub; never merge them). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: 1.24.1 is live (Dec 23). The AI review findings are fixed or kept by Pine, T-007 is done, and nothing waits on Pine. New work only on Pine's word; follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.24.1 is live (Dec 23). The work branch holds 1.24.2 (two-tab stats fix, MIT license), waiting on Pine's answer about two tabs. The weak-connection fallback (Pine OK'd Dec 23) waits on branch claude/sw-fallback for the release after. New work only on Pine's word; follow [PROTOCOL](PROTOCOL.md) for any change.

@@ -2,11 +2,15 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## Unreleased (next: 1.24.2)
+- Stats: with the site open in two tabs, an answer in one no longer wipes the other's (waits for Pine: it differs from the Dec 21 "last change wins" rule).
+- MIT license for the code; the handbook and its quotes keep the DMV's CC BY-NC 4.0, the fonts the SIL Open Font License.
+
 ## 1.24.1 — 2026-12-23
 - Picture #29 (bike lane) redrawn after the sổ tay lái xe page 18 right-turn figure: no turn path across the solid bike-lane line; the line turns dashed before the corner (MUTCD) and your car shows its right blinker. The other 9 pictures checked against the handbook figures (T-007): matched or no figure.
 
 ## 1.24.0 — 2026-12-23
-Fixes from the AI user review (docs/AI-REVIEW.md, Pine's picks):
+Fixes from the AI user review (docs/archive/ai-review-2026-12.md, Pine's picks):
 - Answer choices: the right answer is the longest choice in 21% of non-number questions, down from 73% (76 questions reworded; DMV sample questions untouched). The bank check reports the share.
 - Thi thử: under-18-only questions stay out of the 18+ test, and the 18+-only question out of the under-18 one (`age` tag).
 - Test page: the ~ of "ngẫu" no longer gets cut off by the top bar when scrolling.

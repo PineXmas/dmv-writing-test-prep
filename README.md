@@ -48,4 +48,7 @@ npm run check        # build + bank check + browser tests, same as CI
 
 `npm run build` alone writes `dist/index.html`, which opens straight from disk.
 
+## License
+Code: [MIT](LICENSE). The handbook in `data/handbook/`, and the handbook quotes and DMV sample questions in the bank, stay under the DMV's CC BY-NC 4.0; the fonts in `src/fonts/` stay under the SIL Open Font License.
+
 Unofficial practice page, not from the California DMV. The handbook and DMV are the authority.
