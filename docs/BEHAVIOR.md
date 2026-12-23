@@ -59,6 +59,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - Per-question list with sort and filter; a row opens that question in Câu hỏi. "Xóa thống kê" asks inline, then clears all stats.
 
 ## Cài đặt & Thông tin
+- Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
 - Theme (also the sun/moon icon), sources and handbook links, version.
 
 ## Moving between pages (Pine, Dec 22; map in [NAVIGATION](NAVIGATION.md))

@@ -97,6 +97,7 @@ test('8 Cài đặt: the handbook note is short and plain', async ({ page }) => 
   const t = await page.locator('#a-hb').textContent();
   expect(t.length).toBeLessThan(140);
   expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}|PDF/);
+  await expect(page.locator('#a-credit')).toHaveText("California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0."); // the DMV's own credit line (Pine, Dec 22)
 });
 
 test('9 "‹ Luyện thi": in the header on phones; under the tab row on desktop', async ({ page }) => {
