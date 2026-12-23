@@ -250,7 +250,8 @@ const FIX2 = '.qhead{padding-top:14px}#v-quiz .qhead>.qtop{margin-top:0}';
 const FIX25 = '#v-home .split .choice{justify-content:flex-start}';
 for (const fix of ['before', 'after']) test(`mockup item 2, ${fix}`, async ({ page }) => {
   await page.goto(PAGE); if (fix === 'after') await page.addStyleTag({ content: FIX2 });
-  await page.locator('#go-rand').click(); await page.mouse.wheel(0, 500); await page.waitForTimeout(400);
+  if (test.info().project.name === 'desktop') await page.setViewportSize({ width: 500, height: 900 }); // 1x pixels, like the live check
+  await page.locator('#go-rand').click(); await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(500);
   await shot(page, `MK2-title-scrolled-${fix}`);
 });
 for (const fix of ['before', 'after']) test(`mockup item 25, ${fix}`, async ({ page }) => {

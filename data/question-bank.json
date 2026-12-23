@@ -2170,7 +2170,7 @@
    "options": [
     "Giảm một nửa tốc độ",
     "Giảm 5 dặm/giờ",
-    "Giữ tốc độ đều bằng cruise control"
+    "Bật chế độ giữ tốc độ (cruise control) để chạy đều"
    ],
    "answer": 0,
    "explain": "Tuyết đóng cứng: giảm tốc độ còn một nửa.",
@@ -2189,7 +2189,7 @@
    "status": "ok",
    "fact": {
     "what": "Tuyết đóng cứng",
-    "value": "một nửa"
+    "value": "giảm một nửa tốc độ"
    },
    "pool": [
     "Giảm một phần ba tốc độ",
@@ -2281,8 +2281,8 @@
    "topic": "Quan sát & khoảng cách",
    "q": "Trong điều kiện bình thường, nên giữ khoảng cách với xe phía trước ít nhất:",
    "options": [
-    "Ba giây",
-    "Một giây",
+    "3 giây",
+    "1 giây",
     "Một chiều dài xe"
    ],
    "answer": 0,
@@ -2303,15 +2303,15 @@
    "status": "ok",
    "fact": {
     "what": "Khoảng cách với xe phía trước",
-    "value": "Ba giây"
+    "value": "3 giây"
    },
    "pool": [
-    "Một giây",
-    "Hai giây",
-    "Bốn giây",
-    "Năm giây",
-    "Sáu giây",
-    "Mười giây"
+    "1 giây",
+    "2 giây",
+    "4 giây",
+    "5 giây",
+    "6 giây",
+    "10 giây"
    ]
   },
   {
@@ -2320,9 +2320,9 @@
    "topic": "Quan sát & khoảng cách",
    "q": "Khi theo sau xe mô tô, nên giữ khoảng cách:",
    "options": [
-    "Bốn giây",
-    "Hai giây",
-    "Một giây"
+    "4 giây",
+    "2 giây",
+    "1 giây"
    ],
    "answer": 0,
    "explain": "Theo sau xe mô tô, giữ khoảng cách bốn giây.",
@@ -2341,15 +2341,15 @@
    "status": "ok",
    "fact": {
     "what": "Khoảng cách khi theo sau xe mô tô",
-    "value": "Bốn giây"
+    "value": "4 giây"
    },
    "pool": [
-    "Một giây",
-    "Hai giây",
-    "Ba giây",
-    "Năm giây",
-    "Sáu giây",
-    "Mười giây"
+    "1 giây",
+    "2 giây",
+    "3 giây",
+    "5 giây",
+    "6 giây",
+    "10 giây"
    ]
   },
   {
@@ -3900,7 +3900,7 @@
    "topic": "Đèn xe & còi",
    "q": "Khi phải bật cần gạt nước vì mưa, sương mù hoặc tuyết, bạn cũng phải:",
    "options": [
-    "Bật đèn (đèn cốt)",
+    "Bật đèn pha (đèn cốt)",
     "Bật đèn khẩn cấp",
     "Bật đèn sương mù thay đèn chính"
    ],
@@ -3954,7 +3954,7 @@
    "q": "Khói hoặc sương mù làm khó nhìn thấy xe khác. Bạn nên dùng đèn nào?",
    "options": [
     "Đèn cốt (đèn pha chiếu gần)",
-    "Đèn pha chiếu xa (đèn pha)",
+    "Đèn pha chiếu xa",
     "Chỉ bật đèn đỗ xe phía trước"
    ],
    "answer": 0,
@@ -4776,7 +4776,7 @@
    "topic": "Chia sẻ đường",
    "q": "Bỏ rơi thú vật trên đường có thể bị phạt:",
    "options": [
-    "Đến $1.000, 6 tháng tù, hoặc cả hai",
+    "Phạt đến $1.000, tù đến 6 tháng, hoặc cả hai",
     "Chỉ bị nhắc nhở nếu là lần đầu",
     "Phạt $50 và không bị tù"
    ],
@@ -4797,15 +4797,15 @@
    "status": "section_only",
    "fact": {
     "what": "Bỏ rơi thú vật trên đường",
-    "value": "$1.000, 6 tháng tù"
+    "value": "phạt đến $1.000, tù đến 6 tháng"
    },
    "pool": [
-    "Đến $100, 1 tháng tù, hoặc cả hai",
-    "Đến $500, 3 tháng tù, hoặc cả hai",
-    "Đến $2.000, 6 tháng tù, hoặc cả hai",
-    "Đến $1.000, 12 tháng tù, hoặc cả hai",
-    "Đến $5.000, 12 tháng tù, hoặc cả hai",
-    "Đến $500, 6 tháng tù, hoặc cả hai"
+    "Phạt đến $100, tù đến 1 tháng, hoặc cả hai",
+    "Phạt đến $500, tù đến 3 tháng, hoặc cả hai",
+    "Phạt đến $2.000, tù đến 6 tháng, hoặc cả hai",
+    "Phạt đến $1.000, tù đến 12 tháng, hoặc cả hai",
+    "Phạt đến $5.000, tù đến 12 tháng, hoặc cả hai",
+    "Phạt đến $500, tù đến 6 tháng, hoặc cả hai"
    ]
   },
   {
@@ -5254,7 +5254,7 @@
    "options": [
     "Đeo tai nghe hoặc nút bịt tai ở cả hai tai",
     "Đeo tai nghe ở một bên tai",
-    "Dùng cruise control trên đường khu dân cư"
+    "Dùng chế độ giữ tốc độ (cruise control) trong khu dân cư"
    ],
    "answer": 0,
    "explain": "Không được đeo tai nghe/nút tai bịt cả hai tai khi lái.",
