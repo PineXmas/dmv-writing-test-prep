@@ -40,6 +40,7 @@ test('readme screenshots', async ({ page, browser }) => {
   for (let i = 1; i < 20; i++) { await ([4, 9, 14].includes(i) ? wrong() : right()); await page.locator('#q-next').click(); }
   await shot(page, '4-result');
   await page.locator('nav.tabs button[data-v="bank"]').click();
+  await page.locator('#b-list .tgt').first().click(); // topics start folded: open the first one
   await page.locator('#b-list details summary').first().click();
   await shot(page, '5-questions');
   await page.locator('nav.tabs button[data-v="home"]').click();
