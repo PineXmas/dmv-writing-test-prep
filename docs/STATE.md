@@ -6,9 +6,9 @@ Last updated: 2026-12-23 (live v1.24.1). Current facts only; history is in `CHAN
 - **Live:** v1.24.1 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 206 questions, 14 topics, numbers #1–206 in topic order with no gaps (renumbered once in 1.18.0; old-to-new list in project files). 54 Thường gặp under the 1.14.0 rule. All 40 questions of the 4 current DMV Vietnamese sample tests are in, tagged Đề mẫu DMV, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
-- **Checks:** bank check + its proof, browser tests and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
-- **Pictures:** 15 self-drawn scenes. Matched to official figures: #95, #115, #116, #117. No official figure, drawn by
-  Pine's pick: #51 (planted median). #101 is text only since 1.8.3 (Pine's call). Compared Dec 23 (T-007): #27 matches the p16 figure (solid and broken yellow edges, two-way arrows); #39 matches the p40 figure in essence; #29 redrawn after the p18 right-turn figure and MUTCD (no path across the solid bike-lane line, line broken before the corner). No handbook figure, kept as drawn: #36 #37 #38 #40 #44 #50 #102.
+- **Checks:** bank check + its proof, browser tests (screens, rulebook, flows, UX, real-life cases) and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
+- **Pictures:** 15 self-drawn scenes, all compared with the handbook. Matched to official figures: #95, #115, #116, #117. No official figure, drawn by
+  Pine's pick: #51 (planted median). #101 is text only since 1.8.3 (Pine's call). Dec 23 (T-007): #27 matches the p16 figure (solid and broken yellow edges, two-way arrows); #39 matches the p40 figure in essence; #29 redrawn after the p18 right-turn figure and MUTCD (no path across the solid bike-lane line, line broken before the corner). No handbook figure, kept as drawn: #36 #37 #38 #40 #44 #50 #102.
 
 ## Lasting decisions (Pine)
 Content rules that still apply. The page design and behavior live in [UI-UX](UI-UX.md) and [BEHAVIOR](BEHAVIOR.md); the Dec 19-21 design rounds are in [archive/redesign-2026-12.md](archive/redesign-2026-12.md).
@@ -20,9 +20,6 @@ Content rules that still apply. The page design and behavior live in [UI-UX](UI-
 - **Question bank is done** (Pine, Dec 20): no more Quizlet reading.
 - **DUI:** first mention in each question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", plain "DUI" after; #198 keeps its longer right answer (the one length-check exception).
 
-## Done Dec 22 (released in 1.20.0)
-Navigation rules (T-011), 20 real-case tests, style merge (T-012), docs trimmed, the 10 UX items and theme A, each item picked by Pine from screenshots. Mockups stay on branch claude/mockups-dec22 and claude/mockups-dec22b (never merged).
-
 ## Open tasks (in order)
 | ID | Task | Size | Needs |
 |---|---|---|---|
@@ -32,7 +29,7 @@ Navigation rules (T-011), 20 real-case tests, style merge (T-012), docs trimmed,
 Nothing. Pine kept every small choice up to 1.24.1 on Dec 23 ("Keep all"); the list is in [archive/decisions-2026-12.md](archive/decisions-2026-12.md). Add new ones here, one line each with why.
 
 ## Outside the repo
-- Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine (overnight run: `overnight-dec22/`). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
+- Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine. Old branches claude/review-base, claude/mockups-dec22 and claude/mockups-dec22b are not needed (Pine can delete them on GitHub; never merge them). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
 Next: 1.24.1 is live (Dec 23). The AI review findings are fixed or kept by Pine, T-007 is done, and nothing waits on Pine. New work only on Pine's word; follow [PROTOCOL](PROTOCOL.md) for any change.

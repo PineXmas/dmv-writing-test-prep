@@ -9,7 +9,7 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - `vndmv.setup.v1`: the settings of the test started from Luyện thi. Removed when its result page is left (not by its own buttons).
 - `vndmv.result.v1`: the result on screen, so a reload or new visit shows it again. Removed when the result page is left.
 - `vndmv.custom.v1`: the Tự tạo đề choices.
-- `vndmv.age.v1` (Thi thử age group), theme. Damaged data is ignored, never breaks the page.
+- `vndmv.age.v1` (Thi thử age group), theme. Damaged data is ignored, never breaks the page. With the page open in two tabs, each answer is added to the latest saved stats, so neither tab wipes the other's.
 - **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried.
 
 ## Pages and tabs
