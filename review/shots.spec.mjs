@@ -244,17 +244,3 @@ for (const scheme of ['light', 'dark']) test(`signal strip, ${scheme}`, async ({
   await page.screenshot({ path: `review/out/${test.info().project.name}-V-levels-${scheme}.png`, animations: 'disabled' });
 });
 
-// Mockup only (Dec 22): S1 with white marks, for Pine to compare. Remove once Pine picks.
-const WHITE = `#qdots:not(.bar) i.ok{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.2 8.4 6.9 11 11.8 5.2' stroke='black' stroke-opacity='.45' stroke-width='2.6' transform='translate(0 .8)'/%3E%3Cpath d='M4.2 8.4 6.9 11 11.8 5.2' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/100% no-repeat,radial-gradient(circle at 40% 35%,#b8ffd2,#2fd36d 60%)}#qdots:not(.bar) i.no{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.2 5.2 10.8 10.8M10.8 5.2 5.2 10.8' stroke='black' stroke-opacity='.45' stroke-width='2.6' transform='translate(0 .8)'/%3E%3Cpath d='M5.2 5.2 10.8 10.8M10.8 5.2 5.2 10.8' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/100% no-repeat,radial-gradient(circle at 40% 35%,#ffc4c4,#ff3b3b 60%)}`;
-for (const scheme of ['light', 'dark']) test(`signal strip white marks, ${scheme}`, async ({ page }) => {
-  await page.emulateMedia({ colorScheme: scheme });
-  await page.goto(PAGE);
-  const top = async name => { await page.addStyleTag({ content: WHITE }); const b = await page.locator('#qhead').boundingBox(); await page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, clip: { x: 0, y: 0, width: page.viewportSize().width, height: Math.min(page.viewportSize().height, b.y + b.height + 140) }, animations: 'disabled' }); };
-  await page.locator('#go-rand').click();
-  for (let k = 0; k < 7; k++) { await ([2, 5].includes(k) ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
-  await top(`W20-white-marks-${scheme}`);
-  await page.locator('nav.tabs button[data-v="home"]').click();
-  await page.locator('#go-adult').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); await page.locator('#exam-yes').click();
-  for (let k = 0; k < 12; k++) { await (k % 4 === 1 ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
-  await top(`W36-white-marks-${scheme}`);
-});
