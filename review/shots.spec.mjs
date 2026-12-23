@@ -247,3 +247,13 @@ for (const scheme of ['light', 'dark']) test(`signal strip, ${scheme}`, async ({
   await page.screenshot({ path: `review/out/${test.info().project.name}-V-levels-${scheme}.png`, animations: 'disabled' });
 });
 
+
+// One active tab (Pine, Dec 23): the older tab's note, light and dark (TAB-note-<scheme>), during a test.
+for (const scheme of ['light', 'dark']) test(`one-tab note, ${scheme}`, async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: scheme });
+  await page.goto(PAGE);
+  await page.locator('#go-rand').click(); await wrong(page);
+  const b = await context.newPage(); await b.goto(PAGE);
+  await page.locator('#tab-ask').waitFor();
+  await shot(page, `TAB-note-${scheme}`);
+});

@@ -613,6 +613,7 @@ button.resume{border-color:var(--warn)}
 <p class="mute small">Trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, sổ tay lái xe và DMV là chuẩn.</p>
 <p class="mute small" id="version">Phiên bản __VERSION__</p>
 </section>
+<dialog class="ask" id="tab-ask" aria-labelledby="tab-h"><h3 id="tab-h">Trang đang mở ở tab khác</h3><p>Mỗi lúc chỉ dùng được một tab, để tiến độ của bạn không bị ghi đè.</p><div class="row"><button class="btn primary" id="tab-here">Dùng ở tab này</button></div></dialog>
 <dialog class="ask" id="busy-ask" aria-labelledby="busy-h"><h3 id="busy-h">Bạn đang làm dở một bài</h3><p id="busy-p">Bỏ bài đó để bắt đầu bài mới?</p><div class="row"><button class="btn" id="busy-no">Quay lại</button><button class="btn primary" id="busy-yes">Bắt đầu bài mới</button></div></dialog>
 <dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">Ôn câu yếu</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="Số câu"></div><label class="field hide" id="weak-own">Số câu: <input type="number" id="weak-n" min="1" inputmode="numeric"></label><div class="row"><button class="btn" id="weak-no">Hủy</button><button class="btn primary" id="weak-yes">Bắt đầu</button></div></dialog>
 <dialog class="ask wide" id="custom-ask" aria-labelledby="custom-h"><div class="dhead"><h3 id="custom-h">Tự tạo đề</h3><button type="button" class="oreset hide" id="o-reset"><svg class="ico"><use href="#i-reset"/></svg>Về mặc định</button></div>
@@ -632,21 +633,32 @@ button.resume{border-color:var(--warn)}
 const D = JSON.parse(document.getElementById('bank').textContent);
 const Q = D.questions, M = D.meta;
 const KEY = 'vndmv.stats.v2', $ = id => document.getElementById(id);
+// One active tab (Pine, Dec 23): the newest tab claims the app; an older tab pauses and never saves.
+const TAB = 'vndmv.tab.v1', me = Date.now().toString(36) + Math.random().toString(36).slice(2);
+let paused = false, claimed = false;
+const put = (k, v) => { if (!paused) localStorage.setItem(k, v); }, drop = k => { if (!paused) localStorage.removeItem(k); };
+try { localStorage.setItem(TAB, me); claimed = true; } catch (e) {}
+const pause = () => { if (paused) return; paused = true; const d = $('tab-ask'); if (!d.open) d.showModal(); };
+const stale = () => { try { const v = localStorage.getItem(TAB); return claimed && v !== null && v !== me; } catch (e) { return false; } };
+addEventListener('storage', e => { if (e.key === TAB && e.newValue && e.newValue !== me) pause(); });
+addEventListener('pageshow', () => { if (stale()) pause(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && stale()) pause(); });
+$('tab-ask').addEventListener('cancel', e => e.preventDefault());
+$('tab-here').onclick = () => location.reload(); // a fresh load claims the app and reads the latest saved data
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const icon = (n, cls) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ico' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
 
 /* ---------- stats on this device ---------- */
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
 // Keep only sane rows for questions that still exist (old or damaged data never shows as NaN or -200%).
-const cleanStats = raw => { const ids = new Set(Q.map(q => q.id)), T = {}; const n = v => Number.isFinite(+v) && +v >= 0 ? Math.floor(+v) : 0;
-  if (raw && typeof raw === 'object' && !Array.isArray(raw)) for (const [id, x] of Object.entries(raw)) { if (!ids.has(id) || !x || typeof x !== 'object') continue; const s = n(x.s); if (!s) continue; T[id] = { s, w: Math.min(n(x.w), s), l: x.l === 0 || x.l === 1 ? x.l : null, k: n(x.k), t: n(x.t) }; }
-  return T; };
-const loadStats = () => { try { return cleanStats(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return null; } };
-let S = loadStats() || {}, canSave = true;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } };
-
+{ const ids = new Set(Q.map(q => q.id)), T = {}; const n = v => Number.isFinite(+v) && +v >= 0 ? Math.floor(+v) : 0;
+  if (S && typeof S === 'object' && !Array.isArray(S)) for (const [id, x] of Object.entries(S)) { if (!ids.has(id) || !x || typeof x !== 'object') continue; const s = n(x.s); if (!s) continue; T[id] = { s, w: Math.min(n(x.w), s), l: x.l === 0 || x.l === 1 ? x.l : null, k: n(x.k), t: n(x.t) }; }
+  S = T; }
+const save = () => { try { put(KEY, JSON.stringify(S)); } catch (e) {} };
 const st = id => S[id] || { s: 0, w: 0, l: null, k: 0 };
 const rate = id => { const x = st(id); return x.s ? x.w / x.s : null; };
-const record = (id, ok) => { if (canSave) { const fresh = loadStats(); if (fresh) S = fresh; } /* another open tab may have saved since (code review, Dec 23) */ const x = { ...st(id) }; x.s++; if (!ok) x.w++; x.l = ok ? 1 : 0; x.k = ok ? x.k + 1 : 0; x.t = Date.now(); S[id] = x; save(); };
+const record = (id, ok) => { const x = { ...st(id) }; x.s++; if (!ok) x.w++; x.l = ok ? 1 : 0; x.k = ok ? x.k + 1 : 0; x.t = Date.now(); S[id] = x; save(); };
 const level = id => { const r = rate(id); if (r == null) return ''; if (r >= .5 || (st(id).l === 0 && st(id).s < 3)) return 'r'; if (r >= .2) return 'y'; return 'g'; };
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -743,7 +755,7 @@ window.__ART = ART; // read by the automatic picture checks
 const artFor = q => { if (!q.img || !ART[q.img]) return null; const scene = q.imgKind === 'scene'; const d = el('figure', 'art' + (scene ? ' scene' : '') + (q.img.startsWith('tl-') || ['stop','yield','school','railroad','warn','curve-left','work-zone'].includes(q.img) ? ' sm' : '')); d.style.margin = '10px 0 0'; d.innerHTML = ART[q.img]; const c = el('figcaption'); c.append(icon(scene ? 'pen' : 'img'), document.createTextNode(scene ? 'Hình tình huống tự vẽ, minh họa' : 'Vẽ lại theo mẫu chuẩn')); d.append(c); return d; };
 
 /* ---------- theme ---------- */
-const setTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; document.querySelectorAll('[data-th]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === (t || '')))); try { localStorage.setItem('vndmv.theme', t); } catch (e) {} };
+const setTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; document.querySelectorAll('[data-th]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === (t || '')))); try { put('vndmv.theme', t); } catch (e) {} };
 try { setTheme(localStorage.getItem('vndmv.theme') || ''); } catch (e) {}
 document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => setTheme(b.dataset.th));
 
@@ -784,7 +796,7 @@ const show = (v, fromHash) => {
   const was = cur; cur = v;
   // Leaving the result page ends the test (Pine, Dec 22): its saved result goes; its settings go too,
   // unless one of its own buttons (Làm lại câu sai, Làm đề khác) starts the next test.
-  if (was === 'result' && v !== 'result') { clearResult(); if (v !== 'quiz') { setup = null; try { localStorage.removeItem(SKEY); } catch (e) {} } }
+  if (was === 'result' && v !== 'result') { clearResult(); if (v !== 'quiz') { setup = null; try { drop(SKEY); } catch (e) {} } }
   if (was !== v) document.querySelectorAll('dialog[open]').forEach(d => d.close()); // e.g. the phone's back button while a dialog is open
   // Leaving an unfinished test: a short note says it was kept (Pine, Dec 21).
   if (was === 'quiz' && v !== 'quiz' && quiz && !quiz.done) toast('Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.');
@@ -802,6 +814,7 @@ const fromHash = () => { const v = location.hash.slice(1); show(views.includes(v
 // Back and Forward (Pine, Dec 22): with a box open, Back closes the box and stays on the page; Back never brings
 // back the test page (only "Làm tiếp bài dang dở" does) or a result that was left. A reload still stays put.
 window.addEventListener('popstate', () => {
+  if (paused) return;
   // Back with a box open: close the box, and put the page's own step back, so the page stays and nothing is lost.
   const open = document.querySelector('dialog[open]'); if (open) { open.close(); try { history.pushState(null, '', cur === 'home' ? location.pathname + location.search : '#' + cur); } catch (e) {} return; }
   let v = location.hash.slice(1); if (!views.includes(v)) v = 'home';
@@ -833,9 +846,9 @@ const markOpts = (box, pick, q) => { [...box.children].forEach(b => { const oi =
 /* ---------- quiz ---------- */
 let quiz = null;
 const QKEY = 'vndmv.quiz.v2';
-try { ['vndmv.stats.v1', 'vndmv.quiz.v1'].forEach(k => localStorage.removeItem(k)); } catch (e) {} // numbering changed in 1.5.0
-const saveQuiz = () => { if (!quiz || quiz.done) return; try { localStorage.setItem(QKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), alts: quiz.list.map(x => x.alt || null), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), i: quiz.i, instant: quiz.instant, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
-const clearQuiz = () => { try { localStorage.removeItem(QKEY); } catch (e) {} };
+try { ['vndmv.stats.v1', 'vndmv.quiz.v1'].forEach(k => drop(k)); } catch (e) {} // numbering changed in 1.5.0
+const saveQuiz = () => { if (!quiz || quiz.done) return; try { put(QKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), alts: quiz.list.map(x => x.alt || null), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), i: quiz.i, instant: quiz.instant, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
+const clearQuiz = () => { try { drop(QKEY); } catch (e) {} };
 // Số cần nhớ questions draw their 2 wrong answers from a pool each time (Pine, Dec 20/22), so the right number has to be remembered, not guessed.
 const okAlt = (q, a) => !!(q.pool && Array.isArray(a) && a.length === 2 && a[0] !== a[1] && a.every(n => Number.isInteger(n) && n >= 0 && n < q.pool.length));
 const pickAlt = q => { if (!q.pool || q.pool.length < 2) return null; const i = Math.floor(Math.random() * q.pool.length); let j = Math.floor(Math.random() * (q.pool.length - 1)); if (j >= i) j++; return [i, j]; };
@@ -879,8 +892,8 @@ $('quit-yes').onclick = () => { $('quit-ask').close(); stopNow(); };
 document.addEventListener('keydown', e => { if ($('v-quiz').classList.contains('hide') || !quiz) return; const m = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 }[e.key.toLowerCase()]; if (m != null) { const b = $('qopts').children[m]; if (b && !b.disabled) b.click(); } else if (e.key === 'Enter' && !$('q-next').disabled && !(e.target.closest && e.target.closest('summary'))) { e.preventDefault(); next(); } });
 
 const RKEY = 'vndmv.result.v1';
-const clearResult = () => { try { localStorage.removeItem(RKEY); } catch (e) {} };
-const saveResult = () => { try { localStorage.setItem(RKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), alts: quiz.list.map(x => x.alt || null), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), early: quiz.early || 0, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
+const clearResult = () => { try { drop(RKEY); } catch (e) {} };
+const saveResult = () => { try { put(RKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), alts: quiz.list.map(x => x.alt || null), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), early: quiz.early || 0, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
 const finish = () => {
   if (!quiz.instant) quiz.list.forEach(x => record(x.q.id, right(x.q, x.pick)));
   quiz.done = true; clearQuiz(); saveResult(); renderResult(); show('result');
@@ -938,7 +951,7 @@ const runSetup = s => {
 };
 // What the (i) next to "Đề tự chọn" shows.
 const customInfo = (c, n) => [`Chủ đề: ${c.topics.length ? c.topics.join(', ') : 'Tất cả'}`, `${n} câu`].concat(c.common ? ['Chỉ câu thường gặp'] : [], c.nums ? ['Chỉ câu số cần nhớ'] : [], [c.instant ? 'Hiện đáp án sau mỗi câu' : 'Hiện đáp án khi nộp bài']).join(' · ');
-const startSetup = s => { setup = s; try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} runSetup(s); };
+const startSetup = s => { setup = s; try { put(SKEY, JSON.stringify(s)); } catch (e) {} runSetup(s); };
 const goRand = () => startSetup({ kind: 'rand' });
 const goNums = () => startSetup({ kind: 'nums' });
 const goCustom = () => startSetup({ kind: 'custom', c: { topics: [...opt.topics], all: opt.all, n: want(), instant: opt.instant, common: $('common').checked, nums: $('o-nums').checked } });
@@ -993,7 +1006,7 @@ $('q-info').onclick = () => { const open = $('qchips').classList.toggle('hide') 
 const AGE = 'vndmv.age.v1';
 let age = 'adult'; try { age = JSON.parse(localStorage.getItem(AGE) || '"adult"') === 'minor' ? 'minor' : 'adult'; } catch (e) {}
 const setAge = a => {
-  age = a; try { localStorage.setItem(AGE, JSON.stringify(a)); } catch (e) {}
+  age = a; try { put(AGE, JSON.stringify(a)); } catch (e) {}
   $('age-seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === a)));
   const f = F[a];
   $('exam-fmt').textContent = `${f.questions} câu, cần đúng ${f.passCorrect}. Không hiện đáp án, chấm điểm khi nộp bài.`;
@@ -1005,7 +1018,7 @@ $('exam-no').onclick = () => $('exam-ask').close();
 $('exam-yes').onclick = () => { $('exam-ask').close(); startSetup({ kind: age }); };
 // The main button says what it will start; the line under "Số câu" says how many match and what the test will take.
 const OKEY = 'vndmv.custom.v1';
-const saveOpt = () => { try { localStorage.setItem(OKEY, JSON.stringify({ topics: [...opt.topics], all: opt.all, n: want(), common: $('common').checked, nums: $('o-nums').checked, instant: opt.instant })); } catch (e) {} };
+const saveOpt = () => { try { put(OKEY, JSON.stringify({ topics: [...opt.topics], all: opt.all, n: want(), common: $('common').checked, nums: $('o-nums').checked, instant: opt.instant })); } catch (e) {} };
 const syncRandTitle = () => {
   saveOpt();
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
@@ -1059,7 +1072,7 @@ const renderHome = () => {
 let homeOpen = null;
 
 /* ---------- question bank ---------- */
-try { localStorage.removeItem('vndmv.bankView.v1'); } catch (e) {} // the Theo chủ đề view was dropped (Pine, Dec 21)
+try { drop('vndmv.bankView.v1'); } catch (e) {} // the Theo chủ đề view was dropped (Pine, Dec 21)
 let learn = false; const filt = { img: false, hot: false, weak: false, dmv: false, scene: false };
 $('b-ftoggle').onclick = () => { const h = $('b-filters').classList.toggle('hide'); $('b-ftoggle').setAttribute('aria-expanded', String(!h)); };
 $('m-test').onclick = () => { learn = false; $('m-test').setAttribute('aria-pressed', 'true'); $('m-learn').setAttribute('aria-pressed', 'false'); renderBank(); };
@@ -1074,7 +1087,7 @@ const bankBody = (q, body) => {
   if (learn) { markOpts(box, -1, q); const v = el('div', 'verdict'); v.append(el('p', null, q.explain), more(q)); body.append(v); }
   const x = st(q.id); if (x.s) body.append(el('p', 'mute small', `Bạn đã làm ${x.s} lần, sai ${x.w} lần.`));
 };
-try { localStorage.removeItem('vndmv.bank.open.v1'); } catch (e) {}
+try { drop('vndmv.bank.open.v1'); } catch (e) {}
 const btopics = new Set(); let bsort = 'id'; const shutTopics = new Set(topics); // topics start folded (review item 13); a search or filter opens them
 const syncBankControls = () => {
   $('b-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t ? btopics.has(x.dataset.t) : !btopics.size)));
