@@ -254,6 +254,6 @@ for (const scheme of ['light', 'dark']) test(`one-tab note, ${scheme}`, async ({
   await page.goto(PAGE);
   await page.locator('#go-rand').click(); await wrong(page);
   const b = await context.newPage(); await b.goto(PAGE);
-  await expect(page.locator('#tab-ask')).toBeVisible();
+  await page.locator('#tab-ask').waitFor();
   await shot(page, `TAB-note-${scheme}`);
 });
