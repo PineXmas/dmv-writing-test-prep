@@ -60,6 +60,5 @@ function go(what) { if (done) return; done = true; clearInterval(tick); var ch =
 var tick = setInterval(function () { n--; document.getElementById('sw-n').textContent = n; if (n <= 0) go('saved'); }, 1000);
 document.getElementById('sw-saved').onclick = function () { go('saved'); };
 document.getElementById('sw-wait').onclick = function () { go('wait'); };
-document.getElementById('sw-saved').focus();
 sw.addEventListener('message', function (e) { if (e.data === 'fresh' && !done) { done = true; clearInterval(tick); location.reload(); } }); // the newest page arrived
 </script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
