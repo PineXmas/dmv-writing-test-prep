@@ -289,25 +289,3 @@ test.describe('slow connection screen', () => {
   });
 });
 
-// MOCKUP ONLY (Dec 24, not app code): "Đã có bản mới" when the newer page finishes downloading while the saved copy is open.
-// A = a bar above the tabs; B = a box like the app's others. Injected into the page for the picture.
-for (const scheme of ['light', 'dark']) test(`mockup new version, ${scheme}`, async ({ page }) => {
-  await page.emulateMedia({ colorScheme: scheme });
-  await page.goto(PAGE);
-  await page.evaluate(() => {
-    const css = document.createElement('style');
-    css.textContent = `.mk-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:min(92vw,480px);box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f2321;color:#fff;font-size:.92rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.mk-bar span{flex:1}.mk-bar button{min-height:40px;border-radius:8px;border:0;font:inherit;font-weight:600;padding:0 12px;cursor:pointer}
-.mk-bar .later{background:none;color:#fff}.mk-bar .now{background:#0f7a49;color:#fff}@media(min-width:760px){.mk-bar{bottom:24px}}`;
-    document.head.append(css);
-    const bar = document.createElement('div'); bar.className = 'mk-bar'; bar.id = 'mk-a';
-    bar.innerHTML = '<span>Đã có bản mới.</span><button class="later">Để sau</button><button class="now">Tải lại (10)</button>';
-    document.body.append(bar);
-    const d = document.createElement('dialog'); d.className = 'ask'; d.id = 'mk-b';
-    d.innerHTML = '<h3>Đã có bản mới</h3><p>Trang sẽ tải lại sau 10 giây để mở bản mới.</p><div class="row"><button class="btn">Để sau</button><button class="btn primary">Tải lại (10)</button></div>';
-    document.body.append(d);
-  });
-  await shot(page, `MK-update-A-${scheme}`);
-  await page.evaluate(() => { document.getElementById('mk-a').remove(); document.getElementById('mk-b').showModal(); document.activeElement.blur(); });
-  await shot(page, `MK-update-B-${scheme}`);
-});
