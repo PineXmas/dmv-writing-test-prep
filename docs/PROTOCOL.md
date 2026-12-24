@@ -42,4 +42,6 @@ AI review is for taste only and only when Pine asks: [AI-REVIEW.md](AI-REVIEW.md
 1. Bump `version` in `package.json` (the only place) and add a `CHANGELOG.md` entry.
 2. Push the branch; wait for CI green.
 3. Push to `main`; CI checks, deploys GitHub Pages, then refreshes the README screenshots. Pull afterwards.
+   Confirm the live version with a plain page fetch (it shows "Phiên bản x.y.z"); never open the site in an AI-driven
+   browser to check it unless Pine says yes first (Pine, Dec 23). Behaviour is proven by the CI tests, not by a browser look.
 4. Update [STATE.md](STATE.md): version, what's done, what now waits on Pine.
