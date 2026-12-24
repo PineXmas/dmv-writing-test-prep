@@ -35,8 +35,9 @@ const page = async e => {
   // 'same' / 'new' / 'offline' / 'unknown' (version.json missing or broken: download the page as before)
   const check = fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(res => res.ok ? res.json() : null).then(v => v && typeof v.fp === 'string' ? fingerprint(saved).then(f => f === v.fp ? 'same' : 'new') : 'unknown', err => err instanceof TypeError ? 'offline' : 'unknown');
-  const net = check.then(k => k === 'new' || k === 'unknown' ? (pending = fetchPage(r, e)) : k);
-  e.waitUntil(net.then(x => x && x.stored, () => {}));
+  let dl = null; // the page download, if the check calls for one
+  const net = check.then(k => k === 'new' || k === 'unknown' ? (dl = pending = fetchPage(r, e)) : k);
+  e.waitUntil(net.catch(() => {}));
   const slow = new Promise(ok => setTimeout(() => ok(null), WAIT));
   try {
     const res = await Promise.race([net, slow]);
@@ -44,7 +45,7 @@ const page = async e => {
     if (res) return res;
   } catch (err) { return saved; } // the page broke off or the connection dropped: the saved page at once
   // Over WAIT ms: the slow screen. Once the saved page is the newest (same, or the new page saved), it opens it.
-  e.waitUntil(net.then(x => x === 'same' ? tell() : x && x.stored && x.stored.then(ok => ok && tell()), () => {}));
+  e.waitUntil(net.then(x => x === 'same' ? tell() : dl && dl.stored.then(ok => ok && tell()), () => {}));
   return slowScreen();
 };
 self.addEventListener('fetch', e => {
