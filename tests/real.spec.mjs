@@ -159,8 +159,7 @@ test('test lock, cases 1, 7, 10: Làm tiếp in a second tab moves the test ther
   await b.reload(); // case 10: a reload on the test page carries on the saved test and takes the key
   await expect(b.locator('#qpos')).toHaveText('Câu 3/20');
   await expect(b.locator('#lock-ask')).toBeHidden();
-  await page.locator('#q-next').click();
-  await expect(page.locator('#lock-ask')).toBeVisible();
+  await expect(page.locator('#lock-ask')).toBeVisible(); // and the other tab shows the note
 });
 
 test('test lock, cases 2, 3, 6, 11: a new test in another tab asks first; closing the tab with the key locks no one out', async ({ page, context }) => {
