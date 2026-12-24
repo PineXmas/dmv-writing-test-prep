@@ -4,7 +4,8 @@
 - Edit `src/index.html` (page, CSS, JS, pictures in the `ART` map) or `data/question-bank.json`. `src/static/` holds the
   extra GitHub Pages files (offline worker, manifest, icon, robots.txt, sitemap.xml); `src/fonts/` the web fonts.
 - Build tokens filled by `scripts/build.mjs`: `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`), `__COUNT__`,
-  and `/*FONTS*/` in `sw.js` (the font files the offline worker saves).
+  and `/*FONTS*/` in `sw.js` (the font files the offline worker saves). It also writes `dist/version.json` with the page's
+  fingerprint, which the offline worker checks first on each open.
 - CSS: follow the [style standard](UI-UX.md#style-standard-shared-styles-t-012-dec-22): shared colours, sizes and pieces; one rule per
   selector, added to the existing rule rather than as a second copy further down.
 - Size the task first: docs-only or tiny edits need no plan; anything that changes behaviour gets a short plan, and a
