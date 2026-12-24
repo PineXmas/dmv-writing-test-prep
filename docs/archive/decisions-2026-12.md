@@ -115,3 +115,11 @@ Moved from STATE.md "Waiting on Pine" (1.7.0 to 1.24.1); all confirmed as they a
 - 1.8.2: random-tap test runs 220 steps for each of 3 fixed seeds, phone and desktop. Why: about a minute of free CI time, and a failure replays exactly.
 - 1.8.1: page title "Luyện thi viết DMV California bằng tiếng Việt, đề thi thử miễn phí"; link-preview picture is the top of the home screen; one muted line at the bottom of home says what the page is. Why: basic SEO Pine asked for.
 - 1.7.0: stop dialog words "Dừng bài thi?", buttons "Làm tiếp" / "Dừng và chấm điểm"; choice captions "Chọn một đáp án" (self-test) and "Các lựa chọn" (Học).
+
+## Kept with Pine's "Release 1.25.0" (Dec 23 2026)
+- Test lock: a tab switched back to without a reload shows the note; only a reload takes the key by itself.
+- "Làm tiếp bài dang dở" updates at once when the other tab ends the test.
+- Back and Esc close the lock note like any box; that tab still saves nothing.
+- Leaving an old result while another tab has a test going keeps that result; the next result replaces it.
+- The lock note is a little wider on desktop so its buttons stay on one line.
+- **License wording:** MIT covers the code and the project's own writing; the handbook quotes and DMV sample questions in the bank keep the DMV's terms (my pick, released with Pine's word).

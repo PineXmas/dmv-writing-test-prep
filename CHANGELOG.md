@@ -2,7 +2,7 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
-## Unreleased (next: 1.25.0)
+## 1.25.0 — 2026-12-23
 - The test is locked to one tab (Pine, Dec 23): the tab that last starts or continues the test saves it; another tab saves nothing to it and shows "Bài thi đang mở ở nhiều tab" with "Tiếp tục ở tab này" or "Về Luyện thi". Câu hỏi and stats keep "the last change wins". Replaces the unreleased two-tab stats fix.
 - README: "Built by PineXmas with Claude (AI)."
 - Docs tidied (finished review list to the archive, test table, counts line).
