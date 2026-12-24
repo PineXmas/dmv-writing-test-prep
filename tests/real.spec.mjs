@@ -155,8 +155,7 @@ test('test lock, cases 1, 7, 10: Làm tiếp in a second tab moves the test ther
   await page.locator('#lock-here').click(); // "Tiếp tục ở tab này" takes the key and loads the latest save
   await expect(page.locator('#qpos')).toHaveText('Câu 3/20');
   await expect(page.locator('#q-next')).toBeEnabled(); // b's answer to Câu 3 is there
-  await b.locator('#q-next').click(); // b no longer has the key
-  await expect(b.locator('#lock-ask')).toBeVisible();
+  await expect(b.locator('#lock-ask')).toBeVisible(); // b no longer has the key: the note shows at once
   await b.reload(); // case 10: a reload on the test page carries on the saved test and takes the key
   await expect(b.locator('#qpos')).toHaveText('Câu 3/20');
   await expect(b.locator('#lock-ask')).toBeHidden();
@@ -214,7 +213,7 @@ test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test
   await tab(b, 'bank').click(); // B leaves its old result: A's settings stay
   expect(await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'))).toBe(setupA);
   await answer(page); await quitAndGrade(page); // case 9: only the latest result is kept
-  await b.goto(PAGE + '#result');
+  await b.reload(); // a saved result wins over the page it's on
   await expect(b.locator('#v-result')).toBeVisible();
   await expect(b.locator('#v-result')).toContainText('20 câu số cần nhớ');
 });
