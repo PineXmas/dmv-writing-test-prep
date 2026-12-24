@@ -123,3 +123,9 @@ Moved from STATE.md "Waiting on Pine" (1.7.0 to 1.24.1); all confirmed as they a
 - Leaving an old result while another tab has a test going keeps that result; the next result replaces it.
 - The lock note is a little wider on desktop so its buttons stay on one line.
 - **License wording:** MIT covers the code and the project's own writing; the handbook quotes and DMV sample questions in the bank keep the DMV's terms (my pick, released with Pine's word).
+
+## Kept with Pine's "Release 1.27.0" (Dec 24 2026)
+- Version file missing or broken and the page download fails too: the saved copy opens instead of a browser error page.
+- "Tiếp tục chờ" waits on the same download; if the phone stopped it in between, it starts again.
+- No version answer within 5 s but a late "new": the new page downloads quietly for the next open, with no message.
+- Also kept from the 1.27.0 rounds: fingerprint = first 16 hex of the page's SHA-256; the version check carries a time stamp; no focus ring when the slow screen opens; the slow screen follows the app's theme.

@@ -2,7 +2,7 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
-## Unreleased (next: 1.27.0)
+## 1.27.0 — 2026-12-24
 - Opening the site (Pine, Dec 24): a tiny version check comes first (the build writes the page's fingerprint, so every change counts). Same version: the saved page at once, no download. No internet, or no answer within 5 seconds: the saved page. New version: it downloads, and if that takes over 5 seconds a short screen offers "Dùng bản đã lưu" (taken by itself after a 5-second countdown) or "Tiếp tục chờ"; it opens at once if it finishes during the countdown. Replaces the silent switch after 3 seconds.
 - Fonts, icon and app info open from the saved copy of this version at once.
 
