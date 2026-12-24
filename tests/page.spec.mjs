@@ -315,7 +315,7 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
 });
 
 test.describe('served over http like GitHub Pages', () => {
-  let server, base, delay = 0, mark = '';
+  let server, base, delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0; // stall: headers at once, rest of the page later; cut: the page breaks off halfway; slowFiles: everything but the page waits
   test.beforeAll(async () => {
     const http = await import('node:http');
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -323,7 +323,11 @@ test.describe('served over http like GitHub Pages', () => {
       const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
       const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
       try { let body = readFileSync(file); if (mark && file.endsWith('index.html')) body = Buffer.from(body.toString().replace('</body>', mark + '</body>'));
-        if (delay) return setTimeout(() => { res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }, delay);
+        const head = () => res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream', 'content-length': body.length });
+        const page = file.endsWith('index.html');
+        if (page && (stall || cut)) { head(); res.write(body.subarray(0, body.length >> 1)); if (cut) return setTimeout(() => res.destroy(), 500); return setTimeout(() => res.end(body.subarray(body.length >> 1)), stall); }
+        if (!page && slowFiles && !file.endsWith('sw.js')) return setTimeout(() => { head(); res.end(body); }, slowFiles);
+        if (delay) return setTimeout(() => { head(); res.end(body); }, delay);
         res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }
       catch { res.writeHead(404); res.end(); }
     });
@@ -352,7 +356,7 @@ test.describe('served over http like GitHub Pages', () => {
     await page.reload();
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   };
-  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; } };
+  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; stall = 0; cut = false; slowFiles = 0; } };
   const newest = page => page.evaluate(() => document.documentElement.outerHTML.includes('newer-copy'));
 
   test('slow connection: after 5 s a choice; the saved copy opens by itself after the countdown or at once on a tap; a reload asks again', async ({ page }) => {
@@ -385,6 +389,36 @@ test.describe('served over http like GitHub Pages', () => {
       await page.locator('#sw-wait').click();
       await expect(page.locator('#go-rand')).toBeVisible({ timeout: 15000 });
       expect(await newest(page)).toBe(true);
+    });
+  });
+
+  test('slow connection: the 5 s cover the whole page (it arrives slowly after its first bytes); a page cut off halfway opens the saved copy', async ({ page }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    await slow(page, 0, async () => {
+      stall = 30000; const t0 = Date.now();
+      page.reload().catch(() => {});
+      await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 }); // first bytes at once, the rest stalls: still the slow screen
+      expect(Date.now() - t0).toBeLessThan(8000);
+    });
+    await slow(page, 0, async () => {
+      cut = true; const t0 = Date.now();
+      await page.goto(base);
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 5000 }); // broke off after half a second: the saved copy, no slow screen
+      expect(Date.now() - t0).toBeLessThan(4500);
+      await expect(page.locator('#sw-slow')).toHaveCount(0);
+    });
+  });
+
+  test('slow connection: fonts, icon and app info come from the saved copy without waiting on the network', async ({ page }) => {
+    test.setTimeout(60000);
+    await installed(page);
+    await slow(page, 0, async () => {
+      slowFiles = 20000;
+      const ms = await page.evaluate(async () => { const t = performance.now(); await Promise.all(['manifest.webmanifest', 'icon.svg'].map(f => fetch(f).then(r => r.text()))); return performance.now() - t; });
+      expect(ms).toBeLessThan(2000);
+      await page.reload();
+      await expect.poll(() => page.evaluate(() => document.fonts.check('16px "Be Vietnam Pro"') && document.fonts.status === 'loaded'), { timeout: 3000 }).toBe(true);
     });
   });
 

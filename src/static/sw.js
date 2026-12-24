@@ -8,7 +8,7 @@ const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', /*F
 const WAIT = 5000, FRESH = 30000;
 let pick = null, pending = null, freshAt = 0; // the choice made on the slow screen, the page still loading, when the newest page arrived
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))) /* fresh files for each release, not the browser's old ones */.then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -16,7 +16,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('message', e => { if (e.data === 'saved' || e.data === 'wait') { pick = e.data; if (e.ports[0]) e.ports[0].postMessage('ok'); } });
 const save = (r, res) => { if (res.ok) { const copy = res.clone(); return caches.open(CACHE).then(c => c.put(r, copy)); } return Promise.resolve(); };
 const fetchPage = (r, e) => {
-  const p = fetch(r);
+  // The page counts as arrived only once all of it is read, so a page that trickles in or breaks off halfway is slow, not here.
+  const p = fetch(r).then(res => res.ok ? res.arrayBuffer().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers })) : res);
   p.stored = p.then(res => save(r, res).then(() => res.ok), () => false); // the page is saved for next time either way
   e.waitUntil(p.stored);
   p.stored.then(() => { if (pending === p) pending = null; });
@@ -37,8 +38,8 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== self.location.origin) return;
   if (r.mode === 'navigate') { e.respondWith(page(e)); return; }
-  // Fonts, icon, manifest: network first, saved copy when there is no connection.
-  e.respondWith(fetch(r).then(res => { e.waitUntil(save(r, res)); return res; }).catch(() => caches.match(r, { ignoreSearch: true })));
+  // Fonts, icon, manifest: this version's saved copy at once (each release saves its own on install); the network only for what isn't saved.
+  e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: true })).then(m => m || fetch(r).then(res => { e.waitUntil(save(r, res)); return res; })));
 });
 const FONTCSS = /*FONTCSS*/;
 const slowScreen = () => new Response(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
