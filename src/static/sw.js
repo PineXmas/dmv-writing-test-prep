@@ -1,9 +1,6 @@
-// Offline support for the GitHub Pages copy (Pine, Dec 24). Each open first asks for the tiny version.json:
-// the same fingerprint as the saved page opens the saved page at once; a new one downloads the page; no internet
-// opens the saved page. If the check and download take over WAIT ms, a short screen offers the saved page
-// ("Dùng bản đã lưu", taken by itself after a 5 s countdown) or "Tiếp tục chờ" (wait as if nothing were saved);
-// if the new page arrives during the countdown, it opens at once. A missing or broken version.json acts as
-// if there were no check: the page is downloaded as before.
+// Offline support for the GitHub Pages copy. Each open first asks for the tiny version.json (the page's fingerprint,
+// written by the build); the rules are above page() below. The slow screen offers "Dùng bản đã lưu" (taken by itself
+// after a 5 s countdown) or "Tiếp tục chờ" (wait for the new page).
 const CACHE = 'vndmv-__VERSION__';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', /*FONTS*/];
 const WAIT = 5000;
@@ -27,25 +24,26 @@ const fetchPage = (r, e) => {
 // The page's fingerprint, as scripts/build.mjs writes it into version.json (first 16 hex of its SHA-256).
 const fingerprint = res => res.clone().arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)).then(h => [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16));
 const tell = () => self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(c => c.postMessage('fresh'))); // the saved page is now the newest: the slow screen opens it
+// Six rules (Pine, Dec 24), one 5 s clock from the open: same version = saved page at once; new and downloaded within
+// 5 s = it opens; new and not finished at 5 s = the slow screen; no internet = saved page at once; no answer about the
+// version at 5 s = saved page, no screen (a late "new" still downloads in the background for the next open);
+// version.json missing or broken = the page downloads as usual and the browser handles it (saved page if it fails).
 const page = async e => {
   const r = e.request, choice = pick; pick = null;
   const saved = (await caches.match(r, { ignoreSearch: true })) || (await caches.match('./index.html'));
   if (saved && choice === 'saved') return saved;
-  if (!saved || choice === 'wait') return (choice === 'wait' && pending) || (pending = fetchPage(r, e)); // first visit, or "Tiếp tục chờ": no saved page to fall back on
-  // 'same' / 'new' / 'offline' / 'unknown' (version.json missing or broken: download the page as before)
+  if (!saved) return (pending = fetchPage(r, e)); // first visit: nothing saved yet
+  if (choice === 'wait') return pending || (pending = fetchPage(r, e)); // "Tiếp tục chờ": the new page's download under way (or again, if the worker restarted)
+  const end = Date.now() + WAIT, late = () => new Promise(ok => setTimeout(() => ok('late'), Math.max(0, end - Date.now())));
   const check = fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(res => res.ok ? res.json() : null).then(v => v && typeof v.fp === 'string' ? fingerprint(saved).then(f => f === v.fp ? 'same' : 'new') : 'unknown', err => err instanceof TypeError ? 'offline' : 'unknown');
-  let dl = null; // the page download, if the check calls for one
-  const net = check.then(k => k === 'new' || k === 'unknown' ? (dl = pending = fetchPage(r, e)) : k);
-  e.waitUntil(net.catch(() => {}));
-  const slow = new Promise(ok => setTimeout(() => ok(null), WAIT));
-  try {
-    const res = await Promise.race([net, slow]);
-    if (res === 'same' || res === 'offline') return saved;
-    if (res) return res;
-  } catch (err) { return saved; } // the page broke off or the connection dropped: the saved page at once
-  // Over WAIT ms: the slow screen. Once the saved page is the newest (same, or the new page saved), it opens it.
-  e.waitUntil(net.then(x => x === 'same' ? tell() : dl && dl.stored.then(ok => ok && tell()), () => {}));
+  const k = await Promise.race([check, late()]);
+  if (k === 'same' || k === 'offline') return saved;
+  if (k === 'late') { e.waitUntil(check.then(x => x === 'new' ? (pending = fetchPage(r, e)).stored : null)); return saved; }
+  if (k === 'unknown') return (pending = fetchPage(r, e)).catch(() => saved);
+  const dl = pending = fetchPage(r, e); // a new version, for sure
+  try { const res = await Promise.race([dl, late()]); if (res !== 'late') return res; } catch (err) { return saved; } // broke off: the saved page
+  e.waitUntil(dl.stored.then(ok => ok && tell())); // finished during the countdown: the slow screen opens it
   return slowScreen();
 };
 self.addEventListener('fetch', e => {

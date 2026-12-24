@@ -15,8 +15,14 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 - **The test is locked to one tab (Pine, Dec 23):** one unfinished test is saved, and the tab that last starts it or taps "Làm tiếp bài dang dở" holds its key (`vndmv.lock.v1`). A tab without the key saves nothing to the test (no answer, grading or stats) and, on the test page, shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi". A reload on the test page takes the key. Starting a test, Làm lại câu sai and Làm đề khác read the saved test fresh and ask "Bỏ bài đó?" if one is there. Leaving an old result page while another tab has a test going keeps that tab's settings. Only the latest result is kept. Everything else (Câu hỏi, stats) has no lock: the last change wins. Private tabs keep their own storage and aren't covered.
 
 ## Loading (Pine, Dec 24)
-- Each open or reload first asks the site for the tiny `version.json`, which holds a fingerprint of the page made by the build (any change to the page counts). Same as the saved page: the saved page opens at once, with no page download. New: the page is downloaded, then opens. No internet: the saved page opens at once. A missing or broken `version.json`: the page is downloaded as if there were no check.
-- If the check and the download take over 5 seconds, a screen says "Mạng chậm, chưa tải được bản mới nhất." with "Dùng bản đã lưu (5)" (counts down; at 0, or on a tap, the saved page opens) and "Tiếp tục chờ" (waits as if nothing were saved; the browser shows its own error if the page never comes). If the new page arrives during the countdown, it opens at once. A page that breaks off halfway opens the saved page. A reload starts over. The first visit has no saved page, so it just waits.
+Each open or reload first asks the site for the tiny `version.json` (the page's fingerprint, made by the build, so any change counts). One 5-second clock runs from the open:
+1. **Same version:** the saved page opens at once, with no page download.
+2. **New version, downloaded within 5 s:** it opens.
+3. **New version, not finished at 5 s:** a screen says "Mạng chậm, chưa tải được bản mới nhất." with "Dùng bản đã lưu (5)" (counts down; at 0, or on a tap, the saved page opens) and "Tiếp tục chờ" (waits for the new page already downloading). If it finishes during the countdown, it opens at once. A page that breaks off opens the saved page.
+4. **No internet:** the saved page opens at once.
+5. **No answer about the version at 5 s:** the saved page opens, with no screen. A late "new" answer still downloads the new page in the background for the next open.
+6. **`version.json` missing or broken:** the page downloads as usual and the browser handles it, with no screen; the saved page if the download fails.
+The screen shows only when a new version is known for sure. The first visit has no saved page, so it just waits. A reload starts over.
 
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.

@@ -316,7 +316,7 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
 });
 
 test.describe('served over http like GitHub Pages', () => {
-  let server, base, delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0; // pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway; slowFiles: everything but the page waits
+  let server, base, delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0, sent = 0; // pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway; slowFiles: everything but the page waits
   test.beforeAll(async () => {
     const http = await import('node:http');
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -335,7 +335,7 @@ test.describe('served over http like GitHub Pages', () => {
         if (page && (stall || cut)) { head(); res.write(body.subarray(0, body.length >> 1)); if (cut) return setTimeout(() => res.destroy(), 500); return setTimeout(() => res.end(body.subarray(body.length >> 1)), stall); }
         if (page && pageDelay) return setTimeout(() => { head(); res.end(body); }, pageDelay);
         if (!page && slowFiles && !file.endsWith('sw.js') && !file.endsWith('version.json')) return setTimeout(() => { head(); res.end(body); }, slowFiles);
-        if (delay) return setTimeout(() => { head(); res.end(body); }, delay);
+        if (delay) return setTimeout(() => { head(); res.end(body); if (page) sent++; }, delay);
         res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }
       catch { res.writeHead(404); res.end(); }
     });
@@ -344,7 +344,7 @@ test.describe('served over http like GitHub Pages', () => {
   });
   test.afterAll(() => server.close());
 
-  test('works offline after the first visit', async ({ page, context }) => {
+  test('rule 4: works offline after the first visit (no internet: the saved page at once)', async ({ page, context }) => {
     await page.goto(base);
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload(); // now controlled by the service worker, which saves a fresh copy
@@ -367,10 +367,14 @@ test.describe('served over http like GitHub Pages', () => {
   const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; stall = 0; cut = false; slowFiles = 0; pageDelay = 0; vmode = ''; } };
   const newest = page => page.evaluate(() => document.documentElement.outerHTML.includes('newer-copy'));
 
-  test('slow connection: after 5 s a choice; the saved copy opens by itself after the countdown or at once on a tap; a reload asks again', async ({ page }) => {
+  // The six rules (Pine, Dec 24): 1 same = saved at once; 2 new within 5 s = it opens; 3 new not finished at 5 s = the
+  // slow screen; 4 no internet = saved at once; 5 no answer about the version at 5 s = saved, no screen; 6 version file
+  // missing or broken = normal download, no screen.
+  test('rule 3: a new version not finished at 5 s shows the choice; the countdown or a tap opens the saved page; a reload asks again', async ({ page }) => {
     test.setTimeout(90000);
     await installed(page);
-    await slow(page, 30000, async () => {
+    await slow(page, 0, async () => {
+      pageDelay = 30000;
       const t0 = Date.now();
       page.reload().catch(() => {});
       await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
@@ -388,19 +392,38 @@ test.describe('served over http like GitHub Pages', () => {
     });
   });
 
-  test('slow connection: Tiếp tục chờ waits for the newest page', async ({ page }) => {
+  test('rule 3: Tiếp tục chờ waits for the new page already downloading', async ({ page }) => {
     test.setTimeout(90000);
     await installed(page);
-    await slow(page, 9000, async () => {
+    await slow(page, 0, async () => {
+      pageDelay = 9000; hits = 0;
       page.reload().catch(() => {});
       await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
       await page.locator('#sw-wait').click();
       await expect(page.locator('#go-rand')).toBeVisible({ timeout: 15000 });
       expect(await newest(page)).toBe(true);
+      expect(hits).toBe(1); // the same download, not a second one
     });
   });
 
-  test('slow connection: the 5 s cover the whole page (it arrives slowly after its first bytes); a page cut off halfway opens the saved copy', async ({ page }) => {
+  test('rule 5: no answer about the version at 5 s opens the saved page with no screen; a late "new" downloads in the background for the next open', async ({ page }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    await slow(page, 8000, async () => { // everything waits 8 s, the version file too
+      hits = 0; sent = 0; const t0 = Date.now();
+      page.reload().catch(() => {});
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 8000 });
+      const took = Date.now() - t0; expect(took).toBeGreaterThan(4000); expect(took).toBeLessThan(7500);
+      await expect(page.locator('#sw-slow')).toHaveCount(0);
+      expect(await newest(page)).toBe(false);
+      await expect.poll(() => sent, { timeout: 25000 }).toBe(1); // the late "new" answer started the download, which finished
+      delay = 0; await page.waitForTimeout(500); hits = 0;
+      await page.reload(); await expect(page.locator('#go-rand')).toBeVisible();
+      expect(await newest(page)).toBe(true); expect(hits).toBe(0); // next open: the new page, already saved
+    });
+  });
+
+  test('rule 3: the 5 s cover the whole page (it arrives slowly after its first bytes); a page cut off halfway opens the saved copy', async ({ page }) => {
     test.setTimeout(90000);
     await installed(page);
     await slow(page, 0, async () => {
@@ -418,7 +441,7 @@ test.describe('served over http like GitHub Pages', () => {
     });
   });
 
-  test('version check: the same version opens the saved page with no page download; a new one downloads it', async ({ page }) => {
+  test('rules 1 and 2: the same version opens the saved page with no page download; a new one downloads and opens', async ({ page }) => {
     await installed(page);
     hits = 0; const t0 = Date.now();
     await page.reload();
@@ -434,8 +457,16 @@ test.describe('served over http like GitHub Pages', () => {
     });
   });
 
-  test('version check: a missing or broken version file downloads the page as before; a new version file with the old page still behind it causes no loop', async ({ page }) => {
+  test('rule 6: a missing or broken version file downloads the page as usual with no screen, even when slow; a new version file with the old page still behind it causes no loop', async ({ page }) => {
+    test.setTimeout(60000);
     await installed(page);
+    await slow(page, 0, async () => {
+      vmode = 'missing'; pageDelay = 7000; const t0 = Date.now();
+      page.reload().catch(() => {});
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 12000 });
+      expect(Date.now() - t0).toBeGreaterThan(6500); // the browser waited for the page
+      await expect(page.locator('#sw-slow')).toHaveCount(0); expect(await newest(page)).toBe(true);
+    });
     for (const m of ['missing', 'broken']) await slow(page, 0, async () => {
       vmode = m; hits = 0;
       await page.reload();
@@ -463,7 +494,7 @@ test.describe('served over http like GitHub Pages', () => {
     });
   });
 
-  test('slow connection: the newest page arriving during the countdown opens at once', async ({ page }) => {
+  test('rule 3: the new page arriving during the countdown opens at once', async ({ page }) => {
     test.setTimeout(90000);
     await installed(page);
     await slow(page, 0, async () => {
