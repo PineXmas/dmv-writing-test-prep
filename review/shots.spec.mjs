@@ -257,3 +257,34 @@ for (const scheme of ['light', 'dark']) test(`test lock note, ${scheme}`, async 
   await page.locator('#lock-ask').waitFor();
   await shot(page, `LOCK-note-${scheme}`);
 });
+
+// Slow connection screen (Pine, Dec 24), SLOW-<scheme>: served over http so the offline worker runs; the network then answers after 20 s.
+test.describe('slow connection screen', () => {
+  let server, base, delay = 0;
+  test.beforeAll(async () => {
+    const http = await import('node:http'); const { readFileSync } = await import('node:fs');
+    const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+    server = http.createServer((req, res) => {
+      const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
+      const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
+      let body; try { body = readFileSync(file); } catch { res.writeHead(404); return res.end(); }
+      const send = () => { res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); };
+      if (delay && file.endsWith('index.html')) setTimeout(send, delay); else send();
+    });
+    await new Promise(r => server.listen(0, 'localhost', r));
+    base = `http://localhost:${server.address().port}/app/`;
+  });
+  test.afterAll(() => { server.closeAllConnections?.(); server.close(); });
+  for (const scheme of ['light', 'dark']) test(`slow connection screen, ${scheme}`, async ({ page }) => {
+    test.setTimeout(60000);
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(base); await page.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    delay = 20000;
+    page.reload().catch(() => {});
+    await page.locator('#sw-slow').waitFor({ timeout: 12000 });
+    await page.waitForTimeout(300);
+    await shot(page, `SLOW-${scheme}`);
+    delay = 0;
+  });
+});

@@ -26,7 +26,8 @@ mkdirSync(join(root, 'dist/fonts'), { recursive: true });
 const fonts = readdirSync(join(root, 'src/fonts')).filter(f => f.endsWith('.woff2'));
 for (const f of readdirSync(join(root, 'src/fonts'))) copyFileSync(join(root, 'src/fonts', f), join(root, 'dist/fonts', f));
 const fontList = fonts.map(f => `'./fonts/${f}'`).join(', ');
-for (const f of readdirSync(join(root, 'src/static'))) writeFileSync(join(root, 'dist', f), read(`src/static/${f}`).replaceAll('__VERSION__', version).replaceAll('__SITE__', site).replace('/*FONTS*/', fontList));
+const fontCss = (read('src/index.html').match(/@font-face\{[^}]*\}/g) || []).join(''); // the slow-connection screen in sw.js uses the same fonts
+for (const f of readdirSync(join(root, 'src/static'))) writeFileSync(join(root, 'dist', f), read(`src/static/${f}`).replaceAll('__VERSION__', version).replaceAll('__SITE__', site).replace('/*FONTS*/', fontList).replace('/*FONTCSS*/', () => JSON.stringify(fontCss)));
 // Link-preview picture for shared links (1200x630, top of the home screen; binary copy).
 copyFileSync(join(root, 'docs/og.png'), join(root, 'dist/og.png'));
 console.log(`built dist/index.html v${version} (${bank.questions.length} questions, ${(html.length / 1024).toFixed(0)} KB)`);

@@ -14,8 +14,9 @@ How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStor
 
 - **The test is locked to one tab (Pine, Dec 23):** one unfinished test is saved, and the tab that last starts it or taps "Làm tiếp bài dang dở" holds its key (`vndmv.lock.v1`). A tab without the key saves nothing to the test (no answer, grading or stats) and, on the test page, shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi". A reload on the test page takes the key. Starting a test, Làm lại câu sai and Làm đề khác read the saved test fresh and ask "Bỏ bài đó?" if one is there. Leaving an old result page while another tab has a test going keeps that tab's settings. Only the latest result is kept. Everything else (Câu hỏi, stats) has no lock: the last change wins. Private tabs keep their own storage and aren't covered.
 
-## Loading (Pine, Dec 23)
-- After the first visit the site opens without a connection. On a slow connection it waits about 3 seconds for the network, then shows the saved copy; the newer copy still arrives in the background and shows on the next visit.
+## Loading (Pine, Dec 24)
+- After the first visit the site opens without a connection: with no connection at all, the saved copy opens at once.
+- Slow connection: if the page hasn't arrived after 5 seconds, a screen says "Mạng chậm, chưa tải được bản mới nhất." with "Dùng bản đã lưu (5)" (counts down; at 0, or on a tap, the saved copy opens) and "Tiếp tục chờ" (waits as if nothing were saved; the browser shows its own error if the page never comes). If the newest page arrives during the countdown, it opens at once. A reload starts over. The first visit has no saved copy, so it just waits.
 
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.

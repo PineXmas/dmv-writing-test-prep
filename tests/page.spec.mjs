@@ -345,23 +345,60 @@ test.describe('served over http like GitHub Pages', () => {
     await context.setOffline(false);
   });
 
-  test('a slow connection shows the saved copy after about 3 seconds and saves the newer one for next time', async ({ page }) => {
-    test.setTimeout(60000);
+  // Slow connection (Pine, Dec 24): 5 s, then a choice; the newest page still arrives in the background.
+  const installed = async page => {
     await page.goto(base);
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload();
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-    delay = 8000; mark = '<!--newer-copy-->';
-    try {
+  };
+  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; } };
+  const newest = page => page.evaluate(() => document.documentElement.outerHTML.includes('newer-copy'));
+
+  test('slow connection: after 5 s a choice; the saved copy opens by itself after the countdown or at once on a tap; a reload asks again', async ({ page }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    await slow(page, 30000, async () => {
       const t0 = Date.now();
-      await page.reload({ waitUntil: 'domcontentloaded' });
+      page.reload().catch(() => {});
+      await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
+      const took = Date.now() - t0; expect(took).toBeGreaterThan(4000); expect(took).toBeLessThan(8000);
+      await expect(page.locator('#sw-saved')).toContainText('Dùng bản đã lưu (');
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 9000 }); // the countdown ran out: the saved copy
+      expect(Date.now() - t0).toBeGreaterThan(9000);
+      expect(await newest(page)).toBe(false);
+      page.reload().catch(() => {});
+      await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 }); // a reload starts over
+      const t1 = Date.now();
+      await page.locator('#sw-saved').click();
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 3000 });
+      expect(Date.now() - t1).toBeLessThan(3000);
+    });
+  });
+
+  test('slow connection: Tiếp tục chờ waits for the newest page', async ({ page }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    await slow(page, 9000, async () => {
+      page.reload().catch(() => {});
+      await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
+      await page.locator('#sw-wait').click();
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 15000 });
+      expect(await newest(page)).toBe(true);
+    });
+  });
+
+  test('slow connection: the newest page arriving during the countdown opens at once', async ({ page }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    await slow(page, 7000, async () => {
+      const t0 = Date.now();
+      page.reload().catch(() => {});
+      await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
+      await expect.poll(() => newest(page).catch(() => false), { timeout: 8000 }).toBe(true); // opened before the countdown ran out
       await expect(page.locator('#go-rand')).toBeVisible();
-      const took = Date.now() - t0;
-      expect(took).toBeGreaterThan(2500);
-      expect(took).toBeLessThan(7000); // the saved copy, not the 8 s network answer
-      expect(await page.content()).not.toContain('newer-copy');
-      await expect.poll(() => page.evaluate(async () => { const m = await caches.match(location.href); return m ? (await m.text()).includes('newer-copy') : false; }), { timeout: 20000 }).toBe(true);
-    } finally { delay = 0; mark = ''; }
+      expect(Date.now() - t0).toBeLessThan(10000);
+    });
   });
 });
 

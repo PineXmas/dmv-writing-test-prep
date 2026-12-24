@@ -32,4 +32,4 @@ Pine kept every small choice up to 1.26.0 on Dec 23 ("Keep all", then "Release 1
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine. Old branches claude/review-base, claude/mockups-dec22 and claude/mockups-dec22b are not needed (Pine can delete them on GitHub; never merge them). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: 1.26.0 is live (Dec 23): slow-connection fallback, on top of 1.25.0 (test lock, MIT license). Nothing waits on Pine. New work only on Pine's word; follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.26.0 is live (Dec 23): slow-connection fallback, on top of 1.25.0 (test lock, MIT license). The slow-connection choice screen (Pine's go to build, Dec 24) is on the work branch as 1.27.0, waiting for Pine's look at the pictures and the release word. New work only on Pine's word; follow [PROTOCOL](PROTOCOL.md) for any change.
