@@ -1,9 +1,9 @@
 # State
 
-Last updated: 2026-12-23 (live v1.25.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
+Last updated: 2026-12-23 (live v1.26.0). Current facts only; history is in `CHANGELOG.md` and [archive/](archive/).
 
 ## Where things stand
-- **Live:** v1.25.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
+- **Live:** v1.26.0 (206 questions) at https://pinexmas.github.io/dmv-writing-test-prep/ (the only live copy).
 - **Bank:** 206 questions, 14 topics, numbers #1–206 in topic order with no gaps (renumbered once in 1.18.0; old-to-new list in project files). 54 Thường gặp under the 1.14.0 rule. All 40 questions of the 4 current DMV Vietnamese sample tests are in, tagged Đề mẫu DMV, checked against the 2025 Vietnamese handbook
   (no 2026 edition as of Dec 16). 10 claims flagged and kept out of tests.
 - **Checks:** bank check + its proof, browser tests (screens, rulebook, flows, UX, real-life cases) and the random-tap stress test all pass in CI on every push ([PROTOCOL](PROTOCOL.md#testing)).
@@ -26,10 +26,10 @@ Content rules that still apply. The page design and behavior live in [UI-UX](UI-
 | T-004 | AI real-user review on the live site (all 6 chunks ran Dec 22-23; findings decided and fixed in 1.24.0) | small per run | only when Pine asks ([AI-REVIEW](AI-REVIEW.md)) |
 
 ## Waiting on Pine
-Pine kept every small choice up to 1.25.0 on Dec 23 ("Keep all", then "Release 1.25.0"); the list is in [archive/decisions-2026-12.md](archive/decisions-2026-12.md). Add new ones here, one line each with why.
+Pine kept every small choice up to 1.26.0 on Dec 23 ("Keep all", then "Release 1.25.0"); the list is in [archive/decisions-2026-12.md](archive/decisions-2026-12.md). Add new ones here, one line each with why.
 
 ## Outside the repo
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine. Old branches claude/review-base, claude/mockups-dec22 and claude/mockups-dec22b are not needed (Pine can delete them on GitHub; never merge them). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: 1.25.0 is live (Dec 23): test locked to one tab, MIT license, README credit. The weak-connection fallback (Pine OK'd Dec 23) is on the work branch as 1.26.0, waiting for Pine's release word. Follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.26.0 is live (Dec 23): slow-connection fallback, on top of 1.25.0 (test lock, MIT license). Nothing waits on Pine. New work only on Pine's word; follow [PROTOCOL](PROTOCOL.md) for any change.

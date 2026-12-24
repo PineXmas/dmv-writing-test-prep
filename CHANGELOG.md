@@ -2,7 +2,7 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
-## Unreleased (next: 1.26.0)
+## 1.26.0 — 2026-12-23
 - Slow connection: the page waits about 3 seconds for the network, then opens the saved copy; the newer copy is saved in the background for next time.
 
 ## 1.25.0 — 2026-12-23
