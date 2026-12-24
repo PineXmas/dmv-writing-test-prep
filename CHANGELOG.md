@@ -3,7 +3,9 @@
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
 ## Unreleased (next: 1.27.0)
-- Slow connection (Pine, Dec 24): after 5 seconds a short screen offers "Dùng bản đã lưu" (taken by itself after a 5-second countdown) or "Tiếp tục chờ", in place of the silent switch after 3 seconds. No connection: the saved copy at once. The newest page arriving during the countdown opens at once. The 5 seconds cover the whole page, and a page cut off halfway opens the saved copy. Fonts, icon and app info open from the saved copy of this version at once.
+- Opening the site (Pine, Dec 24): a tiny version check comes first. Same version: the saved page opens at once, with no download. New version: the page downloads. No internet: the saved page. The build writes the page's fingerprint, so every change counts.
+- Slow connection: if the check and download take over 5 seconds, a short screen offers "Dùng bản đã lưu" (taken by itself after a 5-second countdown) or "Tiếp tục chờ"; a new page arriving during the countdown opens at once; a page cut off halfway opens the saved page. Replaces the silent switch after 3 seconds.
+- Fonts, icon and app info open from the saved copy of this version at once.
 
 ## 1.26.0 — 2026-12-23
 - Slow connection: the page waits about 3 seconds for the network, then opens the saved copy; the newer copy is saved in the background for next time.

@@ -1,6 +1,7 @@
 // Browser tests that click through the page like a person would.
 // Deterministic: no AI, no network. Run with `npm run check` (builds first).
 import { test, expect } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -315,18 +316,25 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
 });
 
 test.describe('served over http like GitHub Pages', () => {
-  let server, base, delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0; // stall: headers at once, rest of the page later; cut: the page breaks off halfway; slowFiles: everything but the page waits
+  let server, base, delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0; // pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway; slowFiles: everything but the page waits
   test.beforeAll(async () => {
     const http = await import('node:http');
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
     server = http.createServer((req, res) => {
       const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
       const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
-      try { let body = readFileSync(file); if (mark && file.endsWith('index.html')) body = Buffer.from(body.toString().replace('</body>', mark + '</body>'));
+      const marked = b => mark ? Buffer.from(b.toString().replace('</body>', mark + '</body>')) : b;
+      if (file.endsWith('version.json')) { // the build's version.json, but for the page this server sends now
+        const fp = createHash('sha256').update(marked(readFileSync(resolve('dist/index.html')))).digest('hex').slice(0, 16);
+        const send = () => { if (vmode === 'missing') { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': 'application/json' }); res.end(vmode === 'broken' ? '{not json' : JSON.stringify({ fp })); };
+        return delay ? setTimeout(send, delay) : send();
+      }
+      try { let body = readFileSync(file); if (file.endsWith('index.html')) { hits++; if (vmode !== 'stale') body = marked(body); }
         const head = () => res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream', 'content-length': body.length });
         const page = file.endsWith('index.html');
         if (page && (stall || cut)) { head(); res.write(body.subarray(0, body.length >> 1)); if (cut) return setTimeout(() => res.destroy(), 500); return setTimeout(() => res.end(body.subarray(body.length >> 1)), stall); }
-        if (!page && slowFiles && !file.endsWith('sw.js')) return setTimeout(() => { head(); res.end(body); }, slowFiles);
+        if (page && pageDelay) return setTimeout(() => { head(); res.end(body); }, pageDelay);
+        if (!page && slowFiles && !file.endsWith('sw.js') && !file.endsWith('version.json')) return setTimeout(() => { head(); res.end(body); }, slowFiles);
         if (delay) return setTimeout(() => { head(); res.end(body); }, delay);
         res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }
       catch { res.writeHead(404); res.end(); }
@@ -356,7 +364,7 @@ test.describe('served over http like GitHub Pages', () => {
     await page.reload();
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   };
-  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; stall = 0; cut = false; slowFiles = 0; } };
+  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; stall = 0; cut = false; slowFiles = 0; pageDelay = 0; vmode = ''; } };
   const newest = page => page.evaluate(() => document.documentElement.outerHTML.includes('newer-copy'));
 
   test('slow connection: after 5 s a choice; the saved copy opens by itself after the countdown or at once on a tap; a reload asks again', async ({ page }) => {
@@ -410,6 +418,39 @@ test.describe('served over http like GitHub Pages', () => {
     });
   });
 
+  test('version check: the same version opens the saved page with no page download; a new one downloads it', async ({ page }) => {
+    await installed(page);
+    hits = 0; const t0 = Date.now();
+    await page.reload();
+    await expect(page.locator('#go-rand')).toBeVisible();
+    expect(hits).toBe(0); // same fingerprint: no page download
+    expect(Date.now() - t0).toBeLessThan(3000);
+    await slow(page, 0, async () => {
+      await page.reload();
+      await expect(page.locator('#go-rand')).toBeVisible();
+      expect(hits).toBe(1); expect(await newest(page)).toBe(true); // a new fingerprint: the new page, downloaded once
+      hits = 0; await page.reload(); await expect(page.locator('#go-rand')).toBeVisible();
+      expect(hits).toBe(0); expect(await newest(page)).toBe(true); // and now it's the saved one
+    });
+  });
+
+  test('version check: a missing or broken version file downloads the page as before; a new version file with the old page still behind it causes no loop', async ({ page }) => {
+    await installed(page);
+    for (const m of ['missing', 'broken']) await slow(page, 0, async () => {
+      vmode = m; hits = 0;
+      await page.reload();
+      await expect(page.locator('#go-rand')).toBeVisible();
+      expect(hits).toBe(1); expect(await newest(page)).toBe(true);
+    });
+    await slow(page, 0, async () => {
+      mark = '<!--another-copy-->'; vmode = 'stale'; hits = 0; // version.json already new, the page still the old one
+      await page.reload(); await expect(page.locator('#go-rand')).toBeVisible();
+      await page.reload(); await expect(page.locator('#go-rand')).toBeVisible();
+      expect(hits).toBe(2); // one download per open, no reload loop
+      expect(await page.evaluate(() => document.documentElement.outerHTML.includes('another-copy'))).toBe(false);
+    });
+  });
+
   test('slow connection: fonts, icon and app info come from the saved copy without waiting on the network', async ({ page }) => {
     test.setTimeout(60000);
     await installed(page);
@@ -425,7 +466,8 @@ test.describe('served over http like GitHub Pages', () => {
   test('slow connection: the newest page arriving during the countdown opens at once', async ({ page }) => {
     test.setTimeout(90000);
     await installed(page);
-    await slow(page, 7000, async () => {
+    await slow(page, 0, async () => {
+      pageDelay = 7000;
       const t0 = Date.now();
       page.reload().catch(() => {});
       await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 });

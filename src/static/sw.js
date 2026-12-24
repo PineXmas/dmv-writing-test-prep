@@ -1,12 +1,13 @@
-// Offline support for the GitHub Pages copy. Network first, so you always get the newest
-// version when online; the saved copy is used when there is no connection.
-// Slow connection (Pine, Dec 24): after WAIT ms without the page, a short screen offers the saved copy
-// ("Dùng bản đã lưu", taken by itself after a 5 s countdown) or "Tiếp tục chờ" (wait as if nothing were saved).
-// The newest page still arrives in the background; if it comes during the countdown, it opens at once.
+// Offline support for the GitHub Pages copy (Pine, Dec 24). Each open first asks for the tiny version.json:
+// the same fingerprint as the saved page opens the saved page at once; a new one downloads the page; no internet
+// opens the saved page. If the check and download take over WAIT ms, a short screen offers the saved page
+// ("Dùng bản đã lưu", taken by itself after a 5 s countdown) or "Tiếp tục chờ" (wait as if nothing were saved);
+// if the new page arrives during the countdown, it opens at once. A missing or broken version.json acts as
+// if there were no check: the page is downloaded as before.
 const CACHE = 'vndmv-__VERSION__';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', /*FONTS*/];
-const WAIT = 5000, FRESH = 30000;
-let pick = null, pending = null, freshAt = 0; // the choice made on the slow screen, the page still loading, when the newest page arrived
+const WAIT = 5000;
+let pick = null, pending = null; // the choice made on the slow screen, the page still loading
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))) /* fresh files for each release, not the browser's old ones */.then(() => self.skipWaiting()));
 });
@@ -23,15 +24,27 @@ const fetchPage = (r, e) => {
   p.stored.then(() => { if (pending === p) pending = null; });
   return p;
 };
+// The page's fingerprint, as scripts/build.mjs writes it into version.json (first 16 hex of its SHA-256).
+const fingerprint = res => res.clone().arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)).then(h => [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16));
+const tell = () => self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(c => c.postMessage('fresh'))); // the saved page is now the newest: the slow screen opens it
 const page = async e => {
   const r = e.request, choice = pick; pick = null;
   const saved = (await caches.match(r, { ignoreSearch: true })) || (await caches.match('./index.html'));
-  if (saved && (choice === 'saved' || Date.now() - freshAt < FRESH)) return saved; // chosen, or the newest page came in the background after the slow screen
-  const net = (choice === 'wait' && pending) || (pending = fetchPage(r, e));
-  if (!saved || choice === 'wait') return net; // like having no saved copy: the browser shows its own error if it fails
+  if (saved && choice === 'saved') return saved;
+  if (!saved || choice === 'wait') return (choice === 'wait' && pending) || (pending = fetchPage(r, e)); // first visit, or "Tiếp tục chờ": no saved page to fall back on
+  // 'same' / 'new' / 'offline' / 'unknown' (version.json missing or broken: download the page as before)
+  const check = fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(res => res.ok ? res.json() : null).then(v => v && typeof v.fp === 'string' ? fingerprint(saved).then(f => f === v.fp ? 'same' : 'new') : 'unknown', err => err instanceof TypeError ? 'offline' : 'unknown');
+  const net = check.then(k => k === 'new' || k === 'unknown' ? (pending = fetchPage(r, e)) : k);
+  e.waitUntil(net.then(x => x && x.stored, () => {}));
   const slow = new Promise(ok => setTimeout(() => ok(null), WAIT));
-  try { const res = await Promise.race([net, slow]); if (res) return res; } catch (err) { return saved; } // no connection: the saved copy at once
-  e.waitUntil(net.stored.then(ok => { if (!ok) return; freshAt = Date.now(); return self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(c => c.postMessage('fresh'))); }));
+  try {
+    const res = await Promise.race([net, slow]);
+    if (res === 'same' || res === 'offline') return saved;
+    if (res) return res;
+  } catch (err) { return saved; } // the page broke off or the connection dropped: the saved page at once
+  // Over WAIT ms: the slow screen. Once the saved page is the newest (same, or the new page saved), it opens it.
+  e.waitUntil(net.then(x => x === 'same' ? tell() : x && x.stored && x.stored.then(ok => ok && tell()), () => {}));
   return slowScreen();
 };
 self.addEventListener('fetch', e => {
@@ -61,5 +74,5 @@ function go(what) { if (done) return; done = true; clearInterval(tick); var ch =
 var tick = setInterval(function () { n--; document.getElementById('sw-n').textContent = n; if (n <= 0) go('saved'); }, 1000);
 document.getElementById('sw-saved').onclick = function () { go('saved'); };
 document.getElementById('sw-wait').onclick = function () { go('wait'); };
-sw.addEventListener('message', function (e) { if (e.data === 'fresh' && !done) { done = true; clearInterval(tick); location.reload(); } }); // the newest page arrived
+sw.addEventListener('message', function (e) { if (e.data === 'fresh') go('saved'); }); // the saved page is now the newest: open it
 </script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });

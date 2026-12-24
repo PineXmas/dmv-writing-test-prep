@@ -3,6 +3,7 @@
 // (GitHub Pages) is published from dist/index.html.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,6 +20,9 @@ html = html.replace('/*BANK*/', () => json).replaceAll('__VERSION__', version).r
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);
+// version.json: the page's fingerprint, so the offline worker opens the saved page when nothing changed (Pine, Dec 24).
+// Any change to the page counts, even without a new version number.
+writeFileSync(join(root, 'dist/version.json'), JSON.stringify({ version, fp: createHash('sha256').update(html).digest('hex').slice(0, 16) }) + '\n');
 writeFileSync(join(root, 'dist/.nojekyll'), '');
 // Extra files for the GitHub Pages copy (offline + add to home screen). __VERSION__ is filled in here too.
 // Fonts are stored in the site (binary copy) so the page looks the same offline; the offline helper saves them too.
