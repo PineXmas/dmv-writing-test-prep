@@ -238,3 +238,16 @@ test('scrolled test page: the test name keeps room above it for stacked accents'
   const gap = await page.evaluate(() => { const n = document.getElementById('tname'), hd = document.querySelector('header'); return { room: n.getBoundingClientRect().top - hd.getBoundingClientRect().bottom, fs: parseFloat(getComputedStyle(n).fontSize) }; });
   expect(gap.room).toBeGreaterThanOrEqual(0.2 * gap.fs);
 });
+
+test('test-lock note: its two buttons are the same size; stacked with the green one on top on a phone, side by side on a wide screen (Pine, Dec 24)', async ({ page, context }) => {
+  await page.goto(PAGE);
+  await page.locator('#go-rand').click();
+  const b = await context.newPage(); await b.goto(PAGE); await b.locator('#go-resume').click();
+  await expect(page.locator('#lock-ask')).toBeVisible();
+  const [here, home] = await Promise.all(['#lock-here', '#lock-home'].map(s => page.locator(s).boundingBox()));
+  expect(Math.abs(here.width - home.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(here.height - home.height)).toBeLessThanOrEqual(1);
+  if (page.viewportSize().width < 760) { expect(here.y).toBeLessThan(home.y); expect(Math.abs(here.x - home.x)).toBeLessThanOrEqual(1); }
+  else { expect(Math.abs(here.y - home.y)).toBeLessThanOrEqual(1); expect(home.x).toBeLessThan(here.x); }
+  await b.close();
+});

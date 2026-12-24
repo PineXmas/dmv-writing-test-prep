@@ -253,7 +253,10 @@ dialog.ask.wide{max-width:min(94vw,440px);max-height:88vh;overflow:auto}
 dialog .dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 dialog .ogrp{margin:12px 0}
 #weak-seg{margin:4px 0 12px}
-#weak-ask .row, #busy-ask .row, #lock-ask .row, #custom-ask .row:last-child{justify-content:flex-end}
+#weak-ask .row, #busy-ask .row, #custom-ask .row:last-child{justify-content:flex-end}
+/* Test-lock note: two equal buttons; stacked full width on a phone with the main one on top, side by side on wide screens (Pine, Dec 24) */
+#lock-ask .row{flex-direction:column-reverse;flex-wrap:nowrap;gap:10px}#lock-ask .row .btn{width:100%}
+@media(min-width:760px){dialog.ask#lock-ask{max-width:min(92vw,500px)}#lock-ask .row{flex-direction:row}#lock-ask .row .btn{flex:1 1 0;width:auto}}
 #v-home .split .choice{justify-content:center;min-height:60px}
 #custom-ask .ogrp .row{justify-content:flex-start}
 /* round 2 (Dec 20) */
