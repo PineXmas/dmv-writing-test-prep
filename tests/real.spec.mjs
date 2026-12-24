@@ -133,30 +133,88 @@ test('under 18: the whole test runs to a result with its own pass mark', async (
   await expect(page.locator('#r-head')).toContainText(`Cần đúng ${M.passCorrect}/${M.questions} câu`);
 });
 
-test('one active tab (Pine, Dec 23): the newest tab works, the older one pauses and never saves, and takes over with one tap', async ({ page, context }) => {
+/* ---- The test is locked to one tab (Pine, Dec 23). Case numbers are the 11 cases agreed with Pine. ---- */
+const tab2 = async context => { const b = await context.newPage(); b.on('pageerror', e => errors.push(e.message)); await b.goto(PAGE); return b; };
+const saved = p => p.evaluate(() => [localStorage.getItem('vndmv.stats.v2'), localStorage.getItem('vndmv.quiz.v2')]);
+const quitAndGrade = async p => { await p.locator('#q-quit').click(); await p.locator('#quit-yes').click(); await expect(p.locator('#v-result')).toBeVisible(); };
+
+test('test lock, cases 1, 7, 10: Làm tiếp in a second tab moves the test there; the first tab saves nothing and shows the note', async ({ page, context }) => {
   await page.goto(PAGE);
-  await page.locator('#go-rand').click();
-  await answer(page); await next(page); await answer(page, false); await next(page);
-  await expect(page.locator('#qpos')).toHaveText('Câu 3/20');
-  const b = await context.newPage();
-  b.on('pageerror', e => errors.push(e.message));
-  await b.goto(PAGE);
-  await expect(page.locator('#tab-ask')).toBeVisible();
-  await expect(b.locator('#tab-ask')).toBeHidden();
-  await page.keyboard.press('Escape'); await page.goBack().catch(() => {});
-  await expect(page.locator('#tab-ask')).toBeVisible(); // Esc and Back don't close the note
-  const saved = () => b.evaluate(() => [localStorage.getItem('vndmv.stats.v2'), localStorage.getItem('vndmv.quiz.v2')]);
-  const before = await saved();
-  await page.evaluate(() => document.querySelector('#qopts .opt').click()); // even a tap that slips through
-  expect(await saved()).toEqual(before);
-  await b.locator('#go-resume').click(); // the unfinished test carries over
+  await page.locator('#go-rand').click(); await answer(page); await next(page); await answer(page, false); await next(page);
+  await page.locator('#q-quit').click(); await expect(page.locator('#quit-ask')).toBeVisible(); // case 7: Dừng is open
+  const b = await tab2(context);
+  await b.locator('#go-resume').click(); // case 1
   await expect(b.locator('#qpos')).toHaveText('Câu 3/20');
-  await page.locator('#tab-here').click();
-  await expect(page.locator('#tab-ask')).toBeHidden();
-  await expect(b.locator('#tab-ask')).toBeVisible();
-  await page.close(); // closing the active tab, then reloading the paused one, never leaves the note stuck
-  await b.reload();
-  await expect(b.locator('#tab-ask')).toBeHidden();
-  await b.evaluate(() => { localStorage.setItem('vndmv.tab.v1', '"newer-tab"'); document.dispatchEvent(new Event('visibilitychange')); });
-  await expect(b.locator('#tab-ask')).toBeVisible(); // a tab that missed the news (phone kept it asleep) pauses when shown
+  await expect(page.locator('#lock-ask')).toBeVisible();
+  await expect(page.locator('#quit-ask')).toBeHidden(); // case 7: the note replaces Dừng
+  const before = await saved(b);
+  await page.evaluate(() => document.querySelector('#qopts .opt').click()); // a tap that slips past the note
+  await page.evaluate(() => document.getElementById('quit-yes').click()); // and a Dừng: nothing graded or counted
+  expect(await saved(b)).toEqual(before);
+  await answer(b); // the key holder saves as usual
+  await page.locator('#lock-here').click(); // "Tiếp tục ở tab này" takes the key and loads the latest save
+  await expect(page.locator('#qpos')).toHaveText('Câu 3/20');
+  await expect(page.locator('#q-next')).toBeEnabled(); // b's answer to Câu 3 is there
+  await b.locator('#q-next').click(); // b no longer has the key
+  await expect(b.locator('#lock-ask')).toBeVisible();
+  await b.reload(); // case 10: a reload on the test page carries on the saved test and takes the key
+  await expect(b.locator('#qpos')).toHaveText('Câu 3/20');
+  await expect(b.locator('#lock-ask')).toBeHidden();
+  await page.locator('#q-next').click();
+  await expect(page.locator('#lock-ask')).toBeVisible();
+});
+
+test('test lock, cases 2, 3, 6, 11: a new test in another tab asks first; closing the tab with the key locks no one out', async ({ page, context }) => {
+  await page.goto(PAGE);
+  await page.locator('#go-rand').click(); // tab A starts a test
+  const b = await tab2(context);
+  await b.locator('#go-numsP').click(); // case 3: B starts a new one too, so it asks about A's test
+  await expect(b.locator('#busy-ask')).toBeVisible();
+  await expect(b.locator('#busy-p')).toContainText('20 câu ngẫu nhiên');
+  await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); // case 6: A drops its test while B's question is open
+  await expect(page.locator('#v-home')).toBeVisible();
+  await b.locator('#busy-yes').click();
+  await expect(b.locator('#qlbl')).toHaveText('20 câu số cần nhớ');
+  await answer(b);
+  await page.locator('#go-rand').click(); // case 2: A asks about B's test
+  await expect(page.locator('#busy-p')).toContainText('20 câu số cần nhớ');
+  await page.locator('#busy-no').click(); // No changes nothing: B keeps going
+  await b.locator('#q-next').click();
+  await expect(b.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(b.locator('#lock-ask')).toBeHidden();
+  await page.locator('#go-rand').click(); await page.locator('#busy-yes').click(); // Yes: B's test goes, A's new one starts
+  await expect(page.locator('#qlbl')).toHaveText('20 câu ngẫu nhiên');
+  await expect(b.locator('#lock-ask')).toBeVisible();
+  await answer(page); await next(page);
+  await page.close(); // case 11: the tab with the key closes
+  await b.locator('#lock-here').click();
+  await expect(b.locator('#qlbl')).toHaveText('20 câu ngẫu nhiên');
+  await expect(b.locator('#qpos')).toHaveText('Câu 2/20');
+  await answer(b); await expect(b.locator('#lock-ask')).toBeHidden();
+});
+
+test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test; another tab\'s settings are kept', async ({ page, context }) => {
+  await page.goto(PAGE);
+  const b = await tab2(context);
+  await b.locator('#go-rand').click(); await answer(b);
+  await expect(page.locator('#go-resume')).toBeVisible(); // case 4: the older Luyện thi shows Làm tiếp
+  await page.locator('#go-resume').click(); await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
+  await tab(page, 'bank').click(); // A leaves the test page
+  await b.locator('#lock-here').click(); await quitAndGrade(b); // B finishes the test
+  await tab(page, 'home').click();
+  if (await page.locator('#go-resume').isVisible()) await page.locator('#go-resume').click(); // case 5: a tap on an ended test lands on Luyện thi
+  await expect(page.locator('#v-home')).toBeVisible();
+  await expect(page.locator('#go-resume')).toBeHidden();
+  await page.locator('#go-numsP').click(); // case 8: A starts a new test while B shows its result
+  await expect(page.locator('#qlbl')).toHaveText('20 câu số cần nhớ');
+  const setupA = await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'));
+  await b.locator('#r-again').click(); // B's Làm đề khác counts as a new test: it asks first
+  await expect(b.locator('#busy-ask')).toBeVisible();
+  await b.locator('#busy-no').click();
+  await tab(b, 'bank').click(); // B leaves its old result: A's settings stay
+  expect(await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'))).toBe(setupA);
+  await answer(page); await quitAndGrade(page); // case 9: only the latest result is kept
+  await b.goto(PAGE + '#result');
+  await expect(b.locator('#v-result')).toBeVisible();
+  await expect(b.locator('#v-result')).toContainText('20 câu số cần nhớ');
 });

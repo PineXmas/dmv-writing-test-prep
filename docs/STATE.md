@@ -33,4 +33,4 @@ Pine kept every small choice up to 1.24.1 on Dec 23 ("Keep all"); the list is in
 - Project files `vietnamese-dmv/review/` hold mockups and screenshots for Pine. Old branches claude/review-base, claude/mockups-dec22 and claude/mockups-dec22b are not needed (Pine can delete them on GitHub; never merge them). The old 1.7.1 copies were archived Dec 20. The repo is the source of truth.
 
 ## Handoff
-Next: 1.24.1 is live (Dec 23). The work branch holds 1.25.0 (one active tab, MIT license, README credit), waiting on Pine's release word. The weak-connection fallback (Pine OK'd Dec 23) waits on branch claude/sw-fallback for the release after. New work only on Pine's word; follow [PROTOCOL](PROTOCOL.md) for any change.
+Next: 1.24.1 is live (Dec 23). The work branch holds 1.25.0 (test locked to one tab, MIT license, README credit), waiting on Pine's release word. The weak-connection fallback (Pine OK'd Dec 23) waits on branch claude/sw-fallback for the release after. New work only on Pine's word; follow [PROTOCOL](PROTOCOL.md) for any change.

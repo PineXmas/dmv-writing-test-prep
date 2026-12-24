@@ -248,12 +248,12 @@ for (const scheme of ['light', 'dark']) test(`signal strip, ${scheme}`, async ({
 });
 
 
-// One active tab (Pine, Dec 23): the older tab's note, light and dark (TAB-note-<scheme>), during a test.
-for (const scheme of ['light', 'dark']) test(`one-tab note, ${scheme}`, async ({ page, context }) => {
+// Test locked to one tab (Pine, Dec 23): the note in the tab that lost the test, light and dark (LOCK-note-<scheme>).
+for (const scheme of ['light', 'dark']) test(`test lock note, ${scheme}`, async ({ page, context }) => {
   await page.emulateMedia({ colorScheme: scheme });
   await page.goto(PAGE);
   await page.locator('#go-rand').click(); await wrong(page);
-  const b = await context.newPage(); await b.goto(PAGE);
-  await page.locator('#tab-ask').waitFor();
-  await shot(page, `TAB-note-${scheme}`);
+  const b = await context.newPage(); await b.goto(PAGE); await b.locator('#go-resume').click();
+  await page.locator('#lock-ask').waitFor();
+  await shot(page, `LOCK-note-${scheme}`);
 });

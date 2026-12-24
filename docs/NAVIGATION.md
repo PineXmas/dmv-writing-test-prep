@@ -51,6 +51,6 @@ stateDiagram-v2
 | 5 | Leaving the result | By any tab or "‹ Luyện thi": the test ends, its settings are cleared |
 | 6 | Câu hỏi search and filters | Kept while switching tabs, cleared by reload or a Thống kê row |
 | 7 | Tự tạo đề choices | Remembered, also after reload; a started test keeps its settings until it ends |
-| 8 | The site open in two browser tabs | The newest tab works; the older one pauses with a note and "Tiếp tục ở tab này" (Pine, Dec 23) |
+| 8 | The site open in two browser tabs | The test is locked to the tab that last started or continued it; the other shows a note on its test page. Everything else: the last change wins (Pine, Dec 23) |
 
 Phone pictures of this map: project files, `vietnamese-dmv/review/state-diagram/`.
