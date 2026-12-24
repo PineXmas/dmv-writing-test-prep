@@ -35,8 +35,9 @@ const page = async e => {
   if (!saved) return (pending = fetchPage(r, e)); // first visit: nothing saved yet
   if (choice === 'wait') return pending || (pending = fetchPage(r, e)); // "Tiếp tục chờ": the new page's download under way (or again, if the worker restarted)
   const end = Date.now() + WAIT, late = () => new Promise(ok => setTimeout(() => ok('late'), Math.max(0, end - Date.now())));
+  const savedFp = fingerprint(saved); // read now: the saved page may be handed to the browser before the version answers
   const check = fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(res => res.ok ? res.json() : null).then(v => v && typeof v.fp === 'string' ? fingerprint(saved).then(f => f === v.fp ? 'same' : 'new') : 'unknown', err => err instanceof TypeError ? 'offline' : 'unknown');
+    .then(res => res.ok ? res.json() : null).then(v => v && typeof v.fp === 'string' ? savedFp.then(f => f === v.fp ? 'same' : 'new') : 'unknown', err => err instanceof TypeError ? 'offline' : 'unknown');
   const k = await Promise.race([check, late()]);
   if (k === 'same' || k === 'offline') return saved;
   if (k === 'late') { e.waitUntil(check.then(x => x === 'new' ? (pending = fetchPage(r, e)).stored : null)); return saved; }
