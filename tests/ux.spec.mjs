@@ -68,6 +68,15 @@ test('3 Đề tự chọn (i): the chosen topics show as pills', async ({ page }
   await expect(page.locator('#q-setinfo')).not.toContainText('câu'); // topics only (Pine, Dec 22)
 });
 
+test('3 Đề tự chọn (i): a topic with a comma in its name stays one pill', async ({ page }) => {
+  const names = ['Tốc độ', 'Xa lộ, vượt & rẽ'];
+  await page.locator('#go-custom').click();
+  for (const t of names) await page.locator(`#o-topics button[data-t="${t}"]`).click();
+  await page.locator('#custom-yes').click();
+  await page.locator('#q-set').click();
+  expect((await page.locator('#q-setinfo .pills span').allTextContents()).sort()).toEqual(names);
+});
+
 test('5 Tài liệu tham khảo: only the handbook part, page, link and quote', async ({ page }) => {
   await page.locator('#go-rand').click();
   const q = await answer(page, false);

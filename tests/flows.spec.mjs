@@ -123,6 +123,19 @@ test('Ôn câu yếu: Làm đề khác keeps the chosen count', async ({ page })
   await expectTest(page, 'Ôn 10 câu yếu', 10);
 });
 
+test('Ôn câu yếu: when no weak question is left, Làm đề khác says so instead of doing nothing', async ({ page }) => {
+  const id = BANK.questions[0].id; // wrong 1 of 5 (weak); one more right answer makes it green
+  await page.addInitScript(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 5, w: 1, l: 1, k: 1, t: 1 } })), id);
+  await page.reload();
+  await page.locator('#go-weak').click();
+  await page.locator('#weak-yes').click();
+  await finish(page, 0);
+  await page.locator('#r-again').click();
+  await expect(page.locator('#weak-p')).toContainText('Chưa có câu yếu');
+  await page.locator('#weak-no').click();
+  await expect(page.locator('#v-result')).toBeVisible();
+});
+
 test('Dừng & chấm điểm: only answered questions are scored, then Làm đề khác is a full test again', async ({ page }) => {
   await page.locator('#go-rand').click();
   for (let k = 0; k < 3; k++) { await answer(page, k > 0); await page.locator('#q-next').click(); }

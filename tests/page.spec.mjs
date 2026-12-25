@@ -140,6 +140,32 @@ test('keyboard: 1/2/3 pick an answer, Enter goes on', async ({ page }) => {
   await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
 });
 
+test('keyboard: Ctrl+C and Ctrl+A never answer a question', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await page.locator('#qtext').click();
+  for (const k of ['Control+c', 'Control+a', 'Meta+c', 'Alt+1']) await page.keyboard.press(k);
+  await expect(page.locator('#q-next')).toBeDisabled();
+  await expect(page.locator('#qfb .verdict')).toHaveCount(0);
+});
+
+test('keyboard: Enter presses the button in focus, and an open box keeps the keys away from the test behind it', async ({ page }) => {
+  await page.locator('#go-rand').click();
+  await page.keyboard.press('1');
+  await page.locator('#q-quit').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#quit-ask')).toBeVisible();
+  await page.keyboard.press('Enter'); // on "Làm tiếp"
+  await expect(page.locator('#quit-ask')).toBeHidden();
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
+  await page.locator('#q-next').click();
+  await page.locator('#q-quit').click();
+  await page.keyboard.press('2');
+  await expect(page.locator('#q-next')).toBeDisabled(); // no answer picked behind the box
+  await page.locator('#quit-yes').focus();
+  await page.keyboard.press('Enter'); // on "Dừng và chấm điểm"
+  await expect(page.locator('#v-result')).toBeVisible();
+});
+
 test('an unfinished test survives a reload and can be continued', async ({ page }) => {
   await page.locator('#go-rand').click();
   for (let i = 0; i < 3; i++) { await answer(page); await next(page); }
@@ -316,11 +342,12 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
 });
 
 test.describe('served over http like GitHub Pages', () => {
-  let server, base, delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0, sent = 0; // pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway; slowFiles: everything but the page waits
+  let server, base, delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0, sent = 0, down = false, maxAge = 0; // down: the page answers 503; maxAge: browsers may keep files that many seconds, as GitHub Pages allows; pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway (after 0.5 s, or that many ms); slowFiles: everything but the page waits
   test.beforeAll(async () => {
     const http = await import('node:http');
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
     server = http.createServer((req, res) => {
+      if (maxAge) res.setHeader('cache-control', `max-age=${maxAge}`);
       const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
       const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
       const marked = b => mark ? Buffer.from(b.toString().replace('</body>', mark + '</body>')) : b;
@@ -332,7 +359,8 @@ test.describe('served over http like GitHub Pages', () => {
       try { let body = readFileSync(file); if (file.endsWith('index.html')) { hits++; if (vmode !== 'stale') body = marked(body); }
         const head = () => res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream', 'content-length': body.length });
         const page = file.endsWith('index.html');
-        if (page && (stall || cut)) { head(); res.write(body.subarray(0, body.length >> 1)); if (cut) return setTimeout(() => res.destroy(), 500); return setTimeout(() => res.end(body.subarray(body.length >> 1)), stall); }
+        if (page && down) { res.writeHead(503); return res.end('server error'); }
+        if (page && (stall || cut)) { head(); res.write(body.subarray(0, body.length >> 1)); if (cut) return setTimeout(() => res.destroy(), cut === true ? 500 : cut); return setTimeout(() => res.end(body.subarray(body.length >> 1)), stall); }
         if (page && pageDelay) return setTimeout(() => { head(); res.end(body); }, pageDelay);
         if (!page && slowFiles && !file.endsWith('sw.js') && !file.endsWith('version.json')) return setTimeout(() => { head(); res.end(body); }, slowFiles);
         if (delay) return setTimeout(() => { head(); res.end(body); if (page) sent++; }, delay);
@@ -364,7 +392,7 @@ test.describe('served over http like GitHub Pages', () => {
     await page.reload();
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   };
-  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; stall = 0; cut = false; slowFiles = 0; pageDelay = 0; vmode = ''; } };
+  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; stall = 0; cut = false; slowFiles = 0; pageDelay = 0; vmode = ''; down = false; maxAge = 0; } };
   const newest = page => page.evaluate(() => document.documentElement.outerHTML.includes('newer-copy'));
 
   // The six rules (Pine, Dec 24): 1 same = saved at once; 2 new within 5 s = it opens; 3 new not finished at 5 s = the
@@ -505,6 +533,67 @@ test.describe('served over http like GitHub Pages', () => {
       await expect.poll(() => newest(page).catch(() => false), { timeout: 8000 }).toBe(true); // opened before the countdown ran out
       await expect(page.locator('#go-rand')).toBeVisible();
       expect(Date.now() - t0).toBeLessThan(10000);
+    });
+  });
+
+  test('rule 3: Tiếp tục chờ, then the download breaks off: the saved page opens', async ({ page }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    await slow(page, 0, async () => {
+      cut = 8000;
+      page.reload().catch(() => {});
+      await page.locator('#sw-wait').click({ timeout: 10000 });
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 12000 });
+      expect(await newest(page)).toBe(false);
+    });
+  });
+
+  test('rule 3: two tabs that both wait each get the new page', async ({ page, context }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    const two = await context.newPage(); await two.goto(base);
+    await slow(page, 0, async () => {
+      pageDelay = 12000;
+      for (const p of [page, two]) p.reload().catch(() => {});
+      for (const p of [page, two]) await p.locator('#sw-wait').click({ timeout: 10000 });
+      for (const p of [page, two]) { await expect(p.locator('#go-rand')).toBeVisible({ timeout: 20000 }); expect(await newest(p)).toBe(true); }
+    });
+    await two.close();
+  });
+
+  test('rules 3 and 6: the site answers with a server error: the saved page opens, not the error', async ({ page }) => {
+    await installed(page);
+    for (const m of ['', 'missing']) await slow(page, 0, async () => {
+      down = true; vmode = m;
+      await page.goto(base);
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 5000 });
+      expect(await newest(page)).toBe(false);
+    });
+  });
+
+  test('rule 2: a new version opens even when the browser still keeps its own copy of the old page', async ({ page }) => {
+    maxAge = 600; // GitHub Pages lets browsers keep a page for 10 minutes
+    try {
+      await installed(page);
+      mark = '<!--newer-copy-->';
+      await page.goto('about:blank'); await page.goto(base);
+      await expect(page.locator('#go-rand')).toBeVisible();
+      expect(await newest(page)).toBe(true);
+    } finally { maxAge = 0; mark = ''; }
+  });
+
+  test('rules 1 and 3: a shared link with extra parts (?fbclid=…) uses the same saved page', async ({ page }) => {
+    test.setTimeout(60000);
+    await installed(page);
+    await slow(page, 0, async () => {
+      await page.goto(base + '?fbclid=abc'); expect(await newest(page)).toBe(true);
+      hits = 0; await page.goto(base + '?fbclid=def'); await expect(page.locator('#go-rand')).toBeVisible();
+      expect(hits).toBe(0); expect(await newest(page)).toBe(true); // already saved: no second download
+      mark = '<!--newer-copy--><!--third-copy-->'; pageDelay = 7000;
+      page.goto(base + '?fbclid=ghi').catch(() => {});
+      await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
+      await expect(page.locator('#go-rand')).toBeVisible({ timeout: 9000 }); // it arrived during the countdown
+      expect(await page.evaluate(() => document.documentElement.outerHTML.includes('third-copy'))).toBe(true);
     });
   });
 });
