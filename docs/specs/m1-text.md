@@ -6,7 +6,7 @@ The five milestones: **1 text**, 2 code split and merge block, 3 English live, 4
 ## Goal
 Every text of the app exists in English and Spanish, is backed by the DMV handbook of that language, reads naturally, and is stored so the later milestones use it without rework.
 
-**Not in this milestone:** any change to the page, a language picker, new pictures, new questions, a release. The live site stays as it is.
+**Not in this milestone:** any change to the page's code or look, a language picker, new pictures, new questions. The live site changes once: the corrections to the Vietnamese questions after step 2 (see Decided).
 
 ## What we found (checked Dec 25)
 
@@ -153,7 +153,7 @@ A new language is one new folder and one handbook. Nothing else changes.
 | Câu hỏi | Questions | Preguntas |
 | Số cần nhớ | Key numbers | Números clave |
 | Thi thử | Mock test | Examen de prueba |
-| Ôn câu yếu | Weak questions | Preguntas difíciles |
+| Ôn câu yếu | Weak spots | Preguntas para repasar |
 | Tự tạo đề | Custom test | Crear examen |
 | Thường gặp | Common | Frecuentes |
 | Đề mẫu DMV | DMV sample | Muestra del DMV |
@@ -181,7 +181,7 @@ The app names are proposals for Pine; the driving terms are the DMV's. The full 
 | Sentences glued from pieces in today's code (about 20) | Each becomes one full sentence with `{n}` places |
 | Longer Spanish | A length limit on tabs, buttons and chips, checked by script. Real screens are tested in milestones 3 and 4 |
 | The right answer stands out by its length | Same rule as today, in each language; reword, never pad |
-| An error in the Vietnamese found on the way | Listed for Pine, not changed here |
+| An error in the Vietnamese found on the way | Listed for Pine; what Pine agrees to goes in the one release after step 2 |
 | #179 points to #188 | Same number in every language |
 
 ## Steps
@@ -190,6 +190,7 @@ The app names are proposals for Pine; the driving terms are the DMV's. The full 
 | 0 | Pine approves this spec, answers the open questions, sends the two PDFs | |
 | 1 | Handbooks in: text by page, repair lost letters, both checked against the PDF | 1 |
 | 2 | Find the page and quote for all 206 in both languages, with the two searches below. Compare with the web version once. **Pine decides the odd cases** | 10, by handbook part |
+| 2b | Corrections to the Vietnamese questions, screenshots, release **on Pine's word** | 1 |
 | 3 | Split script, glossary, checks. The checks must fail on broken samples first | 1 |
 | 4 | First 10 questions in both languages. **Pine OKs the style** | 1 |
 | 5 | The other 196, 10 at a time, English and Spanish together; checks after each | 20 |
@@ -218,9 +219,9 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 8. **Placeholders:** the same `{n}` in all languages; count texts have `one` and `other` where the language needs both.
 9. **Language:** no Vietnamese letters in English or Spanish, "¿" and "¡" opened in Spanish, no word from the avoid list, no lost letters in the Spanish handbook text, spelling checked with `cspell` (a free developer tool, new to this repo; nothing of it reaches the site).
 10. **Length:** short labels stay under their limit.
-11. **The site didn't change:** the built page has the same fingerprint as the live version (`b2eb45b78762c7c4` for 1.27.1).
+11. **The site didn't change:** from step 3 on, the built page has the same fingerprint as the live version (`version.json`).
 
-**Done when** all checks pass, every odd case is decided, the wording log is in the repo and Pine says OK. The work stays on a `claude/...` branch; it reaches `main` only on Pine's word, and the page built there is the same as before.
+**Done when** all checks pass, every odd case is decided, the wording log is in the repo and Pine says OK. The work stays on a `claude/...` branch; it reaches `main` only on Pine's word, and the page built there is the same as the live one.
 
 ## What later milestones rely on
 - **2, code split:** the app reads `bank.json` and `vi/`. It must turn saved topic names and test names, now stored as Vietnamese text, into keys, and keep old saved data working.
@@ -229,15 +230,13 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 - The page, title and share text per language, and its share picture, are wired in milestones 3 and 4.
 
 ## Decided
-- **#76 is removed in every language** (Pine, Dec 25). It isn't written in English or Spanish. It leaves the Vietnamese app when question 3 says so, and its number goes to `retiredNos`; until then the checks skip it. 205 questions remain, 58 of them in Số cần nhớ. The counts above are today's, with #76.
+- **#76 is removed in every language** (Pine, Dec 25). It isn't written in English or Spanish. It leaves the Vietnamese app with the release after step 2, and its number goes to `retiredNos`; until then the checks skip it. 205 questions remain, 58 of them in Số cần nhớ. The counts above are today's, with #76.
 
-- **#193 keeps "1 year" in every language** (Pine, Dec 25). The Vietnamese quote stays as it is, and the Vietnamese explanation says where the year comes from: "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm. Thời hạn 1 năm được ghi trong [sổ tay lái xe DMV tiếng Anh](https://www.dmv.ca.gov/portal/file/california-driver-handbook-pdf), trang 72." English and Spanish need no link: their own quote shows the year.
-  - *Data:* one optional field next to `explain`: `"explainLink": { "text": "sổ tay lái xe DMV tiếng Anh", "handbook": "en" }`. The address comes from `en/handbook.json`, so it's kept in one place. A check makes sure the text stands in the explanation exactly once and that handbook exists.
-  - *Code:* explanations are plain text today, shown in four places in `src/index.html` (test, result, and two in Câu hỏi). One small helper that puts the link in replaces all four. It's built with the change to the live app (question 3), with a test.
+- **#193 keeps "1 year" in every language** (Pine, Dec 25). The Vietnamese quote stays as it is, and the Vietnamese explanation says where the year comes from: "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm. Thời hạn 1 năm được ghi trong sổ tay lái xe DMV tiếng Anh, trang 72." Plain text, no link (Pine), so no code changes. English and Spanish don't need this line: their own quote shows the year.
+- **The live Vietnamese app changes once, after step 2** (Pine, Dec 25): one release with #76, #193, the 12 longer quotes and whatever step 2 finds. As always, it goes live only on Pine's word.
 
 ## Questions for Pine
 Asked one at a time; answers move to Decided.
-3. **When to change the live Vietnamese app** (#76, #193, 12 short quotes, and what step 2 finds). (a) One release after step 2; (b) #76 and #193 now, the rest later; (c) one release at the end of milestone 1. *Pick: a. One release instead of two, and step 2 comes early.*
 4. **App names in English and Spanish.** The first ten rows of the table under Wording. *Pick: as listed.*
 5. **How much Pine reads.** (a) The first 10 questions in both languages, then only the odd cases; (b) every batch; (c) only the finished text. *Pick: a. A style change after 10 is cheap, after 206 it isn't.*
 6. **Last look at the Spanish.** (a) The AI check only; (b) the AI check now, and a native speaker reads about 20 questions before Spanish goes live. *Pick: b, if Pine knows someone. It doesn't hold up this milestone.*
