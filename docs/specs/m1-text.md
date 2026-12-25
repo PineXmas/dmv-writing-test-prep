@@ -31,10 +31,14 @@ All 14 topics, 32 of the 59 number questions, 9 with pictures. For 53 the three 
 | # | Vietnamese app | What the books say |
 |---|---|---|
 | 76 | 4 seconds behind a motorcycle; "3 giây" is one of the wrong answers | Vietnamese p. 44: four. English and Spanish p. 44: **three** |
-| 193 | Refusing the alcohol test: license lost for 1 year | None of the three PDFs gives a length. Only the newer English web page says one year |
+| 193 | Refusing the alcohol test: license lost for 1 year | English and Spanish p. 72: **one year**. Vietnamese p. 72 and 74 have the same rule but leave the length out |
 | 135 | Roads are most slippery in the first few minutes of rain | Vietnamese p. 61 says so. English and Spanish p. 61 only say "when it starts to rain". The DMV's own sample test has this question and answer in all three languages, so it stays, with that quote |
 
-Three more hold a detail that none of the books states, in any language: #7 (yielding on a green arrow), #64 (the 100-feet view) and #181 (passenger rule only for the first 12 months). They go on the step 2 list too.
+In all three the Vietnamese handbook is the odd one out.
+
+**Corrected Dec 25:** the first version said no PDF gives a length for #193. That was wrong. The rule is on two pages, and we had only read page 74, the one our Vietnamese question cites. Step 2 now searches whole books, so this can't slip through again.
+
+Three more hold a detail that we found in none of the books (English searched to p. 73, Spanish to p. 62, Vietnamese whole): #7 (yielding on a green arrow), #64 (the 100-feet view) and #181 (passenger rule only for the first 12 months). They go on the step 2 list too.
 
 About 10 to 20 such cases in all 206 is our guess. *This is a low-confidence hypothesis to explore, not a confirmed fact.* Step 2 finds the real list.
 
@@ -185,13 +189,17 @@ The app names are proposals for Pine; the driving terms are the DMV's. The full 
 |---|---|---|
 | 0 | Pine approves this spec, answers the open questions, sends the two PDFs | |
 | 1 | Handbooks in: text by page, repair lost letters, both checked against the PDF | 1 |
-| 2 | Find the page and quote for all 206 in both languages. Compare with the web version once. **Pine decides the odd cases** | 10, by handbook part |
+| 2 | Find the page and quote for all 206 in both languages, with the two searches below. Compare with the web version once. **Pine decides the odd cases** | 10, by handbook part |
 | 3 | Split script, glossary, checks. The checks must fail on broken samples first | 1 |
 | 4 | First 10 questions in both languages. **Pine OKs the style** | 1 |
 | 5 | The other 196, 10 at a time, English and Spanish together; checks after each | 20 |
 | 6 | App texts, by screen | 3 |
 | 7 | AI wording check, below | 48 |
 | 8 | Full check, short report, Pine's OK | 1 |
+
+**Two searches in step 2, by script.** They must find #76 and #193 before we trust them.
+- *Numbers, page by page:* lists every number that one handbook has on a page and another doesn't have there or on the page next to it.
+- *Whole book:* "not in the handbook" is allowed only after searching every page of that language, and the case lists every page that has the rule.
 
 **AI wording check (Pine, Dec 25).** One language at a time, 10 questions per batch: 21 batches for each language and 3 each for the app texts. A fresh reader sees only that language, not the Vietnamese, and marks what a native speaker wouldn't say, what is unclear, and any choice that gives the answer away. Then each fix is compared with the handbook quote so the meaning stays. It reads text files only: no browser, no app. Changes are logged per batch.
 
@@ -203,7 +211,7 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 1. **Complete:** every question, choice, pool value and label exists in all three languages, with no extra or empty text.
 2. **Split is exact:** `bank.json` + `vi/questions.json` rebuild every question of today's `question-bank.json` with no difference.
 3. **All app text is covered:** every Vietnamese text in `src/` is in `vi/ui.json`.
-4. **Quotes:** each quote is on the cited page of that language's handbook, and the page is in the cited part. For a number question the quote shows the number.
+4. **Quotes:** each quote is on the cited page of that language's handbook, and the page is in the cited part. For a number question the quote shows the number; an exception is listed by number in the script, only on Pine's word.
 5. **Same numbers:** the numbers in each question, choice and pool place are equal in all languages ("1.000" = "1,000", "ba" = "three" = "tres").
 6. **Pools:** 4 to 7 values, same wording with only the number changed, never the right answer.
 7. **Fair choices:** no two the same, the right one not much longer than the rest.
@@ -223,8 +231,8 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 ## Questions for Pine
 Asked one at a time; answers replace this list.
 1. **Question 76, distance behind a motorcycle.** The Vietnamese handbook says 4 seconds, the English and Spanish ones say 3, and our live app marks 3 as wrong. (a) Remove it in every language; (b) 3 seconds in every language; (c) keep each book's number. *Pick: a. It came only from the handbook, never from a real or sample test, so nothing is lost.*
-2. **Question 193, refusing the alcohol test.** We say the license is lost for 1 year, but no handbook PDF gives a length. (a) Keep the question without the year, so it leaves Số cần nhớ; (b) keep 1 year and cite the DMV web page; (c) remove it. *Pick: a. The handbook backs it in all three languages.*
-3. **When to correct the live Vietnamese app** (76, 193, 12 short quotes, and what step 2 finds). (a) One small release after step 2; (b) 76 and 193 now, the rest later; (c) after all of milestone 1. *Pick: a. One release instead of two, and step 2 comes early.*
+2. **Question 193, refusing the alcohol test.** The app says the license is lost for 1 year. The English and Spanish handbooks say the same (p. 72); the Vietnamese one has the rule but leaves out the year. (a) Keep 1 year in every language; the Vietnamese reference then shows the rule without the year, as it does today; (b) keep the question without the year, so it leaves Số cần nhớ; (c) remove it. *Pick: a. The answer is right, and two of the three books show it.*
+3. **When to correct the live Vietnamese app** (76, 12 short quotes, and what step 2 finds). (a) One small release after step 2; (b) 76 now, the rest later; (c) after all of milestone 1. *Pick: a. One release instead of two, and step 2 comes early.*
 4. **App names in English and Spanish.** The first ten rows of the table under Wording. *Pick: as listed.*
 5. **How much Pine reads.** (a) The first 10 questions in both languages, then only the odd cases; (b) every batch; (c) only the finished text. *Pick: a. A style change after 10 is cheap, after 206 it isn't.*
 6. **Last look at the Spanish.** (a) The AI check only; (b) the AI check now, and a native speaker reads about 20 questions before Spanish goes live. *Pick: b, if Pine knows someone. It doesn't hold up this milestone.*
