@@ -30,7 +30,7 @@ All 14 topics, 32 of the 59 number questions, 9 with pictures. For 53 the three 
 
 | # | Vietnamese app | What the books say |
 |---|---|---|
-| 76 | 4 seconds behind a motorcycle; "3 giây" is one of the wrong answers | Vietnamese p. 44: four. English and Spanish p. 44: **three** |
+| 76 | 4 seconds behind a motorcycle; "3 giây" is one of the wrong answers | Vietnamese p. 44: four. English and Spanish p. 44: **three**. Removed in every language (Pine, Dec 25) |
 | 193 | Refusing the alcohol test: license lost for 1 year | English and Spanish p. 72: **one year**. Vietnamese p. 72 and 74 have the same rule but leave the length out |
 | 135 | Roads are most slippery in the first few minutes of rain | Vietnamese p. 61 says so. English and Spanish p. 61 only say "when it starts to rain". The DMV's own sample test has this question and answer in all three languages, so it stays, with that quote |
 
@@ -228,11 +228,13 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 - **5, Android:** ships the same `data/` files.
 - The page, title and share text per language, and its share picture, are wired in milestones 3 and 4.
 
+## Decided
+- **#76 is removed in every language** (Pine, Dec 25). It isn't written in English or Spanish. It leaves the Vietnamese app when question 3 says so, and its number goes to `retiredNos`; until then the checks skip it. 205 questions remain, 58 of them in Số cần nhớ. The counts above are today's, with #76.
+
 ## Questions for Pine
-Asked one at a time; answers replace this list.
-1. **Question 76, distance behind a motorcycle.** The Vietnamese handbook says 4 seconds, the English and Spanish ones say 3, and our live app marks 3 as wrong. (a) Remove it in every language; (b) 3 seconds in every language; (c) keep each book's number. *Pick: a. It came only from the handbook, never from a real or sample test, so nothing is lost.*
+Asked one at a time; answers move to Decided.
 2. **Question 193, refusing the alcohol test.** The app says the license is lost for 1 year. The English and Spanish handbooks say the same (p. 72); the Vietnamese one has the rule but leaves out the year. (a) Keep 1 year in every language; the Vietnamese reference then shows the rule without the year, as it does today; (b) keep the question without the year, so it leaves Số cần nhớ; (c) remove it. *Pick: a. The answer is right, and two of the three books show it.*
-3. **When to correct the live Vietnamese app** (76, 12 short quotes, and what step 2 finds). (a) One small release after step 2; (b) 76 now, the rest later; (c) after all of milestone 1. *Pick: a. One release instead of two, and step 2 comes early.*
+3. **When to correct the live Vietnamese app** (removing 76, 12 short quotes, and what step 2 finds). (a) One small release after step 2; (b) 76 now, the rest later; (c) after all of milestone 1. *Pick: a. One release instead of two, and step 2 comes early.*
 4. **App names in English and Spanish.** The first ten rows of the table under Wording. *Pick: as listed.*
 5. **How much Pine reads.** (a) The first 10 questions in both languages, then only the odd cases; (b) every batch; (c) only the finished text. *Pick: a. A style change after 10 is cheap, after 206 it isn't.*
 6. **Last look at the Spanish.** (a) The AI check only; (b) the AI check now, and a native speaker reads about 20 questions before Spanish goes live. *Pick: b, if Pine knows someone. It doesn't hold up this milestone.*
