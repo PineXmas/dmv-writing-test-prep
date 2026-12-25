@@ -2,7 +2,7 @@
 
 What each page must do and how pages connect. Tests check it; when a test fails, the code is fixed to match this file. Only Pine changes a rule (an agent may fix wording or add a rule Pine just gave). How it looks is in [UI-UX](UI-UX.md).
 
-Contents: [Saved data](#saved-data) · [Test lock](#test-lock-one-tab-pine-dec-23) · [Loading](#loading-pine-dec-24) · [Pages and tabs](#pages-and-tabs) · [Luyện thi](#luyện-thi) · [Test page](#test-page) · [Result page](#result-page) · [Câu hỏi](#câu-hỏi) · [Số cần nhớ](#số-cần-nhớ) · [Thống kê](#thống-kê-from-tiến-độ) · [Cài đặt](#cài-đặt--thông-tin) · [Moving between pages](#moving-between-pages-pine-dec-22) · [Map](#map-of-pages-and-moves)
+Contents: [Saved data](#saved-data) · [Test lock](#test-lock-one-tab-pine-dec-23) · [Stats between tabs](#stats-between-tabs-pine-dec-25) · [Loading](#loading-pine-dec-24) · [Pages and tabs](#pages-and-tabs) · [Luyện thi](#luyện-thi) · [Test page](#test-page) · [Result page](#result-page) · [Câu hỏi](#câu-hỏi) · [Số cần nhớ](#số-cần-nhớ) · [Thống kê](#thống-kê-from-tiến-độ) · [Cài đặt](#cài-đặt--thông-tin) · [Moving between pages](#moving-between-pages-pine-dec-22) · [Map](#map-of-pages-and-moves)
 
 ## Saved data
 Everything stays on the device (`localStorage`). Damaged data is ignored and never breaks the page.
@@ -23,7 +23,12 @@ One unfinished test is saved, and one tab holds its key: the tab that last start
 - **A tab without the key** saves nothing to the test (no answer, grading or stats). On the test page it shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi".
 - **Starting a test, Làm lại câu sai and Làm đề khác** read the saved test fresh and ask "Bỏ bài đó?" if one is there.
 - **Leaving an old result page** while another tab has a test going keeps that tab's settings.
-- **Everything else** (Câu hỏi, stats) has no lock: the last change wins. Private tabs keep their own storage and aren't covered.
+- **Everything else** has no lock: stats follow the next section, and for the rest (such as Tự tạo đề choices) the last change wins. Private tabs keep their own storage and aren't covered.
+
+## Stats between tabs (Pine, Dec 25)
+The key guards only the unfinished test. Stats have no lock and no pop-up; every try counts, in whichever tab.
+- **Every change** (a test, Câu hỏi, "Xóa thống kê") reads the stats as saved now, changes them and saves, in one go. So #55 answered in a test in one tab and in Câu hỏi in another counts twice, and the test keeps its own pick. Cleared stats stay cleared.
+- **Other open tabs** refresh their numbers at once, or when looked at again if the phone had frozen them. Nobody is moved: the page, the question and its shown answer, an open box, typed text, filters and scroll stay. In Câu hỏi the dots, "Bạn đã làm" lines and the "Hay sai" hint refresh; the list keeps its rows and order until the next filter, sort or visit.
 
 ## Loading (Pine, Dec 24)
 Each open or reload first asks the site for the tiny `version.json` (the page's fingerprint, made by the build, so any change counts). One 5-second clock runs from the open:

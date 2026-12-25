@@ -25,7 +25,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |
-| Real-life cases | `tests/real.spec.mjs` | damaged or old saved data, storage that can't save, two open tabs, double taps, Esc, long history, under 18 |
+| Real-life cases | `tests/real.spec.mjs` | damaged or old saved data, storage that can't save, two open tabs (test lock, stats), double taps, Esc, long history, under 18 |
 | Random-tap stress | `tests/monkey.spec.mjs` | 220 random taps/keys per seed (11, 2026, 90210); page must stay healthy after every step |
 
 `npm run check` runs all of them. CI runs them on every push (free on a public repo). Playwright needs a browser, so a
