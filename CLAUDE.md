@@ -8,6 +8,7 @@ Owner: Pine. Works for any developer or AI agent; nothing here needs a special t
 | Read | For |
 |---|---|
 | [docs/STATE.md](docs/STATE.md) | open tasks and what waits on Pine; start here |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | setup, commands, folder layout |
 | [docs/PROTOCOL.md](docs/PROTOCOL.md) | how to change, test and release; the AI review |
 | [docs/BEHAVIOR.md](docs/BEHAVIOR.md) | the rulebook: what each page does and how pages connect |
 | [docs/UI-UX.md](docs/UI-UX.md) | any screen, wording or picture change; mockups |

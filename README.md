@@ -39,10 +39,12 @@ Không cần đăng ký. Mở trên điện thoại hay máy tính đều làm �
 
 > **Lưu ý:** Đây là trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, hãy theo sổ tay lái xe và DMV.
 
+Muốn góp ý hoặc cùng phát triển trang này? Xem [hướng dẫn đóng góp](CONTRIBUTING.md) (tiếng Anh).
+
 ## Bản quyền và nguồn
 
 - **Mã nguồn:** giấy phép [MIT](LICENSE).
 - **Sổ tay lái xe, các đoạn trích dẫn và câu hỏi trong đề mẫu của DMV:** California Driver's Handbook, California Department of Motor Vehicles, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 - **Phông chữ** Overpass và Be Vietnam Pro: giấy phép SIL Open Font License.
 
-PineXmas thực hiện cùng Claude (AI). Dành cho lập trình viên: xem [tài liệu dự án](CLAUDE.md).
+PineXmas thực hiện cùng Claude (AI).

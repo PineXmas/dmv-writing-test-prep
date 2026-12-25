@@ -12,6 +12,7 @@ Small choices made without Pine's clear OK, one line each with why. Once settled
 - 1.27.1: after Ôn câu yếu with no weak question left, "Làm đề khác" opens the Ôn câu yếu box with its usual "Chưa có câu yếu" line. Why: the button did nothing.
 - 1.27.1: on the test page, Enter presses the button or link in focus instead of always going to the next question. Why: a keyboard user couldn't press Dừng.
 - 1.27.1: the README's "Built by PineXmas with Claude (AI)" became "PineXmas thực hiện cùng Claude (AI)". Why: Pine wants the README in Vietnamese only.
+- 1.27.1: CONTRIBUTING.md invites visitors to report mistakes as GitHub issues. Why: that's the usual way on GitHub.
 - Question: should an answer add to the stats as saved now, instead of to this tab's older copy? Today "the last change wins", so moving a test to a tab that was already open can drop the stats of the answers given in the first tab.
 
 ## Outside the repo

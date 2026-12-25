@@ -1,16 +1,10 @@
 # Protocol: change, test, release
 
-## Setup
-Node 22. Then `npm ci` and `npx playwright install chromium`.
-- `npm run build` writes `dist/index.html`, which opens straight from disk.
-- `npm run check` runs the build, the bank check and the browser tests, same as CI.
-
-Folders beyond the ones named below: `data/handbook/` holds the handbook as a PDF and as text by page; `review/` the scripts that take the screenshots.
+Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
 
 ## Make a change
-- Work on a `claude/...` branch. `dist/` is built: never edit it.
-- Edit `src/index.html` (page, CSS, JS, pictures in the `ART` map) or `data/question-bank.json`. `src/static/` holds the
-  extra GitHub Pages files (offline worker, manifest, icon, robots.txt, sitemap.xml); `src/fonts/` the web fonts.
+- Work on a `claude/...` branch.
+- Edit `src/index.html` (page, CSS, JS, pictures in the `ART` map) or `data/question-bank.json`.
 - Build tokens filled by `scripts/build.mjs`: `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`), `__COUNT__`,
   and `/*FONTS*/` in `sw.js` (the font files the offline worker saves). It also writes `dist/version.json` with the page's
   fingerprint, which the offline worker checks first on each open.
