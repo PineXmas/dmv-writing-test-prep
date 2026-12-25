@@ -9,7 +9,7 @@ Fixes from a full code review, each with a test that failed before.
 - Đề tự chọn (i): the topic "Xa lộ, vượt & rẽ" shows as one pill, not two.
 - After Ôn câu yếu with no weak question left, "Làm đề khác" says so instead of doing nothing.
 - Unused code removed. The debug screenshot run works again (it still expected the slow screen's older rule).
-- Docs merged and shortened: BEHAVIOR now holds the page map, QUESTIONS the bank rules, ids and sources, PROTOCOL the AI review. New README.
+- Docs merged and shortened: BEHAVIOR now holds the page map, QUESTIONS the bank rules, ids and sources, PROTOCOL the setup and the AI review. New README, in Vietnamese only.
 
 ## 1.27.0 — 2026-12-24
 - Opening the site (Pine, Dec 24): a tiny version check comes first (the build writes the page's fingerprint, so every change counts). Same version: the saved page at once, no download. No internet, or no answer within 5 seconds: the saved page. New version: it downloads, and if that takes over 5 seconds a short screen offers "Dùng bản đã lưu" (taken by itself after a 5-second countdown) or "Tiếp tục chờ"; it opens at once if it finishes during the countdown. Replaces the silent switch after 3 seconds.

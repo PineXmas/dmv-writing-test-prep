@@ -8,11 +8,6 @@
 
 Không cần đăng ký. Mở trên điện thoại hay máy tính đều làm được ngay.
 
-[![Checks](https://github.com/PineXmas/dmv-writing-test-prep/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PineXmas/dmv-writing-test-prep/actions/workflows/ci.yml)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-0b6a3e)](LICENSE)
-
-[Tiếng Việt](#trang-này-có-gì) · [English](#english) · [For developers](#for-developers)
-
 </div>
 
 <table>
@@ -42,47 +37,12 @@ Không cần đăng ký. Mở trên điện thoại hay máy tính đều làm �
 </tr>
 </table>
 
-> [!NOTE]
-> Đây là trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, hãy theo sổ tay lái xe và DMV.
+> **Lưu ý:** Đây là trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, hãy theo sổ tay lái xe và DMV.
 
-## English
+## Bản quyền và nguồn
 
-A free practice site for the California DMV written (knowledge) test, Class C, entirely in Vietnamese: **[open the site](https://pinexmas.github.io/dmv-writing-test-prep/)**.
+- **Mã nguồn:** giấy phép [MIT](LICENSE).
+- **Sổ tay lái xe, các đoạn trích dẫn và câu hỏi trong đề mẫu của DMV:** California Driver's Handbook, California Department of Motor Vehicles, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+- **Phông chữ** Overpass và Be Vietnam Pro: giấy phép SIL Open Font License.
 
-- 206 questions in 14 topics, including all 40 from the DMV's four Vietnamese sample tests. Each has an explanation and a quote with its page number from the 2025 Vietnamese Driver's Handbook.
-- Mock tests for both age groups (18 and over: 36 questions, 30 to pass; under 18: 46 questions, 38 to pass), quick 20-question rounds, custom tests, and review of the questions you often miss.
-- A table of 59 numbers to remember, with its own practice test.
-- Works offline after the first visit, on phone and desktop, in light and dark mode.
-- No sign-up, no ads. Answers and stats stay in your browser.
-
-This is an unofficial practice site, not affiliated with the California DMV. The handbook and the DMV are the authority.
-
-## For developers
-
-One static HTML page with no framework and no server, built by a small Node script and deployed to GitHub Pages by GitHub Actions. You need Node 22.
-
-```bash
-npm ci
-npx playwright install chromium
-npm run build    # writes dist/index.html, which opens straight from disk
-npm run check    # build, question bank check and browser tests, same as CI
-```
-
-| Path | What it holds |
-|---|---|
-| `src/` | the page (`index.html`), the offline worker and other site files (`static/`), the fonts |
-| `data/` | the question bank, and the handbook as a PDF and as text by page |
-| `scripts/` | the build and the question bank check |
-| `tests/` | Playwright tests on phone and desktop sizes |
-| `review/` | the scripts that take the screenshots |
-| `docs/` | how the site behaves, how it looks, and how to change it |
-
-The question bank check confirms that every quote really is on the handbook page it cites. To contribute or to work with an AI agent, start with [CLAUDE.md](CLAUDE.md). Releases are in the [changelog](CHANGELOG.md).
-
-## License and credits
-
-- **Code:** [MIT](LICENSE).
-- **Handbook, its quotes and the DMV sample questions:** California Driver's Handbook, California Department of Motor Vehicles, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
-- **Fonts** (Overpass, Be Vietnam Pro): SIL Open Font License.
-
-Built by PineXmas with Claude (AI).
+PineXmas thực hiện cùng Claude (AI). Dành cho lập trình viên: xem [tài liệu dự án](CLAUDE.md).

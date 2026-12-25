@@ -1,5 +1,12 @@
 # Protocol: change, test, release
 
+## Setup
+Node 22. Then `npm ci` and `npx playwright install chromium`.
+- `npm run build` writes `dist/index.html`, which opens straight from disk.
+- `npm run check` runs the build, the bank check and the browser tests, same as CI.
+
+Folders beyond the ones named below: `data/handbook/` holds the handbook as a PDF and as text by page; `review/` the scripts that take the screenshots.
+
 ## Make a change
 - Work on a `claude/...` branch. `dist/` is built: never edit it.
 - Edit `src/index.html` (page, CSS, JS, pictures in the `ART` map) or `data/question-bank.json`. `src/static/` holds the
