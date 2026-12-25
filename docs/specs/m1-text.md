@@ -1,0 +1,233 @@
+# Milestone 1: English and Spanish text
+
+**Status: waiting for Pine's OK (Dec 25, 2026). Nothing is translated or built yet.**
+The five milestones: **1 text**, 2 code split and merge block, 3 English live, 4 Spanish live, 5 Android.
+
+## Goal
+Every text of the app exists in English and Spanish, is backed by the DMV handbook of that language, reads naturally, and is stored so the later milestones use it without rework.
+
+**Not in this milestone:** any change to the page, a language picker, new pictures, new questions, a release. The live site stays as it is.
+
+## What we found (checked Dec 25)
+
+### The three handbooks are the same book
+| | Vietnamese | English | Spanish |
+|---|---|---|---|
+| Edition (back cover) | DL 600, rev. 6/2025 | DL 600, rev. 6/2025 | DL 600, rev. 6/2025 |
+| Pages, parts | 92 pages, 14 parts | same | same |
+| Part start pages | in `partStarts` | same | same |
+| License | CC BY-NC 4.0 | same | same |
+
+- The printed page number of a rule was the same in all three wherever we compared.
+- The DMV's **web version** of the English handbook is newer than its PDF (pages changed in April and September 2026) and has no page numbers. We use the PDF, the same edition as the Vietnamese one, and compare it with the web version once (step 2).
+- The DMV says its English pages are "the official and accurate source".
+- The DMV has the same 4 sample tests in English and Spanish. We compared test 1 and 2: the same topics, in another order. They are the best model for wording.
+- Spanish text extraction can lose letters ("fn" for "fin", "fecha" for "flecha"). Step 1 handles it.
+- The build session can't download from dmv.ca.gov, so **Pine sends the two PDFs**, as with the Vietnamese one.
+
+### Sample: 56 questions checked in both languages
+All 14 topics, 32 of the 59 number questions, 9 with pictures. For 53 the three books agree. Three need a decision:
+
+| # | Vietnamese app | What the books say |
+|---|---|---|
+| 76 | 4 seconds behind a motorcycle; "3 giây" is one of the wrong answers | Vietnamese p. 44: four. English and Spanish p. 44: **three** |
+| 193 | Refusing the alcohol test: license lost for 1 year | None of the three PDFs gives a length. Only the newer English web page says one year |
+| 135 | Roads are most slippery in the first few minutes of rain | Vietnamese p. 61 says so. English and Spanish p. 61 only say "when it starts to rain". The DMV's own sample test has this question and answer in all three languages, so it stays, with that quote |
+
+Three more hold a detail that none of the books states, in any language: #7 (yielding on a green arrow), #64 (the 100-feet view) and #181 (passenger rule only for the first 12 months). They go on the step 2 list too.
+
+About 10 to 20 such cases in all 206 is our guess. *This is a low-confidence hypothesis to explore, not a confirmed fact.* Step 2 finds the real list.
+
+Also found: in 12 number questions (#61, 63, 67, 74, 119, 160, 161, 172, 182, 187, 201, 202) the Vietnamese quote doesn't show the whole number asked. The answer is right; the quote should be longer.
+
+## Text to write, per language
+| Kind | Count | Today |
+|---|---|---|
+| Questions, explanations | 206 + 206 | bank |
+| Choices | 618 | bank |
+| Wrong values for number questions (`pool`) | 355 | bank |
+| Số cần nhớ rows (what, value) | 59 + 59 | bank |
+| Handbook quotes, section titles, part titles | 206, 114, 14 | bank |
+| Topic names | 14 | bank |
+| Labels, buttons, messages, screen-reader names | about 190 | `src/index.html` |
+| Picture descriptions | 42 | `ART` in `src/index.html` |
+| Words drawn in pictures (Bạn, lề đất, Dải phân cách) | 3 | `ART` |
+| Source names, removed claims, notes | about 40 | bank `meta`, `flags` |
+| Page title, description, share text | about 7 | `<head>` |
+| Slow-network screen, app name | 4 + 2 | `sw.js`, manifest |
+
+About 2,100 texts per language. The DMV credit line stays in English everywhere, as the license asks. README stays Vietnamese (Pine).
+
+## Files
+```
+data/
+  bank.json                  the facts, no language
+  locales/
+    glossary.json            one term list for all languages
+    vi/  en/  es/            one folder per language, same three files
+      questions.json         text by question id
+      ui.json                every other text, grouped by screen
+      handbook.json          title, edition, link, part titles
+  handbook/                  PDF and text by page, one pair per language
+  question-bank.json         today's bank, still the source until milestone 2
+```
+A new language is one new folder and one handbook. Nothing else changes.
+
+**No double upkeep.** Until milestone 2 the live app keeps reading `question-bank.json`. `scripts/split-bank.mjs` makes `bank.json` and `vi/questions.json` from it, so nobody edits those two by hand. Milestone 2 switches the app over and deletes the old file.
+
+### Sample: question 73
+`bank.json`
+```json
+{ "id": "q-c13918", "no": 73, "topic": "speed", "choices": ["a", "b", "c"], "answer": "a",
+  "number": true, "pool": 5, "sources": ["HB"], "hot": false, "official": false, "status": "ok" }
+```
+`en/questions.json`
+```json
+"q-c13918": {
+  "q": "On an icy road, you should drive no faster than:",
+  "choices": { "a": "5 mph", "b": "15 mph", "c": "25 mph" },
+  "explain": "Ice: slow down to no more than 5 mph.",
+  "ref": { "page": 61, "section": "Slippery Roads", "quote": "Reduce your speed to no more than 5 mph" },
+  "number": { "what": "Icy road: no more than", "value": "5 mph" },
+  "pool": ["10 mph", "15 mph", "20 mph", "25 mph", "30 mph"]
+}
+```
+`es/questions.json`
+```json
+"q-c13918": {
+  "q": "En una vía con hielo, no debe manejar a más de:",
+  "choices": { "a": "5 mph", "b": "15 mph", "c": "25 mph" },
+  "explain": "Hielo: reduzca la velocidad a no más de 5 mph.",
+  "ref": { "page": 61, "section": "Vías resbaladizas", "quote": "reduzca la velocidad a no más de 5 mph" },
+  "number": { "what": "Vía con hielo: no más de", "value": "5 mph" },
+  "pool": ["10 mph", "15 mph", "20 mph", "25 mph", "30 mph"]
+}
+```
+`vi/questions.json`
+```json
+"q-c13918": {
+  "q": "Trên mặt đường có băng, tốc độ không nên quá:",
+  "choices": { "a": "5 dặm/giờ", "b": "15 dặm/giờ", "c": "25 dặm/giờ" },
+  "explain": "Băng: giảm tốc độ xuống không quá 5 dặm/giờ.",
+  "ref": { "page": 61, "section": "Bề mặt trơn trượt", "quote": "không quá 5 dặm/giờ" },
+  "number": { "what": "Đường đóng băng: không quá", "value": "5 dặm/giờ" },
+  "pool": ["10 dặm/giờ", "15 dặm/giờ", "20 dặm/giờ", "25 dặm/giờ", "30 dặm/giờ"]
+}
+```
+### Sample: question 3, with a picture
+| | English | Spanish |
+|---|---|---|
+| Question | What does a solid yellow light mean? | ¿Qué significa una luz amarilla fija? |
+| a (right) | The light is about to turn red; stop if you can do so safely | El semáforo está por cambiar a rojo; pare si puede hacerlo de manera segura |
+| b | Speed up to get through the intersection before it turns red | Acelere para pasar la intersección antes de que cambie a rojo |
+| c | The light is about to turn green; get ready to go | El semáforo está por cambiar a verde; prepárese para avanzar |
+| Quote, p. 33 | The light is about to turn red. | el semáforo está a punto de cambiar a rojo |
+
+### Sample: `ui.json`
+```json
+{ "test": { "next": "Next question", "progress": "Question {i}/{n}" },
+  "bank": { "count": { "one": "{n} question", "other": "{n} questions" } } }
+```
+
+### How things link
+- `id` joins the bank to every language, and the saved stats. It never changes.
+- Choice `a` means the same in every language. So does each place in `pool`: place 1 is the same number everywhere (`bank.json` only says how many there are). A saved test stores places, so a test can go on in another language.
+- Topics get a fixed key (`speed`); the name is in `ui.json`.
+- The part title comes from the page number, so it isn't repeated in each question.
+
+## Wording
+- Same meaning and same right answer. Translate or rewrite, whichever a native speaker would say.
+- Terms come from that language's handbook, then the DMV sample tests. We follow their terms and don't copy their sentences.
+- **English:** short, plain, "you". **Spanish:** the DMV's own, as used in California, always "usted".
+- Units and numbers as in each handbook: "25 mph", "300 feet" / "300 pies", "$1,000", "0.08%".
+- Sign words stay in English in pictures. In Spanish text: "señal de ALTO (STOP)", "señal de CEDER EL PASO (YIELD)".
+- DUI is spelled out once per question, then "DUI", as in Vietnamese.
+
+| Vietnamese | English | Spanish |
+|---|---|---|
+| Luyện thi | Practice | Practicar |
+| Câu hỏi | Questions | Preguntas |
+| Số cần nhớ | Key numbers | Números clave |
+| Thi thử | Mock test | Examen de prueba |
+| Ôn câu yếu | Weak questions | Preguntas difíciles |
+| Tự tạo đề | Custom test | Crear examen |
+| Thường gặp | Common | Frecuentes |
+| Đề mẫu DMV | DMV sample | Muestra del DMV |
+| Tài liệu tham khảo | Reference | Referencia |
+| Đạt / Chưa đạt | Passed / Not passed | Aprobado / No aprobado |
+| sổ tay lái xe | driver's handbook | manual del automovilista |
+| bằng lái | driver's license | licencia de manejar |
+| xa lộ | freeway | autopista |
+| lối qua đường | crosswalk | cruce peatonal |
+| lề đường | curb | borde de acera |
+| quyền ưu tiên | right-of-way | preferencia de paso |
+| bùng binh | roundabout | glorieta |
+| quay đầu | U-turn | vuelta en U |
+| va chạm | collision | choque |
+
+The app names are proposals for Pine; the driving terms are the DMV's. The full list goes in `glossary.json`, each with words to avoid (such as "conducir" for "manejar"), so a script can check it.
+
+## Unusual cases
+| Case | What we do |
+|---|---|
+| A handbook doesn't back a question, or says something else | Not written in English or Spanish yet. All cases go to Pine in one list, with our pick; it follows the English handbook, because the DMV calls English the official source |
+| Handbook silent, but the DMV's own sample test has the question and answer | Kept, with the closest handbook quote (like #135), and shown on the same list |
+| "1 question / 2 questions" | Count texts have a `one` and an `other` form. Vietnamese has only `other` |
+| One Vietnamese label, two meanings ("Tất cả": Todos / Todas) | One key per place, never shared because the Vietnamese is the same |
+| Sentences glued from pieces in today's code (about 20) | Each becomes one full sentence with `{n}` places |
+| Longer Spanish | A length limit on tabs, buttons and chips, checked by script. Real screens are tested in milestones 3 and 4 |
+| The right answer stands out by its length | Same rule as today, in each language; reword, never pad |
+| An error in the Vietnamese found on the way | Listed for Pine, not changed here |
+| #179 points to #188 | Same number in every language |
+
+## Steps
+| Step | What | Batches |
+|---|---|---|
+| 0 | Pine approves this spec, answers the open questions, sends the two PDFs | |
+| 1 | Handbooks in: text by page, repair lost letters, both checked against the PDF | 1 |
+| 2 | Find the page and quote for all 206 in both languages. Compare with the web version once. **Pine decides the odd cases** | 10, by handbook part |
+| 3 | Split script, glossary, checks. The checks must fail on broken samples first | 1 |
+| 4 | First 10 questions in both languages. **Pine OKs the style** | 1 |
+| 5 | The other 196, 10 at a time, English and Spanish together; checks after each | 20 |
+| 6 | App texts, by screen | 3 |
+| 7 | AI wording check, below | 48 |
+| 8 | Full check, short report, Pine's OK | 1 |
+
+**AI wording check (Pine, Dec 25).** One language at a time, 10 questions per batch: 21 batches for each language and 3 each for the app texts. A fresh reader sees only that language, not the Vietnamese, and marks what a native speaker wouldn't say, what is unclear, and any choice that gives the answer away. Then each fix is compared with the handbook quote so the meaning stays. It reads text files only: no browser, no app. Changes are logged per batch.
+
+**Usage.** Checked after every batch; the estimate is corrected after step 4. We expect $15 to $40 of usage for both languages. *This is a low-confidence hypothesis to explore, not a confirmed fact.* Work can stop after any batch; each batch is committed.
+
+## Checks that prove it's done
+New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof test like the bank check. No AI, no browser. A failure blocks the release.
+
+1. **Complete:** every question, choice, pool value and label exists in all three languages, with no extra or empty text.
+2. **Split is exact:** `bank.json` + `vi/questions.json` rebuild every question of today's `question-bank.json` with no difference.
+3. **All app text is covered:** every Vietnamese text in `src/` is in `vi/ui.json`.
+4. **Quotes:** each quote is on the cited page of that language's handbook, and the page is in the cited part. For a number question the quote shows the number.
+5. **Same numbers:** the numbers in each question, choice and pool place are equal in all languages ("1.000" = "1,000", "ba" = "three" = "tres").
+6. **Pools:** 4 to 7 values, same wording with only the number changed, never the right answer.
+7. **Fair choices:** no two the same, the right one not much longer than the rest.
+8. **Placeholders:** the same `{n}` in all languages; count texts have `one` and `other` where the language needs both.
+9. **Language:** no Vietnamese letters in English or Spanish, "¿" and "¡" opened in Spanish, no word from the avoid list, no lost letters in the Spanish handbook text, spelling checked with `cspell` (a free developer tool, new to this repo; nothing of it reaches the site).
+10. **Length:** short labels stay under their limit.
+11. **The site didn't change:** the built page has the same fingerprint as the live version (`b2eb45b78762c7c4` for 1.27.1).
+
+**Done when** all checks pass, every odd case is decided, the wording log is in the repo and Pine says OK. The work stays on a `claude/...` branch; it reaches `main` only on Pine's word, and the page built there is the same as before.
+
+## What later milestones rely on
+- **2, code split:** the app reads `bank.json` and `vi/`. It must turn saved topic names and test names, now stored as Vietnamese text, into keys, and keep old saved data working.
+- **3 and 4, languages live:** only the picker, layout and tests are left. Tests read their words from `ui.json`.
+- **5, Android:** ships the same `data/` files.
+- The page, title and share text per language, and its share picture, are wired in milestones 3 and 4.
+
+## Questions for Pine
+Asked one at a time; answers replace this list.
+1. **Question 76, distance behind a motorcycle.** The Vietnamese handbook says 4 seconds, the English and Spanish ones say 3, and our live app marks 3 as wrong. (a) Remove it in every language; (b) 3 seconds in every language; (c) keep each book's number. *Pick: a. It came only from the handbook, never from a real or sample test, so nothing is lost.*
+2. **Question 193, refusing the alcohol test.** We say the license is lost for 1 year, but no handbook PDF gives a length. (a) Keep the question without the year, so it leaves Số cần nhớ; (b) keep 1 year and cite the DMV web page; (c) remove it. *Pick: a. The handbook backs it in all three languages.*
+3. **When to correct the live Vietnamese app** (76, 193, 12 short quotes, and what step 2 finds). (a) One small release after step 2; (b) 76 and 193 now, the rest later; (c) after all of milestone 1. *Pick: a. One release instead of two, and step 2 comes early.*
+4. **App names in English and Spanish.** The first ten rows of the table under Wording. *Pick: as listed.*
+5. **How much Pine reads.** (a) The first 10 questions in both languages, then only the odd cases; (b) every batch; (c) only the finished text. *Pick: a. A style change after 10 is cheap, after 206 it isn't.*
+6. **Last look at the Spanish.** (a) The AI check only; (b) the AI check now, and a native speaker reads about 20 questions before Spanish goes live. *Pick: b, if Pine knows someone. It doesn't hold up this milestone.*
+7. **Spelling check.** `cspell` is a free tool used only by developers and the automatic tests. (a) Add it; (b) leave spelling to the AI check. *Pick: a. A script finds missing Spanish accents for free, every time.*
+
+**Needed before step 1:** the English and Spanish handbook PDFs from the DMV site.
