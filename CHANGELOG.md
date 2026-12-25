@@ -8,7 +8,7 @@ Fixes from a full code review, each with a test that failed before.
 - Opening the site: a server error at GitHub opens the saved page instead of an error page, and so does a download that breaks off after "Tiếp tục chờ". A new version opens even when the browser still keeps its own copy of the old page. Links with extra parts (such as Facebook's ?fbclid=…) share one saved page. Two tabs that both wait for a new version both get it.
 - Đề tự chọn (i): the topic "Xa lộ, vượt & rẽ" shows as one pill, not two.
 - After Ôn câu yếu with no weak question left, "Làm đề khác" says so instead of doing nothing.
-- Unused code removed.
+- Unused code removed. The debug screenshot run works again (it still expected the slow screen's older rule).
 - Docs merged and shortened: BEHAVIOR now holds the page map, QUESTIONS the bank rules, ids and sources, PROTOCOL the AI review. New README.
 
 ## 1.27.0 — 2026-12-24

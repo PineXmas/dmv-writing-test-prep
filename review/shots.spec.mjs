@@ -258,7 +258,7 @@ for (const scheme of ['light', 'dark']) test(`test lock note, ${scheme}`, async 
   await shot(page, `LOCK-note-${scheme}`);
 });
 
-// Slow connection screen (Pine, Dec 24), SLOW-<scheme>: served over http so the offline worker runs; the network then answers after 20 s.
+// Slow connection screen (Pine, Dec 24), SLOW-<scheme>: served over http so the offline worker runs; then a new version is online and its page takes 20 s.
 test.describe('slow connection screen', () => {
   let server, base, delay = 0;
   test.beforeAll(async () => {
@@ -268,6 +268,7 @@ test.describe('slow connection screen', () => {
       const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
       const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
       let body; try { body = readFileSync(file); } catch { res.writeHead(404); return res.end(); }
+      if (delay && file.endsWith('version.json')) body = '{"fp":"a-newer-one"}'; // a new version is online, its page is slow
       const send = () => { res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); };
       if (delay && file.endsWith('index.html')) setTimeout(send, delay); else send();
     });
