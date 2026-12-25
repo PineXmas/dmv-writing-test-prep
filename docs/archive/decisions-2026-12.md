@@ -129,3 +129,10 @@ Moved from STATE.md "Waiting on Pine" (1.7.0 to 1.24.1); all confirmed as they a
 - "Tiếp tục chờ" waits on the same download; if the phone stopped it in between, it starts again.
 - No version answer within 5 s but a late "new": the new page downloads quietly for the next open, with no message.
 - Also kept from the 1.27.0 rounds: fingerprint = first 16 hex of the page's SHA-256; the version check carries a time stamp; no focus ring when the slow screen opens; the slow screen follows the app's theme.
+
+## Kept with Pine's release word for 1.27.1 (Dec 25 2026)
+- after Ôn câu yếu with no weak question left, "Làm đề khác" opens the Ôn câu yếu box with its usual "Chưa có câu yếu" line. Why: the button did nothing.
+- on the test page, Enter presses the button or link in focus instead of always going to the next question. Why: a keyboard user couldn't press Dừng.
+- the README's "Built by PineXmas with Claude (AI)" became "PineXmas thực hiện cùng Claude (AI)". Why: Pine wants the README in Vietnamese only.
+- CONTRIBUTING.md invites visitors to report mistakes as GitHub issues. Why: that's the usual way on GitHub.
+- Tap size: the older "44 px everywhere" gave way to the style standard's numbers (36 to 40 px chips), which the app already used.

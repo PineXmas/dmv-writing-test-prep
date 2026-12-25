@@ -5,14 +5,10 @@ What is open and what waits on Pine. The live version is the one in `package.jso
 ## Open tasks
 None. New work only on Pine's word.
 
-**Planned (Pine, Dec 25):** more languages in the next version. Not started; Pine still has to say whether that means the README, the app or both.
+**Planned (Pine, Dec 25):** English and Spanish in the next version. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Not started.
 
 ## Waiting on Pine
-Small choices made without Pine's clear OK, one line each with why. Once settled they move to [archive/decisions-2026-12.md](archive/decisions-2026-12.md) (everything up to 1.27.0 is settled).
-- 1.27.1: after Ôn câu yếu with no weak question left, "Làm đề khác" opens the Ôn câu yếu box with its usual "Chưa có câu yếu" line. Why: the button did nothing.
-- 1.27.1: on the test page, Enter presses the button or link in focus instead of always going to the next question. Why: a keyboard user couldn't press Dừng.
-- 1.27.1: the README's "Built by PineXmas with Claude (AI)" became "PineXmas thực hiện cùng Claude (AI)". Why: Pine wants the README in Vietnamese only.
-- 1.27.1: CONTRIBUTING.md invites visitors to report mistakes as GitHub issues. Why: that's the usual way on GitHub.
+Small choices made without Pine's clear OK, one line each with why. Once settled they move to [archive/decisions-2026-12.md](archive/decisions-2026-12.md) (everything up to 1.27.1 is settled).
 - Question: should an answer add to the stats as saved now, instead of to this tab's older copy? Today "the last change wins", so moving a test to a tab that was already open can drop the stats of the answers given in the first tab.
 
 ## Outside the repo
