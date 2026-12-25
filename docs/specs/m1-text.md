@@ -36,7 +36,7 @@ All 14 topics, 32 of the 59 number questions, 9 with pictures. For 53 the three 
 
 In all three the Vietnamese handbook is the odd one out.
 
-**Corrected Dec 25:** the first version said no PDF gives a length for #193. That was wrong. The rule is on two pages, and we had only read page 74, the one our Vietnamese question cites. Step 2 now searches whole books, so this can't slip through again.
+**Corrected Dec 25:** the first version said no PDF gives a length for #193. That was wrong. The rule is on two pages, and we had only read page 74, the one our Vietnamese question cites. Step 2 now searches whole books to catch this.
 
 Three more hold a detail that we found in none of the books (English searched to p. 73, Spanish to p. 62, Vietnamese whole): #7 (yielding on a green arrow), #64 (the 100-feet view) and #181 (passenger rule only for the first 12 months). They go on the step 2 list too.
 
@@ -198,7 +198,7 @@ The app names are proposals for Pine; the driving terms are the DMV's. The full 
 | 8 | Full check, short report, Pine's OK | 1 |
 
 **Two searches in step 2, by script.** They must find #76 and #193 before we trust them.
-- *Numbers, page by page:* lists every number that one handbook has on a page and another doesn't have there or on the page next to it.
+- *Numbers, page by page:* counts how often each number stands on each page of each handbook and lists every difference. A yes-or-no match isn't enough: Vietnamese p. 72 has "one year" too, but for another rule.
 - *Whole book:* "not in the handbook" is allowed only after searching every page of that language, and the case lists every page that has the rule.
 
 **AI wording check (Pine, Dec 25).** One language at a time, 10 questions per batch: 21 batches for each language and 3 each for the app texts. A fresh reader sees only that language, not the Vietnamese, and marks what a native speaker wouldn't say, what is unclear, and any choice that gives the answer away. Then each fix is compared with the handbook quote so the meaning stays. It reads text files only: no browser, no app. Changes are logged per batch.
