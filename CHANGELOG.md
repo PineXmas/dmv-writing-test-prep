@@ -2,6 +2,15 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.27.1 — 2026-12-25
+Fixes from a full code review, each with a test that failed before.
+- Keyboard on the test page: copying text with Ctrl+C or Cmd+C no longer answers the question; Enter presses the button in focus; no key reaches the test behind an open box.
+- Opening the site: a server error at GitHub opens the saved page instead of an error page, and so does a download that breaks off after "Tiếp tục chờ". A new version opens even when the browser still keeps its own copy of the old page. Links with extra parts (such as Facebook's ?fbclid=…) share one saved page. Two tabs that both wait for a new version both get it.
+- Đề tự chọn (i): the topic "Xa lộ, vượt & rẽ" shows as one pill, not two.
+- After Ôn câu yếu with no weak question left, "Làm đề khác" says so instead of doing nothing.
+- Unused code removed.
+- Docs merged and shortened: BEHAVIOR now holds the page map, QUESTIONS the bank rules, ids and sources, PROTOCOL the AI review. New README.
+
 ## 1.27.0 — 2026-12-24
 - Opening the site (Pine, Dec 24): a tiny version check comes first (the build writes the page's fingerprint, so every change counts). Same version: the saved page at once, no download. No internet, or no answer within 5 seconds: the saved page. New version: it downloads, and if that takes over 5 seconds a short screen offers "Dùng bản đã lưu" (taken by itself after a 5-second countdown) or "Tiếp tục chờ"; it opens at once if it finishes during the countdown. Replaces the silent switch after 3 seconds.
 - Fonts, icon and app info open from the saved copy of this version at once.

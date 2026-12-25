@@ -1,28 +1,39 @@
-# Expected behavior, page by page
+# Behavior: the rulebook
 
-**This file is the rulebook.** It says what the page must do. Tests check it; when a test fails, the code is fixed to match this file. Only Pine changes a rule here (an agent may fix wording or add a rule Pine just gave). **[?]** marks a point waiting on Pine; its test waits too.
-How it looks is in [UI-UX](UI-UX.md). Saved data stays on the device (`localStorage`).
+What each page must do and how pages connect. Tests check it; when a test fails, the code is fixed to match this file. Only Pine changes a rule (an agent may fix wording or add a rule Pine just gave). How it looks is in [UI-UX](UI-UX.md).
+
+Contents: [Saved data](#saved-data) · [Test lock](#test-lock-one-tab-pine-dec-23) · [Loading](#loading-pine-dec-24) · [Pages and tabs](#pages-and-tabs) · [Luyện thi](#luyện-thi) · [Test page](#test-page) · [Result page](#result-page) · [Câu hỏi](#câu-hỏi) · [Số cần nhớ](#số-cần-nhớ) · [Thống kê](#thống-kê-from-tiến-độ) · [Cài đặt](#cài-đặt--thông-tin) · [Moving between pages](#moving-between-pages-pine-dec-22) · [Map](#map-of-pages-and-moves)
 
 ## Saved data
-- `vndmv.stats.v2`: per question (hidden id) times seen, times wrong, last answer right or wrong, right answers in a row, time.
-- `vndmv.quiz.v2`: the unfinished test (questions, choice order, answers, position, name, settings line). Removed when the test ends.
-- `vndmv.setup.v1`: the settings of the test started from Luyện thi. Removed when its result page is left (not by its own buttons).
-- `vndmv.result.v1`: the result on screen, so a reload or new visit shows it again. Removed when the result page is left.
-- `vndmv.custom.v1`: the Tự tạo đề choices.
-- `vndmv.age.v1` (Thi thử age group), theme. Damaged data is ignored, never breaks the page.
-- **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried.
+Everything stays on the device (`localStorage`). Damaged data is ignored and never breaks the page.
 
-- **The test is locked to one tab (Pine, Dec 23):** one unfinished test is saved, and the tab that last starts it or taps "Làm tiếp bài dang dở" holds its key (`vndmv.lock.v1`). A tab without the key saves nothing to the test (no answer, grading or stats) and, on the test page, shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi". A reload on the test page takes the key. Starting a test, Làm lại câu sai and Làm đề khác read the saved test fresh and ask "Bỏ bài đó?" if one is there. Leaving an old result page while another tab has a test going keeps that tab's settings. Only the latest result is kept. Everything else (Câu hỏi, stats) has no lock: the last change wins. Private tabs keep their own storage and aren't covered.
+| Key | Holds | Removed |
+|---|---|---|
+| `vndmv.stats.v2` | per question (hidden id): times seen, times wrong, last answer right or wrong, right answers in a row, time | "Xóa thống kê" |
+| `vndmv.quiz.v2` | the unfinished test: questions, choice order, answers, position, name, settings line | when the test ends |
+| `vndmv.lock.v1` | which tab holds the unfinished test | when the test ends |
+| `vndmv.setup.v1` | the settings of the test started from Luyện thi | when its result page is left (not by its own buttons) |
+| `vndmv.result.v1` | the result on screen, so a reload or new visit shows it again; only the latest one | when the result page is left |
+| `vndmv.custom.v1`, `vndmv.age.v1`, `vndmv.theme` | Tự tạo đề choices, Thi thử age group, theme | never |
+
+**Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried. Câu yếu = red or orange.
+
+## Test lock: one tab (Pine, Dec 23)
+One unfinished test is saved, and one tab holds its key: the tab that last starts it, taps "Làm tiếp bài dang dở", or reloads on the test page.
+- **A tab without the key** saves nothing to the test (no answer, grading or stats). On the test page it shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi".
+- **Starting a test, Làm lại câu sai and Làm đề khác** read the saved test fresh and ask "Bỏ bài đó?" if one is there.
+- **Leaving an old result page** while another tab has a test going keeps that tab's settings.
+- **Everything else** (Câu hỏi, stats) has no lock: the last change wins. Private tabs keep their own storage and aren't covered.
 
 ## Loading (Pine, Dec 24)
 Each open or reload first asks the site for the tiny `version.json` (the page's fingerprint, made by the build, so any change counts). One 5-second clock runs from the open:
 1. **Same version:** the saved page opens at once, with no page download.
 2. **New version, downloaded within 5 s:** it opens.
-3. **New version, not finished at 5 s:** a screen says "Mạng chậm, chưa tải được bản mới nhất." with "Dùng bản đã lưu (5)" (counts down; at 0, or on a tap, the saved page opens) and "Tiếp tục chờ" (waits for the new page already downloading). If it finishes during the countdown, it opens at once. A page that breaks off opens the saved page.
+3. **New version, not finished at 5 s:** a screen says "Mạng chậm, chưa tải được bản mới nhất." with "Dùng bản đã lưu (5)" (counts down; at 0, or on a tap, the saved page opens) and "Tiếp tục chờ" (waits for the new page already downloading). If it finishes during the countdown, it opens at once. A page that breaks off opens the saved page, also after "Tiếp tục chờ".
 4. **No internet:** the saved page opens at once.
 5. **No answer about the version at 5 s:** the saved page opens, with no screen. A late "new" answer still downloads the new page in the background for the next open.
 6. **`version.json` missing or broken:** the page downloads as usual and the browser handles it, with no screen; the saved page if the download fails.
-The screen shows only when a new version is known for sure. The first visit has no saved page, so it just waits. A reload starts over.
+A server error counts as a failed download. The screen shows only when a new version is known for sure. The first visit has no saved page, so it just waits. A reload starts over.
 
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.
@@ -34,7 +45,7 @@ The screen shows only when a new version is known for sure. The first visit has 
 - **Làm 20 câu ngẫu nhiên:** 20 random questions from all 206, answer shown after each. No dialog.
 - **Làm 20 câu số cần nhớ:** 20 random from the 59 number questions, answer after each. No dialog.
 - **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
-- **Ôn câu yếu:** dialog. Weak = red or orange questions. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
+- **Ôn câu yếu:** dialog. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
 - **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. Choices are kept in the dialog; "Về mặc định" resets.
 - **Starting anything while a test is unfinished** asks first ("… đã làm x/y câu. Bỏ bài đó …?"); "Quay lại" keeps the old test, "Bắt đầu bài mới" drops it. What a dropped test leaves in the stats follows the stats rule under Test page.
 - **Làm tiếp bài dang dở** shows only with an unfinished test, with its name and x/y answered.
@@ -44,7 +55,7 @@ The screen shows only when a new version is known for sure. The first visit has 
 - Name from the fixed list; "Câu x/y"; a signal strip (a lane bar over 40 questions) lights each answered question: green with a drawn white ✓ when right, red with a drawn white ✕ when wrong (so colour is never the only sign), warm white with no mark when answers are hidden; the current one is yellow.
 - **Stats follow answer visibility, not the test's kind (Pine, Dec 21).** Answer shown after each question: the first pick is final and counts at once (a dropped test keeps what was answered); the answer, explanation and reference show. Answers hidden until the end (Thi thử, or Tự tạo đề's choice): picks can change, nothing shows, and nothing counts until the test is graded at the end or by Dừng; a dropped one counts nothing.
 - "Tài liệu tham khảo" under an answer shows three lines only (Pine, Dec 21-22): "Mở Sổ tay lái xe DMV 2025" (link), the part and section with "trang N", and "Trích dẫn: “…”" with the quote that holds the right answer.
-- Keys: 1/2/3 or A/B/C pick, Enter goes on. "Câu tiếp theo" works only after a pick.
+- Keys: 1/2/3 or A/B/C pick, Enter goes on (on a focused button or link, Enter presses that instead). No key answers while a box is open or with Ctrl, Cmd or Alt held. "Câu tiếp theo" works only after a pick.
 - **Dừng** always asks first. With no answer: "Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ." and "Dừng" drops the test. With answers: "yes" grades only the answered ones at an 80% mark.
 - The test is saved after every pick and move, and survives a reload or closing the browser.
 
@@ -52,16 +63,15 @@ The screen shows only when a new version is known for sure. The first visit has 
 - Score ring, name, "Cần đúng X/Y câu", Đạt / Chưa đạt. Pass mark: Thi thử uses its own number; every other test 80% (rounded up).
 - "Câu sai (N)" open, "Câu đúng (N)" folded (open when nothing is wrong); each row has #number, your pick and the answer, explanation and reference.
 - **Làm lại câu sai:** only this round's wrong ones, answer after each (also after Thi thử), name "Làm câu sai"; greyed when none. The saved settings stay.
-- **Làm đề khác:** a new test from the saved settings (same kind and count).
+- **Làm đề khác:** a new test from the saved settings (same kind and count). After Ôn câu yếu with no câu yếu left, its box says so.
 - **‹ Luyện thi** or any tab: ends the test (saved settings and result cleared).
 
 ## Câu hỏi
-- All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Topics start folded; a search or filter opens the topics with matches (Pine's OK, Dec 23). Modes: tự kiểm tra (answer hidden until a pick) and học (answer shown).
-- Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống).
+- All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Topics start folded; a search or filter opens the topics with matches (Pine's OK, Dec 23). Modes: Tự kiểm tra (answer hidden until a pick) and Xem đáp án (answer shown).
+- Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống tự vẽ).
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
 - Count bar: "206 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/206 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
-- Answering in tự kiểm tra mode counts in the stats, like a test (Pine, Dec 21).
-- "Hay sai" shows the red and orange questions.
+- Answering in Tự kiểm tra counts in the stats, like a test (Pine, Dec 21).
 
 ## Số cần nhớ
 - Every number question (59) by topic: what, value, #number. "Làm 20 câu số cần nhớ" from Luyện thi practises them.
@@ -75,7 +85,7 @@ The screen shows only when a new version is known for sure. The first visit has 
 - Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
 - Theme (also the sun/moon icon), sources and handbook links, version.
 
-## Moving between pages (Pine, Dec 22; map in [NAVIGATION](NAVIGATION.md))
+## Moving between pages (Pine, Dec 22)
 - **Back with a box open** closes the box and stays on the page. A box closed by its own button leaves no extra Back step.
 - **Back never reopens the test page** (only "Làm tiếp bài dang dở" does) and never brings back a result that was left; it skips them to the page before.
 - **The result page stays** on a reload and on a new visit, until it is left.
@@ -83,5 +93,43 @@ The screen shows only when a new version is known for sure. The first visit has 
 - **Tự tạo đề remembers its choices**, also after a reload. A started test keeps its settings until it ends (its result page is left, or a new test is confirmed over it).
 - **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them).
 
-## Open points for Pine
-- None. Batch 1 answered Dec 21: Q1 one weak rule (red/orange), Q2 80% kept, Q3 kept, Q4 stats by answer visibility, Q5 kept, Q6 Dừng always asks.
+## Map of pages and moves
+Not drawn, because it works the same everywhere: a tab opens its own page, sun/moon only switches the theme, a reload stays on the page.
+
+```mermaid
+stateDiagram-v2
+  direction TB
+  state "Luyện thi" as Home
+  state "Hộp chọn đề (Thi thử, Ôn câu yếu, Tự tạo đề)" as Pick
+  state "Hỏi: bỏ bài đang làm?" as Busy
+  state "Bài đang làm" as Test
+  state "Hỏi: Dừng?" as Stop
+  state "Kết quả" as Result
+  state "Thống kê" as Stats
+  state "Câu hỏi" as Bank
+  state "Số cần nhớ" as Nums
+  state "Cài đặt & Thông tin" as About
+
+  [*] --> Home: mở trang
+  Home --> Busy: chọn đề khi có bài dở
+  Busy --> Home: Quay lại
+  Busy --> Pick: Bắt đầu bài mới
+  Home --> Pick: Thi thử / Ôn câu yếu / Tự tạo đề
+  Home --> Test: 20 câu ngẫu nhiên / 20 câu số cần nhớ
+  Pick --> Test: Bắt đầu
+  Pick --> Home: Hủy
+  Home --> Test: Làm tiếp bài dang dở
+  Test --> Home: ‹ Luyện thi (giữ bài)
+  Test --> Stop: Dừng
+  Stop --> Test: Làm tiếp
+  Stop --> Result: Dừng và chấm điểm
+  Stop --> Home: Dừng (chưa trả lời câu nào)
+  Test --> Result: câu cuối
+  Result --> Test: Làm lại câu sai / Làm đề khác
+  Result --> Home: ‹ Luyện thi hoặc tab (bài kết thúc, xóa cài đặt đề)
+  Home --> Stats: Thống kê ›
+  Stats --> Home: ‹
+  Stats --> Bank: chạm một câu
+  Home --> About: Cài đặt & Thông tin
+  Nums --> Busy: Làm 20 câu số cần nhớ
+```

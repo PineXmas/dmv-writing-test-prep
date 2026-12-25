@@ -1,6 +1,6 @@
 # Redesign and plan agreements, Dec 19-21 2026 (archived Dec 22)
 
-Moved out of STATE.md. The live design is described in [UI-UX](../UI-UX.md#pages-live-design-1191) and [BEHAVIOR](../BEHAVIOR.md).
+Moved out of STATE.md. The live design is described in [UI-UX](../UI-UX.md#pages) and [BEHAVIOR](../BEHAVIOR.md).
 
 ## Agreed with Pine (Dec 19, 2026)
 Pine's rule: agreements are written here first, then discussed. Items marked *pending* are proposals Pine hasn't confirmed.

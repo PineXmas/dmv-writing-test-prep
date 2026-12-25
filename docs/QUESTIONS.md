@@ -1,0 +1,37 @@
+# Question bank
+
+`data/question-bank.json`: 206 questions in 14 topics, each with 3 choices, an explanation and a reference to the 2025 Vietnamese handbook (the current one as of Dec 16, 2026). The bank is done (Pine, Dec 20): no more Quizlet reading. `npm run validate` enforces the rules marked ✓.
+
+## Content rules (Pine)
+- **The handbook decides.** Every question has a part, section, printed page (PDF page minus 6) and a short quote that is on that page ✓. Claims that contradict the handbook or aren't in it are kept under `flags` (10 of them), shown in Cài đặt and never asked.
+- **Thường gặp** (`hot`, 54 questions) ✓: in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2 or more Quizlet sets shared by real test takers. Other practice sites don't count.
+- **Đề mẫu DMV** (`official`, 51) ✓: in one of the 4 current DMV Vietnamese sample tests (all 40 questions are in) or DL 5S.
+- **Số cần nhớ** (`fact`, 59) ✓: each row of the numbers table maps to the one question that asks it.
+- **Wrong-answer pools** ✓: each number question has 4 to 7 wrong values in the right answer's exact wording with only the numbers changed. Câu hỏi keeps the fixed choices.
+- **Age** (`age`): #174 is asked only in the 18+ Thi thử, and #180, #181, #182 and #186 only in the under-18 one; other tests can show them.
+- **The right answer must not stand out** ✓: never more than 1.6 times (and 15+ letters) longer than every wrong one. The one exception is #198.
+- **Wording:** natural Vietnamese ([UI-UX](UI-UX.md#content-and-wording)). Missing an exit or turn = "lỡ (huốt)"; missing a step = "lỡ" or "quên". The first mention in a question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", then plain "DUI".
+
+## Ids and numbers
+| Field | Example | Who sees it | Rule |
+|---|---|---|---|
+| `id` | `q-891b64` | code only | Permanent. Stats and saved tests use it. Never change or reuse it |
+| `no` | `59` | people ("#59") | For talking about a question. Never reused ✓ |
+
+`meta.numbering` holds `lastNo` (highest number given) and `retiredNos` (numbers of removed questions). Numbers run 1 to 206 in topic order since 1.18.0, the only renumbering.
+
+- **Add:** a new `id` (`q-` plus 6 unused lowercase letters or digits) and `no` = `lastNo` + 1, then raise `lastNo`. It shows inside its topic group.
+- **Remove:** delete it and add its `no` to `retiredNos`.
+- **Edit:** change the text freely; keep `id` and `no`.
+
+## Sources
+| Source | Used for |
+|---|---|
+| DMV Vietnamese handbook 2025 (PDF and text by page in `data/handbook/`) | the answer to every question |
+| DMV Vietnamese sample tests 1 to 4 | 40 questions; the DMV gives no answer key, so answers come from the handbook |
+| DMV DL 5S VI (2014) | 16 questions, all still right by the 2025 handbook |
+| WOW Law Group, dmvcalifornia.us, Wayground, Quizlet sets | what gets asked; some of their answers were outdated or wrong |
+
+Community questions were rewritten in our own words, never copied; DMV wording is reused lightly. `sources` lists every source with a similar question. If the survey is ever reopened: California sets only, any language, matched by the rule tested; the list of sets already seen is in project files.
+
+**Test format:** the DMV states the 80% pass mark and 3 tries per application. The counts (18+: 36 questions, 30 to pass; under 18: 46, 38 to pass) come from a 2006 DMV report and several third-party sites, not from a current DMV page.
