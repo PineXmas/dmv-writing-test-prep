@@ -245,8 +245,6 @@ body.testing header .brand{display:none}
 body.testing .tname{display:block}
 .btn.stop{border:2px solid var(--bad);color:var(--bad);font-weight:700;min-height:44px;padding:0 14px}
 .btn.stop .ico{width:16px;height:16px}
-.choice.resume{border:2px solid var(--sign);border-radius:12px;margin-bottom:12px;background:var(--surface)}
-.choice.resume small{color:var(--mute);font-size:.85rem;padding-left:30px}
 #v-home .start{min-height:76px;align-items:center}
 #v-home .start b{margin:0}
 dialog.ask.wide{max-width:min(94vw,440px);max-height:88vh;overflow:auto}
@@ -388,7 +386,7 @@ nav.tabs button{font-size:1rem;min-height:48px;padding:0 16px;border-radius:0;ba
 nav.tabs button[aria-current=page]{background:none}
 nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:10px;height:3px;border-radius:3px 3px 0 0}}
 /* Câu hỏi (Dec 21 redesign): titled filter groups, one list grouped by topic, a clear "filtered" bar. */
-.gnote{display:grid;gap:6px;margin-top:12px;font-size:.8rem}.gnote .glab{color:var(--ink);font-size:.82rem}.gnote .grow1{display:flex;gap:12px;flex-wrap:wrap}.gnote svg{width:15px;height:15px;flex:none}
+.gnote{display:grid;gap:6px;margin-top:12px;font-size:.8rem}.gnote .grow1{display:flex;gap:12px;flex-wrap:wrap}.gnote svg{width:15px;height:15px;flex:none}
 #b-filters{margin-top:12px;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:12px}#b-filters.hide{display:none}
 .fgrp .olab{margin:0 0 6px}
 #b-tdet summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}#b-tdet summary::-webkit-details-marker{display:none}
@@ -672,12 +670,12 @@ const ART = (() => {
   // Wheels are drawn straight on purpose: the question asks which way to turn them, so the picture must not answer it.
   const pcar = (x, y, up) => `<g transform="translate(${x} ${y}) rotate(${up ? 0 : 180})"><rect x="-21" y="-30" width="8" height="15" rx="2" fill="#222"/><rect x="13" y="-30" width="8" height="15" rx="2" fill="#222"/><rect x="-21" y="15" width="8" height="15" rx="2" fill="#222"/><rect x="13" y="15" width="8" height="15" rx="2" fill="#222"/><rect x="-17" y="-38" width="34" height="76" rx="9" fill="${YOU}" stroke="#111"/><rect x="-13" y="-24" width="26" height="13" rx="3" fill="#bcd7ee"/><rect x="-13" y="16" width="26" height="9" rx="2" fill="#bcd7ee"/><rect x="-15" y="34" width="8" height="4" fill="#e53935"/><rect x="7" y="34" width="8" height="4" fill="#e53935"/><rect x="-15" y="-38" width="8" height="4" fill="#ffe082"/><rect x="7" y="-38" width="8" height="4" fill="#ffe082"/></g>`;
   const walk = (x) => `<g data-part="curb"><rect x="${x}" y="22" width="24" height="138" fill="#d6d8d3"/>${[40, 62, 84, 106, 128, 150].map(y => `<path d="M${x} ${y}H${x + 24}" stroke="#555" stroke-width="1.5"/>`).join('')}<path d="M${x === 40 ? 64 : x} 22V160" stroke="#f4f4f2" stroke-width="3"/></g>`;
-  const slopeArrow = (x, up, word) => `<path d="M${x} ${up ? 132 : 50}V${up ? 56 : 126}" stroke="#1f2321" stroke-width="3"/><path d="M${x - 7} ${up ? 64 : 118}L${x} ${up ? 52 : 130}L${x + 7} ${up ? 64 : 118}" fill="none" stroke="#1f2321" stroke-width="3" stroke-linejoin="round"/>`;
+  const slopeArrow = (x, up) => `<path d="M${x} ${up ? 132 : 50}V${up ? 56 : 126}" stroke="#1f2321" stroke-width="3"/><path d="M${x - 7} ${up ? 64 : 118}L${x} ${up ? 52 : 130}L${x + 7} ${up ? 64 : 118}" fill="none" stroke="#1f2321" stroke-width="3" stroke-linejoin="round"/>`;
   const hill = (kind, label) => {
     const top = `<rect width="200" height="22" fill="#f4f4f2"/>`;
     const title = t => `<text x="100" y="15" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2321">${t}</text>`;
-    if (kind === 'down') return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect y="22" width="40" height="138" fill="${GRASS}"/>${walk(40)}${slopeArrow(20, false, 'dốc')}${pcar(89, 92, false)}${top}${title('Xuống dốc, có lề đường')}`, label);
-    if (kind === 'up') return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect x="160" y="22" width="40" height="138" fill="${GRASS}"/>${walk(136)}${slopeArrow(180, true, 'dốc')}${pcar(111, 92, true)}${top}${title('Lên dốc, có lề đường')}`, label);
+    if (kind === 'down') return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect y="22" width="40" height="138" fill="${GRASS}"/>${walk(40)}${slopeArrow(20, false)}${pcar(89, 92, false)}${top}${title('Xuống dốc, có lề đường')}`, label);
+    if (kind === 'up') return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect x="160" y="22" width="40" height="138" fill="${GRASS}"/>${walk(136)}${slopeArrow(180, true)}${pcar(111, 92, true)}${top}${title('Lên dốc, có lề đường')}`, label);
     return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect x="150" y="22" width="50" height="138" fill="${GRASS}"/><path d="M150 22V160" stroke="#f4f4f2" stroke-width="2" stroke-dasharray="10 8"/><text x="175" y="96" font-size="9" text-anchor="middle" fill="#1f2321">lề đất</text>${pcar(125, 92, true)}${top}${title('Dốc, không có lề đường')}`, label);
   };
   const bus = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-26" y="-10" width="52" height="20" rx="3" fill="#f5b800" stroke="#111"/><circle cx="-23" cy="-7" r="3" fill="#e53935" class="blink"/><circle cx="-23" cy="7" r="3" fill="#e53935" class="blink"/><circle cx="23" cy="-7" r="3" fill="#e53935" class="blink"/><circle cx="23" cy="7" r="3" fill="#e53935" class="blink"/></g>`;
@@ -858,7 +856,7 @@ const start = (list, o) => { if (!list.length) return; quiz = { list: list.map(q
 const renderDots = () => { const d = $('qdots'); d.replaceChildren(); d.classList.toggle('bar', quiz.list.length > 40); quiz.list.forEach((x, i) => { const c = el('i'); if (x.pick != null) c.className = quiz.instant ? (right(x.q, x.pick) ? 'ok' : 'no') : 'done'; if (i === quiz.i) c.classList.add('cur'); d.append(c); }); };
 const renderQ = () => {
   const it = quiz.list[quiz.i], q = it.q, n = quiz.list.length;
-  $('q-set').classList.toggle('hide', !quiz.info); $('q-setinfo').replaceChildren(...(quiz.info || '').split(' · ').filter(Boolean).flatMap(x => { if (!x.startsWith('Chủ đề: ')) return []; /* topics only (Pine, Dec 22) */ const p = el('div', 'pills'); x.slice(8).split(', ').forEach(t => p.append(el('span', null, t))); return [el('div', null, 'Chủ đề'), p]; })); $('q-setinfo').classList.add('hide'); $('q-set').setAttribute('aria-expanded', 'false');
+  $('q-set').classList.toggle('hide', !quiz.info); $('q-setinfo').replaceChildren(...(quiz.info || '').split(' · ').filter(Boolean).flatMap(x => { if (!x.startsWith('Chủ đề: ')) return []; /* topics only (Pine, Dec 22) */ const p = el('div', 'pills'); (x.endsWith(': Tất cả') ? ['Tất cả'] : topics.filter(t => x.includes(t))) /* a topic name may hold a comma */.forEach(t => p.append(el('span', null, t))); return [el('div', null, 'Chủ đề'), p]; })); $('q-setinfo').classList.add('hide'); $('q-set').setAttribute('aria-expanded', 'false');
   $('qlbl').textContent = quiz.label; $('qpos').textContent = `Câu ${quiz.i + 1}/${n}`; renderDots(); $('qchips').classList.add('hide'); $('q-info').setAttribute('aria-expanded', 'false');
   $('qchips').replaceChildren(...chipsFor(q, true).children); $('qtext').textContent = q.q;
   const art = artFor(q); $('qart').replaceChildren(...(art ? [art] : []));
@@ -890,7 +888,8 @@ $('q-quit').onclick = () => {
 };
 $('quit-no').onclick = () => $('quit-ask').close();
 $('quit-yes').onclick = () => { $('quit-ask').close(); stopNow(); };
-document.addEventListener('keydown', e => { if ($('v-quiz').classList.contains('hide') || !quiz) return; const m = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 }[e.key.toLowerCase()]; if (m != null) { const b = $('qopts').children[m]; if (b && !b.disabled) b.click(); } else if (e.key === 'Enter' && !$('q-next').disabled && !(e.target.closest && e.target.closest('summary'))) { e.preventDefault(); next(); } });
+// Not with Ctrl/Cmd/Alt (copying the question must not answer it), not behind an open box; Enter on a focused button or link is that button's own.
+document.addEventListener('keydown', e => { if ($('v-quiz').classList.contains('hide') || !quiz || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return; const m = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 }[e.key.toLowerCase()]; if (m != null) { const b = $('qopts').children[m]; if (b && !b.disabled) b.click(); } else if (e.key === 'Enter' && !$('q-next').disabled && !(e.target.closest && e.target.closest('summary, a, button:not(.opt)'))) { e.preventDefault(); next(); } });
 
 const RKEY = 'vndmv.result.v1';
 const clearResult = () => { try { localStorage.removeItem(RKEY); } catch (e) {} };
@@ -903,7 +902,6 @@ const finish = () => {
 // The result page, kept on a reload or a new visit until it is left (Pine, Dec 22).
 const renderResult = () => {
   const n = quiz.list.length, nr = quiz.list.filter(x => right(x.q, x.pick)).length, need = quiz.early ? Math.ceil(n * .8) : (quiz.pass || Math.ceil(n * .8)), passed = nr >= need;
-  const note = quiz.early ? `Bạn dừng sau ${n}/${quiz.early} câu. Tính theo mức 80%: cần đúng ${need}.` : `Cần đúng ${need} câu.`;
   const h = $('r-head'), C = 2 * Math.PI * 40, ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   ring.setAttribute('viewBox', '0 0 100 100'); ring.setAttribute('class', 'ring ' + (passed ? 'pass' : 'fail'));
   ring.innerHTML = `<circle cx="50" cy="50" r="40" class="trk"/><circle cx="50" cy="50" r="40" class="val" stroke-dasharray="${C * nr / n} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="47" text-anchor="middle" class="big">${nr}</text><text x="50" y="66" text-anchor="middle" class="sm">/ ${n}</text>`;
@@ -946,7 +944,7 @@ const runSetup = s => {
   const o = { label: LABEL[s.kind], kind: s.kind, instant: true };
   if (s.kind === 'rand') return start(shuffle(Q).slice(0, 20), o);
   if (s.kind === 'nums') return start(shuffle(NUMS).slice(0, 20), o);
-  if (s.kind === 'weak') { const L = shuffle(weakList()).slice(0, s.n); return start(L, { ...o, label: weakLabel(L.length) }); }
+  if (s.kind === 'weak') { const L = shuffle(weakList()).slice(0, s.n); if (!L.length) return openWeak(); /* Làm đề khác with none left: the box says so */ return start(L, { ...o, label: weakLabel(L.length) }); }
   if (s.kind === 'adult' || s.kind === 'minor') return start(shuffle(Q.filter(q => !q.age || q.age === s.kind)).slice(0, F[s.kind].questions) /* age-only questions stay in their own age's Thi thử (review item 10) */, { ...o, instant: false, pass: F[s.kind].passCorrect });
   if (s.kind === 'custom') { const p = customPool(s.c), n = s.c.all ? p.length : Math.min(s.c.n, p.length); return start(shuffle(p).slice(0, n), { ...o, instant: s.c.instant, info: customInfo(s.c, n) }); }
   show('home');
@@ -1032,7 +1030,6 @@ const saveOpt = () => { try { localStorage.setItem(OKEY, JSON.stringify({ topics
 const syncRandTitle = () => {
   saveOpt();
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
-  const tp = T.length === 1 ? ` về ${T[0]}` : T.length > 1 ? ` về ${T.length} chủ đề` : '';
   $('custom-yes').textContent = !Y ? 'Bắt đầu' : `Bắt đầu (${n} câu)`;
   $('o-tcount').textContent = Y ? `Có ${Y} câu phù hợp.` : 'Không có câu nào phù hợp. Chọn thêm chủ đề hoặc bỏ bớt dấu chọn (check box).';
   $('o-count').textContent = !Y ? ''
@@ -1061,7 +1058,7 @@ $('common').addEventListener('input', syncRandTitle);
 
 
 /* ---------- home summary ---------- */
-const summary = () => { const seen = Q.filter(q => st(q.id).s), tot = seen.reduce((a, q) => a + st(q.id).s, 0), w = seen.reduce((a, q) => a + st(q.id).w, 0); return { seen: seen.length, tot, w, mastered: Q.filter(q => st(q.id).k >= 2).length }; };
+const summary = () => { const seen = Q.filter(q => st(q.id).s), tot = seen.reduce((a, q) => a + st(q.id).s, 0), w = seen.reduce((a, q) => a + st(q.id).w, 0); return { seen: seen.length, tot, w }; };
 const renderHome = () => {
   syncRandTitle();
   const on = busy(); $('go-resume').classList.toggle('hide', !on);

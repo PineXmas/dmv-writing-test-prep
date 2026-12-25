@@ -13,14 +13,18 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('message', e => { if (e.data === 'saved' || e.data === 'wait') { pick = e.data; if (e.ports[0]) e.ports[0].postMessage('ok'); } });
 const save = (r, res) => { if (res.ok) { const copy = res.clone(); return caches.open(CACHE).then(c => c.put(r, copy)); } return Promise.resolve(); };
+// The page is asked for by its address, past the copy the browser itself may keep (GitHub Pages allows 10 minutes), and
+// saved without the "?..." a shared link may carry, so there is one saved page. A server error counts as a failed download.
 const fetchPage = (r, e) => {
+  const url = r.url.split(/[?#]/)[0];
   // The page counts as arrived only once all of it is read, so a page that trickles in or breaks off halfway is slow, not here.
-  const p = fetch(r).then(res => res.ok ? res.arrayBuffer().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers })) : res);
-  p.stored = p.then(res => save(r, res).then(() => res.ok), () => false); // the page is saved for next time either way
+  const p = fetch(r.url, { cache: 'no-cache' }).then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.arrayBuffer().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers })); });
+  p.stored = p.then(res => { const copy = res.clone(); return caches.open(CACHE).then(c => c.put(url, copy)); }).then(() => true, () => false); // saved for next time either way
   e.waitUntil(p.stored);
   p.stored.then(() => { if (pending === p) pending = null; });
   return p;
 };
+const use = p => p.then(res => res.clone()); // two tabs may wait for the same download: each gets its own copy
 // The page's fingerprint, as scripts/build.mjs writes it into version.json (first 16 hex of its SHA-256).
 const fingerprint = res => res.clone().arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)).then(h => [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16));
 const tell = () => self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(c => c.postMessage('fresh'))); // the saved page is now the newest: the slow screen opens it
@@ -32,8 +36,8 @@ const page = async e => {
   const r = e.request, choice = pick; pick = null;
   const saved = (await caches.match(r, { ignoreSearch: true })) || (await caches.match('./index.html'));
   if (saved && choice === 'saved') return saved;
-  if (!saved) return (pending = fetchPage(r, e)); // first visit: nothing saved yet
-  if (choice === 'wait') return pending || (pending = fetchPage(r, e)); // "Tiếp tục chờ": the new page's download under way (or again, if the worker restarted)
+  if (!saved) return use(fetchPage(r, e)).catch(() => fetch(r)); // nothing saved yet: the browser shows what the site answers
+  if (choice === 'wait') return use(pending || (pending = fetchPage(r, e))).catch(() => saved); // "Tiếp tục chờ": the new page's download under way (or again, if the worker restarted)
   const end = Date.now() + WAIT, late = () => new Promise(ok => setTimeout(() => ok('late'), Math.max(0, end - Date.now())));
   const savedFp = fingerprint(saved); // read now: the saved page may be handed to the browser before the version answers
   const check = fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -41,9 +45,9 @@ const page = async e => {
   const k = await Promise.race([check, late()]);
   if (k === 'same' || k === 'offline') return saved;
   if (k === 'late') { e.waitUntil(check.then(x => x === 'new' ? (pending = fetchPage(r, e)).stored : null)); return saved; }
-  if (k === 'unknown') return (pending = fetchPage(r, e)).catch(() => saved);
+  if (k === 'unknown') return use(pending = fetchPage(r, e)).catch(() => saved);
   const dl = pending = fetchPage(r, e); // a new version, for sure
-  try { const res = await Promise.race([dl, late()]); if (res !== 'late') return res; } catch (err) { return saved; } // broke off: the saved page
+  try { const res = await Promise.race([use(dl), late()]); if (res !== 'late') return res; } catch (err) { return saved; } // broke off: the saved page
   e.waitUntil(dl.stored.then(ok => ok && tell())); // finished during the countdown: the slow screen opens it
   return slowScreen();
 };

@@ -222,7 +222,7 @@ test('reload on any page with an unfinished test keeps that page; the test waits
   }
 });
 
-// Pine's decisions of Dec 22 (NAVIGATION.md ?1-?8).
+// Pine's decisions of Dec 22 (docs/BEHAVIOR.md, "Moving between pages"; ?1-?8 were the question numbers).
 const SKEY = 'vndmv.setup.v1';
 const saved = (page, k) => page.evaluate(k => localStorage.getItem(k), k);
 async function finishRand(page) { await page.locator('#go-rand').click(); for (let k = 0; k < 20; k++) { await answer(page, k > 0); await next(page); } await expect(page.locator('#v-result')).toBeVisible(); }

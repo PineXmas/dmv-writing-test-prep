@@ -70,7 +70,7 @@
   "numbering": {
    "lastNo": 206,
    "retiredNos": [],
-   "rule": "id = hidden permanent key (stats and saved tests use it; never change or reuse). no = number shown to people (#59). Renumbered once on Dec 20, 2026 (1.18.0): 1-206 in topic order, no gaps. New questions get lastNo+1; removed questions put their no in retiredNos and it is never reused. See docs/question-ids.md."
+   "rule": "id = hidden permanent key (stats and saved tests use it; never change or reuse). no = number shown to people (#59). Renumbered once on Dec 20, 2026 (1.18.0): 1-206 in topic order, no gaps. New questions get lastNo+1; removed questions put their no in retiredNos and it is never reused. See docs/QUESTIONS.md."
   }
  },
  "questions": [

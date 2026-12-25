@@ -58,7 +58,7 @@ for (const q of Q) {
     else if (Array.isArray(q.options) && q.options.length > 1) {
       // The right answer must not give itself away by being much longer than every wrong one.
       const a = q.options[q.answer].length, o = Math.max(...q.options.filter((_, i) => i !== q.answer).map(x => x.length));
-      // Only exception: #177 (q-07fada), where Pine accepted the long right answer that spells out DUI (Dec 20, 2026).
+      // Only exception: #198 (q-07fada), where Pine accepted the long right answer that spells out DUI (Dec 20, 2026).
       if (a > 1.6 * o && a - o > 15 && id !== 'q-07fada') err(id, `right answer is much longer than the others (${a} vs ${o} letters)`);
     }
   }
