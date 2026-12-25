@@ -216,3 +216,142 @@ test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test
   await expect(b.locator('#v-result')).toBeVisible();
   await expect(b.locator('#v-result')).toContainText('20 câu số cần nhớ');
 });
+
+/* ---- Stats between open tabs (Pine, Dec 25): every change adds to the stats as saved now; other tabs refresh their numbers and stay put. ---- */
+const SKEY = 'vndmv.stats.v2', QKEY = 'vndmv.quiz.v2';
+const no = n => Q.find(q => q.no === n);
+const stats = p => p.evaluate(k => JSON.parse(localStorage.getItem(k) || '{}'), SKEY);
+// Waits until tab p sees exactly these tries, so the next step in p never races the browser's own copy between tabs.
+const tries = (p, want) => expect.poll(async () => Object.fromEntries(Object.entries(await stats(p)).map(([id, x]) => [Q.find(q => q.id === id).no, [x.s, x.w]]))).toEqual(want);
+const plantTest = async (p, nos, instant) => {
+  await p.evaluate(([k, t]) => localStorage.setItem(k, JSON.stringify(t)), [QKEY, { ids: nos.map(n => no(n).id), order: nos.map(() => [0, 1, 2]), picks: nos.map(() => null), i: 0, instant, label: '', kind: 'rand' }]);
+  await p.reload(); await p.locator('#go-resume').click();
+};
+const row = (p, n) => p.locator('#b-list details.ritem', { has: p.locator('.qid', { hasText: new RegExp(`^#${n}$`) }) });
+const openRow = async (p, n) => { await tab(p, 'bank').click(); await p.locator('#b-q').fill('#' + n); await row(p, n).locator('summary').first().click(); };
+const bankPick = (p, n, ok) => row(p, n).locator(`.opt[data-oi="${ok ? no(n).answer : (no(n).answer + 1) % 3}"]`).click();
+const bankAnswer = async (p, n, ok = true) => { await openRow(p, n); await bankPick(p, n, ok); };
+const openStats = async p => { if (!(await p.locator('#go-stats').isVisible())) await p.locator('#home-sum summary').click(); await p.locator('#go-stats').click(); };
+const clearStats = async p => { await tab(p, 'home').click(); await openStats(p); await p.locator('#v-stats details summary').click(); await p.locator('#s-reset').click(); await p.locator('#s-yes').click(); };
+
+test('stats, Pine\'s #55 case: answered in a test in tab A, then in Câu hỏi in tab B: both tries count and the test keeps its own pick', async ({ page, context }) => {
+  await page.goto(PAGE); await plantTest(page, [55, 60, 61], true);
+  await answer(page, false);
+  const b = await tab2(context);
+  await bankAnswer(b, 55, true);
+  await tries(page, { 55: [2, 1] });
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/3'); // A stays on its question, with its explanation and no pop-up
+  await expect(page.locator('#qfb .v.no')).toBeVisible();
+  await expect(page.locator('#lock-ask')).toBeHidden();
+  await next(page); await answer(page, true);
+  await tries(page, { 55: [2, 1], 60: [1, 0] });
+  const picks = await page.evaluate(k => JSON.parse(localStorage.getItem(k)).picks, QKEY);
+  expect(picks).toEqual([(no(55).answer + 1) % 3, no(60).answer, null]);
+});
+
+test('stats: a test graded at the end adds to what Câu hỏi saved in another tab, and the other way round', async ({ page, context }) => {
+  await page.goto(PAGE); await plantTest(page, [55, 60], false);
+  await answer(page, true); await next(page); await answer(page, false);
+  const b = await tab2(context);
+  await bankAnswer(b, 55, false); await bankAnswer(b, 61, true);
+  await tries(page, { 55: [1, 1], 61: [1, 0] });
+  await next(page); await expect(page.locator('#v-result')).toBeVisible();
+  await tries(b, { 55: [2, 1], 60: [1, 1], 61: [1, 0] });
+  await bankAnswer(b, 60, true);
+  await tries(b, { 55: [2, 1], 60: [2, 1], 61: [1, 0] });
+});
+
+test('stats: Câu hỏi in two tabs counts every answer', async ({ page, context }) => {
+  await page.goto(PAGE); const b = await tab2(context);
+  await bankAnswer(page, 55, false); await tries(b, { 55: [1, 1] });
+  await bankAnswer(b, 55, true); await tries(page, { 55: [2, 1] });
+  await bankAnswer(page, 60, true); await tries(page, { 55: [2, 1], 60: [1, 0] });
+});
+
+test('stats: "Xóa thống kê" in one tab stays cleared; an older tab starts again from zero', async ({ page, context }) => {
+  await page.goto(PAGE); await bankAnswer(page, 55, false); await bankAnswer(page, 60, true);
+  const b = await tab2(context);
+  await clearStats(b); await tries(page, {});
+  await bankAnswer(page, 61, true);
+  await tries(page, { 61: [1, 0] });
+});
+
+test('stats: a test moved between tabs that were already open keeps the answers of both', async ({ page, context }) => {
+  await page.goto(PAGE); const b = await tab2(context);
+  await plantTest(page, [55, 60, 61], true);
+  await answer(page, false); await next(page); await tries(b, { 55: [1, 1] });
+  await b.locator('#go-resume').click(); await answer(b, true); await b.locator('#q-next').click();
+  await tries(page, { 55: [1, 1], 60: [1, 0] });
+  await page.locator('#lock-here').click(); await expect(page.locator('#qpos')).toHaveText('Câu 3/3');
+  await answer(page, true);
+  await tries(page, { 55: [1, 1], 60: [1, 0], 61: [1, 0] });
+});
+
+test('stats: Luyện thi and Thống kê in another tab refresh their numbers and keep everything else as it was', async ({ page, context }) => {
+  await page.goto(PAGE); await bankAnswer(page, 55, true); await tab(page, 'home').click();
+  const b = await tab2(context);
+  // Luyện thi, with Tự tạo đề open and a number typed
+  if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click();
+  await page.locator('#go-custom').click(); await page.locator('#n').fill('7');
+  await bankAnswer(b, 60, false);
+  await expect(page.locator('#home-sum .stats3 b')).toHaveText([`2/${N}`, '50%', '1']);
+  await expect(page.locator('#custom-ask')).toBeVisible(); await expect(page.locator('#n')).toHaveValue('7');
+  await page.locator('#custom-no').click();
+  await expect(page.locator('#go-stats')).toBeVisible(); // Tiến độ stays unfolded
+  // Thống kê, with the list open, sorted and filtered, "Xóa thống kê" asking, scrolled down
+  await page.locator('#go-stats').click(); await page.locator('#v-stats details summary').click();
+  await page.locator('#s-filter').selectOption('all'); await page.locator('#s-sort').selectOption('id');
+  await page.locator('#s-reset').click();
+  const y = await page.evaluate(() => { scrollTo(0, 600); return scrollY; }); expect(y).toBeGreaterThan(0);
+  await bankAnswer(b, 61, true);
+  await expect(page.locator('#s-sum .stats3 b')).toHaveText([`3/${N}`, '3', '67%', '1']);
+  await expect(page.locator('.srow[data-no="61"]')).toContainText('Làm 1 · Sai 0');
+  await expect(page.locator('#s-filter')).toHaveValue('all'); await expect(page.locator('#s-sort')).toHaveValue('id');
+  await expect(page.locator('#s-yes')).toBeVisible();
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+  await clearStats(b);
+  await expect(page.locator('#s-sum')).toContainText('Chưa có dữ liệu');
+});
+
+test('stats: Câu hỏi in another tab refreshes its dots and counts; the shown answer, search, filters and scroll stay', async ({ page, context }) => {
+  await page.goto(PAGE); await tab(page, 'bank').click();
+  await page.locator('#b-ftoggle').click(); await expect(page.locator('[data-f="weak"]')).toBeDisabled();
+  await page.locator('#b-q').fill('xe');
+  const [n1, n2] = (await page.locator('#b-list .qid').allTextContents()).slice(0, 2).map(t => +t.slice(1));
+  await row(page, n1).locator('summary').first().click(); await bankPick(page, n1, false);
+  const count = await page.locator('#b-count').textContent();
+  const b = await tab2(context);
+  await bankAnswer(b, n1, true); // the opened question gets its "Bạn đã làm" line while its answer is on screen
+  await expect(row(page, n1)).toContainText('Bạn đã làm 2 lần, sai 1 lần.');
+  const y = await page.evaluate(() => { scrollTo(0, 300); return scrollY; }); expect(y).toBeGreaterThan(0);
+  await bankAnswer(b, n2, false);
+  await expect(row(page, n2).locator('.dot').first()).toHaveClass('dot r');
+  await expect(row(page, n1).locator('.verdict')).toBeVisible(); await expect(row(page, n1).locator('.opt.wrong')).toHaveCount(1);
+  await expect(page.locator('#b-q')).toHaveValue('xe'); await expect(page.locator('#b-filters')).toBeVisible();
+  await expect(page.locator('#b-count')).toHaveText(count);
+  await expect(page.locator('[data-f="weak"]')).toBeEnabled(); // there is a wrong answer now
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+  await clearStats(b);
+  await expect(row(page, n1)).not.toContainText('Bạn đã làm');
+  await expect(row(page, n1).locator('.verdict')).toBeVisible();
+});
+
+test('stats: a tab that slept through the news still adds to the latest, and refreshes when it is looked at again', async ({ page, context }) => {
+  await page.addInitScript(() => addEventListener('storage', e => e.stopImmediatePropagation(), true)); // a frozen phone tab hears nothing
+  await page.goto(PAGE); const b = await tab2(context);
+  await bankAnswer(b, 55, false); await tries(page, { 55: [1, 1] });
+  await expect(page.locator('#home-sum')).toContainText('Chưa có lịch sử');
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.locator('#home-sum .snum')).toHaveText(`1/${N} câu`);
+  await bankAnswer(b, 60, true); await tries(page, { 55: [1, 1], 60: [1, 0] });
+  await bankAnswer(page, 55, true);
+  await tries(page, { 55: [2, 1], 60: [1, 0] });
+});
+
+test('stats: a phone that can\'t save still counts every answer of this visit', async ({ page }) => {
+  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('QuotaExceededError'); }; });
+  await page.goto(PAGE);
+  await bankAnswer(page, 55, false); await bankAnswer(page, 60, true);
+  await tab(page, 'home').click();
+  await expect(page.locator('#home-sum .snum')).toHaveText(`2/${N} câu`);
+});
