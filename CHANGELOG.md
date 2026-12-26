@@ -5,6 +5,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 ## 1.27.2 — 2026-12-25
 - Stats with two tabs open (Pine, Dec 25): every answer and "Xóa thống kê" now changes the stats as saved at that moment, not the tab's older copy, so no answers are lost and cleared stats stay cleared. Other open tabs refresh their numbers and stay where they are. The test key and its pop-up are unchanged.
 - Tự tạo đề opens on its defaults every time; its choices are no longer saved (Pine, Dec 25). Làm đề khác still repeats the test you just did.
+- Tự tạo đề, Thi thử and Ôn câu yếu open at once; "Bỏ bài đó?" is asked once, after Bắt đầu (Pine, Dec 25). A test started in another tab while the box was open is no longer dropped without asking.
 
 ## 1.27.1 — 2026-12-25
 Fixes from a full code review, each with a test that failed before.

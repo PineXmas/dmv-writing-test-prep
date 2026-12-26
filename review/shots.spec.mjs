@@ -41,11 +41,11 @@ test('tour', async ({ page }) => {
   await page.locator('nav.tabs button[data-v="home"]').click();
   await shot(page, 'F04-home-test-in-progress');              // resume row laid out like the main button
   await page.locator('#go-weak').click();
-  await shot(page, 'F05-busy-confirm');
-  await page.locator('#busy-yes').click();
   await shot(page, 'F06-weak-few');                           // 1 weak question: 10/20/50 greyed out
-  await page.locator('#weak-no').click();
-  await page.locator('#go-custom').click(); await page.locator('#busy-yes').click();
+  await page.locator('#weak-yes').click();
+  await shot(page, 'F05-busy-confirm');                       // asked once, after Bắt đầu
+  await page.locator('#busy-no').click();
+  await page.locator('#go-custom').click();
   await shot(page, 'F08-tu-tao-de-3-columns');
   await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
   await shot(page, 'F08d-tu-tao-de-small-topic');             // 6 questions: 10/20/36 greyed out
@@ -83,7 +83,6 @@ test('tour', async ({ page }) => {
   await shot(page, 'F15b-dark-scrolled-top-stays');
   await page.locator('nav.tabs button[data-v="home"]').click();
   await page.locator('#go-custom').click();
-  if (await page.locator('#busy-ask[open]').count()) { await page.locator('#busy-yes').click(); }
   await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
   await shot(page, 'F08f-tu-tao-de-dark');
   if (test.info().project.name === 'phone') { // Thống kê with this tour's history
@@ -201,10 +200,10 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   // Đề tự chọn with its (i) open
   await page.goto(PAGE);
   await page.locator('#go-custom').click();
-  if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();
   await page.locator('#o-topics button').nth(1).click();
   await page.locator('#o-nseg button[data-n="10"]').click();
   await page.locator('#custom-yes').click();
+  if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();
   await page.locator('#q-set').click();
   await shot(page, 'B10-custom-test-info');
 });
@@ -240,7 +239,7 @@ for (const scheme of ['light', 'dark']) test(`signal strip, ${scheme}`, async ({
   for (let k = 0; k < 7; k++) { await ([2, 5].includes(k) ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
   await top(`D20-signal-strip-${scheme}`);
   await page.locator('nav.tabs button[data-v="home"]').click();
-  await page.locator('#go-adult').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click(); await page.locator('#exam-yes').click();
+  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click(); if (await page.locator('#busy-ask[open]').count()) await page.locator('#busy-yes').click();
   for (let k = 0; k < 12; k++) { await (k % 4 === 1 ? wrong(page) : right(page)); await page.locator('#q-next').click(); }
   await top(`D36-signal-strip-${scheme}`);
   await page.locator('nav.tabs button[data-v="bank"]').click(); await page.locator('#b-gfold summary').click();

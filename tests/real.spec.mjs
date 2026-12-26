@@ -355,3 +355,35 @@ test('stats: a phone that can\'t save still counts every answer of this visit', 
   await tab(page, 'home').click();
   await expect(page.locator('#home-sum .snum')).toHaveText(`2/${N} câu`);
 });
+
+/* ---- "Bỏ bài đó?" comes once, when the test starts, never when a box opens (Pine, Dec 25). ---- */
+const slot = p => p.evaluate(k => localStorage.getItem(k), QKEY);
+const setupOf = p => p.evaluate(() => localStorage.getItem('vndmv.setup.v1'));
+const BOXES = {
+  'Tự tạo đề': { go: '#go-custom', ask: '#custom-ask', yes: '#custom-yes', set: p => p.locator('#n').fill('7'), n: 7, label: 'Đề tự chọn' },
+  'Thi thử': { go: '#go-adult', ask: '#exam-ask', yes: '#exam-yes', set: p => p.locator('#age-seg [data-age="minor"]').click(), n: BANK.meta.testFormat.minor.questions, label: 'Thi thử' },
+  'Ôn câu yếu': { go: '#go-weak', ask: '#weak-ask', yes: '#weak-yes', set: async p => { await p.locator('#weak-seg button').last().click(); await p.locator('#weak-n').fill('1'); }, n: 1, label: 'Ôn 1 câu yếu' },
+};
+for (const [name, x] of Object.entries(BOXES)) test(`${name}: a test started in tab B while the box is open in tab A is asked about at Bắt đầu, once, and the chosen settings are kept`, async ({ page, context }) => {
+  await page.goto(PAGE); await bankAnswer(page, 55, false); await bankAnswer(page, 60, false); await tab(page, 'home').click();
+  await page.locator(x.go).click(); await x.set(page);
+  const b = await tab2(context); await b.locator('#go-rand').click(); await answer(b);
+  const test1 = await slot(b), setup1 = await setupOf(b);
+  await expect.poll(() => slot(page)).toBe(test1);
+  await expect(page.locator(x.ask)).toBeVisible(); // the box stays open meanwhile
+  for (const leave of ['Quay lại', 'Back']) { // both keep B's test and its settings, and land on Luyện thi
+    await page.locator(x.yes).click();
+    await expect(page.locator('#busy-p')).toContainText('"20 câu ngẫu nhiên", đã làm 1/20 câu');
+    if (leave === 'Back') await page.goBack(); else await page.locator('#busy-no').click();
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(page.locator('#v-home')).toBeVisible();
+    expect([await slot(page), await setupOf(page)]).toEqual([test1, setup1]);
+    await page.locator(x.go).click(); // opens at once, with the test still unfinished
+    await expect(page.locator('#busy-ask')).toBeHidden(); await x.set(page);
+  }
+  await page.locator(x.yes).click(); await page.locator('#busy-yes').click();
+  await expect(page.locator('#qlbl')).toHaveText(x.label);
+  await expect(page.locator('#qpos')).toHaveText(`Câu 1/${x.n}`);
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(b.locator('#lock-ask')).toBeVisible();
+});

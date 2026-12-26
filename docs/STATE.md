@@ -3,7 +3,7 @@
 What is open and what waits on Pine. The live version is the one in `package.json` on `main`; what each release changed is in the [CHANGELOG](../CHANGELOG.md).
 
 ## Open tasks
-1.27.2 (stats between tabs, Tự tạo đề choices no longer saved) is built and waits for Pine's release word.
+1.27.2 (stats between tabs, Tự tạo đề choices no longer saved, one "Bỏ bài đó?" question at the start) is built and waits for Pine's release word.
 
 **Planned (Pine, Dec 25):** English and Spanish in the next version. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Not started.
 

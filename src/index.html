@@ -954,7 +954,8 @@ const runSetup = s => {
 };
 // What the (i) next to "Đề tự chọn" shows.
 const customInfo = (c, n) => [`Chủ đề: ${c.topics.length ? c.topics.join(', ') : 'Tất cả'}`, `${n} câu`].concat(c.common ? ['Chỉ câu thường gặp'] : [], c.nums ? ['Chỉ câu số cần nhớ'] : [], [c.instant ? 'Hiện đáp án sau mỗi câu' : 'Hiện đáp án khi nộp bài']).join(' · ');
-const startSetup = s => { setup = s; try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} runSetup(s); };
+// The one place a Luyện thi choice starts, so the one place it asks about an unfinished test: after Bắt đầu, with the chosen settings kept in s (Pine, Dec 25).
+const startSetup = s => guard(() => { setup = s; try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} runSetup(s); })();
 const goRand = () => startSetup({ kind: 'rand' });
 const goNums = () => startSetup({ kind: 'nums' });
 const goCustom = () => startSetup({ kind: 'custom', c: { topics: [...opt.topics], all: opt.all, n: want(), instant: opt.instant, common: $('common').checked, nums: $('o-nums').checked } });
@@ -992,8 +993,8 @@ const openCustom = () => { resetCustom(); openBox($('custom-ask')); }; // always
 $('custom-no').onclick = () => $('custom-ask').close();
 $('custom-yes').onclick = () => { $('custom-ask').close(); goCustom(); };
 $('o-nums').addEventListener('input', () => syncRandTitle());
-$('go-rand').onclick = guard(goRand); $('go-numsP').onclick = guard(goNums); $('go-nums').onclick = guard(goNums);
-$('go-weak').onclick = guard(openWeak); $('go-custom').onclick = guard(openCustom);
+$('go-rand').onclick = goRand; $('go-numsP').onclick = goNums; $('go-nums').onclick = goNums;
+$('go-weak').onclick = openWeak; $('go-custom').onclick = openCustom;
 // Làm tiếp and the note's "Tiếp tục ở tab này" open the test as saved now and take the key; if it ended elsewhere, Luyện thi.
 const resume = () => { $('lock-ask').close(); refresh(); if (busy()) take(); show(busy() ? 'quiz' : 'home'); };
 $('go-resume').onclick = resume; $('lock-here').onclick = resume;
@@ -1034,7 +1035,7 @@ const setAge = a => {
 };
 $('age-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setAge(b.dataset.age); });
 setAge(age);
-$('go-adult').onclick = guard(() => { openBox($('exam-ask')); $('exam-yes').focus(); });
+$('go-adult').onclick = () => { openBox($('exam-ask')); $('exam-yes').focus(); };
 $('exam-no').onclick = () => $('exam-ask').close();
 $('exam-yes').onclick = () => { $('exam-ask').close(); startSetup({ kind: age }); };
 // The main button says what it will start; the line under "Số câu" says how many match and what the test will take.

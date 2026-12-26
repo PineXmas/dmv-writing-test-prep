@@ -21,7 +21,7 @@ Everything stays on the device (`localStorage`). Damaged data is ignored and nev
 ## Test lock: one tab (Pine, Dec 23)
 One unfinished test is saved, and one tab holds its key: the tab that last starts it, taps "Làm tiếp bài dang dở", or reloads on the test page.
 - **A tab without the key** saves nothing to the test (no answer, grading or stats). On the test page it shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi".
-- **Starting a test, Làm lại câu sai and Làm đề khác** read the saved test fresh and ask "Bỏ bài đó?" if one is there.
+- **Starting a test, Làm lại câu sai and Làm đề khác** read the saved test fresh at that moment and ask "Bỏ bài đó?" if one is there, also when another tab started it.
 - **Leaving an old result page** while another tab has a test going keeps that tab's settings.
 - **Everything else** has no lock: stats follow the next section, and for the rest (such as the Thi thử age group) the last change wins. Private tabs keep their own storage and aren't covered.
 
@@ -52,7 +52,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 - **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
 - **Ôn câu yếu:** dialog. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
 - **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. The box opens on the defaults every time; its choices aren't saved (Pine, Dec 25). "Về mặc định" resets them while it is open.
-- **Starting anything while a test is unfinished** asks first ("… đã làm x/y câu. Bỏ bài đó …?"); "Quay lại" keeps the old test, "Bắt đầu bài mới" drops it. What a dropped test leaves in the stats follows the stats rule under Test page.
+- **Starting anything while a test is unfinished** asks once, at the moment of the start ("… đã làm x/y câu. Bỏ bài đó …?"): on a press of the two "20 câu" buttons, and after Bắt đầu in the three boxes, which open without asking (Pine, Dec 25). "Quay lại" keeps the old test and returns to the page, and the box's choices are gone; "Bắt đầu bài mới" drops the old test and starts with the choices made. What a dropped test leaves in the stats follows the stats rule under Test page.
 - **Làm tiếp bài dang dở** shows only with an unfinished test, with its name and x/y answered.
 - **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line with a small ring, "Tiến độ" and "x/206 câu", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
 
@@ -116,9 +116,10 @@ stateDiagram-v2
   state "Cài đặt & Thông tin" as About
 
   [*] --> Home: mở trang
-  Home --> Busy: chọn đề khi có bài dở
+  Home --> Busy: 20 câu ngẫu nhiên / 20 câu số cần nhớ khi có bài dở
+  Pick --> Busy: Bắt đầu khi có bài dở
   Busy --> Home: Quay lại
-  Busy --> Pick: Bắt đầu bài mới
+  Busy --> Test: Bắt đầu bài mới
   Home --> Pick: Thi thử / Ôn câu yếu / Tự tạo đề
   Home --> Test: 20 câu ngẫu nhiên / 20 câu số cần nhớ
   Pick --> Test: Bắt đầu

@@ -1105,9 +1105,9 @@ test('starting something while a test is unfinished asks first, and Quay lại k
   await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
   await tab(page, 'home').click();
   await page.locator('#go-adult').click();
-  await page.locator('#busy-yes').click();
-  await expect(page.locator('#exam-ask')).toBeVisible(); // then that preset's own dialog
+  await expect(page.locator('#exam-ask')).toBeVisible(); // the preset's own box first
   await page.locator('#exam-yes').click();
+  await page.locator('#busy-yes').click(); // then one question, at the start
   await expect(page.locator('#qpos')).toHaveText(`Câu 1/${ADULT.questions}`);
 });
 
