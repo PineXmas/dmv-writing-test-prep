@@ -192,7 +192,7 @@ The app names are ours to choose (see Decided); the driving terms are the DMV's.
 | 2 | Find the page and quote for all 206 in both languages, with the two searches below. Compare with the web version once. **Pine decides the odd cases** | 10, by handbook part |
 | 2b | Corrections to the Vietnamese questions, screenshots, release **on Pine's word** | 1 |
 | 3 | Split script, glossary, checks. The checks must fail on broken samples first | 1 |
-| 4 | First 10 questions in both languages. **Pine OKs the style** | 1 |
+| 4 | First 10 questions in both languages, in the style of the four drafts Pine saw. No wait for Pine | 1 |
 | 5 | The other 196, 10 at a time, English and Spanish together; checks after each | 20 |
 | 6 | App texts, by screen | 3 |
 | 7 | AI wording check, below | 48 |
@@ -235,10 +235,10 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 - **#193 keeps "1 year" in every language** (Pine, Dec 25). The Vietnamese quote stays as it is, and the Vietnamese explanation says where the year comes from: "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm. Thời hạn 1 năm được ghi trong sổ tay lái xe DMV tiếng Anh, trang 72." Plain text, no link (Pine), so no code changes. English and Spanish don't need this line: their own quote shows the year.
 - **The live Vietnamese app changes once, after step 2** (Pine, Dec 25): one release with #76, #193, the 12 longer quotes and whatever step 2 finds. As always, it goes live only on Pine's word.
 - **English and Spanish wording is ours to choose** (Pine, Dec 25): natural everyday language. We start from the names in the table under Wording; the AI wording check may still improve them.
+- **Pine reads no batches and no Spanish** (Pine, Dec 25). The facts from the handbook matter most; the wording has to be understandable. Pine saw four English drafts for the style (#3, #73, #135, #193); if Pine objects to them, the style changes before step 4. Pine still decides every question that a handbook disagrees with or doesn't back.
 
 ## Questions for Pine
 Asked one at a time; answers move to Decided.
-5. **How much Pine reads.** (a) The first 10 questions in both languages, then only the odd cases; (b) every batch; (c) only the finished text. *Pick: a. A style change after 10 is cheap, after 206 it isn't.*
 6. **Last look at the Spanish.** (a) The AI check only; (b) the AI check now, and a native speaker reads about 20 questions before Spanish goes live. *Pick: b, if Pine knows someone. It doesn't hold up this milestone.*
 7. **Spelling check.** `cspell` is a free tool used only by developers and the automatic tests. (a) Add it; (b) leave spelling to the AI check. *Pick: a. A script finds missing Spanish accents for free, every time.*
 
