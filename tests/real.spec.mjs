@@ -355,29 +355,3 @@ test('stats: a phone that can\'t save still counts every answer of this visit', 
   await tab(page, 'home').click();
   await expect(page.locator('#home-sum .snum')).toHaveText(`2/${N} câu`);
 });
-
-/* ---- PROBE, not for the release suite: Bắt đầu in tab A while tab B started a test after A's box opened. ---- */
-const slot = p => p.evaluate(k => localStorage.getItem(k), QKEY);
-const boxes = {
-  'Tự tạo đề': ['#go-custom', '#custom-ask', '#custom-yes'], 'Thi thử': ['#go-adult', '#exam-ask', '#exam-yes'], 'Ôn câu yếu': ['#go-weak', '#weak-ask', '#weak-yes'],
-};
-for (const [name, [go, ask, yes]] of Object.entries(boxes)) test(`probe: ${name} open in tab A, tab B starts a test, Bắt đầu in A must ask first`, async ({ page, context }) => {
-  await page.goto(PAGE); await bankAnswer(page, 55, false); await tab(page, 'home').click();
-  await page.locator(go).click(); await expect(page.locator(ask)).toBeVisible();
-  const b = await tab2(context); await b.locator('#go-rand').click(); await answer(b); const was = await slot(b);
-  await expect.poll(() => slot(page)).toBe(was);
-  await expect(page.locator(ask)).toBeVisible();
-  await page.locator(yes).click();
-  await page.waitForTimeout(300);
-  expect(await slot(page) === was, 'tab B\'s test is still there').toBe(true);
-  await expect(page.locator('#busy-ask')).toBeVisible();
-});
-test('probe: "Bỏ bài đó?" open in tab A about test X, tab B replaces X with Y, Bắt đầu bài mới in A must ask about Y', async ({ page, context }) => {
-  await page.goto(PAGE); await page.locator('#go-rand').click(); await answer(page); await tab(page, 'home').click();
-  await page.locator('#go-numsP').click(); await expect(page.locator('#busy-p')).toContainText('20 câu ngẫu nhiên');
-  const b = await tab2(context); await b.locator('#go-numsP').click(); await b.locator('#busy-yes').click(); await answer(b); const was = await slot(b);
-  await expect.poll(() => slot(page)).toBe(was);
-  await page.locator('#busy-yes').click();
-  await page.waitForTimeout(300);
-  expect(await slot(page) === was, 'tab B\'s test Y is still there').toBe(true);
-});
