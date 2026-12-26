@@ -14,7 +14,7 @@ Everything stays on the device (`localStorage`). Damaged data is ignored and nev
 | `vndmv.lock.v1` | which tab holds the unfinished test | when the test ends |
 | `vndmv.setup.v1` | the settings of the test started from Luyện thi | when its result page is left (not by its own buttons) |
 | `vndmv.result.v1` | the result on screen, so a reload or new visit shows it again; only the latest one | when the result page is left |
-| `vndmv.custom.v1`, `vndmv.age.v1`, `vndmv.theme` | Tự tạo đề choices, Thi thử age group, theme | never |
+| `vndmv.age.v1`, `vndmv.theme` | Thi thử age group, theme | never |
 
 **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried. Câu yếu = red or orange.
 
@@ -23,7 +23,7 @@ One unfinished test is saved, and one tab holds its key: the tab that last start
 - **A tab without the key** saves nothing to the test (no answer, grading or stats). On the test page it shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi".
 - **Starting a test, Làm lại câu sai and Làm đề khác** read the saved test fresh and ask "Bỏ bài đó?" if one is there.
 - **Leaving an old result page** while another tab has a test going keeps that tab's settings.
-- **Everything else** has no lock: stats follow the next section, and for the rest (such as Tự tạo đề choices) the last change wins. Private tabs keep their own storage and aren't covered.
+- **Everything else** has no lock: stats follow the next section, and for the rest (such as the Thi thử age group) the last change wins. Private tabs keep their own storage and aren't covered.
 
 ## Stats between tabs (Pine, Dec 25)
 The key guards only the unfinished test. Stats have no lock and no pop-up; every try counts, in whichever tab.
@@ -51,7 +51,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 - **Làm 20 câu số cần nhớ:** 20 random from the 59 number questions, answer after each. No dialog.
 - **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
 - **Ôn câu yếu:** dialog. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
-- **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. Choices are kept in the dialog; "Về mặc định" resets.
+- **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. The box opens on the defaults every time; its choices aren't saved (Pine, Dec 25). "Về mặc định" resets them while it is open.
 - **Starting anything while a test is unfinished** asks first ("… đã làm x/y câu. Bỏ bài đó …?"); "Quay lại" keeps the old test, "Bắt đầu bài mới" drops it. What a dropped test leaves in the stats follows the stats rule under Test page.
 - **Làm tiếp bài dang dở** shows only with an unfinished test, with its name and x/y answered.
 - **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line with a small ring, "Tiến độ" and "x/206 câu", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
@@ -95,7 +95,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 - **Back never reopens the test page** (only "Làm tiếp bài dang dở" does) and never brings back a result that was left; it skips them to the page before.
 - **The result page stays** on a reload and on a new visit, until it is left.
 - **Leaving the result page ends the test:** any tab or "‹ Luyện thi" clears its settings. Its own buttons (Làm lại câu sai, Làm đề khác) keep them, however many times.
-- **Tự tạo đề remembers its choices**, also after a reload. A started test keeps its settings until it ends (its result page is left, or a new test is confirmed over it).
+- **A started test keeps its settings**, also after a reload, until it ends (its result page is left, or a new test is confirmed over it).
 - **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them).
 
 ## Map of pages and moves

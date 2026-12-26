@@ -287,21 +287,31 @@ test('?4 the result stays on a reload and on a new visit, until the result page 
   await expectOnly(page, 'home', { lit: 'home', resume: true });
 });
 
-test('?7 Tự tạo đề remembers its choices, also after a reload', async ({ page }) => {
-  await page.locator('#go-custom').click();
-  const count = {}; for (const q of Q) count[q.topic] = (count[q.topic] || 0) + 1;
-  const name = Object.keys(count).sort((a, b) => count[b] - count[a])[0]; // big enough for 10
-  const t1 = page.locator(`#o-topics button[data-t="${name}"]`);
-  await t1.click();
-  await page.locator('#o-nseg [data-n="10"]').click();
-  await page.locator('#o-inst-n').click();
-  await page.locator('#custom-no').click();
-  await page.waitForFunction(() => !(history.state && history.state.dlg)); // the box's history step is gone
+test('Tự tạo đề opens on its defaults every time: after Hủy, after a started test and after a reload; nothing is saved', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('vndmv.custom.v1', JSON.stringify({ topics: [], all: true, n: 10, common: true, nums: true, instant: false }))); // left by an older version
   await page.reload();
-  await page.locator('#go-custom').click();
-  await expect(page.locator(`#o-topics button[data-t="${name}"]`)).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#o-nseg [data-n="10"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#o-inst-n')).toHaveAttribute('aria-pressed', 'true');
+  const T = [...new Set(Q.map(q => q.topic))];
+  const change = async () => {
+    await page.locator(`#o-topics button[data-t="${T[0]}"]`).click();
+    await page.locator('label:has(#common)').click(); await page.locator('label:has(#o-nums)').click();
+    await page.locator('#n').fill('7'); await page.locator('#o-inst-n').click();
+  };
+  const openOnDefaults = async () => {
+    await page.locator('#go-custom').click();
+    await expect(page.locator('#o-topics button[aria-pressed="true"]')).toHaveText(['Tất cả']);
+    await expect(page.locator('#common')).not.toBeChecked(); await expect(page.locator('#o-nums')).not.toBeChecked();
+    await expect(page.locator('#n')).toHaveValue('20');
+    await expect(page.locator('#o-nseg button[aria-pressed="true"]')).toHaveText(['20']);
+    await expect(page.locator('#o-inst-y')).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('#o-inst-n')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#custom-yes')).toHaveText('Bắt đầu (20 câu)'); await expect(page.locator('#o-reset')).toBeHidden();
+  };
+  await openOnDefaults(); await change(); await page.locator('#custom-no').click(); // Hủy
+  await openOnDefaults(); await page.locator('#n').fill('7'); await page.locator('#custom-yes').click(); // a started test
+  await expect(page.locator('#qpos')).toHaveText('Câu 1/7');
+  await page.locator('#q-quit').click(); await page.locator('#quit-yes').click();
+  await openOnDefaults(); await change(); await page.reload();
+  await openOnDefaults();
+  expect(await saved(page, 'vndmv.custom.v1')).toBeNull();
 });
 
 test('Thi thử for 18+ never asks an under-18-only question (review item 10)', async ({ page }) => {

@@ -30,7 +30,7 @@ const openTabsWork = async page => {
   await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
 };
 
-const KEYS = ['vndmv.stats.v2', 'vndmv.quiz.v2', 'vndmv.setup.v1', 'vndmv.result.v1', 'vndmv.custom.v1', 'vndmv.age.v1'];
+const KEYS = ['vndmv.stats.v2', 'vndmv.quiz.v2', 'vndmv.setup.v1', 'vndmv.result.v1', 'vndmv.age.v1'];
 const BAD = {
   'not JSON': '{oops',
   'wrong shape': '[1,2,3]',

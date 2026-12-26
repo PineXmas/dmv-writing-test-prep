@@ -962,10 +962,8 @@ test('Tự tạo đề: default is 20 random from all topics; topics, count and 
   await expect(page.locator('#qfb')).toBeEmpty();
   await page.locator('#q-quit').click(); if (await page.locator('#quit-ask[open]').count()) await page.locator('#quit-yes').click();
   await tab(page, 'home').click();
-  // the choices are kept; back to defaults in one tap
+  // the box is back on its defaults
   await page.locator('#go-custom').click();
-  await expect(page.locator('#o-reset')).toBeVisible();
-  await page.locator('#o-reset').click();
   await expect(page.locator('#custom-yes')).toHaveText('Bắt đầu (20 câu)');
   await expect(page.locator('#o-reset')).toBeHidden();
   // nothing matches: start is off

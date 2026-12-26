@@ -837,7 +837,7 @@ const markOpts = (box, pick, q) => { [...box.children].forEach(b => { const oi =
 /* ---------- quiz ---------- */
 let quiz = null;
 const QKEY = 'vndmv.quiz.v2';
-try { ['vndmv.stats.v1', 'vndmv.quiz.v1'].forEach(k => localStorage.removeItem(k)); } catch (e) {} // numbering changed in 1.5.0
+try { ['vndmv.stats.v1', 'vndmv.quiz.v1', 'vndmv.custom.v1'].forEach(k => localStorage.removeItem(k)); } catch (e) {} // numbering changed in 1.5.0; Tự tạo đề choices are no longer saved (Pine, Dec 25)
 const saveQuiz = () => { if (!quiz || quiz.done) return; try { localStorage.setItem(QKEY, JSON.stringify({ ids: quiz.list.map(x => x.q.id), alts: quiz.list.map(x => x.alt || null), order: quiz.list.map(x => x.order), picks: quiz.list.map(x => x.pick), i: quiz.i, instant: quiz.instant, pass: quiz.pass || null, label: quiz.label, kind: quiz.kind || '', info: quiz.info || '' })); } catch (e) {} };
 const clearQuiz = () => { try { localStorage.removeItem(QKEY); } catch (e) {} };
 // The unfinished test is locked to one tab (Pine, Dec 23): the tab that last starts or continues it holds the key, and
@@ -988,7 +988,7 @@ const openWeak = () => {
   openBox($('weak-ask'));
 };
 $('weak-no').onclick = () => $('weak-ask').close();
-const openCustom = () => { syncRandTitle(); openBox($('custom-ask')); };
+const openCustom = () => { resetCustom(); openBox($('custom-ask')); }; // always opens on the defaults (Pine, Dec 25)
 $('custom-no').onclick = () => $('custom-ask').close();
 $('custom-yes').onclick = () => { $('custom-ask').close(); goCustom(); };
 $('o-nums').addEventListener('input', () => syncRandTitle());
@@ -1038,10 +1038,7 @@ $('go-adult').onclick = guard(() => { openBox($('exam-ask')); $('exam-yes').focu
 $('exam-no').onclick = () => $('exam-ask').close();
 $('exam-yes').onclick = () => { $('exam-ask').close(); startSetup({ kind: age }); };
 // The main button says what it will start; the line under "Số câu" says how many match and what the test will take.
-const OKEY = 'vndmv.custom.v1';
-const saveOpt = () => { try { localStorage.setItem(OKEY, JSON.stringify({ topics: [...opt.topics], all: opt.all, n: want(), common: $('common').checked, nums: $('o-nums').checked, instant: opt.instant })); } catch (e) {} };
 const syncRandTitle = () => {
-  saveOpt();
   const Y = pool().length, n = num(), hot = $('common').checked, T = [...opt.topics];
   $('custom-yes').textContent = !Y ? 'Bắt đầu' : `Bắt đầu (${n} câu)`;
   $('o-tcount').textContent = Y ? `Có ${Y} câu phù hợp.` : 'Không có câu nào phù hợp. Chọn thêm chủ đề hoặc bỏ bớt dấu chọn (check box).';
@@ -1066,14 +1063,14 @@ $('o-nseg').addEventListener('click', e => { const b = e.target.closest('button'
 $('n').addEventListener('input', () => { opt.all = false; const v = String(want()); $('o-nseg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.n === v))); syncRandTitle(); });
 const setInstant = on => { opt.instant = on; $('o-inst-y').setAttribute('aria-pressed', String(on)); $('o-inst-n').setAttribute('aria-pressed', String(!on)); syncRandTitle(); };
 $('o-inst-y').onclick = () => setInstant(true); $('o-inst-n').onclick = () => setInstant(false);
-$('o-reset').onclick = e => { e.preventDefault(); opt.topics.clear(); opt.all = false; $('n').value = '20'; $('common').checked = false; $('o-nums').checked = false; $('o-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(!x.dataset.t))); pressOnly($('o-nseg'), $('o-nseg').querySelector('[data-n="20"]')); setInstant(true); };
+const resetCustom = () => { opt.topics.clear(); opt.all = false; $('n').value = '20'; $('common').checked = false; $('o-nums').checked = false; $('o-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(!x.dataset.t))); pressOnly($('o-nseg'), $('o-nseg').querySelector('[data-n="20"]')); setInstant(true); };
+$('o-reset').onclick = resetCustom;
 $('common').addEventListener('input', syncRandTitle);
 
 
 /* ---------- home summary ---------- */
 const summary = () => { const seen = Q.filter(q => st(q.id).s), tot = seen.reduce((a, q) => a + st(q.id).s, 0), w = seen.reduce((a, q) => a + st(q.id).w, 0); return { seen: seen.length, tot, w }; };
 const renderHome = () => {
-  syncRandTitle();
   const on = busy(); $('go-resume').classList.toggle('hide', !on);
   if (on) $('resume-n').textContent = `${quiz.label} · ${quiz.list.filter(x => x.pick != null).length}/${quiz.list.length}`;
   renderSum();
@@ -1219,15 +1216,12 @@ const fromSlot = () => { try { const r = JSON.parse(localStorage.getItem(QKEY) |
     return { list: r.ids.map((id, k) => qItem(byId.get(id), (r.alts || [])[k], r.order[k], r.picks[k])), i: Math.min(r.i || 0, r.ids.length - 1), instant: !!r.instant, pass: r.pass || undefined, label: r.kind === 'weak' ? weakLabel(r.ids.length) : LABEL[r.kind] || r.label || 'Bài đang làm', kind: r.kind, info: r.info || '', done: false };
   } } catch (e) { clearQuiz(); } return null; };
 quiz = fromSlot();
-// Restore: the saved result (it wins over the address), the Tự tạo đề choices.
+// Restore the saved result (it wins over the address).
 try { const r = JSON.parse(localStorage.getItem(RKEY) || 'null'); const byId = new Map(Q.map(q => [q.id, q]));
   if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => byId.has(id)) && !busy()) {
     quiz = { list: r.ids.map((id, k) => qItem(byId.get(id), (r.alts || [])[k], r.order[k], r.picks[k])), i: 0, instant: true, pass: r.pass || undefined, early: r.early || 0, label: r.label, kind: r.kind, info: r.info, done: true };
     renderResult(); try { history.replaceState(null, '', '#result'); } catch (e) {}
   } else clearResult(); } catch (e) { clearResult(); }
-try { const o = JSON.parse(localStorage.getItem(OKEY) || 'null');
-  if (o) { opt.topics = new Set((o.topics || []).filter(t => topics.includes(t))); opt.all = !!o.all; $('n').value = String(Math.max(1, Math.min(+o.n || 20, Q.length))); $('common').checked = !!o.common; $('o-nums').checked = !!o.nums;
-    $('o-topics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t ? opt.topics.has(x.dataset.t) : !opt.topics.size))); setInstant(o.instant !== false); } } catch (e) {}
 fromHash();
 if (cur === 'quiz') take(); // a reload, a copied tab or a phone reopening the test page carries on the saved test
 // Offline + "add to home screen" only on the GitHub Pages copy (and localhost, for the offline test). Other copies (opened from disk or in a frame) skip it.
