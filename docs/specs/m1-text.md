@@ -1,6 +1,6 @@
 # Milestone 1: English and Spanish text
 
-**Status: waiting for Pine's OK (Dec 25, 2026). Nothing is translated or built yet.**
+**Status: all questions answered, waiting for Pine's OK (Dec 27, 2026). Nothing is translated or built yet.**
 The five milestones: **1 text**, 2 code split and merge block, 3 English live, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -187,7 +187,7 @@ The app names are ours to choose (see Decided); the driving terms are the DMV's.
 ## Steps
 | Step | What | Batches |
 |---|---|---|
-| 0 | Pine approves this spec, answers the open questions, sends the two PDFs | |
+| 0 | Pine approves this spec and sends the two PDFs | |
 | 1 | Handbooks in: text by page, repair lost letters, both checked against the PDF | 1 |
 | 2 | Find the page and quote for all 206 in both languages, with the two searches below. Compare with the web version once. **Pine decides the odd cases** | 10, by handbook part |
 | 2b | Corrections to the Vietnamese questions, screenshots, release **on Pine's word** | 1 |
@@ -196,13 +196,15 @@ The app names are ours to choose (see Decided); the driving terms are the DMV's.
 | 5 | The other 196, 10 at a time, English and Spanish together; checks after each | 20 |
 | 6 | App texts, by screen | 3 |
 | 7 | AI wording check, below | 48 |
-| 8 | Full check, short report, Pine's OK | 1 |
+| 8 | Spelling run, below. Full check, short report, Pine's OK | 1 |
 
 **Two searches in step 2, by script.** They must find #76 and #193 before we trust them.
 - *Numbers, page by page:* counts how often each number stands on each page of each handbook and lists every difference. A yes-or-no match isn't enough: Vietnamese p. 72 has "one year" too, but for another rule.
 - *Whole book:* "not in the handbook" is allowed only after searching every page of that language, and the case lists every page that has the rule.
 
 **AI wording check (Pine, Dec 25).** One language at a time, 10 questions per batch: 21 batches for each language and 3 each for the app texts. A fresh reader sees only that language, not the Vietnamese, and marks what a native speaker wouldn't say, what is unclear, and any choice that gives the answer away. Then each fix is compared with the handbook quote so the meaning stays. It reads text files only: no browser, no app. Changes are logged per batch.
+
+**Spelling run (Pine, Dec 27).** `cspell`, a free spell checker, runs once by hand on the finished text in all three languages, buttons and labels included. It isn't added to the repo or the automatic tests. A trial on the Vietnamese bank (`@cspell/dict-vi-vn` 3.0.8) found no typos; it flagged only correct words: hòa, hóa, hỏa, khóa, tùy, túy, sạc, huốt and names. It misses a wrong but real syllable, like "ngả tư".
 
 **Usage.** Checked after every batch; the estimate is corrected after step 4. We expect $15 to $40 of usage for both languages. *This is a low-confidence hypothesis to explore, not a confirmed fact.* Work can stop after any batch; each batch is committed.
 
@@ -217,7 +219,7 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 6. **Pools:** 4 to 7 values, same wording with only the number changed, never the right answer.
 7. **Fair choices:** no two the same, the right one not much longer than the rest.
 8. **Placeholders:** the same `{n}` in all languages; count texts have `one` and `other` where the language needs both.
-9. **Language:** no Vietnamese letters in English or Spanish, "¿" and "¡" opened in Spanish, no word from the avoid list, no lost letters in the Spanish handbook text, spelling checked with `cspell` (a free developer tool, new to this repo; nothing of it reaches the site).
+9. **Language:** no Vietnamese letters in English or Spanish, "¿" and "¡" opened in Spanish, no word from the avoid list, no lost letters in the Spanish handbook text.
 10. **Length:** short labels stay under their limit.
 11. **The site didn't change:** from step 3 on, the built page has the same fingerprint as the live version (`version.json`).
 
@@ -240,9 +242,8 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
   - #135: It starts to rain on a hot day. When is the road most slippery? In the first few minutes / After a few hours of rain / Right after the rain stops
   - #193: What happens if you refuse an alcohol test when you're suspected of DUI? DMV will suspend or revoke your license for one year / Nothing, if you later prove you weren't drunk / You only pay a $100 fine and keep your license
 - **The Spanish gets the AI wording check only, for now** (Pine, Dec 27). No native reader.
+- **The spell checker runs once, on the finished text** (Pine, Dec 27). It doesn't join the repo or the automatic tests.
 
-## Questions for Pine
-Asked one at a time; answers move to Decided.
-7. **Spelling check.** `cspell` is a free tool used only by developers and the automatic tests. (a) Add it; (b) leave spelling to the AI check. *Pick: a. A script finds missing Spanish accents for free, every time.*
-
-**Needed before step 1:** the English and Spanish handbook PDFs from the DMV site.
+## Waiting on Pine
+1. The OK on this spec.
+2. The English and Spanish handbook PDFs from the DMV site, needed before step 1.
