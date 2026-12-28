@@ -5,24 +5,52 @@ export const FORMAT = 2;
 
 // The topic names that format 1 saved. The one place in the code with Vietnamese.
 const OLD_TOPICS = {
-  'Đèn & biển báo': 'signs', 'Vạch kẻ & làn đường': 'lanes', 'Quyền ưu tiên': 'rightOfWay', 'Tốc độ': 'speed', 'Quan sát & khoảng cách': 'scanning',
-  'Xa lộ, vượt & rẽ': 'freeway', 'Đỗ xe': 'parking', 'Đèn xe & còi': 'lights', 'Thời tiết & khẩn cấp': 'weather', 'Chia sẻ đường': 'sharing',
-  'An toàn & điện thoại': 'safety', 'Giấy phép & DMV': 'license', 'Rượu & ma túy': 'alcohol', 'Bảo hiểm & va chạm': 'insurance',
+  'Đèn & biển báo': 'signs',
+  'Vạch kẻ & làn đường': 'lanes',
+  'Quyền ưu tiên': 'rightOfWay',
+  'Tốc độ': 'speed',
+  'Quan sát & khoảng cách': 'scanning',
+  'Xa lộ, vượt & rẽ': 'freeway',
+  'Đỗ xe': 'parking',
+  'Đèn xe & còi': 'lights',
+  'Thời tiết & khẩn cấp': 'weather',
+  'Chia sẻ đường': 'sharing',
+  'An toàn & điện thoại': 'safety',
+  'Giấy phép & DMV': 'license',
+  'Rượu & ma túy': 'alcohol',
+  'Bảo hiểm & va chạm': 'insurance',
 };
-// "Chủ đề: Tốc độ, Đỗ xe · 20 câu · …" gives ['speed', 'parking'], all topics give []. A name may hold a comma, so names are searched for.
+// "Chủ đề: Tốc độ, Đỗ xe · 20 câu · …" gives ['speed', 'parking'], all topics give []. A name may hold a comma, so
+// names are searched for.
 const topicsIn = info => {
-  const line = String(info || '').split(' · ').find(x => x.startsWith('Chủ đề: '));
+  const line = String(info || '')
+    .split(' · ')
+    .find(x => x.startsWith('Chủ đề: '));
   if (!line) return undefined;
-  return Object.keys(OLD_TOPICS).filter(name => line.includes(name)).sort((a, b) => line.indexOf(a) - line.indexOf(b)).map(name => OLD_TOPICS[name]);
+  return Object.keys(OLD_TOPICS)
+    .filter(name => line.includes(name))
+    .sort((a, b) => line.indexOf(a) - line.indexOf(b))
+    .map(name => OLD_TOPICS[name]);
 };
 
 // 1 (up to 1.27.3) to 2 (from 1.28.0): no Vietnamese in it any more, and the number itself.
 const from1to2 = ({ stats, quiz, setup, result }) => {
-  const test = ({ label, info, ...rest }) => { const topics = topicsIn(info); return { ...rest, ...(topics && { topics }), format: 2 }; };
+  const test = ({ label, info, ...rest }) => {
+    const topics = topicsIn(info);
+    return { ...rest, ...(topics && { topics }), format: 2 };
+  };
   return {
     ...(stats && { stats: { ...stats, format: 2 } }),
     ...(quiz && { quiz: test(quiz) }),
-    ...(setup && { setup: { ...setup, ...(Array.isArray(setup.c?.topics) && { c: { ...setup.c, topics: setup.c.topics.map(name => OLD_TOPICS[name] ?? name) } }), format: 2 } }),
+    ...(setup && {
+      setup: {
+        ...setup,
+        ...(Array.isArray(setup.c?.topics) && {
+          c: { ...setup.c, topics: setup.c.topics.map(name => OLD_TOPICS[name] ?? name) },
+        }),
+        format: 2,
+      },
+    }),
     ...(result && { result: test(result) }),
   };
 };

@@ -25,6 +25,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Proof of the bank check | `scripts/validate-bank.test.mjs` | feeds broken copies and expects each mistake to be caught |
 | Text check and its proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the texts in three languages: complete, quotes on the page, same numbers, placeholders, label lengths, no mixed languages. `--partial` allows questions not written yet |
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
+| Layout of the code | `prettier --check` (`.prettierrc.json`) | one step per line in `src/js` and `scripts`; `npm run format` fixes it. The drawings are left out |
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
 | Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words in the code, every text it asks for exists, every text is used |
 | Proof of the push check | `scripts/push-check.test.mjs` | real pushes to a throwaway repository: refused without a green check, let through with one |

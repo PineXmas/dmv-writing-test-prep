@@ -7,17 +7,32 @@ import { readJson, remove, write } from './storage.js';
 import { t } from './text.js';
 
 // Test names come from this fixed list so they stay short on the test page (Pine, Dec 21).
-const NAMES = { rand: 'names.random', nums: 'names.numbers', custom: 'names.custom', adult: 'names.exam', minor: 'names.exam', wrong: 'names.wrong' };
+const NAMES = {
+  rand: 'names.random',
+  nums: 'names.numbers',
+  custom: 'names.custom',
+  adult: 'names.exam',
+  minor: 'names.exam',
+  wrong: 'names.wrong',
+};
 // A test stopped early keeps the count it started with ("Ôn 20 câu yếu").
-export const nameOf = x => (x.kind === 'weak' ? t('names.weak', { n: x.early || x.list.length }) : t(NAMES[x.kind] || 'test.current'));
+export const nameOf = x =>
+  x.kind === 'weak' ? t('names.weak', { n: x.early || x.list.length }) : t(NAMES[x.kind] || 'test.current');
 
-// The settings are fixed when a test starts from a Luyện thi choice and kept, also across reloads, until its result page
-// is left or another choice starts a test. { kind }, with n for câu yếu, and c for Tự tạo đề.
+// The settings are fixed when a test starts from a Luyện thi choice and kept, also across reloads, until its result
+// page is left or another choice starts a test. { kind }, with n for câu yếu, and c for Tự tạo đề.
 export let setup = toNewest('setup', readJson(SAVED.setup));
-export const keepSetup = s => { setup = s; write(SAVED.setup, JSON.stringify({ format: FORMAT, ...s })); };
-export const clearSetup = () => { setup = null; remove(SAVED.setup); };
+export const keepSetup = s => {
+  setup = s;
+  write(SAVED.setup, JSON.stringify({ format: FORMAT, ...s }));
+};
+export const clearSetup = () => {
+  setup = null;
+  remove(SAVED.setup);
+};
 
-const fits = c => Q.filter(q => (!c.topics.length || c.topics.includes(q.topic)) && (!c.common || q.hot) && (!c.nums || q.fact));
+const fits = c =>
+  Q.filter(q => (!c.topics.length || c.topics.includes(q.topic)) && (!c.common || q.hot) && (!c.nums || q.fact));
 export const countFitting = c => fits(c).length;
 
 // The questions and options of a new test, or null for a kind the app doesn't know.
@@ -26,12 +41,17 @@ export const makeTest = s => {
   if (s.kind === 'rand') return { questions: shuffle(Q).slice(0, QUICK), options };
   if (s.kind === 'nums') return { questions: shuffle(NUMS).slice(0, QUICK), options };
   if (s.kind === 'weak') return { questions: shuffle(weakList()).slice(0, s.n), options };
-  if (s.kind === 'adult' || s.kind === 'minor') { // questions for one age group only stay in their own Thi thử (review item 10)
+  if (s.kind === 'adult' || s.kind === 'minor') {
+    // questions for one age group only stay in their own Thi thử (review item 10)
     const f = FORMATS[s.kind];
-    return { questions: shuffle(Q.filter(q => !q.age || q.age === s.kind)).slice(0, f.questions), options: { ...options, instant: false, pass: f.passCorrect } };
+    return {
+      questions: shuffle(Q.filter(q => !q.age || q.age === s.kind)).slice(0, f.questions),
+      options: { ...options, instant: false, pass: f.passCorrect },
+    };
   }
   if (s.kind === 'custom') {
-    const p = fits(s.c), n = s.c.all ? p.length : Math.min(s.c.n, p.length);
+    const p = fits(s.c),
+      n = s.c.all ? p.length : Math.min(s.c.n, p.length);
     return { questions: shuffle(p).slice(0, n), options: { ...options, instant: s.c.instant, topics: s.c.topics } };
   }
   return null;

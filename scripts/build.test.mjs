@@ -7,7 +7,10 @@ const at = (src, o) => fill(src, { ui, values: { lang: 'vi' }, ...o });
 const stops = (src, what) => assert.throws(() => at(src), new RegExp(what));
 
 assert.equal(at('<p title="{{a.odd}}">{{lang}}'), '<p title="R&amp;D &lt;b> &quot;x&quot; `y` ${z \\">vi');
-assert.equal(new Function('return `' + at('{{a.odd}}', { escape: escapes.js }) + '`')(), 'R&amp;D &lt;b> &quot;x&quot; `y` ${z \\');
+assert.equal(
+  new Function('return `' + at('{{a.odd}}', { escape: escapes.js }) + '`')(),
+  'R&amp;D &lt;b> &quot;x&quot; `y` ${z \\',
+);
 assert.equal(JSON.parse(at('{{json:a.odd}}')), ui.a.odd);
 assert.ok(!at('{{json:a.odd}}').includes('<'));
 assert.equal(at('{{a.n|i=<b>5</b>}}'), 'Câu <b>5</b>');

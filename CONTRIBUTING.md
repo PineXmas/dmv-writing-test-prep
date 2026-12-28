@@ -16,6 +16,7 @@ npx playwright install chromium
 | Command | What it does |
 |---|---|
 | `npm run build` | writes `dist/index.html`, which opens straight from disk |
+| `npm run format` | lays out the code the standard way; run it before a commit |
 | `npm run validate` | checks the question bank, including that every quote is on the handbook page it cites |
 | `npm test` | takes the README pictures, then runs the browser tests on the built page, at phone and desktop size |
 | `npm run check` | all of the above, the code checks and the checks' own tests, same as CI |
@@ -39,7 +40,7 @@ npx playwright install chromium
 
 ## How the code is cut
 
-`src/js/main.js` starts everything; the first line of each file says what it does. Two tools help, both only while building: [esbuild](https://esbuild.github.io/) puts the files together into the one page, and [oxlint](https://oxc.rs/docs/guide/usage/linter) finds names that don't exist and imports in circles.
+`src/js/main.js` starts everything; the first line of each file says what it does. Three tools help, only while building: [esbuild](https://esbuild.github.io/) puts the files together into the one page, [oxlint](https://oxc.rs/docs/guide/usage/linter) finds names that don't exist and imports in circles, and [Prettier](https://prettier.io/) lays out the code, one step per line.
 
 1. **One direction.** `config, text, questions, save-formats, storage, dom` ← `stats, session, setups` ← `art, question-view, nav` ← `boxes/` ← `pages/` ← `main`. A file uses its own group and the ones to its left.
 2. **One owner.** Each piece of changing data (the test, its settings, the stats, the page shown) is changed only in its own file. Others call its functions.
