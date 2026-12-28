@@ -8,14 +8,15 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, webkit, firefox]
+        part: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci && npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm run build && node review/compare/base.mjs && npx playwright test -c probe/playwright.config.mjs --project=${{ matrix.browser }}
+      - run: npm run build && node review/compare/base.mjs && npx playwright test -c probe/playwright.config.mjs --project=${{ matrix.browser }} --shard=${{ matrix.part }}/5
