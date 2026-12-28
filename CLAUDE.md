@@ -1,7 +1,7 @@
 # Entry doc: read this first
 
 Free Vietnamese practice site for the California DMV written test (Class C). One static page built from
-`src/index.html` + `data/question-bank.json`, deployed to https://pinexmas.github.io/dmv-writing-test-prep/ by GitHub Actions.
+`src/` + `data/`, deployed to https://pinexmas.github.io/dmv-writing-test-prep/ by GitHub Actions.
 Owner: Pine. Works for any developer or AI agent; nothing here needs a special tool.
 
 ## Docs

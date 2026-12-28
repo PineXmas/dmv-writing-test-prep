@@ -27,8 +27,7 @@ npx playwright install chromium
 | `src/index.html` | the page: HTML, JavaScript and the drawn pictures |
 | `src/style.css` | the styles |
 | `src/static/`, `src/fonts/` | the offline worker, manifest, icon, `robots.txt` and sitemap; the web fonts |
-| `data/question-bank.json` | the questions |
-| `data/bank.json`, `data/locales/` | the same questions without text, and all app text in Vietnamese, English and Spanish (the page uses the Vietnamese labels, `ui.json`) |
+| `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish (the page uses Vietnamese only for now); see [QUESTIONS](docs/QUESTIONS.md#files) |
 | `data/handbook/` | the DMV handbook in the three languages, as PDFs and as text by page |
 | `scripts/` | the build and the checks of the question bank and the texts |
 | `tests/` | the browser tests |

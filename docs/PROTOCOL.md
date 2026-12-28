@@ -4,9 +4,9 @@ Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
 
 ## Make a change
 - Work on a `claude/...` branch.
-- Edit `src/index.html` (page parts, JS, pictures in the `ART` map), `src/style.css`, the labels in `data/locales/` or `data/question-bank.json`.
+- Edit `src/index.html` (page parts, JS, pictures in the `ART` map), `src/style.css`, or the questions and labels in `data/` ([QUESTIONS](QUESTIONS.md#files)).
 - `scripts/build.mjs` makes one page of it all. In `src/index.html`, `sw.js` and the manifest it fills labels, `{{home.random}}` or
-  `{{nav.version|v=1.2.3}}`, and stops when one is missing; then `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`),
+  `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions at `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`),
   `__COUNT__` and `/*FONTS*/` (the font files the offline worker saves). It also writes `dist/version.json` with the page's
   fingerprint, which the offline worker checks first on each open.
 - CSS: follow the [style standard](UI-UX.md#style-standard).

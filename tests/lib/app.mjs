@@ -1,15 +1,14 @@
 // What every browser test shares: the built page, the questions, and the words on screen.
 // The words come from data/locales, so a test never repeats a label.
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { joinBank, readData } from '../../scripts/lib/bank.mjs';
 
-const json = p => JSON.parse(readFileSync(resolve(p), 'utf8'));
+const data = readData('vi'), UI = data.ui;
 export const PAGE = pathToFileURL(resolve('dist/index.html')).href;
-export const BANK = json('data/question-bank.json');
+export const BANK = joinBank(data);
 export const byText = new Map(BANK.questions.map(q => [q.q, q]));
 
-const UI = json('data/locales/vi/ui.json');
 // ui('test.position', { i: 1, n: 20 }) gives "Câu 1/20".
 export const ui = (key, vars = {}) => {
   let s = key.split('.').reduce((o, k) => o?.[k], UI);

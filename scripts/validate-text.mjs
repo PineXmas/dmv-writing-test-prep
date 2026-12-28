@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { split, join1 } from './split-bank.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2), partial = args.includes('--partial');
@@ -13,7 +12,7 @@ const read = p => JSON.parse(readFileSync(join(data, p), 'utf8'));
 const LANGS = ['vi', 'en', 'es'];
 const errors = [], err = (where, msg) => errors.push(`${where}: ${msg}`);
 
-const old = read('question-bank.json'), bank = read('bank.json'), glossary = read('locales/glossary.json').terms;
+const bank = read('bank.json'), glossary = read('locales/glossary.json').terms;
 const L = Object.fromEntries(LANGS.map(l => [l, { q: read(`locales/${l}/questions.json`), ui: read(`locales/${l}/ui.json`), hb: read(`locales/${l}/handbook.json`), pages: read(`handbook/${l}-2025-pages.json`).pages }]));
 const Q = bank.questions;
 const QUOTE_WITHOUT_NUMBER = { vi: [193] }; // only on Pine's word (Dec 25)
@@ -22,7 +21,6 @@ const LONG_ANSWER = [198]; // Pine, Dec 20: the right answer spells out DUI
 // Every text of a nested object as [path, text].
 const texts = (o, path = '') => Object.entries(o).flatMap(([k, v]) => { const p = path ? `${path}.${k}` : k; return typeof v === 'string' ? [[p, v]] : v && typeof v === 'object' ? texts(v, p) : []; });
 const plain = s => s.normalize('NFC').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/(?<=[\p{L}\p{N}])-\s*(?=[\p{L}\p{N}])/gu, '').replace(/\s+/g, ' ').trim(); // the PDF text loses line-end hyphens
-const partOf = page => Object.entries(bank.partStarts).filter(([, s]) => page >= s).pop()?.[0];
 
 // Numbers in a text. Digits always count; words count from two up (one, un, một are also articles).
 const WORDS = {
@@ -40,13 +38,6 @@ const sorted = a => JSON.stringify([...a].sort((x, y) => x - y));
 const UNITS = { en: [[/\bfoot\b/g, 'feet'], [/\b(second|minute|hour|day|month|year|point|time|car|vehicle|block)\b/g, '$1s']], es: [[/\b(pie|segundo|minuto|hora|día|año|punto|pulgada|milla)\b/g, '$1s'], [/\bmes\b/g, 'meses'], [/\bvez\b/g, 'veces'], [/\bu (?=8|11)/g, 'o ']], vi: [[/\bfoot\b/g, 'feet']] };
 const FRACTIONS = { en: /\b(?:a|one|two|three|#)[- ](?:third|quarter|fourth|fifth)s?\b|\bhalf\b/g, es: /\b(?:la mitad|(?:un|dos|tres|#) (?:tercio|cuarto|quinto|quinta parte)s?|(?:una|dos|tres) (?:tercera|cuarta|quinta)s? partes?)\b/g, vi: /một nửa|(?:một|hai|ba) phần (?:ba|tư|năm)/g };
 const form = (s, l) => { let t = tidy(s, l).normalize('NFC').replace(/\s+/g, ' ').trim().replace(FRACTIONS[l], '#'); for (const [a, b] of UNITS[l]) t = t.replace(a, b); t = t.replace(/\$?\d+(?:\.\d+)?%?/g, '#'); for (const w of Object.keys(WORDS[l]).concat({ vi: 'một', en: 'one', es: 'un' }[l], l === 'es' ? 'una' : [])) t = t.replace(new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'gu'), '#'); return t; };
-
-// 2. The split loses nothing and is up to date.
-const topicsVi = L.vi.ui.topics;
-{ const s = split(old, topicsVi);
-  if (!isDeepStrictEqual(s.bank, bank) || !isDeepStrictEqual(s.text, L.vi.q)) err('split', 'bank.json or vi/questions.json is not what question-bank.json gives; run node scripts/split-bank.mjs');
-  const parts = L.vi.hb.parts;
-  for (const q of old.questions) { const b = Q.find(x => x.id === q.id), t = L.vi.q[q.id]; if (!b || !t || !isDeepStrictEqual(join1(b, t, topicsVi, parts, partOf), q)) err(`#${q.no}`, 'the split text does not rebuild the question'); } }
 
 for (const l of LANGS) {
   const { q: T, ui, hb, pages } = L[l], P = Object.fromEntries(Object.entries(pages).map(([k, v]) => [k, plain(v)]));

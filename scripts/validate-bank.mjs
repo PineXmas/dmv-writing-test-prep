@@ -1,12 +1,14 @@
-// Deterministic checks of data/question-bank.json (no browser, no AI).
+// Deterministic checks of the questions as the Vietnamese page shows them (no browser, no AI).
 // Exits non-zero and lists every problem found.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { joinBank, readData } from './lib/bank.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const bankPath = process.argv[2] || join(root, 'data/question-bank.json'); // a path argument lets tests feed a broken copy
-const bank = JSON.parse(readFileSync(bankPath, 'utf8'));
+const data = readData('vi'), { numbering: NUM, partStarts } = data.bank;
+const { bank, numbering } = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : { bank: joinBank(data) }; // a file lets the tests feed a broken copy
+Object.assign(NUM, numbering);
 const page = readFileSync(join(root, 'src/index.html'), 'utf8');
 const errors = [];
 // Handbook text by printed page (CC BY-NC 4.0, DMV), used to check each reference quote.
@@ -33,14 +35,12 @@ const urls = meta.sourceUrls || {};
 const isUrl = u => { try { const x = new URL(u); return x.protocol === 'https:'; } catch { return false; } };
 
 if (!meta.testFormat?.adult?.questions || !meta.testFormat?.minor?.questions) errors.push('meta.testFormat incomplete');
-for (const k of ['url', 'englishOnline']) if (!isUrl(meta.handbook?.[k])) errors.push(`meta.handbook.${k} is not an https URL`);
+if (!isUrl(meta.handbook?.url)) errors.push('the handbook has no https URL');
 for (const [k, u] of Object.entries(urls)) { if (!isUrl(u)) errors.push(`meta.sourceUrls.${k} is not an https URL`); if (!sources[k]) errors.push(`meta.sourceUrls.${k} has no entry in meta.sources`); }
 for (const t of ['adult', 'minor']) { const f = meta.testFormat[t]; if (f.questions > Q.length) errors.push(`testFormat.${t} needs ${f.questions} questions, bank has ${Q.length}`); if (f.passCorrect > f.questions) errors.push(`testFormat.${t} pass > questions`); }
 
 const ids = new Set(), nos = new Set();
-const NUM = bank.meta?.numbering || {};
-if (!Number.isInteger(NUM.lastNo) || !Array.isArray(NUM.retiredNos)) errors.push('meta.numbering needs lastNo (number) and retiredNos (list)');
-NUM.retiredNos = NUM.retiredNos || [];
+if (!Number.isInteger(NUM.lastNo) || !Array.isArray(NUM.retiredNos)) errors.push('numbering needs lastNo (number) and retiredNos (list)');
 const norm = s => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const seenText = new Map(), seenFact = new Map();
 for (const q of Q) {
@@ -49,7 +49,7 @@ for (const q of Q) {
   if (ids.has(id)) err(id, 'duplicate id'); ids.add(id);
   if (!Number.isInteger(q.no) || q.no < 1) err(id, 'no (shown number) must be a whole number from 1');
   else { if (nos.has(q.no)) err(id, `shown number #${q.no} is used twice`); nos.add(q.no);
-    if (q.no > NUM.lastNo) err(id, `shown number #${q.no} is above meta.numbering.lastNo (${NUM.lastNo}); raise lastNo when adding`);
+    if (q.no > NUM.lastNo) err(id, `shown number #${q.no} is above numbering.lastNo (${NUM.lastNo}); raise lastNo when adding`);
     if (NUM.retiredNos.includes(q.no)) err(id, `shown number #${q.no} was retired and must not be reused`); }
   for (const f of ['topic', 'q', 'explain']) if (typeof q[f] !== 'string' || !q[f].trim()) err(id, `missing ${f}`);
   if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 5) err(id, 'options must be 2-5 strings');
@@ -76,7 +76,7 @@ for (const q of Q) {
       const at = Object.keys(HB.pages).filter(p => onPage(HB.pages[p], r.quote));
       err(id, `ref quote is not on page ${r.page}` + (at.length ? ` (found on page ${at.join(', ')})` : ' (not found in the handbook)'));
     }
-    const pn = +(/Phần (\d+)/.exec(r.part) || [])[1], starts = Object.entries(meta.handbook.partStarts || {}).map(([k, v]) => [+k, v]).sort((a, b) => a[1] - b[1]);
+    const pn = +(/Phần (\d+)/.exec(r.part) || [])[1], starts = Object.entries(partStarts).map(([k, v]) => [+k, v]).sort((a, b) => a[1] - b[1]);
     const partOf = starts.filter(([, s]) => r.page >= s).pop();
     if (!partOf || partOf[0] !== pn) err(id, `ref.part says Phần ${pn} but page ${r.page} is in Phần ${partOf && partOf[0]}`);
   }
@@ -108,7 +108,7 @@ for (const q of Q) {
     else if (!Array.isArray(P)) err(id, 'Số cần nhớ question needs a pool of wrong values');
     else {
       const seen = new Set();
-      if (P.length < 4 || P.length > 12) err(id, `pool has ${P.length} wrong values (4 to 12)`);
+      if (P.length < 4 || P.length > 7) err(id, `pool has ${P.length} wrong values (4 to 7)`);
       for (const v of P) {
         const n = typeof v === 'string' ? pnorm(v) : '';
         if (!n) { err(id, 'pool value must be text'); continue; }

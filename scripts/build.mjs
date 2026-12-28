@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } fro
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { joinBank, readData } from './lib/bank.mjs';
 import { escapes, fill } from './lib/fill.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -11,7 +12,7 @@ const LOCALES = { vi: 'vi_VN', en: 'en_US', es: 'es_US' };
 const lang = process.argv[2] || 'vi', locale = LOCALES[lang];
 if (!locale) throw new Error(`unknown language "${lang}"`);
 const { version, homepage: site } = JSON.parse(read('package.json'));
-const bank = JSON.parse(read('data/question-bank.json')), ui = JSON.parse(read(`data/locales/${lang}/ui.json`));
+const text = readData(lang), { ui } = text, bank = joinBank(text);
 const style = read('src/style.css');
 
 const tokens = { VERSION: version, SITE: site, COUNT: String(bank.questions.length) };
