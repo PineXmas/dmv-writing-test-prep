@@ -28,6 +28,17 @@ export const link = (txt, href) => {
 export const pressOnly = (box, b) =>
   box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
 
+// A row of big numbers, each over its label: [[value, label], …].
+export const numberBoxes = rows => {
+  const boxes = el('div', 'stats3');
+  for (const [value, label] of rows) {
+    const d = el('div');
+    d.append(el('b', null, value), el('span', null, label));
+    boxes.append(d);
+  }
+  return boxes;
+};
+
 export const openBox = dialog => dialog.showModal();
 export const boxOpen = () => document.querySelector('dialog[open]');
 export const closeBoxes = () => document.querySelectorAll('dialog[open]').forEach(d => d.close());

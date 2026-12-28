@@ -1,7 +1,8 @@
-// Parts of one question that several pages show: picture, tags, choices, reference.
+// What several pages show of a question: picture, tags, dot, choices, reference; and the buttons to pick topics.
 import { ART } from './art.js';
 import { el, icon, link } from './dom.js';
 import { HANDBOOK, right, topicName, topics } from './questions.js';
+import { level } from './stats.js';
 import { t } from './text.js';
 
 const SMALL = ['stop', 'yield', 'school', 'railroad', 'warn', 'curve-left', 'work-zone']; // and every traffic light
@@ -25,15 +26,44 @@ export const chipsFor = q => {
   if (q.official) add(t('bank.dmvSample'));
   return d;
 };
-// One button per topic, after the "all topics" button that is in the page.
-export const addTopicButtons = box => {
+// The dot in front of a question, in the color and shape of its level.
+export const dotOf = (dot, q) => {
+  const l = level(q.id);
+  dot.className = 'dot' + (l ? ' ' + l : '');
+  return dot;
+};
+
+// Picking topics: one button per topic, after the "all topics" button that is in the page. Any number can be on, and none
+// on means all. picked is the set of topics; onPick runs after each tap.
+export const topicPicker = (box, onPick) => {
+  const picked = new Set();
   for (const k of topics) {
     const b = el('button', null, topicName(k));
     b.type = 'button';
     b.dataset.t = k;
-    b.setAttribute('aria-pressed', 'false');
     box.append(b);
   }
+  const mark = () => {
+    for (const b of box.querySelectorAll('button')) {
+      const on = b.dataset.t ? picked.has(b.dataset.t) : !picked.size;
+      b.setAttribute('aria-pressed', String(on));
+    }
+  };
+  const clear = () => {
+    picked.clear();
+    mark();
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const k = b.dataset.t;
+    if (!k) picked.clear();
+    else if (!picked.delete(k)) picked.add(k);
+    mark();
+    onPick();
+  });
+  mark();
+  return { picked, clear };
 };
 
 // Pine's three lines (Dec 22): Mở <link> / part, page / Trích dẫn.

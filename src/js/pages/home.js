@@ -3,7 +3,7 @@ import { openCustom } from '../boxes/custom.js';
 import { openExam } from '../boxes/exam.js';
 import { openWeak } from '../boxes/weak.js';
 import { resume, startSetup } from '../boxes/confirm.js';
-import { $, el, icon, redrawInPlace, svg } from '../dom.js';
+import { $, el, icon, numberBoxes, redrawInPlace, svg } from '../dom.js';
 import { show, wide } from '../nav.js';
 import { Q } from '../questions.js';
 import { answered, isOpen, quiz, refresh } from '../session.js';
@@ -40,15 +40,11 @@ const drawProgress = () => {
     icon('chev', 'chev'),
   );
 
-  const boxes = el('div', 'stats3'),
-    add = (value, key) => {
-      const d = el('div');
-      d.append(el('b', null, value), el('span', null, t(key)));
-      boxes.append(d);
-    };
-  add(`${s.seen}/${Q.length}`, 'home.answered');
-  add(s.correct + '%', 'home.correct');
-  add(String(weakList().length), 'home.weakCount');
+  const boxes = numberBoxes([
+    [`${s.seen}/${Q.length}`, t('home.answered')],
+    [s.correct + '%', t('home.correct')],
+    [String(weakList().length), t('home.weakCount')],
+  ]);
   const meter = el('div', 'meter'),
     fill = el('i');
   fill.style.width = 100 * share + '%';

@@ -1,6 +1,6 @@
 // "Ôn câu yếu": how many of the red and orange questions. A count is offered only when there are enough of them.
 import { QUICK, WEAK_COUNTS, WEAK_OWN } from '../config.js';
-import { $, el, openBox } from '../dom.js';
+import { $, el, openBox, pressOnly } from '../dom.js';
 import { weakList } from '../stats.js';
 import { t } from '../text.js';
 import { startSetup } from './confirm.js';
@@ -29,7 +29,7 @@ export const openWeak = () => {
       b.setAttribute('aria-pressed', String(c === picked));
       b.onclick = () => {
         picked = c;
-        seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        pressOnly(seg, b);
         $('weak-own').classList.toggle('hide', c !== typed);
         if (c === typed) own.focus();
       };

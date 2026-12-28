@@ -1,10 +1,11 @@
 // Thống kê: overview, weak topics, and every question with its tries.
-import { $, el, redrawInPlace } from '../dom.js';
+import { $, el, numberBoxes, redrawInPlace } from '../dom.js';
 import { show } from '../nav.js';
+import { dotOf } from '../question-view.js';
 import { Q, topicName, topics } from '../questions.js';
 import { clearStats, rate, st, summary, weakList } from '../stats.js';
 import { t } from '../text.js';
-import { dotOf, openQuestion } from './questions.js';
+import { openQuestion } from './questions.js';
 
 const percent = x => Math.round(100 * x) + '%';
 const drawOverview = () => {
@@ -15,17 +16,14 @@ const drawOverview = () => {
     h.append(el('p', 'mute small', t('stats.empty')));
     return;
   }
-  const g = el('div', 'stats3'),
-    add = (value, key) => {
-      const d = el('div');
-      d.append(el('b', null, value), el('span', null, t(key)));
-      g.append(d);
-    };
-  add(`${s.seen}/${Q.length}`, 'stats.boxSeen');
-  add(String(s.tot), 'stats.boxAnswers');
-  add(s.correct + '%', 'stats.boxCorrect');
-  add(String(weakList().length), 'stats.boxWeak');
-  h.append(g);
+  h.append(
+    numberBoxes([
+      [`${s.seen}/${Q.length}`, t('stats.boxSeen')],
+      [String(s.tot), t('stats.boxAnswers')],
+      [s.correct + '%', t('stats.boxCorrect')],
+      [String(weakList().length), t('stats.boxWeak')],
+    ]),
+  );
 };
 const drawTopics = () => {
   const box = $('s-topics');

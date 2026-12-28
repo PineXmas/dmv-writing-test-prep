@@ -1,6 +1,6 @@
 // "Thi thử" asks for the age group first (remembered), so nothing starts by accident.
 import { SAVED } from '../config.js';
-import { $, openBox } from '../dom.js';
+import { $, openBox, pressOnly } from '../dom.js';
 import { FORMATS } from '../questions.js';
 import { readJson, write } from '../storage.js';
 import { t } from '../text.js';
@@ -10,9 +10,7 @@ let age;
 const setAge = a => {
   age = a;
   write(SAVED.age, JSON.stringify(a));
-  $('age-seg')
-    .querySelectorAll('button')
-    .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === a)));
+  pressOnly($('age-seg'), $('age-seg').querySelector(`[data-age="${a}"]`));
   $('exam-fmt').textContent = t('exam.format', { n: FORMATS[a].questions, i: FORMATS[a].passCorrect });
 };
 setAge(readJson(SAVED.age) === 'minor' ? 'minor' : 'adult');

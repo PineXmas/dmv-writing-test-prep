@@ -2,18 +2,18 @@
 // Dec 25).
 import { QUICK } from '../config.js';
 import { $, openBox, pressOnly } from '../dom.js';
-import { addTopicButtons } from '../question-view.js';
+import { topicPicker } from '../question-view.js';
 import { Q } from '../questions.js';
 import { countFitting } from '../setups.js';
 import { t } from '../text.js';
 import { startSetup } from './confirm.js';
 
-addTopicButtons($('o-topics'));
 $('n').max = Q.length;
-const picked = { topics: new Set(), all: false, instant: true }; // the other choices are read from their boxes
+const topics = topicPicker($('o-topics'), () => draw());
+const picked = { all: false, instant: true }; // the other choices are read from their boxes
 const typed = () => Math.max(1, Math.min(parseInt($('n').value, 10) || QUICK, Q.length));
 const chosen = () => ({
-  topics: [...picked.topics],
+  topics: [...topics.picked],
   all: picked.all,
   n: typed(),
   instant: picked.instant,
@@ -49,36 +49,20 @@ const draw = () => {
   const isDefault = !c.all && c.n === QUICK && !c.topics.length && !c.common && !c.nums && c.instant;
   $('o-reset').classList.toggle('hide', isDefault);
 };
-const drawTopics = () =>
-  $('o-topics')
-    .querySelectorAll('button')
-    .forEach(b =>
-      b.setAttribute('aria-pressed', String(b.dataset.t ? picked.topics.has(b.dataset.t) : !picked.topics.size)),
-    );
 const setInstant = on => {
   picked.instant = on;
   pressOnly($('o-inst-y').parentNode, $(on ? 'o-inst-y' : 'o-inst-n'));
   draw();
 };
 const reset = () => {
-  picked.topics.clear();
+  topics.clear();
   picked.all = false;
   $('n').value = String(QUICK);
   $('common').checked = false;
   $('o-nums').checked = false;
-  drawTopics();
   setInstant(true);
 };
 
-$('o-topics').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  const k = b.dataset.t;
-  if (!k) picked.topics.clear();
-  else if (!picked.topics.delete(k)) picked.topics.add(k);
-  drawTopics();
-  draw();
-});
 $('o-nseg').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;

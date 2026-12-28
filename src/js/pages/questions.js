@@ -1,12 +1,11 @@
 // Câu hỏi: every question, with search, filters, sorting, and "Thử trả lời" or "Xem đáp án".
 import { $, el, icon, pressOnly } from '../dom.js';
 import { show } from '../nav.js';
-import { addTopicButtons, artFor, chipsFor, markOpts, optBtn, verdict } from '../question-view.js';
+import { artFor, chipsFor, dotOf, markOpts, optBtn, topicPicker, verdict } from '../question-view.js';
 import { Q, right, shuffle, topicName, topics } from '../questions.js';
-import { isWeak, level, rate, record, st, summary } from '../stats.js';
+import { isWeak, rate, record, st, summary } from '../stats.js';
 import { t } from '../text.js';
 
-addTopicButtons($('b-topics'));
 let learn = false; // "Xem đáp án"
 let sort = 'id';
 const only = { img: false, hot: false, weak: false, dmv: false, scene: false }; // the filter chips
@@ -17,15 +16,11 @@ const FITS = {
   dmv: q => q.official,
   scene: q => q.imgKind === 'scene',
 };
-const picked = new Set(); // topics
+const topicFilter = topicPicker($('b-topics'), () => draw());
+const picked = topicFilter.picked;
 const folded = new Set(topics); // topics start folded (review item 13); a search or filter opens them
 let rows = []; // the questions listed now: { q, dot, body }
 
-export const dotOf = (dot, q) => {
-  const l = level(q.id);
-  dot.className = 'dot' + (l ? ' ' + l : '');
-  return dot;
-};
 const drawTried = (p, q) => {
   const x = st(q.id);
   p.hidden = !x.s;
@@ -67,9 +62,6 @@ const drawPickWord = () => {
   $('b-tdet').querySelector('.tedit').lastChild.textContent = t($('b-tdet').open ? 'bank.done' : 'bank.pick');
 };
 const drawControls = () => {
-  $('b-topics')
-    .querySelectorAll('button')
-    .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t ? picked.has(b.dataset.t) : !picked.size)));
   // so a scrolled chip list still says how many
   $('b-tn').textContent = picked.size ? ` ${t('bank.picked', { n: picked.size })}` : '';
   $('b-tsum').replaceChildren(
@@ -224,14 +216,6 @@ document.querySelectorAll('[data-f]').forEach(b => {
 });
 $('b-q').addEventListener('input', draw);
 $('b-tdet').addEventListener('toggle', drawPickWord);
-$('b-topics').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  const k = b.dataset.t;
-  if (!k) picked.clear();
-  else if (!picked.delete(k)) picked.add(k);
-  draw();
-});
 $('b-sort').addEventListener('change', () => {
   sort = $('b-sort').value;
   draw();
@@ -247,7 +231,7 @@ $('b-closeall').onclick = () => {
 // One tap clears search, topics, sort and every filter chip (Pine's wording for the button).
 const reset = () => {
   $('b-q').value = '';
-  picked.clear();
+  topicFilter.clear();
   sort = 'id';
   for (const k in only) only[k] = false;
 };
