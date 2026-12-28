@@ -4,18 +4,24 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const partial = process.argv.includes('--partial') ? ['--partial'] : [];
 const run = dir =>
-  spawnSync(process.execPath, [join(root, 'scripts/validate-text.mjs'), dir, ...partial], { encoding: 'utf8' });
+  new Promise(done => {
+    const p = spawn(process.execPath, [join(root, 'scripts/validate-text.mjs'), dir, ...partial]);
+    let said = '';
+    for (const out of [p.stdout, p.stderr]) out.on('data', x => (said += x));
+    p.on('close', status => done({ status, said }));
+  });
 const copy = () => {
   const d = mkdtempSync(join(tmpdir(), 'text-'));
   cpSync(join(root, 'data'), d, { recursive: true, filter: f => !f.endsWith('.pdf') });
   return d;
 };
 const ID = { q73: 'q-c13918', q3: 'q-41f78e' };
+const numbers = t => Object.values(t).filter(q => q.pool);
 
 const Q = l => `locales/${l}/questions.json`,
   UI = l => `locales/${l}/ui.json`;
@@ -175,27 +181,177 @@ const cases = [
     },
     'the title of part 7',
   ],
+  [
+    'a quote on another page in Vietnamese',
+    Q('vi'),
+    t => {
+      t[ID.q73].ref.page = 41;
+    },
+    'the quote is not on page 41',
+  ],
+  [
+    'a reference without a quote',
+    Q('vi'),
+    t => {
+      delete t[ID.q3].ref.quote;
+    },
+    'needs a quote',
+  ],
+  [
+    'a page outside the handbook',
+    Q('vi'),
+    t => {
+      t[ID.q3].ref.page = 500;
+    },
+    'is not a page of the handbook',
+  ],
+  [
+    'a part that starts on another page',
+    'bank.json',
+    b => {
+      b.partStarts[7] = 34;
+    },
+    'part 7 does not start on page 34',
+  ],
+  [
+    'the same question twice',
+    Q('vi'),
+    t => {
+      t[ID.q3].q = t[ID.q73].q + '!';
+    },
+    'same question text',
+  ],
+  [
+    'a right answer in Vietnamese that stands out',
+    Q('vi'),
+    t => {
+      t[ID.q3].choices.a += 'x'.repeat(120);
+    },
+    'much longer',
+  ],
+  [
+    'two choices that differ only in a comma',
+    Q('vi'),
+    t => {
+      t[ID.q3].choices.c = t[ID.q3].choices.b + ',';
+    },
+    'two choices are the same',
+  ],
+  [
+    'a text that points to no question',
+    Q('vi'),
+    t => {
+      t[ID.q3].explain += ' (#999)';
+    },
+    'points to #999',
+  ],
+  [
+    'a text that points to its own question',
+    Q('vi'),
+    t => {
+      t[ID.q3].explain += ' (#3)';
+    },
+    'points to #3',
+  ],
+  [
+    'a number that its question does not ask',
+    Q('vi'),
+    t => {
+      numbers(t)[0].number.value = '999 feet';
+    },
+    'is not in the right answer',
+  ],
+  [
+    'a number that is there twice',
+    Q('vi'),
+    t => {
+      numbers(t)[1].number.what = numbers(t)[0].number.what;
+    },
+    'is also on #',
+  ],
+  [
+    'a pool that holds the right answer',
+    Q('vi'),
+    t => {
+      t[ID.q73].pool[0] = t[ID.q73].choices.a;
+    },
+    'pool holds the right answer',
+  ],
+  [
+    'a pool that repeats a value',
+    Q('vi'),
+    t => {
+      t[ID.q73].pool[1] = t[ID.q73].pool[0];
+    },
+    'pool repeats a value',
+  ],
+  [
+    'a pool value in another unit',
+    Q('vi'),
+    t => {
+      const q = numbers(t).find(q => q.pool[0].endsWith('feet'));
+      q.pool[0] = q.pool[0].replace('feet', 'mét');
+    },
+    'is not worded like',
+  ],
+  [
+    'a pool that lost a value',
+    Q('vi'),
+    t => {
+      numbers(t)[0].pool.pop();
+    },
+    'pool differs from the bank',
+  ],
+  [
+    'a topic without a name',
+    UI('es'),
+    t => {
+      delete t.topics.speed;
+    },
+    'topic "speed" has no name',
+  ],
+  [
+    'a source without a name',
+    'bank.json',
+    b => {
+      b.questions[0].sources.push('NEW');
+    },
+    'source "NEW" has no name',
+  ],
+  [
+    'a handbook without a link',
+    'locales/en/handbook.json',
+    h => {
+      h.url = '';
+    },
+    'the handbook has no https URL',
+  ],
 ];
 
 let bad = 0;
-{
-  const r = run(copy());
-  if (r.status !== 0) {
-    console.error('the real text should pass:\n' + r.stderr);
-    bad++;
-  }
+const real = await run(copy());
+if (real.status !== 0) {
+  console.error('the real text should pass:\n' + real.said);
+  bad++;
 }
-for (const [name, file, breakIt, want, full] of cases) {
-  if (full && partial.length) continue;
+const check = async ([name, file, breakIt, want, full]) => {
+  if (full && partial.length) return;
   const d = copy(),
     p = join(d, file),
     o = JSON.parse(readFileSync(p, 'utf8'));
   breakIt(o);
   writeFileSync(p, JSON.stringify(o));
-  const r = run(d);
-  if (r.status === 0 || !r.stderr.includes(want)) {
-    console.error(`✘ ${name}: expected a failure mentioning "${want}"\n${r.stderr.slice(0, 600)}${r.stdout}`);
+  const { status, said } = await run(d);
+  if (status !== 0 && said.includes(want)) console.log(`✓ text check catches: ${name}`);
+  else {
+    console.error(`✘ ${name}: expected a failure mentioning "${want}"\n${said.slice(0, 600)}`);
     bad++;
-  } else console.log(`✓ text check catches: ${name}`);
-}
+  }
+};
+// Four at a time.
+const left = [...cases];
+const worker = async () => {
+  while (left.length) await check(left.shift());
+};
+await Promise.all([worker(), worker(), worker(), worker()]);
 if (bad) process.exit(1);

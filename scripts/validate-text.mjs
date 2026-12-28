@@ -1,4 +1,5 @@
-// Deterministic checks of the text in every language (no browser, no AI). Exits non-zero and lists every problem.
+// Deterministic checks of the text in every language (no browser, no AI). The facts, which hold no language, are checked
+// by validate-bank.mjs. Exits non-zero and lists every problem.
 // Usage: node scripts/validate-text.mjs [data folder] [--partial]   (--partial: only what is written so far)
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -30,6 +31,7 @@ const L = Object.fromEntries(
 );
 const Q = bank.questions;
 const QUOTE_WITHOUT_NUMBER = { vi: [193] }; // only on Pine's word (Dec 25)
+const SHORT_QUOTE = { en: [16], es: [16] }; // the sign's own name: "Curve", "Curva"
 const LONG_ANSWER = [198]; // Pine, Dec 20: the right answer spells out DUI
 
 // Every text of a nested object as [path, text].
@@ -47,6 +49,20 @@ const plain = s =>
     .replace(/(?<=[\p{L}\p{N}])-\s*(?=[\p{L}\p{N}])/gu, '')
     .replace(/\s+/g, ' ')
     .trim(); // the PDF text loses line-end hyphens
+// Only the letters and digits, to find two texts that say the same.
+const lettersOnly = s =>
+  plain(s)
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+// Is the quote on that page? "…" joins pieces of the same page, in order. Both already through plain().
+const isOn = (page, quote) => {
+  let from = 0;
+  return quote.split('…').every(piece => {
+    const i = page.indexOf(piece.trim(), from);
+    from = i + piece.trim().length;
+    return i >= 0;
+  });
+};
 
 // Numbers in a text. Digits always count; words count from two up (one, un, một are also articles).
 const WORDS = {
@@ -156,7 +172,19 @@ for (const l of LANGS) {
     for (const [n, title] of Object.entries(hb.parts || {}))
       if (!P[bank.partStarts[n]]?.includes(plain(title.replace(/^.*? – /, ''))))
         err(`${l}/handbook.json`, `the title of part ${n} is not on page ${bank.partStarts[n]}`);
-  const seen = new Map();
+  for (const [n, title] of Object.entries(hb.parts || {}))
+    if (!P[bank.partStarts[n]]?.startsWith(plain(title.split(' – ')[0]) + '.'))
+      err(`${l}/handbook.json`, `part ${n} does not start on page ${bank.partStarts[n]}`);
+  // Everything the facts name has its text: topics, sources and removed claims. Links are in handbook.json.
+  if (!/^https:\/\/./.test(hb.url || '')) err(`${l}/handbook.json`, 'the handbook has no https URL');
+  for (const topic of new Set(Q.map(q => q.topic)))
+    if (!ui.topics[topic]) err(`${l}/ui.json`, `topic "${topic}" has no name`);
+  for (const s of new Set([...Q.flatMap(q => q.sources), ...Object.keys(bank.sourceUrls)]))
+    if (!ui.sources[s]) err(`${l}/ui.json`, `source "${s}" has no name`);
+  for (const { key } of bank.removed)
+    if (!ui.removed[key]?.claim) err(`${l}/ui.json`, `removed claim ${key} has no text`);
+  const seen = new Map(),
+    seenNumber = new Map();
   for (const q of Q) {
     const t = T[q.id],
       at = `${l} #${q.no}`,
@@ -175,47 +203,53 @@ for (const l of LANGS) {
     }
     for (const [k, v] of texts(t))
       if (!v.trim() || v !== v.trim() || /  /.test(v)) err(at, `${k} is empty or has stray spaces`);
-    if (seen.has(plain(t.q)) && t.q.length) err(at, `same question text as #${seen.get(plain(t.q))}`);
-    seen.set(plain(t.q), q.no);
+    const same = seen.get(lettersOnly(t.q));
+    if (same) err(at, `same question text as #${same}`);
+    seen.set(lettersOnly(t.q), q.no);
     const C = Object.values(t.choices),
       right = t.choices[q.answer];
-    // 4. The quote is on the page; "…" joins two pieces of the same page.
-    {
-      let from = 0,
-        ok = !!P[t.ref.page] && t.ref.quote.length > 3;
-      for (const piece of ok ? plain(t.ref.quote).split('…') : []) {
-        const i = P[t.ref.page].indexOf(piece.trim(), from);
-        if (i < 0) ok = false;
-        else from = i + piece.trim().length;
+    // 4. The reference: a section, a page of the handbook, and a quote that is on that page.
+    const { page, section, quote } = t.ref;
+    if (!section) err(at, 'the reference has no section');
+    if (!P[page]) err(at, `page ${page} is not a page of the handbook`);
+    else if (typeof quote !== 'string' || quote.trim().length < (SHORT_QUOTE[l]?.includes(q.no) ? 4 : 8))
+      err(at, 'the reference needs a quote (8+ letters)');
+    else {
+      if (!isOn(P[page], plain(quote))) {
+        const there = Object.keys(P).filter(p => isOn(P[p], plain(quote)));
+        err(at, `the quote is not on page ${page} (${there.length ? `it is on page ${there}` : 'nor on any other'})`);
       }
-      if (!ok) err(at, `the quote is not on page ${t.ref.page}`);
       if (q.number && !QUOTE_WITHOUT_NUMBER[l]?.includes(q.no))
         for (const n of words(t.number.value, l))
-          if (!words(t.ref.quote, l).includes(n)) err(at, `the quote does not show ${n}`);
+          if (!words(quote, l).includes(n)) err(at, `the quote does not show ${n}`);
     }
     // 5. The same numbers in every language.
     if (l !== 'vi') {
-      const same = (k, a, b) => {
+      const sameNumbers = (k, a, b) => {
         const x = digits(a, 'vi'),
           y = digits(b, l);
         for (const n of x) if (!words(b, l).includes(n)) err(at, `${k}: ${n} is in Vietnamese only`);
         for (const n of y) if (!words(a, 'vi').includes(n)) err(at, `${k}: ${n} is not in Vietnamese`);
       };
-      same('question', vi.q, t.q);
-      for (const c of q.choices) same(`choice ${c}`, vi.choices[c], t.choices[c]);
+      sameNumbers('question', vi.q, t.q);
+      for (const c of q.choices) sameNumbers(`choice ${c}`, vi.choices[c], t.choices[c]);
       if (q.number) {
-        same('number', vi.number.value, t.number.value);
+        sameNumbers('number', vi.number.value, t.number.value);
         t.pool.forEach((v, i) => {
-          if (sorted(words(v, l)) !== sorted(words(vi.pool[i], 'vi')))
+          if (vi.pool[i] && sorted(words(v, l)) !== sorted(words(vi.pool[i], 'vi')))
             err(at, `pool ${i + 1}: "${v}" is not the number of "${vi.pool[i]}"`);
         });
       }
     }
-    // 6. Wrong values: the right answer's wording with other numbers.
+    // 6. Số cần nhớ: the row of the numbers table is the right answer of this question and of no other. Wrong values: the
+    // right answer's wording with other numbers, so only memory tells them apart.
     if (q.number) {
+      const { what, value } = t.number;
+      if (what.length < 4 || !words(value, l).length) err(at, `the number needs a name and a value, not "${value}"`);
+      if (seenNumber.has(what)) err(at, `number "${what}" is also on #${seenNumber.get(what)}`);
+      seenNumber.set(what, q.no);
       if (!plain(right).includes(plain(t.number.value)))
         err(at, `number value "${t.number.value}" is not in the right answer`);
-      if (t.pool.length < 4 || t.pool.length > 7) err(at, `pool has ${t.pool.length} values (4 to 7)`);
       if (new Set(t.pool.map(plain)).size !== t.pool.length) err(at, 'pool repeats a value');
       for (const v of t.pool) {
         if (plain(v) === plain(right)) err(at, 'pool holds the right answer');
@@ -223,7 +257,7 @@ for (const l of LANGS) {
       }
     }
     // 7. Fair choices.
-    if (new Set(C.map(plain)).size !== C.length) err(at, 'two choices are the same');
+    if (new Set(C.map(lettersOnly)).size !== C.length) err(at, 'two choices are the same');
     {
       const a = right.length,
         o = Math.max(
@@ -235,7 +269,7 @@ for (const l of LANGS) {
         err(at, `the right answer is much longer (${a} vs ${o} letters)`);
     }
     for (const m of [t.q, t.explain, ...C].join(' ').matchAll(/#(\d+)/g))
-      if (!Q.some(x => x.no === +m[1])) err(at, `points to #${m[1]}, which does not exist`);
+      if (+m[1] === q.no || !Q.some(x => x.no === +m[1])) err(at, `points to #${m[1]}, which is not another question`);
   }
   // 8. Placeholders.
   const viUi = Object.fromEntries(texts(L.vi.ui)),

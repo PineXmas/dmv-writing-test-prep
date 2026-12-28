@@ -17,7 +17,7 @@ npx playwright install chromium
 |---|---|
 | `npm run build` | writes `dist/index.html`, which opens straight from disk |
 | `npm run format` | lays out the code the standard way; run it before a commit |
-| `npm run validate` | checks the question bank, including that every quote is on the handbook page it cites |
+| `npm run validate` | checks the facts of the question bank, and the texts in every language, including that every quote is on the handbook page it cites |
 | `npm test` | takes the README pictures, then runs the browser tests on the built page, at phone and desktop size. For another language: `npm run build -- en`, then `PAGE_LANG=en npx playwright test` |
 | `npm run check` | all of the above, the code checks and the checks' own tests, same as CI |
 

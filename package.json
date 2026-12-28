@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "format": "prettier --write src/js scripts",
-    "validate": "node scripts/validate-bank.mjs",
+    "validate": "node scripts/validate-bank.mjs && node scripts/validate-text.mjs",
     "pictures": "playwright test -c review/readme.config.mjs",
     "test": "npm run pictures && playwright test",
     "compare": "node review/compare/files.mjs && playwright test -c review/compare/playwright.config.mjs",

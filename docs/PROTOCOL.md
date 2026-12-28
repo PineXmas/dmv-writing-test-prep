@@ -21,9 +21,8 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 | Check | File | What it covers |
 |---|---|---|
-| Bank check | `scripts/validate-bank.mjs` | ids and numbers, answers, refs (quote on the cited handbook page, part matches page), sources, pictures, duplicates, answer-length balance |
-| Proof of the bank check | `scripts/validate-bank.test.mjs` | feeds broken copies and expects each mistake to be caught |
-| Text check and its proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the texts in three languages: complete, quotes on the page, same numbers, placeholders, label lengths, no mixed languages. `--partial` allows questions not written yet |
+| Facts of the bank and proof | `scripts/validate-bank.mjs`, `validate-bank.test.mjs` | what holds no language: ids and numbers, right choice, topics, sources and tags, pictures, pool sizes. The proof feeds broken copies and expects each mistake to be caught |
+| Texts and proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the same rules for the text of every language: complete, quote on the cited handbook page, same numbers, wrong values and answer length, duplicates, placeholders, label lengths, no mixed languages. `--partial` allows questions not written yet |
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
 | Layout of the code | `prettier --check` (`.prettierrc.json`) | one step per line in `src/js` and `scripts`; `npm run format` fixes it. The drawings are left out |
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
