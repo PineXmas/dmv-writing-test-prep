@@ -30,7 +30,7 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 - **Dark mode** must look right everywhere; it is asphalt grey, not black.
 
 ## Style standard
-Use these; don't invent a size or colour for one screen. All live in the `<style>` of `src/index.html`.
+Use these; don't invent a size or colour for one screen. All live in `src/style.css`.
 - **Theme "Biển xa lộ"** (Pine, Dec 22), after California freeway guide signs: sign green with a white inner edge on the main button and the question; reflective yellow only as an edge or glow, never for text; asphalt with a dashed white centre line for progress bars (Tiến độ and tests over 40 questions, not the Thống kê bars). Everything else stays quiet.
 - **Colours** are variables with a light and a dark value, never fixed colours: `--bg` page, `--surface` cards, `--soft` quiet fills, `--line` borders, `--ink` text, `--mute` secondary text, `--sign` sign green (main action, question box, lit tab), `--signtx` green text, links and icons (at least 4.5:1), `--ok`/`--okbg` right, `--bad`/`--badbg` wrong, `--warn` yellow, `--road`/`--stripe` asphalt and lane line, `--focus` keyboard ring.
 - **Type:** Overpass (`--cond`) for headings, test names and big numbers; Be Vietnam Pro for the rest. Body 1rem, secondary .88rem, small notes .8rem, nothing under .74rem. Fonts are stored in `src/fonts/`; nothing loads from another site.

@@ -11,7 +11,7 @@
     "validate": "node scripts/validate-bank.mjs",
     "test": "playwright test",
     "compare": "node review/compare/files.mjs && playwright test -c review/compare/playwright.config.mjs",
-    "check": "node scripts/build.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs && node scripts/validate-text.test.mjs && playwright test"
+    "check": "node scripts/build.mjs && node scripts/build.test.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs && node scripts/validate-text.test.mjs && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0"

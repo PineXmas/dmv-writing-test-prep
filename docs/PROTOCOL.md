@@ -4,9 +4,10 @@ Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
 
 ## Make a change
 - Work on a `claude/...` branch.
-- Edit `src/index.html` (page, CSS, JS, pictures in the `ART` map) or `data/question-bank.json`.
-- Build tokens filled by `scripts/build.mjs`: `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`), `__COUNT__`,
-  and `/*FONTS*/` in `sw.js` (the font files the offline worker saves). It also writes `dist/version.json` with the page's
+- Edit `src/index.html` (page parts, JS, pictures in the `ART` map), `src/style.css`, the labels in `data/locales/` or `data/question-bank.json`.
+- `scripts/build.mjs` makes one page of it all. In `src/index.html`, `sw.js` and the manifest it fills labels, `{{home.random}}` or
+  `{{nav.version|v=1.2.3}}`, and stops when one is missing; then `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`),
+  `__COUNT__` and `/*FONTS*/` (the font files the offline worker saves). It also writes `dist/version.json` with the page's
   fingerprint, which the offline worker checks first on each open.
 - CSS: follow the [style standard](UI-UX.md#style-standard).
 - Size the task first: docs-only or tiny edits need no plan; anything that changes behaviour gets a short plan, and a
@@ -22,6 +23,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Bank check | `scripts/validate-bank.mjs` | ids and numbers, answers, refs (quote on the cited handbook page, part matches page), sources, pictures, duplicates, answer-length balance |
 | Proof of the bank check | `scripts/validate-bank.test.mjs` | feeds broken copies and expects each mistake to be caught |
 | Text check and its proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the texts in three languages: complete, quotes on the page, same numbers, placeholders, label lengths, no mixed languages. `--partial` allows questions not written yet |
+| Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
 | Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |

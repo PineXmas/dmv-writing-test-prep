@@ -59,8 +59,8 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: true })).then(m => m || fetch(r).then(res => { e.waitUntil(save(r, res)); return res; })));
 });
 const FONTCSS = /*FONTCSS*/;
-const slowScreen = () => new Response(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Luyện thi viết DMV</title><style>${FONTCSS}
+const slowScreen = () => new Response(`<!doctype html><html lang="{{lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{app.title}}</title><style>${FONTCSS}
 :root{color-scheme:light dark;--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#fff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--line:light-dark(#d5ddd8,#2c3833);--sign:light-dark(#00653a,#0f7a49)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:14px;box-sizing:border-box}
@@ -70,8 +70,8 @@ button{min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var
 button.primary{background:var(--sign);border-color:var(--sign);color:#fff}button:focus-visible{outline:3px solid light-dark(#1d5fd1,#7aa7ff);outline-offset:2px}
 @media(min-width:760px){.box{width:460px}.row{flex-direction:row}button{flex:1 1 0;white-space:nowrap}}</style>
 <script>try{var t=localStorage.getItem('vndmv.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
-<div class="box" id="sw-slow" role="alertdialog" aria-labelledby="sw-h"><h1 id="sw-h">Mạng chậm, chưa tải được bản mới nhất.</h1>
-<div class="row"><button id="sw-wait">Tiếp tục chờ</button><button class="primary" id="sw-saved">Dùng bản đã lưu (<span id="sw-n">5</span>)</button></div></div>
+<div class="box" id="sw-slow" role="alertdialog" aria-labelledby="sw-h"><h1 id="sw-h">{{offline.slow}}</h1>
+<div class="row"><button id="sw-wait">{{offline.wait}}</button><button class="primary" id="sw-saved">{{offline.useSaved|n=<span id="sw-n">5</span>}}</button></div></div>
 <script>
 var sw = navigator.serviceWorker, n = 5, done = false;
 function go(what) { if (done) return; done = true; clearInterval(tick); var ch = new MessageChannel(); ch.port1.onmessage = function () { location.reload(); }; sw.controller.postMessage(what, [ch.port2]); }

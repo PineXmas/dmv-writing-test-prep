@@ -1,0 +1,474 @@
+:root{color-scheme:light dark;--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);--mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);--sign:light-dark(#00653a,#0f7a49);--signtx:light-dark(#00653a,#3fb57a);--warn:#f6c300;--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:84px;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.005em}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+header{padding:12px 0 6px}
+h1{margin:0;font:800 1.45rem/1.05 var(--cond);letter-spacing:0}
+.edition{color:var(--mute);font-size:.8rem}
+/* bottom tab bar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{background:none;border:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.76rem;color:var(--mute);cursor:pointer;position:relative}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-current=page]{color:var(--signtx);font-weight:700}
+@media(min-width:760px){body{padding-bottom:20px}nav.tabs{position:static;background:none;border:0}nav.tabs .wrap{display:flex;gap:4px}nav.tabs button{flex-direction:row;min-height:44px;font-size:.95rem;padding:0 12px;border-radius:10px;gap:6px}nav.tabs button[aria-current=page]{background:var(--surface)}}
+main{padding-top:8px}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;text-align:left}
+.btn.primary{background:var(--sign);border-color:var(--sign);color:#fff}
+.btn.block{width:100%}
+dialog.ask{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;padding:18px;max-width:min(92vw,380px)}dialog.ask::backdrop{background:rgb(0 0 0 / .45)}dialog.ask h3{margin:0 0 6px;font-size:1.1rem}dialog.ask p{margin:0 0 16px}dialog.ask .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn.quiet{background:none;border-color:transparent;color:var(--mute);font-weight:500;min-height:44px}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--surface);border-radius:14px;padding:16px;margin:0 0 12px;border:1px solid var(--line)}
+h2{font:700 1.08rem/1.25 var(--cond);margin:0 0 4px}
+.mute{color:var(--mute);font-size:.88rem}
+.small{font-size:.85rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.split{grid-template-columns:1fr 1fr;margin-top:14px;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;gap:0}
+@media(max-width:520px){.split{grid-template-columns:1fr}}
+.choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:var(--surface);cursor:pointer;text-align:left;border:0;border-radius:0;min-height:68px;padding:14px 16px;position:relative}
+.choice b{font:700 1.05rem/1.2 var(--cond);display:flex;align-items:center;gap:10px}
+.choice span{color:var(--mute);font-size:.86rem;padding-left:30px;padding-right:24px}
+.start{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:var(--sign);color:#fff;cursor:pointer;text-align:left;border-radius:12px;padding:18px 16px 16px 18px;min-height:96px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;align-items:center}
+.start b{font:700 1.35rem/1.1 var(--cond);display:block;margin-bottom:4px}
+.chev{transition:transform .15s}
+.field{display:flex;align-items:center;gap:10px;min-height:44px}
+.field input[type=checkbox]{width:20px;height:20px;accent-color:var(--sign)}
+select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.stats3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px 18px}
+.stats3 div b{font:700 1.4rem/1 var(--cond);display:block}
+.stats3 div span{font-size:.8rem;color:var(--mute)}
+.meter{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--sign)}
+/* quiz */
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.qtop .lbl{font:700 .95rem var(--cond)}
+.dots i{border-radius:50%;background:var(--line);width:8px;height:8px}
+.dots i.cur{outline:2px solid var(--ink);outline-offset:1px}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.done{background:var(--mute)}
+.sign>div{border:2px solid rgba(255,255,255,.92);border-radius:10px;padding:14px 16px}
+.sign .qtext{font:600 1.18rem/1.38 var(--cond);margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:8px}
+.chip{font-size:.74rem;padding:2px 8px;background:rgba(255,255,255,.16);color:#fff;border-radius:4px;font-weight:600}
+.chip.hot{background:var(--warn);color:#1a1a1a}
+.chip.l{background:var(--soft);color:var(--mute)}
+.chip.l.hot{background:var(--warn);color:#1a1a1a}
+.art svg{width:100%;max-width:260px;height:auto;max-height:200px}
+.art.sm svg{max-width:120px}
+.art{display:flex;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0 0;flex-direction:column;align-items:center;gap:6px}
+.art figcaption{font-size:.75rem;color:var(--mute);display:flex;align-items:center;gap:4px}
+.art figcaption svg{width:14px;height:14px}
+.art.scene{border-style:dashed}
+.options{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;font-size:1rem;line-height:1.4;padding:13px 14px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .85rem var(--cond);color:var(--mute);font-family:var(--cond)}
+.opt .t{flex:1;padding-top:2px}
+.opt .ico{margin-top:4px}
+.opt.sel{border-color:var(--focus)}
+.opt.sel .k{background:var(--focus);border-color:var(--focus);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default;color:inherit}
+.verdict{margin:12px 0 0;padding:12px 14px;background:var(--surface);border:0;border-left:4px solid var(--line);border-radius:4px 10px 10px 4px}
+.verdict p{margin:0}
+.verdict .v{font:700 1rem var(--cond);display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.verdict .v.ok{color:var(--ok)}.verdict .v.no{color:var(--bad)}
+details.more{margin-top:8px}
+details.more summary{cursor:pointer;color:var(--signtx);font-size:.88rem;font-weight:600;min-height:36px;display:flex;align-items:center}
+details.more summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 4px 9px;transition:transform .15s}
+details.more[open] summary::after{transform:rotate(225deg);margin:4px 0 0 9px}
+#r-list .ritem>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:6px 4px 0 0;transition:transform .15s}
+#r-list .ritem[open]>summary::after{transform:rotate(225deg);margin-top:10px}
+@media(prefers-reduced-motion:reduce){details.more summary::after,#r-list .ritem>summary::after{transition:none}}
+.refbox{font-size:.88rem;border-left:3px solid var(--sign);padding:4px 0 4px 10px;margin-top:4px}
+.refbox p{margin:0 0 4px}
+a{color:var(--signtx)}
+@media(min-width:760px){.nextbar{bottom:0}}
+/* result */
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.ritem>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.ritem>summary::-webkit-details-marker{display:none}
+.ritem>summary>div{flex:1;min-width:0}
+.ritem .body{padding:0 14px 14px}
+/* an opened question reads as its own card: accent edge, tinted header that stays in view, clear gap */
+.ritem[open]{border-color:var(--sign);border-left-width:5px;box-shadow:0 2px 8px rgb(0 0 0 / .14);margin:6px 0}
+.ritem[open]>summary{background:var(--soft);border-bottom:1px solid var(--line);border-radius:11px 11px 0 0;position:sticky;top:0;z-index:2}
+.ritem[open] .body{padding-top:12px}
+.ritem .ans{font-size:.9rem;margin-top:2px}
+/* bank */
+.seg{display:inline-flex;border:1px solid var(--line);overflow:hidden;background:var(--surface);border-radius:8px}
+.seg button{border:0;background:none;min-height:44px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sign);color:#fff;font-weight:600}
+.start .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--sign);align-self:center}
+.start .go .ico{width:22px;height:22px;margin-left:3px}
+.seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
+.seg.sm .ico{width:18px;height:18px}
+.ogrp{margin:14px 0 0}
+.olab{margin:0 0 8px;font-weight:600;font-size:.92rem;font:700 .95rem var(--cond)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchips button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+.tchips button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff;font-weight:600}
+.sbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;min-height:46px}
+.sbox .ico{width:18px;height:18px;color:var(--mute);flex:none}
+.sbox input{border:0;outline:0;background:none;flex:1;min-width:0;min-height:44px;padding:0;font:inherit}
+.sbox:focus-within{border-color:var(--sign);box-shadow:0 0 0 2px color-mix(in srgb,var(--sign) 30%,transparent)}
+.btools{display:flex;gap:8px;align-items:stretch}
+.btools .sbox{flex:1;min-width:0}
+.btools #b-ftoggle{padding:0 12px}
+.seg button{white-space:nowrap}
+.seg.grow{flex:1;display:flex}.seg.grow button{flex:1}
+.tsep:first-child{margin-top:8px}
+.nrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 2px;border-top:1px solid var(--line)}
+.tsep + .nrow{border-top:0}
+.nrow .nw{flex:1 1 auto;line-height:1.35}
+.nrow .nw small{margin-left:6px}
+.nrow .nv{flex:0 1 45%;text-align:right;font-size:1.05rem}
+.tsep .mute{font-size:.82rem;font-weight:400;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.88rem}
+.fchips button[aria-pressed=true]{border-color:var(--sign);color:var(--signtx);font-weight:700}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;border:1.5px solid var(--mute)}
+.dot.g{background:var(--ok);border-color:var(--ok)}.dot.y{background:var(--warn);border-color:var(--warn)}.dot.r{background:var(--bad);border-color:var(--bad)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend .dot{margin:0}
+.dot.y{width:11px;height:10px;border:0;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.dot.r{border-radius:2px}
+.qmeta{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:.78rem;margin-left:6px;vertical-align:1px}
+.qmeta svg{width:15px;height:15px}
+.hide{display:none!important}
+.qid{flex:none;font:700 .8rem/1.6 var(--cond);color:var(--mute);min-width:2.6em;font-variant-numeric:tabular-nums}.tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;border-radius:8px;min-height:54px;padding:10px 14px}
+.tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}.tgt .tname{flex:1;font:inherit;color:inherit}
+.tgt[aria-expanded="true"] .chev{transform:rotate(90deg)}
+#b-list .ritem>summary>div{font-weight:600}
+.optcap{margin:12px 0 6px;font-size:.85rem;color:var(--mute);font-weight:600;text-transform:none}
+.srow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer;color:inherit}
+.srow .qt{flex:1;min-width:0}
+.srow .sline{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;cursor:pointer;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+.tbar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 42px;gap:8px;align-items:center;font-size:.88rem;margin:6px 0}
+.tbar .meter{margin:0}
+.tbar .meter i{background:var(--bad)}
+.srcs p{margin:0 0 8px}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}.chev{transition:none}}
+/* ---------- Look (1.9.0): freeway guide sign. Fonts are stored in the site (fonts/, SIL Open Font License) so offline use keeps them.
+   Rules below only add to or override the base rules above where order matters. ---------- */
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bevietnampro-400-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bevietnampro-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bevietnampro-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bevietnampro-600-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bevietnampro-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bevietnampro-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/overpass-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/overpass-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/overpass-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Home: one guide sign for the main action, the rest as rows in a single list. */
+#v-home > .panel:first-child{background:none;border:0;padding:0}
+.start b{font:800 1.5rem/1.1 var(--cond)}
+.start span{opacity:.92;font-size:.86rem}
+.choice + .choice{border-top:1px solid var(--line)}
+.choice::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.choice b{font:700 1.08rem/1.2 var(--cond)}
+.choice b .ico{color:var(--signtx)}
+#home-sum h2, #home-sum h3{font:700 1rem var(--cond);margin:0 0 2px}
+/* Test: the question is the sign; tags sit above it, not on it. */
+.sign > div{border:0!important}
+.qtext{font:700 1.22rem/1.38 var(--cond);letter-spacing:.005em}
+.opt{border-radius:10px;border-width:1px}
+.opt .k{border-radius:6px}
+.verdict:has(.v.ok){border-left-color:var(--ok)}
+.verdict:has(.v.no){border-left-color:var(--bad)}
+/* Câu hỏi: tools in one compact block; topics as plain list rows, not green bars. */
+#v-bank > .panel{padding:14px}
+.seg button{min-height:40px;font-size:.92rem}
+#b-count{font-size:.85rem}
+.tsep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:2px solid var(--sign);font-size:1.02rem;color:var(--signtx);font:700 1.02rem/1.3 var(--cond);margin:22px 2px 8px}
+.tgt .chev{width:18px;height:18px;flex:none;color:var(--signtx)}
+.tgt span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
+.ritem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0;margin:0 10px 8px}
+/* Bottom tabs: a green bar marks where you are. */
+nav.tabs button{font-size:.74rem}
+nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
+/* Tùy chỉnh đề groups */
+.ogrp + .ogrp{border-top:1px solid var(--line);padding-top:14px}
+.qchips .chip{font-size:.74rem}
+/* Tùy chỉnh đề header: arrow, name and "Về mặc định" on one line, what changed on the line under it */
+.oreset{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--signtx);font:600 .84rem/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.oreset .ico{width:16px;height:16px}
+.oreset:hover{background:var(--soft)}
+/* Thi thử check before starting */
+#exam-ask .seg{margin:4px 0 12px}
+#exam-ask .row{justify-content:flex-end}
+/* redesign mockup (Dec 19): grouped title, two icons top right, test page */
+header .brand{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
+header .brand .edition{font-size:.78rem;line-height:1.2}
+header .hico[aria-current=page]{color:var(--signtx)}
+.tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
+body.testing header .brand{display:none}
+body.testing .tname{display:block}
+.btn.stop{border:2px solid var(--bad);color:var(--bad);font-weight:700;min-height:44px;padding:0 14px}
+.btn.stop .ico{width:16px;height:16px}
+#v-home .start{min-height:76px;align-items:center}
+#v-home .start b{margin:0}
+dialog.ask.wide{max-width:min(94vw,440px);max-height:88vh;overflow:auto}
+dialog .dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+dialog .ogrp{margin:12px 0}
+#weak-seg{margin:4px 0 12px}
+#weak-ask .row, #busy-ask .row, #custom-ask .row:last-child{justify-content:flex-end}
+/* Test-lock note: two equal buttons; stacked full width on a phone with the main one on top, side by side on wide screens (Pine, Dec 24) */
+#lock-ask .row{flex-direction:column-reverse;flex-wrap:nowrap;gap:10px}#lock-ask .row .btn{width:100%}
+@media(min-width:760px){dialog.ask#lock-ask{width:460px;max-width:92vw}#lock-ask .row{flex-direction:row}#lock-ask .row .btn{flex:1 1 0;width:auto;white-space:nowrap}}
+#v-home .split .choice{justify-content:center;min-height:60px}
+#custom-ask .ogrp .row{justify-content:flex-start}
+/* round 2 (Dec 20) */
+header .wrap{flex-wrap:wrap;display:flex;align-items:center;padding-right:0;position:static;gap:4px}
+header .brand{flex:0 1 auto}
+header .hico{min-width:48px;min-height:48px;padding:0}
+header .hico .ico{width:26px;height:26px}
+#go-theme{margin-left:auto}
+header h1{font-size:1.5rem}
+nav.tabs .wrap{grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto}
+nav.tabs button{font-size:.8rem}
+#v-home{display:flex;flex-direction:column;min-height:calc(100dvh - 160px)}
+#v-home.hide{display:none}
+#v-home{padding-top:16px}
+.start b{font-size:1.32rem}
+.choice b{font-size:1.1rem}
+button.resume{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:2px solid var(--sign);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;padding:14px 16px 14px 18px;min-height:76px;margin-bottom:12px;font:inherit}
+button.resume .rtxt b{display:block;font:700 1.2rem/1.15 var(--cond)}
+button.resume .rtxt small{color:var(--mute);font-size:.86rem}
+button.resume .go .ico{width:22px;height:22px;margin-left:3px}
+.qtop{margin:6px 0 10px}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0 0 18px}
+.dots.bar{gap:1px;flex-wrap:nowrap;height:8px;border-radius:4px;overflow:hidden}
+.dots.bar i{flex:1;width:auto;height:100%;border-radius:0}
+.dots.bar i.cur{outline:0;background:var(--ink)}
+.sign{background:var(--sign);color:#fff;border-radius:12px;padding:16px 16px 18px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;border:0;position:relative}
+.qinfo{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgb(255 255 255 / .16);color:#fff;display:grid;place-items:center;cursor:pointer}
+.qinfo .ico{width:20px;height:20px}
+.qinfo[aria-expanded=true]{background:#fff;color:var(--sign)}
+.sign .qtext{padding-right:34px}
+.qchips{margin:-4px 2px 12px}
+#v-quiz{padding-bottom:96px}
+.nextbar{position:fixed;left:0;right:0;bottom:62px;padding:12px 16px;background:linear-gradient(transparent,var(--bg) 35%);z-index:4}
+.nextbar .btn{max-width:640px;margin:0 auto;display:flex;justify-content:center;width:100%}
+@media(min-width:760px){.nextbar{position:sticky;bottom:0;padding:12px 0}}
+.rtop + p{margin:6px 0 0}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rbtns .btn{width:100%;justify-content:center}
+.ritem .qid{color:var(--mute);font-weight:700;font-size:.85rem}
+#weak-seg button{flex:1 1 auto;padding:0 8px}
+#weak-seg button:disabled{opacity:.35;cursor:not-allowed}
+#weak-own{margin:-4px 0 12px}
+#weak-own input{width:90px}
+#o-topics{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px}
+#o-topics button{width:100%;text-align:left;border-radius:10px;min-height:48px;padding:6px 8px;line-height:1.2;font-size:.88rem}
+/* round 3 (Dec 20) */
+.tname{font:800 1.45rem/1.15 var(--cond)}
+#v-quiz .qtop{margin:0 0 10px}
+#v-quiz .sign{margin-bottom:8px}
+#v-quiz .options{margin-top:28px}
+.qinfo{top:auto;bottom:10px;right:10px;width:36px;height:36px}
+.sign .qtext{padding-right:0;padding-bottom:22px}
+.sumhead{display:flex;align-items:center;justify-content:space-between}
+#home-sum h2{margin-bottom:12px;margin:0;font-size:.95rem}
+#home-sum #go-stats{margin-top:8px;padding-left:0;margin:0;padding:0 4px;min-height:36px;font-size:.88rem;color:var(--signtx)}
+#home-sum p{margin:4px 0 0}
+#home-sum .stats3{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+#s-sum .stats3{grid-template-columns:repeat(2,1fr)}@media(min-width:760px){#s-sum .stats3{grid-template-columns:repeat(4,1fr)}}
+#home-sum .stats3 div b{font-size:1.1rem}
+#home-sum .stats3 div span{font-size:.74rem}
+#home-sum .meter{height:4px;margin-top:8px}
+button.resume{background:var(--soft)}
+button.resume .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--signtx);background:var(--surface)}
+@keyframes nudge{0%{box-shadow:0 0 0 0 rgb(0 105 62 / .35)}100%{box-shadow:0 0 0 12px rgb(0 105 62 / 0)}}
+button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgb(0 105 62 / .10)}50%{box-shadow:0 0 0 8px rgb(0 105 62 / .22)}}
+@media(prefers-reduced-motion:reduce){button.resume{animation:none!important}}
+.ring circle{fill:none;stroke-width:9}
+.ring .trk{stroke:var(--line)}
+.ring.pass .val{stroke:var(--ok)}.ring.fail .val{stroke:var(--bad)}
+.ring .val{stroke-linecap:round}
+.ring .big{font:800 30px var(--cond);fill:var(--ink)}
+.ring .sm{font:600 13px var(--cond);fill:var(--mute)}
+.rside .rname{margin:0}
+.rside p{margin:0}
+.rgrp{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.rgrp > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 14px;min-height:52px;font:700 1.05rem var(--cond)}
+.rgrp > summary::-webkit-details-marker{display:none}
+.rgrp > summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(135deg);transition:transform .2s}
+.rgrp[open] > summary::after{transform:rotate(-45deg)}
+.rgrp > summary b{font-size:.85rem;min-width:28px;height:24px;border-radius:12px;display:grid;place-items:center;padding:0 8px}
+.rgrp.bad > summary b{background:#fde8e8;color:var(--bad)}.rgrp.good > summary b{background:var(--soft);color:var(--ok)}
+[data-theme=dark] .rgrp.bad > summary b{background:#3a1d1d}
+.rgrp[open] > summary{border-bottom:1px solid var(--line)}
+.rgbody{display:flex;flex-direction:column;gap:8px;padding:10px 0}
+.rgbody .ritem{margin:0 10px}
+/* round 4 (Dec 20) */
+#v-home .split{margin-bottom:16px}
+#home-sum{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:0;padding:10px 14px 12px;margin-top:auto}
+.qchips .chip, .qchips .chip.l{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:.8rem;padding:3px 10px;border-radius:12px;font-weight:600}
+.qchips .chip.hot{background:var(--warn);color:#1a1a1a;border-color:var(--warn)}
+.rtop{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:12px}
+.rside{align-items:flex-start;min-width:0;display:flex;flex-direction:column;gap:2px;justify-content:flex-start}
+.rname{margin-bottom:6px;font:800 1.2rem/1.2 var(--cond)}
+.rneed{color:var(--mute);font-size:.92rem}
+.rres{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font:800 1.6rem/1 var(--cond)}
+.rres .ico{width:28px;height:28px;stroke-width:3}
+.rres.pass{color:var(--ok)}.rres.fail{color:var(--bad)}
+.ring{flex:none;width:112px;height:112px;align-self:center}
+.hblink{justify-content:center;text-decoration:none}
+/* settings = footer line (Pine, P2) */
+.linkbtn{background:none;border:0;padding:0;min-height:40px;display:inline-flex;align-items:center;gap:6px;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer}
+.linkbtn .ico{width:15px;height:15px}
+/* test page top stays put (Pine, Dec 20) */
+body.testing header{padding:16px 0 4px;position:sticky;top:0;z-index:6;background:var(--bg)}
+.qhead{position:sticky;top:var(--hh,64px);z-index:5;background:var(--bg);margin:8px -14px 0;padding:6px 14px 2px;transition:box-shadow .2s} /* 6px of room above the test name inside the sticky box (8px more outside it, same 14px as before at rest), so the header never covers stacked accents like ẫ (review item 2) */
+body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-bottom:1px solid var(--line)}
+[data-theme=dark] body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .6)}
+@media(prefers-reduced-motion:reduce){.qhead{transition:none}}
+#v-quiz .dots{margin-bottom:14px}
+#v-quiz .qhead + .sign{margin-top:14px}
+/* less space under the footer line */
+#v-home{min-height:calc(100dvh - 128px)}
+.footset{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.8rem;color:var(--mute);margin:8px 0 0}
+/* Tự tạo đề (Pine, Dec 20) */
+.ocount, .ocount.small{color:var(--ink);font-weight:500}
+/* result lines: green with an arrow (Pine picked style A) */
+.ocount:empty{display:none}
+#custom-ask .ocount{position:relative;padding-left:20px;color:var(--signtx)}
+#custom-ask .ocount::before{content:"→";position:absolute;left:0;top:0;font-weight:700}
+#o-topics button:first-child{grid-column:auto;font-weight:700}
+#o-nseg button:disabled{opacity:.35;cursor:not-allowed}
+.ocount{margin:8px 0 0;color:var(--mute)}
+/* Cài đặt & Thông tin is a page of its own, so it carries its own title. */
+.ptitle{font:800 1.3rem/1.2 var(--cond);margin:4px 2px 12px}
+/* Desktop: tabs as one underlined row lined up with the page (Pine picked option A, Dec 21). Phone keeps the bottom bar. */
+@media(min-width:760px){nav.tabs .wrap{display:flex;max-width:692px;padding:0;margin:2px auto 16px;gap:4px;border-bottom:1px solid var(--line)}
+nav.tabs button{font-size:1rem;min-height:48px;padding:0 16px;border-radius:0;background:none}
+nav.tabs button[aria-current=page]{background:none}
+nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:10px;height:3px;border-radius:3px 3px 0 0}}
+/* Câu hỏi (Dec 21 redesign): titled filter groups, one list grouped by topic, a clear "filtered" bar. */
+.gnote{display:grid;gap:6px;margin-top:12px;font-size:.8rem}.gnote .grow1{display:flex;gap:12px;flex-wrap:wrap}.gnote svg{width:15px;height:15px;flex:none}
+#b-filters{margin-top:12px;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:12px}#b-filters.hide{display:none}
+.fgrp .olab{margin:0 0 6px}
+#b-tdet summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}#b-tdet summary::-webkit-details-marker{display:none}
+#b-tdet summary .olab{margin:0}
+#b-topics button{width:100%;text-align:left;border-radius:10px;min-height:48px;padding:6px 8px;line-height:1.2;font-size:.88rem}#b-topics button:first-child{font-weight:700}.fchips button:disabled{opacity:.45;cursor:not-allowed}
+.bfold{display:flex;gap:14px}.bfold.hide{display:none}
+.tblk{display:flex;flex-direction:column;gap:inherit}.tblk.shut > details.ritem{display:none}
+.tsep .tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;min-height:44px}.tsep .tgt .ttl{flex:1}.tsep .tgt > span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
+.tsep .tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}
+.tsep:has(.tgt){padding-bottom:0;margin-bottom:6px}
+/* Test and result pages: a small "‹ Luyện thi" on its own line above the title. */
+.hback{display:none;flex-basis:100%;min-height:36px;font-size:.92rem;color:var(--signtx);text-decoration:none;font-weight:600}
+body.testing .hback,body.onresult .hback{display:inline-flex}body.onresult header .brand{display:none}body.onresult .hback{flex-basis:auto}
+/* Toast: noticeable, closes itself after 5 seconds, never blocks the page. */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:min(92vw,480px);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f2321;color:#fff;font-size:.92rem;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}.toast[hidden]{display:none}.toast button{pointer-events:auto;background:none;border:0;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.toast button .ico{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.toast:not([hidden]){animation:toastin .2s ease-out}}@keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}}
+@media(min-width:760px){.toast{bottom:24px}}
+/* Test page top (Pine, Dec 21): "‹ Luyện thi" and sun/moon; then the test name and Câu x/y, with Dừng beside both rows. */
+body.testing .hback{flex-basis:auto;flex:1 1 auto}
+.qtop{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name stop" "pos stop";column-gap:12px;row-gap:4px;align-items:center}
+.qtl .tname{display:block;font:800 1.45rem/1.15 var(--cond);flex:0 1 auto}
+#qpos{font:700 1.05rem var(--cond);grid-area:pos}#q-quit{grid-area:stop;align-self:center}
+.qset{background:none;border:0;color:var(--mute);min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px;padding:0}.qset .ico{width:20px;height:20px}.qset[aria-expanded=true]{color:var(--signtx)}.qset.hide{display:none}
+/* Câu hỏi filters (Pine, Dec 21): each group is a title over its control; topics show what is chosen and open to at most 3 rows that scroll. */
+#b-filters .fgrp{display:grid;gap:6px}#b-filters .olab{margin:0;font-weight:700;font-size:.92rem;color:var(--ink)}
+.fsel{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;padding:0 12px}
+#b-tdet summary.fsel{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}#b-tdet summary.fsel::-webkit-details-marker{display:none}
+#b-tsum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#b-tdet summary .chev{width:16px;height:16px;margin-left:0;color:var(--mute)}#b-tdet[open] summary .chev{transform:rotate(90deg)}
+#b-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;grid-auto-rows:64px;max-height:calc(3 * 64px + 2 * 6px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}#b-topics button{min-height:0;height:64px}
+.bfold{gap:6px}.fbtn{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer}.fbtn .ico{width:20px;height:20px}
+/* Đề tự chọn (i): a small popup under the name. */
+.qtl{grid-area:name;display:flex;align-items:center;gap:4px;min-width:0;position:relative}.qpop{position:absolute;top:calc(100% + 6px);left:0;z-index:12;min-width:220px;max-width:min(320px,84vw);display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgb(0 0 0 / .18);font-size:.9rem;color:var(--ink);line-height:1.35}
+.qpop::before{content:"";position:absolute;top:-7px;left:calc(var(--pl,0px) + 12px);width:12px;height:12px;background:var(--surface);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.qpop div + div{border-top:1px solid var(--line);padding-top:4px}.qpop.hide{display:none}
+/* Chủ đề: the chosen topics as chips, at most 3 rows then scroll; "Chọn" opens the full list. */
+#b-tdet summary.tpick{display:flex;align-items:flex-start;gap:8px;list-style:none;cursor:pointer;padding:8px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}#b-tdet summary.tpick::-webkit-details-marker{display:none}
+.tsel{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;max-height:calc(3 * 34px + 2 * 6px);overflow-y:auto;scrollbar-width:thin}#b-tn{font-weight:400;margin-left:4px}
+.tch{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--sign) 12%,var(--surface));color:var(--signtx);font-size:.88rem;font-weight:600}
+.tedit{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;color:var(--signtx);font-size:.88rem;font-weight:700}.tedit .ico{width:15px;height:15px}
+#b-tdet[open] summary.tpick{border-style:solid;border-color:var(--sign)}
+#b-count.hide{display:none}
+/* The count bar: one row with the count and the fold icons; while filtering it turns green and the reset button sits on its own line inside it. */
+.cbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:12px 0 10px;padding:6px 6px 6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);min-height:58px}
+.cbar #b-count{flex:1;min-width:0;font-size:.92rem;color:var(--mute)}
+.cbar.on{background:color-mix(in srgb,var(--sign) 10%,var(--surface));border-color:color-mix(in srgb,var(--sign) 35%,transparent)}
+.cbar.on #b-count{color:var(--ok);font-weight:700}
+.cbar .fbtn{border-color:transparent;background:transparent}.cbar .fbtn:hover{border-color:var(--line)}
+.cbar #b-reset{flex-basis:100%;margin:0 8px 2px 0;min-height:44px;background:var(--surface);border-color:var(--ok);color:var(--ok);font-size:.92rem}.cbar #b-reset[hidden]{display:none}
+.cbar:not(:has(.bfold:not(.hide))){padding-right:14px}
+
+/* ---------- UX review items, Dec 22 (Pine: build all 10) ---------- */
+/* 1 Luyện thi: the 4 test types as a 2x2 grid of tiles; Tiến độ folds to one line on phones */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;border:0;border-radius:0;overflow:visible;margin-top:12px}
+.split .choice{border:1px solid var(--line);border-radius:12px;min-height:96px;padding:14px;justify-content:space-between;align-items:flex-start}
+.split .choice::after{display:none}
+.split .choice b{flex-direction:column;align-items:flex-start;gap:10px;font-size:1.02rem}
+.split .choice b .ico{width:26px;height:26px;padding:6px;border-radius:10px;background:var(--okbg);box-sizing:content-box}
+#home-sum details>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font:700 1rem var(--cond)}
+#home-sum details>summary::-webkit-details-marker{display:none}
+#home-sum details>summary .chev{transition:transform .2s;transform:rotate(90deg);flex:none}
+#home-sum details[open]>summary .chev{transform:rotate(-90deg)}
+#home-sum .sumfoot{display:flex;justify-content:flex-end;margin-top:6px}
+@media(prefers-reduced-motion:reduce){#home-sum details>summary .chev{transition:none}}
+@media(min-width:760px){#v-home:not(.hide){display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto auto auto 1fr;column-gap:16px;align-items:start}
+#v-home>*{grid-column:1}#v-home>#home-sum{grid-column:2;grid-row:1 / span 4;margin-top:0}#v-home>.footset{grid-column:1 / -1}}
+/* 2 Câu hỏi count bar: "Hiện toàn bộ câu hỏi" on its own top row while filtering; count + fold icons below */
+.cbar{flex-wrap:wrap}.cbar #b-reset{order:-1;width:100%;margin:0 0 8px;font-weight:700;border-color:var(--sign);color:var(--signtx)}
+.cbar .fmark{display:inline-flex;align-items:center;gap:6px}.cbar .fmark .ico{width:18px;height:18px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 3 Đề tự chọn (i): topics as pills */
+.qpop .pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.qpop .pills span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;background:var(--soft)}
+/* 4 Chủ đề picker: the chips use the width, "Chọn" set apart */
+.tpick{gap:12px;padding:10px 12px}.tpick .tedit{border-left:1px solid var(--line);padding-left:12px;margin-left:auto}
+/* 5 reference: the quote from the handbook */
+.refbox .quote{margin:6px 0 0}.refbox .quote span{font-style:italic}.refbox .quote b{font-weight:700}
+/* 7 Ghi chú legend in fewer lines: the label sits on the dots' line */
+.gnote{grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:baseline}.gnote>span{grid-column:1 / -1}
+/* 9 desktop: on the test and result pages "‹ Luyện thi" sits under the tab row, above the page */
+.pback{margin:4px 0 6px}
+.sring{width:30px;height:30px;flex:none;transform:rotate(-90deg)}.sring circle{fill:none;stroke:var(--line);stroke-width:5}.sring .f{stroke:var(--ok);stroke-linecap:round}
+#home-sum .snum{margin-left:auto;font-variant-numeric:tabular-nums}
+.gfold{margin-top:12px}.gfold>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;cursor:pointer;font-size:.82rem}.gfold>summary::-webkit-details-marker{display:none}
+.gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold .chev{width:16px;height:16px;margin-left:8px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.gfold[open] .chev{transform:rotate(-90deg)}.gfold[open] .gprev{visibility:hidden}
+.gfold .gnote{margin-top:2px;grid-template-columns:1fr}
+/* Count bar while filtering: one white box; a full-width pale green button with a thick green border, then the count (Pine picked M2d3, Dec 22) */
+#b-cbar.on{background:var(--surface);border-color:var(--line);padding:8px 8px 6px}#b-cbar.on #b-reset{width:100%;margin:0 0 6px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--okbg);border:2px solid var(--ok);color:var(--ok)}#b-cbar #b-reset .ico{width:18px;height:18px}#b-cbar.on #b-count{color:var(--ok);font-weight:800;padding-left:6px}
+/* "Chọn" sits flat on the Chủ đề title line (Pine picked M4b, Dec 22); the whole topic box still opens the list */
+.fgrp:has(#b-tdet){position:relative}#b-tdet summary.tpick .tedit{position:absolute;top:-12px;right:-6px;border:0;background:none;padding:0 6px;min-height:44px;margin:0;font-size:.92rem}#b-tdet summary.tpick{padding:10px 12px}
+@media(prefers-reduced-motion:reduce){.gfold .chev{transition:none}}
+
+/* ===== Theme A "Biển xa lộ" (Pine's pick, Dec 22): freeway guide-sign green, reflective yellow, asphalt ===== */
+:root{--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#ffffff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--mute:light-dark(#5b6a63,#9aaba3);--line:light-dark(#d5ddd8,#2c3833);--soft:light-dark(#f3f6f4,#212b27);--road:light-dark(#2e3532,#0b0e0d);--stripe:light-dark(#ffffff,#e8e8e8)}
+/* progress bars are a lane: asphalt with a dashed white centre line, filled green as you go */
+#home-sum .meter,.dots.bar{position:relative;height:10px;border-radius:5px;background:var(--road);overflow:hidden}
+#home-sum .meter::after,.dots.bar::after{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:repeating-linear-gradient(90deg,var(--stripe) 0 14px,transparent 14px 26px);pointer-events:none;opacity:.9}
+#home-sum .meter i{background:var(--ok);border-radius:5px 0 0 5px}
+.dots.bar i{background:transparent}.dots.bar i.ok{background:var(--ok)}.dots.bar i.no{background:var(--bad)}.dots.bar i.done{background:var(--mute)}.dots.bar i.cur{background:var(--stripe)}
+/* "Làm tiếp bài dang dở": reflective yellow edge, the slow breathing glow in yellow */
+button.resume{border-color:var(--warn)}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgb(246 195 0 / .14)}50%{box-shadow:0 0 0 8px rgb(246 195 0 / .32)}}
+/* Tests of 40 or fewer: a signal strip, one lamp per question (Pine picked D, Dec 22): green = right, red = wrong,
+   warm white = answered with answers hidden, bigger yellow = the question on screen, dark = not yet */
+#qdots:not(.bar){display:flex;width:max-content;max-width:100%;margin:0 auto 14px;gap:4px;padding:5px 9px;border-radius:14px;background:var(--road);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .06)}
+#qdots:not(.bar) i{width:12px;height:12px;border-radius:50%;background:#3a423e;box-shadow:inset 0 1px 2px rgb(0 0 0 / .6);outline:0}
+#qdots:not(.bar) i.ok{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.2 8.4 6.9 11 11.8 5.2' stroke='black' stroke-opacity='.45' stroke-width='2.6' transform='translate(0 .8)'/%3E%3Cpath d='M4.2 8.4 6.9 11 11.8 5.2' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/100% no-repeat,radial-gradient(circle at 40% 35%,#b8ffd2,#2fd36d 60%);box-shadow:0 0 6px #2fd36d}
+#qdots:not(.bar) i.no{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.2 5.2 10.8 10.8M10.8 5.2 5.2 10.8' stroke='black' stroke-opacity='.45' stroke-width='2.6' transform='translate(0 .8)'/%3E%3Cpath d='M5.2 5.2 10.8 10.8M10.8 5.2 5.2 10.8' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/100% no-repeat,radial-gradient(circle at 40% 35%,#ffc4c4,#ff3b3b 60%);box-shadow:0 0 6px #ff3b3b}
+#qdots:not(.bar) i.done{background:radial-gradient(circle at 40% 35%,#fff,#d7dcd9 65%);box-shadow:0 0 4px rgb(255 255 255 / .5)}
+#qdots:not(.bar) i.cur{background:radial-gradient(circle at 40% 35%,#fff3b0,#f6c300 60%);box-shadow:0 0 7px #f6c300;transform:scale(1.25)}

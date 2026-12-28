@@ -1,7 +1,7 @@
 {
-  "name": "Luyện thi viết DMV California (tiếng Việt)",
-  "short_name": "Thi DMV",
-  "lang": "vi",
+  "name": {{json:app.name}},
+  "short_name": {{json:app.short}},
+  "lang": "{{lang}}",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

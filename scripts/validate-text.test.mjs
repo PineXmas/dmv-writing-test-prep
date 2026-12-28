@@ -19,7 +19,7 @@ const cases = [
   ['a label only English has', UI('en'), t => { t.test.extra = 'Extra'; }, 'is not in the Vietnamese file'],
   ['a count without its singular', UI('en'), t => { delete t.common.questions.one; }, 'has no "one" form'],
   ['a hand edit of the split bank', 'bank.json', b => { b.questions[0].answer = 'b'; }, 'run node scripts/split-bank.mjs'],
-  ['a Vietnamese text of the page that is not in ui.json', UI('vi'), t => { t.busy.back = 'Khác'; }, '"quay lại" is not in vi/ui.json'],
+  ['a Vietnamese text of the page that is not in ui.json', UI('vi'), t => { t.common.wrong = 'Khác'; }, '"chưa đúng" is not in vi/ui.json'],
   ['a quote on another page', Q('en'), t => { t[ID.q73].ref.page = 41; }, 'the quote is not on page 41'],
   ['a quote without the number', Q('en'), t => { t[ID.q73].ref.quote = 'Reduce your speed'; }, 'does not show 5'],
   ['another number in a choice', Q('es'), t => { t[ID.q73].choices.b = '20 mph'; }, 'choice b: 20 is not in Vietnamese'],
