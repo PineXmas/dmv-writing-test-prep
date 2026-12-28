@@ -5,7 +5,7 @@ What is open and what waits on Pine. The live version is the one in `package.jso
 ## Open tasks
 None. New work only on Pine's word.
 
-**Planned (Pine, Dec 25):** English and Spanish in the next version. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Not started.
+**Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Nothing is built yet; the spec of milestone 1 waits for Pine's OK: [specs/m1-text.md](specs/m1-text.md).
 
 ## Waiting on Pine
 Small choices made without Pine's clear OK, one line each with why. Once settled they move to [archive/decisions-2026-12.md](archive/decisions-2026-12.md) (everything up to 1.27.1 is settled).
