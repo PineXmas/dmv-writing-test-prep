@@ -1,0 +1,410 @@
+{
+ "app": {
+  "title": "Práctica del examen teórico del DMV",
+  "name": "Práctica del examen teórico del DMV de California",
+  "short": "Examen DMV"
+ },
+ "head": {
+  "title": "Práctica del examen teórico del DMV de California en español, exámenes gratis",
+  "description": "Práctica gratis en español para el examen teórico de la licencia de manejar Clase C de California: examen de prueba de 36 preguntas como el real y {n} preguntas verificadas con el Manual del automovilista, con explicaciones y estadísticas de lo que más falla. Sin registro.",
+  "shareTitle": "Práctica del examen teórico del DMV de California en español",
+  "shareImage": "Página principal del sitio de práctica del examen teórico del DMV en español",
+  "appDescription": "Exámenes de prueba y preguntas en español para el examen teórico Clase C de California, verificados con el Manual del automovilista de California."
+ },
+ "nav": {
+  "label": "Menú principal",
+  "home": "Practicar",
+  "bank": "Preguntas",
+  "numbers": "Números clave",
+  "back": "‹ Practicar",
+  "themeLabel": "Cambiar entre claro y oscuro",
+  "themeTip": "Claro / oscuro",
+  "edition": "Clase C, español. Manual del automovilista {year}",
+  "version": "Versión {v}"
+ },
+ "common": {
+  "cancel": "Cancelar",
+  "close": "Cerrar",
+  "start": "Empezar",
+  "right": "Correcto",
+  "wrong": "Incorrecto",
+  "closeToast": "Cerrar el aviso",
+  "questions": {
+   "one": "{n} pregunta",
+   "other": "{n} preguntas"
+  },
+  "ofQuestions": "{i}/{n} preguntas"
+ },
+ "home": {
+  "resume": "Continuar el examen pendiente",
+  "random": "Hacer 20 preguntas al azar",
+  "numbers": "Hacer 20 preguntas de números clave",
+  "exam": "Examen de prueba",
+  "weak": "Preguntas para repasar",
+  "custom": "Crear examen",
+  "settings": "Ajustes e información",
+  "progress": "Progreso",
+  "noHistory": "Todavía no hay historial. Haga un examen para empezar.",
+  "stats": "Estadísticas ›",
+  "answered": "contestadas",
+  "correct": "correctas",
+  "weakCount": "para repasar"
+ },
+ "test": {
+  "saved": "Su examen está guardado. Vaya a Practicar para continuar.",
+  "seeSettings": "Ver los ajustes de este examen",
+  "settings": "Ajustes del examen",
+  "seeTopic": "Ver el tema y la fuente de esta pregunta",
+  "position": "Pregunta {i}/{n}",
+  "next": "Siguiente pregunta",
+  "submit": "Entregar",
+  "stop": "Parar",
+  "stopAsk": "¿Parar el examen?",
+  "stopSome": "Ha contestado {i} de {n} preguntas. Solo se calificarán esas.",
+  "stopNone": "Todavía no ha contestado ninguna pregunta, así que este examen se descartará.",
+  "stopScore": "Parar y calificar",
+  "keepGoing": "Continuar",
+  "current": "Examen en curso"
+ },
+ "names": {
+  "random": "20 preguntas al azar",
+  "numbers": "20 preguntas de números clave",
+  "custom": "Examen personalizado",
+  "exam": "Examen de prueba",
+  "wrong": "Preguntas falladas",
+  "weak": {
+   "one": "Repaso de {n} pregunta",
+   "other": "Repaso de {n} preguntas"
+  }
+ },
+ "result": {
+  "pass": "Aprobado",
+  "fail": "No aprobado",
+  "need": "Necesita {i} de {n} correctas",
+  "stoppedAfter": "Paró después de {i} de {n} preguntas.",
+  "another": "Hacer otro examen",
+  "redoWrong": "Repetir las falladas",
+  "yourAnswer": "Usted eligió: {text}",
+  "rightAnswer": "Respuesta: {text}",
+  "wrongGroup": "Falladas",
+  "rightGroup": "Correctas"
+ },
+ "reference": {
+  "title": "Referencia",
+  "open": "Abrir",
+  "handbook": "Manual del automovilista del DMV {year}",
+  "page": "página {n}",
+  "quote": "Cita:"
+ },
+ "bank": {
+  "search": "Buscar texto o número",
+  "searchLabel": "Buscar preguntas",
+  "filter": "Filtrar",
+  "mode": "Modo",
+  "quizMe": "Ponerme a prueba",
+  "showAnswers": "Ver respuestas",
+  "legend": "Leyenda",
+  "legendSign": "Señal o demarcación dibujada según el modelo oficial",
+  "legendScene": "Situación dibujada por nosotros; compárela con el manual del automovilista.",
+  "topic": "Tema",
+  "pickTopic": "Elegir temas",
+  "allTopics": "Todos",
+  "pick": "Elegir",
+  "done": "Listo",
+  "picked": "· {n} elegidos",
+  "sort": "Ordenar por",
+  "sortNumber": "Número de pregunta",
+  "sortWrong": "Más falladas",
+  "sortNew": "Sin contestar primero",
+  "sortCommon": "Frecuentes primero",
+  "kind": "Tipo de pregunta",
+  "withPicture": "Con imagen",
+  "common": "Frecuentes",
+  "dmvSample": "Muestra del DMV",
+  "scene": "Situación dibujada",
+  "signPicture": "Señal dibujada según el modelo oficial",
+  "needBoth": "\"Más falladas\" y \"Falla seguido\" funcionan después de contestar preguntas.",
+  "needWrong": "No ha fallado ninguna pregunta, así que \"Más falladas\" y \"Falla seguido\" todavía no se pueden usar.",
+  "reset": "Ver todas las preguntas",
+  "openAllLabel": "Abrir todos los temas",
+  "openAll": "Abrir todos",
+  "closeAllLabel": "Cerrar todos los temas",
+  "closeAll": "Cerrar todos",
+  "filtering": "Filtrado:",
+  "noWeak": "No hay preguntas que falle seguido. ¡Muy bien!",
+  "noMatch": "Ninguna pregunta coincide. Quite un filtro para ver más.",
+  "choices": "Opciones",
+  "chooseOne": "Elija una respuesta",
+  "history": "Veces contestada: {n}. Veces fallada: {i}."
+ },
+ "level": {
+  "new": "Sin contestar",
+  "good": "Falla poco",
+  "mixed": "Falla a veces",
+  "weak": "Falla seguido"
+ },
+ "stats": {
+  "each": "Ver cada pregunta",
+  "filter": "Filtrar",
+  "seen": "Contestadas",
+  "missed": "Falladas alguna vez",
+  "all": "Todas",
+  "sort": "Ordenar",
+  "sortWrong": "Más falladas",
+  "sortNumber": "Por número de pregunta",
+  "sortSeen": "Más contestadas",
+  "sortStreak": "Racha correcta más corta",
+  "note": "Toque una pregunta para verla completa. Las estadísticas se guardan solo en este navegador.",
+  "clear": "Borrar estadísticas",
+  "clearYes": "Borrar todo",
+  "clearNo": "Dejar así",
+  "overview": "Resumen",
+  "empty": "Todavía no hay datos en este dispositivo.",
+  "boxSeen": "preguntas vistas",
+  "boxAnswers": "respuestas dadas",
+  "boxCorrect": "correctas",
+  "boxWeak": "por repasar",
+  "weakTopics": "Temas que falla seguido",
+  "later": "Aparecerá después de hacer un examen.",
+  "none": "Todavía no hay preguntas.",
+  "lineRight": "Contestada {n} · Fallada {i} ({p}%) · Última vez correcta",
+  "lineWrong": "Contestada {n} · Fallada {i} ({p}%) · Última vez fallada",
+  "streak": "· {n} correctas seguidas"
+ },
+ "numbers": {
+  "intro": "{n} números del manual del automovilista. Cada uno tiene una pregunta para practicar."
+ },
+ "settings": {
+  "look": "Apariencia",
+  "auto": "Como el dispositivo",
+  "light": "Claro",
+  "dark": "Oscuro",
+  "localOnly": "Los ajustes y las estadísticas se guardan solo en este navegador."
+ },
+ "info": {
+  "handbook": "El Manual del automovilista que usamos",
+  "edition": "Edición en español {edition}, el PDF más reciente del DMV. Los números de página son los impresos en el manual del automovilista.",
+  "openHandbook": "Abrir el manual del automovilista en español (PDF)",
+  "realTest": "El examen real",
+  "format": "El DMV pide 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
+  "sources": "De dónde vienen las preguntas",
+  "counts": "{a} preguntas en {b} temas. {c} son frecuentes (están en una muestra del DMV o en 2 o más series compartidas por quienes tomaron el examen), {d} están en una muestra del DMV y {e} tienen imagen.",
+  "noLink": "(sin enlace permanente)",
+  "removed": "Datos viejos o incorrectos que dejamos fuera",
+  "items": {
+   "one": "{n} dato",
+   "other": "{n} datos"
+  },
+  "outdated": "Desactualizado",
+  "conflict": "Contradice el manual del automovilista",
+  "notInHandbook": "No está en el manual del automovilista",
+  "how": "Cómo hicimos las preguntas",
+  "method": "Las preguntas vienen de muestras del DMV y de series de la comunidad. Solo dejamos las que el manual del automovilista confirma, y volvimos a redactar las de la comunidad con nuestras propias palabras.",
+  "pictures": "Dibujamos las señales, luces, demarcaciones y situaciones según los modelos reales; ninguna es copia del manual del automovilista.",
+  "unofficial": "Este es un sitio de práctica no oficial y no pertenece al DMV de California. Si hay alguna diferencia, valen el manual del automovilista y el DMV."
+ },
+ "lock": {
+  "title": "Este examen está abierto en varias pestañas",
+  "text": "Hágalo en una sola pestaña a la vez.",
+  "home": "Ir a Practicar",
+  "here": "Continuar en esta pestaña"
+ },
+ "busy": {
+  "title": "Tiene un examen sin terminar",
+  "text": "¿Descartarlo y empezar uno nuevo?",
+  "named": "\"{name}\", {i} de {n} contestadas. ¿Descartarlo y empezar uno nuevo?",
+  "back": "Volver",
+  "start": "Empezar uno nuevo"
+ },
+ "weak": {
+  "title": "Preguntas para repasar",
+  "have": {
+   "one": "Tiene {n} pregunta para repasar. ¿Cuántas quiere hacer?",
+   "other": "Tiene {n} preguntas para repasar. ¿Cuántas quiere hacer?"
+  },
+  "none": "Todavía no hay preguntas para repasar. Haga algunos exámenes primero y marcaremos las que falle seguido.",
+  "countLabel": "Cantidad de preguntas",
+  "countField": "Preguntas:",
+  "all": "Todas ({n})",
+  "own": "Otra cantidad"
+ },
+ "custom": {
+  "title": "Crear examen",
+  "reset": "Restablecer",
+  "topics": "Elija los temas",
+  "allTopics": "Todos",
+  "commonOnly": "Solo preguntas frecuentes",
+  "numbersOnly": "Solo preguntas de números clave",
+  "count": "Elija cuántas preguntas",
+  "allQuestions": "Todas",
+  "or": "o",
+  "ownCount": "Otra cantidad de preguntas",
+  "answers": "Elija cuándo ver las respuestas",
+  "afterEach": "Después de cada una",
+  "atEnd": "Al terminar",
+  "startCount": {
+   "one": "Empezar ({n} pregunta)",
+   "other": "Empezar ({n} preguntas)"
+  },
+  "match": {
+   "one": "{n} pregunta coincide.",
+   "other": "{n} preguntas coinciden."
+  },
+  "noMatch": "Ninguna pregunta coincide. Agregue un tema o desmarque una casilla.",
+  "willHave": {
+   "one": "El examen tendrá {n} pregunta.",
+   "other": "El examen tendrá {n} preguntas."
+  },
+  "tooFew": {
+   "one": "No hay tantas, así que el examen tendrá solo {n} pregunta.",
+   "other": "No hay tantas, así que el examen tendrá solo {n} preguntas."
+  },
+  "random": "{i} elegidas al azar de {n}.",
+  "infoTopics": "Temas: {list}",
+  "infoAfterEach": "Respuestas después de cada pregunta",
+  "infoAtEnd": "Respuestas al entregar"
+ },
+ "exam": {
+  "title": "Examen de prueba",
+  "text": "El examen depende de su edad.",
+  "age": "Edad",
+  "adult": "18 años o más",
+  "minor": "Menor de 18 años",
+  "format": "{n} preguntas, {i} correctas para aprobar. No verá las respuestas hasta entregar.",
+  "start": "Empezar el examen"
+ },
+ "offline": {
+  "slow": "La conexión está lenta. Todavía no carga la versión más reciente.",
+  "wait": "Seguir esperando",
+  "useSaved": "Usar la copia guardada ({n})"
+ },
+ "topics": {
+  "signs": "Semáforos y señales",
+  "lanes": "Líneas y carriles",
+  "rightOfWay": "Preferencia de paso",
+  "speed": "Velocidad",
+  "scanning": "Observación y distancia",
+  "freeway": "Autopistas, rebases y vueltas",
+  "parking": "Estacionamiento",
+  "lights": "Luces y claxon",
+  "weather": "Mal tiempo y emergencias",
+  "sharing": "Compartir la vía",
+  "safety": "Seguridad y celulares",
+  "license": "Licencia y DMV",
+  "alcohol": "Alcohol y drogas",
+  "insurance": "Seguro y choques"
+ },
+ "sources": {
+  "DMV1": "Examen de muestra 1 del DMV, en vietnamita (en línea)",
+  "DMV2": "Examen de muestra 2 del DMV, en vietnamita (en línea)",
+  "DMV3": "Examen de muestra 3 del DMV, en vietnamita (en línea)",
+  "DMV4": "Examen de muestra 4 del DMV, en vietnamita (en línea)",
+  "D5S": "DMV DL 5S VI (folleto de 2014, en vietnamita)",
+  "QZ": "Quizlet: serie completa del examen teórico de California (en vietnamita, hacia 2020)",
+  "WOW": "WOW Law Group: 150 preguntas + 14 exámenes (en vietnamita, mayo de 2026)",
+  "DUS": "dmvcalifornia.us: examen 1 en vietnamita",
+  "WG": "Wayground: “CA DMV practice questions” (en inglés)",
+  "HB": "Solo del manual del automovilista",
+  "QS1": "Quizlet: “dmv permit test”, compartida por alguien que tomó el examen (en vietnamita, 2026)",
+  "QS2": "Quizlet: “DMV California Written test 2026”, compartida por alguien que tomó el examen (en inglés)",
+  "QS3": "Quizlet: serie de manejo con imágenes, compartida por alguien que tomó el examen (en vietnamita, principios de 2026)",
+  "QS4": "Quizlet: “DMV 2025 California Drivers Knowledge Test”, compartida por alguien que tomó el examen (en inglés)"
+ },
+ "art": {
+  "caption": {
+   "scene": "Situación dibujada por nosotros, solo ilustrativa",
+   "sign": "Dibujado según el modelo oficial"
+  },
+  "words": {
+   "you": "Usted",
+   "dirtShoulder": "orilla",
+   "median": "Divisor central",
+   "downhillCurb": "Bajada, con borde de acera",
+   "uphillCurb": "Subida, con borde de acera",
+   "noCurb": "Cuesta, sin borde de acera"
+  },
+  "alt": {
+   "lines": "Líneas de la vía vistas desde arriba",
+   "tl-flash-red": "Luz roja intermitente",
+   "tl-flash-yellow": "Luz amarilla intermitente",
+   "tl-yellow": "Luz amarilla",
+   "tl-red-arrow": "Flecha roja hacia la derecha",
+   "tl-yellow-arrow": "Flecha amarilla",
+   "tl-flash-yellow-arrow": "Flecha amarilla intermitente",
+   "tl-green-arrow": "Flecha verde",
+   "tl-dark": "Semáforo apagado",
+   "stop": "Señal de ALTO (STOP)",
+   "yield": "Señal de CEDER EL PASO (YIELD)",
+   "school": "Señal de cinco lados",
+   "railroad": "Señal circular amarilla de vías del tren",
+   "warn": "Señal de advertencia amarilla en forma de rombo",
+   "curve-left": "Señal en forma de rombo con una flecha doblada hacia la izquierda",
+   "no-uturn": "Señal cuadrada blanca con una flecha en forma de U dentro de un círculo rojo con una línea cruzada",
+   "no-left": "Señal cuadrada blanca con una flecha a la izquierda dentro de un círculo rojo con una línea cruzada",
+   "yield-uphill": "Señal rectangular blanca que dice YIELD TO UPHILL TRAFFIC",
+   "work-zone": "Señal anaranjada de zona de obras",
+   "curb-blue": "Borde de acera pintado de azul",
+   "curb-white": "Borde de acera pintado de blanco",
+   "curb-yellow": "Borde de acera pintado de amarillo",
+   "curb-green": "Borde de acera pintado de verde",
+   "crosshatch": "Zona con líneas diagonales entre dos espacios de estacionamiento",
+   "sc-uncontrolled": "Intersección sin señales: usted y un vehículo a su derecha llegan al mismo tiempo",
+   "sc-4way-stop": "Intersección con señales de ALTO (STOP) en las cuatro esquinas",
+   "sc-t": "Intersección en forma de T",
+   "sc-roundabout": "Glorieta",
+   "sc-left-turn": "Usted espera para dar vuelta a la izquierda y viene un vehículo en sentido contrario",
+   "sc-gridlock": "El semáforo está en verde, pero el tráfico está parado al otro lado de la intersección",
+   "sc-school-bus": "Un autobús escolar está parado con luces rojas intermitentes y usted viene en sentido contrario",
+   "sc-school-bus-divided": "Carretera dividida con 2 carriles por sentido. Un autobús escolar está parado del otro lado",
+   "sc-center-turn": "Carril central de una calle de doble sentido con flechas de vuelta a la izquierda en ambas direcciones",
+   "sc-bike-lane": "Va a dar vuelta a la derecha y hay una ciclovía a su derecha; cerca de la esquina su línea se vuelve discontinua",
+   "sc-oneway": "Se cruzan dos calles de un solo sentido, de tres carriles cada una: una va hacia arriba y la otra hacia la izquierda; usted va hacia arriba y quiere dar vuelta a la izquierda",
+   "sc-rail-queue": "Hay vehículos en fila justo después de las vías del tren",
+   "park-down-curb": "Vista desde arriba: su vehículo está estacionado cuesta abajo, junto al borde de acera derecho",
+   "park-up-curb": "Vista desde arriba: su vehículo está estacionado cuesta arriba, junto al borde de acera derecho",
+   "park-no-curb": "Vista desde arriba: su vehículo está estacionado en una cuesta y la orilla de la vía es de tierra"
+  }
+ },
+ "removed": {
+  "1": {
+   "claim": "El seguro mínimo es 15/30/5",
+   "note": "Ahora es $30,000/$60,000/$15,000 (Sección 10, página 76)."
+  },
+  "2": {
+   "claim": "Huir de la policía y causar una lesión grave: 5 años de cárcel",
+   "note": "El examen de muestra actual del DMV dice hasta 7 años en una prisión estatal."
+  },
+  "3": {
+   "claim": "Solo un niño de 5 años que pese menos de 60 libras necesita asiento infantil",
+   "note": "Ahora la regla es menor de 8 años o menos de 4'9\" de altura (Sección 8, página 66)."
+  },
+  "4": {
+   "claim": "Ley de hacerse a un lado: ir 20 mph por debajo del límite",
+   "note": "El manual de California solo dice que se haga a un lado y reduzca la velocidad; no menciona 20 mph (Sección 7, página 49)."
+  },
+  "5": {
+   "claim": "Si lo siguen demasiado cerca, toque el freno para ganar distancia",
+   "note": "Examen de muestra 4 del DMV: cambie de carril para que lo rebasen. Tocar el freno es una respuesta incorrecta."
+  },
+  "6": {
+   "claim": "Con niebla densa, use las luces de niebla o las bajas",
+   "note": "El manual del automovilista: use las luces bajas y nunca maneje solo con las de estacionamiento o de niebla (Sección 8, página 64)."
+  },
+  "7": {
+   "claim": "Dos vehículos llegan a la vez y dan vuelta a la izquierda desde lados opuestos…; 15 mph en estacionamientos",
+   "note": "No aparece en el manual del automovilista actual."
+  },
+  "8": {
+   "claim": "Escuela de tráfico una vez cada 18 meses; una multa afecta el seguro por 3 años",
+   "note": "No está en las preguntas: el manual del automovilista no habla de la parte del seguro."
+  },
+  "9": {
+   "claim": "El permiso temporal vale 60 días; multa por DUI de $390 a $1,000; multa de $250 a $1,000 por usar un espacio para discapacitados",
+   "note": "No está en el manual del automovilista, así que no está en las preguntas."
+  },
+  "10": {
+   "claim": "Chalecos salvavidas en transbordadores, cargar gasolina, inundación de 6 pulgadas o 2 pies",
+   "note": "No está en el manual del automovilista, así que no está en las preguntas."
+  }
+ }
+}

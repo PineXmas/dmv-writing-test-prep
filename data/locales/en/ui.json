@@ -1,0 +1,410 @@
+{
+ "app": {
+  "title": "DMV Written Test Practice",
+  "name": "California DMV Written Test Practice",
+  "short": "DMV Test"
+ },
+ "head": {
+  "title": "California DMV written test practice in English, free mock tests",
+  "description": "Free practice in English for the California Class C written (knowledge) test: a 36-question mock test like the real one, {n} questions checked against the California Driver's Handbook, with explanations and stats on what you often miss. No sign-up.",
+  "shareTitle": "California DMV written test practice in English",
+  "shareImage": "Main page of the DMV written test practice site in English",
+  "appDescription": "Mock tests and questions in English for the California Class C written test, checked against the California Driver's Handbook."
+ },
+ "nav": {
+  "label": "Main menu",
+  "home": "Practice",
+  "bank": "Questions",
+  "numbers": "Key numbers",
+  "back": "‹ Practice",
+  "themeLabel": "Switch between light and dark",
+  "themeTip": "Light / dark",
+  "edition": "Class C, English. Driver's handbook {year}",
+  "version": "Version {v}"
+ },
+ "common": {
+  "cancel": "Cancel",
+  "close": "Close",
+  "start": "Start",
+  "right": "Correct",
+  "wrong": "Not quite",
+  "closeToast": "Close this message",
+  "questions": {
+   "one": "{n} question",
+   "other": "{n} questions"
+  },
+  "ofQuestions": "{i}/{n} questions"
+ },
+ "home": {
+  "resume": "Continue your test",
+  "random": "Try 20 random questions",
+  "numbers": "Try 20 key-number questions",
+  "exam": "Mock test",
+  "weak": "Weak spots",
+  "custom": "Custom test",
+  "settings": "Settings & Info",
+  "progress": "Progress",
+  "noHistory": "No history yet. Take a test to get started.",
+  "stats": "Stats ›",
+  "answered": "answered",
+  "correct": "correct",
+  "weakCount": "weak spots"
+ },
+ "test": {
+  "saved": "Your test is saved. Go to Practice to continue.",
+  "seeSettings": "See this test's settings",
+  "settings": "Test settings",
+  "seeTopic": "See this question's topic and source",
+  "position": "Question {i}/{n}",
+  "next": "Next question",
+  "submit": "Submit",
+  "stop": "Stop",
+  "stopAsk": "Stop this test?",
+  "stopSome": "You've answered {i} of {n} questions. Only those will be scored.",
+  "stopNone": "You haven't answered anything yet, so this test will be discarded.",
+  "stopScore": "Stop and score",
+  "keepGoing": "Keep going",
+  "current": "Test in progress"
+ },
+ "names": {
+  "random": "20 random questions",
+  "numbers": "20 key-number questions",
+  "custom": "Custom test",
+  "exam": "Mock test",
+  "wrong": "Missed questions",
+  "weak": {
+   "one": "{n} weak spot",
+   "other": "{n} weak spots"
+  }
+ },
+ "result": {
+  "pass": "Passed",
+  "fail": "Not passed",
+  "need": "You need {i} of {n} correct",
+  "stoppedAfter": "You stopped after {i} of {n} questions.",
+  "another": "Take another test",
+  "redoWrong": "Redo missed questions",
+  "yourAnswer": "You chose: {text}",
+  "rightAnswer": "Answer: {text}",
+  "wrongGroup": "Missed",
+  "rightGroup": "Correct"
+ },
+ "reference": {
+  "title": "Reference",
+  "open": "Open",
+  "handbook": "DMV Driver's Handbook {year}",
+  "page": "page {n}",
+  "quote": "Quote:"
+ },
+ "bank": {
+  "search": "Search words or question number",
+  "searchLabel": "Search questions",
+  "filter": "Filter",
+  "mode": "Mode",
+  "quizMe": "Quiz me",
+  "showAnswers": "Show answers",
+  "legend": "Legend",
+  "legendSign": "Sign or marking redrawn from the official design",
+  "legendScene": "Situation we drew ourselves; check it against the driver's handbook.",
+  "topic": "Topic",
+  "pickTopic": "Choose topics",
+  "allTopics": "All",
+  "pick": "Choose",
+  "done": "Done",
+  "picked": "· {n} chosen",
+  "sort": "Sort by",
+  "sortNumber": "Question number",
+  "sortWrong": "Most missed",
+  "sortNew": "Not tried first",
+  "sortCommon": "Common first",
+  "kind": "Question type",
+  "withPicture": "With picture",
+  "common": "Common",
+  "dmvSample": "DMV sample",
+  "scene": "Situation we drew",
+  "signPicture": "Sign redrawn from the official design",
+  "needBoth": "\"Most missed\" and \"Often missed\" work once you've answered some questions.",
+  "needWrong": "You haven't missed any questions, so \"Most missed\" and \"Often missed\" aren't available yet.",
+  "reset": "Show all questions",
+  "openAllLabel": "Open all topics",
+  "openAll": "Open all",
+  "closeAllLabel": "Collapse all topics",
+  "closeAll": "Collapse all",
+  "filtering": "Filtered:",
+  "noWeak": "No questions you often miss. Nice work!",
+  "noMatch": "No questions match. Remove a filter to see more.",
+  "choices": "Choices",
+  "chooseOne": "Choose an answer",
+  "history": "Times answered: {n}. Times missed: {i}."
+ },
+ "level": {
+  "new": "Not tried",
+  "good": "Rarely missed",
+  "mixed": "Sometimes missed",
+  "weak": "Often missed"
+ },
+ "stats": {
+  "each": "See each question",
+  "filter": "Filter",
+  "seen": "Answered",
+  "missed": "Ever missed",
+  "all": "All",
+  "sort": "Sort",
+  "sortWrong": "Most missed",
+  "sortNumber": "By question number",
+  "sortSeen": "Most answered",
+  "sortStreak": "Shortest correct streak",
+  "note": "Tap a question to see it in full. Stats are saved only in this browser.",
+  "clear": "Clear stats",
+  "clearYes": "Clear all",
+  "clearNo": "Never mind",
+  "overview": "Overview",
+  "empty": "No data on this device yet.",
+  "boxSeen": "questions tried",
+  "boxAnswers": "answers given",
+  "boxCorrect": "correct",
+  "boxWeak": "weak spots now",
+  "weakTopics": "Topics you often miss",
+  "later": "Shows up after you take a test.",
+  "none": "No questions yet.",
+  "lineRight": "Answered {n} · Missed {i} ({p}%) · Last time correct",
+  "lineWrong": "Answered {n} · Missed {i} ({p}%) · Last time missed",
+  "streak": "· {n} correct in a row"
+ },
+ "numbers": {
+  "intro": "{n} numbers from the driver's handbook. Each one has a question to practice with."
+ },
+ "settings": {
+  "look": "Appearance",
+  "auto": "Same as device",
+  "light": "Light",
+  "dark": "Dark",
+  "localOnly": "Settings and stats are saved only in this browser."
+ },
+ "info": {
+  "handbook": "The Driver's Handbook we check against",
+  "edition": "English edition {edition}, the newest PDF the DMV offers. Page numbers are the ones printed in the driver's handbook.",
+  "openHandbook": "Open the driver's handbook in English (PDF)",
+  "realTest": "The real test",
+  "format": "The DMV's passing score is 80%. Age 18 and over: {a} questions, {b} correct to pass. Under 18: {c} questions, {d} correct to pass. Each question has 3 choices, and you get up to 3 tries per application.",
+  "sources": "Where the questions come from",
+  "counts": "{a} questions in {b} topics. {c} are common (in a DMV sample test, or in 2 or more sets shared by test takers), {d} are in a DMV sample test, {e} have a picture.",
+  "noLink": "(no permanent link)",
+  "removed": "Outdated or wrong claims we left out",
+  "items": {
+   "one": "{n} item",
+   "other": "{n} items"
+  },
+  "outdated": "Outdated",
+  "conflict": "Contradicts the driver's handbook",
+  "notInHandbook": "Not in the driver's handbook",
+  "how": "How we made the questions",
+  "method": "The questions come from DMV sample tests and community question sets. We kept only those whose answer the driver's handbook confirms, and rewrote the community ones in our own words.",
+  "pictures": "We drew the signs, lights, markings and situations ourselves from the real designs; none are copied from the driver's handbook.",
+  "unofficial": "This is an unofficial practice site, not part of the California DMV. If anything differs, go by the driver's handbook and the DMV."
+ },
+ "lock": {
+  "title": "This test is open in more than one tab",
+  "text": "Please take it in one tab at a time.",
+  "home": "Go to Practice",
+  "here": "Continue in this tab"
+ },
+ "busy": {
+  "title": "You have an unfinished test",
+  "text": "Discard it and start a new one?",
+  "named": "\"{name}\", {i} of {n} answered. Discard it and start a new one?",
+  "back": "Go back",
+  "start": "Start a new test"
+ },
+ "weak": {
+  "title": "Weak spots",
+  "have": {
+   "one": "You have {n} weak spot. How many questions?",
+   "other": "You have {n} weak spots. How many questions?"
+  },
+  "none": "No weak spots yet. Take a few tests first, and we'll mark the questions you often miss.",
+  "countLabel": "Number of questions",
+  "countField": "Questions:",
+  "all": "All ({n})",
+  "own": "Other"
+ },
+ "custom": {
+  "title": "Custom test",
+  "reset": "Reset",
+  "topics": "Choose topics",
+  "allTopics": "All",
+  "commonOnly": "Common questions only",
+  "numbersOnly": "Key-number questions only",
+  "count": "Choose how many",
+  "allQuestions": "All",
+  "or": "or",
+  "ownCount": "Your own number",
+  "answers": "Choose when to see answers",
+  "afterEach": "After each question",
+  "atEnd": "At the end",
+  "startCount": {
+   "one": "Start ({n} question)",
+   "other": "Start ({n} questions)"
+  },
+  "match": {
+   "one": "{n} question matches.",
+   "other": "{n} questions match."
+  },
+  "noMatch": "No questions match. Add a topic or uncheck a box.",
+  "willHave": {
+   "one": "The test will have {n} question.",
+   "other": "The test will have {n} questions."
+  },
+  "tooFew": {
+   "one": "There aren't that many, so the test will have only {n} question.",
+   "other": "There aren't that many, so the test will have only {n} questions."
+  },
+  "random": "{i} picked at random from {n}.",
+  "infoTopics": "Topics: {list}",
+  "infoAfterEach": "Answers shown after each question",
+  "infoAtEnd": "Answers shown when you submit"
+ },
+ "exam": {
+  "title": "Mock test",
+  "text": "The test depends on your age.",
+  "age": "Age",
+  "adult": "18 or older",
+  "minor": "Under 18",
+  "format": "{n} questions, {i} correct to pass. No answers until you submit.",
+  "start": "Start the test"
+ },
+ "offline": {
+  "slow": "Your connection is slow. The latest version hasn't loaded yet.",
+  "wait": "Keep waiting",
+  "useSaved": "Use the saved copy ({n})"
+ },
+ "topics": {
+  "signs": "Signals & signs",
+  "lanes": "Markings & lanes",
+  "rightOfWay": "Right-of-way",
+  "speed": "Speed",
+  "scanning": "Scanning & following distance",
+  "freeway": "Freeways, passing & turns",
+  "parking": "Parking",
+  "lights": "Lights & horn",
+  "weather": "Weather & emergencies",
+  "sharing": "Sharing the road",
+  "safety": "Safety & cell phones",
+  "license": "License & DMV",
+  "alcohol": "Alcohol & drugs",
+  "insurance": "Insurance & collisions"
+ },
+ "sources": {
+  "DMV1": "DMV sample test 1, in Vietnamese (online)",
+  "DMV2": "DMV sample test 2, in Vietnamese (online)",
+  "DMV3": "DMV sample test 3, in Vietnamese (online)",
+  "DMV4": "DMV sample test 4, in Vietnamese (online)",
+  "D5S": "DMV DL 5S VI (2014 booklet, in Vietnamese)",
+  "QZ": "Quizlet: full California theory test set (in Vietnamese, around 2020)",
+  "WOW": "WOW Law Group: 150 questions + 14 tests (in Vietnamese, May 2026)",
+  "DUS": "dmvcalifornia.us: test 1 in Vietnamese",
+  "WG": "Wayground: “CA DMV practice questions” (in English)",
+  "HB": "Only from the driver's handbook",
+  "QS1": "Quizlet: “dmv permit test”, shared by a test taker (in Vietnamese, 2026)",
+  "QS2": "Quizlet: “DMV California Written test 2026”, shared by a test taker (in English)",
+  "QS3": "Quizlet: driving set with pictures, shared by a test taker (in Vietnamese, early 2026)",
+  "QS4": "Quizlet: “DMV 2025 California Drivers Knowledge Test”, shared by a test taker (in English)"
+ },
+ "art": {
+  "caption": {
+   "scene": "Situation we drew, for illustration",
+   "sign": "Redrawn from the official design"
+  },
+  "words": {
+   "you": "You",
+   "dirtShoulder": "dirt edge",
+   "median": "Median",
+   "downhillCurb": "Downhill, with a curb",
+   "uphillCurb": "Uphill, with a curb",
+   "noCurb": "Hill, no curb"
+  },
+  "alt": {
+   "lines": "Lane markings seen from above",
+   "tl-flash-red": "Flashing red light",
+   "tl-flash-yellow": "Flashing yellow light",
+   "tl-yellow": "Yellow light",
+   "tl-red-arrow": "Red arrow pointing right",
+   "tl-yellow-arrow": "Yellow arrow",
+   "tl-flash-yellow-arrow": "Flashing yellow arrow",
+   "tl-green-arrow": "Green arrow",
+   "tl-dark": "Traffic light with no lights on",
+   "stop": "STOP sign",
+   "yield": "YIELD sign",
+   "school": "Five-sided sign",
+   "railroad": "Round yellow railroad sign",
+   "warn": "Yellow diamond-shaped warning sign",
+   "curve-left": "Diamond-shaped sign with an arrow bent to the left",
+   "no-uturn": "White square sign with a U-shaped arrow inside a red circle with a slash",
+   "no-left": "White square sign with a left arrow inside a red circle with a slash",
+   "yield-uphill": "White rectangular sign that says YIELD TO UPHILL TRAFFIC",
+   "work-zone": "Orange work zone sign",
+   "curb-blue": "Curb painted blue",
+   "curb-white": "Curb painted white",
+   "curb-yellow": "Curb painted yellow",
+   "curb-green": "Curb painted green",
+   "crosshatch": "Area with diagonal lines between two parking spaces",
+   "sc-uncontrolled": "Intersection with no signs: you and a vehicle on your right arrive at the same time",
+   "sc-4way-stop": "Intersection with STOP signs on all four corners",
+   "sc-t": "T intersection",
+   "sc-roundabout": "Roundabout",
+   "sc-left-turn": "You are waiting to turn left and a vehicle is coming the other way",
+   "sc-gridlock": "The light is green, but traffic is backed up across the intersection",
+   "sc-school-bus": "A school bus is stopped with flashing red lights and you are coming the other way",
+   "sc-school-bus-divided": "Divided road with 2 lanes each way. A school bus is stopped on the other side",
+   "sc-center-turn": "Center lane of a two-way street with left-turn arrows in both directions",
+   "sc-bike-lane": "You are about to turn right with a bike lane on your right; near the corner its line becomes dashed",
+   "sc-oneway": "Two one-way streets cross, three lanes each: one goes up, the other goes left; you are going up and want to turn left",
+   "sc-rail-queue": "Vehicles are lined up just past the railroad tracks",
+   "park-down-curb": "Seen from above: your vehicle is parked downhill, next to the curb on the right",
+   "park-up-curb": "Seen from above: your vehicle is parked uphill, next to the curb on the right",
+   "park-no-curb": "Seen from above: your vehicle is parked on a hill and the road has only a dirt edge"
+  }
+ },
+ "removed": {
+  "1": {
+   "claim": "Minimum insurance is 15/30/5",
+   "note": "It is now $30,000/$60,000/$15,000 (Section 10, page 76)."
+  },
+  "2": {
+   "claim": "Fleeing from the police and causing a serious injury: 5 years in prison",
+   "note": "The current DMV sample test says up to 7 years in state prison."
+  },
+  "3": {
+   "claim": "Only a 5-year-old who weighs under 60 pounds needs a child seat",
+   "note": "The rule is now under 8 years old or less than 4'9\" tall (Section 8, page 66)."
+  },
+  "4": {
+   "claim": "Move Over law: slow down to 20 mph under the speed limit",
+   "note": "The California handbook only says to move over and slow down; it gives no 20 mph figure (Section 7, page 49)."
+  },
+  "5": {
+   "claim": "When tailgated, tap the brakes to get more space",
+   "note": "DMV sample test 4: change lanes so the driver can pass. Tapping the brakes is a wrong answer there."
+  },
+  "6": {
+   "claim": "In thick fog, use fog lights or low beams",
+   "note": "The driver's handbook: use low beams, and never drive with only parking or fog lights (Section 8, page 64)."
+  },
+  "7": {
+   "claim": "Two vehicles arrive together and both turn left from opposite sides…; 15 mph in parking lots",
+   "note": "Not found in the current driver's handbook."
+  },
+  "8": {
+   "claim": "Traffic school once every 18 months; a ticket affects insurance for 3 years",
+   "note": "Not in our questions: the driver's handbook doesn't cover the insurance part."
+  },
+  "9": {
+   "claim": "A temporary permit is valid for 60 days; DUI fine of $390–$1,000; disabled-parking fine of $250–$1,000",
+   "note": "Not in the driver's handbook, so not in our questions."
+  },
+  "10": {
+   "claim": "Life jackets on ferries, pumping gas, 6 inches or 2 feet of floodwater",
+   "note": "Not in the driver's handbook, so not in our questions."
+  }
+ }
+}

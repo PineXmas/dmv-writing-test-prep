@@ -262,4 +262,6 @@ All 205 questions have a page and a quote in the English and Spanish handbooks, 
 | 59 | Explanation: some freeways are posted 70 | p. 67: 65 mph "unless otherwise posted". No 70 | "Hầu hết xa lộ: 65 dặm/giờ, trừ khi có biển khác." |
 | 66 | An alley is **under** 25 feet wide | p. 51, English and Spanish: "no wider than 25 feet". Vietnamese: "dưới" | "không quá" |
 
+**Law findings (not decisions, Dec 27).** #181: Vehicle Code 12814.6(b)(1) puts the under-20 passenger rule inside the first 12 months, so the coordinator's pick is to keep "12 months". #48: Vehicle Code 21809(a) says change lanes, or slow down if that is unsafe or impracticable, so the pick is to keep today's answer.
+
 **Quotes to fix in the same Vietnamese release, nothing to decide:** 12 longer quotes that show the whole number (#61, 63, 67, 74, 119, 160, 161, 172, 182, 187, 201, 202), two that stop in the middle of a word (#45, #139), and one that says too little (#136, now from p. 60: "Tránh rẽ gấp và dừng nhanh").

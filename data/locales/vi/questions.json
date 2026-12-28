@@ -1,0 +1,3595 @@
+{
+ "q-891b64": {
+  "q": "Đèn đỏ nhấp nháy ở giao lộ có nghĩa là gì?",
+  "choices": {
+   "a": "Dừng hẳn, sau đó đi tiếp khi thấy an toàn",
+   "b": "Giảm tốc độ và đi tiếp thận trọng, không cần dừng",
+   "c": "Dừng lại và chờ đến khi đèn chuyển xanh"
+  },
+  "explain": "Đèn đỏ nhấp nháy giống biển STOP: dừng hẳn, rồi đi khi an toàn.",
+  "ref": {
+   "page": 33,
+   "section": "Tín hiệu giao thông",
+   "quote": "sau khi đã dừng, bạn có thể đi tiếp nếu thấy an toàn"
+  }
+ },
+ "q-0b455e": {
+  "q": "Đèn vàng nhấp nháy yêu cầu người lái làm gì?",
+  "choices": {
+   "a": "Giảm tốc độ và đi tiếp một cách thận trọng",
+   "b": "Dừng hẳn như biển STOP rồi mới đi tiếp",
+   "c": "Dừng lại và chờ tín hiệu xanh"
+  },
+  "explain": "Đèn vàng nhấp nháy là cảnh báo: chạy chậm lại và đi tiếp cẩn thận.",
+  "ref": {
+   "page": 34,
+   "section": "Tín hiệu giao thông",
+   "quote": "đi chậm lại và cảnh giác"
+  }
+ },
+ "q-41f78e": {
+  "q": "Đèn vàng (không nhấp nháy) có nghĩa là gì?",
+  "choices": {
+   "a": "Đèn sắp chuyển đỏ; dừng lại nếu có thể dừng an toàn",
+   "b": "Tăng tốc để kịp qua giao lộ trước khi đèn chuyển đỏ",
+   "c": "Đèn sắp chuyển sang xanh; chuẩn bị chạy"
+  },
+  "explain": "Đèn vàng nghĩa là CẨN THẬN, đèn sắp chuyển đỏ.",
+  "ref": {
+   "page": 33,
+   "section": "Tín hiệu giao thông",
+   "quote": "hãy dừng xe, nếu bạn thấy có thể dừng an toàn"
+  }
+ },
+ "q-517901": {
+  "q": "Bạn đang dừng ở đèn mũi tên đỏ và muốn rẽ phải. Bạn phải:",
+  "choices": {
+   "a": "Chờ, không được rẽ khi mũi tên còn đỏ",
+   "b": "Rẽ sau khi dừng hẳn nếu không có xe tới",
+   "c": "Rẽ nếu không có người đi bộ"
+  },
+  "explain": "Không được rẽ khi có mũi tên đỏ, kể cả rẽ phải.",
+  "ref": {
+   "page": 18,
+   "section": "Rẽ phải đối với mũi tên đỏ",
+   "quote": "bạn không được rẽ phải nếu bạn bị dừng ở đèn mũi tên màu đỏ"
+  }
+ },
+ "q-0c0982": {
+  "q": "Mũi tên vàng (không nhấp nháy) cho biết điều gì?",
+  "choices": {
+   "a": "Sắp hết lượt rẽ ưu tiên, chuẩn bị dừng",
+   "b": "Được rẽ và xe ngược chiều phải dừng lại",
+   "c": "Chỉ được quay đầu, không được rẽ"
+  },
+  "explain": "Mũi tên vàng: lượt rẽ ưu tiên (xe ngược chiều đang phải dừng) sắp hết; chuẩn bị dừng.",
+  "ref": {
+   "page": 33,
+   "section": "Tín hiệu giao thông",
+   "quote": "thời gian \"cho phép\" rẽ đã sắp hết"
+  }
+ },
+ "q-44a473": {
+  "q": "Mũi tên vàng nhấp nháy có nghĩa là:",
+  "choices": {
+   "a": "Được rẽ, nhưng phải nhường xe ngược chiều và người đi bộ",
+   "b": "Được rẽ ưu tiên, các xe khác phải dừng",
+   "c": "Cấm rẽ theo hướng mũi tên, phải chờ đến khi đèn chuyển xanh"
+  },
+  "explain": "Mũi tên vàng nhấp nháy: được rẽ, nhưng xe khác không phải dừng cho bạn, nên bạn phải nhường.",
+  "ref": {
+   "page": 34,
+   "section": "Tín hiệu giao thông",
+   "quote": "sau khi nhường đường cho phương tiện đang tới"
+  }
+ },
+ "q-982d6c": {
+  "q": "Khi gặp mũi tên xanh, bạn phải:",
+  "choices": {
+   "a": "Đi theo mũi tên, nhưng nhường xe và người còn trong giao lộ",
+   "b": "Đi ngay theo mũi tên, vì xe và người khác phải nhường bạn",
+   "c": "Chờ vài giây cho chắc rồi mới đi, kể cả khi giao lộ trống"
+  },
+  "explain": "Mũi tên xanh là ĐI theo hướng mũi tên, nhưng vẫn nhường ai còn trong giao lộ.",
+  "ref": {
+   "page": 34,
+   "section": "Tín hiệu giao thông",
+   "quote": "mũi tên màu xanh lá cây có nghĩa là đi theo hướng mũi tên chỉ"
+  }
+ },
+ "q-149799": {
+  "q": "Đèn giao thông bị hỏng (không hoạt động). Bạn phải:",
+  "choices": {
+   "a": "Dừng lại như có biển STOP ở mọi hướng, rồi đi khi an toàn",
+   "b": "Giảm tốc độ và chỉ dừng khi thấy có xe đang tới",
+   "c": "Đi tiếp nếu bạn ở trên đường lớn, xe đường nhỏ phải chờ"
+  },
+  "explain": "Đèn không hoạt động thì coi như giao lộ có biển STOP ở mọi hướng.",
+  "ref": {
+   "page": 34,
+   "section": "Đèn giao thông không hoạt động",
+   "quote": "như thể giao lộ được điều khiển bởi biển báo stop ở mọi hướng"
+  }
+ },
+ "q-9ac56b": {
+  "q": "Rẽ phải khi đèn đỏ có hợp pháp không?",
+  "choices": {
+   "a": "Có, sau khi dừng hẳn và nhường đường, trừ khi có biển cấm",
+   "b": "Không, ở California không được rẽ phải khi đèn đỏ",
+   "c": "Có, chỉ cần giảm tốc độ, không cần dừng lại nếu đường vắng"
+  },
+  "explain": "Được rẽ phải khi đèn đỏ sau khi dừng hẳn, trừ khi có biển NO TURN ON RED.",
+  "ref": {
+   "page": 18,
+   "section": "Rẽ phải khi gặp đèn đỏ",
+   "quote": "rẽ phải khi đèn đỏ sau khi dừng hẳn"
+  }
+ },
+ "q-e1d9b7": {
+  "q": "Khi nào được rẽ trái lúc đèn đỏ?",
+  "choices": {
+   "a": "Khi rẽ từ đường một chiều vào đường một chiều, sau khi dừng hẳn",
+   "b": "Bất cứ khi nào đường vắng và không có người đi bộ",
+   "c": "Không bao giờ, kể cả khi rẽ từ đường một chiều sang đường một chiều"
+  },
+  "explain": "Chỉ được rẽ trái khi đèn đỏ từ đường một chiều sang đường một chiều (trừ khi có biển cấm).",
+  "ref": {
+   "page": 20,
+   "section": "Rẽ trái khi gặp đèn đỏ",
+   "quote": "khi bạn đang chuyển từ đường một chiều vào đường một chiều"
+  }
+ },
+ "q-8589a8": {
+  "q": "Gặp biển STOP, bạn phải dừng ở đâu?",
+  "choices": {
+   "a": "Dừng hẳn trước vạch dừng hoặc trước lối qua đường",
+   "b": "Giảm tốc độ và đi tiếp nếu không thấy xe nào tới gần",
+   "c": "Dừng ngay giữa giao lộ để nhìn cho rõ"
+  },
+  "explain": "Dừng hẳn trước vạch dừng hoặc trước lối qua đường.",
+  "ref": {
+   "page": 35,
+   "section": "Biển báo STOP",
+   "quote": "dừng lại hoàn toàn trước khi đi vào lối đi qua đường hoặc ở vạch giới hạn"
+  }
+ },
+ "q-68ee91": {
+  "q": "Biển YIELD (nhường đường) yêu cầu bạn:",
+  "choices": {
+   "a": "Chậm lại, sẵn sàng dừng để nhường xe và người đi bộ",
+   "b": "Luôn dừng hẳn như gặp biển STOP",
+   "c": "Đi trước, vì xe trên đường kia phải dừng để nhường bạn"
+  },
+  "explain": "Biển YIELD: chậm lại và sẵn sàng dừng để nhường đường.",
+  "ref": {
+   "page": 35,
+   "section": "Biển báo YIELD màu đỏ",
+   "quote": "sẵn sàng dừng lại để cho bất kỳ phương tiện"
+  }
+ },
+ "q-c5e6fe": {
+  "q": "Biển báo hình năm cạnh cho biết:",
+  "choices": {
+   "a": "Bạn đang ở gần trường học; lái chậm và dừng cho trẻ em qua đường",
+   "b": "Khu vực công trường phía trước; chạy chậm và chú ý công nhân làm đường",
+   "c": "Có đường ray xe lửa phía trước; chuẩn bị dừng"
+  },
+  "explain": "Biển năm cạnh là biển báo gần trường học.",
+  "ref": {
+   "page": 38,
+   "section": "Biển báo 5 mặt",
+   "quote": "bạn đang ở gần một trường học"
+  }
+ },
+ "q-7dc736": {
+  "q": "Biển tròn màu vàng-đen hoặc biển hình chữ X cho biết:",
+  "choices": {
+   "a": "Sắp đến chỗ giao cắt với đường sắt",
+   "b": "Sắp đến ngã tư có đèn",
+   "c": "Sắp đến khu vực bệnh viện, cần giữ yên lặng"
+  },
+  "explain": "Biển tròn vàng-đen hoặc chữ X báo đường sắt phía trước.",
+  "ref": {
+   "page": 38,
+   "section": "Dấu hiệu hình tròn/chữ X",
+   "quote": "bạn đang đến gần đường ngang giao cắt với đường sắt"
+  }
+ },
+ "q-32e96f": {
+  "q": "Biển hình thoi màu vàng thường dùng để:",
+  "choices": {
+   "a": "Cảnh báo tình trạng đường hoặc nguy hiểm phía trước",
+   "b": "Ra lệnh bắt buộc mà mọi người lái xe đều phải tuân theo",
+   "c": "Chỉ dẫn dịch vụ như trạm xăng, chỗ ăn uống"
+  },
+  "explain": "Biển hình thoi cảnh báo nguy hiểm phía trước.",
+  "ref": {
+   "page": 38,
+   "section": "Hình thoi",
+   "quote": "cảnh báo bạn về tình trạng đường cụ thể và những nguy hiểm phía trước"
+  }
+ },
+ "q-f4e0c9": {
+  "q": "Biển hình thoi vàng có mũi tên gấp khúc vuông góc chỉ sang trái có nghĩa là:",
+  "choices": {
+   "a": "Có khúc cua gắt sang trái phía trước",
+   "b": "Làn này chỉ được rẽ trái",
+   "c": "Chỉ được rẽ trái khi có mũi tên xanh"
+  },
+  "explain": "Đây là biển cảnh báo khúc cua gắt.",
+  "ref": {
+   "page": 37,
+   "section": "Hình thoi",
+   "quote": "khúc quanh"
+  }
+ },
+ "q-ad3fde": {
+  "q": "Gặp biển màu cam và các cọc hình nón trên xa lộ, bạn nên:",
+  "choices": {
+   "a": "Chú ý vì phía trước có công nhân và máy móc làm đường",
+   "b": "Tăng tốc để qua nhanh khu vực làn đường sắp hết",
+   "c": "Đổi sang làn khác và cứ giữ nguyên tốc độ như cũ"
+  },
+  "explain": "Biển màu cam báo khu vực công trường. Đi chậm, cẩn thận.",
+  "ref": {
+   "page": 49,
+   "section": "Công nhân làm đường và khu vực công trường",
+   "quote": "khi phía trước có công nhân"
+  }
+ },
+ "q-ba16d1": {
+  "q": "Người đi bộ vẫn còn trên lối qua đường dù đèn DON'T WALK đã nhấp nháy, và đèn của bạn chuyển xanh. Bạn nên:",
+  "choices": {
+   "a": "Chờ người đi bộ sang hết đường rồi mới đi",
+   "b": "Chờ người đi bộ ra hiệu cho bạn đi",
+   "c": "Đi tiếp vì đèn của bạn đã xanh"
+  },
+  "explain": "Người đi bộ đang ở trên lối qua đường vẫn có quyền ưu tiên.",
+  "ref": {
+   "page": 35,
+   "section": "Người đi bộ",
+   "quote": "ngay cả khi đèn don't walk đang nhấp nháy"
+  }
+ },
+ "q-b498fc": {
+  "q": "Bạn phải tuân theo chỉ dẫn của người điều khiển giao thông (ví dụ người hướng dẫn học sinh qua đường) khi nào?",
+  "choices": {
+   "a": "Lúc nào cũng phải tuân theo",
+   "b": "Chỉ khi có trẻ em trước cổng trường",
+   "c": "Chỉ trong giờ học"
+  },
+  "explain": "Chỉ dẫn của người điều khiển giao thông luôn phải tuân theo.",
+  "ref": {
+   "page": 50,
+   "section": "Khu vực có trẻ em",
+   "quote": "tuân theo chỉ dẫn của họ mọi lúc"
+  }
+ },
+ "q-eec890": {
+  "q": "Gặp biển này ở ngã tư, bạn không được:",
+  "choices": {
+   "a": "Quay đầu",
+   "b": "Rẽ trái",
+   "c": "Rẽ sang phải"
+  },
+  "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên hình chữ U là quay đầu.",
+  "ref": {
+   "page": 36,
+   "section": "Biển báo quy định màu đỏ trắng",
+   "quote": "Không Quay Đầu"
+  }
+ },
+ "q-7957a6": {
+  "q": "Biển báo này có nghĩa là gì?",
+  "choices": {
+   "a": "Không được rẽ trái",
+   "b": "Chỉ được rẽ trái",
+   "c": "Không được quay đầu"
+  },
+  "explain": "Vòng tròn đỏ có gạch chéo nghĩa là cấm. Mũi tên quẹo sang trái là rẽ trái.",
+  "ref": {
+   "page": 36,
+   "section": "Biển báo quy định màu đỏ trắng",
+   "quote": "Không Rẽ Trái"
+  }
+ },
+ "q-86876c": {
+  "q": "Hai vạch đôi màu vàng liền cách nhau từ 2 feet trở lên có nghĩa là gì?",
+  "choices": {
+   "a": "Dải ngăn cách; không được lái xe qua",
+   "b": "Các làn đường cùng chiều",
+   "c": "Làn đường dành cho xe chở nhiều người (HOV)"
+  },
+  "explain": "Hai vạch vàng liền cách nhau từ 2 feet trở lên được coi như dải phân cách; không được chạy qua.",
+  "ref": {
+   "page": 13,
+   "section": "Vạch kẻ đường",
+   "quote": "không được lái xe vào hoặc băng ngang đường ngăn giữa này"
+  }
+ },
+ "q-fffd9c": {
+  "q": "Vạch vàng đứt nằm ở phía làn bạn đang chạy cho biết:",
+  "choices": {
+   "a": "Bạn được vượt xe nếu an toàn",
+   "b": "Cấm vượt xe",
+   "c": "Làn này dành riêng cho xe buýt"
+  },
+  "explain": "Vạch đứt vàng ở phía bạn: được phép vượt khi an toàn.",
+  "ref": {
+   "page": 13,
+   "section": "Vạch kẻ đường",
+   "quote": "được phép vượt nếu vạch đứt ở bên cạnh làn đường bạn đang lái xe"
+  }
+ },
+ "q-ca2015": {
+  "q": "Vạch vàng liền nằm ở phía làn bạn đang chạy cho biết:",
+  "choices": {
+   "a": "Bạn không được vượt xe",
+   "b": "Bạn được vượt nếu không có xe ngược chiều",
+   "c": "Làn rẽ trái ở giữa"
+  },
+  "explain": "Vạch liền ở phía bạn: không được vượt.",
+  "ref": {
+   "page": 13,
+   "section": "Vạch kẻ đường",
+   "quote": "không được vượt xe phía trước"
+  }
+ },
+ "q-25b8fe": {
+  "q": "Hai vạch liền màu vàng ở giữa đường có nghĩa là:",
+  "choices": {
+   "a": "Không được lấn qua để vượt xe",
+   "b": "Được lấn qua để vượt khi thấy an toàn",
+   "c": "Đây là làn rẽ trái"
+  },
+  "explain": "Không chạy lấn qua hai vạch vàng liền (trừ khi rẽ trái vào lối vào nhà hay bãi xe, hoặc quay đầu ở chỗ được phép).",
+  "ref": {
+   "page": 13,
+   "section": "Vạch kẻ đường",
+   "quote": "không vượt qua hai đường liền nét màu vàng"
+  }
+ },
+ "q-d068dc": {
+  "q": "Vạch trắng đứt khúc dùng để:",
+  "choices": {
+   "a": "Chia các làn xe chạy cùng chiều; được đổi làn khi an toàn",
+   "b": "Chia hai chiều xe ngược nhau; được lấn qua để vượt khi an toàn",
+   "c": "Báo cấm đổi làn, trừ khi có xe cấp cứu"
+  },
+  "explain": "Vạch đứt trắng phân chia các làn cùng chiều.",
+  "ref": {
+   "page": 14,
+   "section": "Vạch kẻ đường",
+   "quote": "vạch đứt màu trắng là để phân chia làn đường"
+  }
+ },
+ "q-824a34": {
+  "q": "Làn rẽ trái ở giữa đường hai chiều được dùng để:",
+  "choices": {
+   "a": "Chuẩn bị rẽ trái (hoặc quay đầu nơi được phép)",
+   "b": "Vượt qua các xe chạy chậm phía trước",
+   "c": "Chạy thẳng tới ngã tư kế tiếp khi đường bị kẹt xe"
+  },
+  "explain": "Làn rẽ trái ở giữa không được dùng để lưu thông thẳng hay vượt.",
+  "ref": {
+   "page": 16,
+   "section": "Làn đường rẽ trái ở giữa",
+   "quote": "để chuẩn bị và thực hiện rẽ trái hoặc quay đầu"
+  }
+ },
+ "q-6736f8": {
+  "q": "Làn HOV (carpool) trên xa lộ dành cho:",
+  "choices": {
+   "a": "Xe chở nhiều người, xe buýt, mô tô và xe có nhãn được phép",
+   "b": "Mọi loại xe, nhưng chỉ được chạy vào giờ cao điểm buổi sáng",
+   "c": "Chỉ xe tải lớn và xe kéo rơ-moóc chạy chậm"
+  },
+  "explain": "Làn HOV dành cho carpool, xe buýt, mô tô, xe có nhãn hợp lệ.",
+  "ref": {
+   "page": 16,
+   "section": "Làn đường cho carpool/HOV",
+   "quote": "chỉ dành cho carpool, xe buýt, mô tô"
+  }
+ },
+ "q-38785b": {
+  "q": "Bạn muốn rẽ phải ở ngã tư sắp tới và có làn xe đạp. Bạn nên:",
+  "choices": {
+   "a": "Chuyển vào làn xe đạp (khi an toàn) rồi mới rẽ",
+   "b": "Rẽ từ làn hiện tại, không đi vào làn xe đạp",
+   "c": "Chờ đến hết làn xe đạp rồi mới rẽ"
+  },
+  "explain": "Khi rẽ phải, chuyển vào làn xe đạp lúc còn cách chỗ rẽ không quá 200 feet, rồi mới rẽ.",
+  "ref": {
+   "page": 18,
+   "section": "Làn đường dành cho xe đạp",
+   "quote": "trong làn đường dành cho xe đạp trong vòng 200 feet"
+  }
+ },
+ "q-53942e": {
+  "q": "Làn bên trái trên đường nhiều làn thường dùng để:",
+  "choices": {
+   "a": "Vượt xe hoặc rẽ trái",
+   "b": "Xe chạy chậm hơn dòng xe",
+   "c": "Dừng đỗ tạm"
+  },
+  "explain": "Dùng làn bên trái để vượt hoặc rẽ trái.",
+  "ref": {
+   "page": 15,
+   "section": "Chọn làn đường",
+   "quote": "sử dụng làn đường bên trái để vượt hoặc rẽ trái"
+  }
+ },
+ "q-f8f705": {
+  "q": "Cách đổi làn đúng nhất là:",
+  "choices": {
+   "a": "Bật đèn báo, nhìn gương, quay đầu kiểm tra điểm mù rồi đổi làn",
+   "b": "Bật đèn báo, nhìn hai gương rồi đổi làn ngay",
+   "c": "Nhìn gương, quay đầu nhìn qua vai rồi đổi làn mà không cần bật đèn"
+  },
+  "explain": "Phải báo hiệu, nhìn gương và kiểm tra điểm mù.",
+  "ref": {
+   "page": 15,
+   "section": "Đổi làn đường",
+   "quote": "nhìn qua vai theo hướng bạn định di chuyển"
+  }
+ },
+ "q-8a9694": {
+  "q": "Bạn đang chạy ở làn trái của đường hai làn cùng chiều, nhiều xe vượt bạn bên phải và xe sau muốn chạy nhanh hơn. Bạn nên:",
+  "choices": {
+   "a": "Chuyển sang làn phải khi an toàn",
+   "b": "Giữ nguyên làn để không cản dòng xe",
+   "c": "Lái lên lề trái cho xe sau vượt"
+  },
+  "explain": "Làn trái để vượt; nếu chạy chậm hơn dòng xe, hãy sang phải.",
+  "ref": {
+   "page": 50,
+   "section": "Đông xe hoặc thời tiết xấu",
+   "quote": "hãy chuyển sang bên phải"
+  }
+ },
+ "q-275ebe": {
+  "q": "Làn bạn đang chạy được kẻ bằng các vạch trắng đứt đoạn to và dày. Điều đó cho biết:",
+  "choices": {
+   "a": "Làn sắp hết hoặc là làn ra khỏi xa lộ",
+   "b": "Làn dành riêng cho các xe muốn chạy nhanh",
+   "c": "Được dừng xe tạm thời"
+  },
+  "explain": "Chuẩn bị ra khỏi xa lộ hoặc nhập làn, và tìm biển báo đi kèm.",
+  "ref": {
+   "page": 14,
+   "section": "Dấu hiệu hết làn đường",
+   "quote": "hãy chuẩn bị ra khỏi xa lộ hoặc sắp hết làn đường"
+  }
+ },
+ "q-7bced8": {
+  "q": "Hai vạch liền màu trắng giữa làn thường và làn HOV (carpool) có nghĩa là:",
+  "choices": {
+   "a": "Không được chuyển làn qua vạch này",
+   "b": "Được chuyển làn qua vạch nếu thấy an toàn",
+   "c": "Chỉ xe máy được chạy qua"
+  },
+  "explain": "Chờ tới đoạn có vạch trắng đứt mới được chuyển làn.",
+  "ref": {
+   "page": 14,
+   "section": "Vạch kẻ đường",
+   "quote": "Không bao giờ chuyển làn đường trên hai vạch liền màu trắng"
+  }
+ },
+ "q-59f32c": {
+  "q": "Một hàng hình tam giác trắng vẽ ngang làn đường (vạch nhường đường) cho biết:",
+  "choices": {
+   "a": "Chỗ bạn phải nhường đường hoặc dừng lại",
+   "b": "Chỗ được phép vượt xe",
+   "c": "Phía trước có gờ giảm tốc, cần chạy chậm lại"
+  },
+  "explain": "Các tam giác chĩa về phía xe đang tới, chỉ chỗ phải nhường đường hoặc dừng.",
+  "ref": {
+   "page": 14,
+   "section": "Vạch nhường đường",
+   "quote": "Vạch nhường đường là một đường hình tam giác màu trắng"
+  }
+ },
+ "q-7d48fc": {
+  "q": "Ở giao lộ không có biển STOP hay YIELD, ai được đi trước?",
+  "choices": {
+   "a": "Xe đến trước; nếu đến cùng lúc thì nhường xe bên phải",
+   "b": "Xe bên trái luôn được đi trước, còn xe bên phải phải chờ",
+   "c": "Xe lớn hơn, vì cần nhiều chỗ để dừng"
+  },
+  "explain": "Xe đến giao lộ trước có quyền ưu tiên; cùng lúc thì xe bên phải đi trước.",
+  "ref": {
+   "page": 39,
+   "section": "Quy tắc quyền ưu tiên – Giao lộ",
+   "quote": "xe nào đến giao lộ trước sẽ có quyền ưu tiên"
+  }
+ },
+ "q-d49050": {
+  "q": "Ở ngã tư có biển STOP ở cả bốn góc, bạn làm gì?",
+  "choices": {
+   "a": "Dừng hẳn, xe đến trước đi trước; cùng lúc thì nhường xe bên phải",
+   "b": "Dừng hẳn; xe đi thẳng luôn được đi trước xe rẽ",
+   "c": "Chỉ cần chạy chậm lại, không cần dừng hẳn nếu không thấy xe nào tới"
+  },
+  "explain": "Ngã tư 4 biển STOP: dừng trước, rồi theo quy tắc ưu tiên như giao lộ thường.",
+  "ref": {
+   "page": 39,
+   "section": "Quy tắc quyền ưu tiên – Giao lộ",
+   "quote": "có biển báo dừng ở cả bốn góc"
+  }
+ },
+ "q-502735": {
+  "q": "Ở ngã ba chữ T không có biển STOP hay YIELD, ai được đi trước?",
+  "choices": {
+   "a": "Xe và người trên đường chạy xuyên suốt (đường không bị cắt ngang)",
+   "b": "Xe từ đường cụt đi ra, vì họ đã phải dừng chờ lâu hơn các xe khác",
+   "c": "Xe nào tới giao lộ trước thì được quyền đi trước"
+  },
+  "explain": "Ở ngã ba chữ T, xe và người trên đường chạy xuyên suốt (đường không bị cắt ngang) được đi trước.",
+  "ref": {
+   "page": 39,
+   "section": "Quy tắc quyền ưu tiên – Giao lộ",
+   "quote": "trên đường đi qua (tiếp tục đi thẳng) có quyền ưu tiên"
+  }
+ },
+ "q-3d466a": {
+  "q": "Khi vào bùng binh (roundabout), bạn phải:",
+  "choices": {
+   "a": "Nhường đường cho các xe đã ở trong bùng binh",
+   "b": "Đi trước, vì xe đang ở trong bùng binh phải nhường xe mới vào",
+   "c": "Dừng hẳn trong bùng binh để xe khác vào"
+  },
+  "explain": "Nhường cho tất cả xe đã ở trong bùng binh.",
+  "ref": {
+   "page": 40,
+   "section": "Bùng binh",
+   "quote": "đã ở trong bùng binh"
+  }
+ },
+ "q-1438dc": {
+  "q": "Bạn đang dừng ở ngã tư và muốn rẽ trái. Bạn nên:",
+  "choices": {
+   "a": "Nhường xe ngược chiều đang tới gần, chỉ rẽ khi đủ an toàn",
+   "b": "Rẽ trước, vì xe ngược chiều phải nhường bạn",
+   "c": "Rẽ ngay nếu không có người đi bộ"
+  },
+  "explain": "Xe rẽ trái phải nhường xe ngược chiều đang tới gần; chờ đến khi đủ khoảng trống an toàn rồi mới rẽ.",
+  "ref": {
+   "page": 39,
+   "section": "Quy tắc quyền ưu tiên – Giao lộ",
+   "quote": "nhường quyền ưu tiên cho bất kỳ người đi bộ hoặc xe nào đang đến gần"
+  }
+ },
+ "q-a5f563": {
+  "q": "Người đi bộ đang băng qua trước xe bạn ở lối qua đường không kẻ vạch. Bạn nên:",
+  "choices": {
+   "a": "Dừng lại và để người đi bộ qua",
+   "b": "Lái vòng qua người đi bộ",
+   "c": "Bấm còi rồi đi tiếp"
+  },
+  "explain": "Người đi bộ có quyền ưu tiên ở lối qua đường, dù có kẻ vạch hay không.",
+  "ref": {
+   "page": 41,
+   "section": "Người đi bộ – Lối băng qua đường",
+   "quote": "dù có vạch kẻ đường hay không"
+  }
+ },
+ "q-184be6": {
+  "q": "Người đi bộ cầm gậy trắng hoặc có chó dẫn đường chuẩn bị qua đường. Bạn nên:",
+  "choices": {
+   "a": "Dừng lại và chờ, họ luôn có quyền ưu tiên",
+   "b": "Bấm còi để họ biết có xe đang tới",
+   "c": "Lái thật chậm và vòng qua phía sau lưng họ"
+  },
+  "explain": "Người khiếm thị dùng gậy trắng hoặc có chó dẫn đường luôn được ưu tiên. Đừng bấm còi.",
+  "ref": {
+   "page": 42,
+   "section": "Người mù đi bộ",
+   "quote": "đều có quyền ưu tiên tại mọi thời điểm"
+  }
+ },
+ "q-d529a8": {
+  "q": "Một người đi xe lăn điện đã vào lối qua đường ở giao lộ. Bạn nên:",
+  "choices": {
+   "a": "Dừng sau vạch và chờ đến khi họ qua hết đường",
+   "b": "Đi tiếp nếu họ dừng lại giữa đường",
+   "c": "Đi ngay khi xe lăn đã qua khỏi phần đường trước xe bạn"
+  },
+  "explain": "Phải chờ đến khi người đó qua đường an toàn.",
+  "ref": {
+   "page": 41,
+   "section": "Người đi bộ",
+   "quote": "hãy dừng lại ở vạch giới hạn và cho phép người đi bộ băng qua đường"
+  }
+ },
+ "q-e2464b": {
+  "q": "Đèn đang xanh nhưng phía bên kia ngã tư đang kẹt xe. Bạn nên:",
+  "choices": {
+   "a": "Chờ, chỉ vào ngã tư khi chắc chắn qua hết được",
+   "b": "Chạy vào giữa ngã tư rồi chờ xe phía trước đi",
+   "c": "Chạy lên lề bên phải để vòng qua chỗ kẹt"
+  },
+  "explain": "Không vào giao lộ nếu không thể qua hết; bạn sẽ chặn giao thông.",
+  "ref": {
+   "page": 39,
+   "section": "Quyền ưu tiên – Giao lộ",
+   "quote": "chặn giao lộ khi không có đủ khoảng trống để băng qua hoàn toàn"
+  }
+ },
+ "q-db69db": {
+  "q": "Xe cấp cứu hú còi, chớp đèn đỏ đang chạy tới gần. Bạn phải:",
+  "choices": {
+   "a": "Lái sát vào lề phải và dừng cho đến khi xe cấp cứu đi qua",
+   "b": "Dừng ngay tại chỗ, ở giữa làn của bạn",
+   "c": "Tăng tốc chạy lên phía trước để mở đường cho xe cấp cứu đi"
+  },
+  "explain": "Nhường cho xe cấp cứu: tấp sát lề phải và dừng.",
+  "ref": {
+   "page": 45,
+   "section": "Xe cấp cứu",
+   "quote": "dừng xe cho đến k"
+  }
+ },
+ "q-fb5810": {
+  "q": "Khi chạy sau xe cứu hỏa đang làm nhiệm vụ, bạn phải giữ cách xa ít nhất bao nhiêu?",
+  "choices": {
+   "a": "300 feet",
+   "b": "100 feet",
+   "c": "500 feet"
+  },
+  "explain": "Không chạy theo sau xe cứu hỏa, xe cấp cứu đang hú còi gần hơn 300 feet.",
+  "ref": {
+   "page": 45,
+   "section": "Xe cấp cứu",
+   "quote": "trong vòng 300 feet"
+  },
+  "number": {
+   "what": "Cách xe cứu hỏa, xe cấp cứu đang làm nhiệm vụ",
+   "value": "300 feet"
+  },
+  "pool": [
+   "100 feet",
+   "200 feet",
+   "250 feet",
+   "400 feet",
+   "500 feet",
+   "600 feet",
+   "1.000 feet"
+  ]
+ },
+ "q-6e26a4": {
+  "q": "Bạn đang ở trong giao lộ thì nghe còi xe cấp cứu phía sau. Bạn nên:",
+  "choices": {
+   "a": "Đi hết qua giao lộ rồi mới tấp vào lề phải và dừng",
+   "b": "Dừng ngay trong giao lộ để xe cấp cứu có thể vượt qua",
+   "c": "Lùi xe ra khỏi giao lộ rồi tấp vào lề"
+  },
+  "explain": "Không dừng trong giao lộ; đi qua rồi mới tấp vào lề.",
+  "ref": {
+   "page": 45,
+   "section": "Xe cấp cứu",
+   "quote": "hãy tiếp tục đi qua giao lộ"
+  }
+ },
+ "q-6d650e": {
+  "q": "Phía trước có xe cấp cứu hoặc xe công trình đang dừng bên đường, bật đèn cảnh báo. Theo luật “Move Over” bạn phải:",
+  "choices": {
+   "a": "Chuyển sang làn khác nếu an toàn; nếu không được thì giảm tốc độ",
+   "b": "Giữ nguyên tốc độ và làn đường của mình, vì xe đó đã đỗ ở ngoài lề",
+   "c": "Dừng hẳn trên làn của mình cho đến khi xe đó đi"
+  },
+  "explain": "Chuyển sang làn xa xe đó nếu an toàn; nếu không được thì chạy chậm lại.",
+  "ref": {
+   "page": 45,
+   "section": "Tránh sang một bên và chạy chậm lại",
+   "quote": "hãy vượt lên và giảm tốc độ"
+  }
+ },
+ "q-c319cf": {
+  "q": "Xe buýt trường học phía trước bắt đầu chớp đèn vàng. Bạn nên:",
+  "choices": {
+   "a": "Giảm tốc độ và chuẩn bị dừng",
+   "b": "Dừng ngay lập tức và đứng yên",
+   "c": "Thận trọng vượt xe buýt bên trái"
+  },
+  "explain": "Đèn vàng nhấp nháy: xe buýt chuẩn bị dừng cho học sinh.",
+  "ref": {
+   "page": 50,
+   "section": "Khu vực có trẻ em",
+   "quote": "phải chạy chậm lại và chuẩn bị dừng"
+  }
+ },
+ "q-326a64": {
+  "q": "Xe buýt trường học dừng và nhấp nháy đèn đỏ. Bạn phải:",
+  "choices": {
+   "a": "Dừng lại, dù bạn đi từ hướng nào, cho đến khi đèn đỏ tắt",
+   "b": "Giảm xuống 25 dặm/giờ rồi vượt qua xe buýt thật cẩn thận",
+   "c": "Chỉ dừng nếu bạn chạy cùng chiều với xe buýt"
+  },
+  "explain": "Đèn đỏ nhấp nháy trên xe buýt: xe mọi hướng phải dừng (trừ khi bạn ở bên kia đường có dải phân cách).",
+  "ref": {
+   "page": 51,
+   "section": "Khu vực có trẻ em",
+   "quote": "bạn phải dừng ở bất cứ chiều nào"
+  }
+ },
+ "q-509797": {
+  "q": "Xe buýt trường học nhấp nháy đèn đỏ ở phía bên kia đường có dải phân cách. Bạn:",
+  "choices": {
+   "a": "Không cần dừng, nhưng vẫn quan sát cẩn thận",
+   "b": "Phải dừng hẳn cho đến khi đèn đỏ tắt",
+   "c": "Chạy chậm lại và bấm còi báo cho học sinh biết"
+  },
+  "explain": "Nếu xe buýt ở bên kia đường có dải phân cách, hoặc đường mỗi chiều có từ hai làn trở lên, bạn không phải dừng.",
+  "ref": {
+   "page": 51,
+   "section": "Khu vực có trẻ em",
+   "quote": "bạn không cần phải dừng lại"
+  }
+ },
+ "q-d3876b": {
+  "q": "Ở bùng binh có nhiều làn, muốn rẽ phải bạn nên:",
+  "choices": {
+   "a": "Vào làn bên phải và ra ở làn bên phải",
+   "b": "Vào làn bên trái rồi cắt sang phải ở lối ra",
+   "c": "Vào làn nào cũng được"
+  },
+  "explain": "Chọn làn vào và ra theo hướng bạn muốn đi.",
+  "ref": {
+   "page": 40,
+   "section": "Bùng binh",
+   "quote": "Hãy chọn làn đường bên phải và lối ra trong làn đường bên phải"
+  }
+ },
+ "q-970175": {
+  "q": "Bạn lỡ (huốt) lối ra trong bùng binh. Bạn nên:",
+  "choices": {
+   "a": "Tiếp tục đi vòng đến khi trở lại lối ra",
+   "b": "Dừng lại rồi lùi xe",
+   "c": "Đi ngược chiều một đoạn ngắn cho nhanh tới lối ra"
+  },
+  "explain": "Không dừng, không lùi; đi thêm một vòng.",
+  "ref": {
+   "page": 40,
+   "section": "Bùng binh",
+   "quote": "Nếu bị lỡ chỗ rẽ, hãy tiếp tục đi vòng"
+  }
+ },
+ "q-936e46": {
+  "q": "Xe nào bắt buộc phải dừng trước khi băng qua đường ray?",
+  "choices": {
+   "a": "Xe có biển báo vật liệu nguy hiểm hình thoi",
+   "b": "Xe bán tải kéo thuyền",
+   "c": "Mọi xe có từ ba trục bánh trở lên, kể cả xe khách"
+  },
+  "explain": "Xe buýt, xe buýt trường học và xe chở vật liệu nguy hiểm phải dừng trước đường ray; hãy để ý khi chạy sau chúng.",
+  "ref": {
+   "page": 50,
+   "section": "Xe chở vật liệu nguy hiểm",
+   "quote": "Các phương tiện có biển báo này phải dừng lại trước khi"
+  }
+ },
+ "q-8748b3": {
+  "q": "Trên đường núi dốc và hẹp có biển này, xe bạn đang xuống dốc thì gặp một xe đang lên dốc, và không xe nào qua được. Bạn phải:",
+  "choices": {
+   "a": "Lùi lại cho đến khi xe đang lên dốc qua được",
+   "b": "Đứng yên, chờ xe đang lên dốc lùi lại",
+   "c": "Bấm còi để xe đang lên dốc biết và nhường đường"
+  },
+  "explain": "Xe lên dốc được quyền ưu tiên, vì xe đang xuống dốc dễ điều khiển hơn khi lùi ngược lên dốc.",
+  "ref": {
+   "page": 42,
+   "section": "Đường núi",
+   "quote": "thì xe lên dốc được quyền ưu tiên"
+  }
+ },
+ "q-6c982a": {
+  "q": "Luật Tốc độ Căn bản của California yêu cầu điều gì?",
+  "choices": {
+   "a": "Không bao giờ lái nhanh hơn mức an toàn với điều kiện hiện tại",
+   "b": "Luôn lái đúng bằng tốc độ ghi trên biển, dù trời xấu",
+   "c": "Chạy theo tốc độ của dòng xe xung quanh"
+  },
+  "explain": "Không bao giờ lái nhanh hơn mức an toàn với điều kiện lúc đó.",
+  "ref": {
+   "page": 67,
+   "section": "Tốc độ (Luật tốc độ căn bản)",
+   "quote": "luật tốc độ cơ bản"
+  }
+ },
+ "q-8e6401": {
+  "q": "Khi nào bạn có thể bị phạt chạy quá nhanh dù vẫn dưới tốc độ ghi trên biển?",
+  "choices": {
+   "a": "Khi điều kiện đường xá hoặc thời tiết đòi hỏi chạy chậm hơn",
+   "b": "Không bao giờ, vì dưới tốc độ biển luôn hợp pháp",
+   "c": "Chỉ khi đến gần khúc cua gấp"
+  },
+  "explain": "Theo Luật Tốc độ Căn bản, tốc độ phải an toàn với điều kiện.",
+  "ref": {
+   "page": 50,
+   "section": "Đông xe hoặc thời tiết xấu",
+   "quote": "bạn phải lái chậm hơn khi đông xe hoặc thời tiết xấu"
+  }
+ },
+ "q-cfaa26": {
+  "q": "Xa lộ có biển giới hạn 65 dặm/giờ nghĩa là:",
+  "choices": {
+   "a": "65 là mức tối đa, chỉ nên chạy tới mức đó khi đường tốt",
+   "b": "Phải luôn chạy đúng 65 dặm/giờ khi đường vắng",
+   "c": "Được chạy nhanh hơn 65 nếu không có xe khác"
+  },
+  "explain": "65 là tốc độ tối đa trong điều kiện tốt, không phải tốc độ bắt buộc.",
+  "ref": {
+   "page": 67,
+   "section": "Tốc độ",
+   "quote": "là 65 dặm một giờ"
+  }
+ },
+ "q-9d5f95": {
+  "q": "Trừ khi có biển khác, tốc độ tối đa trên hầu hết xa lộ California là:",
+  "choices": {
+   "a": "65 dặm/giờ",
+   "b": "55 dặm/giờ",
+   "c": "70 dặm/giờ"
+  },
+  "explain": "Hầu hết xa lộ: 65 dặm/giờ; một số đoạn có biển 70.",
+  "ref": {
+   "page": 67,
+   "section": "Tốc độ",
+   "quote": "là 65 dặm một giờ"
+  },
+  "number": {
+   "what": "Tốc độ tối đa trên hầu hết xa lộ",
+   "value": "65 dặm/giờ"
+  },
+  "pool": [
+   "50 dặm/giờ",
+   "55 dặm/giờ",
+   "60 dặm/giờ",
+   "70 dặm/giờ",
+   "75 dặm/giờ",
+   "80 dặm/giờ"
+  ]
+ },
+ "q-64efc7": {
+  "q": "Trên xa lộ hai làn không có dải phân cách, tốc độ tối đa (nếu không có biển) là:",
+  "choices": {
+   "a": "55 dặm/giờ",
+   "b": "65 dặm/giờ",
+   "c": "45 dặm/giờ"
+  },
+  "explain": "55 dặm/giờ trên xa lộ hai làn không có dải phân cách.",
+  "ref": {
+   "page": 67,
+   "section": "Tốc độ",
+   "quote": "55 dặm một giờ trên xa lộ hai làn không có dải phân cách"
+  },
+  "number": {
+   "what": "Xa lộ hai làn không có dải phân cách",
+   "value": "55 dặm/giờ"
+  },
+  "pool": [
+   "35 dặm/giờ",
+   "40 dặm/giờ",
+   "45 dặm/giờ",
+   "50 dặm/giờ",
+   "60 dặm/giờ",
+   "65 dặm/giờ",
+   "70 dặm/giờ"
+  ]
+ },
+ "q-6f5fb6": {
+  "q": "Khi kéo rơ-moóc, bạn phải:",
+  "choices": {
+   "a": "Chạy tối đa 55 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+   "b": "Chạy theo tốc độ ghi trên biển, kể cả 70 dặm/giờ",
+   "c": "Luôn chạy ở làn trái để xe khác dễ vượt bên phải"
+  },
+  "explain": "Xe kéo rơ-moóc: tối đa 55 dặm/giờ, đi làn phải ngoài cùng.",
+  "ref": {
+   "page": 67,
+   "section": "Quản lý tốc độ của bạn",
+   "quote": "kéo theo rơ moóc"
+  },
+  "number": {
+   "what": "Khi kéo rơ-moóc",
+   "value": "55 dặm/giờ"
+  },
+  "pool": [
+   "Chạy tối đa 35 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+   "Chạy tối đa 40 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+   "Chạy tối đa 45 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+   "Chạy tối đa 50 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+   "Chạy tối đa 60 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+   "Chạy tối đa 65 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm",
+   "Chạy tối đa 70 dặm/giờ, ở làn phải ngoài cùng hoặc làn xe chậm"
+  ]
+ },
+ "q-361e61": {
+  "q": "Ở khu dân cư hoặc khu thương mại, nếu không có biển, tốc độ giới hạn là:",
+  "choices": {
+   "a": "25 dặm/giờ",
+   "b": "35 dặm/giờ",
+   "c": "15 dặm/giờ"
+  },
+  "explain": "Khu thương mại/dân cư: 25 dặm/giờ trừ khi có biển khác.",
+  "ref": {
+   "page": 52,
+   "section": "Khu thương mại hoặc khu dân cư",
+   "quote": "vận tốc giới hạn là 25 dặm một giờ, trừ khi có biển báo khác"
+  },
+  "number": {
+   "what": "Khu dân cư, khu thương mại",
+   "value": "25 dặm/giờ"
+  },
+  "pool": [
+   "15 dặm/giờ",
+   "20 dặm/giờ",
+   "30 dặm/giờ",
+   "35 dặm/giờ",
+   "40 dặm/giờ",
+   "45 dặm/giờ"
+  ]
+ },
+ "q-5974e8": {
+  "q": "Khi có trẻ em, trong vòng 500 feet quanh trường học, tốc độ tối đa (nếu không có biển khác) là:",
+  "choices": {
+   "a": "25 dặm/giờ",
+   "b": "15 dặm/giờ",
+   "c": "35 dặm/giờ"
+  },
+  "explain": "25 dặm/giờ trong vòng 500 feet từ trường học; một số khu có thể thấp đến 15.",
+  "ref": {
+   "page": 50,
+   "section": "Khu vực có trẻ em",
+   "quote": "trong phạm vi 500 feet tính từ trường học"
+  },
+  "number": {
+   "what": "Gần trường học khi có trẻ em (trong 500 feet)",
+   "value": "25 dặm/giờ"
+  },
+  "pool": [
+   "10 dặm/giờ",
+   "15 dặm/giờ",
+   "20 dặm/giờ",
+   "30 dặm/giờ",
+   "35 dặm/giờ",
+   "40 dặm/giờ"
+  ]
+ },
+ "q-fb8627": {
+  "q": "Trong 100 feet cuối trước một giao lộ không có đèn hay biển, nếu bạn không nhìn được 100 feet về hai phía đường ngang, tốc độ tối đa là:",
+  "choices": {
+   "a": "15 dặm/giờ",
+   "b": "25 dặm/giờ",
+   "c": "20 dặm/giờ"
+  },
+  "explain": "Giao lộ bị khuất tầm nhìn: tối đa 15 dặm/giờ.",
+  "ref": {
+   "page": 51,
+   "section": "Các giao lộ bị khuất",
+   "quote": "vận tốc giới hạn tại một giao lộ bị khuất là 15 dặm/giờ"
+  },
+  "number": {
+   "what": "Giao lộ khuất tầm nhìn (100 feet cuối)",
+   "value": "15 dặm/giờ"
+  },
+  "pool": [
+   "5 dặm/giờ",
+   "10 dặm/giờ",
+   "20 dặm/giờ",
+   "25 dặm/giờ",
+   "30 dặm/giờ",
+   "35 dặm/giờ"
+  ]
+ },
+ "q-58440f": {
+  "q": "Tốc độ giới hạn trong đường hẻm (alley) là:",
+  "choices": {
+   "a": "15 dặm/giờ",
+   "b": "25 dặm/giờ",
+   "c": "10 dặm/giờ"
+  },
+  "explain": "Đường hẻm: 15 dặm/giờ.",
+  "ref": {
+   "page": 51,
+   "section": "Đường hẻm",
+   "quote": "vận tốc giới hạn trong đường ngõ là 15 dặm một giờ"
+  },
+  "number": {
+   "what": "Đường hẻm (alley)",
+   "value": "15 dặm/giờ"
+  },
+  "pool": [
+   "5 dặm/giờ",
+   "10 dặm/giờ",
+   "20 dặm/giờ",
+   "25 dặm/giờ",
+   "30 dặm/giờ",
+   "35 dặm/giờ"
+  ]
+ },
+ "q-40b96c": {
+  "q": "Theo sổ tay lái xe, đường hẻm là đường rộng dưới bao nhiêu?",
+  "choices": {
+   "a": "25 feet",
+   "b": "15 feet",
+   "c": "40 feet"
+  },
+  "explain": "Đường hẻm là đường rộng dưới 25 feet.",
+  "ref": {
+   "page": 51,
+   "section": "Đường hẻm",
+   "quote": "rộng dưới 25 feet"
+  },
+  "number": {
+   "what": "Đường hẻm là đường rộng dưới",
+   "value": "25 feet"
+  },
+  "pool": [
+   "10 feet",
+   "15 feet",
+   "20 feet",
+   "30 feet",
+   "35 feet",
+   "40 feet",
+   "50 feet"
+  ]
+ },
+ "q-959cb8": {
+  "q": "Trong vòng 100 feet trước đường ray không có đèn hay cổng chắn, nếu bạn không nhìn được 400 feet về cả hai phía, tốc độ tối đa là:",
+  "choices": {
+   "a": "15 dặm/giờ",
+   "b": "25 dặm/giờ",
+   "c": "10 dặm/giờ"
+  },
+  "explain": "Gần đường ray (trong 100 feet) mà không nhìn được 400 feet về hai phía: tối đa 15 dặm/giờ.",
+  "ref": {
+   "page": 51,
+   "section": "Gần đường ray xe lửa",
+   "quote": "trong vòng 100 feet nơi có đường xe lửa"
+  },
+  "number": {
+   "what": "Đường ray khuất tầm nhìn (100 feet cuối)",
+   "value": "15 dặm/giờ"
+  },
+  "pool": [
+   "5 dặm/giờ",
+   "10 dặm/giờ",
+   "20 dặm/giờ",
+   "25 dặm/giờ",
+   "30 dặm/giờ",
+   "35 dặm/giờ"
+  ]
+ },
+ "q-1d5d7b": {
+  "q": "Lái xe quá chậm có thể bị phạt không?",
+  "choices": {
+   "a": "Có, nếu bạn cản trở dòng xe bình thường",
+   "b": "Không, vì chạy chậm lúc nào cũng an toàn",
+   "c": "Chỉ bị phạt khi chạy trên đường đất"
+  },
+  "explain": "Không được cản trở giao thông bình thường bằng cách lái quá chậm.",
+  "ref": {
+   "page": 50,
+   "section": "Đông xe hoặc thời tiết xấu",
+   "quote": "nếu bạn lái xe nhanh hơn hoặc chậm hơn giới hạn tốc độ, bạn có thể bị phạt"
+  }
+ },
+ "q-b1f14d": {
+  "q": "Va chạm thường xảy ra nhiều hơn khi:",
+  "choices": {
+   "a": "Một xe chạy nhanh hơn hoặc chậm hơn dòng xe",
+   "b": "Tất cả xe chạy gần cùng tốc độ",
+   "c": "Một làn chạy nhanh hơn các làn khác"
+  },
+  "explain": "Xe chạy nhanh hơn hoặc chậm hơn hẳn dòng xe dễ gây va chạm.",
+  "ref": {
+   "page": 77,
+   "section": "Các nguyên nhân gây ra đâm xe",
+   "quote": "một phương tiện đang đi nhanh hơn hoặc chậm hơn so với luồng giao thông"
+  }
+ },
+ "q-3e9167": {
+  "q": "Khi vượt xe buýt hoặc xe điện đang dừng đón khách có khu an toàn cho hành khách, tốc độ tối đa là:",
+  "choices": {
+   "a": "10 dặm/giờ",
+   "b": "15 dặm/giờ",
+   "c": "25 dặm/giờ"
+  },
+  "explain": "Được vượt nhưng không quá 10 dặm/giờ.",
+  "ref": {
+   "page": 43,
+   "section": "Xe buýt, xe điện, xe đẩy",
+   "quote": "10 dặm một giờ"
+  },
+  "number": {
+   "what": "Vượt xe buýt, xe điện đang đón khách có khu an toàn",
+   "value": "10 dặm/giờ"
+  },
+  "pool": [
+   "5 dặm/giờ",
+   "15 dặm/giờ",
+   "20 dặm/giờ",
+   "25 dặm/giờ",
+   "30 dặm/giờ"
+  ]
+ },
+ "q-d88c99": {
+  "q": "Đường ướt, bạn nên giảm tốc độ khoảng:",
+  "choices": {
+   "a": "5 đến 10 dặm/giờ",
+   "b": "Một nửa tốc độ",
+   "c": "Không cần giảm"
+  },
+  "explain": "Đường ướt: giảm 5–10 dặm/giờ.",
+  "ref": {
+   "page": 61,
+   "section": "Bề mặt trơn trượt",
+   "quote": "đường ướt: giảm tốc độ 5 đến 10 dặm/giờ"
+  },
+  "number": {
+   "what": "Đường ướt: giảm khoảng",
+   "value": "5 đến 10 dặm/giờ"
+  },
+  "pool": [
+   "1 đến 2 dặm/giờ",
+   "2 đến 5 dặm/giờ",
+   "10 đến 15 dặm/giờ",
+   "15 đến 20 dặm/giờ",
+   "20 đến 25 dặm/giờ",
+   "25 đến 30 dặm/giờ"
+  ]
+ },
+ "q-94c17c": {
+  "q": "Trên đường có tuyết đóng cứng, bạn nên:",
+  "choices": {
+   "a": "Giảm một nửa tốc độ",
+   "b": "Giảm 5 dặm/giờ",
+   "c": "Bật chế độ giữ tốc độ (cruise control) để chạy đều"
+  },
+  "explain": "Tuyết đóng cứng: giảm tốc độ còn một nửa.",
+  "ref": {
+   "page": 61,
+   "section": "Bề mặt trơn trượt",
+   "quote": "tuyết đóng cứng: giảm một nửa vận tốc"
+  },
+  "number": {
+   "what": "Tuyết đóng cứng",
+   "value": "giảm một nửa tốc độ"
+  },
+  "pool": [
+   "Giảm một phần ba tốc độ",
+   "Giảm một phần tư tốc độ",
+   "Giảm một phần năm tốc độ",
+   "Giảm hai phần ba tốc độ",
+   "Giảm ba phần tư tốc độ"
+  ]
+ },
+ "q-c13918": {
+  "q": "Trên mặt đường có băng, tốc độ không nên quá:",
+  "choices": {
+   "a": "5 dặm/giờ",
+   "b": "15 dặm/giờ",
+   "c": "25 dặm/giờ"
+  },
+  "explain": "Băng: giảm tốc độ xuống không quá 5 dặm/giờ.",
+  "ref": {
+   "page": 61,
+   "section": "Bề mặt trơn trượt",
+   "quote": "không quá 5 dặm/giờ"
+  },
+  "number": {
+   "what": "Đường đóng băng: không quá",
+   "value": "5 dặm/giờ"
+  },
+  "pool": [
+   "10 dặm/giờ",
+   "15 dặm/giờ",
+   "20 dặm/giờ",
+   "25 dặm/giờ",
+   "30 dặm/giờ"
+  ]
+ },
+ "q-255c87": {
+  "q": "Sương mù hoặc mưa lớn khiến bạn chỉ nhìn được dưới 100 feet. Chạy nhanh hơn bao nhiêu thì không an toàn?",
+  "choices": {
+   "a": "30 dặm/giờ",
+   "b": "45 dặm/giờ",
+   "c": "15 dặm/giờ"
+  },
+  "explain": "Tầm nhìn dưới 100 feet: không quá 30 dặm/giờ.",
+  "ref": {
+   "page": 61,
+   "section": "Bề mặt trơn trượt",
+   "quote": "nếu bạn không thể nhìn xa hơn 100 feet"
+  },
+  "number": {
+   "what": "Sương mù, mưa lớn, nhìn dưới 100 feet: không nhanh hơn",
+   "value": "30 dặm/giờ"
+  },
+  "pool": [
+   "10 dặm/giờ",
+   "15 dặm/giờ",
+   "20 dặm/giờ",
+   "25 dặm/giờ",
+   "35 dặm/giờ",
+   "40 dặm/giờ",
+   "45 dặm/giờ"
+  ]
+ },
+ "q-c849d5": {
+  "q": "Trong điều kiện bình thường, nên giữ khoảng cách với xe phía trước ít nhất:",
+  "choices": {
+   "a": "3 giây",
+   "b": "1 giây",
+   "c": "Một chiều dài xe"
+  },
+  "explain": "Dùng quy tắc ba giây: khi xe trước qua một mốc, đếm đủ ba giây bạn mới tới mốc đó.",
+  "ref": {
+   "page": 57,
+   "section": "Bám sát",
+   "quote": "quy tắc ba giây"
+  },
+  "number": {
+   "what": "Khoảng cách với xe phía trước",
+   "value": "3 giây"
+  },
+  "pool": [
+   "1 giây",
+   "2 giây",
+   "4 giây",
+   "5 giây",
+   "6 giây",
+   "10 giây"
+  ]
+ },
+ "q-f91748": {
+  "q": "Khi theo sau xe mô tô, nên giữ khoảng cách:",
+  "choices": {
+   "a": "4 giây",
+   "b": "2 giây",
+   "c": "1 giây"
+  },
+  "explain": "Theo sau xe mô tô, giữ khoảng cách bốn giây.",
+  "ref": {
+   "page": 44,
+   "section": "Xe gắn máy",
+   "quote": "giữ khoảng cách theo sau là bốn giây"
+  },
+  "number": {
+   "what": "Khoảng cách khi theo sau xe mô tô",
+   "value": "4 giây"
+  },
+  "pool": [
+   "1 giây",
+   "2 giây",
+   "3 giây",
+   "5 giây",
+   "6 giây",
+   "10 giây"
+  ]
+ },
+ "q-53c6d2": {
+  "q": "Bạn nên nhìn xa về phía trước khoảng bao nhiêu?",
+  "choices": {
+   "a": "Đoạn đường xe chạy trong khoảng 10 giây trở lên",
+   "b": "Đoạn đường xe chạy trong khoảng 2 giây",
+   "c": "Chỉ nhìn đuôi xe phía trước"
+  },
+  "explain": "Nhìn trước đoạn đường xe sẽ chạy trong khoảng 10 giây để sớm thấy nguy hiểm.",
+  "ref": {
+   "page": 57,
+   "section": "Quan sát",
+   "quote": "ít nhất 10 giây"
+  },
+  "number": {
+   "what": "Nhìn xa phía trước",
+   "value": "10 giây"
+  },
+  "pool": [
+   "Đoạn đường xe chạy trong khoảng 2 giây trở lên",
+   "Đoạn đường xe chạy trong khoảng 3 giây trở lên",
+   "Đoạn đường xe chạy trong khoảng 4 giây trở lên",
+   "Đoạn đường xe chạy trong khoảng 5 giây trở lên",
+   "Đoạn đường xe chạy trong khoảng 15 giây trở lên",
+   "Đoạn đường xe chạy trong khoảng 20 giây trở lên",
+   "Đoạn đường xe chạy trong khoảng 30 giây trở lên"
+  ]
+ },
+ "q-74620c": {
+  "q": "Điều nào là thói quen lái xe an toàn?",
+  "choices": {
+   "a": "Luôn di chuyển mắt quan sát xung quanh",
+   "b": "Chỉ nhìn chằm chằm vào giữa đường",
+   "c": "Dùng đèn pha chiếu xa trong sương mù"
+  },
+  "explain": "Mắt phải luôn di chuyển, quan sát xung quanh.",
+  "ref": {
+   "page": 57,
+   "section": "Quan sát",
+   "quote": "luôn để mắt di chuyển"
+  }
+ },
+ "q-baad6a": {
+  "q": "Một xe bất ngờ chen vào ngay trước đầu xe bạn. Bạn nên:",
+  "choices": {
+   "a": "Nhả chân ga để giãn khoảng cách",
+   "b": "Đạp phanh gấp ngay",
+   "c": "Tăng tốc để vượt lên tránh xe đó"
+  },
+  "explain": "Nhả ga để giãn lại khoảng cách.",
+  "ref": {
+   "page": 57,
+   "section": "Bám sát",
+   "quote": "nhấc chân ra khỏi bàn đạp ga"
+  }
+ },
+ "q-63888d": {
+  "q": "Có xe bám sát đuôi bạn. Bạn nên:",
+  "choices": {
+   "a": "Đổi làn (khi an toàn) để xe đó vượt",
+   "b": "Tăng tốc để giữ khoảng cách với xe đó",
+   "c": "Đạp nhẹ phanh để cảnh báo"
+  },
+  "explain": "Đừng đối đầu: để xe bám đuôi vượt lên, và chừa thêm khoảng trống phía trước.",
+  "ref": {
+   "page": 57,
+   "section": "Không gian phía sau",
+   "quote": "cho phép người bám đuôi đi qua"
+  }
+ },
+ "q-790f38": {
+  "q": "Bạn nên tăng khoảng cách với xe phía trước khi:",
+  "choices": {
+   "a": "Đang bị một xe khác bám đuôi",
+   "b": "Đang theo sau xe nhỏ",
+   "c": "Đang chạy chậm hơn tốc độ biển"
+  },
+  "explain": "Khi bị bám đuôi, chừa thêm khoảng trống phía trước để tránh phải phanh gấp.",
+  "ref": {
+   "page": 57,
+   "section": "Không gian phía sau",
+   "quote": "xe bám sát ngay sau bạn"
+  }
+ },
+ "q-eff475": {
+  "q": "Ba lúc quan trọng nhất cần nhìn ra phía sau là trước khi:",
+  "choices": {
+   "a": "Lùi xe, đổi làn, hoặc giảm tốc đột ngột",
+   "b": "Quẹo gắt, lùi xe, hoặc qua giao lộ",
+   "c": "Đổi làn, qua giao lộ, hoặc giảm tốc đột ngột"
+  },
+  "explain": "Nhìn ra phía sau khi lùi xe, đổi làn, giảm tốc đột ngột.",
+  "ref": {
+   "page": 59,
+   "section": "Không gian phía sau",
+   "quote": "thường xuyên kiểm tra giao thông phía sau bạn"
+  }
+ },
+ "q-9191af": {
+  "q": "Khi kiểm tra điểm mù, bạn nên:",
+  "choices": {
+   "a": "Chỉ quay đầu nhìn qua vai, không xoay cả người hay tay lái",
+   "b": "Chỉ nhìn gương chiếu hậu, không cần quay đầu",
+   "c": "Xoay cả người lẫn tay lái ra phía sau để có thể nhìn cho thật rõ"
+  },
+  "explain": "Chỉ quay đầu nhìn qua vai; đừng xoay người hay xoay tay lái.",
+  "ref": {
+   "page": 58,
+   "section": "Điểm mù",
+   "quote": "không quay toàn bộ cơ thể hoặc tay lái"
+  }
+ },
+ "q-4b5795": {
+  "q": "Khi đi qua khu vực công trường, bạn nên:",
+  "choices": {
+   "a": "Thận trọng đi qua và không tò mò nhìn ngó",
+   "b": "Chạy chậm lại để xem công nhân",
+   "c": "Giảm khoảng cách với xe phía trước"
+  },
+  "explain": "Đi qua công trường cẩn thận, tập trung vào đường.",
+  "ref": {
+   "page": 49,
+   "section": "Công nhân làm đường và khu vực công trường",
+   "quote": "đi qua khu vực công trường một cách cẩn thận"
+  }
+ },
+ "q-1e21d4": {
+  "q": "Khi vào xa lộ, bạn nên chạy với tốc độ:",
+  "choices": {
+   "a": "Bằng hoặc gần bằng tốc độ các xe trên xa lộ",
+   "b": "Chậm hơn hẳn dòng xe để chờ chỗ trống",
+   "c": "Nhanh hơn hẳn dòng xe để chen vào cho kịp"
+  },
+  "explain": "Vào xa lộ với tốc độ gần bằng dòng xe.",
+  "ref": {
+   "page": 23,
+   "section": "Nhập làn và thoát",
+   "quote": "đi vào bằng hoặc gần bằng tốc độ các xe đang lưu thông"
+  }
+ },
+ "q-d9d9fd": {
+  "q": "Khi vào xa lộ, ai được đi trước?",
+  "choices": {
+   "a": "Các xe đang chạy trên xa lộ",
+   "b": "Xe đang chạy vào từ đường dẫn",
+   "c": "Xe nào lớn hơn"
+  },
+  "explain": "Xe đang chạy trên xa lộ được ưu tiên.",
+  "ref": {
+   "page": 23,
+   "section": "Nhập làn và thoát",
+   "quote": "dòng xe lưu thông trên cao tốc có quyền ưu tiên"
+  }
+ },
+ "q-630c97": {
+  "q": "Khi sắp ra khỏi xa lộ, bạn nên bật đèn báo trước khoảng:",
+  "choices": {
+   "a": "5 giây (khoảng 400 feet)",
+   "b": "1 giây",
+   "c": "Ngay lúc vào lối ra"
+  },
+  "explain": "Bật đèn báo khoảng 5 giây (khoảng 400 feet) trước lối ra.",
+  "ref": {
+   "page": 23,
+   "section": "Nhập làn và thoát",
+   "quote": "năm giây (khoảng 400 feet)"
+  },
+  "number": {
+   "what": "Bật đèn báo trước lối ra xa lộ",
+   "value": "5 giây"
+  },
+  "pool": [
+   "1 giây (khoảng 100 feet)",
+   "2 giây (khoảng 150 feet)",
+   "3 giây (khoảng 250 feet)",
+   "8 giây (khoảng 650 feet)",
+   "10 giây (khoảng 800 feet)",
+   "15 giây (khoảng 1.200 feet)"
+  ]
+ },
+ "q-ffaa76": {
+  "q": "Trên xa lộ 5 làn, bạn đang ở làn trong cùng (sát dải phân cách) và muốn ra lối ra bên phải. Bạn nên:",
+  "choices": {
+   "a": "Chuyển từng làn một cho tới làn ra",
+   "b": "Cắt ngang qua hết các làn trong một lần",
+   "c": "Giảm tốc trước mỗi lần đổi làn"
+  },
+  "explain": "Chuyển từng làn một, mỗi lần đều bật đèn báo và nhìn điểm mù.",
+  "ref": {
+   "page": 23,
+   "section": "Đổi làn đường",
+   "quote": "hãy thực hiện từng bước một"
+  }
+ },
+ "q-26ddb2": {
+  "q": "Khi rời chỗ đỗ bên lề để chạy vào dòng xe, bạn cần:",
+  "choices": {
+   "a": "Một khoảng trống đủ rộng để theo kịp tốc độ dòng xe",
+   "b": "Chạy chậm hơn dòng xe trong khoảng 200 feet đầu",
+   "c": "Chờ hai xe đầu đi qua rồi mới vào"
+  },
+  "explain": "Chỉ chạy vào khi có khoảng trống đủ lớn để hòa vào dòng xe an toàn.",
+  "ref": {
+   "page": 24,
+   "section": "Nhập làn và thoát",
+   "quote": "chừa một khoảng trống đủ lớn"
+  }
+ },
+ "q-4c4c04": {
+  "q": "Bạn không được vượt xe khi:",
+  "choices": {
+   "a": "Trong vòng 100 feet trước giao lộ, cầu, hầm hoặc đường ray",
+   "b": "Đường có vạch vàng đứt khúc ở phía làn của bạn",
+   "c": "Đường có hai làn chạy cùng chiều và tầm nhìn tốt"
+  },
+  "explain": "Không vượt trong phạm vi 100 feet giao lộ, cầu, đường hầm, đường sắt.",
+  "ref": {
+   "page": 24,
+   "section": "Vượt xe",
+   "quote": "trong phạm vi 100 feet"
+  },
+  "number": {
+   "what": "Không vượt xe trước giao lộ, cầu, hầm, đường ray trong",
+   "value": "100 feet"
+  },
+  "pool": [
+   "Trong vòng 25 feet trước giao lộ, cầu, hầm hoặc đường ray",
+   "Trong vòng 50 feet trước giao lộ, cầu, hầm hoặc đường ray",
+   "Trong vòng 150 feet trước giao lộ, cầu, hầm hoặc đường ray",
+   "Trong vòng 200 feet trước giao lộ, cầu, hầm hoặc đường ray",
+   "Trong vòng 300 feet trước giao lộ, cầu, hầm hoặc đường ray",
+   "Trong vòng 500 feet trước giao lộ, cầu, hầm hoặc đường ray"
+  ]
+ },
+ "q-ddc57d": {
+  "q": "Khi nào bạn được vượt xe khác bên phải?",
+  "choices": {
+   "a": "Khi có từ hai làn cùng chiều trở lên",
+   "b": "Khi xe phía trước đang rẽ phải",
+   "c": "Không bao giờ, kể cả trên đường nhiều làn"
+  },
+  "explain": "Được vượt bên phải trên đường có 2 làn trở lên cùng chiều (hoặc xe trước rẽ trái).",
+  "ref": {
+   "page": 25,
+   "section": "Cách vượt",
+   "quote": "có hai hoặc nhiều làn theo hướng đi của bạn"
+  }
+ },
+ "q-bc2177": {
+  "q": "Vượt xe bằng cách chạy trên lề (shoulder) có được không?",
+  "choices": {
+   "a": "Không, không bao giờ được",
+   "b": "Được nếu lề đủ rộng",
+   "c": "Được nếu xe phía trước đang rẽ trái"
+  },
+  "explain": "Không được vượt bằng cách chạy ra lề hay ra khỏi mặt đường.",
+  "ref": {
+   "page": 25,
+   "section": "Cách vượt",
+   "quote": "không bao giờ lái xe ra khỏi mặt đường trải nhựa"
+  }
+ },
+ "q-3ec431": {
+  "q": "Khi có xe đang vượt bạn, bạn nên:",
+  "choices": {
+   "a": "Giữ tốc độ, không tăng tốc, để xe đó vượt an toàn",
+   "b": "Tăng tốc để giữ khoảng cách, không cho xe đó vượt qua bạn",
+   "c": "Lấn ra giữa đường"
+  },
+  "explain": "Giữ tốc độ và để xe đó vượt qua an toàn.",
+  "ref": {
+   "page": 25,
+   "section": "Bị vượt",
+   "quote": "duy trì vị trí làn đường và tốc độ của bạn"
+  }
+ },
+ "q-56e7df": {
+  "q": "Khi rẽ phải, bạn nên kết thúc vòng rẽ ở làn nào?",
+  "choices": {
+   "a": "Làn ngoài cùng bên phải",
+   "b": "Bất kỳ làn nào trống",
+   "c": "Làn ngoài cùng bên trái"
+  },
+  "explain": "Rẽ xong thì vào làn ngoài cùng bên phải, đừng ôm cua quá rộng.",
+  "ref": {
+   "page": 21,
+   "section": "Rẽ phải",
+   "quote": "lề đường bên phải nhất"
+  }
+ },
+ "q-cd2b13": {
+  "q": "Khi rẽ trái từ đường một chiều sang đường một chiều, bạn bắt đầu từ:",
+  "choices": {
+   "a": "Làn bên trái ngoài cùng",
+   "b": "Làn gần giữa đường nhất",
+   "c": "Làn nào cũng được"
+  },
+  "explain": "Bắt đầu rẽ từ làn bên trái ngoài cùng.",
+  "ref": {
+   "page": 22,
+   "section": "Rẽ trái",
+   "quote": "bắt đầu rẽ từ làn đường bên trái ngoài cùng"
+  }
+ },
+ "q-59925d": {
+  "q": "Bạn phải bật đèn báo rẽ trước khi rẽ ít nhất:",
+  "choices": {
+   "a": "100 feet",
+   "b": "50 feet",
+   "c": "300 feet"
+  },
+  "explain": "Báo hiệu ít nhất 100 feet trước khi rẽ.",
+  "ref": {
+   "page": 11,
+   "section": "Báo hiệu",
+   "quote": "ít nhất 100 feet trước khi rẽ"
+  },
+  "number": {
+   "what": "Bật đèn báo trước khi rẽ",
+   "value": "100 feet"
+  },
+  "pool": [
+   "20 feet",
+   "25 feet",
+   "50 feet",
+   "150 feet",
+   "200 feet",
+   "300 feet",
+   "500 feet"
+  ]
+ },
+ "q-4ea3c5": {
+  "q": "Ở khu thương mại, bạn được quay đầu (U-turn) ở đâu?",
+  "choices": {
+   "a": "Ở giao lộ hoặc chỗ mở dải phân cách, trừ khi có biển cấm",
+   "b": "Không được quay đầu ở bất cứ chỗ nào trong khu thương mại",
+   "c": "Ở bất cứ đâu nếu xe ngược chiều không nguy hiểm"
+  },
+  "explain": "Khu thương mại: chỉ quay đầu ở giao lộ hoặc chỗ mở dải phân cách dành cho quay đầu, trừ khi có biển cấm.",
+  "ref": {
+   "page": 20,
+   "section": "Quay đầu",
+   "quote": "ngoại trừ tại ngã tư hoặc trên đường cao tốc có dải phân cách"
+  }
+ },
+ "q-c4b471": {
+  "q": "Quay đầu ở khu dân cư là hợp pháp khi:",
+  "choices": {
+   "a": "Không có xe nào đến gần trong phạm vi 200 feet",
+   "b": "Trên đường một chiều có mũi tên xanh",
+   "c": "Bất cứ lúc nào, miễn là bạn bật đèn báo"
+  },
+  "explain": "Khu dân cư: được quay đầu khi không có xe đến gần trong 200 feet.",
+  "ref": {
+   "page": 20,
+   "section": "Quay đầu",
+   "quote": "trong vòng 200 feet"
+  },
+  "number": {
+   "what": "Quay đầu ở khu dân cư: không xe nào đến gần trong",
+   "value": "200 feet"
+  },
+  "pool": [
+   "Không có xe nào đến gần trong phạm vi 50 feet",
+   "Không có xe nào đến gần trong phạm vi 100 feet",
+   "Không có xe nào đến gần trong phạm vi 150 feet",
+   "Không có xe nào đến gần trong phạm vi 300 feet",
+   "Không có xe nào đến gần trong phạm vi 400 feet",
+   "Không có xe nào đến gần trong phạm vi 500 feet"
+  ]
+ },
+ "q-32ecca": {
+  "q": "Bạn không được quay đầu ở nơi nào?",
+  "choices": {
+   "a": "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 200 feet mỗi hướng",
+   "b": "Ở giao lộ trong khu dân cư khi không có xe tới",
+   "c": "Ở chỗ mở dải phân cách được phép quay đầu"
+  },
+  "explain": "Không quay đầu khi tầm nhìn bị hạn chế, đường một chiều, hoặc có biển NO U-TURN.",
+  "ref": {
+   "page": 20,
+   "section": "Quay đầu",
+   "quote": "khi bạn không thể nhìn rõ trong 200 feet theo mỗi hướng"
+  },
+  "number": {
+   "what": "Không quay đầu khi không nhìn thấy mỗi hướng",
+   "value": "200 feet"
+  },
+  "pool": [
+   "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 50 feet mỗi hướng",
+   "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 100 feet mỗi hướng",
+   "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 150 feet mỗi hướng",
+   "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 300 feet mỗi hướng",
+   "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 400 feet mỗi hướng",
+   "Trên đỉnh dốc hoặc khúc cua khi không nhìn thấy 500 feet mỗi hướng"
+  ]
+ },
+ "q-a80ae6": {
+  "q": "Bạn đã gần qua hết giao lộ thì mới nhớ ra cần rẽ trái (lỡ/huốt chỗ rẽ). Bạn nên:",
+  "choices": {
+   "a": "Đi tiếp đến giao lộ kế và tìm đường quay lại",
+   "b": "Dừng lại ngay trong giao lộ và chờ tới lúc rẽ được",
+   "c": "Lùi xe lại một đoạn ngắn rồi rẽ trái"
+  },
+  "explain": "Không dừng hay lùi trong giao lộ; đi tiếp và tìm đường khác.",
+  "ref": {
+   "page": 15,
+   "section": "Chọn làn đường",
+   "quote": "nếu bạn bị lỡ đường rẽ, hãy chạy tiếp"
+  }
+ },
+ "q-810b8d": {
+  "q": "Bạn đã dừng ở giao lộ nhưng nhà cửa hoặc xe đậu che khuất tầm nhìn. Bạn nên:",
+  "choices": {
+   "a": "Nhích xe từ từ tới khi nhìn rõ hai bên rồi mới đi",
+   "b": "Đi ngay nếu đường ngang cũng có biển STOP ở cả hai phía",
+   "c": "Đi nhanh qua giao lộ"
+  },
+  "explain": "Khi tầm nhìn bị che, nhích xe từ từ cho đến khi thấy rõ.",
+  "ref": {
+   "page": 51,
+   "section": "Các giao lộ bị khuất",
+   "quote": "nếu bị cản tầm nhìn, hãy chạy từ từ lên phía trước"
+  }
+ },
+ "q-072910": {
+  "q": "Bạn phải băng qua đường ray để tới ngã tư phía trước, nhưng xe cộ đông và nhích chậm. Bạn nên:",
+  "choices": {
+   "a": "Chờ đến khi có chỗ qua hẳn bên kia đường ray rồi mới đi",
+   "b": "Chạy theo sát xe trước vừa qua đường ray",
+   "c": "Dừng trên đường ray chờ đèn ngã tư chuyển xanh"
+  },
+  "explain": "Không bao giờ dừng trên đường ray; chỉ qua khi chắc có chỗ bên kia.",
+  "ref": {
+   "page": 52,
+   "section": "Gần đường ray xe lửa",
+   "quote": "không có đủ chỗ để băng qua hoàn toàn đường ray"
+  }
+ },
+ "q-d1c919": {
+  "q": "Khi phải dừng trước đường ray, bạn dừng cách đường ray gần nhất ít nhất:",
+  "choices": {
+   "a": "15 feet",
+   "b": "5 feet",
+   "c": "50 feet"
+  },
+  "explain": "Dừng cách đường ray gần nhất ít nhất 15 feet.",
+  "ref": {
+   "page": 51,
+   "section": "Gần đường ray xe lửa",
+   "quote": "cách đường ray gần nhất ít nhất 15 feet"
+  },
+  "number": {
+   "what": "Dừng cách đường ray gần nhất ít nhất",
+   "value": "15 feet"
+  },
+  "pool": [
+   "3 feet",
+   "5 feet",
+   "10 feet",
+   "20 feet",
+   "25 feet",
+   "30 feet",
+   "50 feet"
+  ]
+ },
+ "q-8a7dad": {
+  "q": "Xe bạn chết máy trên đường ray và có tàu đang đến. Bạn nên:",
+  "choices": {
+   "a": "Ra khỏi xe ngay, chạy ra xa, rồi gọi 911",
+   "b": "Ở trong xe và cố nổ máy lại cho kịp",
+   "c": "Bật đèn khẩn cấp và ngồi trong xe chờ tàu dừng lại"
+  },
+  "explain": "Ra khỏi xe ngay, chạy xa khỏi đường ray, rồi gọi 911.",
+  "ref": {
+   "page": 70,
+   "section": "Kẹt trên đường ray",
+   "quote": "ngay lập tức ra khỏi xe của bạn"
+  }
+ },
+ "q-b9ab48": {
+  "q": "Khi nào được lái xe ra khỏi mặt đường (ví dụ chạy lên lề) để vượt xe khác?",
+  "choices": {
+   "a": "Khi xe phía trước đang rẽ trái",
+   "b": "Không bao giờ được",
+   "c": "Khi có từ hai làn cùng chiều trở lên"
+  },
+  "explain": "Không bao giờ lái ra khỏi mặt đường trải nhựa hoặc phần đường chính để vượt xe khác, kể cả khi lề đủ rộng.",
+  "ref": {
+   "page": 25,
+   "section": "Cách vượt",
+   "quote": "không bao giờ lái xe ra khỏi mặt đường trải nhựa"
+  }
+ },
+ "q-629ba7": {
+  "q": "Làn rẽ phải dành riêng (không nhập vào làn khác) cho phép bạn:",
+  "choices": {
+   "a": "Rẽ phải không cần dừng, kể cả khi đèn đỏ",
+   "b": "Rẽ mà không phải nhường người đi bộ",
+   "c": "Đi thẳng qua giao lộ mà không cần dừng nếu đường trống"
+  },
+  "explain": "Trừ khi làn đó có đèn hoặc biển riêng; luôn nhường người đi bộ.",
+  "ref": {
+   "page": 19,
+   "section": "Rẽ phải vào đường có làn đường dành riêng",
+   "quote": "Làn đường dành riêng cho rẽ phải không nhập vào làn đường khác"
+  }
+ },
+ "q-09f5d5": {
+  "q": "Khi dừng chờ rẽ trái, bánh xe của bạn nên:",
+  "choices": {
+   "a": "Hướng thẳng về phía trước cho đến lúc rẽ",
+   "b": "Bẻ sẵn sang trái để khi rẽ được thì rẽ cho nhanh",
+   "c": "Bẻ sẵn sang phải để tránh xe tới"
+  },
+  "explain": "Nếu bánh đã bẻ trái mà xe bị tông từ sau, bạn có thể bị đẩy vào xe ngược chiều.",
+  "ref": {
+   "page": 19,
+   "section": "Rẽ trái",
+   "quote": "Hãy giữ cho bánh xe của bạn hướng thẳng phía trước"
+  }
+ },
+ "q-292652": {
+  "q": "Lề đường sơn màu gì cấm dừng, đứng đợi và đỗ xe?",
+  "choices": {
+   "a": "Đỏ",
+   "b": "Vàng",
+   "c": "Trắng"
+  },
+  "explain": "Lề đỏ: cấm dừng, đứng đợi, đỗ xe.",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe tại lề đường sơn màu",
+   "quote": "màu đỏ: cấm dừng, đứng đợi, hoặc đỗ xe"
+  }
+ },
+ "q-5b002b": {
+  "q": "Ai được đỗ xe hợp pháp ở lề đường sơn màu xanh dương?",
+  "choices": {
+   "a": "Người có thẻ hoặc biển số xe dành cho người khuyết tật",
+   "b": "Bất kỳ ai đang dừng ngắn để đón hoặc trả khách",
+   "c": "Bất kỳ ai, miễn là chỉ đỗ dưới 15 phút"
+  },
+  "explain": "Lề xanh dương: dành cho người khuyết tật có thẻ/biển số đặc biệt.",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe tại lề đường sơn màu",
+   "quote": "biển số xe đặc biệt"
+  }
+ },
+ "q-e9ba28": {
+  "q": "Lề đường sơn màu trắng cho phép:",
+  "choices": {
+   "a": "Chỉ dừng đủ lâu để đón trả khách hoặc bỏ thư",
+   "b": "Đỗ xe thời gian hạn chế",
+   "c": "Bốc dỡ hàng hóa bao lâu cũng được, không giới hạn thời gian"
+  },
+  "explain": "Trắng: chỉ dừng vừa đủ đón/trả khách hoặc bỏ thư.",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe tại lề đường sơn màu",
+   "quote": "màu trắng: chỉ dừng"
+  }
+ },
+ "q-5cd04b": {
+  "q": "Lề đường sơn màu vàng cho phép:",
+  "choices": {
+   "a": "Đón trả khách và bốc dỡ hàng, không quá thời gian ghi",
+   "b": "Đỗ xe cả ngày nếu có giấy phép khu phố",
+   "c": "Chỉ người khuyết tật có thẻ hoặc bảng số riêng mới được đỗ xe"
+  },
+  "explain": "Vàng: đón trả hành khách, bốc dỡ hàng trong thời gian ghi.",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe tại lề đường sơn màu",
+   "quote": "không dừng lại lâu hơn thời gian đã đăng"
+  }
+ },
+ "q-ab603d": {
+  "q": "Lề đường sơn màu xanh lá cây có nghĩa là:",
+  "choices": {
+   "a": "Đỗ xe trong thời gian hạn chế",
+   "b": "Cấm dừng và đỗ xe bất cứ lúc nào",
+   "c": "Chỉ dành cho xe điện đang sạc"
+  },
+  "explain": "Xanh lá: đỗ xe trong khoảng thời gian hạn chế.",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe tại lề đường sơn màu",
+   "quote": "màu xanh lá cây: đỗ xe trong khoảng thời gian hạn chế"
+  }
+ },
+ "q-32434b": {
+  "q": "Đỗ xe dọc lề (song song) thế nào là đúng?",
+  "choices": {
+   "a": "Bánh trước và bánh sau cách lề không quá 18 inch",
+   "b": "Bánh xe phải chạm sát vào lề đường",
+   "c": "Xe cách các xe khác ít nhất hai feet"
+  },
+  "explain": "Đỗ dọc lề: bánh xe trước và sau cách lề không quá 18 inch.",
+  "ref": {
+   "page": 26,
+   "section": "Đỗ xe song song",
+   "quote": "cách lề đường trong khoảng 18 inch"
+  },
+  "number": {
+   "what": "Đỗ song song: bánh xe cách lề không quá",
+   "value": "18 inch"
+  },
+  "pool": [
+   "Bánh trước và bánh sau cách lề không quá 6 inch",
+   "Bánh trước và bánh sau cách lề không quá 10 inch",
+   "Bánh trước và bánh sau cách lề không quá 12 inch",
+   "Bánh trước và bánh sau cách lề không quá 24 inch",
+   "Bánh trước và bánh sau cách lề không quá 30 inch",
+   "Bánh trước và bánh sau cách lề không quá 36 inch"
+  ]
+ },
+ "q-f42345": {
+  "q": "Khi đỗ song song, chỗ trống cần dài hơn xe bạn ít nhất:",
+  "choices": {
+   "a": "3 feet",
+   "b": "1 foot",
+   "c": "10 feet"
+  },
+  "explain": "Tìm chỗ trống dài hơn xe ít nhất 3 feet.",
+  "ref": {
+   "page": 26,
+   "section": "Đỗ xe song song",
+   "quote": "dài hơn xe của bạn ít nhất 3 feet"
+  },
+  "number": {
+   "what": "Đỗ song song: chỗ trống dài hơn xe ít nhất",
+   "value": "3 feet"
+  },
+  "pool": [
+   "1 feet",
+   "2 feet",
+   "4 feet",
+   "5 feet",
+   "6 feet",
+   "8 feet",
+   "10 feet"
+  ]
+ },
+ "q-16f2e3": {
+  "q": "Đỗ xe xuống dốc có lề đường, bạn quay bánh trước:",
+  "choices": {
+   "a": "Vào phía lề đường",
+   "b": "Ra phía giữa đường",
+   "c": "Song song với lề"
+  },
+  "explain": "Xuống dốc: quay bánh trước về phía lề.",
+  "ref": {
+   "page": 27,
+   "section": "Đỗ xe trên dốc",
+   "quote": "xuống dốc: quay bánh xe về phía lề đường"
+  }
+ },
+ "q-38cf13": {
+  "q": "Đỗ xe lên dốc có lề đường, bạn quay bánh trước:",
+  "choices": {
+   "a": "Ra khỏi lề (về phía giữa đường)",
+   "b": "Vào phía lề (về bên phải)",
+   "c": "Để thẳng bánh, song song với mép lề đường"
+  },
+  "explain": "Lên dốc có lề: quay bánh ra xa lề (sang trái).",
+  "ref": {
+   "page": 27,
+   "section": "Đỗ xe trên dốc",
+   "quote": "lên dốc: quay bánh xe ra xa phía lề đường"
+  }
+ },
+ "q-4f2d13": {
+  "q": "Đỗ xe trên dốc (lên hay xuống) nơi không có lề đường, bạn quay bánh trước:",
+  "choices": {
+   "a": "Về phía mép đường (bên phải)",
+   "b": "Ra phía giữa đường (bên trái)",
+   "c": "Để thẳng, không cần quay"
+  },
+  "explain": "Không có lề: quay bánh về phía mép đường để xe không lăn ra giữa.",
+  "ref": {
+   "page": 27,
+   "section": "Đỗ xe trên dốc",
+   "quote": "không có lề đường: quay bánh xe về phía lề đường"
+  }
+ },
+ "q-bf868f": {
+  "q": "Ngoài việc kéo phanh tay, khi đỗ xe trên dốc bạn nên:",
+  "choices": {
+   "a": "Để ở số P (Parking - chế độ đậu xe) với xe số tự động, hoặc để xe vào số (không để số N) với xe số sàn",
+   "b": "Để xe ở số N (số không) để lúc nổ máy lại xe không bị giật tới trước",
+   "c": "Để hai bánh trước thẳng, song song với lề đường để dễ lái ra khỏi chỗ đỗ"
+  },
+  "explain": "Kéo phanh tay, rồi để xe ở số P (Parking - chế độ đậu xe) nếu là xe số tự động, hoặc để xe vào số nếu là xe số sàn. Sổ tay lái xe không ghi phải để số nào, chỉ cần không để số N.",
+  "ref": {
+   "page": 27,
+   "section": "Đỗ xe trên dốc",
+   "quote": "về số đối với hộp số sàn"
+  }
+ },
+ "q-846216": {
+  "q": "Không được đỗ xe trong vòng bao nhiêu feet tính từ trụ nước cứu hỏa?",
+  "choices": {
+   "a": "15 feet",
+   "b": "5 feet",
+   "c": "30 feet"
+  },
+  "explain": "Cấm đỗ trong vòng 15 feet cách trụ nước cứu hỏa.",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe trái luật",
+   "quote": "cách trụ nước cứu hỏa"
+  },
+  "number": {
+   "what": "Không đỗ gần trụ nước cứu hỏa",
+   "value": "15 feet"
+  },
+  "pool": [
+   "3 feet",
+   "5 feet",
+   "10 feet",
+   "20 feet",
+   "25 feet",
+   "30 feet",
+   "50 feet"
+  ]
+ },
+ "q-b3330e": {
+  "q": "Không được đỗ xe trong vòng bao nhiêu feet cách lối qua đường cho người đi bộ (có hoặc không có vạch)?",
+  "choices": {
+   "a": "20 feet",
+   "b": "10 feet",
+   "c": "50 feet"
+  },
+  "explain": "Cấm đỗ trong vòng 20 feet cách lối qua đường (15 feet nếu có phần mở rộng lề).",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe trái luật",
+   "quote": "trong vòng 20 feet cách lối qua đường cho người đi bộ"
+  },
+  "number": {
+   "what": "Không đỗ gần lối qua đường",
+   "value": "20 feet"
+  },
+  "pool": [
+   "5 feet",
+   "10 feet",
+   "15 feet",
+   "25 feet",
+   "30 feet",
+   "50 feet"
+  ]
+ },
+ "q-7a1483": {
+  "q": "Không được đỗ xe trong vòng bao nhiêu feet cách đường dốc lên lề dành cho người khuyết tật?",
+  "choices": {
+   "a": "3 feet",
+   "b": "10 feet",
+   "c": "15 feet"
+  },
+  "explain": "Cấm đỗ trong vòng 3 feet cách lối dốc lên lề cho người khuyết tật.",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe trái luật",
+   "quote": "dành cho người khuyết tật trong vòng 3 feet"
+  },
+  "number": {
+   "what": "Không đỗ gần dốc lên lề cho người khuyết tật",
+   "value": "3 feet"
+  },
+  "pool": [
+   "1 feet",
+   "2 feet",
+   "5 feet",
+   "10 feet",
+   "15 feet",
+   "20 feet"
+  ]
+ },
+ "q-4b9f31": {
+  "q": "Khi nào được phép đỗ xe ở khu vực có vạch kẻ chéo (crosshatch)?",
+  "choices": {
+   "a": "Không bao giờ",
+   "b": "Nếu cách đường ray ít nhất 20 feet",
+   "c": "Nếu có biển cho xe đạp"
+  },
+  "explain": "Không được đỗ ở khu vực vạch chéo.",
+  "ref": {
+   "page": 28,
+   "section": "Đỗ xe trái luật",
+   "quote": "không bao giờ đỗ xe hoặc để xe của bạn"
+  }
+ },
+ "q-64f1ff": {
+  "q": "Xe dừng hoặc đỗ trên xa lộ lâu hơn bao lâu có thể bị kéo đi?",
+  "choices": {
+   "a": "4 tiếng",
+   "b": "1 tiếng",
+   "c": "24 tiếng"
+  },
+  "explain": "Xe để trên xa lộ lâu hơn 4 tiếng có thể bị kéo.",
+  "ref": {
+   "page": 29,
+   "section": "Đỗ xe trên đường cao tốc",
+   "quote": "lâu hơn 4 tiếng có thể sẽ bị kéo đi"
+  },
+  "number": {
+   "what": "Xe đỗ trên xa lộ có thể bị kéo sau",
+   "value": "4 tiếng"
+  },
+  "pool": [
+   "1 tiếng",
+   "2 tiếng",
+   "3 tiếng",
+   "6 tiếng",
+   "8 tiếng",
+   "12 tiếng",
+   "24 tiếng"
+  ]
+ },
+ "q-9ec470": {
+  "q": "Bạn phải chuyển từ đèn pha (chiếu xa) sang đèn cốt khi xe ngược chiều cách bạn trong vòng:",
+  "choices": {
+   "a": "500 feet",
+   "b": "700 feet",
+   "c": "900 feet"
+  },
+  "explain": "Chuyển sang đèn cốt khi xe ngược chiều cách bạn dưới 500 feet.",
+  "ref": {
+   "page": 11,
+   "section": "Sử dụng đèn pha",
+   "quote": "trong vòng 500 feet"
+  },
+  "number": {
+   "what": "Chuyển sang đèn cốt khi xe ngược chiều cách",
+   "value": "500 feet"
+  },
+  "pool": [
+   "100 feet",
+   "200 feet",
+   "300 feet",
+   "700 feet",
+   "900 feet",
+   "1.000 feet"
+  ]
+ },
+ "q-f2ff60": {
+  "q": "Khi chạy sau một xe khác, bạn phải chuyển sang đèn cốt nếu cách xe đó dưới:",
+  "choices": {
+   "a": "300 feet",
+   "b": "100 feet",
+   "c": "1.000 feet"
+  },
+  "explain": "Chuyển sang đèn cốt khi cách xe phía trước dưới 300 feet.",
+  "ref": {
+   "page": 11,
+   "section": "Sử dụng đèn pha",
+   "quote": "trong vòng 300 feet"
+  },
+  "number": {
+   "what": "Chuyển sang đèn cốt khi theo sau xe khác dưới",
+   "value": "300 feet"
+  },
+  "pool": [
+   "100 feet",
+   "200 feet",
+   "400 feet",
+   "500 feet",
+   "700 feet",
+   "1.000 feet"
+  ]
+ },
+ "q-e5c618": {
+  "q": "Bạn phải bật đèn khi trời tối đến mức không nhìn rõ được xa:",
+  "choices": {
+   "a": "1.000 feet",
+   "b": "500 feet",
+   "c": "200 feet"
+  },
+  "explain": "Bật đèn khi trời tối đến mức không nhìn rõ người hoặc xe ở xa 1.000 feet.",
+  "ref": {
+   "page": 11,
+   "section": "Sử dụng đèn pha",
+   "quote": "khoảng cách 1.000 feet"
+  },
+  "number": {
+   "what": "Bật đèn khi không nhìn rõ xa",
+   "value": "1.000 feet"
+  },
+  "pool": [
+   "100 feet",
+   "200 feet",
+   "300 feet",
+   "500 feet",
+   "1.500 feet",
+   "2.000 feet"
+  ]
+ },
+ "q-b408bd": {
+  "q": "Khi phải bật cần gạt nước vì mưa, sương mù hoặc tuyết, bạn cũng phải:",
+  "choices": {
+   "a": "Bật đèn pha (đèn cốt)",
+   "b": "Bật đèn khẩn cấp",
+   "c": "Bật đèn sương mù thay đèn chính"
+  },
+  "explain": "Dùng cần gạt nước vì thời tiết thì phải bật đèn.",
+  "ref": {
+   "page": 11,
+   "section": "Sử dụng đèn pha",
+   "quote": "cần gạt nước kính chắn gió do sương mù, trời mưa hoặc tuyết"
+  }
+ },
+ "q-fc9060": {
+  "q": "Khi nào được lái xe chỉ với đèn đỗ xe (parking lights)?",
+  "choices": {
+   "a": "Không bao giờ",
+   "b": "30 phút sau khi mặt trời lặn",
+   "c": "Khi có sương mù"
+  },
+  "explain": "Không bao giờ lái xe chỉ bật đèn đỗ xe hoặc đèn sương mù.",
+  "ref": {
+   "page": 11,
+   "section": "Sử dụng đèn pha",
+   "quote": "đèn đỗ xe là phạm luật"
+  }
+ },
+ "q-7cf0a8": {
+  "q": "Khói hoặc sương mù làm khó nhìn thấy xe khác. Bạn nên dùng đèn nào?",
+  "choices": {
+   "a": "Đèn cốt (đèn pha chiếu gần)",
+   "b": "Đèn pha chiếu xa",
+   "c": "Chỉ bật đèn đỗ xe phía trước"
+  },
+  "explain": "Bật đèn cốt; đèn chiếu xa sẽ phản chiếu gây chói.",
+  "ref": {
+   "page": 64,
+   "section": "Sương mù hoặc khói dày",
+   "quote": "bật đèn cốt"
+  }
+ },
+ "q-7622b9": {
+  "q": "Ban đêm, xe ngược chiều bật đèn pha chiếu xa làm bạn chói mắt. Bạn nên:",
+  "choices": {
+   "a": "Nhìn về phía mép phải làn đường của bạn",
+   "b": "Nhìn thẳng vào đèn xe đó cho tới khi qua",
+   "c": "Bật đèn chiếu xa lại để nhắc người kia"
+  },
+  "explain": "Nhìn về mép phải; không đáp trả bằng đèn chiếu xa.",
+  "ref": {
+   "page": 59,
+   "section": "Bóng tối",
+   "quote": "hãy nhìn vào lề đường bên phải của bạn"
+  }
+ },
+ "q-a5c29e": {
+  "q": "Lái xe ban đêm trên đường thiếu ánh sáng, bạn nên:",
+  "choices": {
+   "a": "Lái đủ chậm để có thể dừng trong vùng đèn xe chiếu sáng",
+   "b": "Bật đèn trần trong xe để nhìn rõ hơn",
+   "c": "Để đèn bảng đồng hồ thật sáng cho dễ thấy"
+  },
+  "explain": "Lái đủ chậm để dừng kịp trong phạm vi đèn chiếu tới.",
+  "ref": {
+   "page": 59,
+   "section": "Bóng tối",
+   "quote": "đèn pha của xe bạn có thể chiếu tới"
+  }
+ },
+ "q-6305a0": {
+  "q": "Dùng còi xe khi nào là đúng?",
+  "choices": {
+   "a": "Để báo cho người lái khác biết bạn đang ở đó, tránh va chạm",
+   "b": "Để tỏ ý bực bội với người lái xe đang chạy chậm ở phía trước bạn",
+   "c": "Để giục người đi bộ qua đường nhanh hơn"
+  },
+  "explain": "Dùng còi để người khác biết có bạn ở đó.",
+  "ref": {
+   "page": 11,
+   "section": "Sử dụng còi xe",
+   "quote": "tránh va chạm"
+  }
+ },
+ "q-52fa68": {
+  "q": "Bạn phải báo hiệu (đèn hoặc tay) khi nào?",
+  "choices": {
+   "a": "Khi rẽ, đổi làn, giảm tốc hoặc dừng lại",
+   "b": "Chỉ khi rẽ ở những giao lộ có đèn giao thông",
+   "c": "Chỉ khi thấy có xe ở phía sau"
+  },
+  "explain": "Luôn báo hiệu khi rẽ, chuyển làn, giảm tốc độ hoặc dừng.",
+  "ref": {
+   "page": 10,
+   "section": "Báo hiệu",
+   "quote": "luôn báo hiệu khi bạn rẽ, chuyển làn, giảm tốc độ hoặc dừng lại"
+  }
+ },
+ "q-63e22b": {
+  "q": "Tín hiệu tay: cánh tay trái duỗi thẳng ra ngoài cửa sổ có nghĩa là:",
+  "choices": {
+   "a": "Rẽ trái",
+   "b": "Rẽ phải",
+   "c": "Giảm tốc hoặc dừng"
+  },
+  "explain": "Tay trái duỗi thẳng: rẽ trái; giơ lên: rẽ phải; chỉ xuống: giảm tốc/dừng.",
+  "ref": {
+   "page": 10,
+   "section": "Báo hiệu",
+   "quote": "ra hiệu bằng tay"
+  }
+ },
+ "q-6db703": {
+  "q": "Vào ngày nóng, khi trời bắt đầu mưa, lúc nào đường trơn nhất?",
+  "choices": {
+   "a": "Trong vài phút đầu tiên",
+   "b": "Sau khi mưa được vài giờ",
+   "c": "Ngay sau khi tạnh mưa"
+  },
+  "explain": "Trong vài phút đầu cơn mưa, dầu nhớt trên mặt đường nổi lên nên đường trơn nhất.",
+  "ref": {
+   "page": 61,
+   "section": "Bề mặt trơn trượt",
+   "quote": "rất trơn trong vài phút đầu"
+  }
+ },
+ "q-977325": {
+  "q": "Khi đường trơn trượt, bạn nên:",
+  "choices": {
+   "a": "Tránh rẽ nhanh và phanh gấp",
+   "b": "Kiểm tra độ bám lốp khi lên dốc",
+   "c": "Nhìn gần hơn phía trước xe"
+  },
+  "explain": "Đường trơn: lái chậm, tránh rẽ nhanh và phanh gấp.",
+  "ref": {
+   "page": 61,
+   "section": "Bề mặt trơn trượt",
+   "quote": "đường trơn trượt"
+  }
+ },
+ "q-f25160": {
+  "q": "Khi trời lạnh có băng, nơi nào thường trơn nhất?",
+  "choices": {
+   "a": "Chỗ có bóng râm, trên cầu và cầu vượt",
+   "b": "Đỉnh đồi có nắng chiếu cả ngày",
+   "c": "Đường nhựa mới trải vào lúc giữa trưa nắng nóng"
+  },
+  "explain": "Băng thường còn ở chỗ bóng râm, cầu, cầu vượt.",
+  "ref": {
+   "page": 61,
+   "section": "Bề mặt trơn trượt",
+   "quote": "cầu và cầu vượt thường hay đóng băng"
+  }
+ },
+ "q-83896f": {
+  "q": "Xe bắt đầu lướt trên nước (hydroplaning). Bạn nên:",
+  "choices": {
+   "a": "Nhả ga từ từ, không đạp phanh",
+   "b": "Đạp phanh mạnh",
+   "c": "Giữ tốc độ đều để lấy lại độ bám"
+  },
+  "explain": "Đừng đạp phanh; phanh gấp có thể làm xe mất lái.",
+  "ref": {
+   "page": 62,
+   "section": "Xe trượt trên nước",
+   "quote": "không sử dụng phanh"
+  }
+ },
+ "q-24e715": {
+  "q": "Xe bị trượt trên đường trơn. Bạn nên:",
+  "choices": {
+   "a": "Từ từ nhả chân ga, không đạp phanh",
+   "b": "Đạp phanh thật mạnh",
+   "c": "Đánh lái thật mạnh về hướng ngược lại"
+  },
+  "explain": "Từ từ nhả ga và đừng đạp phanh.",
+  "ref": {
+   "page": 60,
+   "section": "Trượt bánh",
+   "quote": "từ từ rút chân khỏi b"
+  }
+ },
+ "q-8d7af8": {
+  "q": "Xe có phanh ABS bốn bánh, khi cần dừng gấp bạn nên:",
+  "choices": {
+   "a": "Đạp mạnh và giữ chân trên bàn đạp phanh",
+   "b": "Nhấp nhả bàn đạp phanh liên tục nhiều lần",
+   "c": "Kéo phanh tay để xe dừng nhanh"
+  },
+  "explain": "Xe có ABS: đạp phanh mạnh và giữ chân, đừng nhấp nhả.",
+  "ref": {
+   "page": 60,
+   "section": "Bánh xe bị khóa cứng",
+   "quote": "tác dụng lực mạnh lên bàn đạp phanh"
+  }
+ },
+ "q-edc6a5": {
+  "q": "Lốp xe bị nổ khi đang chạy. Bạn nên:",
+  "choices": {
+   "a": "Giữ chặt vô lăng bằng hai tay và nhả ga từ từ",
+   "b": "Đạp phanh gấp cho xe dừng ngay",
+   "c": "Đánh lái thật mạnh để đưa xe vào lề đường ngay lập tức"
+  },
+  "explain": "Giữ vô lăng bằng cả hai tay, nhả ga từ từ.",
+  "ref": {
+   "page": 68,
+   "section": "Nổ lốp",
+   "quote": "giữ vô lăng bằng cả hai tay"
+  }
+ },
+ "q-506735": {
+  "q": "Bánh xe bị trượt ra khỏi mép đường nhựa. Bạn nên:",
+  "choices": {
+   "a": "Giữ chắc vô lăng, giảm tốc rồi từ từ lái trở lại đường",
+   "b": "Giật mạnh vô lăng để đưa xe trở lại mặt đường ngay lập tức",
+   "c": "Đạp phanh hết cỡ cho xe dừng lại"
+  },
+  "explain": "Giật vô lăng có thể đưa bạn vào làn xe ngược chiều.",
+  "ref": {
+   "page": 68,
+   "section": "Chệch khỏi mặt đường",
+   "quote": "nắm chắc tay lái"
+  }
+ },
+ "q-708f8f": {
+  "q": "Khi có gió mạnh, bạn nên:",
+  "choices": {
+   "a": "Giảm tốc độ và không dùng chế độ giữ tốc độ (cruise control)",
+   "b": "Tăng tốc để qua nhanh đoạn đường có gió",
+   "c": "Bật chế độ giữ tốc độ (cruise control) để xe chạy ổn định hơn"
+  },
+  "explain": "Gió mạnh: chạy chậm lại, tắt chế độ giữ tốc độ (cruise control).",
+  "ref": {
+   "page": 63,
+   "section": "Gió mạnh",
+   "quote": "khi lái xe trong gió lớn"
+  }
+ },
+ "q-e8dbd6": {
+  "q": "Gặp đoạn đường ngập nước sâu, bạn nên:",
+  "choices": {
+   "a": "Tìm đường khác; sau khi lội nước thì kiểm tra phanh",
+   "b": "Chạy thật nhanh qua đoạn ngập để nước không kịp vào máy",
+   "c": "Tắt máy rồi đẩy xe qua đoạn ngập"
+  },
+  "explain": "Nước sâu rất nguy hiểm; nếu đã lội qua nước, hãy thử lại phanh.",
+  "ref": {
+   "page": 63,
+   "section": "Lũ lụt",
+   "quote": "hãy kiểm tra phanh"
+  }
+ },
+ "q-fc2d4e": {
+  "q": "Xe bị hỏng trên xa lộ. Bạn nên:",
+  "choices": {
+   "a": "Tấp vào lề phải, gọi 511 hoặc dùng hộp điện thoại khẩn, ngồi trong xe thắt dây an toàn",
+   "b": "Dừng ngay giữa làn, bật đèn khẩn cấp rồi đi bộ đi tìm người giúp",
+   "c": "Đẩy xe sang lề trái, rồi đứng chờ bên ngoài xe, gần dòng xe, để người khác dễ thấy bạn"
+  },
+  "explain": "Tấp vào lề phải, gọi 511, ngồi lại trong xe và thắt dây an toàn.",
+  "ref": {
+   "page": 69,
+   "section": "Xe hỏng trên xa lộ",
+   "quote": "kéo xe một cách an toàn vào lề"
+  }
+ },
+ "q-f72e06": {
+  "q": "Cảnh sát bật đèn ra hiệu cho bạn dừng xe. Bạn nên:",
+  "choices": {
+   "a": "Bật đèn báo, tấp an toàn vào lề phải, không phanh gấp",
+   "b": "Dừng ngay giữa làn và đạp phanh gấp",
+   "c": "Chạy nhanh lên phía trước để tìm chỗ rộng hơn ở xa mới dừng"
+  },
+  "explain": "Tấp vào lề phải an toàn; không phanh gấp trừ khi cần.",
+  "ref": {
+   "page": 29,
+   "section": "Các điểm dừng thi hành luật",
+   "quote": "hãy đỗ sát vào lề đường bên phải"
+  }
+ },
+ "q-e9b189": {
+  "q": "Sương mù dày đến mức không lái tiếp được. Bạn nên:",
+  "choices": {
+   "a": "Tấp vào lề, bật đèn khẩn cấp và chờ thời tiết tốt hơn",
+   "b": "Dừng lại giữa làn đường và bật đèn chiếu xa",
+   "c": "Bật đèn pha chiếu xa để nhìn rõ hơn rồi tiếp tục chạy như cũ"
+  },
+  "explain": "Tấp vào lề, bật đèn khẩn cấp và chờ sương tan bớt.",
+  "ref": {
+   "page": 64,
+   "section": "Sương mù hoặc khói dày",
+   "quote": "hãy cân nhắc việc tấp vào lề đường"
+  }
+ },
+ "q-a5a990": {
+  "q": "Bạn thấy một vụ va chạm phía trước. Cách nào để báo cho các xe phía sau?",
+  "choices": {
+   "a": "Bật đèn nháy khẩn cấp hoặc đạp nhẹ phanh vài lần",
+   "b": "Bấm còi liên tục cho đến khi đã chạy qua hẳn chỗ đó",
+   "c": "Bật đèn pha chiếu xa và chạy chậm lại"
+  },
+  "explain": "Bật đèn nháy khẩn cấp, gõ nhẹ bàn đạp phanh 3 đến 4 lần, hoặc ra dấu tay khi giảm tốc và dừng.",
+  "ref": {
+   "page": 12,
+   "section": "Sử dụng đèn nháy khẩn cấp",
+   "quote": "Gõ nhẹ bàn đạp phanh của bạn ba hoặc bốn lần"
+  }
+ },
+ "q-e27eb0": {
+  "q": "Xe bị sự cố phải dừng bên đường nhưng không có đèn nháy khẩn cấp. Bạn nên:",
+  "choices": {
+   "a": "Bật đèn báo rẽ",
+   "b": "Bật đèn trong xe",
+   "c": "Không cần báo hiệu gì"
+  },
+  "explain": "Nếu xe không có đèn nháy khẩn cấp, hãy dùng đèn báo rẽ.",
+  "ref": {
+   "page": 12,
+   "section": "Sử dụng đèn nháy khẩn cấp",
+   "quote": "hãy sử dụng đèn báo rẽ"
+  }
+ },
+ "q-b8f9fd": {
+  "q": "Xe bị sự cố và bạn phải dừng. Không nên dừng ở đâu?",
+  "choices": {
+   "a": "Ngay sau đỉnh dốc hoặc khúc quanh",
+   "b": "Sát lề phải, xa dòng xe",
+   "c": "Ở nơi các xe phía sau nhìn thấy rõ"
+  },
+  "explain": "Xe phía sau có thể không kịp thấy bạn sau đỉnh dốc hay khúc quanh.",
+  "ref": {
+   "page": 12,
+   "section": "Sử dụng đèn nháy khẩn cấp",
+   "quote": "Đừng dừng xe khi vừa qua khỏi một ngọn dốc"
+  }
+ },
+ "q-5be2ba": {
+  "q": "Xe bị kẹt trong tuyết hoặc bùn. Bạn nên:",
+  "choices": {
+   "a": "Về số thấp, giữ bánh thẳng, đạp ga nhẹ",
+   "b": "Đạp mạnh ga cho bánh xe quay thật nhanh",
+   "c": "Tắt máy và đẩy xe ra"
+  },
+  "explain": "Tiến rồi lùi từ từ, không để bánh quay tại chỗ; có thể kê ván hoặc cành cây dưới lốp.",
+  "ref": {
+   "page": 62,
+   "section": "Bị mắc kẹt trong tuyết hoặc bùn",
+   "quote": "Chuyển sang số thấp và giữ cho bánh trước thẳng"
+  }
+ },
+ "q-a14529": {
+  "q": "Trời cực nóng. Để xe không bị quá nóng, bạn nên:",
+  "choices": {
+   "a": "Xem đồng hồ nhiệt độ và tắt điều hòa",
+   "b": "Chạy tốc độ cao để gió thổi làm mát máy",
+   "c": "Mở điều hòa ở mức lạnh nhất"
+  },
+  "explain": "Tránh chạy tốc độ cao trong thời gian dài.",
+  "ref": {
+   "page": 69,
+   "section": "Điều kiện quá nóng",
+   "quote": "Tránh lái xe ở tốc độ cao trong thời gian dài"
+  }
+ },
+ "q-6e196f": {
+  "q": "Điều nào đúng về xe tải cỡ lớn?",
+  "choices": {
+   "a": "Xe có điểm mù lớn, tài xế khó nhìn thấy xe khác",
+   "b": "Xe dừng nhanh hơn xe con vì phanh mạnh",
+   "c": "Xe xoay trở linh hoạt hơn xe con"
+  },
+  "explain": "Xe tải có điểm mù rất lớn.",
+  "ref": {
+   "page": 42,
+   "section": "Điểm mù của xe tải – No Zone",
+   "quote": "điểm mù lớn"
+  }
+ },
+ "q-c3b181": {
+  "q": "Cần chừa thêm khoảng trống phía trước xe tải lớn vì:",
+  "choices": {
+   "a": "Xe tải cần quãng đường dài hơn để dừng",
+   "b": "Để các xe khác dễ chạy vào xa lộ hơn",
+   "c": "Để các xe khác giảm tốc từ từ"
+  },
+  "explain": "Xe tải cần quãng đường dài để dừng; đừng chen lên trước rồi giảm tốc hay dừng đột ngột.",
+  "ref": {
+   "page": 43,
+   "section": "Phanh xe (xe tải)",
+   "quote": "gian hơn để dừng lại so với xe tải rỗng"
+  }
+ },
+ "q-889399": {
+  "q": "Nếu bạn không thấy được gương chiếu hậu hai bên của xe tải, điều đó có nghĩa là:",
+  "choices": {
+   "a": "Tài xế xe tải không nhìn thấy bạn",
+   "b": "Tài xế vẫn thấy bạn qua camera sau xe",
+   "c": "Bạn đang ở khoảng cách an toàn"
+  },
+  "explain": "Không thấy gương bên của xe tải thì tài xế không thấy bạn.",
+  "ref": {
+   "page": 42,
+   "section": "Điểm mù của xe tải – No Zone",
+   "quote": "nếu bạn không thể nhìn thấy gương bên của xe tải"
+  }
+ },
+ "q-75a5f8": {
+  "q": "Khi vượt người đi xe đạp, bạn phải giữ khoảng cách ít nhất:",
+  "choices": {
+   "a": "3 feet",
+   "b": "1 foot",
+   "c": "10 feet"
+  },
+  "explain": "Khi vượt xe đạp, chừa cách ít nhất 3 feet.",
+  "ref": {
+   "page": 48,
+   "section": "Khi vượt qua người đi xe đạp",
+   "quote": "phải ít nhất ba feet"
+  },
+  "number": {
+   "what": "Khoảng cách khi vượt người đi xe đạp",
+   "value": "3 feet"
+  },
+  "pool": [
+   "1 feet",
+   "2 feet",
+   "4 feet",
+   "5 feet",
+   "6 feet",
+   "10 feet"
+  ]
+ },
+ "q-428a95": {
+  "q": "Với tàu điện chạy trên đường ray (light rail), bạn không bao giờ được:",
+  "choices": {
+   "a": "Rẽ ngay trước đầu tàu điện đang tới",
+   "b": "Chạy song song với đường ray",
+   "c": "Dừng lại chờ ở đèn đỏ gần đường ray"
+  },
+  "explain": "Không bao giờ rẽ trước đầu tàu điện đang đi tới.",
+  "ref": {
+   "page": 44,
+   "section": "Xe điện chạy trên đường rày",
+   "quote": "không bao giờ rẽ trước đầu"
+  }
+ },
+ "q-c1487e": {
+  "q": "Hút thuốc trong xe khi có người dưới 18 tuổi ngồi trong xe là:",
+  "choices": {
+   "a": "Phạm luật, có thể bị phạt",
+   "b": "Được nếu mở cửa sổ",
+   "c": "Được, nếu xe đang dừng hẳn"
+  },
+  "explain": "Không hút thuốc khi có người dưới 18 tuổi trong xe; có thể bị phạt.",
+  "ref": {
+   "page": 52,
+   "section": "Quy định khác",
+   "quote": "không hút thuốc khi trẻ vị thành niên ngồi trong xe"
+  }
+ },
+ "q-fbac72": {
+  "q": "Chở thú vật ở thùng sau xe bán tải (pickup) thì:",
+  "choices": {
+   "a": "Chỉ được khi thú được buộc giữ hoặc nhốt chắc chắn",
+   "b": "Luôn được phép, miễn là thùng xe có thành",
+   "c": "Chỉ được khi chạy chậm trên các con đường trong nội thành"
+  },
+  "explain": "Không chở thú ở thùng sau trừ khi được buộc giữ hoặc nhốt an toàn.",
+  "ref": {
+   "page": 52,
+   "section": "Quy định khác",
+   "quote": "không vận chuyển động vật ở phía sau xe bán tải"
+  }
+ },
+ "q-ce5e61": {
+  "q": "Bỏ rơi thú vật trên đường có thể bị phạt:",
+  "choices": {
+   "a": "Phạt đến $1.000, tù đến 6 tháng, hoặc cả hai",
+   "b": "Chỉ bị nhắc nhở nếu là lần đầu",
+   "c": "Phạt $50 và không bị tù"
+  },
+  "explain": "Bỏ rơi động vật trên đường là tội có thể bị phạt đến $1.000 và/hoặc 6 tháng tù.",
+  "ref": {
+   "page": 52,
+   "section": "Quy định khác",
+   "quote": "phạt tiền lên đến $1.000"
+  },
+  "number": {
+   "what": "Bỏ rơi thú vật trên đường",
+   "value": "phạt đến $1.000, tù đến 6 tháng"
+  },
+  "pool": [
+   "Phạt đến $100, tù đến 1 tháng, hoặc cả hai",
+   "Phạt đến $500, tù đến 3 tháng, hoặc cả hai",
+   "Phạt đến $2.000, tù đến 6 tháng, hoặc cả hai",
+   "Phạt đến $1.000, tù đến 12 tháng, hoặc cả hai",
+   "Phạt đến $5.000, tù đến 12 tháng, hoặc cả hai",
+   "Phạt đến $500, tù đến 6 tháng, hoặc cả hai"
+  ]
+ },
+ "q-8ea397": {
+  "q": "Bạn chỉ được lái xe vào làn xe đạp khi:",
+  "choices": {
+   "a": "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 200 feet",
+   "b": "Đường đang kẹt xe vào giờ cao điểm",
+   "c": "Không thấy người đi xe đạp nào gần đó"
+  },
+  "explain": "Ngoài ba trường hợp này, lái vào làn xe đạp là phạm luật.",
+  "ref": {
+   "page": 17,
+   "section": "Làn đường dành cho xe đạp",
+   "quote": "Lái xe trong làn đường dành cho xe đạp là bất hợp pháp trừ khi"
+  },
+  "number": {
+   "what": "Được lái vào làn xe đạp để rẽ trong",
+   "value": "200 feet"
+  },
+  "pool": [
+   "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 50 feet",
+   "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 100 feet",
+   "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 300 feet",
+   "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 400 feet",
+   "Đỗ xe, ra vào đường, hoặc sắp rẽ trong 500 feet"
+  ]
+ },
+ "q-147605": {
+  "q": "Hình tam giác màu cam và đỏ phía sau một xe cho biết:",
+  "choices": {
+   "a": "Xe di chuyển chậm",
+   "b": "Xe chở vật liệu nguy hiểm",
+   "c": "Xe đang chở trẻ em"
+  },
+  "explain": "Các xe này thường chạy 25 dặm/giờ hoặc chậm hơn.",
+  "ref": {
+   "page": 45,
+   "section": "Phương tiện di chuyển chậm",
+   "quote": "hình tam giác màu cam và đỏ ở phía sau"
+  }
+ },
+ "q-0a7a08": {
+  "q": "Gần người cưỡi ngựa hoặc đàn gia súc trên đường, bạn nên:",
+  "choices": {
+   "a": "Giảm tốc hoặc dừng, đi tiếp khi an toàn",
+   "b": "Bấm còi để chúng tránh đường",
+   "c": "Tăng tốc để vượt qua chỗ chúng thật nhanh"
+  },
+  "explain": "Không được cố tình làm ngựa hoặc gia súc hoảng sợ; làm theo chỉ dẫn của người chăn thả.",
+  "ref": {
+   "page": 46,
+   "section": "Gần động vật",
+   "quote": "hãy giảm tốc độ hoặc dừng lại và tiếp tục khi thấy an toàn"
+  }
+ },
+ "q-5c2163": {
+  "q": "Người đi xe đạp phải chạy:",
+  "choices": {
+   "a": "Cùng chiều với dòng xe",
+   "b": "Ngược chiều để thấy xe tới",
+   "c": "Trên vỉa hè ở mọi nơi"
+  },
+  "explain": "Người đi xe đạp tuân theo luật như xe khác và chạy cùng chiều.",
+  "ref": {
+   "page": 47,
+   "section": "Trách nhiệm của người đi xe đạp",
+   "quote": "Chạy cùng chiều với luồng giao thông"
+  }
+ },
+ "q-8add10": {
+  "q": "Người đi xe đạp muốn rẽ trái. Họ có thể:",
+  "choices": {
+   "a": "Rẽ như các xe khác, dùng làn rẽ trái",
+   "b": "Chỉ được xuống xe và dắt bộ qua đường",
+   "c": "Rẽ trái ngay từ sát lề bên phải"
+  },
+  "explain": "Họ dùng dấu tay và làn rẽ như xe khác, hoặc qua đường như người đi bộ.",
+  "ref": {
+   "page": 47,
+   "section": "Trách nhiệm của người đi xe đạp",
+   "quote": "Phải rẽ trái và rẽ phải như những xe khác"
+  }
+ },
+ "q-ccf8d4": {
+  "q": "Khi nào bạn bắt buộc phải thắt dây an toàn?",
+  "choices": {
+   "a": "Luôn luôn, cả người lái và hành khách, nếu xe có dây an toàn",
+   "b": "Chỉ người lái; hành khách thắt hay không tùy ý",
+   "c": "Chỉ khi chạy trên xa lộ, không cần trong phố"
+  },
+  "explain": "Người lái và hành khách đều phải thắt dây an toàn.",
+  "ref": {
+   "page": 65,
+   "section": "Dây an toàn",
+   "quote": "bạn và người đi cùng phải thắt dây an toàn"
+  }
+ },
+ "q-7b4a8a": {
+  "q": "Người lái có thể bị phạt nếu hành khách nào không thắt dây an toàn?",
+  "choices": {
+   "a": "Người dưới 16 tuổi",
+   "b": "Chỉ người dưới 8 tuổi",
+   "c": "Chỉ người ngồi ghế trước"
+  },
+  "explain": "Bạn bị phạt nếu có người dưới 16 tuổi trong xe không thắt dây an toàn.",
+  "ref": {
+   "page": 65,
+   "section": "Dây an toàn",
+   "quote": "dưới 16 tuổi và không thắt dây an toàn"
+  },
+  "number": {
+   "what": "Tài xế bị phạt nếu hành khách không thắt dây an toàn",
+   "value": "dưới 16 tuổi"
+  },
+  "pool": [
+   "Người dưới 8 tuổi",
+   "Người dưới 10 tuổi",
+   "Người dưới 12 tuổi",
+   "Người dưới 14 tuổi",
+   "Người dưới 18 tuổi",
+   "Người dưới 21 tuổi"
+  ]
+ },
+ "q-de2f00": {
+  "q": "Cách đeo dây an toàn đúng là:",
+  "choices": {
+   "a": "Dây vai qua vai và ngực, không để dưới cánh tay hay sau lưng",
+   "b": "Dây vai để ra sau lưng hoặc dưới cánh tay cho thoải mái hơn khi lái",
+   "c": "Chỉ cần dây bụng, dây vai có thể bỏ qua"
+  },
+  "explain": "Đeo dây qua vai và ngực.",
+  "ref": {
+   "page": 65,
+   "section": "Dây an toàn",
+   "quote": "không đeo dây nịt vai dưới cánh tay hoặc sau lưng"
+  }
+ },
+ "q-0dffba": {
+  "q": "Trẻ em dưới 8 tuổi hoặc thấp hơn 4 feet 9 inch phải:",
+  "choices": {
+   "a": "Ngồi ghế an toàn trẻ em được liên bang chấp thuận, ở ghế sau",
+   "b": "Chỉ cần thắt dây an toàn của người lớn khi ngồi ở hàng ghế sau",
+   "c": "Được ngồi ghế trước nếu xe có túi khí phía trước"
+  },
+  "explain": "Dưới 8 tuổi hoặc dưới 4'9\": ghế an toàn trẻ em ở ghế sau.",
+  "ref": {
+   "page": 66,
+   "section": "Ghế an toàn cho trẻ em",
+   "quote": "trẻ em dưới 8 tuổi hoặc cao dưới 4 feet 9 inch"
+  }
+ },
+ "q-3e0d3b": {
+  "q": "Trẻ dưới 2 tuổi (dưới 40 pound và dưới 3'4\") phải ngồi:",
+  "choices": {
+   "a": "Ghế an toàn quay mặt về phía sau, không đặt trước túi khí",
+   "b": "Ghế an toàn quay mặt về phía trước, đặt ở ghế trước cạnh tài xế",
+   "c": "Trên đùi người lớn có thắt dây an toàn"
+  },
+  "explain": "Dưới 2 tuổi: ghế quay về phía sau; không ngồi ghế trước có túi khí.",
+  "ref": {
+   "page": 66,
+   "section": "Ghế an toàn cho trẻ em",
+   "quote": "trẻ em dưới 2 tuổi, nặng dưới 40 pound"
+  }
+ },
+ "q-824736": {
+  "q": "Người lái nên ngồi cách nắp túi khí trên vô lăng ít nhất:",
+  "choices": {
+   "a": "10 inch",
+   "b": "2 inch",
+   "c": "3 feet"
+  },
+  "explain": "Ngồi cách nắp túi khí ít nhất 10 inch.",
+  "ref": {
+   "page": 67,
+   "section": "Túi khí",
+   "quote": "cách nắp túi khí ít nhất 10 inch"
+  },
+  "number": {
+   "what": "Ngồi cách nắp túi khí ít nhất",
+   "value": "10 inch"
+  },
+  "pool": [
+   "2 inch",
+   "4 inch",
+   "5 inch",
+   "6 inch",
+   "8 inch",
+   "12 inch",
+   "18 inch"
+  ]
+ },
+ "q-e41cfb": {
+  "q": "Để trẻ em từ 6 tuổi trở xuống ở một mình trong xe là:",
+  "choices": {
+   "a": "Phạm luật (trừ khi có người từ 12 tuổi trở lên trông)",
+   "b": "Được phép nếu xe đã khóa cửa và mở máy lạnh",
+   "c": "Được phép nếu chỉ đi vài phút"
+  },
+  "explain": "Không được để trẻ từ 6 tuổi trở xuống một mình trong xe; người trông phải từ 12 tuổi trở lên.",
+  "ref": {
+   "page": 67,
+   "section": "Trẻ em và động vật không người trông",
+   "quote": "trẻ em từ 6 tuổi trở xuống ở một mình"
+  },
+  "number": {
+   "what": "Trẻ 6 tuổi trở xuống trong xe cần người trông từ",
+   "value": "12 tuổi"
+  },
+  "pool": [
+   "Phạm luật (trừ khi có người từ 10 tuổi trở lên trông)",
+   "Phạm luật (trừ khi có người từ 14 tuổi trở lên trông)",
+   "Phạm luật (trừ khi có người từ 16 tuổi trở lên trông)",
+   "Phạm luật (trừ khi có người từ 18 tuổi trở lên trông)",
+   "Phạm luật (trừ khi có người từ 21 tuổi trở lên trông)"
+  ]
+ },
+ "q-10be1d": {
+  "q": "Điện thoại di động đổ chuông khi bạn đang lái và không có thiết bị rảnh tay. Bạn nên:",
+  "choices": {
+   "a": "Không nghe, để cuộc gọi vào hộp thư thoại",
+   "b": "Nghe máy nhưng nói thật ngắn",
+   "c": "Chờ dừng đèn đỏ rồi nghe máy"
+  },
+  "explain": "Đừng nghe máy; để cuộc gọi vào hộp thư thoại.",
+  "ref": {
+   "page": 70,
+   "section": "Điện thoại khi lái xe",
+   "quote": "chuyển cuộc gọi vào thư thoại"
+  }
+ },
+ "q-640a89": {
+  "q": "Người từ 18 tuổi trở lên được dùng điện thoại khi lái xe như thế nào?",
+  "choices": {
+   "a": "Chỉ dùng rảnh tay; máy gắn cố định thì chạm hoặc vuốt một lần",
+   "b": "Được cầm máy nghe gọi, miễn là nói ngắn gọn",
+   "c": "Được nhắn tin và đọc tin khi đang kẹt xe hoặc dừng đèn"
+  },
+  "explain": "Cầm điện thoại khi lái là phạm luật; chỉ dùng rảnh tay, chạm hoặc vuốt một lần.",
+  "ref": {
+   "page": 71,
+   "section": "Điện thoại khi lái xe",
+   "quote": "vuốt hoặc chạm duy nhất"
+  }
+ },
+ "q-8b79d8": {
+  "q": "Gửi hoặc đọc tin nhắn khi đang lái xe có được không?",
+  "choices": {
+   "a": "Không được",
+   "b": "Được khi dừng đèn đỏ",
+   "c": "Được nếu dùng một tay"
+  },
+  "explain": "Không gửi hoặc đọc tin nhắn, email khi đang lái.",
+  "ref": {
+   "page": 71,
+   "section": "Nhắn tin khi lái xe",
+   "quote": "không gửi hoặc đọc tin nhắn văn bản"
+  }
+ },
+ "q-aac700": {
+  "q": "Điều nào là phạm luật khi đang lái xe?",
+  "choices": {
+   "a": "Đeo tai nghe hoặc nút bịt tai ở cả hai tai",
+   "b": "Đeo tai nghe ở một bên tai",
+   "c": "Dùng chế độ giữ tốc độ (cruise control) trong khu dân cư"
+  },
+  "explain": "Không được đeo tai nghe/nút tai bịt cả hai tai khi lái.",
+  "ref": {
+   "page": 9,
+   "section": "Thính giác",
+   "quote": "nút bịt lỗ tai"
+  }
+ },
+ "q-d03169": {
+  "q": "Một trong những nguyên nhân phổ biến nhất gây va chạm giao thông là:",
+  "choices": {
+   "a": "Người lái xe mất tập trung",
+   "b": "Quan sát kỹ xung quanh",
+   "c": "Đường thông thoáng hơn"
+  },
+  "explain": "Mất tập trung là nguyên nhân hàng đầu gây va chạm.",
+  "ref": {
+   "page": 77,
+   "section": "Nguyên nhân va chạm",
+   "quote": "người lái xe mất tập trung"
+  }
+ },
+ "q-16f13c": {
+  "q": "Lái xe ẩu hoặc đua xe gây thương tích cho người khác có thể bị:",
+  "choices": {
+   "a": "Phạt tù, phạt tiền hoặc cả hai",
+   "b": "Chỉ bị cảnh cáo",
+   "c": "Chỉ bị trừ một điểm trên bằng lái"
+  },
+  "explain": "Đây là tội có thể bị phạt tù.",
+  "ref": {
+   "page": 53,
+   "section": "Đua xe và lái xe bất cẩn",
+   "quote": "tham gia đua tốc độ gây thương tích cho người khác"
+  }
+ },
+ "q-5b67ea": {
+  "q": "Dùng xe bỏ chạy khỏi cảnh sát (không ai bị thương) có thể bị:",
+  "choices": {
+   "a": "Tù ở nhà tù quận đến 1 năm",
+   "b": "Chỉ phạt tiền $100",
+   "c": "Không bị gì nếu dừng lại sau đó"
+  },
+  "explain": "Đây là tội nhẹ. Nếu làm người khác bị thương nặng, có thể bị tù tiểu bang đến 7 năm (#188).",
+  "ref": {
+   "page": 53,
+   "section": "Trốn tránh việc thi hành luật",
+   "quote": "phạt tù trong một nhà tù quận từ 1 năm trở xuống"
+  },
+  "number": {
+   "what": "Chạy trốn cảnh sát, không ai bị thương",
+   "value": "1 năm"
+  },
+  "pool": [
+   "Tù ở nhà tù quận đến 2 năm",
+   "Tù ở nhà tù quận đến 3 năm",
+   "Tù ở nhà tù quận đến 4 năm",
+   "Tù ở nhà tù quận đến 5 năm",
+   "Tù ở nhà tù quận đến 7 năm"
+  ]
+ },
+ "q-9d2e44": {
+  "q": "Bạn dưới 18 tuổi và có bằng lái được tám tháng. Bạn được tự lái một mình trong khoảng giờ nào?",
+  "choices": {
+   "a": "Từ 5 giờ sáng đến 11 giờ tối",
+   "b": "Bất cứ lúc nào",
+   "c": "Từ 7 giờ sáng đến 8 giờ tối"
+  },
+  "explain": "12 tháng đầu: không lái từ 11 giờ tối đến 5 giờ sáng (trừ ngoại lệ).",
+  "ref": {
+   "page": 4,
+   "section": "Những hạn chế và ngoại lệ đối với trẻ vị thành niên",
+   "quote": "từ 11 giờ tối đến 5 giờ sáng"
+  },
+  "number": {
+   "what": "Dưới 18 tuổi, có bằng chưa đủ 12 tháng: được tự lái",
+   "value": "5 giờ sáng đến 11 giờ tối"
+  },
+  "pool": [
+   "Từ 6 giờ sáng đến 10 giờ tối",
+   "Từ 7 giờ sáng đến 9 giờ tối",
+   "Từ 6 giờ sáng đến 11 giờ tối",
+   "Từ 5 giờ sáng đến 10 giờ tối",
+   "Từ 7 giờ sáng đến 8 giờ tối",
+   "Từ 4 giờ sáng đến 12 giờ tối"
+  ]
+ },
+ "q-738857": {
+  "q": "Trong 12 tháng đầu có bằng (dưới 18 tuổi), bạn không được chở hành khách dưới bao nhiêu tuổi nếu không có người lớn đủ điều kiện đi cùng?",
+  "choices": {
+   "a": "20 tuổi",
+   "b": "18 tuổi",
+   "c": "16 tuổi"
+  },
+  "explain": "Không chở hành khách dưới 20 tuổi trừ khi có người từ 25 tuổi có bằng đi cùng (hoặc ngoại lệ).",
+  "ref": {
+   "page": 4,
+   "section": "Những hạn chế và ngoại lệ đối với trẻ vị thành niên",
+   "quote": "hành khách dưới 20 tuổi"
+  },
+  "number": {
+   "what": "Dưới 18 tuổi, 12 tháng đầu: không chở người dưới",
+   "value": "20 tuổi"
+  },
+  "pool": [
+   "16 tuổi",
+   "17 tuổi",
+   "18 tuổi",
+   "19 tuổi",
+   "21 tuổi",
+   "25 tuổi"
+  ]
+ },
+ "q-d9d648": {
+  "q": "Người dưới 18 tuổi cần tập lái tối thiểu bao nhiêu giờ có người lớn giám sát?",
+  "choices": {
+   "a": "50 giờ, trong đó 10 giờ ban đêm",
+   "b": "20 giờ",
+   "c": "100 giờ, trong đó 20 giờ ban đêm"
+  },
+  "explain": "Ít nhất 50 giờ với người từ 25 tuổi có bằng CA, gồm 10 giờ ban đêm.",
+  "ref": {
+   "page": 3,
+   "section": "Đăng ký giấy phép lái xe",
+   "quote": "10 tiếng lái xe ban đêm"
+  },
+  "number": {
+   "what": "Giờ tập lái có người lớn (dưới 18 tuổi)",
+   "value": "50 giờ, trong đó 10 giờ ban đêm"
+  },
+  "pool": [
+   "20 giờ, trong đó 5 giờ ban đêm",
+   "30 giờ, trong đó 5 giờ ban đêm",
+   "40 giờ, trong đó 10 giờ ban đêm",
+   "50 giờ, trong đó 20 giờ ban đêm",
+   "60 giờ, trong đó 10 giờ ban đêm",
+   "100 giờ, trong đó 20 giờ ban đêm"
+  ]
+ },
+ "q-fdca97": {
+  "q": "Khi dọn nhà, bạn phải báo địa chỉ mới cho DMV trong vòng:",
+  "choices": {
+   "a": "10 ngày",
+   "b": "30 ngày",
+   "c": "5 ngày"
+  },
+  "explain": "Báo DMV địa chỉ mới trong vòng 10 ngày.",
+  "ref": {
+   "page": 8,
+   "section": "Thay đổi địa chỉ",
+   "quote": "địa chỉ mới trong vòng 10 ngày"
+  },
+  "number": {
+   "what": "Báo địa chỉ mới cho DMV trong",
+   "value": "10 ngày"
+  },
+  "pool": [
+   "3 ngày",
+   "5 ngày",
+   "7 ngày",
+   "14 ngày",
+   "15 ngày",
+   "30 ngày"
+  ]
+ },
+ "q-516aff": {
+  "q": "Bạn phải thông báo cho DMV trong vòng 5 ngày nếu bạn:",
+  "choices": {
+   "a": "Bán hoặc chuyển nhượng xe của mình",
+   "b": "Bị phạt vi phạm giao thông",
+   "c": "Sơn xe sang màu khác"
+  },
+  "explain": "Bán/chuyển nhượng xe: báo DMV trong 5 ngày.",
+  "ref": {
+   "page": 79,
+   "section": "Đăng ký xe",
+   "quote": "thông báo cho dmv trong vòng năm ngày"
+  }
+ },
+ "q-aa6484": {
+  "q": "Với một bộ hồ sơ, bạn được thi viết tối đa mấy lần trước khi phải nộp hồ sơ lại?",
+  "choices": {
+   "a": "3 lần",
+   "b": "1 lần",
+   "c": "5 lần"
+  },
+  "explain": "Được thi 3 lần cho mỗi bộ hồ sơ.",
+  "ref": {
+   "page": 5,
+   "section": "Bài thi kiến thức",
+   "quote": "vượt qua ba lần trước khi phải đăng ký lại"
+  },
+  "number": {
+   "what": "Số lần thi viết cho một bộ hồ sơ",
+   "value": "3 lần"
+  },
+  "pool": [
+   "1 lần",
+   "2 lần",
+   "4 lần",
+   "5 lần",
+   "6 lần",
+   "10 lần"
+  ]
+ },
+ "q-85863f": {
+  "q": "Người dưới 18 tuổi thi viết trượt phải chờ bao lâu để thi lại?",
+  "choices": {
+   "a": "7 ngày (không tính ngày trượt)",
+   "b": "Ngay ngày hôm sau",
+   "c": "30 ngày kể từ ngày trượt"
+  },
+  "explain": "Người dưới 18 tuổi phải chờ 7 ngày mới được thi lại.",
+  "ref": {
+   "page": 5,
+   "section": "Bài thi kiến thức",
+   "quote": "phải đợi bảy ngày"
+  },
+  "number": {
+   "what": "Dưới 18 tuổi thi trượt: chờ thi lại",
+   "value": "7 ngày"
+  },
+  "pool": [
+   "1 ngày (không tính ngày trượt)",
+   "3 ngày (không tính ngày trượt)",
+   "5 ngày (không tính ngày trượt)",
+   "10 ngày (không tính ngày trượt)",
+   "14 ngày (không tính ngày trượt)",
+   "30 ngày (không tính ngày trượt)"
+  ]
+ },
+ "q-23115f": {
+  "q": "Người lớn có thể bị DMV coi là tài xế cẩu thả (và bị đình chỉ bằng) khi có:",
+  "choices": {
+   "a": "4 điểm trong 12 tháng, 6 trong 24 tháng, hoặc 8 trong 36 tháng",
+   "b": "2 điểm trong 12 tháng hoặc 3 điểm trong 24 tháng",
+   "c": "10 điểm trong 5 năm, không tính các điểm đã cũ"
+  },
+  "explain": "Ngưỡng điểm: 4/12 tháng, 6/24 tháng, 8/36 tháng.",
+  "ref": {
+   "page": 54,
+   "section": "Hệ thống điểm",
+   "quote": "4 điểm trong 12 tháng"
+  },
+  "number": {
+   "what": "Điểm phạt bị coi là tài xế cẩu thả",
+   "value": "4 điểm trong 12 tháng, 6 trong 24 tháng, hoặc 8 trong 36 tháng"
+  },
+  "pool": [
+   "2 điểm trong 12 tháng, 3 trong 24 tháng, hoặc 4 trong 36 tháng",
+   "3 điểm trong 12 tháng, 5 trong 24 tháng, hoặc 7 trong 36 tháng",
+   "5 điểm trong 12 tháng, 7 trong 24 tháng, hoặc 9 trong 36 tháng",
+   "6 điểm trong 12 tháng, 8 trong 24 tháng, hoặc 10 trong 36 tháng",
+   "4 điểm trong 12 tháng, 5 trong 24 tháng, hoặc 6 trong 36 tháng",
+   "3 điểm trong 12 tháng, 4 trong 24 tháng, hoặc 5 trong 36 tháng"
+  ]
+ },
+ "q-985fc9": {
+  "q": "Tài xế cố ý chạy trốn cảnh sát và làm người khác bị thương nặng có thể bị:",
+  "choices": {
+   "a": "Tù tiểu bang đến 7 năm",
+   "b": "Phạt dưới $1.000",
+   "c": "Học lớp kiềm chế nóng giận"
+  },
+  "explain": "Theo đề mẫu DMV hiện hành, mức án có thể đến 7 năm tù tiểu bang.",
+  "ref": {
+   "page": 53,
+   "section": "Trốn tránh việc thi hành luật",
+   "quote": "lên đến bảy năm"
+  },
+  "number": {
+   "what": "Chạy trốn cảnh sát, có người bị thương nặng",
+   "value": "7 năm"
+  },
+  "pool": [
+   "Tù tiểu bang đến 1 năm",
+   "Tù tiểu bang đến 2 năm",
+   "Tù tiểu bang đến 3 năm",
+   "Tù tiểu bang đến 5 năm",
+   "Tù tiểu bang đến 10 năm",
+   "Tù tiểu bang đến 15 năm"
+  ]
+ },
+ "q-a69e7a": {
+  "q": "Người lái từ 21 tuổi trở lên phạm luật khi nồng độ cồn trong máu (BAC) từ:",
+  "choices": {
+   "a": "0,08% trở lên",
+   "b": "0,10% trở lên",
+   "c": "0,05% trở lên"
+  },
+  "explain": "Từ 21 tuổi: BAC 0,08% trở lên là phạm luật.",
+  "ref": {
+   "page": 73,
+   "section": "Giới hạn nồng độ cồn",
+   "quote": "0,08% hoặc cao hơn nếu bạn trên 21 tuổi"
+  },
+  "number": {
+   "what": "BAC tối đa, từ 21 tuổi",
+   "value": "0,08%"
+  },
+  "pool": [
+   "0,01% trở lên",
+   "0,04% trở lên",
+   "0,05% trở lên",
+   "0,06% trở lên",
+   "0,10% trở lên",
+   "0,12% trở lên"
+  ]
+ },
+ "q-7de035": {
+  "q": "Người lái dưới 21 tuổi phạm luật khi nồng độ cồn trong máu (BAC) từ:",
+  "choices": {
+   "a": "0,01% trở lên",
+   "b": "0,05% trở lên",
+   "c": "0,08% trở lên"
+  },
+  "explain": "Dưới 21 tuổi: 0,01% trở lên.",
+  "ref": {
+   "page": 73,
+   "section": "Giới hạn nồng độ cồn",
+   "quote": "0,01% hoặc cao hơn nếu bạn dưới 21 tuổi"
+  },
+  "number": {
+   "what": "BAC tối đa, dưới 21 tuổi",
+   "value": "0,01%"
+  },
+  "pool": [
+   "0,02% trở lên",
+   "0,03% trở lên",
+   "0,04% trở lên",
+   "0,05% trở lên",
+   "0,08% trở lên"
+  ]
+ },
+ "q-28afe1": {
+  "q": "Người lái xe chở khách lấy tiền (hoặc xe cần bằng lái thương mại) phạm luật khi nồng độ cồn trong máu (BAC) từ:",
+  "choices": {
+   "a": "0,04% trở lên",
+   "b": "0,08% trở lên",
+   "c": "0,01% trở lên"
+  },
+  "explain": "Xe chở khách lấy tiền hoặc xe thương mại: 0,04%.",
+  "ref": {
+   "page": 73,
+   "section": "Giới hạn nồng độ cồn",
+   "quote": "0,04% hoặc cao hơn nếu bạn đang lái xe chở khách thuê"
+  },
+  "number": {
+   "what": "BAC tối đa, xe chở khách lấy tiền hoặc xe thương mại",
+   "value": "0,04%"
+  },
+  "pool": [
+   "0,01% trở lên",
+   "0,02% trở lên",
+   "0,05% trở lên",
+   "0,06% trở lên",
+   "0,08% trở lên",
+   "0,10% trở lên"
+  ]
+ },
+ "q-89eb82": {
+  "q": "Khi lái xe ở California, bạn coi như đã đồng ý cho thử hơi thở, máu hoặc nước tiểu khi nào?",
+  "choices": {
+   "a": "Khi cảnh sát nghi bạn phạm tội DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)",
+   "b": "Chỉ khi bạn thật sự có uống rượu và bị cảnh sát chặn xe lại",
+   "c": "Chỉ khi bạn gây ra tai nạn có người bị thương hoặc chết"
+  },
+  "explain": "Luật đồng ý ngầm: lái xe ở California là coi như đồng ý cho thử khi bị nghi DUI.",
+  "ref": {
+   "page": 74,
+   "section": "Luật đồng ý ngầm",
+   "quote": "bạn đồng ý xét nghiệm hơi thở, máu hoặc nước tiểu"
+  }
+ },
+ "q-2dd9f6": {
+  "q": "Nếu bạn từ chối thử nồng độ cồn khi bị nghi DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc) thì:",
+  "choices": {
+   "a": "DMV sẽ đình chỉ hoặc thu hồi bằng lái 1 năm",
+   "b": "Không bị gì, nếu sau đó chứng minh được là không say",
+   "c": "Chỉ bị phạt $100, bằng lái vẫn giữ"
+  },
+  "explain": "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm.",
+  "ref": {
+   "page": 74,
+   "section": "Luật đồng ý ngầm",
+   "quote": "dmv sẽ đình chỉ hoặc thu hồi đặc quyền lái xe của bạn"
+  },
+  "number": {
+   "what": "Từ chối thử nồng độ cồn: mất bằng",
+   "value": "1 năm"
+  },
+  "pool": [
+   "DMV sẽ đình chỉ hoặc thu hồi bằng lái 2 năm",
+   "DMV sẽ đình chỉ hoặc thu hồi bằng lái 3 năm",
+   "DMV sẽ đình chỉ hoặc thu hồi bằng lái 4 năm",
+   "DMV sẽ đình chỉ hoặc thu hồi bằng lái 5 năm"
+  ]
+ },
+ "q-669fc6": {
+  "q": "Chai rượu đã mở nắp chỉ được để trong xe ở đâu?",
+  "choices": {
+   "a": "Trong cốp xe (trunk) hoặc chỗ không có người ngồi",
+   "b": "Dưới ghế trước, nếu nắp đã đóng lại",
+   "c": "Trong hộc đựng đồ (glove box) trước ghế phụ"
+  },
+  "explain": "Rượu đã mở phải để trong cốp; hộc đựng đồ (glove box) cũng không được.",
+  "ref": {
+   "page": 72,
+   "section": "Bình chứa đã mở",
+   "quote": "trong cốp xe hoặc nơi mà hành khách không ngồi"
+  }
+ },
+ "q-c02267": {
+  "q": "Người lái dưới 21 tuổi được chở đồ uống có cồn trong xe khi:",
+  "choices": {
+   "a": "Có người từ 21 tuổi trở lên đi cùng",
+   "b": "Chai còn nguyên nắp",
+   "c": "Không bao giờ, trong mọi trường hợp"
+  },
+  "explain": "Dưới 21 không được mang đồ uống có cồn trong xe trừ khi có người ≥21 tuổi đi cùng.",
+  "ref": {
+   "page": 75,
+   "section": "Người lái dưới 21 tuổi",
+   "quote": "trừ khi có người từ 21 tuổi trở lên đi cùng"
+  }
+ },
+ "q-024eed": {
+  "q": "Nếu bị kết tội DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc), bạn có thể bị:",
+  "choices": {
+   "a": "Tù đến 6 tháng (lần đầu), kèm đình chỉ bằng",
+   "b": "Chỉ bị phạt $500, không bị tù hay mất bằng",
+   "c": "Tù bắt buộc 12 tháng ngay lần đầu"
+  },
+  "explain": "Bạn có thể bị kết án đến sáu tháng tù.",
+  "ref": {
+   "page": 74,
+   "section": "Kết án DUI",
+   "quote": "phạt tù lên đến 6 tháng"
+  },
+  "number": {
+   "what": "DUI lần đầu: tù đến",
+   "value": "6 tháng"
+  },
+  "pool": [
+   "Tù đến 1 tháng (lần đầu), kèm đình chỉ bằng",
+   "Tù đến 2 tháng (lần đầu), kèm đình chỉ bằng",
+   "Tù đến 3 tháng (lần đầu), kèm đình chỉ bằng",
+   "Tù đến 9 tháng (lần đầu), kèm đình chỉ bằng",
+   "Tù đến 12 tháng (lần đầu), kèm đình chỉ bằng"
+  ]
+ },
+ "q-2cbfd3": {
+  "q": "Sau khi bị bắt vì DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc), bạn có thể xin phiên điều trần hành chính của DMV trong vòng:",
+  "choices": {
+   "a": "10 ngày",
+   "b": "30 ngày",
+   "c": "5 ngày"
+  },
+  "explain": "Yêu cầu phiên điều trần trong vòng 10 ngày.",
+  "ref": {
+   "page": 74,
+   "section": "Đình chỉ hành chính",
+   "quote": "trong vòng 10 ngày kể từ ngày bạn bị bắt"
+  },
+  "number": {
+   "what": "Xin phiên điều trần DMV sau khi bị bắt vì DUI",
+   "value": "10 ngày"
+  },
+  "pool": [
+   "3 ngày",
+   "5 ngày",
+   "7 ngày",
+   "14 ngày",
+   "15 ngày",
+   "30 ngày"
+  ]
+ },
+ "q-07fada": {
+  "q": "Uống thuốc bác sĩ kê hoặc thuốc mua tự do làm buồn ngủ rồi lái xe:",
+  "choices": {
+   "a": "Vẫn có thể bị kết tội DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc) nếu lái xe không an toàn",
+   "b": "Không sao vì thuốc do bác sĩ kê cho bạn",
+   "c": "Không sao, chỉ thuốc cấm mới bị tính"
+  },
+  "explain": "Luật không phân biệt thuốc cấm với thuốc bác sĩ kê hay mua ở nhà thuốc.",
+  "ref": {
+   "page": 72,
+   "section": "Thuốc",
+   "quote": "thuốc bạn mua từ bác sĩ hoặc nhà thuốc"
+  }
+ },
+ "q-f6b94e": {
+  "q": "Hút hoặc ăn sản phẩm cần sa khi đang lái xe:",
+  "choices": {
+   "a": "Là phạm luật",
+   "b": "Hợp pháp vì cần sa hợp pháp ở CA",
+   "c": "Được nếu chỉ dùng một lượng nhỏ"
+  },
+  "explain": "Cấm uống rượu, hút hoặc ăn cần sa khi đang lái.",
+  "ref": {
+   "page": 72,
+   "section": "Cần sa",
+   "quote": "hút thuốc hoặc ăn sản phẩm cần sa"
+  }
+ },
+ "q-d2b1e7": {
+  "q": "Tội DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc) được lưu trong hồ sơ lái xe bao lâu?",
+  "choices": {
+   "a": "10 năm",
+   "b": "3 năm",
+   "c": "Suốt đời"
+  },
+  "explain": "Mọi tội DUI lưu trong hồ sơ 10 năm.",
+  "ref": {
+   "page": 74,
+   "section": "Kết án DUI",
+   "quote": "trong hồ sơ tài xế của bạn trong 10 năm"
+  },
+  "number": {
+   "what": "DUI lưu trong hồ sơ lái xe",
+   "value": "10 năm"
+  },
+  "pool": [
+   "1 năm",
+   "3 năm",
+   "5 năm",
+   "7 năm",
+   "15 năm",
+   "20 năm"
+  ]
+ },
+ "q-4b6484": {
+  "q": "Mức bảo hiểm trách nhiệm tối thiểu hiện nay ở California là:",
+  "choices": {
+   "a": "$30.000 một người / $60.000 nhiều người / $15.000 tài sản",
+   "b": "$15.000 một người / $30.000 nhiều người / $5.000 tài sản",
+   "c": "$50.000 một người / $100.000 nhiều người / $25.000 tài sản"
+  },
+  "explain": "Từ 2025: tối thiểu 30.000/60.000/15.000. Nhiều bộ đề cũ còn ghi 15/30/5 — đã lỗi thời.",
+  "ref": {
+   "page": 76,
+   "section": "Yêu cầu bảo hiểm",
+   "quote": "$30.000 cho một người"
+  },
+  "number": {
+   "what": "Bảo hiểm tối thiểu",
+   "value": "$30.000 một người / $60.000 nhiều người / $15.000 tài sản"
+  },
+  "pool": [
+   "$15.000 một người / $30.000 nhiều người / $5.000 tài sản",
+   "$25.000 một người / $50.000 nhiều người / $10.000 tài sản",
+   "$50.000 một người / $100.000 nhiều người / $25.000 tài sản",
+   "$20.000 một người / $40.000 nhiều người / $10.000 tài sản",
+   "$30.000 một người / $50.000 nhiều người / $10.000 tài sản",
+   "$100.000 một người / $300.000 nhiều người / $50.000 tài sản"
+  ]
+ },
+ "q-f4b7e4": {
+  "q": "Bạn phải nộp mẫu SR-1 cho DMV trong vòng 10 ngày khi:",
+  "choices": {
+   "a": "Va chạm gây thiệt hại hơn $1.000, hoặc có người bị thương hay tử vong",
+   "b": "Xe của bạn không đạt kiểm tra khí thải (smog check)",
+   "c": "Bạn đổi sang công ty bảo hiểm khác trong năm"
+  },
+  "explain": "Báo DMV trong 10 ngày nếu thiệt hại trên $1.000 hoặc có người bị thương/chết.",
+  "ref": {
+   "page": 78,
+   "section": "Báo cáo va chạm",
+   "quote": "báo cáo cho dmv trong vòng 10 ngày"
+  },
+  "number": {
+   "what": "Nộp SR-1 khi thiệt hại hơn",
+   "value": "$1.000"
+  },
+  "pool": [
+   "Va chạm gây thiệt hại hơn $200, hoặc có người bị thương hay tử vong",
+   "Va chạm gây thiệt hại hơn $500, hoặc có người bị thương hay tử vong",
+   "Va chạm gây thiệt hại hơn $750, hoặc có người bị thương hay tử vong",
+   "Va chạm gây thiệt hại hơn $1.500, hoặc có người bị thương hay tử vong",
+   "Va chạm gây thiệt hại hơn $2.000, hoặc có người bị thương hay tử vong",
+   "Va chạm gây thiệt hại hơn $2.500, hoặc có người bị thương hay tử vong"
+  ]
+ },
+ "q-e59f21": {
+  "q": "Ai phải nộp báo cáo SR-1 sau va chạm thuộc diện phải báo?",
+  "choices": {
+   "a": "Mỗi tài xế liên quan, dù có lỗi hay không",
+   "b": "Chỉ tài xế gây ra va chạm, người kia thì không",
+   "c": "Chỉ công ty bảo hiểm của các bên"
+  },
+  "explain": "Mỗi tài xế phải nộp, dù có gây ra va chạm hay không.",
+  "ref": {
+   "page": 78,
+   "section": "Báo cáo va chạm",
+   "quote": "mỗi tài xế phải nộp báo cáo"
+  }
+ },
+ "q-9e63e9": {
+  "q": "Nếu có người bị thương hoặc chết trong va chạm, phải báo cảnh sát trong vòng:",
+  "choices": {
+   "a": "24 giờ",
+   "b": "10 ngày",
+   "c": "1 tuần"
+  },
+  "explain": "Báo cảnh sát trong vòng 24 giờ nếu có người bị thương hoặc tử vong.",
+  "ref": {
+   "page": 77,
+   "section": "Va chạm",
+   "quote": "trong vòng 24 giờ"
+  },
+  "number": {
+   "what": "Báo cảnh sát khi có người bị thương hoặc chết trong",
+   "value": "24 giờ"
+  },
+  "pool": [
+   "1 giờ",
+   "6 giờ",
+   "12 giờ",
+   "36 giờ",
+   "48 giờ",
+   "72 giờ"
+  ]
+ },
+ "q-70b12a": {
+  "q": "Bạn đụng vào một xe đang đậu và không tìm được chủ xe. Bạn phải:",
+  "choices": {
+   "a": "Để lại giấy ghi tên, địa chỉ và báo cảnh sát",
+   "b": "Lái đi nếu vết trầy nhỏ và không có ai nhìn thấy",
+   "c": "Chụp ảnh lại hiện trường rồi lái đi"
+  },
+  "explain": "Để lại giấy ghi tên, địa chỉ và báo cảnh sát.",
+  "ref": {
+   "page": 77,
+   "section": "Va chạm",
+   "quote": "để lại ghi chú với tên"
+  }
+ },
+ "q-335511": {
+  "q": "Nếu bạn bị va chạm khi lái xe không có bảo hiểm (kể cả không có lỗi), bằng lái có thể bị đình chỉ bao lâu?",
+  "choices": {
+   "a": "Đến 4 năm",
+   "b": "30 ngày",
+   "c": "Không bị gì nếu không có lỗi"
+  },
+  "explain": "Lái không có bảo hiểm khi va chạm: đình chỉ đến bốn năm.",
+  "ref": {
+   "page": 76,
+   "section": "Lái xe không có bảo hiểm",
+   "quote": "tối đa bốn năm nếu bạn bị va chạm"
+  },
+  "number": {
+   "what": "Va chạm khi không có bảo hiểm: đình chỉ bằng đến",
+   "value": "4 năm"
+  },
+  "pool": [
+   "Đến 1 năm",
+   "Đến 2 năm",
+   "Đến 3 năm",
+   "Đến 5 năm",
+   "Đến 6 năm"
+  ]
+ }
+}

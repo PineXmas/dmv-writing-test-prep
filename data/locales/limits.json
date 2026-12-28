@@ -1,0 +1,23 @@
+{
+ "nav.home": 12,
+ "nav.bank": 12,
+ "nav.numbers": 14,
+ "common.start": 10,
+ "common.cancel": 10,
+ "test.next": 20,
+ "test.stop": 8,
+ "bank.quizMe": 18,
+ "bank.showAnswers": 16,
+ "bank.filter": 10,
+ "level": 17,
+ "topics": 32,
+ "home.random": 36,
+ "home.numbers": 38,
+ "home.weak": 24,
+ "home.custom": 16,
+ "home.exam": 18,
+ "custom.afterEach": 20,
+ "custom.atEnd": 14,
+ "app.short": 12,
+ "art.words": 28
+}

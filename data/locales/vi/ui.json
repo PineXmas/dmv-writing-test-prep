@@ -1,0 +1,402 @@
+{
+ "app": {
+  "title": "Luyện thi viết DMV",
+  "name": "Luyện thi viết DMV California (tiếng Việt)",
+  "short": "Thi DMV"
+ },
+ "head": {
+  "title": "Luyện thi viết DMV California bằng tiếng Việt, đề thi thử miễn phí",
+  "description": "Luyện thi viết (lý thuyết) bằng lái xe California hạng C bằng tiếng Việt, miễn phí: thi thử 36 câu như đề thật, {n} câu hỏi đối chiếu Sổ tay hướng dẫn lái xe, có giải thích và thống kê câu hay sai. Không cần đăng ký.",
+  "shareTitle": "Luyện thi viết DMV California bằng tiếng Việt",
+  "shareImage": "Trang chính của trang luyện thi viết DMV bằng tiếng Việt",
+  "appDescription": "Đề thi thử và câu hỏi thi viết bằng lái xe California hạng C bằng tiếng Việt, đối chiếu Sổ tay hướng dẫn lái xe California."
+ },
+ "nav": {
+  "label": "Mục chính",
+  "home": "Luyện thi",
+  "bank": "Câu hỏi",
+  "numbers": "Số cần nhớ",
+  "back": "‹ Luyện thi",
+  "themeLabel": "Đổi giao diện sáng hoặc tối",
+  "themeTip": "Sáng / tối",
+  "edition": "Hạng C, tiếng Việt. Sổ tay lái xe {year}",
+  "version": "Phiên bản {v}"
+ },
+ "common": {
+  "cancel": "Hủy",
+  "close": "Đóng",
+  "start": "Bắt đầu",
+  "right": "Đúng",
+  "wrong": "Chưa đúng",
+  "closeToast": "Đóng thông báo",
+  "questions": {
+   "other": "{n} câu"
+  },
+  "ofQuestions": "{i}/{n} câu"
+ },
+ "home": {
+  "resume": "Làm tiếp bài dang dở",
+  "random": "Làm 20 câu ngẫu nhiên",
+  "numbers": "Làm 20 câu số cần nhớ",
+  "exam": "Thi thử",
+  "weak": "Ôn câu yếu",
+  "custom": "Tự tạo đề",
+  "settings": "Cài đặt & Thông tin",
+  "progress": "Tiến độ",
+  "noHistory": "Chưa có lịch sử. Làm một đề để bắt đầu.",
+  "stats": "Thống kê ›",
+  "answered": "câu đã làm",
+  "correct": "trả lời đúng",
+  "weakCount": "câu yếu"
+ },
+ "test": {
+  "saved": "Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.",
+  "seeSettings": "Xem cài đặt của đề",
+  "settings": "Cài đặt của đề",
+  "seeTopic": "Xem chủ đề và nguồn của câu này",
+  "position": "Câu {i}/{n}",
+  "next": "Câu tiếp theo",
+  "submit": "Nộp bài",
+  "stop": "Dừng",
+  "stopAsk": "Dừng bài thi?",
+  "stopSome": "Bạn đã trả lời {i}/{n} câu. Chỉ những câu đã trả lời được chấm điểm.",
+  "stopNone": "Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ.",
+  "stopScore": "Dừng và chấm điểm",
+  "keepGoing": "Làm tiếp",
+  "current": "Bài đang làm"
+ },
+ "names": {
+  "random": "20 câu ngẫu nhiên",
+  "numbers": "20 câu số cần nhớ",
+  "custom": "Đề tự chọn",
+  "exam": "Thi thử",
+  "wrong": "Làm câu sai",
+  "weak": {
+   "other": "Ôn {n} câu yếu"
+  }
+ },
+ "result": {
+  "pass": "Đạt",
+  "fail": "Chưa đạt",
+  "need": "Cần đúng {i}/{n} câu",
+  "stoppedAfter": "Bạn dừng sau {i}/{n} câu.",
+  "another": "Làm đề khác",
+  "redoWrong": "Làm lại câu sai",
+  "yourAnswer": "Bạn chọn: {text}",
+  "rightAnswer": "Đáp án: {text}",
+  "wrongGroup": "Câu sai",
+  "rightGroup": "Câu đúng"
+ },
+ "reference": {
+  "title": "Tài liệu tham khảo",
+  "open": "Mở",
+  "handbook": "Sổ tay lái xe DMV {year}",
+  "page": "trang {n}",
+  "quote": "Trích dẫn:"
+ },
+ "bank": {
+  "search": "Tìm chữ hoặc số câu",
+  "searchLabel": "Tìm câu hỏi",
+  "filter": "Lọc",
+  "mode": "Chế độ",
+  "quizMe": "Tự kiểm tra",
+  "showAnswers": "Xem đáp án",
+  "legend": "Ghi chú",
+  "legendSign": "Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn",
+  "legendScene": "Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe.",
+  "topic": "Chủ đề",
+  "pickTopic": "Chọn chủ đề",
+  "allTopics": "Tất cả",
+  "pick": "Chọn",
+  "done": "Xong",
+  "picked": "· đã chọn {n}",
+  "sort": "Sắp xếp theo",
+  "sortNumber": "Số câu",
+  "sortWrong": "Sai nhiều nhất",
+  "sortNew": "Chưa làm trước",
+  "sortCommon": "Thường gặp trước",
+  "kind": "Loại câu hỏi",
+  "withPicture": "Có hình",
+  "common": "Thường gặp",
+  "dmvSample": "Đề mẫu DMV",
+  "scene": "Hình tình huống tự vẽ",
+  "signPicture": "Hình biển báo vẽ lại theo mẫu chuẩn",
+  "needBoth": "\"Sai nhiều nhất\" và \"Hay sai\" dùng được sau khi bạn làm bài.",
+  "needWrong": "Bạn chưa sai câu nào, nên \"Sai nhiều nhất\" và \"Hay sai\" chưa dùng được.",
+  "reset": "Hiện toàn bộ câu hỏi",
+  "openAllLabel": "Mở tất cả chủ đề",
+  "openAll": "Mở tất cả",
+  "closeAllLabel": "Thu gọn tất cả chủ đề",
+  "closeAll": "Thu gọn tất cả",
+  "filtering": "Đang lọc:",
+  "noWeak": "Chưa có câu nào bạn hay sai. Tốt lắm!",
+  "noMatch": "Không có câu nào khớp. Bỏ bớt bộ lọc để xem thêm.",
+  "choices": "Các lựa chọn",
+  "chooseOne": "Chọn một đáp án",
+  "history": "Bạn đã làm {n} lần, sai {i} lần."
+ },
+ "level": {
+  "new": "Chưa làm",
+  "good": "Ít sai",
+  "mixed": "Sai đôi khi",
+  "weak": "Hay sai"
+ },
+ "stats": {
+  "each": "Xem từng câu",
+  "filter": "Lọc",
+  "seen": "Câu đã làm",
+  "missed": "Câu từng sai",
+  "all": "Tất cả",
+  "sort": "Sắp xếp",
+  "sortWrong": "Sai nhiều nhất",
+  "sortNumber": "Theo số câu",
+  "sortSeen": "Làm nhiều nhất",
+  "sortStreak": "Đúng liên tiếp ít nhất",
+  "note": "Bấm vào một câu để xem trong ngân hàng câu hỏi. Thống kê chỉ lưu trên trình duyệt này.",
+  "clear": "Xóa thống kê",
+  "clearYes": "Xóa hết",
+  "clearNo": "Thôi",
+  "overview": "Tổng quan",
+  "empty": "Chưa có dữ liệu trên máy này.",
+  "boxSeen": "câu đã làm",
+  "boxAnswers": "lượt trả lời",
+  "boxCorrect": "trả lời đúng",
+  "boxWeak": "câu đang yếu",
+  "weakTopics": "Chủ đề hay sai",
+  "later": "Sẽ hiện sau khi bạn làm bài.",
+  "none": "Chưa có câu nào.",
+  "lineRight": "Làm {n} · Sai {i} ({p}%) · Lần cuối đúng",
+  "lineWrong": "Làm {n} · Sai {i} ({p}%) · Lần cuối sai",
+  "streak": "· Đúng liên tiếp {n}"
+ },
+ "numbers": {
+  "intro": "{n} con số trong sổ tay lái xe. Mỗi số có một câu hỏi để luyện."
+ },
+ "settings": {
+  "look": "Giao diện",
+  "auto": "Theo máy",
+  "light": "Sáng",
+  "dark": "Tối",
+  "localOnly": "Cài đặt và thống kê chỉ lưu trên trình duyệt này."
+ },
+ "info": {
+  "handbook": "Sổ tay hướng dẫn lái xe dùng để đối chiếu",
+  "edition": "Bản tiếng Việt {edition}, bản mới nhất DMV đang có. Số trang trong mỗi câu là số in trên trang sổ tay lái xe.",
+  "openHandbook": "Mở sổ tay lái xe tiếng Việt (PDF)",
+  "realTest": "Bài thi thật",
+  "format": "DMV ghi điểm đạt là 80%. Từ 18 tuổi: {a} câu, cần đúng {b}. Dưới 18 tuổi: {c} câu, cần đúng {d}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.",
+  "sources": "Nguồn câu hỏi",
+  "counts": "{a} câu, {b} chủ đề. {c} câu thường gặp (có trong đề mẫu DMV, hoặc ở 2 bộ đề người thi chia sẻ trở lên), {d} câu có trong đề mẫu DMV, {e} câu có hình.",
+  "noLink": "(không có đường dẫn cố định)",
+  "removed": "Thông tin cũ hoặc sai đã loại ra",
+  "items": {
+   "other": "{n} mục"
+  },
+  "outdated": "Đã cũ",
+  "conflict": "Trái với sổ tay lái xe",
+  "notInHandbook": "Không có trong sổ tay lái xe",
+  "how": "Cách làm bộ câu hỏi",
+  "method": "Câu hỏi lấy từ đề mẫu DMV và các bộ đề cộng đồng, chỉ giữ câu có đáp án được sổ tay lái xe xác nhận. Câu từ nguồn cộng đồng được viết lại bằng lời mới.",
+  "pictures": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
+  "unofficial": "Trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, sổ tay lái xe và DMV là chuẩn."
+ },
+ "lock": {
+  "title": "Bài thi đang mở ở nhiều tab",
+  "text": "Mỗi lúc chỉ nên làm bài ở một tab.",
+  "home": "Về Luyện thi",
+  "here": "Tiếp tục ở tab này"
+ },
+ "busy": {
+  "title": "Bạn đang làm dở một bài",
+  "text": "Bỏ bài đó để bắt đầu bài mới?",
+  "named": "\"{name}\", đã làm {i}/{n} câu. Bỏ bài đó để bắt đầu bài mới?",
+  "back": "Quay lại",
+  "start": "Bắt đầu bài mới"
+ },
+ "weak": {
+  "title": "Ôn câu yếu",
+  "have": {
+   "other": "Bạn có {n} câu yếu. Chọn số câu:"
+  },
+  "none": "Chưa có câu yếu. Làm vài đề trước, trang sẽ đánh dấu câu bạn hay sai.",
+  "countLabel": "Số câu",
+  "countField": "Số câu:",
+  "all": "Tất cả ({n})",
+  "own": "Tự chọn"
+ },
+ "custom": {
+  "title": "Tự tạo đề",
+  "reset": "Về mặc định",
+  "topics": "Chọn chủ đề",
+  "allTopics": "Tất cả",
+  "commonOnly": "Chỉ câu thường gặp",
+  "numbersOnly": "Chỉ câu số cần nhớ",
+  "count": "Chọn số câu",
+  "allQuestions": "Tất cả",
+  "or": "hoặc",
+  "ownCount": "Số câu tùy chọn",
+  "answers": "Chọn cách hiện đáp án",
+  "afterEach": "Sau mỗi câu",
+  "atEnd": "Khi làm xong",
+  "startCount": {
+   "other": "Bắt đầu ({n} câu)"
+  },
+  "match": {
+   "other": "Có {n} câu phù hợp."
+  },
+  "noMatch": "Không có câu nào phù hợp. Chọn thêm chủ đề hoặc bỏ bớt dấu chọn (check box).",
+  "willHave": {
+   "other": "Đề sẽ có {n} câu."
+  },
+  "tooFew": {
+   "other": "Không đủ số câu yêu cầu, đề sẽ chỉ có {n} câu."
+  },
+  "random": "Lấy ngẫu nhiên {i} trong {n} câu.",
+  "infoTopics": "Chủ đề: {list}",
+  "infoAfterEach": "Hiện đáp án sau mỗi câu",
+  "infoAtEnd": "Hiện đáp án khi nộp bài"
+ },
+ "exam": {
+  "title": "Thi thử",
+  "text": "Đề thi khác nhau theo độ tuổi của bạn.",
+  "age": "Độ tuổi",
+  "adult": "Từ 18 tuổi trở lên",
+  "minor": "Dưới 18 tuổi",
+  "format": "{n} câu, cần đúng {i}. Không hiện đáp án, chấm điểm khi nộp bài.",
+  "start": "Bắt đầu thi"
+ },
+ "offline": {
+  "slow": "Mạng chậm, chưa tải được bản mới nhất.",
+  "wait": "Tiếp tục chờ",
+  "useSaved": "Dùng bản đã lưu ({n})"
+ },
+ "topics": {
+  "signs": "Đèn & biển báo",
+  "lanes": "Vạch kẻ & làn đường",
+  "rightOfWay": "Quyền ưu tiên",
+  "speed": "Tốc độ",
+  "scanning": "Quan sát & khoảng cách",
+  "freeway": "Xa lộ, vượt & rẽ",
+  "parking": "Đỗ xe",
+  "lights": "Đèn xe & còi",
+  "weather": "Thời tiết & khẩn cấp",
+  "sharing": "Chia sẻ đường",
+  "safety": "An toàn & điện thoại",
+  "license": "Giấy phép & DMV",
+  "alcohol": "Rượu & ma túy",
+  "insurance": "Bảo hiểm & va chạm"
+ },
+ "sources": {
+  "DMV1": "Đề mẫu DMV tiếng Việt số 1 (trực tuyến)",
+  "DMV2": "Đề mẫu DMV tiếng Việt số 2 (trực tuyến)",
+  "DMV3": "Đề mẫu DMV tiếng Việt số 3 (trực tuyến)",
+  "DMV4": "Đề mẫu DMV tiếng Việt số 4 (trực tuyến)",
+  "D5S": "DMV DL 5S VI (bản in 2014)",
+  "QZ": "Quizlet: “Full - Lý Thuyết Thi Lái Xe Ở California” (khoảng 2020)",
+  "WOW": "WOW Law Group: 150 câu + 14 đề (5/2026)",
+  "DUS": "dmvcalifornia.us: đề tiếng Việt số 1",
+  "WG": "Wayground: “CA DMV practice questions” (tiếng Anh)",
+  "HB": "Chỉ từ sổ tay lái xe",
+  "QS1": "Quizlet: bộ đề người thi chia sẻ “dmv permit test” (tiếng Việt, 2026)",
+  "QS2": "Quizlet: bộ đề người thi chia sẻ “DMV California Written test 2026” (tiếng Anh)",
+  "QS3": "Quizlet: bộ đề người thi chia sẻ “Lái xe” (tiếng Việt, đầu 2026, có hình)",
+  "QS4": "Quizlet: bộ đề người thi chia sẻ “DMV 2025 California Drivers Knowledge Test” (tiếng Anh)"
+ },
+ "art": {
+  "caption": {
+   "scene": "Hình tình huống tự vẽ, minh họa",
+   "sign": "Vẽ lại theo mẫu chuẩn"
+  },
+  "words": {
+   "you": "Bạn",
+   "dirtShoulder": "lề đất",
+   "median": "Dải phân cách",
+   "downhillCurb": "Xuống dốc, có lề đường",
+   "uphillCurb": "Lên dốc, có lề đường",
+   "noCurb": "Dốc, không có lề đường"
+  },
+  "alt": {
+   "lines": "Vạch kẻ đường nhìn từ trên xuống",
+   "tl-flash-red": "Đèn đỏ nhấp nháy",
+   "tl-flash-yellow": "Đèn vàng nhấp nháy",
+   "tl-yellow": "Đèn vàng",
+   "tl-red-arrow": "Mũi tên đỏ chỉ sang phải",
+   "tl-yellow-arrow": "Mũi tên vàng",
+   "tl-flash-yellow-arrow": "Mũi tên vàng nhấp nháy",
+   "tl-green-arrow": "Mũi tên xanh",
+   "tl-dark": "Đèn giao thông bị tắt",
+   "stop": "Biển STOP",
+   "yield": "Biển YIELD",
+   "school": "Biển hình năm cạnh",
+   "railroad": "Biển tròn vàng báo đường sắt",
+   "warn": "Biển cảnh báo hình thoi vàng",
+   "curve-left": "Biển hình thoi có mũi tên gấp khúc sang trái",
+   "no-uturn": "Biển hình vuông trắng, mũi tên chữ U trong vòng tròn đỏ có gạch chéo",
+   "no-left": "Biển hình vuông trắng, mũi tên rẽ trái trong vòng tròn đỏ có gạch chéo",
+   "yield-uphill": "Biển chữ nhật trắng ghi YIELD TO UPHILL TRAFFIC",
+   "work-zone": "Biển màu cam công trường",
+   "curb-blue": "Lề đường sơn xanh dương",
+   "curb-white": "Lề đường sơn trắng",
+   "curb-yellow": "Lề đường sơn vàng",
+   "curb-green": "Lề đường sơn xanh lá",
+   "crosshatch": "Khu vực có vạch kẻ chéo giữa hai chỗ đỗ",
+   "sc-uncontrolled": "Giao lộ không có biển: xe bạn và một xe bên phải đến cùng lúc",
+   "sc-4way-stop": "Ngã tư có biển STOP ở cả bốn góc",
+   "sc-t": "Giao lộ chữ T",
+   "sc-roundabout": "Bùng binh",
+   "sc-left-turn": "Bạn chờ rẽ trái, có xe ngược chiều",
+   "sc-gridlock": "Đèn xanh nhưng phía bên kia ngã tư đang kẹt xe",
+   "sc-school-bus": "Xe buýt trường học dừng, nhấp nháy đèn đỏ, xe bạn đi ngược chiều",
+   "sc-school-bus-divided": "Đường có dải phân cách, mỗi chiều 2 làn. Xe buýt trường học dừng ở chiều bên kia",
+   "sc-center-turn": "Làn giữa đường hai chiều có mũi tên rẽ trái hai hướng",
+   "sc-bike-lane": "Bạn sắp rẽ phải, có làn xe đạp bên phải; gần ngã tư vạch làn xe đạp chuyển sang nét đứt",
+   "sc-oneway": "Hai đường một chiều giao nhau, mỗi đường ba làn: đường dọc chạy lên, đường ngang chạy sang trái; bạn đi lên và muốn rẽ trái",
+   "sc-rail-queue": "Xe đang xếp hàng ngay sau đường ray",
+   "park-down-curb": "Nhìn từ trên xuống: xe bạn đỗ xuống dốc, sát lề đường bên phải",
+   "park-up-curb": "Nhìn từ trên xuống: xe bạn đỗ lên dốc, sát lề đường bên phải",
+   "park-no-curb": "Nhìn từ trên xuống: xe bạn đỗ trên dốc, mép đường chỉ có lề đất"
+  }
+ },
+ "removed": {
+  "1": {
+   "claim": "Bảo hiểm tối thiểu 15/30/5",
+   "note": "Hiện nay là $30.000/$60.000/$15.000 (Phần 10, bản trực tuyến cập nhật 2026)."
+  },
+  "2": {
+   "claim": "Bỏ trốn cảnh sát gây thương tích nặng: tù 5 năm",
+   "note": "Đề mẫu DMV hiện hành ghi đến 7 năm tù tiểu bang."
+  },
+  "3": {
+   "claim": "Trẻ 5 tuổi nặng dưới 60 pound mới cần ghế trẻ em",
+   "note": "Quy định hiện nay: dưới 8 tuổi hoặc thấp hơn 4'9\" (Phần 8, tr. 67)."
+  },
+  "4": {
+   "claim": "Luật Move Over: giảm 20 dặm/giờ dưới tốc độ giới hạn",
+   "note": "Sổ tay lái xe California chỉ nói: tránh sang làn khác hoặc chạy chậm lại; không có con số 20 dặm/giờ (Phần 7, tr. 50)."
+  },
+  "5": {
+   "claim": "Bị bám đuôi: đạp nhẹ phanh để tăng khoảng cách",
+   "note": "Đề mẫu DMV 4: đổi làn để xe đó vượt; nhấn phanh báo hiệu là đáp án sai."
+  },
+  "6": {
+   "claim": "Sương mù dày: dùng đèn sương mù hoặc đèn gần",
+   "note": "Sổ tay lái xe: bật đèn cốt; không bao giờ lái chỉ với đèn đỗ xe hoặc đèn sương mù (Phần 8, tr. 65)."
+  },
+  "7": {
+   "claim": "Cùng đến giao lộ hai xe cùng rẽ trái đối diện…; tốc độ bãi đậu 15 mph",
+   "note": "Không tìm thấy trong sổ tay lái xe hiện hành."
+  },
+  "8": {
+   "claim": "Traffic school dùng 1 lần trong 18 tháng; ticket ảnh hưởng bảo hiểm 3 năm",
+   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
+  },
+  "9": {
+   "claim": "Giấy phép tạm có hiệu lực 60 ngày; mức phạt DUI $390–$1.000; phạt đỗ chỗ khuyết tật $250–$1.000",
+   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
+  },
+  "10": {
+   "claim": "Áo phao trên phà, đổ xăng, nước ngập 6 inch/2 feet",
+   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
+  }
+ }
+}
