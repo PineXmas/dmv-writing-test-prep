@@ -18,15 +18,17 @@ Everything stays on the device (`localStorage`). Damaged data is ignored and nev
 
 ### Save formats
 **Agreed (Pine, Dec 28), not built yet: comes with 1.28.0.** Until then every save is format 1.
-- The unfinished test, its settings and the result each carry `format`, a number apart from the app version. No number means format 1. The `v1` and `v2` in the key names are older and stay as they are.
-- An older save is converted when it's opened, one step at a time (1 to 2, then 2 to 3). The rest of the app knows only the newest format. Reading never writes: the new form is stored the next time the app saves it, so a tab without the test's key still saves nothing.
+- Everything personal to a user is **one save by design**: stats, unfinished test, its settings, result, age group and theme. It has one format number, one table (below) and one conversion function per step.
+- Its parts stay in separate entries, because the test lock and the stats rule between tabs depend on that. Each part carries `format`, a number apart from the app version, and is converted on its own number: an old tab can still write one part in format 1 beside newer ones. No number means format 1. The `v1` and `v2` in the key names are older and stay as they are.
+- Age group and theme are single words, so they have no room for a number. The lock is not user data.
+- An older part is converted silently when it's opened, one step at a time (1 to 2, then 2 to 3). The rest of the app knows only the newest format. Reading never writes: the new form is stored the next time the app saves it, so a tab without the test's key still saves nothing.
 - Each step is one function in `src/js/save-formats.js`, never changed once released. A new form means a new number, a row here, one new function and one sample save in the tests.
-- Stats, age group, theme and lock have no number. Their form hasn't changed.
+- A part with a newer number than the app knows is neither read, changed nor deleted. The app goes on as if it weren't there; a new test replaces a test, and stats count in memory only. It can't happen before a format 3. A note asking to reload is on hold (Pine, Dec 28).
 
-| Format | App versions | Unfinished test (`quiz`) | Settings (`setup`) | Result (`result`) | To the next format |
-|---|---|---|---|---|---|
-| 1 | up to 1.27.3 | `ids`, `alts`, `order`, `picks`, `i`, `instant`, `pass`, `kind`; `label` = name, `info` = settings line, both in Vietnamese | `kind`; `n` for câu yếu; `c` for Tự tạo đề: `topics` (Vietnamese names), `all`, `n`, `instant`, `common`, `nums` | as the unfinished test without `i` and `instant`, plus `early` (count before Dừng) | `from1to2`: topic names become keys (Tốc độ → `speed`), also those in `info`; `label` and `info` go |
-| 2 | from 1.28.0 | `format`; no `label` or `info`; `topics` (keys) for Tự tạo đề | `format`; `c.topics` holds keys | `format`; same changes as the unfinished test | newest |
+| Format | App versions | Stats | Unfinished test (`quiz`) | Settings (`setup`) | Result (`result`) | Age group, theme | To the next format |
+|---|---|---|---|---|---|---|---|
+| 1 | up to 1.27.3 | per question id: `s` tries, `w` wrong, `l` last right (1) or wrong (0), `k` right in a row, `t` time | `ids`, `alts`, `order`, `picks`, `i`, `instant`, `pass`, `kind`; `label` = name, `info` = settings line, both in Vietnamese | `kind`; `n` for câu yếu; `c` for Tự tạo đề: `topics` (Vietnamese names), `all`, `n`, `instant`, `common`, `nums` | as the unfinished test without `i` and `instant`, plus `early` (count before Dừng) | `adult` or `minor`; `light`, `dark` or empty | `from1to2`: topic names become keys (Tốc độ → `speed`), also those in `info`; `label` and `info` go; stats only get the number |
+| 2 | from 1.28.0 | the same, plus `format` beside the ids | `format`; no `label` or `info`; `topics` (keys) for Tự tạo đề | `format`; `c.topics` holds keys | `format`; same changes as the unfinished test | the same | newest |
 
 **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried. Câu yếu = red or orange.
 

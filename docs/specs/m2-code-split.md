@@ -1,17 +1,17 @@
 # Milestone 2: code split and merge block
 
-**Status: draft, Dec 28, 2026. All six questions are answered. Waits for Pine's look at the [small choices](#small-choices-to-confirm) and Pine's OK. Nothing is built.**
+**Status: approved (Pine, Dec 28, 2026: "Spec OK, start"), with two changes: all user data is one save, and no reload note in this milestone. Being built on `claude/m2-code-split-vcl4je`.**
 The five milestones: 1 text (done), **2 code split and merge block**, 3 English live, 4 Spanish live, 5 Android.
 
 ## Goal
 The app does and looks exactly the same as 1.27.3, but its text, facts, logic and screens live in separate small files, so English and Spanish can be added without touching the logic. After it, GitHub also keeps code that hasn't passed the tests out of `main`.
 
-**Not in this milestone:** a language picker or icon, `/vi` `/en` `/es` addresses, English or Spanish on screen, new pictures, any new behavior, any style tidy-up. The one exception is a [reload note](#small-choices-to-confirm) that can't appear yet.
+**Not in this milestone:** a language picker or icon, `/vi` `/en` `/es` addresses, English or Spanish on screen, new pictures, any new behavior, any style tidy-up. A note that asks to reload for a save from a newer version is on hold until the split is proven (Pine, Dec 28); the conversion runs silently.
 
 ## Decided
 - **One page per language** (Pine, Dec 28, after briefly choosing one page for all three). So `/vi`, `/en` and `/es` (Pine, Dec 25) stand. Each language gets its own page, title and link preview. Switching opens the other page; a test goes on, because it's saved on the phone.
 - **Two free tools, only while building** (Pine, Dec 28: "Ok 2 tools"): `esbuild` packs the small files into one page, `oxlint` finds a name that a file uses but doesn't have. In a small trial esbuild let that mistake through and oxlint caught it.
-- **Saves carry a format number, and old ones are converted step by step** (Pine's design, Dec 28). The app saves only the new form. The rules and the table of formats are in [BEHAVIOR](../BEHAVIOR.md#save-formats). No function for going back; it's written if we ever need it.
+- **All of a user's data is one save, with one format number, and old ones are converted step by step** (Pine's design, Dec 28). Stats, unfinished test, its settings, result, age group and theme share one table and one conversion function per step; on the phone the parts stay separate entries, because the test lock and the stats rule between tabs need that. The app saves only the new form. The rules and the table of formats are in [BEHAVIOR](../BEHAVIOR.md#save-formats). No function for going back; it's written if we ever need it.
 - **The merge block goes on after the split** (Pine, Dec 28). The site is already safe today: the `deploy` job in `ci.yml` runs only after `check` passed. The block adds that `main` itself always works. Turning it on later saves an extra release.
 - **README pictures are published with the site** (Pine, Dec 28: "On the website"). Each release makes them, so they always match the live version, and the robot that pushed them to `main` goes.
 - **Releases go as today** (Pine, Dec 28: "Yes, as today"): Pine says go, I push the tested commit to `main`. No pull request.
@@ -95,8 +95,9 @@ The rules and what each format looks like: [BEHAVIOR, Save formats](../BEHAVIOR.
 | Unfinished test (`quiz.v2`) | name, settings line | yes |
 | Settings of the test (`setup.v1`) | topic names | yes |
 | Result on screen (`result.v1`) | name, settings line | yes |
-| Stats | none | no: the form doesn't change, and the most valuable data stays untouched. "No number = format 1" lets us add one the day it does change |
-| Age group, theme, lock | none | no: each is one word, with no room or need for a number |
+| Stats | none | yes: only the number is new. 1.27.3 skips it, because it keeps only rows of known questions, and drops it at its next save, which then counts as format 1 (checked in its code) |
+| Age group, theme | none | part of the save, but a single word each, with no room for a number |
+| Lock | none | no: not user data |
 
 ```json
 { "format": 2, "kind": "custom", "c": { "topics": ["speed"], "n": 10, "all": false, "instant": true, "common": false, "nums": false } }
@@ -104,6 +105,7 @@ The rules and what each format looks like: [BEHAVIOR, Save formats](../BEHAVIOR.
 - **Topics:** `save-formats.js` holds a fixed list of the 14 Vietnamese names and their keys. The names never changed since the first version, so it's complete. It is the one place in the code where Vietnamese is allowed.
 - **Names of tests** come from the kind and the count, so they aren't saved any more.
 - **Reading never writes.** Any tab may read the unfinished test, but only the tab with the key may save it. So a save is converted in memory and stored in the new form when the app next saves it anyway.
+- **Each part converts on its own number,** because an old tab can write one part in format 1 beside newer ones.
 
 **Can 1.27.3 open the new form?** Checked in its code. This matters in an old tab, and if we go back.
 | Opens as before | Doesn't |
@@ -122,7 +124,8 @@ Pine accepted the first two (Dec 28) and was told of the third, which was found 
 | Offline during the update | The saved 1.27.3 opens; the update comes at the next visit online |
 | Ôn câu yếu stopped early, then reloaded | The name keeps the full count ("Ôn 20 câu yếu"), counted from the saved `early` number |
 | Saved test of a kind the code doesn't know | Shows as "Bài đang làm". Only possible for a test left unfinished since before Dec 21 |
-| A save with a newer number than the app knows | Can't happen before a format 3 exists. Not read, changed or deleted, and a note asks to reload. If it's still newer after the reload (we went back a version), it counts as no saved test, and the next test replaces it. New words on screen, so [Pine's OK first](#small-choices-to-confirm) |
+| A part with a newer number than the app knows | Can't happen before a format 3 exists. Silent: not read, changed or deleted. A test counts as no saved test, and the next one replaces it; stats count in memory only, so the newer ones aren't lost |
+| An old tab saves stats after a new one | They lose the number and count as format 1 again; no try is lost |
 | Damaged saved data, or storage that can't save | Ignored or kept in memory, as today |
 | A label has `"`, `<` or `&` | The build escapes it; a test tries all three |
 | A label or question is missing | The build stops with its name; no empty label can go live |
@@ -136,7 +139,7 @@ Each step ends with all tests green on GitHub and its own commit on the branch. 
 | **1** | Safety net, still on today's code: tests take their words from `ui.json`; comparison tool | tool finds no difference between 1.27.3 and itself, and catches planted ones |
 | **2** | Labels out of the page, styles into `style.css`, texts of `sw.js` and manifest | built files are **byte for byte** the same |
 | **3** | Build reads `bank.json` + `vi/`; checks move over; old bank deleted | page and styles byte for byte the same, questions equal one by one |
-| **4** | Labels in the code become `t(…)`, topics become keys, save format 2 with its conversion and the reload note | tests + comparison, one sample save per format |
+| **4** | Labels in the code become `t(…)`, topics become keys, save format 2 with its conversion | tests + comparison, one sample save per format |
 | **5** | Code cut into the files above, one layer at a time | tests + comparison after each layer |
 | **6** | README pictures move to the site, the robot goes | the page doesn't change; pictures are in `dist/readme/` |
 | **7** | Docs, update and go-back test, full run, screenshots for Pine | Pine's word, then live as **1.28.0** |
@@ -144,7 +147,7 @@ Each step ends with all tests green on GitHub and its own commit on the branch. 
 
 **Why the pictures can go in the same release:** they never touch the page, which the comparison looks at, and they are their own commit, so undoing the split wouldn't bring the robot back. If making them fails, the release stops before it goes live.
 
-About 190 lines in the tests hold Vietnamese words. After step 1 the tests are frozen: steps 2 to 5 may not change what a test expects, only where it finds the data file. One exception in step 4: the test that expects the saved settings to be exactly `{ kind: 'rand' }` gets the format number. The `check` job takes about 6 minutes today; its limit goes from 15 to 25 for the comparison.
+About 190 lines in the tests hold Vietnamese words. After step 1 the tests are frozen: steps 2 to 5 may not change what a test expects, only where it finds the data file. In step 1 they also learn to skip a `format` among the stats. One exception in step 4: the test that expects the saved settings to be exactly `{ kind: 'rand' }` gets the format number. The `check` job takes about 6 minutes today; its limit goes from 15 to 25 for the comparison.
 
 ## Checks before and after
 Automatic, on GitHub, no AI. Any difference stops the release.
@@ -155,7 +158,7 @@ Automatic, on GitHub, no AI. Any difference stops the release.
    - *Every question:* all 205 opened with answer, reference and picture; the words and drawings must match.
    - *Random taps:* the three existing sequences of 220 taps run on both; after each tap the page's words and the saved data must match. For the saved data, 1.27.3's save run through the conversion must equal the new one.
    - The version number is set the same on both, as the one expected difference.
-3. **Saved data.** 1.27.3 makes a half-finished test, a result and settings for each kind of test; the new version opens each, at the same place with the same picks. These saves stay in the tests as the samples of format 1. The other way round, 1.27.3 opens the new saves with only the gaps listed under [Saved data](#saved-data), and no script error. A made-up save with format 3 stays untouched and brings up the reload note.
+3. **Saved data.** 1.27.3 makes a half-finished test, a result and settings for each kind of test; the new version opens each, at the same place with the same picks. These saves stay in the tests as the samples of format 1. The other way round, 1.27.3 opens the new saves with only the gaps listed under [Saved data](#saved-data), and no script error. A made-up save with format 3 stays untouched, and the page works as if it weren't there.
 4. **Update.** A page installed from 1.27.3 with its offline worker gets the new version, with stats and a half-finished test kept. Then back to 1.27.3: stats and the half-finished test are still there.
 5. **New small checks:** no Vietnamese in `src/js` outside comments and the list of old topic names; every key used exists, every key in `ui.json` is used; no missing import; no circles.
 
@@ -194,11 +197,11 @@ Automatic, on GitHub, no AI. Any difference stops the release.
 ## Follows from earlier decisions
 Plain JavaScript, no TypeScript; one shared bank with each language mapped onto it; handbook quote and page with the language; same tests before and after; "Block it" (all Pine, Dec 25).
 
-## Small choices to confirm
-Made by me, not yet confirmed by Pine.
+## Small choices
+Made by me; Pine OK'd them on Dec 28 ("Others are ok"), with 1 and 6 changed as shown.
 
 **On screen or in how it's used**
-1. **Note for a save from a newer version:** "Trang này đang mở ở bản cũ. Tải lại để làm tiếp bài dang dở." with the button "Tải lại". Once; if a reload doesn't help, the page carries on as if no test were saved. It can't appear before a format 3 exists.
+1. **Note for a save from a newer version:** on hold (Pine): only a convenience, decided before a format 3 exists. Until then such a save is handled silently.
 2. **A very old unfinished test** (from before Dec 21) whose kind the code doesn't know is called "Bài đang làm" instead of its saved name.
 3. **Version number:** 1.28.0, because the inside changes a lot although nothing visible does.
 4. **The README pictures go in the same release** as the split.
@@ -206,7 +209,7 @@ Made by me, not yet confirmed by Pine.
 
 **Inside**
 
-6. **Stats get no format number** until their form changes.
+6. **Stats carry the format number too** (Pine: all user data is one save).
 7. **Opening an old save doesn't rewrite it.** The new form is stored the next time the app saves it.
 8. **Styles move as they are.** They grew in layers and could be tidier, but that risks the look and nothing needs it now.
 9. **The comparison tool stays in the repo but leaves the automatic check after 1.28.0**, because the next milestones change the look on purpose.
