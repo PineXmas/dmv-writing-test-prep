@@ -21,10 +21,13 @@ test('changed questions', async ({ page }) => {
   test.skip(test.info().project.name !== 'phone');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(PAGE);
+  await page.setViewportSize({ width: 390, height: 2400 }); // tall, so the menu at the bottom covers nothing
   await page.locator('nav.tabs button[data-v="bank"]').click();
   for (const n of CHANGED) {
     await page.locator('#b-q').fill(`#${n}`);
     await page.locator('#b-list .ritem').first().waitFor();
+    await page.evaluate(() => { document.querySelector('#b-list details').open = true; });
+    await page.locator(`#b-list .opt[data-oi="${BANK.questions.find(q => q.no === n).answer}"]`).click();
     await page.evaluate(() => { for (let i = 0; i < 3; i++) document.querySelectorAll('#b-list details').forEach(d => { d.open = true; }); });
     await page.waitForTimeout(200);
     await page.locator('#b-list').screenshot({ path: `review/out/phone-CHANGED-${String(n).padStart(3, '0')}.png`, animations: 'disabled' });

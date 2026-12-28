@@ -40,7 +40,7 @@ In all three the Vietnamese handbook is the odd one out.
 
 Three more hold a detail that we found in none of the books (English searched to p. 73, Spanish to p. 62, Vietnamese whole): #7 (yielding on a green arrow), #64 (the 100-feet view) and #181 (passenger rule only for the first 12 months). They go on the step 2 list too.
 
-Step 2 found the full list: see [Waiting on Pine](#waiting-on-pine-the-odd-cases-of-step-2-dec-27).
+Step 2 found the full list: see [the odd cases](#the-odd-cases-of-step-2-dec-27-decided).
 
 Also found: in 12 number questions (#61, 63, 67, 74, 119, 160, 161, 172, 182, 187, 201, 202) the Vietnamese quote doesn't show the whole number asked. The answer is right; the quote should be longer.
 
