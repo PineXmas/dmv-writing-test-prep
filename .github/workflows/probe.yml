@@ -1,0 +1,21 @@
+name: review-probe
+# Review of 1.28.0 (report only, never merged): 1.27.3 and 1.28.0 side by side where the usual tests don't look.
+on:
+  push:
+    branches: ['claude/review-1-28-0-palvpd']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build && node review/compare/base.mjs && npx playwright test -c probe/playwright.config.mjs --project=${{ matrix.browser }}
