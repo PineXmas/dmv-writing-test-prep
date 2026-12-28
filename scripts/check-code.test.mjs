@@ -7,14 +7,77 @@ const cases = [
     ({ files }) => {
       files['js/main.js'] += "\nalert('Đúng');";
     },
-    'Vietnamese in the code',
+    'words in the code',
   ],
   [
     'a label written in the page',
     ({ files }) => {
       files['index.html'] += '<p>Đúng</p>';
     },
-    'Vietnamese in the code',
+    'words in the code',
+  ],
+  [
+    'an English word set as a text',
+    ({ files }) => {
+      files['js/main.js'] += "\ndocument.title = 'Stop';";
+    },
+    'words in the code',
+  ],
+  [
+    'a small English word set as a text',
+    ({ files }) => {
+      files['js/main.js'] += "\ndocument.body.append('stop');";
+    },
+    'words in the code',
+  ],
+  [
+    'an English word given to a piece of the page',
+    ({ files }) => {
+      files['js/pages/stats.js'] += "\nel('p', 'mute', 'none yet');";
+    },
+    'words in the code',
+  ],
+  [
+    'an English word beside a number',
+    ({ files }) => {
+      files['js/main.js'] += '\nconst label = n => `Question ${n}`;';
+    },
+    'words in the code',
+  ],
+  [
+    'an English word in HTML inside the code',
+    ({ files }) => {
+      files['js/pages/result.js'] += '\nconst html = \'<text x="5">of</text>\';';
+    },
+    'words in the code',
+  ],
+  [
+    'a Spanish word in the code',
+    ({ files }) => {
+      files['js/main.js'] += "\nconst word = 'señal';";
+    },
+    'words in the code',
+  ],
+  [
+    'an English word in the page',
+    ({ files }) => {
+      files['index.html'] += '<p>start the test</p>';
+    },
+    'words in the code',
+  ],
+  [
+    'an English label for screen readers',
+    ({ files }) => {
+      files['index.html'] += '<button aria-label="close"></button>';
+    },
+    'words in the code',
+  ],
+  [
+    'an English word in the slow screen',
+    ({ files }) => {
+      files['static/sw.js'] += '\nconst h = `<b>wait</b>`;';
+    },
+    'words in the code',
   ],
   [
     'a text that does not exist',

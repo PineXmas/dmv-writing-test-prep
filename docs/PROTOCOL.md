@@ -27,7 +27,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
 | Layout of the code | `prettier --check` (`.prettierrc.json`) | one step per line in `src/js` and `scripts`; `npm run format` fixes it. The drawings are left out |
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
-| Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words in the code, every text it asks for exists, every text is used |
+| Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words of any language in the code or the page, every text it asks for exists, every text is used |
 | Proof of the push check | `scripts/push-check.test.mjs` | real pushes to a throwaway repository: refused without a green check, let through with one |
 | Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |

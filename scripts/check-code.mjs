@@ -4,7 +4,36 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transformSync } from 'esbuild';
 
-const VI = /[ăâđêôơưàảãạằẳẵắặầẩẫấậèẻẽẹềểễếệìỉĩịòỏõọồổỗốộờởỡớợùủũụừửữứựỳỷỹỵý]/i;
+// Words written in the code or the page instead of in ui.json. A script can't know every word, so it looks at how code
+// differs from words: names in code are plain letters without a capital at the start of a word, and a text goes to the
+// screen through a few known calls.
+const NAMES = ['Enter', 'Escape', 'Be Vietnam Pro', 'Arial,sans-serif']; // keys and fonts
+const looksLikeWords = s =>
+  !NAMES.includes(s) && (/(^|\s)[A-Z][a-z]/.test(s) || /\p{L}/u.test(s.replace(/[\x00-\x7F]/g, '')));
+const TO_SCREEN = [
+  /\bel\("[^"]*", (?:null|"[^"]*"), (["`])(.*?)\1/g,
+  /\.(?:textContent|innerText|title|placeholder|ariaLabel) = (["`])(.*?)\1/g,
+  /\b(?:createTextNode|showNote|link|alert|append|prepend)\((["`])(.*?)\1/g,
+  /setAttribute\("(?:aria-label|title|placeholder|alt)", (["`])(.*?)\1/g,
+];
+const bare = s => s.replace(/\$\{[^}]*\}|\{\{[^}]*\}\}/g, ''); // without the places that get filled
+export function wordsIn(code, js) {
+  const found = new Set();
+  // Text between tags and in the attributes a person reads, in the page or in HTML inside a script. A part with its own
+  // lang="…" is the same in every language (the DMV's credit line), and signs have their official words in capitals.
+  const page = code
+    .replace(/<(style|script)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<(\w+)[^>]*\blang="[a-z]+"[^>]*>[^<]*<\/\1>/g, '');
+  for (const [, s] of page.matchAll(/>([^<>=;(){}\n]*(?:\{\{[^}]*\}\}[^<>=;(){}\n]*)*)</g))
+    if (!/`|&&/.test(s) && (/[a-z]{2}/.test(bare(s)) || looksLikeWords(bare(s)))) found.add(s.trim());
+  for (const [, s] of page.matchAll(/\b(?:aria-label|title|placeholder|alt)="([^"]*)"/g))
+    if (/[a-z]{2}/i.test(bare(s))) found.add(s);
+  if (js) {
+    for (const [, , s] of code.matchAll(/(["`])((?:(?!\1)[^\\\n<])*)\1/g)) if (looksLikeWords(bare(s))) found.add(s);
+    for (const call of TO_SCREEN) for (const [, , s] of code.matchAll(call)) if (/[a-z]{2}/.test(bare(s))) found.add(s);
+  }
+  return [...found];
+}
 
 // A file uses only its own layer and the ones before it (docs: CONTRIBUTING.md, How the code is cut).
 const LAYERS = [
@@ -48,9 +77,7 @@ export function checkCode(files, ui) {
         : text.replace(/<!--[\s\S]*?-->/g, ''); // comments go
     // 1. No words in the code. The one exception: the topic names that old saves hold.
     if (file !== 'js/save-formats.js')
-      for (const line of code.split('\n'))
-        if (VI.test(line))
-          bad.push(`${file}: Vietnamese in the code, use a text of ui.json: ${line.trim().slice(0, 120)}`);
+      for (const words of wordsIn(code, js)) bad.push(`${file}: words in the code, use a text of ui.json: ${words}`);
     // 1b. The files of the app stay in their layers, and the logic never touches the screen.
     if (file.startsWith('js/')) {
       const layer = layerOf(file);
