@@ -100,6 +100,6 @@ export const step = async (pages, r, { reload = true, skip = null } = {}) => {
   if (roll < 0.26) { const k = KEYS[Math.floor(q * KEYS.length)]; await all(p => p.keyboard.press(k)); return 'key ' + k; }
   if (roll < 0.29) { await all(p => p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))); return 'looked at again'; }
   const n = await all(p => p.evaluate(mark, skip)); if (n.some(x => x !== n[0])) throw new Error(`things to tap: ${n}`);
-  return 'tap ' + (await all(p => p.evaluate(tap, { i: Math.floor(q * n[0]), r: r() })))[0];
+  const v = r(); return 'tap ' + (await all(p => p.evaluate(tap, { i: Math.floor(q * n[0]), r: v })))[0];
 };
 export const watch = p => { const errors = []; p.on('pageerror', e => errors.push(e.message)); return errors; };
