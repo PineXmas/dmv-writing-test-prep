@@ -37,6 +37,7 @@ const cases = [
   ['pool too small', b => { const q = b.questions.find(q => q.fact); q.pool = q.pool.slice(0, 3); }, 'wrong values (4 to 7)'],
   ['pool repeats a value', b => { const q = b.questions.find(q => q.fact); q.pool[1] = q.pool[0]; }, 'repeats'],
   ['pool value in another form', b => { const q = b.questions.find(q => q.fact && q.pool[0].endsWith('feet')); q.pool[0] = q.pool[0].replace('feet', 'mét'); }, 'is not in the form'],
+  ['topic without a name', b => { b.questions[0].topic = 'tolls'; }, 'has no name in ui.json'],
   ['unknown picture', b => { b.questions.find(q => q.img).img = 'no-such-picture'; }, 'is not drawn'],
 ];
 

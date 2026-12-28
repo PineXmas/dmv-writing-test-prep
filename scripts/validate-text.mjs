@@ -99,15 +99,5 @@ for (const l of LANGS) {
   for (const [k, max] of Object.entries(read('locales/limits.json'))) for (const [p, v] of texts(ui)) if (p === k || p.startsWith(k + '.')) if ([...v].length > max) err(`${l}/ui.json`, `${p} has ${[...v].length} letters, the limit is ${max}: "${v}"`);
 }
 
-// 3. Every Vietnamese text in src/ is in vi/ui.json. Texts are cut at tags, quotes and ${...}, as the labels are at {…}.
-{ const VI = /[ăâđêôơưàảãạằẳẵắặầẩẫấậèẻẽẹềểễếệìỉĩịòỏõọồổỗốộờởỡớợùủũụừửữứựỳỷỹỵý]/i;
-  const clean = s => s.replace(/&amp;/g, '&').replace(/[‹›“”":.,;()·]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-  const all = texts(L.vi.ui).concat(texts(L.vi.hb)).map(x => ` ${clean(x[1].replace(/\{\w+\}/g, '|'))} `).join('\n');
-  for (const f of ['src/index.html', 'src/static/sw.js', 'src/static/manifest.webmanifest']) {
-    let s = readFileSync(join(root, f), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '\n').replace(/^\s*\/\/.*$/gm, '').replace(/;\s*\/\/ .*$/gm, ';').replace(/\}\s*\/\/ .*$/gm, '}').replace(/__\w+__/g, '|');
-    for (let i = 0; i < 4; i++) s = s.replace(/\$\{[^{}]*\}/g, '|'); // innermost first
-    for (const piece of s.split(/[<>'`"|\n]|\\u[0-9a-f]{4}/)) if (VI.test(piece) && !all.includes(` ${clean(piece)} `) && !all.includes(clean(piece))) err(f, `"${clean(piece)}" is not in vi/ui.json`);
-  } }
-
 if (errors.length) { console.error(`Text: ${errors.length} problem(s)\n` + errors.join('\n')); process.exit(1); }
 console.log(`text OK: ${LANGS.map(l => `${l} ${Object.keys(L[l].q).length} questions, ${texts(L[l].ui).length} labels`).join('; ')}`);

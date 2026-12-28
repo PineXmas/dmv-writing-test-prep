@@ -251,10 +251,7 @@
   "tooFew": {
    "other": "Không đủ số câu yêu cầu, đề sẽ chỉ có {n} câu."
   },
-  "random": "Lấy ngẫu nhiên {i} trong {n} câu.",
-  "infoTopics": "Chủ đề: {list}",
-  "infoAfterEach": "Hiện đáp án sau mỗi câu",
-  "infoAtEnd": "Hiện đáp án khi nộp bài"
+  "random": "Lấy ngẫu nhiên {i} trong {n} câu."
  },
  "exam": {
   "title": "Thi thử",

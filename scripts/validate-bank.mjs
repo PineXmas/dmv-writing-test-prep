@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = readData('vi'), { numbering: NUM, partStarts } = data.bank;
 const { bank, numbering } = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : { bank: joinBank(data) }; // a file lets the tests feed a broken copy
 Object.assign(NUM, numbering);
-const page = readFileSync(join(root, 'src/index.html'), 'utf8');
+const page = readFileSync(join(root, 'src/js/main.js'), 'utf8');
 const errors = [];
 // Handbook text by printed page (CC BY-NC 4.0, DMV), used to check each reference quote.
 const HB = JSON.parse(readFileSync(join(root, 'data/handbook/vi-2025-pages.json'), 'utf8'));
@@ -23,21 +23,19 @@ const NUMW = 'một|hai|ba|bốn|tư|năm|sáu|bảy|tám|chín|mười|mươi|t
 const form = s => pnorm(s).replace(/\bfoot\b/g, 'feet').replace(/\$?\d+(?:[.,]\d+)*%?/g, '#')
   .replace(new RegExp(`(^|[\\s(])(?:${NUMW})(?=$|[\\s,.)])`, 'gu'), '$1#').replace(/#(?:\s+#)+/g, '#');
 
-// Image keys the page can draw: keys of the ART object in src/index.html.
+// Image keys the page can draw: keys of the ART object.
 const artStart = page.indexOf('const ART = (() => {');
 const artEnd = page.indexOf('const artFor');
 const artSrc = page.slice(artStart, artEnd);
 const artKeys = new Set([...artSrc.matchAll(/'([a-z0-9-]+)'\s*:/g)].map(m => m[1]));
 
-const { meta, questions: Q, flags = [] } = bank;
-const sources = meta.sources || {};
-const urls = meta.sourceUrls || {};
+const { questions: Q, testFormat, handbook, sourceUrls: urls, removed } = bank, { sources, topics } = data.ui;
 const isUrl = u => { try { const x = new URL(u); return x.protocol === 'https:'; } catch { return false; } };
 
-if (!meta.testFormat?.adult?.questions || !meta.testFormat?.minor?.questions) errors.push('meta.testFormat incomplete');
-if (!isUrl(meta.handbook?.url)) errors.push('the handbook has no https URL');
-for (const [k, u] of Object.entries(urls)) { if (!isUrl(u)) errors.push(`meta.sourceUrls.${k} is not an https URL`); if (!sources[k]) errors.push(`meta.sourceUrls.${k} has no entry in meta.sources`); }
-for (const t of ['adult', 'minor']) { const f = meta.testFormat[t]; if (f.questions > Q.length) errors.push(`testFormat.${t} needs ${f.questions} questions, bank has ${Q.length}`); if (f.passCorrect > f.questions) errors.push(`testFormat.${t} pass > questions`); }
+if (!testFormat?.adult?.questions || !testFormat?.minor?.questions) errors.push('testFormat incomplete');
+if (!isUrl(handbook?.url)) errors.push('the handbook has no https URL');
+for (const [k, u] of Object.entries(urls)) { if (!isUrl(u)) errors.push(`sourceUrls.${k} is not an https URL`); if (!sources[k]) errors.push(`sourceUrls.${k} has no name in ui.json`); }
+for (const t of ['adult', 'minor']) { const f = testFormat[t]; if (f.questions > Q.length) errors.push(`testFormat.${t} needs ${f.questions} questions, bank has ${Q.length}`); if (f.passCorrect > f.questions) errors.push(`testFormat.${t} pass > questions`); }
 
 const ids = new Set(), nos = new Set();
 if (!Number.isInteger(NUM.lastNo) || !Array.isArray(NUM.retiredNos)) errors.push('numbering needs lastNo (number) and retiredNos (list)');
@@ -51,7 +49,8 @@ for (const q of Q) {
   else { if (nos.has(q.no)) err(id, `shown number #${q.no} is used twice`); nos.add(q.no);
     if (q.no > NUM.lastNo) err(id, `shown number #${q.no} is above numbering.lastNo (${NUM.lastNo}); raise lastNo when adding`);
     if (NUM.retiredNos.includes(q.no)) err(id, `shown number #${q.no} was retired and must not be reused`); }
-  for (const f of ['topic', 'q', 'explain']) if (typeof q[f] !== 'string' || !q[f].trim()) err(id, `missing ${f}`);
+  for (const f of ['q', 'explain']) if (typeof q[f] !== 'string' || !q[f].trim()) err(id, `missing ${f}`);
+  if (!topics[q.topic]) err(id, `topic "${q.topic}" has no name in ui.json`);
   if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 5) err(id, 'options must be 2-5 strings');
   else {
     if (q.options.some(o => typeof o !== 'string' || !o.trim())) err(id, 'empty option');
@@ -131,10 +130,10 @@ for (const s of ['DMV1', 'DMV2', 'DMV3', 'DMV4']) {
   const n = Q.filter(q => (q.sources || []).includes(s)).length;
   if (n !== 10) errors.push(`${s}: ${n} questions tagged, the DMV sample test has 10`);
 }
-for (const f of flags) if (!f.claim || !f.status) errors.push('flag entry missing claim or status');
+for (const f of removed) if (!f.status || !data.ui.removed[f.key]?.claim) errors.push('a removed claim has no status or text');
 
 if (errors.length) { console.error(`Question bank: ${errors.length} problem(s)\n` + errors.join('\n')); process.exit(1); }
 // Review item 3 (Dec 23): how often the right answer is the longest choice (a give-away). Reported, not a failure yet.
 { const L = Q.filter(q => !q.pool && Array.isArray(q.options)), longest = L.filter(q => q.options.every((o, i) => i === q.answer || String(q.options[q.answer]).length > String(o).length));
   console.log(`right answer is the longest choice in ${longest.length} of ${L.length} non-number questions (${Math.round(100 * longest.length / L.length)}%)`); }
-console.log(`question bank OK: ${Q.length} questions, ${new Set(Q.map(q => q.topic)).size} topics, ${Q.filter(q => q.img).length} images, ${artKeys.size} drawable images, ${flags.length} flagged claims`);
+console.log(`question bank OK: ${Q.length} questions, ${new Set(Q.map(q => q.topic)).size} topics, ${Q.filter(q => q.img).length} images, ${artKeys.size} drawable images, ${removed.length} removed claims`);

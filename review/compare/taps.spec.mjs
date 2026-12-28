@@ -6,7 +6,7 @@ import { test, expect } from './both.mjs';
 const KEYS = ['Tab', 'Enter', 'Escape', '1', '2', '3', 'ArrowDown', 'Space'];
 
 for (const seed of [11, 2026, 90210]) test(`random taps, seed ${seed}`, async ({ open }) => {
-  const b = await open({ seed }), log = [];
+  const b = await open({ seed, noteStays: true }), log = [];
   let s = seed; const r = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }, pick = a => a[Math.floor(r() * a.length)];
   for (let step = 0; step < 220; step++) {
     const roll = r();
@@ -22,6 +22,6 @@ for (const seed of [11, 2026, 90210]) test(`random taps, seed ${seed}`, async ({
       else if (what.tag === 'INPUT' && /^(search|text)$/.test(what.type)) { const w = pick(FIND.taps); await b.do(p => el(p).fill(w)); }
       else await b.do(p => el(p).click({ timeout: 6000 }));
     }
-    await b.same(`step ${step}\n${log.slice(-12).join('\n')}\n`);
+    await b.same(`step ${step}\n${log.slice(-12).join('\n')}\n`, { scroll: false });
   }
 });

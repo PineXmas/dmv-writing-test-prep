@@ -24,7 +24,8 @@ npx playwright install chromium
 
 | Path | What it holds |
 |---|---|
-| `src/index.html` | the page: HTML, JavaScript and the drawn pictures |
+| `src/index.html` | the page parts |
+| `src/js/` | the program |
 | `src/style.css` | the styles |
 | `src/static/`, `src/fonts/` | the offline worker, manifest, icon, `robots.txt` and sitemap; the web fonts |
 | `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish (the page uses Vietnamese only for now); see [QUESTIONS](docs/QUESTIONS.md#files) |

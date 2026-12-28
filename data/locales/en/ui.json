@@ -259,10 +259,7 @@
    "one": "There aren't that many, so the test will have only {n} question.",
    "other": "There aren't that many, so the test will have only {n} questions."
   },
-  "random": "{i} picked at random from {n}.",
-  "infoTopics": "Topics: {list}",
-  "infoAfterEach": "Answers shown after each question",
-  "infoAtEnd": "Answers shown when you submit"
+  "random": "{i} picked at random from {n}."
  },
  "exam": {
   "title": "Mock test",

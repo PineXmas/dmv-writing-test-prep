@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } fro
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 import { joinBank, readData } from './lib/bank.mjs';
 import { escapes, fill } from './lib/fill.mjs';
 
@@ -21,9 +22,13 @@ const values = { lang, locale, style: style.trimEnd() };
 // Escape "<" so the JSON can never close the <script> tag early.
 const data = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
-let html = fill(read('src/index.html'), { ui, values });
-if (html.split('/*BANK*/').length !== 2) throw new Error('src/index.html must contain /*BANK*/ exactly once');
-html = finish(html).replace('/*BANK*/', () => data(bank));
+// All of src/js becomes one script inside the page: one file to fingerprint, save offline and open from disk. Not shortened, so errors stay readable.
+const bundle = await build({ entryPoints: [join(root, 'src/js/main.js')], bundle: true, write: false, format: 'iife', target: 'esnext', charset: 'utf8', logLevel: 'warning' });
+const parts = { BANK: data(bank), UI: data(ui), SCRIPT: bundle.outputFiles[0].text.trimEnd() };
+
+let html = finish(fill(read('src/index.html'), { ui, values }));
+for (const k of Object.keys(parts)) if (html.split(`/*${k}*/`).length !== 2) throw new Error(`src/index.html must contain /*${k}*/ exactly once`);
+html = html.replace(/\/\*(BANK|UI|SCRIPT)\*\//g, (_, k) => parts[k]);
 
 mkdirSync(join(root, 'dist/fonts'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);

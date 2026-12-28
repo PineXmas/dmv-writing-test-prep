@@ -259,10 +259,7 @@
    "one": "No hay tantas, así que el examen tendrá solo {n} pregunta.",
    "other": "No hay tantas, así que el examen tendrá solo {n} preguntas."
   },
-  "random": "{i} elegidas al azar de {n}.",
-  "infoTopics": "Temas: {list}",
-  "infoAfterEach": "Respuestas después de cada pregunta",
-  "infoAtEnd": "Respuestas al terminar"
+  "random": "{i} elegidas al azar de {n}."
  },
  "exam": {
   "title": "Examen de prueba",

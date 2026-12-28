@@ -4,11 +4,12 @@ Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
 
 ## Make a change
 - Work on a `claude/...` branch.
-- Edit `src/index.html` (page parts, JS, pictures in the `ART` map), `src/style.css`, or the questions and labels in `data/` ([QUESTIONS](QUESTIONS.md#files)).
+- Edit `src/index.html` (page parts), `src/style.css`, `src/js/`, or the questions and labels in `data/` ([QUESTIONS](QUESTIONS.md#files)).
 - `scripts/build.mjs` makes one page of it all. In `src/index.html`, `sw.js` and the manifest it fills labels, `{{home.random}}` or
-  `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions at `/*BANK*/`, `__VERSION__`, `__SITE__` (package.json `homepage`),
+  `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions, all labels and the code from `src/js/` (packed into one script by esbuild) at `/*BANK*/`, `/*UI*/` and `/*SCRIPT*/`, `__VERSION__`, `__SITE__` (package.json `homepage`),
   `__COUNT__` and `/*FONTS*/` (the font files the offline worker saves). It also writes `dist/version.json` with the page's
   fingerprint, which the offline worker checks first on each open.
+- No words in the code: `t('test.position', { i, n })` asks for a label. A text with a "one" and an "other" form picks by `n`.
 - CSS: follow the [style standard](UI-UX.md#style-standard).
 - Size the task first: docs-only or tiny edits need no plan; anything that changes behaviour gets a short plan, and a
   choice Pine hasn't confirmed goes on the [waiting list](STATE.md#waiting-on-pine).
@@ -24,16 +25,19 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Proof of the bank check | `scripts/validate-bank.test.mjs` | feeds broken copies and expects each mistake to be caught |
 | Text check and its proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the texts in three languages: complete, quotes on the page, same numbers, placeholders, label lengths, no mixed languages. `--partial` allows questions not written yet |
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
+| Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
+| Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words in the code, every text it asks for exists, every text is used |
 | Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |
 | Real-life cases | `tests/real.spec.mjs` | damaged or old saved data, storage that can't save, two open tabs (test lock, stats), double taps, Esc, long history, under 18 |
+| Saves between versions | `tests/saves.spec.mjs`, `tests/saves/` | a sample save per older format opens where it was; a newer one is left alone |
 | Random-tap stress | `tests/monkey.spec.mjs` | 220 random taps/keys per seed (11, 2026, 90210); page must stay healthy after every step |
 
 Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
 
-**Comparison with 1.27.3** (`npm run compare`, until 1.28.0 is live): `review/compare/` builds 1.27.3 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel must match: all main screens, all questions, three random-tap runs. It also proves that it catches planted mistakes.
+**Comparison with 1.27.3** (`npm run compare`, until 1.28.0 is live): `review/compare/` builds 1.27.3 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel must match: all main screens, all questions, three random-tap runs, saves moved from 1.27.3 to the new version and back. It also proves that it catches planted mistakes.
 
 `npm run check` runs all of the tests above. CI runs them on every push (free on a public repo). Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.

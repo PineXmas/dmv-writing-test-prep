@@ -265,7 +265,7 @@ test('?3 ?5 leaving the result any way ends the test: settings cleared, Back nev
   await page.locator('#r-wrong').click(); for (let k = 0; k < 1; k++) { await answer(page, true); await next(page); }
   await page.locator('#r-again').click();
   await expect(page.locator('#tname')).toHaveText(ui('names.random'));
-  expect(JSON.parse(await saved(page, SKEY))).toEqual({ kind: 'rand' });
+  expect(JSON.parse(await saved(page, SKEY))).toEqual({ format: 2, kind: 'rand' });
 });
 
 test('?4 the result stays on a reload and on a new visit, until the result page is left', async ({ page }) => {

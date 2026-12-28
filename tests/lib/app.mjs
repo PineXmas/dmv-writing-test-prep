@@ -6,7 +6,9 @@ import { joinBank, readData } from '../../scripts/lib/bank.mjs';
 
 const data = readData('vi'), UI = data.ui;
 export const PAGE = pathToFileURL(resolve('dist/index.html')).href;
-export const BANK = joinBank(data);
+const joined = joinBank(data);
+// The questions as a person sees them: with the topic's name, not its key.
+export const BANK = { meta: joined, questions: joined.questions.map(q => ({ ...q, topic: UI.topics[q.topic] })) };
 export const byText = new Map(BANK.questions.map(q => [q.q, q]));
 
 // ui('test.position', { i: 1, n: 20 }) gives "Câu 1/20".

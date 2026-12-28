@@ -16,11 +16,16 @@ for (const f of a.filter(f => b.includes(f))) same(f, readFileSync(join(BASE, f)
 // The page: everything outside its scripts, which holds the styles and all page parts, must be the same bytes.
 const page = d => readFileSync(join(d, 'index.html'), 'utf8'), cut = s => s.replace(/<script type="application\/json" id="\w+">[\s\S]*?<\/script>\n/g, '').replace(/<script>[\s\S]*?<\/script>/g, '<script>');
 same('index.html without its scripts', cut(page(BASE)), cut(page(NEW)));
-// The questions, one by one, and what else the page shows from the bank.
-const bank = d => JSON.parse(page(d).match(/id="bank">(.*?)<\/script>/s)[1]), x = bank(BASE), y = bank(NEW);
+// The questions, one by one, and what else the page takes from the bank. Names of topics, sources and removed claims are now labels.
+const part = (d, id) => JSON.parse(page(d).match(new RegExp(`id="${id}">(.*?)</script>`, 's'))[1]), x = part(BASE, 'bank'), y = part(NEW, 'bank'), ui = part(NEW, 'ui');
 if (x.questions.length !== y.questions.length) bad.push(`${x.questions.length} questions, now ${y.questions.length}`);
-x.questions.forEach((q, i) => { if (!isDeepStrictEqual(q, y.questions[i])) bad.push(`#${q.no} differs`); });
-for (const [what, f] of Object.entries({ edition: b => b.meta.handbook.edition, 'handbook link': b => b.meta.handbook.url, 'test sizes': b => ['adult', 'minor'].map(k => b.meta.testFormat[k]), sources: b => Object.entries(b.meta.sources), links: b => b.meta.sourceUrls, 'picture note': b => b.meta.imageNote, 'removed claims': b => b.flags })) if (!isDeepStrictEqual(f(x), f(y))) bad.push(`${what}: differs`);
+x.questions.forEach((q, i) => { const n = y.questions[i]; if (!isDeepStrictEqual(q, n && { ...n, topic: ui.topics[n.topic] })) bad.push(`#${q.no} differs`); });
+for (const [what, a, b] of [
+  ['edition', x.meta.handbook.edition, y.handbook.edition], ['handbook link', x.meta.handbook.url, y.handbook.url],
+  ['test sizes', ['adult', 'minor'].map(k => x.meta.testFormat[k]), ['adult', 'minor'].map(k => y.testFormat[k])],
+  ['sources', Object.entries(x.meta.sources), Object.entries(ui.sources)], ['source links', x.meta.sourceUrls, y.sourceUrls], ['picture note', x.meta.imageNote, ui.info.pictures],
+  ['removed claims', x.flags.map(f => [f.status, f.claim, f.note]), y.removed.map(r => [r.status, ui.removed[r.key].claim, ui.removed[r.key].note])],
+]) if (!isDeepStrictEqual(a, b)) bad.push(`${what}: differs`);
 
 if (bad.length) { console.error(`files: ${bad.length} difference(s) from 1.27.3\n` + bad.join('\n')); process.exit(1); }
 console.log(`files OK: ${a.length} files and the page's styles and parts are the same as 1.27.3, and so are its ${y.questions.length} questions`);
