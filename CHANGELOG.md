@@ -2,6 +2,10 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.28.2 — 2026-12-28
+- With the theme on "Theo máy", the sun/moon icon changes at once when the phone turns dark or light while the page is open; before, only after a tap or a reload (Pine, Dec 28).
+- For developers: a code cleanup before English and Spanish, with nothing else visible ([CONTRIBUTING](CONTRIBUTING.md#how-the-code-is-cut)). One step per line, laid out by Prettier; repeated pieces written once; the short note, the theme and the offline start in their own files; the handbook link follows the language; the tests can run on the page of any language; the checks find words of any language in the code, and hold every text rule in all three languages; a table of names.
+
 ## 1.28.1 — 2026-12-28
 - A phone that can't save (full, or storage blocked) no longer loses the unfinished test when you leave its page: "Làm tiếp bài dang dở" brings it back, with every answer, until the page is closed. One place in the code now handles this for everything that is saved ([BEHAVIOR](docs/BEHAVIOR.md#when-the-phone-cant-save); Pine, Dec 28). On phones that can save, nothing changes.
 - For developers: a push check refuses a push to `main` whose commit hasn't passed the tests ([PROTOCOL](docs/PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live)).

@@ -111,7 +111,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 
 ## Cài đặt & Thông tin
 - Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
-- Theme (also the sun/moon icon), sources and handbook links, version.
+- Theme (also the sun/moon icon; with "Theo máy" the icon follows the phone at once, Pine, Dec 28), sources and handbook links, version.
 
 ## Moving between pages (Pine, Dec 22)
 - **Back with a box open** closes the box and stays on the page. A box closed by its own button leaves no extra Back step.
