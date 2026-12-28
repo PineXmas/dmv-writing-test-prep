@@ -5,7 +5,7 @@ What is open and what waits on Pine. The live version is the one in `package.jso
 ## Open tasks
 None. The next milestone starts only on Pine's word.
 
-**Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3; the page doesn't show English or Spanish yet). Milestone 2, the code split, needs its own spec and Pine's OK first. Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
+**Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3; the page doesn't show English or Spanish yet). Milestone 2, the code split, has a draft spec that waits for Pine's answers and OK: [specs/m2-code-split.md](specs/m2-code-split.md). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
 
 ## Waiting on Pine
 Small choices made without Pine's clear OK, one line each with why. Once settled they move to [archive/decisions-2026-12.md](archive/decisions-2026-12.md) (everything up to 1.27.1 is settled).
