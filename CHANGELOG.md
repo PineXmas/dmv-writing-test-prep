@@ -2,6 +2,12 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.28.0 — 2026-12-28
+Nothing visible changes. The app is rebuilt inside so that English, Spanish and Android can share its logic (Pine, Dec 28); an automatic comparison with 1.27.3 found the same words, pictures and behavior.
+- The page's text and questions come from the language files, the styles and the program from their own files, and the program is cut into small parts with fixed rules ([CONTRIBUTING](CONTRIBUTING.md#how-the-code-is-cut)).
+- Saved data has a format number and no Vietnamese in it ([BEHAVIOR](docs/BEHAVIOR.md#save-formats)). Stats, an unfinished test, its settings and a result from 1.27.3 are converted silently.
+- The README pictures are published with the site.
+
 ## 1.27.3 — 2026-12-27
 Corrections found while checking all questions against the Vietnamese, English and Spanish handbooks (Pine, Dec 25 and 27).
 - #76 (distance behind a motorcycle) is removed: the handbooks disagree. 205 questions, 58 in Số cần nhớ. An unfinished test that holds #76 is dropped once; stats stay.

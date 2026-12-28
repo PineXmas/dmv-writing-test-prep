@@ -10,14 +10,14 @@ Everything stays on the device (`localStorage`). Damaged data is ignored and nev
 | Key | Holds | Removed |
 |---|---|---|
 | `vndmv.stats.v2` | per question (hidden id): times seen, times wrong, last answer right or wrong, right answers in a row, time | "Xóa thống kê" |
-| `vndmv.quiz.v2` | the unfinished test: questions, choice order, answers, position, name, settings line | when the test ends |
+| `vndmv.quiz.v2` | the unfinished test: questions, choice order, answers, position, kind, topics | when the test ends |
 | `vndmv.lock.v1` | which tab holds the unfinished test | when the test ends |
 | `vndmv.setup.v1` | the settings of the test started from Luyện thi | when its result page is left (not by its own buttons) |
 | `vndmv.result.v1` | the result on screen, so a reload or new visit shows it again; only the latest one | when the result page is left |
 | `vndmv.age.v1`, `vndmv.theme` | Thi thử age group, theme | never |
 
 ### Save formats
-**Agreed (Pine, Dec 28), not built yet: comes with 1.28.0.** Until then every save is format 1.
+Agreed with Pine, Dec 28.
 - Everything personal to a user is **one save by design**: stats, unfinished test, its settings, result, age group and theme. It has one format number, one table (below) and one conversion function per step.
 - Its parts stay in separate entries, because the test lock and the stats rule between tabs depend on that. Each part carries `format`, a number apart from the app version, and is converted on its own number: an old tab can still write one part in format 1 beside newer ones. No number means format 1. The `v1` and `v2` in the key names are older and stay as they are.
 - Age group and theme are single words, so they have no room for a number. The lock is not user data.

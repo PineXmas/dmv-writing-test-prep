@@ -36,6 +36,17 @@ const firstDiff = (a, b) => { let i = 0; while (a[i] === b[i]) i++; return `line
 const PARTS = { 'vndmv.stats.v2': 'stats', 'vndmv.quiz.v2': 'quiz', 'vndmv.setup.v1': 'setup', 'vndmv.result.v1': 'result' };
 const newest = (key, text) => { if (!PARTS[key] || text == null) return text; try { return toNewest(PARTS[key], JSON.parse(text)) ?? text; } catch { return text; } };
 
+// Chrome repaints only what changed, and where such patches meet, a few pixels can come out 1 or 2 of 255 lighter or
+// darker, in one page and not in the other, also with 1.27.3 on both sides. So after a difference both pages are drawn
+// from scratch before the next look, which still wants every pixel the same.
+const frames = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => ok())));
+const repaint = async p => {
+  for (const layer of ['transform', '']) {
+    await p.evaluate(layer => { for (const e of [document.body, ...document.querySelectorAll('dialog[open]')]) { e.style.willChange = layer; if (!e.getAttribute('style')) e.removeAttribute('style'); } }, layer);
+    await p.evaluate(frames);
+  }
+};
+
 export class Both {
   constructor(sides) { this.sides = sides; }
   // The same step on both, at the same time.
@@ -75,7 +86,7 @@ export class Both {
     await this.do(p => p.mouse.move(0, 0)); // a pointer left over a button lights it up on one side only, at the browser's own pace
     await this.same(what);
     let pics;
-    try { await this.retry(what, async () => { pics = await this.do(p => (opt.at ? p.locator(opt.at).first() : p).screenshot({ animations: 'disabled', ...(opt.at ? {} : { fullPage: !!opt.full }) })); return pics[0].equals(pics[1]) ? null : `the pixels differ: ${await this.where(pics)}`; }); }
+    try { await this.retry(what, async () => { pics = await this.do(p => (opt.at ? p.locator(opt.at).first() : p).screenshot({ animations: 'disabled', ...(opt.at ? {} : { fullPage: !!opt.full }) })); if (pics[0].equals(pics[1])) return null; const bad = `the pixels differ: ${await this.where(pics)}`; await this.do(repaint); return bad; }); }
     catch (e) { for (const [i, n] of ['1.27.3', 'new'].entries()) await base.info().attach(`${what} ${n}.png`, { body: pics[i], contentType: 'image/png' }); throw e; }
   }
 }
