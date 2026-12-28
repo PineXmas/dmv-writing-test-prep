@@ -115,7 +115,7 @@ test('a long history (every question tried many times) keeps every page working'
   await expect(page.locator('#b-list details').first()).toBeVisible();
   await tab(page, 'home').click();
   await page.locator('#go-weak').click();
-  await expect(page.locator('#weak-p')).toContainText(uiStart('weak.have'));
+  await expect(page.locator('#weak-p')).toHaveText(ui('weak.none'));
 });
 
 test('under 18: the whole test runs to a result with its own pass mark', async ({ page }) => {
