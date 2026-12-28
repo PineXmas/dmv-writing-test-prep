@@ -62,6 +62,39 @@ jobs:
           path: test-results
           retention-days: 7
 
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm run build && node review/compare/files.mjs && CONTROL=1 npx playwright test -c review/compare/playwright.config.mjs tour --project=desktop --repeat-each=3 --shard=${{ matrix.part }}/4
+
+  steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        commit: [f49549d, 4e1df49, 6e97ce5]
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: |
+          git worktree add ../step ${{ matrix.commit }} && (cd ../step && npm ci && npm pkg set version=1.28.0 && npm run build)
+          rm -rf dist && cp -r ../step/dist dist && node review/compare/files.mjs || true
+          npx playwright test -c review/compare/playwright.config.mjs tour questions taps ${{ matrix.commit == '6e97ce5' && 'saves update' || '' }} --shard=${{ matrix.part }}/2
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [check, compare]

@@ -8,7 +8,7 @@ import { ui } from '../../tests/lib/app.mjs';
 import { BASE } from './base.mjs';
 
 const page = d => pathToFileURL(resolve(d, 'index.html')).href;
-export const OLD = page(BASE), NEW = page('dist');
+export const OLD = page(BASE), NEW = page(process.env.CONTROL ? BASE : 'dist'); // CONTROL=1: 1.27.3 beside itself, to see what the browser alone does
 const TOPICS = ['signs', 'lanes', 'rightOfWay', 'speed', 'scanning', 'freeway', 'parking', 'lights', 'weather', 'sharing', 'safety', 'license', 'alcohol', 'insurance'].map(k => [k, ui(`topics.${k}`)]);
 
 // Runs in the page: all that a person or a screen reader could notice, one line per element or text.
@@ -37,7 +37,7 @@ const PARTS = { 'vndmv.stats.v2': 'stats', 'vndmv.quiz.v2': 'quiz', 'vndmv.setup
 const newest = (key, text) => { if (!PARTS[key] || text == null) return text; try { return toNewest(PARTS[key], JSON.parse(text)) ?? text; } catch { return text; } };
 
 // Chrome repaints only what changed, and where such patches meet, a few pixels can come out 1 or 2 of 255 lighter or
-// darker, in one page and not in the other, also with 1.27.3 on both sides. So after a difference both pages are drawn
+// darker, in one page and not in the other, also with the same code on both sides. So after a difference both pages are drawn
 // from scratch before the next look, which still wants every pixel the same.
 const frames = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => ok())));
 const repaint = async p => {
@@ -77,7 +77,9 @@ export class Both {
       if (a.width !== b.width || a.height !== b.height) return `${a.width}x${a.height} and ${b.width}x${b.height}`;
       let n = 0, most = 0, x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
       for (let i = 0; i < a.data.length; i += 4) { const d = Math.max(...[0, 1, 2].map(k => Math.abs(a.data[i + k] - b.data[i + k]))); if (!d) continue; const x = i / 4 % a.width, y = Math.floor(i / 4 / a.width); n++; most = Math.max(most, d); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-      return `${n} pixels, by ${most} of 255 at most, in x ${x0}-${x1}, y ${y0}-${y1} of ${a.width}x${a.height}`;
+      const spot = (d, x, y) => [...d.data.slice((y * a.width + x) * 4, (y * a.width + x) * 4 + 3)].join(',');
+      const e = document.elementFromPoint(x0 / devicePixelRatio, y0 / devicePixelRatio);
+      return `${n} pixels, by ${most} of 255 at most, in x ${x0}-${x1}, y ${y0}-${y1} of ${a.width}x${a.height}, first in ${e?.tagName}#${e?.id}.${e?.className}, row ${y0}: ${[a, b].map(d => Array.from({ length: Math.min(5, x1 - x0 + 1) }, (_, k) => spot(d, x0 + k, y0)).join(' ')).join(' | ')}`;
     }, pics.map(x => x.toString('base64'))));
     const inside = await this.do(p => p.evaluate(() => [...document.querySelectorAll('*')].filter(e => e.scrollTop || e.scrollLeft).map(e => `${e.tagName}#${e.id} ${e.scrollLeft},${e.scrollTop}`).join(' ')));
     return `${box}; scrolled: ${inside.join(' | ')}`;
