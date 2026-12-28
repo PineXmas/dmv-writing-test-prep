@@ -4,14 +4,13 @@ import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { joinBank, readData } from './lib/bank.mjs';
+import { LANGUAGES, joinBank, readData } from './lib/bank.mjs';
 import { escapes, fill } from './lib/fill.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
-const LOCALES = { vi: 'vi_VN', en: 'en_US', es: 'es_US' };
 const lang = process.argv[2] || 'vi',
-  locale = LOCALES[lang];
+  locale = LANGUAGES[lang];
 if (!locale) throw new Error(`unknown language "${lang}"`);
 const { version, homepage: site } = JSON.parse(read('package.json'));
 const text = readData(lang),

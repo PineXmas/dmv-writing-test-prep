@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '../../data');
 
+// Every language, with its code for link previews. A new one is a line here and a folder in data/locales/.
+export const LANGUAGES = { vi: 'vi_VN', en: 'en_US', es: 'es_US' };
+
 export function readData(lang, dir = DATA) {
   const json = p => JSON.parse(readFileSync(join(dir, p), 'utf8'));
   return {
@@ -55,7 +58,7 @@ export function joinBank(data) {
   return {
     handbook: { edition: handbook.edition, url: handbook.url },
     testFormat: bank.testFormat,
-    sourceUrls: bank.sourceUrls,
+    sourceUrls: { ...bank.sourceUrls, HB: handbook.url }, // the handbook in the reader's language
     removed: bank.removed,
     questions: bank.questions.map(q => joinQuestion(q, text[q.id], data)),
   };

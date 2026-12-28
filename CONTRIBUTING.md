@@ -46,7 +46,7 @@ npx playwright install chromium
 2. **One owner.** Each piece of changing data (the test, its settings, the stats, the page shown) is changed only in its own file. Others call its functions.
 3. **Logic never touches the screen.** `stats`, `session` and `setups` don't know the page exists.
 4. **Pages sign up.** `main.js` hands each page to `nav.js`, with what to do on opening and leaving it.
-5. **No text in the code.** A label is always `t('key')` from `ui.json`, and a topic is `speed`, never its name.
+5. **Shared parts once, each language swapped in** (Pine, Dec 28). Page parts, styles, logic, facts and ids are written once. Whatever belongs to one language is a value in `data/locales/<language>/`: labels, questions, the handbook's name, link and pages. So the code has no words: a label is always `t('key')`, and a topic is `speed`, never its name.
 
 `npm run check` stops a change that breaks 1, 3 (as far as a script can see) or 5.
 

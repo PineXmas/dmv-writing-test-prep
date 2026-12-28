@@ -4,13 +4,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { LANGUAGES } from './lib/bank.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2),
   partial = args.includes('--partial');
 const data = args.find(a => !a.startsWith('--')) || join(root, 'data');
 const read = p => JSON.parse(readFileSync(join(data, p), 'utf8'));
-const LANGS = ['vi', 'en', 'es'];
+const LANGS = Object.keys(LANGUAGES);
 const errors = [],
   err = (where, msg) => errors.push(`${where}: ${msg}`);
 
