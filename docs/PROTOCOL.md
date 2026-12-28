@@ -37,7 +37,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
 
-**Comparison with 1.27.3** (`npm run compare`, until 1.28.0 is live): `review/compare/` builds 1.27.3 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel must match: all main screens, all questions, three random-tap runs, saves moved from 1.27.3 to the new version and back, and an update of a phone with its offline copy, there and back. It also proves that it catches planted mistakes.
+**Comparison with 1.27.3** (`npm run compare`, by hand; it left CI after 1.28.0, because later versions change the look on purpose): `review/compare/` builds 1.27.3 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel must match: all main screens, all questions, three random-tap runs, saves moved from 1.27.3 to the new version and back, and an update of a phone with its offline copy, there and back. It also proves that it catches planted mistakes.
 
 `npm run check` runs all of the tests above. CI runs them on every push (free on a public repo). Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.

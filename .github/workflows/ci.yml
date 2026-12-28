@@ -38,33 +38,9 @@ jobs:
         with:
           path: dist
 
-  # The page must look and work like 1.27.3 (until 1.28.0 is live).
-  compare:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2, 3]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build && npm run compare -- --shard=${{ matrix.part }}/3
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: compare-${{ matrix.part }}
-          path: test-results
-          retention-days: 7
-
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [check, compare]
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       pages: write
