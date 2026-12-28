@@ -128,7 +128,7 @@
  "q-8589a8": {
   "q": "¿Dónde debe parar ante una señal de ALTO (STOP)?",
   "choices": {
-   "a": "Por completo, en la línea límite o antes del cruce peatonal",
+   "a": "En la línea límite o antes del cruce peatonal",
    "b": "En ningún lugar; basta con ir más despacio si no viene nadie",
    "c": "En medio de la intersección, para ver mejor"
   },
@@ -326,7 +326,7 @@
   "choices": {
    "a": "Separan carriles en la misma dirección; puede cambiar de carril cuando sea seguro",
    "b": "Separan el tráfico en sentidos contrarios; puede cruzarlas para rebasar cuando sea seguro",
-   "c": "Indican que no puede cambiar de carril, excepto por un vehículo de emergencia"
+   "c": "Indican que no puede cambiar de carril, excepto para dejar pasar a un vehículo de emergencia"
   },
   "explain": "Las líneas blancas discontinuas separan carriles que van en la misma dirección.",
   "ref": {
@@ -352,11 +352,11 @@
  "q-6736f8": {
   "q": "¿Quién puede usar un carril HOV (de transporte colectivo) en la autopista?",
   "choices": {
-   "a": "Transporte colectivo, autobuses, motocicletas y vehículos con etiqueta",
+   "a": "Vehículos compartidos (carpool), autobuses, motos y autos de baja emisión con etiqueta",
    "b": "Cualquier vehículo, pero solo en las horas pico de la mañana",
    "c": "Solo camiones grandes y vehículos con remolques lentos"
   },
-  "explain": "Los carriles HOV son para transporte colectivo, autobuses, motocicletas y vehículos de baja emisión con etiqueta.",
+  "explain": "Los carriles HOV son para vehículos de transporte colectivo (carpool), autobuses, motocicletas y vehículos de baja emisión con etiqueta.",
   "ref": {
    "page": 15,
    "section": "Carril de transporte colectivo",
@@ -398,7 +398,7 @@
    "b": "Señalizar, mirar los dos espejos y cambiar de carril enseguida",
    "c": "Mirar los espejos y sobre el hombro, y cambiar de carril sin señalizar"
   },
-  "explain": "Siempre señalice, mire los espejos y revise el punto ciego sobre el hombro.",
+  "explain": "Siempre señalice, mire los espejos y voltee a mirar sobre el hombro para revisar el punto ciego.",
   "ref": {
    "page": 15,
    "section": "Cambiar de carril",
@@ -563,7 +563,7 @@
   "q": "Una persona en silla de ruedas eléctrica ya entró al cruce peatonal de una intersección. Usted debe:",
   "choices": {
    "a": "Parar detrás de la línea y esperar a que termine de cruzar",
-   "b": "Avanzar si se detiene a media calle",
+   "b": "Avanzar si la persona se detiene a media calle",
    "c": "Avanzar en cuanto la silla pase su vehículo"
   },
   "explain": "Espere a que la persona termine de cruzar de manera segura.",
@@ -602,7 +602,7 @@
   }
  },
  "q-fb5810": {
-  "q": "¿A qué distancia debe ir de un camión de bomberos con la sirena o las luces encendidas?",
+  "q": "¿A qué distancia mínima debe ir de un camión de bomberos con la sirena o las luces encendidas?",
   "choices": {
    "a": "300 pies",
    "b": "100 pies",
@@ -702,10 +702,10 @@
   "q": "Se pasó de su salida en una glorieta. Usted debe:",
   "choices": {
    "a": "Seguir dando la vuelta hasta volver a su salida",
-   "b": "Parar y dar marcha atrás",
+   "b": "Parar y dar reversa",
    "c": "Ir un tramo corto en sentido contrario para llegar más rápido"
   },
-  "explain": "No pare ni dé marcha atrás; dé otra vuelta.",
+  "explain": "No pare ni dé reversa; dé otra vuelta.",
   "ref": {
    "page": 40,
    "section": "Glorietas",
@@ -717,7 +717,7 @@
   "choices": {
    "a": "Los que llevan un cartel de carga peligrosa en forma de rombo",
    "b": "Las camionetas que remolcan un bote",
-   "c": "Cualquier vehículo de tres o más ejes, aunque solo lleve pasajeros"
+   "c": "Cualquier vehículo que tenga tres o más ejes"
   },
   "explain": "Los autobuses, autobuses escolares y vehículos con cargas peligrosas deben parar antes de las vías. Téngalo en cuenta si va detrás de uno.",
   "ref": {
@@ -996,11 +996,11 @@
  "q-d88c99": {
   "q": "¿Cuánto debe reducir la velocidad en una vía mojada?",
   "choices": {
-   "a": "De 5 a 10 mph",
+   "a": "Entre 5 y 10 mph",
    "b": "A la mitad",
    "c": "Nada"
   },
-  "explain": "Vía mojada: reduzca la velocidad de 5 a 10 mph.",
+  "explain": "Vía mojada: maneje entre 5 y 10 mph más despacio.",
   "ref": {
    "page": 61,
    "section": "Vías resbaladizas",
@@ -1008,15 +1008,15 @@
   },
   "number": {
    "what": "Vía mojada: reducir la velocidad",
-   "value": "de 5 a 10 mph"
+   "value": "entre 5 y 10 mph"
   },
   "pool": [
-   "De 1 a 2 mph",
-   "De 2 a 5 mph",
-   "De 10 a 15 mph",
-   "De 15 a 20 mph",
-   "De 20 a 25 mph",
-   "De 25 a 30 mph"
+   "Entre 1 y 2 mph",
+   "Entre 2 y 5 mph",
+   "Entre 10 y 15 mph",
+   "Entre 15 y 20 mph",
+   "Entre 20 y 25 mph",
+   "Entre 25 y 30 mph"
   ]
  },
  "q-94c17c": {
@@ -1153,7 +1153,7 @@
  "q-63888d": {
   "q": "Un conductor va pegado detrás de usted. Usted debe:",
   "choices": {
-   "a": "Cambiar de carril cuando sea seguro para que lo rebase",
+   "a": "Cambiar de carril cuando sea seguro y dejarlo pasar",
    "b": "Acelerar para mantener la distancia",
    "c": "Tocar el freno como advertencia"
   },
@@ -1196,7 +1196,7 @@
   "q": "Al pasar por una zona de obras, usted debe:",
   "choices": {
    "a": "Pasar con cuidado y no distraerse mirando",
-   "b": "Ir más despacio para ver a los obreros",
+   "b": "Ir mucho más despacio para mirar cómo trabajan los obreros",
    "c": "Acercarse más al vehículo de adelante"
   },
   "explain": "Pase por la zona de obras con cuidado y con la atención en la vía.",
@@ -1261,7 +1261,7 @@
   ]
  },
  "q-ffaa76": {
-  "q": "Va en el carril de la extrema izquierda de una autopista de 5 carriles y necesita la salida a la derecha. Usted debe:",
+  "q": "Va en el carril extremo izquierdo de una autopista de 5 carriles y necesita la salida a la derecha. Usted debe:",
   "choices": {
    "a": "Cambiar de carril uno a la vez hasta llegar al de salida",
    "b": "Cruzar todos los carriles de una vez",
@@ -1275,9 +1275,9 @@
   }
  },
  "q-26ddb2": {
-  "q": "Se aleja del borde de acera para incorporarse al tráfico. ¿Qué necesita?",
+  "q": "Se aleja del borde de acera para incorporarse al tráfico. Usted debe:",
   "choices": {
-   "a": "Un espacio suficiente para alcanzar la velocidad del tráfico",
+   "a": "Esperar un espacio suficiente para alcanzar la velocidad del tráfico",
    "b": "Ir más despacio que el tráfico los primeros 200 pies",
    "c": "Esperar a que pasen los dos primeros vehículos y luego entrar"
   },
@@ -1373,11 +1373,11 @@
  "q-cd2b13": {
   "q": "Va a dar vuelta a la izquierda de una calle de un solo sentido a otra de un solo sentido. ¿Desde dónde empieza?",
   "choices": {
-   "a": "El carril de la extrema izquierda",
+   "a": "El carril extremo izquierdo",
    "b": "El carril más cercano al centro de la calle",
    "c": "Cualquier carril"
   },
-  "explain": "Empiece la vuelta desde el carril de la extrema izquierda.",
+  "explain": "Empiece la vuelta desde el carril extremo izquierdo.",
   "ref": {
    "page": 22,
    "section": "Ejemplos de vueltas",
@@ -1581,7 +1581,7 @@
    "b": "Dar vuelta sin ceder el paso a los peatones",
    "c": "Seguir recto sin parar si la vía está libre"
   },
-  "explain": "Es así, a menos que el carril tenga su propio semáforo o señal. Siempre ceda el paso a los peatones.",
+  "explain": "Puede dar vuelta a la derecha sin parar, aun con luz roja, a menos que el carril tenga su propio semáforo o señal. Siempre ceda el paso a los peatones.",
   "ref": {
    "page": 19,
    "section": "Vuelta a la derecha en una calle con carril exclusivo para dar vuelta",
@@ -1659,7 +1659,7 @@
   }
  },
  "q-32434b": {
-  "q": "¿Cuál es la manera correcta de estacionarse en paralelo junto a un borde de acera?",
+  "q": "¿Cuál es la regla para estacionarse en paralelo junto a un borde de acera?",
   "choices": {
    "a": "Llantas delanteras y traseras a no más de 18 pulgadas del borde",
    "b": "Llantas tocando el borde de acera",
@@ -1760,7 +1760,7 @@
    "b": "Dejarlo en neutral (N) para que el vehículo no dé un tirón hacia adelante al arrancar otra vez",
    "c": "Dejar las llantas delanteras rectas, a lo largo del borde, para salir más fácil del espacio"
   },
-  "explain": "Ponga el freno de estacionamiento. Luego deje un automático en estacionamiento (P) y uno manual con un cambio puesto. El manual no dice cuál; solo que no sea neutral.",
+  "explain": "Ponga el freno de estacionamiento. Luego deje un automático en estacionamiento (P) y uno manual con un cambio puesto. El manual del automovilista no dice cuál; solo que no sea neutral.",
   "ref": {
    "page": 27,
    "section": "Estacionamiento en cuesta",
@@ -1768,11 +1768,11 @@
   }
  },
  "q-846216": {
-  "q": "¿A cuántos pies o menos de una toma de agua para incendios no puede estacionarse?",
+  "q": "¿A cuántos pies de una toma de agua para incendios debe estacionarse?",
   "choices": {
-   "a": "15 pies",
-   "b": "5 pies",
-   "c": "30 pies"
+   "a": "Por lo menos 15 pies",
+   "b": "Por lo menos 5 pies",
+   "c": "Por lo menos 30 pies"
   },
   "explain": "No puede estacionarse a 15 pies o menos de una toma de agua para incendios.",
   "ref": {
@@ -1785,21 +1785,21 @@
    "value": "15 pies"
   },
   "pool": [
-   "3 pies",
-   "5 pies",
-   "10 pies",
-   "20 pies",
-   "25 pies",
-   "30 pies",
-   "50 pies"
+   "Por lo menos 3 pies",
+   "Por lo menos 5 pies",
+   "Por lo menos 10 pies",
+   "Por lo menos 20 pies",
+   "Por lo menos 25 pies",
+   "Por lo menos 30 pies",
+   "Por lo menos 50 pies"
   ]
  },
  "q-b3330e": {
-  "q": "¿A cuántos pies o menos de un cruce peatonal, con líneas o sin ellas, no puede estacionarse?",
+  "q": "¿A cuántos pies de un cruce peatonal, con líneas o sin ellas, debe estacionarse?",
   "choices": {
-   "a": "20 pies",
-   "b": "10 pies",
-   "c": "50 pies"
+   "a": "Por lo menos 20 pies",
+   "b": "Por lo menos 10 pies",
+   "c": "Por lo menos 50 pies"
   },
   "explain": "No puede estacionarse a 20 pies o menos de un cruce peatonal (15 pies si ahí hay una extensión del borde de acera).",
   "ref": {
@@ -1812,20 +1812,20 @@
    "value": "20 pies"
   },
   "pool": [
-   "5 pies",
-   "10 pies",
-   "15 pies",
-   "25 pies",
-   "30 pies",
-   "50 pies"
+   "Por lo menos 5 pies",
+   "Por lo menos 10 pies",
+   "Por lo menos 15 pies",
+   "Por lo menos 25 pies",
+   "Por lo menos 30 pies",
+   "Por lo menos 50 pies"
   ]
  },
  "q-7a1483": {
-  "q": "¿A cuántos pies o menos de una rampa de acera para personas discapacitadas no puede estacionarse?",
+  "q": "¿A cuántos pies de una rampa de acera para personas discapacitadas debe estacionarse?",
   "choices": {
-   "a": "3 pies",
-   "b": "10 pies",
-   "c": "15 pies"
+   "a": "Por lo menos 3 pies",
+   "b": "Por lo menos 10 pies",
+   "c": "Por lo menos 15 pies"
   },
   "explain": "No puede estacionarse a menos de 3 pies de una rampa de acera para personas discapacitadas.",
   "ref": {
@@ -1838,12 +1838,12 @@
    "value": "3 pies"
   },
   "pool": [
-   "1 pie",
-   "2 pies",
-   "5 pies",
-   "10 pies",
-   "15 pies",
-   "20 pies"
+   "Por lo menos 1 pie",
+   "Por lo menos 2 pies",
+   "Por lo menos 5 pies",
+   "Por lo menos 10 pies",
+   "Por lo menos 15 pies",
+   "Por lo menos 20 pies"
   ]
  },
  "q-4b9f31": {
@@ -1940,7 +1940,7 @@
   ]
  },
  "q-e5c618": {
-  "q": "Debe encender las luces delanteras cuando está tan oscuro que no puede ver a:",
+  "q": "Debe encender las luces delanteras cuando está tan oscuro que no puede ver a una persona o un vehículo a:",
   "choices": {
    "a": "1,000 pies",
    "b": "500 pies",
@@ -1953,7 +1953,7 @@
    "quote": "Cuando esté demasiado oscuro y no pueda ver a 1,000 pies de distancia."
   },
   "number": {
-   "what": "Encender las luces cuando no puede ver a",
+   "what": "Encender las luces delanteras cuando no puede ver a una persona o un vehículo a",
    "value": "1,000 pies"
   },
   "pool": [
@@ -1994,7 +1994,7 @@
   }
  },
  "q-7cf0a8": {
-  "q": "El humo o la niebla no lo dejan ver bien a otros vehículos. ¿Qué luces debe usar?",
+  "q": "El humo o la niebla no dejan ver bien a los otros vehículos. ¿Qué luces debe usar?",
   "choices": {
    "a": "Las luces bajas",
    "b": "Las luces altas",
@@ -2096,7 +2096,7 @@
   "choices": {
    "a": "Evitar vueltas rápidas y paradas repentinas",
    "b": "Probar el agarre de las llantas cuesta arriba",
-   "c": "Mirar la vía justo delante de usted"
+   "c": "Mirar solo la vía justo delante de usted"
   },
   "explain": "En vías resbaladizas, vaya despacio y evite vueltas rápidas y paradas repentinas.",
   "ref": {
@@ -2109,8 +2109,8 @@
   "q": "Cuando hay hielo, ¿qué lugares suelen ser los más resbaladizos?",
   "choices": {
    "a": "Lugares con sombra, puentes y pasos a desnivel",
-   "b": "Cimas de cuestas con sol todo el día",
-   "c": "Pavimento nuevo al mediodía de un día de mucho sol y calor"
+   "b": "Lo alto de una cuesta donde da el sol todo el día",
+   "c": "Pavimento nuevo a pleno sol"
   },
   "explain": "El hielo suele quedarse en los lugares con sombra, los puentes y los pasos a desnivel.",
   "ref": {
@@ -2138,7 +2138,7 @@
   "choices": {
    "a": "Quitar poco a poco el pie del acelerador, sin frenar",
    "b": "Frenar lo más fuerte que pueda",
-   "c": "Girar el volante con fuerza al lado contrario"
+   "c": "Girar el volante con fuerza hacia el lado contrario al derrape"
   },
   "explain": "Quite poco a poco el pie del acelerador y no frene.",
   "ref": {
@@ -2334,7 +2334,7 @@
   "choices": {
    "a": "El camión necesita más distancia para parar",
    "b": "Así otros pueden entrar más fácil a la autopista",
-   "c": "Así los demás pueden ir más despacio poco a poco"
+   "c": "Así los demás conductores pueden frenar poco a poco"
   },
   "explain": "Los camiones grandes tardan más en parar. No se meta delante de uno para luego reducir la velocidad o parar de repente.",
   "ref": {
@@ -2432,7 +2432,7 @@
    "b": "Solo una advertencia si es la primera vez",
    "c": "Una multa de $50 y nada de cárcel"
   },
-  "explain": "Abandonar un animal en la vía es un delito. Le pueden dar una multa de hasta $1,000, 6 meses de cárcel, o ambos.",
+  "explain": "Abandonar un animal en la vía es un delito. Le pueden dar una multa de hasta $1,000, hasta 6 meses de cárcel, o ambos.",
   "ref": {
    "page": 52,
    "section": "Otra información de tránsito importante",
@@ -2440,7 +2440,7 @@
   },
   "number": {
    "what": "Abandonar un animal en la vía",
-   "value": "una multa de hasta $1,000, hasta 6 meses de cárcel"
+   "value": "una multa de hasta $1,000, hasta 6 meses de cárcel, o ambos"
   },
   "pool": [
    "Una multa de hasta $100, hasta 1 mes de cárcel, o ambos",
@@ -2456,7 +2456,7 @@
   "choices": {
    "a": "Estacionarse, entrar o salir de la vía, o dar vuelta en 200 pies o menos",
    "b": "Avanzar en hora pico porque su propio carril no se mueve",
-   "c": "Pasar y no ve ciclistas cerca"
+   "c": "Avanzar y está seguro de que no hay ciclistas cerca"
   },
   "explain": "En cualquier otro caso, circular en una ciclovía es contra la ley.",
   "ref": {
@@ -2509,7 +2509,7 @@
   "choices": {
    "a": "En la misma dirección que el tráfico",
    "b": "En contra del tráfico, para ver quién viene",
-   "c": "Por la acera, en todas partes"
+   "c": "Siempre por la acera"
   },
   "explain": "Los ciclistas siguen las mismas reglas que los automovilistas y circulan en la misma dirección que el tráfico.",
   "ref": {
@@ -2603,11 +2603,11 @@
  "q-3e0d3b": {
   "q": "Un niño menor de 2 años (de menos de 40 libras y menos de 3'4\" de altura) debe ir:",
   "choices": {
-   "a": "En un asiento infantil cara atrás, no frente a una bolsa de aire",
-   "b": "En un asiento infantil cara adelante, al lado del conductor",
+   "a": "En un asiento infantil que mira hacia atrás, no frente a una bolsa de aire",
+   "b": "En un asiento infantil que mira hacia adelante, al lado del conductor",
    "c": "En las piernas de un adulto con el cinturón puesto"
   },
-  "explain": "Menor de 2 años: asiento cara atrás, y nunca en un asiento delantero con bolsa de aire.",
+  "explain": "Menor de 2 años: asiento infantil que mira hacia atrás, y nunca en un asiento delantero con bolsa de aire.",
   "ref": {
    "page": 66,
    "section": "Sistema de sujeción y asiento de seguridad para niños",
@@ -2681,13 +2681,13 @@
   }
  },
  "q-640a89": {
-  "q": "¿Cómo puede usar el teléfono celular al manejar un conductor de 18 años o más?",
+  "q": "Si tiene 18 años o más, ¿cómo puede usar el teléfono celular mientras maneja?",
   "choices": {
-   "a": "Solo con manos libres; si está montado, con un solo toque o deslizamiento",
+   "a": "Solo con manos libres; si está en un soporte, con un solo toque o deslizando el dedo una vez",
    "b": "Con el teléfono en la mano, si la llamada es corta",
    "c": "Leyendo y enviando mensajes en tráfico lento o en un semáforo en rojo"
   },
-  "explain": "Es contra la ley sujetar el teléfono al manejar. Úselo solo con manos libres, con un solo toque o deslizamiento.",
+  "explain": "Es contra la ley sujetar el teléfono al manejar. Úselo solo con manos libres, con un solo toque o deslizando el dedo una vez.",
   "ref": {
    "page": 71,
    "section": "Mensajes de texto y teléfonos celulares",
@@ -2755,7 +2755,7 @@
   "choices": {
    "a": "Hasta 1 año en una cárcel del condado",
    "b": "Solo una multa de $100",
-   "c": "Nada, si para después"
+   "c": "Nada, si al final se detiene"
   },
   "explain": "Es un delito menor. Si alguien resulta con lesiones graves, pueden ser hasta 7 años en una prisión estatal (#188).",
   "ref": {
@@ -2776,7 +2776,7 @@
   ]
  },
  "q-9d2e44": {
-  "q": "Es menor de 18 años y tiene su licencia desde hace ocho meses. ¿A qué horas puede manejar solo?",
+  "q": "Es menor de 18 años y tiene su licencia desde hace ocho meses. ¿Entre qué horas puede manejar solo?",
   "choices": {
    "a": "De las 5 de la mañana a las 11 de la noche",
    "b": "A cualquier hora",
@@ -2802,7 +2802,7 @@
   ]
  },
  "q-d9d648": {
-  "q": "¿Cuántas horas debe practicar con un adulto que lo supervise una persona menor de 18 años?",
+  "q": "Si es menor de 18 años, ¿cuántas horas debe practicar con un adulto que lo supervise?",
   "choices": {
    "a": "50 horas, 10 de ellas de noche",
    "b": "20 horas",
@@ -2924,7 +2924,7 @@
   "choices": {
    "a": "Con 4 puntos en 12 meses, 6 en 24 meses u 8 en 36 meses",
    "b": "Con 2 puntos en 12 meses o 3 puntos en 24 meses",
-   "c": "Con 10 puntos en 5 años, sin contar los puntos viejos"
+   "c": "Con 10 puntos en 5 años"
   },
   "explain": "Los límites son 4 puntos en 12 meses, 6 en 24 meses y 8 en 36 meses.",
   "ref": {
@@ -2949,8 +2949,8 @@
   "q": "Un conductor huye a propósito de la policía y lesiona gravemente a alguien. ¿Qué le puede pasar?",
   "choices": {
    "a": "Hasta 7 años en una prisión estatal",
-   "b": "Una multa de menos de $1,000",
-   "c": "Un curso para controlar el enojo"
+   "b": "Solo una multa de menos de $1,000",
+   "c": "Solo un curso para controlar el enojo"
   },
   "explain": "Causar una lesión grave al huir de la policía puede costar hasta 7 años en una prisión estatal.",
   "ref": {
@@ -2972,7 +2972,7 @@
   ]
  },
  "q-a69e7a": {
-  "q": "Para un conductor de 21 años o más, ¿con qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
+  "q": "Para un conductor de 21 años o más, ¿a partir de qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
   "choices": {
    "a": "0.08% o más",
    "b": "0.10% o más",
@@ -2998,7 +2998,7 @@
   ]
  },
  "q-7de035": {
-  "q": "Para un conductor menor de 21 años, ¿con qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
+  "q": "Para un conductor menor de 21 años, ¿a partir de qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
   "choices": {
    "a": "0.01% o más",
    "b": "0.05% o más",
@@ -3023,7 +3023,7 @@
   ]
  },
  "q-28afe1": {
-  "q": "Si le pagan por llevar pasajeros, o maneja un vehículo que requiere licencia comercial, ¿con qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
+  "q": "Si le pagan por llevar pasajeros, o maneja un vehículo que requiere licencia comercial, ¿a partir de qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
   "choices": {
    "a": "0.04% o más",
    "b": "0.08% o más",
@@ -3104,7 +3104,7 @@
   "q": "¿Cuándo puede un conductor menor de 21 años llevar alcohol en el vehículo?",
   "choices": {
    "a": "Cuando va con alguien de 21 años o más",
-   "b": "Cuando la botella está sin abrir",
+   "b": "En cualquier momento, si la botella está sin abrir",
    "c": "Nunca, en ningún caso"
   },
   "explain": "Un conductor menor de 21 años no puede llevar alcohol en el vehículo a menos que vaya con alguien de 21 años o más.",
@@ -3115,11 +3115,11 @@
   }
  },
  "q-2cbfd3": {
-  "q": "Lo arrestaron por DUI (manejar bajo los efectos del alcohol, drogas o medicamentos). ¿En cuánto tiempo puede pedir una audiencia administrativa del DMV?",
+  "q": "Lo arrestaron por DUI (manejar bajo los efectos del alcohol, drogas o medicamentos). ¿Cuánto tiempo tiene para pedir una audiencia administrativa del DMV?",
   "choices": {
-   "a": "En 10 días",
-   "b": "En 30 días",
-   "c": "En 5 días"
+   "a": "10 días",
+   "b": "30 días",
+   "c": "5 días"
   },
   "explain": "Pida la audiencia en un plazo de 10 días.",
   "ref": {
@@ -3132,22 +3132,22 @@
    "value": "10 días"
   },
   "pool": [
-   "En 3 días",
-   "En 5 días",
-   "En 7 días",
-   "En 14 días",
-   "En 15 días",
-   "En 30 días"
+   "3 días",
+   "5 días",
+   "7 días",
+   "14 días",
+   "15 días",
+   "30 días"
   ]
  },
  "q-07fada": {
   "q": "¿Qué pasa si maneja después de tomar un medicamento, con o sin receta, que le da sueño?",
   "choices": {
    "a": "Lo pueden condenar por DUI (manejar bajo los efectos del alcohol, drogas o medicamentos) si no maneja de manera segura",
-   "b": "No hay problema, porque se lo recetó un médico",
+   "b": "No hay problema si se lo recetó un médico",
    "c": "No hay problema; solo cuentan las drogas ilegales"
   },
-  "explain": "La ley no distingue entre las drogas ilegales y los medicamentos recetados o de farmacia.",
+  "explain": "La ley no distingue entre las drogas ilegales y los medicamentos con o sin receta.",
   "ref": {
    "page": 72,
    "section": "Alcohol y drogas/medicamentos",
@@ -3195,11 +3195,11 @@
   ]
  },
  "q-4b6484": {
-  "q": "¿Cuál es el seguro de responsabilidad mínimo que debe tener ahora en California?",
+  "q": "¿Cuál es el seguro de responsabilidad mínimo en California ahora, por lesiones o muerte y por daños a la propiedad?",
   "choices": {
-   "a": "$30,000 por una persona / $60,000 por más de una / $15,000 por propiedad",
-   "b": "$15,000 por una persona / $30,000 por más de una / $5,000 por propiedad",
-   "c": "$50,000 por una persona / $100,000 por más de una / $25,000 por propiedad"
+   "a": "$30,000 por una persona / $60,000 por más de una / $15,000 por daños a la propiedad",
+   "b": "$15,000 por una persona / $30,000 por más de una / $5,000 por daños a la propiedad",
+   "c": "$50,000 por una persona / $100,000 por más de una / $25,000 por daños a la propiedad"
   },
   "explain": "Desde 2025, el mínimo es 30,000/60,000/15,000. Muchos exámenes de práctica viejos todavía dicen 15/30/5, que ya no vale.",
   "ref": {
@@ -3209,15 +3209,15 @@
   },
   "number": {
    "what": "Seguro mínimo",
-   "value": "$30,000 por una persona / $60,000 por más de una / $15,000 por propiedad"
+   "value": "$30,000 por una persona / $60,000 por más de una / $15,000 por daños a la propiedad"
   },
   "pool": [
-   "$15,000 por una persona / $30,000 por más de una / $5,000 por propiedad",
-   "$25,000 por una persona / $50,000 por más de una / $10,000 por propiedad",
-   "$50,000 por una persona / $100,000 por más de una / $25,000 por propiedad",
-   "$20,000 por una persona / $40,000 por más de una / $10,000 por propiedad",
-   "$30,000 por una persona / $50,000 por más de una / $10,000 por propiedad",
-   "$100,000 por una persona / $300,000 por más de una / $50,000 por propiedad"
+   "$15,000 por una persona / $30,000 por más de una / $5,000 por daños a la propiedad",
+   "$25,000 por una persona / $50,000 por más de una / $10,000 por daños a la propiedad",
+   "$50,000 por una persona / $100,000 por más de una / $25,000 por daños a la propiedad",
+   "$20,000 por una persona / $40,000 por más de una / $10,000 por daños a la propiedad",
+   "$30,000 por una persona / $50,000 por más de una / $10,000 por daños a la propiedad",
+   "$100,000 por una persona / $300,000 por más de una / $50,000 por daños a la propiedad"
   ]
  },
  "q-f4b7e4": {
@@ -3301,13 +3301,13 @@
   }
  },
  "q-335511": {
-  "q": "Tiene un choque y no tiene seguro, aunque no haya sido su culpa. ¿Por cuánto tiempo le pueden suspender la licencia?",
+  "q": "Tiene un choque y no tiene seguro. ¿Por cuánto tiempo le pueden suspender la licencia?",
   "choices": {
    "a": "Hasta 4 años",
-   "b": "30 días",
-   "c": "Nada, si no fue su culpa"
+   "b": "Hasta 30 días",
+   "c": "No se la pueden suspender si no fue su culpa"
   },
-  "explain": "Si tiene un choque sin seguro, le pueden suspender la licencia hasta por cuatro años.",
+  "explain": "Si tiene un choque sin seguro, le pueden suspender la licencia hasta por 4 años, aunque no haya sido su culpa.",
   "ref": {
    "page": 76,
    "section": "Manejar sin seguro vehicular",

@@ -19,7 +19,7 @@
   "back": "‹ Practice",
   "themeLabel": "Switch between light and dark",
   "themeTip": "Light / dark",
-  "edition": "Class C, English. Driver's handbook {year}",
+  "edition": "Class C, English. Driver's Handbook {year}",
   "version": "Version {v}"
  },
  "common": {
@@ -62,7 +62,7 @@
   "stopAsk": "Stop this test?",
   "stopSome": "You've answered {i} of {n} questions. Only those will be scored.",
   "stopNone": "You haven't answered anything yet, so this test will be discarded.",
-  "stopScore": "Stop and score",
+  "stopScore": "Stop and see score",
   "keepGoing": "Keep going",
   "current": "Test in progress"
  },
@@ -79,7 +79,7 @@
  },
  "result": {
   "pass": "Passed",
-  "fail": "Not passed",
+  "fail": "Did not pass",
   "need": "You need {i} of {n} correct",
   "stoppedAfter": "You stopped after {i} of {n} questions.",
   "another": "Take another test",
@@ -105,7 +105,7 @@
   "showAnswers": "Show answers",
   "legend": "Legend",
   "legendSign": "Sign or marking redrawn from the official design",
-  "legendScene": "Situation we drew ourselves; check it against the driver's handbook.",
+  "legendScene": "Situation we drew ourselves; check it against the driver's handbook",
   "topic": "Topic",
   "pickTopic": "Choose topics",
   "allTopics": "All",
@@ -115,7 +115,7 @@
   "sort": "Sort by",
   "sortNumber": "Question number",
   "sortWrong": "Most missed",
-  "sortNew": "Not tried first",
+  "sortNew": "Unanswered first",
   "sortCommon": "Common first",
   "kind": "Question type",
   "withPicture": "With picture",
@@ -128,8 +128,8 @@
   "reset": "Show all questions",
   "openAllLabel": "Open all topics",
   "openAll": "Open all",
-  "closeAllLabel": "Collapse all topics",
-  "closeAll": "Collapse all",
+  "closeAllLabel": "Close all topics",
+  "closeAll": "Close all",
   "filtering": "Filtered:",
   "noWeak": "No questions you often miss. Nice work!",
   "noMatch": "No questions match. Remove a filter to see more.",
@@ -238,7 +238,7 @@
   "count": "Choose how many",
   "allQuestions": "All",
   "or": "or",
-  "ownCount": "Your own number",
+  "ownCount": "Other number",
   "answers": "Choose when to see answers",
   "afterEach": "After each question",
   "atEnd": "At the end",
@@ -270,7 +270,7 @@
   "age": "Age",
   "adult": "18 or older",
   "minor": "Under 18",
-  "format": "{n} questions, {i} correct to pass. No answers until you submit.",
+  "format": "{n} questions, {i} correct to pass. You'll see the answers after you submit.",
   "start": "Start the test"
  },
  "offline": {
@@ -300,7 +300,7 @@
   "DMV3": "DMV sample test 3, in Vietnamese (online)",
   "DMV4": "DMV sample test 4, in Vietnamese (online)",
   "D5S": "DMV DL 5S VI (2014 booklet, in Vietnamese)",
-  "QZ": "Quizlet: full California theory test set (in Vietnamese, around 2020)",
+  "QZ": "Quizlet: full California written test set (in Vietnamese, around 2020)",
   "WOW": "WOW Law Group: 150 questions + 14 tests (in Vietnamese, May 2026)",
   "DUS": "dmvcalifornia.us: test 1 in Vietnamese",
   "WG": "Wayground: “CA DMV practice questions” (in English)",
@@ -312,12 +312,12 @@
  },
  "art": {
   "caption": {
-   "scene": "Situation we drew, for illustration",
+   "scene": "Our own drawing, for illustration",
    "sign": "Redrawn from the official design"
   },
   "words": {
    "you": "You",
-   "dirtShoulder": "dirt edge",
+   "dirtShoulder": "Dirt shoulder",
    "median": "Median",
    "downhillCurb": "Downhill, with a curb",
    "uphillCurb": "Uphill, with a curb",
@@ -362,7 +362,7 @@
    "sc-rail-queue": "Vehicles are lined up just past the railroad tracks",
    "park-down-curb": "Seen from above: your vehicle is parked downhill, next to the curb on the right",
    "park-up-curb": "Seen from above: your vehicle is parked uphill, next to the curb on the right",
-   "park-no-curb": "Seen from above: your vehicle is parked on a hill and the road has only a dirt edge"
+   "park-no-curb": "Seen from above: your vehicle is parked on a hill and the road has a dirt shoulder and no curb"
   }
  },
  "removed": {
@@ -380,7 +380,7 @@
   },
   "4": {
    "claim": "Move Over law: slow down to 20 mph under the speed limit",
-   "note": "The California handbook only says to move over and slow down; it gives no 20 mph figure (Section 7, page 49)."
+   "note": "The driver's handbook only says to move over and slow down; it gives no 20 mph figure (Section 7, page 49)."
   },
   "5": {
    "claim": "When tailgated, tap the brakes to get more space",

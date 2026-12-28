@@ -116,7 +116,7 @@
   "choices": {
    "a": "From a one-way street onto a one-way street, after a full stop",
    "b": "Any time the road is clear and there are no pedestrians",
-   "c": "Never, not even from one one-way street to another"
+   "c": "Never, not even between two one-way streets"
   },
   "explain": "You can turn left on red only from a one-way street onto a one-way street, unless a sign says not to.",
   "ref": {
@@ -128,7 +128,7 @@
  "q-8589a8": {
   "q": "Where must you stop at a STOP sign?",
   "choices": {
-   "a": "Completely, at the limit line or before the crosswalk",
+   "a": "At the limit line or before the crosswalk",
    "b": "Nowhere, just slow down if you see no one coming",
    "c": "In the middle of the intersection, to see better"
   },
@@ -436,8 +436,8 @@
  "q-7bced8": {
   "q": "What do double solid white lines between a regular lane and a carpool (HOV) lane mean?",
   "choices": {
-   "a": "You can't change lanes across them",
-   "b": "You can change lanes across them if it's safe",
+   "a": "You can't cross them to change lanes",
+   "b": "You can cross them to change lanes if it's safe",
    "c": "Only motorcycles can cross them"
   },
   "explain": "Wait for a single broken white line before you change lanes.",
@@ -478,7 +478,7 @@
  "q-d49050": {
   "q": "You're at an intersection with STOP signs on all four corners. What do you do?",
   "choices": {
-   "a": "Stop; first to arrive goes first. If you arrive together, yield to the right",
+   "a": "Stop; first to arrive goes first. If you arrive together, yield to the driver on your right",
    "b": "Stop; whoever is going straight always goes before whoever is turning",
    "c": "Just slow down; there's no need to stop if you see no one coming"
   },
@@ -717,7 +717,7 @@
   "choices": {
    "a": "Vehicles with a diamond-shaped hazardous load sign",
    "b": "Pickup trucks towing a boat",
-   "c": "Any vehicle with three or more axles, even if it only carries people"
+   "c": "Any vehicle with three or more axles"
   },
   "explain": "Buses, school buses and vehicles with hazardous loads must stop before railroad tracks. Watch for this when you follow one.",
   "ref": {
@@ -1076,7 +1076,7 @@
    "b": "1 second",
    "c": "One car length"
   },
-  "explain": "Use the three-second rule: when the vehicle ahead passes a point, count three seconds before you reach it.",
+  "explain": "Use the three-second rule: after the vehicle ahead passes a point, it should take you at least three seconds to reach that same point.",
   "ref": {
    "page": 57,
    "section": "Tailgating (Following Too Closely)",
@@ -1157,7 +1157,7 @@
    "b": "Speed up to keep some distance",
    "c": "Tap the brakes as a warning"
   },
-  "explain": "Don't fight back: let the driver pass, and leave more space in front of you.",
+  "explain": "Don't react in anger. Let the driver pass, and leave more space in front of you.",
   "ref": {
    "page": 57,
    "section": "Tailgating (Following Too Closely)",
@@ -1181,7 +1181,7 @@
  "q-9191af": {
   "q": "How should you check your blind spots?",
   "choices": {
-   "a": "Turn only your head to look over your shoulder, not your body or the wheel",
+   "a": "Turn only your head, not your body or the steering wheel, and look over your shoulder",
    "b": "Just look in the mirrors; there's no need to turn your head",
    "c": "Turn your whole body and the steering wheel so you can see behind you clearly"
   },
@@ -1195,7 +1195,7 @@
  "q-4b5795": {
   "q": "When you drive through a work zone, you should:",
   "choices": {
-   "a": "Go through carefully and not get distracted looking around",
+   "a": "Go through carefully, without getting distracted",
    "b": "Slow down to watch the workers",
    "c": "Follow the vehicle ahead more closely"
   },
@@ -1261,7 +1261,7 @@
   ]
  },
  "q-ffaa76": {
-  "q": "You're in the innermost lane of a freeway with 5 lanes and need the exit on the right. You should:",
+  "q": "You're in the far-left lane of a freeway with 5 lanes, and you need to take an exit on the right. You should:",
   "choices": {
    "a": "Move over one lane at a time to the exit",
    "b": "Cross all the lanes at once",
@@ -1275,11 +1275,11 @@
   }
  },
  "q-26ddb2": {
-  "q": "You're pulling away from the curb into traffic. What do you need?",
+  "q": "You're pulling away from the curb into traffic. You should:",
   "choices": {
-   "a": "A gap big enough to get up to the speed of traffic",
-   "b": "To drive slower than traffic for the first 200 feet",
-   "c": "To wait for the first two vehicles to pass, then go"
+   "a": "Wait for a gap big enough to get up to the speed of traffic",
+   "b": "Drive slower than traffic for the first 200 feet",
+   "c": "Wait for the first two vehicles to pass, then go"
   },
   "explain": "Pull out only when the gap is big enough to join traffic safely.",
   "ref": {
@@ -1289,7 +1289,7 @@
   }
  },
  "q-4c4c04": {
-  "q": "When must you not pass another vehicle?",
+  "q": "When are you not allowed to pass another vehicle?",
   "choices": {
    "a": "Within 100 feet of an intersection, bridge, tunnel or railroad crossing",
    "b": "When there's a broken yellow line on your side",
@@ -1329,13 +1329,13 @@
   }
  },
  "q-bc2177": {
-  "q": "Can you pass by driving on the shoulder?",
+  "q": "Can you drive on the shoulder to pass another vehicle?",
   "choices": {
    "a": "No, never",
    "b": "Yes, if the shoulder is wide enough",
    "c": "Yes, if the driver ahead is turning left"
   },
-  "explain": "You can't pass by driving on the shoulder or off the pavement.",
+  "explain": "You can't drive on the shoulder or off the pavement to pass.",
   "ref": {
    "page": 25,
    "section": "How to Pass",
@@ -1345,11 +1345,11 @@
  "q-3ec431": {
   "q": "Someone is passing you. You should:",
   "choices": {
-   "a": "Keep your speed and don't speed up, so they can pass safely",
+   "a": "Stay at the same speed so they can pass safely",
    "b": "Speed up to keep your distance and stop them from passing",
    "c": "Move toward the middle of the road"
   },
-  "explain": "Keep your speed and let them pass safely.",
+  "explain": "Stay at the same speed and let them pass safely.",
   "ref": {
    "page": 25,
    "section": "Being Passed",
@@ -1581,7 +1581,7 @@
    "b": "Turn without yielding to pedestrians",
    "c": "Go straight without stopping if the road is clear"
   },
-  "explain": "That's true unless the lane has its own light or sign. Always yield to pedestrians.",
+  "explain": "You can turn right without stopping, even on a red light, unless the lane has its own light or sign. Always yield to pedestrians.",
   "ref": {
    "page": 19,
    "section": "Right Turn onto a Road with a Dedicated Lane",
@@ -1637,7 +1637,7 @@
    "b": "Park all day if you have a neighborhood permit",
    "c": "Park only if you have a disabled person placard or license plate"
   },
-  "explain": "Yellow: load and unload passengers and freight within the posted time.",
+  "explain": "Yellow: load and unload people or goods, no longer than the posted time.",
   "ref": {
    "page": 28,
    "section": "Parking at Colored Curbs",
@@ -1659,11 +1659,11 @@
   }
  },
  "q-32434b": {
-  "q": "What is the right way to parallel park at a curb?",
+  "q": "What is the rule for parallel parking at a curb?",
   "choices": {
    "a": "Front and back wheels no more than 18 inches from the curb",
    "b": "Wheels touching the curb",
-   "c": "At least two feet from other vehicles"
+   "c": "At least 2 feet from any vehicle parked near you"
   },
   "explain": "When you parallel park, your front and back wheels must be within 18 inches of the curb.",
   "ref": {
@@ -1768,11 +1768,11 @@
   }
  },
  "q-846216": {
-  "q": "How close to a fire hydrant can't you park?",
+  "q": "How far from a fire hydrant must you park?",
   "choices": {
-   "a": "Within 15 feet",
-   "b": "Within 5 feet",
-   "c": "Within 30 feet"
+   "a": "At least 15 feet",
+   "b": "At least 5 feet",
+   "c": "At least 30 feet"
   },
   "explain": "You can't park within 15 feet of a fire hydrant.",
   "ref": {
@@ -1785,21 +1785,21 @@
    "value": "15 feet"
   },
   "pool": [
-   "Within 3 feet",
-   "Within 5 feet",
-   "Within 10 feet",
-   "Within 20 feet",
-   "Within 25 feet",
-   "Within 30 feet",
-   "Within 50 feet"
+   "At least 3 feet",
+   "At least 5 feet",
+   "At least 10 feet",
+   "At least 20 feet",
+   "At least 25 feet",
+   "At least 30 feet",
+   "At least 50 feet"
   ]
  },
  "q-b3330e": {
-  "q": "How close to a crosswalk, marked or not, can't you park?",
+  "q": "How far from a crosswalk, marked or not, must you park?",
   "choices": {
-   "a": "Within 20 feet",
-   "b": "Within 10 feet",
-   "c": "Within 50 feet"
+   "a": "At least 20 feet",
+   "b": "At least 10 feet",
+   "c": "At least 50 feet"
   },
   "explain": "You can't park within 20 feet of a crosswalk (15 feet if the curb is extended there).",
   "ref": {
@@ -1812,20 +1812,20 @@
    "value": "20 feet"
   },
   "pool": [
-   "Within 5 feet",
-   "Within 10 feet",
-   "Within 15 feet",
-   "Within 25 feet",
-   "Within 30 feet",
-   "Within 50 feet"
+   "At least 5 feet",
+   "At least 10 feet",
+   "At least 15 feet",
+   "At least 25 feet",
+   "At least 30 feet",
+   "At least 50 feet"
   ]
  },
  "q-7a1483": {
-  "q": "How close to a sidewalk ramp for disabled people can't you park?",
+  "q": "How far from a sidewalk ramp for disabled people must you park?",
   "choices": {
-   "a": "Within 3 feet",
-   "b": "Within 10 feet",
-   "c": "Within 15 feet"
+   "a": "At least 3 feet",
+   "b": "At least 10 feet",
+   "c": "At least 15 feet"
   },
   "explain": "You can't park within 3 feet of a sidewalk ramp for disabled people.",
   "ref": {
@@ -1838,12 +1838,12 @@
    "value": "3 feet"
   },
   "pool": [
-   "Within 1 foot",
-   "Within 2 feet",
-   "Within 5 feet",
-   "Within 10 feet",
-   "Within 15 feet",
-   "Within 20 feet"
+   "At least 1 foot",
+   "At least 2 feet",
+   "At least 5 feet",
+   "At least 10 feet",
+   "At least 15 feet",
+   "At least 20 feet"
   ]
  },
  "q-4b9f31": {
@@ -1940,7 +1940,7 @@
   ]
  },
  "q-e5c618": {
-  "q": "You must turn on your headlights when it's too dark to see from how far away?",
+  "q": "How far away must you be able to see a person or vehicle to drive without headlights?",
   "choices": {
    "a": "1,000 feet",
    "b": "500 feet",
@@ -2096,7 +2096,7 @@
   "choices": {
    "a": "Avoid fast turns and quick stops",
    "b": "Test your tires' grip while going uphill",
-   "c": "Look at the road right in front of you"
+   "c": "Look only at the road right in front of you"
   },
   "explain": "On slippery roads, drive slowly and avoid fast turns and quick stops.",
   "ref": {
@@ -2110,7 +2110,7 @@
   "choices": {
    "a": "Shady spots, bridges and overpasses",
    "b": "Hilltops that are sunny all day",
-   "c": "New pavement at noon on a hot, sunny day"
+   "c": "New pavement in full sun"
   },
   "explain": "Ice often stays in shady spots and on bridges and overpasses.",
   "ref": {
@@ -2122,7 +2122,7 @@
  "q-83896f": {
   "q": "Your vehicle starts to slide on water (hydroplane). You should:",
   "choices": {
-   "a": "Slow down gradually and not brake",
+   "a": "Slow down gradually without braking",
    "b": "Brake hard",
    "c": "Keep a steady speed to get your grip back"
   },
@@ -2136,7 +2136,7 @@
  "q-24e715": {
   "q": "Your vehicle starts to skid on a slippery road. You should:",
   "choices": {
-   "a": "Slowly take your foot off the gas and not brake",
+   "a": "Slowly take your foot off the gas without braking",
    "b": "Brake as hard as you can",
    "c": "Turn the wheel hard the opposite way"
   },
@@ -2192,7 +2192,7 @@
  "q-708f8f": {
   "q": "When there's a strong wind, you should:",
   "choices": {
-   "a": "Slow down and not use cruise control",
+   "a": "Slow down and turn off cruise control",
    "b": "Speed up to get through the windy stretch",
    "c": "Use cruise control so the vehicle runs more steadily"
   },
@@ -2260,7 +2260,7 @@
   }
  },
  "q-e27eb0": {
-  "q": "Your vehicle has trouble and you have to stop at the side of the road, but it has no emergency flashers. You should:",
+  "q": "You have car trouble and have to stop at the side of the road, but your vehicle has no emergency flashers. You should:",
   "choices": {
    "a": "Use your turn signals",
    "b": "Turn on the light inside",
@@ -2274,7 +2274,7 @@
   }
  },
  "q-b8f9fd": {
-  "q": "Your vehicle has trouble and you have to stop. Where should you not stop?",
+  "q": "You have car trouble and have to stop. Where should you not stop?",
   "choices": {
    "a": "Just past the top of a hill or just around a curve",
    "b": "Far to the right, away from traffic",
@@ -2432,7 +2432,7 @@
    "b": "Only a warning the first time it happens",
    "c": "A $50 fine and no jail"
   },
-  "explain": "Abandoning an animal on a road is a crime. You can be fined up to $1,000, get 6 months in jail, or both.",
+  "explain": "Abandoning an animal on a road is a crime. You can be fined up to $1,000, get up to 6 months in jail, or both.",
   "ref": {
    "page": 52,
    "section": "Other Important Roadway Information",
@@ -2440,7 +2440,7 @@
   },
   "number": {
    "what": "Abandoning an animal on a road",
-   "value": "a fine of up to $1,000, up to 6 months in jail"
+   "value": "a fine of up to $1,000, up to 6 months in jail, or both"
   },
   "pool": [
    "A fine of up to $100, up to 1 month in jail, or both",
@@ -2491,7 +2491,7 @@
   }
  },
  "q-0a7a08": {
-  "q": "You come up to people on horseback or livestock on the road. You should:",
+  "q": "You come up to livestock or people on horseback on the road. You should:",
   "choices": {
    "a": "Slow down or stop, and go on when it's safe",
    "b": "Honk so they get out of the way",
@@ -2509,7 +2509,7 @@
   "choices": {
    "a": "In the same direction as traffic",
    "b": "Against traffic, to see who's coming",
-   "c": "On the sidewalk, everywhere"
+   "c": "Always on the sidewalk"
   },
   "explain": "Bicyclists follow the same rules as drivers and ride in the same direction as traffic.",
   "ref": {
@@ -2523,7 +2523,7 @@
   "choices": {
    "a": "The same way drivers do, from the left turn lane",
    "b": "Only by getting off and walking the bike across",
-   "c": "By turning left straight from the right edge"
+   "c": "By turning left from the right edge of the road"
   },
   "explain": "Bicyclists use hand signals and turn lanes as drivers do, or they can cross as a pedestrian.",
   "ref": {
@@ -2535,8 +2535,8 @@
  "q-ccf8d4": {
   "q": "When do you have to wear a seat belt?",
   "choices": {
-   "a": "Always, the driver and every passenger, if the vehicle has seat belts",
-   "b": "Only the driver has to; for passengers it's a choice",
+   "a": "Always, whether you're the driver or a passenger, if the vehicle has seat belts",
+   "b": "Always if you're the driver; passengers can choose",
    "c": "Only on the freeway, not in town"
   },
   "explain": "The driver and all passengers must wear seat belts.",
@@ -2547,7 +2547,7 @@
   }
  },
  "q-7b4a8a": {
-  "q": "The driver can get a ticket when which passengers aren't wearing a seat belt?",
+  "q": "Which passengers can get the driver a ticket if they don't wear a seat belt?",
   "choices": {
    "a": "Anyone under 16",
    "b": "Only children under 8",
@@ -2776,7 +2776,7 @@
   ]
  },
  "q-9d2e44": {
-  "q": "You're under 18 and have had your license for eight months. When can you drive alone?",
+  "q": "You're under 18 and have had your license for eight months. Between what hours can you drive alone?",
   "choices": {
    "a": "From 5 in the morning to 11 at night",
    "b": "At any time",
@@ -2924,7 +2924,7 @@
   "choices": {
    "a": "With 4 points in 12 months, 6 in 24 months, or 8 in 36 months",
    "b": "With 2 points in 12 months or 3 points in 24 months",
-   "c": "With 10 points in 5 years, not counting old points"
+   "c": "With 10 points in 5 years"
   },
   "explain": "The limits are 4 points in 12 months, 6 in 24 months and 8 in 36 months.",
   "ref": {
@@ -2949,8 +2949,8 @@
   "q": "A driver runs from the police on purpose and seriously injures someone. What can happen?",
   "choices": {
    "a": "Up to 7 years in state prison",
-   "b": "A fine of less than $1,000",
-   "c": "An anger management class"
+   "b": "Only a fine of less than $1,000",
+   "c": "Only an anger management class"
   },
   "explain": "Causing a serious injury while running from the police can mean up to 7 years in state prison.",
   "ref": {
@@ -2972,7 +2972,7 @@
   ]
  },
  "q-a69e7a": {
-  "q": "For a driver 21 or older, driving is illegal at what blood alcohol concentration (BAC)?",
+  "q": "For a driver 21 or older, driving becomes illegal at what blood alcohol concentration (BAC)?",
   "choices": {
    "a": "0.08% or higher",
    "b": "0.10% or higher",
@@ -2998,7 +2998,7 @@
   ]
  },
  "q-7de035": {
-  "q": "For a driver under 21, driving is illegal at what blood alcohol concentration (BAC)?",
+  "q": "For a driver under 21, driving becomes illegal at what blood alcohol concentration (BAC)?",
   "choices": {
    "a": "0.01% or higher",
    "b": "0.05% or higher",
@@ -3023,7 +3023,7 @@
   ]
  },
  "q-28afe1": {
-  "q": "If you're paid to drive passengers, or drive a vehicle that needs a commercial license, driving is illegal at what blood alcohol concentration (BAC)?",
+  "q": "If you're paid to drive passengers, or drive a vehicle that needs a commercial license, driving becomes illegal at what blood alcohol concentration (BAC)?",
   "choices": {
    "a": "0.04% or higher",
    "b": "0.08% or higher",
@@ -3104,7 +3104,7 @@
   "q": "When can a driver under 21 carry alcohol in the vehicle?",
   "choices": {
    "a": "When someone 21 or older is along",
-   "b": "When the bottle has never been opened",
+   "b": "Anytime, as long as the bottle has never been opened",
    "c": "Never, no matter what"
   },
   "explain": "A driver under 21 can't carry alcohol in the vehicle unless someone 21 or older is with them.",
@@ -3115,7 +3115,7 @@
   }
  },
  "q-2cbfd3": {
-  "q": "You've been arrested for DUI (driving under the influence of alcohol or drugs). How soon can you ask for a DMV administrative hearing?",
+  "q": "You've been arrested for DUI (driving under the influence of alcohol or drugs) and want a DMV administrative hearing. How soon must you ask for it?",
   "choices": {
    "a": "Within 10 days",
    "b": "Within 30 days",
@@ -3144,7 +3144,7 @@
   "q": "What if you drive after taking a prescription or over-the-counter medicine that makes you sleepy?",
   "choices": {
    "a": "You can still be convicted of DUI (driving under the influence of alcohol or drugs) if you can't drive safely",
-   "b": "It's fine, because a doctor prescribed it for you",
+   "b": "It's fine if a doctor prescribed it for you",
    "c": "It's fine; only illegal drugs count"
   },
   "explain": "The law doesn't separate illegal drugs from medicine you get from a doctor or pharmacy.",
@@ -3195,7 +3195,7 @@
   ]
  },
  "q-4b6484": {
-  "q": "What is the least liability insurance you must have in California now?",
+  "q": "What is the minimum liability insurance in California now, for people hurt or killed and for property damage?",
   "choices": {
    "a": "$30,000 for one person / $60,000 for more than one / $15,000 for property",
    "b": "$15,000 for one person / $30,000 for more than one / $5,000 for property",
@@ -3223,7 +3223,7 @@
  "q-f4b7e4": {
   "q": "When must you send an SR-1 form to the DMV within 10 days?",
   "choices": {
-   "a": "After a collision with more than $1,000 in damage, or anyone hurt or killed",
+   "a": "After a collision with more than $1,000 in damage, or if anyone is hurt or killed",
    "b": "When your vehicle fails its smog check",
    "c": "When you change insurance companies during the year"
   },
@@ -3238,12 +3238,12 @@
    "value": "$1,000"
   },
   "pool": [
-   "After a collision with more than $200 in damage, or anyone hurt or killed",
-   "After a collision with more than $500 in damage, or anyone hurt or killed",
-   "After a collision with more than $750 in damage, or anyone hurt or killed",
-   "After a collision with more than $1,500 in damage, or anyone hurt or killed",
-   "After a collision with more than $2,000 in damage, or anyone hurt or killed",
-   "After a collision with more than $2,500 in damage, or anyone hurt or killed"
+   "After a collision with more than $200 in damage, or if anyone is hurt or killed",
+   "After a collision with more than $500 in damage, or if anyone is hurt or killed",
+   "After a collision with more than $750 in damage, or if anyone is hurt or killed",
+   "After a collision with more than $1,500 in damage, or if anyone is hurt or killed",
+   "After a collision with more than $2,000 in damage, or if anyone is hurt or killed",
+   "After a collision with more than $2,500 in damage, or if anyone is hurt or killed"
   ]
  },
  "q-e59f21": {
@@ -3301,13 +3301,13 @@
   }
  },
  "q-335511": {
-  "q": "You're in a collision and have no insurance, even if it wasn't your fault. How long can your license be suspended?",
+  "q": "You're in a collision and have no insurance. How long can your license be suspended?",
   "choices": {
    "a": "Up to 4 years",
-   "b": "30 days",
+   "b": "Up to 30 days",
    "c": "Not at all if it wasn't your fault"
   },
-  "explain": "If you're in a collision without insurance, your license can be suspended for up to four years.",
+  "explain": "If you're in a collision without insurance, your license can be suspended for up to 4 years, even if it wasn't your fault.",
   "ref": {
    "page": 76,
    "section": "Driving Without Insurance",

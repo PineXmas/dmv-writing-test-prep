@@ -94,7 +94,7 @@
   "open": "Abrir",
   "handbook": "Manual del automovilista del DMV {year}",
   "page": "página {n}",
-  "quote": "Cita:"
+  "quote": "El manual dice:"
  },
  "bank": {
   "search": "Buscar texto o número",
@@ -104,14 +104,14 @@
   "quizMe": "Ponerme a prueba",
   "showAnswers": "Ver respuestas",
   "legend": "Leyenda",
-  "legendSign": "Señal o demarcación dibujada según el modelo oficial",
+  "legendSign": "Señal o marca en el pavimento dibujada según el modelo oficial",
   "legendScene": "Situación dibujada por nosotros; compárela con el manual del automovilista.",
   "topic": "Tema",
   "pickTopic": "Elegir temas",
   "allTopics": "Todos",
   "pick": "Elegir",
   "done": "Listo",
-  "picked": "· {n} elegidos",
+  "picked": "· elegidos: {n}",
   "sort": "Ordenar por",
   "sortNumber": "Número de pregunta",
   "sortWrong": "Más falladas",
@@ -153,18 +153,18 @@
   "sortWrong": "Más falladas",
   "sortNumber": "Por número de pregunta",
   "sortSeen": "Más contestadas",
-  "sortStreak": "Racha correcta más corta",
+  "sortStreak": "Menos correctas seguidas",
   "note": "Toque una pregunta para verla completa. Las estadísticas se guardan solo en este navegador.",
   "clear": "Borrar estadísticas",
   "clearYes": "Borrar todo",
   "clearNo": "Dejar así",
   "overview": "Resumen",
   "empty": "Todavía no hay datos en este dispositivo.",
-  "boxSeen": "preguntas vistas",
+  "boxSeen": "preguntas contestadas",
   "boxAnswers": "respuestas dadas",
   "boxCorrect": "correctas",
   "boxWeak": "por repasar",
-  "weakTopics": "Temas que falla seguido",
+  "weakTopics": "Temas en los que falla seguido",
   "later": "Aparecerá después de hacer un examen.",
   "none": "Todavía no hay preguntas.",
   "lineRight": "Contestada {n} · Fallada {i} ({p}%) · Última vez correcta",
@@ -182,13 +182,13 @@
   "localOnly": "Los ajustes y las estadísticas se guardan solo en este navegador."
  },
  "info": {
-  "handbook": "El Manual del automovilista que usamos",
+  "handbook": "El manual del automovilista que usamos",
   "edition": "Edición en español {edition}, el PDF más reciente del DMV. Los números de página son los impresos en el manual del automovilista.",
   "openHandbook": "Abrir el manual del automovilista en español (PDF)",
   "realTest": "El examen real",
   "format": "El DMV pide 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
   "sources": "De dónde vienen las preguntas",
-  "counts": "{a} preguntas en {b} temas. {c} son frecuentes (están en una muestra del DMV o en 2 o más series compartidas por quienes tomaron el examen), {d} están en una muestra del DMV y {e} tienen imagen.",
+  "counts": "{a} preguntas en {b} temas. {c} son frecuentes (están en un examen de muestra del DMV o en 2 o más series de preguntas compartidas por quienes tomaron el examen), {d} están en un examen de muestra del DMV y {e} tienen imagen.",
   "noLink": "(sin enlace permanente)",
   "removed": "Datos viejos o incorrectos que dejamos fuera",
   "items": {
@@ -199,9 +199,9 @@
   "conflict": "Contradice el manual del automovilista",
   "notInHandbook": "No está en el manual del automovilista",
   "how": "Cómo hicimos las preguntas",
-  "method": "Las preguntas vienen de muestras del DMV y de series de la comunidad. Solo dejamos las que el manual del automovilista confirma, y volvimos a redactar las de la comunidad con nuestras propias palabras.",
+  "method": "Las preguntas vienen de exámenes de muestra del DMV y de series de preguntas de la comunidad. Solo dejamos las que el manual del automovilista confirma, y volvimos a redactar las de la comunidad con nuestras propias palabras.",
   "pictures": "Dibujamos las señales, luces, demarcaciones y situaciones según los modelos reales; ninguna es copia del manual del automovilista.",
-  "unofficial": "Este es un sitio de práctica no oficial y no pertenece al DMV de California. Si hay alguna diferencia, valen el manual del automovilista y el DMV."
+  "unofficial": "Este es un sitio de práctica no oficial y no pertenece al DMV de California. Si hay alguna diferencia, lo que cuenta es lo que digan el manual del automovilista y el DMV."
  },
  "lock": {
   "title": "Este examen está abierto en varias pestañas",
@@ -262,7 +262,7 @@
   "random": "{i} elegidas al azar de {n}.",
   "infoTopics": "Temas: {list}",
   "infoAfterEach": "Respuestas después de cada pregunta",
-  "infoAtEnd": "Respuestas al entregar"
+  "infoAtEnd": "Respuestas al terminar"
  },
  "exam": {
   "title": "Examen de prueba",
@@ -317,7 +317,7 @@
   },
   "words": {
    "you": "Usted",
-   "dirtShoulder": "orilla",
+   "dirtShoulder": "Orilla",
    "median": "Divisor central",
    "downhillCurb": "Bajada, con borde de acera",
    "uphillCurb": "Subida, con borde de acera",
@@ -357,7 +357,7 @@
    "sc-school-bus": "Un autobús escolar está parado con luces rojas intermitentes y usted viene en sentido contrario",
    "sc-school-bus-divided": "Carretera dividida con 2 carriles por sentido. Un autobús escolar está parado del otro lado",
    "sc-center-turn": "Carril central de una calle de doble sentido con flechas de vuelta a la izquierda en ambas direcciones",
-   "sc-bike-lane": "Va a dar vuelta a la derecha y hay una ciclovía a su derecha; cerca de la esquina su línea se vuelve discontinua",
+   "sc-bike-lane": "Va a dar vuelta a la derecha y hay una ciclovía a su derecha; cerca de la esquina, la línea de la ciclovía se vuelve discontinua",
    "sc-oneway": "Se cruzan dos calles de un solo sentido, de tres carriles cada una: una va hacia arriba y la otra hacia la izquierda; usted va hacia arriba y quiere dar vuelta a la izquierda",
    "sc-rail-queue": "Hay vehículos en fila justo después de las vías del tren",
    "park-down-curb": "Vista desde arriba: su vehículo está estacionado cuesta abajo, junto al borde de acera derecho",
@@ -376,7 +376,7 @@
   },
   "3": {
    "claim": "Solo un niño de 5 años que pese menos de 60 libras necesita asiento infantil",
-   "note": "Ahora la regla es menor de 8 años o menos de 4'9\" de altura (Sección 8, página 66)."
+   "note": "Ahora la regla es para niños menores de 8 años o que midan menos de 4'9\" (Sección 8, página 66)."
   },
   "4": {
    "claim": "Ley de hacerse a un lado: ir 20 mph por debajo del límite",
