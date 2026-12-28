@@ -50,8 +50,8 @@ A Claude session uses the live site like a person and looks for what a script ca
 - Rough cost: $2 to $15 of usage per chunk (low-confidence, from the Dec 22-23 run, whose 25 findings are in [archive/ai-review-2026-12.md](archive/ai-review-2026-12.md)).
 
 ## Screenshots
-- README pictures (`docs/screenshots/`) and the link preview (`docs/og.png`) come from `review/readme-shots.spec.mjs`;
-  the `readme-shots` CI job refreshes and commits them after each deploy, so pull `main` before the next change. The README shows them by file name.
+- README pictures (`readme/` on the site) and the link preview (`og.png`) are made by `review/readme-shots.spec.mjs` in
+  every `npm test` and published with the site, never stored in the repo. The README links to them there, so a new or renamed picture shows once the release is live.
 - Debug tour: `review/shots.spec.mjs` runs on pushes to `claude/**` and goes to the throwaway `review-shots` branch,
   deleted after 7 days by `review-shots-cleanup.yml`. Its random picks are seeded and animations frozen, so two runs can be
   compared picture by picture to prove a tidy-up changed nothing. Mockups: [UI-UX](UI-UX.md#making-mockups).
@@ -59,5 +59,5 @@ A Claude session uses the live site like a person and looks for what a script ca
 ## Release (only on Pine's word: a push to `main` goes live)
 1. Bump `version` in `package.json` (the only place) and add a `CHANGELOG.md` entry. Update [STATE](STATE.md) if something now waits on Pine or stopped waiting.
 2. Push the branch; wait for CI green.
-3. Push to `main`; CI checks, deploys GitHub Pages, then refreshes the README screenshots. Pull afterwards.
+3. Push to `main`; CI checks and deploys GitHub Pages.
    Confirm the live version with a plain page fetch (it shows "Phiên bản x.y.z"), not a browser.

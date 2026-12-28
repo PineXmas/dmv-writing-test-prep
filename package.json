@@ -9,9 +9,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-bank.mjs",
-    "test": "playwright test",
+    "pictures": "playwright test -c review/readme.config.mjs",
+    "test": "npm run pictures && playwright test",
     "compare": "node review/compare/files.mjs && playwright test -c review/compare/playwright.config.mjs",
-    "check": "node scripts/build.mjs && node scripts/build.test.mjs && oxlint src/js && node scripts/check-code.mjs && node scripts/check-code.test.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs && node scripts/validate-text.test.mjs && playwright test"
+    "check": "node scripts/build.mjs && node scripts/build.test.mjs && oxlint src/js && node scripts/check-code.mjs && node scripts/check-code.test.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs && node scripts/validate-text.test.mjs && npm test"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

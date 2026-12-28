@@ -815,6 +815,13 @@ test('search and link-preview basics are in place', async ({ page }) => {
   expect(readFileSync(resolve('dist/index.html'), 'utf8')).not.toMatch(/__SITE__|__COUNT__/);
 });
 
+test('every picture the README shows is published with the site', async () => {
+  const readme = readFileSync(resolve('README.md'), 'utf8'), pictures = [...readme.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1]);
+  const { homepage } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
+  expect(pictures.length).toBe(6);
+  for (const src of pictures) { expect(src.startsWith(`${homepage}readme/`), src).toBe(true); expect(readFileSync(resolve('dist', src.slice(homepage.length))).length, src).toBeGreaterThan(5000); }
+});
+
 test('the handbook is always named "Sổ tay hướng dẫn lái xe" or, where short, "sổ tay lái xe"', async () => {
   // Pine's rule (Dec 17 2026): the DMV's own Vietnamese name, never a bare "sổ tay".
   const { readFileSync } = await import('node:fs');

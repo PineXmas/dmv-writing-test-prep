@@ -46,6 +46,4 @@ for (const f of readdirSync(join(root, 'src/static'))) {
   const out = fill(read(`src/static/${f}`), { ui, values, escape: f.endsWith('.js') ? escapes.js : escapes.html });
   writeFileSync(join(root, 'dist', f), finish(out).replace('/*FONTS*/', fontList).replace('/*FONTCSS*/', () => JSON.stringify(fontCss)));
 }
-// Link-preview picture for shared links (1200x630, top of the home screen).
-copyFileSync(join(root, 'docs/og.png'), join(root, 'dist/og.png'));
 console.log(`built dist/index.html v${version}, ${lang} (${bank.questions.length} questions, ${(html.length / 1024).toFixed(0)} KB)`);

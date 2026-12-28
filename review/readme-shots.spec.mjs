@@ -1,9 +1,9 @@
 // The official README screenshots: a few key screens at phone size, made the same way every time
-// (fixed random seed, empty storage, light theme). CI regenerates them on `main` and commits them when they change.
-// Run locally: npx playwright test -c review/readme.config.mjs  -> docs/screenshots/*.png and docs/og.png (link preview)
+// (fixed random seed, empty storage, light theme). `npm run pictures` puts them into dist/, so they are published with the
+// site: dist/readme/*.png and dist/og.png (link preview). Every CI run makes them; a failure stops the release.
 import { test } from '@playwright/test';
 import { PAGE, byText } from '../tests/lib/app.mjs';
-const shot = (page, name) => page.screenshot({ path: `docs/screenshots/${name}.png` });
+const shot = (page, name) => page.screenshot({ path: `dist/readme/${name}.png` });
 
 test('readme screenshots', async ({ page, browser }) => {
   test.setTimeout(90000);
@@ -17,7 +17,7 @@ test('readme screenshots', async ({ page, browser }) => {
   // link preview: top of the home screen, 1200x630 (600x315 at 2x so the text is big enough to read)
   const wide = await browser.newPage({ viewport: { width: 600, height: 315 }, deviceScaleFactor: 2, colorScheme: 'light', reducedMotion: 'reduce' });
   await wide.goto(PAGE); await wide.evaluate(() => document.fonts.ready);
-  await wide.screenshot({ path: 'docs/og.png' }); await wide.close();
+  await wide.screenshot({ path: 'dist/og.png' }); await wide.close();
   // Tùy chỉnh đề open with a couple of choices, so the options show
   await page.locator('#go-custom').click();
   await page.locator('#o-topics button').nth(3).click();

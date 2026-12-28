@@ -17,7 +17,7 @@ npx playwright install chromium
 |---|---|
 | `npm run build` | writes `dist/index.html`, which opens straight from disk |
 | `npm run validate` | checks the question bank, including that every quote is on the handbook page it cites |
-| `npm test` | runs the browser tests on the built page, at phone and desktop size |
+| `npm test` | takes the README pictures, then runs the browser tests on the built page, at phone and desktop size |
 | `npm run check` | all of the above, the code checks and the checks' own tests, same as CI |
 
 ## Project layout
@@ -32,7 +32,7 @@ npx playwright install chromium
 | `data/handbook/` | the DMV handbook in the three languages, as PDFs and as text by page |
 | `scripts/` | the build and the checks of the question bank and the texts |
 | `tests/` | the browser tests |
-| `review/` | the scripts that take the screenshots |
+| `review/` | the scripts that take the screenshots, and the comparison with 1.27.3 |
 | `docs/` | how the site works, looks and is changed |
 
 `dist/` is built, so never edit it.

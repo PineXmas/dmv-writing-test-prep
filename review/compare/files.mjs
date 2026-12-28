@@ -5,8 +5,8 @@ import { isDeepStrictEqual } from 'node:util';
 import { BASE, buildBase } from './base.mjs';
 
 buildBase();
-const NEW = 'dist', SKIP = new Set(['version.json', 'og.png', 'index.html']); // the page's fingerprint; a picture of the app; compared in parts below
-const list = d => readdirSync(d, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name).slice(d.length + 1)).filter(f => !SKIP.has(f)).sort();
+const NEW = 'dist', SKIP = new Set(['version.json', 'og.png', 'index.html']); // the page's fingerprint; a picture of the app; compared in parts below; readme/ holds the README pictures, new in 1.28.0
+const list = d => readdirSync(d, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name).slice(d.length + 1)).filter(f => !SKIP.has(f) && !f.startsWith('readme/')).sort();
 const bad = [], same = (what, a, b) => { if (Buffer.compare(Buffer.from(a), Buffer.from(b))) { let i = 0; while (a[i] === b[i]) i++; bad.push(`${what} differs at ${i}:\n  1.27.3: ${String(a.slice(i - 60, i + 60))}\n  new:    ${String(b.slice(i - 60, i + 60))}`); } };
 
 const a = list(BASE), b = list(NEW);

@@ -12,9 +12,9 @@ Không cần đăng ký. Mở trên điện thoại hay máy tính đều làm �
 
 <table>
 <tr>
-<td align="center"><img width="250" src="docs/screenshots/1-home.png" alt="Trang chính với các kiểu đề"><br><b>Chọn kiểu đề</b></td>
-<td align="center"><img width="250" src="docs/screenshots/3-test.png" alt="Một câu hỏi vừa trả lời, có đáp án và giải thích"><br><b>Làm bài, xem giải thích</b></td>
-<td align="center"><img width="250" src="docs/screenshots/4-result.png" alt="Kết quả bài thi và các câu sai"><br><b>Xem kết quả, làm lại câu sai</b></td>
+<td align="center"><img width="250" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/1-home.png" alt="Trang chính với các kiểu đề"><br><b>Chọn kiểu đề</b></td>
+<td align="center"><img width="250" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/3-test.png" alt="Một câu hỏi vừa trả lời, có đáp án và giải thích"><br><b>Làm bài, xem giải thích</b></td>
+<td align="center"><img width="250" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/4-result.png" alt="Kết quả bài thi và các câu sai"><br><b>Xem kết quả, làm lại câu sai</b></td>
 </tr>
 </table>
 
@@ -31,9 +31,9 @@ Không cần đăng ký. Mở trên điện thoại hay máy tính đều làm �
 
 <table>
 <tr>
-<td align="center"><img width="250" src="docs/screenshots/2-options.png" alt="Hộp tự tạo đề: chủ đề, số câu, cách hiện đáp án"><br><b>Tự tạo đề theo ý mình</b></td>
-<td align="center"><img width="250" src="docs/screenshots/5-questions.png" alt="Danh sách câu hỏi theo chủ đề"><br><b>Tra cứu mọi câu hỏi</b></td>
-<td align="center"><img width="250" src="docs/screenshots/6-stats.png" alt="Thống kê câu đã làm và chủ đề hay sai"><br><b>Biết mình hay sai ở đâu</b></td>
+<td align="center"><img width="250" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/2-options.png" alt="Hộp tự tạo đề: chủ đề, số câu, cách hiện đáp án"><br><b>Tự tạo đề theo ý mình</b></td>
+<td align="center"><img width="250" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/5-questions.png" alt="Danh sách câu hỏi theo chủ đề"><br><b>Tra cứu mọi câu hỏi</b></td>
+<td align="center"><img width="250" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/6-stats.png" alt="Thống kê câu đã làm và chủ đề hay sai"><br><b>Biết mình hay sai ở đâu</b></td>
 </tr>
 </table>
 
