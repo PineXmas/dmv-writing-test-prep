@@ -1,17 +1,20 @@
 # Milestone 2: code split and merge block
 
-**Status: draft, Dec 28, 2026. Waits for Pine's answers to the [open questions](#open-questions) and Pine's OK. Nothing is built.**
+**Status: draft, Dec 28, 2026. All six questions are answered. Waits for Pine's look at the [small choices](#small-choices-to-confirm) and Pine's OK. Nothing is built.**
 The five milestones: 1 text (done), **2 code split and merge block**, 3 English live, 4 Spanish live, 5 Android.
 
 ## Goal
-The app does and looks exactly the same as 1.27.3, but its text, facts, logic and screens live in separate small files, so English and Spanish can be added without touching the logic. And GitHub refuses any release that hasn't passed the tests.
+The app does and looks exactly the same as 1.27.3, but its text, facts, logic and screens live in separate small files, so English and Spanish can be added without touching the logic. After it, GitHub also keeps code that hasn't passed the tests out of `main`.
 
-**Not in this milestone:** a language picker or icon, `/vi` `/en` `/es` addresses, English or Spanish on screen, new pictures, any new behavior, any style tidy-up.
+**Not in this milestone:** a language picker or icon, `/vi` `/en` `/es` addresses, English or Spanish on screen, new pictures, any new behavior, any style tidy-up. The one exception is a [reload note](#small-choices-to-confirm) that can't appear yet.
 
 ## Decided
 - **One page per language** (Pine, Dec 28, after briefly choosing one page for all three). So `/vi`, `/en` and `/es` (Pine, Dec 25) stand. Each language gets its own page, title and link preview. Switching opens the other page; a test goes on, because it's saved on the phone.
 - **Two free tools, only while building** (Pine, Dec 28: "Ok 2 tools"): `esbuild` packs the small files into one page, `oxlint` finds a name that a file uses but doesn't have. In a small trial esbuild let that mistake through and oxlint caught it.
 - **Saves carry a format number, and old ones are converted step by step** (Pine's design, Dec 28). The app saves only the new form. The rules and the table of formats are in [BEHAVIOR](../BEHAVIOR.md#save-formats). No function for going back; it's written if we ever need it.
+- **The merge block goes on after the split** (Pine, Dec 28). The site is already safe today: the `deploy` job in `ci.yml` runs only after `check` passed. The block adds that `main` itself always works. Turning it on later saves an extra release.
+- **README pictures are published with the site** (Pine, Dec 28: "On the website"). Each release makes them, so they always match the live version, and the robot that pushed them to `main` goes.
+- **Releases go as today** (Pine, Dec 28: "Yes, as today"): Pine says go, I push the tested commit to `main`. No pull request.
 
 ## The code today (1.27.3)
 | Part | Where | Size |
@@ -77,7 +80,7 @@ $('qpos').textContent = t('test.position', { i: quiz.i + 1, n });
 ```
 
 ## Build, load, offline, update
-- **Build.** `build.mjs` takes a language (only `vi` in this milestone). It fills `{{…}}` in the page, joins the questions, and packs `style.css` and all of `js/` into **one page**, as today. It also sets the language codes (`vi`, `vi_VN`), which are fixed in the page now. `dist/` has the same files at the same addresses.
+- **Build.** `build.mjs` takes a language (only `vi` in this milestone). It fills `{{…}}` in the page, joins the questions, and packs `style.css` and all of `js/` into **one page**, as today. It also sets the language codes (`vi`, `vi_VN`), which are fixed in the page now. `dist/` has the same files at the same addresses, plus a `readme/` folder with the README pictures, which the offline worker doesn't save.
 - **Why still one page.** The offline worker compares one fingerprint for one page. If the code were separate files on the site, a phone could open a new page with old code, because the worker serves saved files first. One page also still opens straight from disk, which the tests use.
 - **Load.** Same as today, plus the labels inside the page: about 300 KB, 74 KB as downloaded (293 and 69 today).
 - **Offline.** `sw.js` keeps its six rules and code. Only its four texts come from `ui.json`.
@@ -109,7 +112,7 @@ The rules and what each format looks like: [BEHAVIOR, Save formats](../BEHAVIOR.
 | Unfinished tests: question, order, picks, name | The (i) box is gone for a test from Tự tạo đề |
 | Result: score, list, Làm lại câu sai | The result page shows no test name, until it's left |
 
-Pine accepted the first two (Dec 28); the third was found while checking.
+Pine accepted the first two (Dec 28) and was told of the third, which was found while checking.
 
 ## Unusual cases
 | Case | What happens |
@@ -119,27 +122,29 @@ Pine accepted the first two (Dec 28); the third was found while checking.
 | Offline during the update | The saved 1.27.3 opens; the update comes at the next visit online |
 | Ôn câu yếu stopped early, then reloaded | The name keeps the full count ("Ôn 20 câu yếu"), counted from the saved `early` number |
 | Saved test of a kind the code doesn't know | Shows as "Bài đang làm". Only possible for a test left unfinished since before Dec 21 |
-| A save with a newer number than the app knows | Can't happen before a format 3 exists. Not read, changed or deleted, and a note asks to reload. If it's still newer after the reload (we went back a version), it counts as no saved test, and the next test replaces it. New words on screen, so [Pine's OK first](#open-questions) |
+| A save with a newer number than the app knows | Can't happen before a format 3 exists. Not read, changed or deleted, and a note asks to reload. If it's still newer after the reload (we went back a version), it counts as no saved test, and the next test replaces it. New words on screen, so [Pine's OK first](#small-choices-to-confirm) |
 | Damaged saved data, or storage that can't save | Ignored or kept in memory, as today |
 | A label has `"`, `<` or `&` | The build escapes it; a test tries all three |
 | A label or question is missing | The build stops with its name; no empty label can go live |
 | The random order | Drawn in the same order as today, so the comparison below can use fixed seeds |
 
 ## Steps
-Each step ends with all tests green on GitHub and one commit. If a step can't get green, it's undone and nothing else is affected.
+Each step ends with all tests green on GitHub and its own commit on the branch. If a step can't get green, it's undone and nothing else is affected.
 
 | Step | What | Proof |
 |---|---|---|
-| **A1** | README pictures move out of the robot ([question 5](#open-questions)); small release on Pine's word | page has the same fingerprint as 1.27.3 |
-| **A2** | Pine turns on the block; I try it (below) | unchecked commit refused, checked one accepted |
-| **B1** | Safety net, still on today's code: tests take their words from `ui.json`; comparison tool | tool finds no difference between 1.27.3 and itself, and catches planted ones |
-| **B2** | Labels out of the page, styles into `style.css`, texts of `sw.js` and manifest | built files are **byte for byte** the same |
-| **B3** | Build reads `bank.json` + `vi/`; checks move over; old bank deleted | page and styles byte for byte the same, questions equal one by one |
-| **B4** | Labels in the code become `t(…)`, topics become keys, save format 2 with its conversion | tests + comparison, one sample save per format |
-| **B5** | Code cut into the files above, one layer at a time | tests + comparison after each layer |
-| **B6** | Docs, update and go-back test, full run, screenshots for Pine | Pine's word, then live as **1.28.0** |
+| **1** | Safety net, still on today's code: tests take their words from `ui.json`; comparison tool | tool finds no difference between 1.27.3 and itself, and catches planted ones |
+| **2** | Labels out of the page, styles into `style.css`, texts of `sw.js` and manifest | built files are **byte for byte** the same |
+| **3** | Build reads `bank.json` + `vi/`; checks move over; old bank deleted | page and styles byte for byte the same, questions equal one by one |
+| **4** | Labels in the code become `t(…)`, topics become keys, save format 2 with its conversion and the reload note | tests + comparison, one sample save per format |
+| **5** | Code cut into the files above, one layer at a time | tests + comparison after each layer |
+| **6** | README pictures move to the site, the robot goes | the page doesn't change; pictures are in `dist/readme/` |
+| **7** | Docs, update and go-back test, full run, screenshots for Pine | Pine's word, then live as **1.28.0** |
+| **8** | Pine turns on the merge block; I try it | unchecked commit refused, checked one accepted |
 
-About 190 lines in the tests hold Vietnamese words. The `check` job takes about 6 minutes today; its limit goes from 15 to 25 for the comparison. After B1 the tests are frozen: B2 to B5 may not change what a test expects, only where it finds the data file. One exception in B4: the test that expects the saved settings to be exactly `{ kind: 'rand' }` gets the format number.
+**Why the pictures can go in the same release:** they never touch the page, which the comparison looks at, and they are their own commit, so undoing the split wouldn't bring the robot back. If making them fails, the release stops before it goes live.
+
+About 190 lines in the tests hold Vietnamese words. After step 1 the tests are frozen: steps 2 to 5 may not change what a test expects, only where it finds the data file. One exception in step 4: the test that expects the saved settings to be exactly `{ kind: 'rand' }` gets the format number. The `check` job takes about 6 minutes today; its limit goes from 15 to 25 for the comparison.
 
 ## Checks before and after
 Automatic, on GitHub, no AI. Any difference stops the release.
@@ -150,18 +155,18 @@ Automatic, on GitHub, no AI. Any difference stops the release.
    - *Every question:* all 205 opened with answer, reference and picture; the words and drawings must match.
    - *Random taps:* the three existing sequences of 220 taps run on both; after each tap the page's words and the saved data must match. For the saved data, 1.27.3's save run through the conversion must equal the new one.
    - The version number is set the same on both, as the one expected difference.
-3. **Saved data.** 1.27.3 makes a half-finished test, a result and settings for each kind of test; the new version opens each, at the same place with the same picks. These saves stay in the tests as the samples of format 1. The other way round, 1.27.3 opens the new saves with only the gaps listed under [Saved data](#saved-data), and no script error.
+3. **Saved data.** 1.27.3 makes a half-finished test, a result and settings for each kind of test; the new version opens each, at the same place with the same picks. These saves stay in the tests as the samples of format 1. The other way round, 1.27.3 opens the new saves with only the gaps listed under [Saved data](#saved-data), and no script error. A made-up save with format 3 stays untouched and brings up the reload note.
 4. **Update.** A page installed from 1.27.3 with its offline worker gets the new version, with stats and a half-finished test kept. Then back to 1.27.3: stats and the half-finished test are still there.
 5. **New small checks:** no Vietnamese in `src/js` outside comments and the list of old topic names; every key used exists, every key in `ui.json` is used; no missing import; no circles.
 
 **Done when** all of this is green on the exact commit that goes live.
 
 ## Merge block
-**What it does:** GitHub refuses any change to `main` whose exact commit hasn't passed the `check` job. It applies to Pine and to me alike.
+**What it does:** GitHub refuses any change to `main` whose exact commit hasn't passed the `check` job, from Pine and from me alike. The site is already protected without it; the block makes sure `main` is always a working version to build on or go back to.
 
-**What has to change first.** Today, after each release, a robot (`readme-shots` in `ci.yml`) takes six README pictures and the link preview and pushes them to `main`. That commit has no check, so the block would refuse it. With my pick for [question 5](#open-questions), the `check` job makes the pictures before publishing, the README links to them on the site, and the robot, `docs/screenshots/` and `docs/og.png` go away. The debug screenshots only touch the throwaway `review-shots` branch and stay.
+**What has to change first (step 6).** Today, after each release, a robot (`readme-shots` in `ci.yml`) takes six README pictures and the link preview and pushes them to `main`. That commit has no check, so the block would refuse it. After: the `check` job makes the pictures before publishing, the README links to them on the site, and the robot, `docs/screenshots/` and `docs/og.png` go away. The link preview keeps its address. The debug screenshots only touch the throwaway `review-shots` branch and stay.
 
-**Pine's steps** (on github.com, signed in, about two minutes; from GitHub's help pages, so a label may differ slightly):
+**Pine's steps, after 1.28.0 is live** (on github.com, signed in, about two minutes; from GitHub's help pages, so a label may differ slightly):
 1. Open the repository, then **Settings**, then **Rules**, **Rulesets**.
 2. **New ruleset**, **New branch ruleset**. Name: `main needs green tests`.
 3. Enforcement status: **Active**. Leave the bypass list **empty**.
@@ -170,14 +175,14 @@ Automatic, on GitHub, no AI. Any difference stops the release.
 6. Tick **Require status checks to pass**. Add the check named **check** (GitHub Actions). Tick **Require branches to be up to date**.
 7. **Create**.
 
-**Trial, by me:** push a small docs commit that has no check yet (must be refused), then the same commit after its check passed (must be accepted). The app doesn't change.
+**Trial, by me:** push a small docs commit that has no check yet (must be refused), then the same commit after its check passed (must be accepted). The app doesn't change. GitHub's help says a checked commit may be pushed directly, but on the page about an older kind of block, so this trial has to confirm it. If the checked commit is refused too, Pine sets the ruleset to **Disabled** and we decide again.
 
 **A release then:** push the branch, wait for green (about 7 minutes today), Pine's word, push the same commit to `main`. The tests run once more there before it goes live.
 
 **If a test fails by chance:** GitHub already retries each test once. If it still fails, I re-run the failed job; if it fails again it counts as real. In an emergency Pine can set the ruleset to **Disabled**.
 
 ## If something is wrong after the release
-1. I undo the release commit (one command), as version 1.28.1. The tests run on the branch and again on `main`, so 1.27.3's code is live again about 15 minutes after the word.
+1. I undo the split's commits (the README pictures stay as they are), as version 1.28.1. The tests run on the branch and again on `main`, so 1.27.3's code is live again about 15 minutes after the word.
 2. Phones get it at the next open, like any update.
 3. The old code comes from git history; the data on people's phones stays in the new form. Stats and half-finished tests open (checks 3 and 4 prove it), with the three small gaps under [Saved data](#saved-data). If those matter then, we write the reverse conversion at that point.
 
@@ -189,47 +194,44 @@ Automatic, on GitHub, no AI. Any difference stops the release.
 ## Follows from earlier decisions
 Plain JavaScript, no TypeScript; one shared bank with each language mapped onto it; handbook quote and page with the language; same tests before and after; "Block it" (all Pine, Dec 25).
 
-## Small choices I made
-Pine can change any of them.
-- **Styles move as they are.** They grew in layers and could be tidier, but that risks the look and nothing needs it now.
-- **The comparison tool stays in the repo but leaves the automatic check after 1.28.0**, because the next milestones change the look on purpose. It's there for any later "nothing should change" release.
-- **All of `ui.json` goes in the page**, not only the labels the code uses. Simpler, about 5 KB more to download.
-- **`config.js` holds only numbers that decide behavior**, not every size or color.
-- **Wrong values per number question:** the two bank checks allow different maximums (12 and 7). The stricter 7 stays.
-- **Two notes in the old bank** (when the handbook was last checked, where 36/46 comes from) move to `QUESTIONS.md`.
-- **A1 gets no new version number**, because the app doesn't change.
-- Found on the way: `BEHAVIOR.md` still says 59 number questions in two places. It's 58 since #76 was removed. Fixed on this branch.
+## Small choices to confirm
+Made by me, not yet confirmed by Pine.
+
+**On screen or in how it's used**
+1. **Note for a save from a newer version:** "Trang này đang mở ở bản cũ. Tải lại để làm tiếp bài dang dở." with the button "Tải lại". Once; if a reload doesn't help, the page carries on as if no test were saved. It can't appear before a format 3 exists.
+2. **A very old unfinished test** (from before Dec 21) whose kind the code doesn't know is called "Bài đang làm" instead of its saved name.
+3. **Version number:** 1.28.0, because the inside changes a lot although nothing visible does.
+4. **The README pictures go in the same release** as the split.
+5. **The merge block has no exceptions**, not even for Pine; Pine can switch it off in an emergency.
+
+**Inside**
+
+6. **Stats get no format number** until their form changes.
+7. **Opening an old save doesn't rewrite it.** The new form is stored the next time the app saves it.
+8. **Styles move as they are.** They grew in layers and could be tidier, but that risks the look and nothing needs it now.
+9. **The comparison tool stays in the repo but leaves the automatic check after 1.28.0**, because the next milestones change the look on purpose.
+10. **All labels go in the page**, not only those the code uses: simpler, about 5 KB more to download.
+11. **`config.js` holds only numbers that decide behavior**, not every size or color.
+12. **Wrong values per number question:** the two bank checks allow 12 and 7. The stricter 7 stays.
+13. **Leftovers of the old bank:** when the handbook was last checked, where 36/46 comes from and the link to the online handbook move to `QUESTIONS.md`. The bank's build date and page note, which nothing uses, go.
+14. **One existing test changes what it expects:** the saved settings now include the format number.
+15. **File names and layout** as listed under [New layout](#new-layout).
 
 ## Docs
 Rules go to their permanent place, one place each. What describes the code after the split is written in the step that builds it, so no doc describes an app we don't have.
 
 | Rule | Place | When |
 |---|---|---|
-| Save formats, conversions, the format table | [BEHAVIOR](../BEHAVIOR.md#save-formats) | written, marked "not built yet"; the mark goes in B4 |
-| The five rules under [How the parts talk](#how-the-parts-talk); file layout; the two tools | CONTRIBUTING, Project layout | B5 |
-| What to edit, how the build fills texts, new checks and the comparison tool | PROTOCOL, Make a change and Testing | B2 to B5 |
-| The bank and the texts as sources; the split script goes | QUESTIONS, Languages | B3 |
-| Where the styles live | UI-UX, style standard | B2 |
+| Save formats, conversions, the format table | [BEHAVIOR](../BEHAVIOR.md#save-formats) | written, marked "not built yet"; the mark goes in step 7 |
+| The five rules under [How the parts talk](#how-the-parts-talk); file layout; the two tools | CONTRIBUTING, Project layout | step 5 |
+| What to edit, how the build fills texts, new checks and the comparison tool | PROTOCOL, Make a change and Testing | steps 2 to 5 |
+| The bank and the texts as sources; the split script goes | QUESTIONS, Languages | step 3 |
+| Where the styles live | UI-UX, style standard | step 2 |
 | One page per language, `/vi` `/en` `/es` | BEHAVIOR, Pages and tabs | milestone 3 |
-| Merge block, README pictures, how a release goes | PROTOCOL, Screenshots and Release | A1 and A2, after questions 4 to 6 |
+| README pictures | PROTOCOL, Screenshots | step 6 |
+| Merge block. The way a release goes is there already and stays | PROTOCOL, Release | step 8 |
 
 After that this spec is history, like milestone 1's.
 
 ## Usage
-We expect $15 to $30 for the build. It is based on milestone 1 ($22, more text written but fewer test rounds) and the size of the code to move (about 76 KB of program, 190 test lines). *This is a low-confidence hypothesis to explore, not a confirmed fact.* I report after B2 and B4, and the work can stop after any step.
-
-## Open questions
-In the order to settle them. 1 to 3 are settled. In 4 to 6 my pick is first.
-
-1. **One page per language, or one page with all three?** Settled: one page per language ([Decided](#decided)).
-2. **Two free tools?** Settled: both ([Decided](#decided)).
-3. **Save the old form too?** Settled: only the new form, with format numbers ([Decided](#decided)). One detail is left, the note for a save from a newer version. Suggested: "Trang này đang mở ở bản cũ. Tải lại để làm tiếp bài dang dở." with the button "Tải lại".
-4. **Turn the block on before the split?**
-   - *Before (pick):* the big change is then the first one the block protects. It needs one extra small release first.
-   - *After:* one release less, but the riskiest release goes without the block.
-5. **Where do the README pictures go?**
-   - *On the site (pick):* each release makes them and publishes them with the app; the README shows them from there. They always match the live version, and no robot touches `main`.
-   - *In the repo, as now:* I add them to the branch before each release. One more step that can be forgotten.
-6. **How does a release reach `main`?**
-   - *As today (pick):* you say go here, I push the checked commit. Nothing to do on GitHub.
-   - *Pull request:* the usual way in teams, with a page per release to look at. One more step each time, and with one owner nobody else reviews it.
+We expect $15 to $30 for the build. It is based on milestone 1 ($22, more text written but fewer test rounds) and the size of the code to move (about 76 KB of program, 190 test lines). *This is a low-confidence hypothesis to explore, not a confirmed fact.* I report after steps 2 and 4, and the work can stop after any step.
