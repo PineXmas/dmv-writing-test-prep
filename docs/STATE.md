@@ -3,7 +3,7 @@
 What is open and what waits on Pine. The live version is the one in `package.json` on `main`; what each release changed is in the [CHANGELOG](../CHANGELOG.md).
 
 ## Open tasks
-Milestone 2, the code split: being built, spec approved (Pine, Dec 28): [specs/m2-code-split.md](specs/m2-code-split.md). Release 1.28.0 only on Pine's word.
+Milestone 2, the code split ([spec](specs/m2-code-split.md)): built as 1.28.0, live on Pine's word. After that, in the spec's order: the merge block (step 8, Pine turns it on), and the `compare` job leaves CI.
 
 **Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3; the page doesn't show English or Spanish yet). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
 
