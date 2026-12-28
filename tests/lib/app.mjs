@@ -1,10 +1,12 @@
 // What every browser test shares: the built page, the questions, and the words on screen.
-// The words come from data/locales, so a test never repeats a label.
+// The words come from data/locales, so a test never repeats a label, and all tests run on the page of any language:
+// npm run build -- en, then PAGE_LANG=en npx playwright test.
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { joinBank, readData } from '../../scripts/lib/bank.mjs';
 
-const data = readData('vi'), UI = data.ui;
+export const LANG = process.env.PAGE_LANG || 'vi';
+const data = readData(LANG), UI = data.ui;
 export const PAGE = pathToFileURL(resolve('dist/index.html')).href;
 const joined = joinBank(data);
 // The questions as a person sees them: with the topic's name, not its key.
@@ -23,7 +25,12 @@ export const uiStart = key => { const s = ui(key, new Proxy({}, { has: () => tru
 export const filtering = (i, n = BANK.questions.length) => `${ui('bank.filtering')} ${ui('common.ofQuestions', { i, n })}`;
 
 // Words to search for, found in some questions.
-export const FIND = { rare: 'bùng binh', common: 'đèn', short: 'xe', taps: ['đèn', 'xe buýt', '59', '#12', 'zzz', 'bùng binh', ' ', 'dốc'] };
+const WORDS = {
+  vi: { rare: 'bùng binh', common: 'đèn', short: 'xe', two: 'xe buýt', other: 'dốc' },
+  en: { rare: 'roundabout', common: 'light', short: 'vehicle', two: 'school bus', other: 'hill' },
+  es: { rare: 'glorieta', common: 'luces', short: 'vehículo', two: 'autobús', other: 'cuesta' },
+}[LANG];
+export const FIND = { ...WORDS, taps: [WORDS.common, WORDS.two, '59', '#12', 'zzz', WORDS.rare, ' ', WORDS.other] };
 export const topicButton = (page, box, name) => page.locator(`${box} button`).filter({ hasText: new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) });
 
 // Saved stats by question, without the save's format number.

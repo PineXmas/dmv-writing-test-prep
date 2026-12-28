@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { readFileSync, readdirSync } from 'node:fs';
-import { PAGE, BANK, FIND, byText, filtering, topicButton, ui, uiStart } from './lib/app.mjs';
+import { PAGE, BANK, FIND, LANG, byText, filtering, topicButton, ui, uiStart } from './lib/app.mjs';
 
 const ADULT = BANK.meta.testFormat.adult, MINOR = BANK.meta.testFormat.minor;
 const N = BANK.questions.length;
@@ -87,15 +87,15 @@ test('stopping a real test early grades only what was answered', async ({ page }
   // Dừng asks in a confirm dialog; "Làm tiếp" keeps the test going
   await page.locator('#q-quit').click();
   await expect(page.locator('#quit-ask')).toBeVisible();
-  await expect(page.locator('#quit-p')).toContainText(`5/${ADULT.questions}`);
+  await expect(page.locator('#quit-p')).toHaveText(ui('test.stopSome', { i: 5, n: ADULT.questions }));
   await page.locator('#quit-no').click();
   await expect(page.locator('#quit-ask')).toBeHidden();
   await expect(page.locator('#v-quiz')).toBeVisible();
   await page.locator('#q-quit').click();
   await page.locator('#quit-yes').click();
   await expect(page.locator('#r-head .ring .big')).toHaveText('5');
-  await expect(page.locator('#r-head')).toContainText(`5/${ADULT.questions}`);
-  await expect(page.locator('#r-head')).not.toContainText(ui('result.need', { i: ADULT.passCorrect, n: '' }).split('/')[0] + '/');
+  await expect(page.locator('#r-head')).toContainText(ui('result.stoppedAfter', { i: 5, n: ADULT.questions }));
+  await expect(page.locator('#r-head')).not.toContainText(ui('result.need', { i: ADULT.passCorrect, n: '\0' }).split('\0')[0]);
 });
 
 test('stopping before answering anything asks first, then goes home and drops the test', async ({ page }) => {
@@ -255,7 +255,7 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await page.locator('#s-filter').selectOption('wrong');
   await expect(page.locator('#s-body .srow')).toHaveCount(1);
   const wid = await page.locator('#s-body .srow').first().getAttribute('data-no');
-  await expect(page.locator('#s-body .srow .sline').first()).toContainText('Sai 1 (100%)');
+  await expect(page.locator('#s-body .srow .sline').first()).toHaveText(ui('stats.lineWrong', { n: 1, i: 1, p: 100 }));
   await page.locator('#s-body .srow').first().click();
   await expect(page.locator('#v-bank')).toBeVisible();
   await expect(page.locator('#b-count')).toHaveText(filtering(1));
@@ -605,7 +605,7 @@ test('bank groups by topic, shows a fixed number per question, and the dot legen
   await page.locator('#b-gfold summary').click(); // Ghi chú folds, its dots show in the folded line (Pine, Dec 22)
   await expect(page.locator('#b-legend')).toBeVisible();
   await expect(page.locator('#b-legend')).toContainText(ui('level.new'));
-  await expect(page.locator('#b-legend')).toContainText('Hay sai');
+  await expect(page.locator('#b-legend')).toContainText(ui('level.weak'));
   await expect(page.locator('#b-list .qid').first()).toHaveText('#' + BANK.questions[0].no);
   await page.locator('#b-q').fill('59');
   await expect(page.locator('#b-count')).toHaveText(filtering(1));
@@ -792,9 +792,9 @@ test('search and link-preview basics are in place', async ({ page }) => {
   const { homepage } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
   expect(homepage).toMatch(/^https:\/\/.+\/$/);
   await page.goto(PAGE);
-  expect(await page.locator('html').getAttribute('lang')).toBe('vi');
+  expect(await page.locator('html').getAttribute('lang')).toBe(LANG);
   const title = await page.title();
-  expect(title).toBe(ui('head.title')); expect(title).toContain('DMV California');
+  expect(title).toBe(ui('head.title')); expect(title).toContain('DMV'); expect(title).toContain('California');
   expect(title.length).toBeLessThanOrEqual(70);
   const meta = sel => page.locator(sel).getAttribute('content');
   const desc = await meta('meta[name="description"]');
@@ -805,7 +805,7 @@ test('search and link-preview basics are in place', async ({ page }) => {
   expect(await meta('meta[property="og:image"]')).toBe(homepage + 'og.png');
   expect(await meta('meta[property="og:title"]')).toBeTruthy();
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  expect(ld['@type']).toBe('WebApplication'); expect(ld.inLanguage).toBe('vi'); expect(ld.url).toBe(homepage); expect(ld.isAccessibleForFree).toBe(true);
+  expect(ld['@type']).toBe('WebApplication'); expect(ld.inLanguage).toBe(LANG); expect(ld.url).toBe(homepage); expect(ld.isAccessibleForFree).toBe(true);
   // files at the site root
   const png = readFileSync(resolve('dist/og.png'));
   expect(png.subarray(1, 4).toString()).toBe('PNG');
@@ -824,6 +824,7 @@ test('every picture the README shows is published with the site', async () => {
 
 test('the handbook is always named "Sổ tay hướng dẫn lái xe" or, where short, "sổ tay lái xe"', async () => {
   // Pine's rule (Dec 17 2026): the DMV's own Vietnamese name, never a bare "sổ tay".
+  test.skip(LANG !== 'vi', 'a rule for the Vietnamese name');
   const { readFileSync } = await import('node:fs');
   const built = readFileSync('dist/index.html', 'utf8') + readFileSync('README.md', 'utf8');
   const bare = [...built.matchAll(/.{0,30}[Ss]ổ [Tt]ay(?! (hướng dẫn )?lái xe).{0,20}/g)].map(m => m[0]);
@@ -910,7 +911,7 @@ test('Câu hỏi: one list; Số câu keeps topic groups, other sorts drop them;
   await page.locator('#b-sort').selectOption('id');
   await expect(page.locator('#b-list .tsep')).toHaveCount(nT);
   // Ghi chú: one titled legend; questions with pictures show only the icon
-  await expect(page.locator('#b-gfold .gsum')).toHaveText('Ghi chú');
+  await expect(page.locator('#b-gfold .gsum')).toHaveText(ui('bank.legend'));
   await expect(page.locator('#b-list .qmeta').first()).toHaveText('');
 });
 
@@ -1075,7 +1076,7 @@ test('reference box shows the printed handbook page', async ({ page }) => {
   const item = page.locator('#b-list details.ritem').first();
   await item.locator('summary').first().click();
   await item.locator('details.more summary').click();
-  await expect(item.locator('.refbox')).toContainText(`trang ${q.ref.page}`);
+  await expect(item.locator('.refbox')).toContainText(ui('reference.page', { n: q.ref.page }));
   expect(q.ref.page).toBe(41);
 });
 

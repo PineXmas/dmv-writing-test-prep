@@ -69,7 +69,7 @@ test('3 Đề tự chọn (i): a topic with a comma in its name stays one pill',
   for (const t of names) await topicButton(page, '#o-topics', t).click();
   await page.locator('#custom-yes').click();
   await page.locator('#q-set').click();
-  expect((await page.locator('#q-setinfo .pills span').allTextContents()).sort()).toEqual(names);
+  expect((await page.locator('#q-setinfo .pills span').allTextContents()).sort()).toEqual(names.sort());
 });
 
 test('5 Tài liệu tham khảo: only the handbook part, page, link and quote', async ({ page }) => {
