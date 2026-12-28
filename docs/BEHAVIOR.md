@@ -2,7 +2,7 @@
 
 What each page must do and how pages connect. Tests check it; when a test fails, the code is fixed to match this file. Only Pine changes a rule (an agent may fix wording or add a rule Pine just gave). How it looks is in [UI-UX](UI-UX.md).
 
-Contents: [Saved data](#saved-data) · [Test lock](#test-lock-one-tab-pine-dec-23) · [Stats between tabs](#stats-between-tabs-pine-dec-25) · [Loading](#loading-pine-dec-24) · [Pages and tabs](#pages-and-tabs) · [Luyện thi](#luyện-thi) · [Test page](#test-page) · [Result page](#result-page) · [Câu hỏi](#câu-hỏi) · [Số cần nhớ](#số-cần-nhớ) · [Thống kê](#thống-kê-from-tiến-độ) · [Cài đặt](#cài-đặt--thông-tin) · [Moving between pages](#moving-between-pages-pine-dec-22) · [Map](#map-of-pages-and-moves)
+Contents: [Saved data](#saved-data) · [Test lock](#test-lock-one-tab-pine-dec-23) · [Stats between tabs](#stats-between-tabs-pine-dec-25) · [Loading](#loading-pine-dec-24) · [Languages](#languages-pine-dec-25-and-28) · [Pages and tabs](#pages-and-tabs) · [Luyện thi](#luyện-thi) · [Test page](#test-page) · [Result page](#result-page) · [Câu hỏi](#câu-hỏi) · [Số cần nhớ](#số-cần-nhớ) · [Thống kê](#thống-kê-from-tiến-độ) · [Cài đặt](#cài-đặt--thông-tin) · [Moving between pages](#moving-between-pages-pine-dec-22) · [Map](#map-of-pages-and-moves)
 
 ## Saved data
 Everything stays on the device (`localStorage`). Damaged data is ignored and never breaks the page.
@@ -62,6 +62,15 @@ Each open or reload first asks the site for the tiny `version.json` (the page's 
 5. **No answer about the version at 5 s:** the saved page opens, with no screen. A late "new" answer still downloads the new page in the background for the next open.
 6. **`version.json` missing or broken:** the page downloads as usual and the browser handles it, with no screen; the saved page if the download fails.
 A server error counts as a failed download. The screen shows only when a new version is known for sure. The first visit has no saved page, so it just waits. A reload starts over.
+
+## Languages (Pine, Dec 25 and 28)
+Agreed for milestone 3 ([spec](specs/m3-english.md)); not in the app yet.
+- **One page per language:** `/vi`, `/en`, later `/es`. The main address leads to the saved language, or to the picker.
+- **Picker:** on a first visit or with no saved data, with the device's language highlighted. People who already use the app stay in Vietnamese and see no picker.
+- **Switching:** an icon at the top right beside the sun/moon icon, and in Cài đặt & Thông tin.
+- **In the middle of a test,** switching keeps the test going. Stats and câu yếu carry over.
+- **Offline:** the phone saves every language, so switching works without internet.
+- **A language goes live only when complete.** A new question waits until all languages have it.
 
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.

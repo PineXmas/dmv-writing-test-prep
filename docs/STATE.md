@@ -4,8 +4,8 @@ What is open and what waits on Pine. The live version is the one in `package.jso
 
 ## Open tasks
 Milestone 2, the code split ([spec](specs/m2-code-split.md)), is live as 1.28.0. What follows, in Pine's order (Dec 28):
-1. **The code cleanup** from the review of Dec 28: 8 changes that Pine picked, done, go live on Pine's word. Two more, the offline worker (`sw.js` knows one page in one language) and the build (one language in one folder), are part of the English spec.
-2. **The English spec** (milestone 3), on Pine's word.
+1. **The code cleanup** from the review of Dec 28 is live as 1.28.2.
+2. **The English version** (milestone 3): the [spec](specs/m3-english.md) and mockups wait for Pine's answers and OK. Nothing is built before that.
 3. **The merge block** (step 8 of the spec), when Pine is home to turn it on. Its docs and the job's removal wait on the branch `claude/m2-code-split-vcl4je`. The `compare` job leaves CI with it. Until then the [push check](PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live) asks for the same.
 
 **Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3; the page doesn't show English or Spanish yet). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
