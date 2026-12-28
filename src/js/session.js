@@ -3,7 +3,7 @@ import { PASS, SAVED } from './config.js';
 import { byId, right, shuffle } from './questions.js';
 import { FORMAT, isNewer, toNewest } from './save-formats.js';
 import { record } from './stats.js';
-import { readJson, readText, remove, write } from './storage.js';
+import { readJson, readText, remove, removeIf, write } from './storage.js';
 
 // The unfinished test, or the finished one whose result shows, or null. Only this file changes it. Its fields:
 // list [{ q, alt, order, pick }], i (question on screen), instant (answers shown at once), pass, kind, topics (Tự tạo đề),
@@ -16,12 +16,11 @@ export const answered = x => x.list.filter(it => it.pick != null).length;
 /* The key (Pine, Dec 23): the tab that last starts or continues the unfinished test holds it, and a tab without it
    saves nothing to the test. Stats have no lock. */
 const me = JSON.stringify(Date.now().toString(36) + Math.random().toString(36).slice(2));
-let noLock = false; // storage that can't save: one tab is all there is
-export const take = () => { if (!write(SAVED.lock, me)) noLock = true; };
-const mine = () => noLock || readText(SAVED.lock) === me;
-const free = () => { if (readText(SAVED.lock) === me) remove(SAVED.lock); };
+export const take = () => write(SAVED.lock, me);
+const mine = () => readText(SAVED.lock) === me;
+const free = () => removeIf(SAVED.lock, me);
 export const isLost = () => isOpen() && !mine();
-export const otherTabHasTest = () => !!readText(SAVED.lock) && !mine();
+export const otherTabHasTest = () => !!readText(SAVED.quiz) && !!readText(SAVED.lock) && !mine();
 
 /* Số cần nhớ questions draw their 2 wrong answers from a pool each time (Pine, Dec 20/22), so the right number has to be
    remembered, not guessed. */

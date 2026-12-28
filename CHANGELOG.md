@@ -2,6 +2,10 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.28.1 — 2026-12-28
+- A phone that can't save (full, or storage blocked) no longer loses the unfinished test when you leave its page: "Làm tiếp bài dang dở" brings it back, with every answer, until the page is closed. One place in the code now handles this for everything that is saved ([BEHAVIOR](docs/BEHAVIOR.md#when-the-phone-cant-save); Pine, Dec 28). On phones that can save, nothing changes.
+- For developers: a push check refuses a push to `main` whose commit hasn't passed the tests ([PROTOCOL](docs/PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live)).
+
 ## 1.28.0 — 2026-12-28
 Nothing visible changes. The app is rebuilt inside so that English, Spanish and Android can share its logic (Pine, Dec 28); an automatic comparison with 1.27.3 found the same words, pictures and behavior.
 - The page's text and questions come from the language files, the styles and the program from their own files, and the program is cut into small parts with fixed rules ([CONTRIBUTING](CONTRIBUTING.md#how-the-code-is-cut)).

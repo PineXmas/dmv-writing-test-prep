@@ -4,9 +4,8 @@ import { Q, byId } from './questions.js';
 import { FORMAT, isNewer, toNewest } from './save-formats.js';
 import { readJson, write } from './storage.js';
 
-let S = {};          // id: { s tries, w wrong, l last right (1) or wrong (0), k right in a row, t time }
-let unsaved = false; // storage that can't save, so this tab's copy is the latest
-let newer = false;   // saved by a newer version: never read or overwritten, this visit counts in memory only
+let S = {};        // id: { s tries, w wrong, l last right (1) or wrong (0), k right in a row, t time }
+let newer = false; // saved by a newer version: never read or overwritten, this visit counts in memory only
 
 // Keep only sane rows for questions that still exist (old or damaged data never shows as NaN or -200%).
 const sane = rows => {
@@ -19,13 +18,13 @@ const sane = rows => {
   return out;
 };
 const load = () => {
-  if (unsaved || newer) return;
+  if (newer) return;
   const saved = readJson(SAVED.stats); if (saved === undefined) return;
   newer = isNewer(saved); if (!newer) S = sane(toNewest('stats', saved));
 };
 load();
 // Every change reads the stats as saved now (another tab may have added to them), changes them and saves, in one go (Pine, Dec 25). Nothing else writes S.
-const change = f => { load(); f(); if (!newer) unsaved = !write(SAVED.stats, JSON.stringify({ format: FORMAT, ...S })); };
+const change = f => { load(); f(); if (!newer) write(SAVED.stats, JSON.stringify({ format: FORMAT, ...S })); };
 
 export const st = id => S[id] || { s: 0, w: 0, l: null, k: 0 };
 export const rate = id => { const x = st(id); return x.s ? x.w / x.s : null; };

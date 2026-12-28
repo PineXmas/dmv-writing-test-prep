@@ -32,13 +32,14 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |
+| Saving, without a page | `tests/storage.spec.mjs` | `storage.js` alone: same as plain localStorage while the phone can save, full, blocked, two tabs |
 | Real-life cases | `tests/real.spec.mjs` | damaged or old saved data, storage that can't save, two open tabs (test lock, stats), double taps, Esc, long history, under 18 |
 | Saves between versions | `tests/saves.spec.mjs`, `tests/saves/` | a sample save per older format opens where it was; a newer one is left alone |
 | Random-tap stress | `tests/monkey.spec.mjs` | 220 random taps/keys per seed (11, 2026, 90210); page must stay healthy after every step |
 
 Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
 
-**Comparison with 1.27.3** (`npm run compare`, until 1.28.0 is live): `review/compare/` builds 1.27.3 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel must match: all main screens, all questions, three random-tap runs, saves moved from 1.27.3 to the new version and back, and an update of a phone with its offline copy, there and back. It also proves that it catches planted mistakes.
+**Comparison with 1.27.3** (`npm run compare`, until the code cleanup after 1.28.1 is done; 1.28.0 passed it, so it stands for 1.28.0 too): `review/compare/` builds 1.27.3 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel must match: all main screens, all questions, three random-tap runs, saves moved from 1.27.3 to the new version and back, and an update of a phone with its offline copy, there and back. It also proves that it catches planted mistakes.
 
 `npm run check` runs all of the tests above. CI runs them on every push (free on a public repo). Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.

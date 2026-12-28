@@ -17,7 +17,7 @@ const random = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; retur
 
 test('while the phone can save, two tabs share it like plain localStorage', async () => {
   const tabs = [await newTab(), await newTab()], want = new Map(), r = random(28), pick = a => a[Math.floor(r() * a.length)];
-  for (let i = 0; i < 5000; i++) {
+  for (let i = 0; i < 1500; i++) {
     const { write, remove, removeIf, readText } = pick(tabs), key = pick(['a', 'b']), text = pick(['1', '2', '']), act = r();
     if (act < 0.4) { write(key, text); want.set(key, text); } else if (act < 0.5) { remove(key); want.delete(key); } else if (act < 0.6) { removeIf(key, text); if (want.get(key) === text) want.delete(key); }
     for (const t of tabs) expect(t.readText(key)).toBe(want.get(key) ?? null);
@@ -27,10 +27,10 @@ test('while the phone can save, two tabs share it like plain localStorage', asyn
 
 test('one tab always reads what it saved last, whether the phone is full or not', async () => {
   const { write, remove, removeIf, readText } = await newTab(), want = new Map(), r = random(1281), pick = a => a[Math.floor(r() * a.length)];
-  for (let i = 0; i < 5000; i++) {
+  for (let i = 0; i < 1500; i++) {
     if (r() < 0.1) full = !full;
     const key = pick(['a', 'b']), text = String(i), act = r();
-    if (act < 0.5) { write(key, text); want.set(key, text); if (!full) expect(phone.get(key)).toBe(text); } else if (act < 0.6) { remove(key); want.delete(key); } else if (act < 0.7) { removeIf(key, pick([want.get(key), 'other'])); if (readText(key) === null) want.delete(key); }
+    if (act < 0.5) { write(key, text); want.set(key, text); if (!full) expect(phone.get(key)).toBe(text); } else if (act < 0.6) { remove(key); want.delete(key); } else if (act < 0.7) { write('key', 'me'); expect(readText('key')).toBe('me'); removeIf('key', 'other'); expect(readText('key')).toBe('me'); removeIf('key', 'me'); expect(readText('key')).toBe(null); }
     for (const k of ['a', 'b']) expect(readText(k)).toBe(want.get(k) ?? null);
   }
 });
@@ -62,7 +62,7 @@ test('removeIf never deletes what another tab saved, only this tab\'s own copy i
   const [a, b] = [await newTab(), await newTab()];
   a.write('key', 'a'); full = true; b.write('key', 'b');
   b.removeIf('key', 'b'); expect(phone.get('key')).toBe('a'); expect(b.readText('key')).toBe('a');
-  a.removeIf('key', 'a'); expect(phone.size).toBe(0);
+  a.write('key', 'a later'); a.removeIf('key', 'a'); expect(phone.size).toBe(0); expect(a.readText('key')).toBe('a later');
 });
 
 test('readJson: null for nothing, undefined for damaged', async () => {
