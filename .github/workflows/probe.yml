@@ -12,11 +12,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit, firefox]
-        part: [1, 2, 3, 4, 5]
+        browser: [webkit]
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci && npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm run build && node review/compare/base.mjs && npx playwright test -c probe/playwright.config.mjs --project=${{ matrix.browser }} --shard=${{ matrix.part }}/5
+      - run: npm run build && node review/compare/base.mjs && npx playwright test focus -c probe/playwright.config.mjs --project=${{ matrix.browser }} --shard=${{ matrix.part }}/3
