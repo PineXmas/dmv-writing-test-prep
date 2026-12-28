@@ -1,1 +1,3328 @@
-{}
+{
+ "q-891b64": {
+  "q": "What does a flashing red light at an intersection mean?",
+  "choices": {
+   "a": "Come to a full stop, then go when it's safe",
+   "b": "Slow down and keep going with care; no need to stop",
+   "c": "Stop and wait until the light turns green"
+  },
+  "explain": "A flashing red light works like a STOP sign: stop completely, then go when it's safe.",
+  "ref": {
+   "page": 33,
+   "section": "Traffic Signals",
+   "quote": "After stopping, you may go when it is safe."
+  }
+ },
+ "q-0b455e": {
+  "q": "What should you do at a flashing yellow light?",
+  "choices": {
+   "a": "Slow down and go through with caution",
+   "b": "Come to a full stop, as at a STOP sign, then go",
+   "c": "Stop and wait for a green light"
+  },
+  "explain": "A flashing yellow light is a warning: slow down and proceed carefully.",
+  "ref": {
+   "page": 34,
+   "section": "Traffic Signals",
+   "quote": "Slow down and be alert. You do not need to stop."
+  }
+ },
+ "q-41f78e": {
+  "q": "What does a solid yellow light mean?",
+  "choices": {
+   "a": "The light is about to turn red; stop if you can do so safely",
+   "b": "Speed up to get through the intersection before it turns red",
+   "c": "The light is about to turn green; get ready to go"
+  },
+  "explain": "A yellow light means CAUTION: the light is about to turn red.",
+  "ref": {
+   "page": 33,
+   "section": "Traffic Signals",
+   "quote": "The light is about to turn red."
+  }
+ },
+ "q-517901": {
+  "q": "You're stopped at a red arrow and want to turn right. You must:",
+  "choices": {
+   "a": "Wait; you can't turn while the arrow is red",
+   "b": "Turn after a full stop if no one is coming",
+   "c": "Turn if there are no pedestrians"
+  },
+  "explain": "You can't turn on a red arrow, not even to the right.",
+  "ref": {
+   "page": 18,
+   "section": "Right Turn Against a Red Arrow",
+   "quote": "You may not turn right if you are stopped at a red arrow light."
+  }
+ },
+ "q-0c0982": {
+  "q": "What does a solid yellow arrow tell you?",
+  "choices": {
+   "a": "Your protected turn is ending; get ready to stop",
+   "b": "You can turn, and oncoming traffic has to stop",
+   "c": "You can only make a U-turn, not a regular turn"
+  },
+  "explain": "A yellow arrow means your protected turn (while oncoming traffic is stopped) is almost over. Get ready to stop.",
+  "ref": {
+   "page": 33,
+   "section": "Traffic Signals",
+   "quote": "A yellow arrow means the protected turning time is ending."
+  }
+ },
+ "q-44a473": {
+  "q": "What does a flashing yellow arrow mean?",
+  "choices": {
+   "a": "You can turn, but you must yield to oncoming traffic and pedestrians",
+   "b": "You have a protected turn; other traffic has to stop",
+   "c": "You can't turn that way until the light turns green"
+  },
+  "explain": "You can turn on a flashing yellow arrow, but other traffic isn't stopped for you, so you have to yield.",
+  "ref": {
+   "page": 34,
+   "section": "Traffic Signals",
+   "quote": "You can turn, but your turn is not protected from other traffic."
+  }
+ },
+ "q-149799": {
+  "q": "A traffic light is out and not working. You must:",
+  "choices": {
+   "a": "Stop as if there were STOP signs in all directions, then go when it's safe",
+   "b": "Slow down and stop only if you see someone coming",
+   "c": "Keep going if you're on the bigger road; the smaller road waits"
+  },
+  "explain": "When a light isn't working, treat the intersection as if it had STOP signs in all directions.",
+  "ref": {
+   "page": 34,
+   "section": "Traffic Light Not Working",
+   "quote": "stop as if the intersection is controlled by STOP signs in all directions"
+  }
+ },
+ "q-9ac56b": {
+  "q": "Is it legal to turn right on a red light?",
+  "choices": {
+   "a": "Yes, after a full stop and yielding, unless a sign says not to",
+   "b": "No, you can never turn right on red in California",
+   "c": "Yes, and you only need to slow down if the road is clear"
+  },
+  "explain": "You can turn right on red after a full stop, unless there's a NO TURN ON RED sign.",
+  "ref": {
+   "page": 18,
+   "section": "Right Turn Against a Red Light",
+   "quote": "You may turn right at a red light after a complete stop unless there is a NO TURN ON RED sign."
+  }
+ },
+ "q-e1d9b7": {
+  "q": "When can you turn left on a red light?",
+  "choices": {
+   "a": "From a one-way street onto a one-way street, after a full stop",
+   "b": "Any time the road is clear and there are no pedestrians",
+   "c": "Never, not even from one one-way street to another"
+  },
+  "explain": "You can turn left on red only from a one-way street onto a one-way street, unless a sign says not to.",
+  "ref": {
+   "page": 20,
+   "section": "Left Turn Against a Red Light",
+   "quote": "You may turn left against a red light when you are turning from a one-way street onto a one-way street."
+  }
+ },
+ "q-8589a8": {
+  "q": "Where must you stop at a STOP sign?",
+  "choices": {
+   "a": "Completely, at the limit line or before the crosswalk",
+   "b": "Nowhere, just slow down if you see no one coming",
+   "c": "In the middle of the intersection, to see better"
+  },
+  "explain": "Make a full stop at the limit line or before the crosswalk.",
+  "ref": {
+   "page": 35,
+   "section": "STOP Sign",
+   "quote": "Make a full stop before entering the crosswalk or at the limit line."
+  }
+ },
+ "q-68ee91": {
+  "q": "What does a YIELD sign tell you to do?",
+  "choices": {
+   "a": "Slow down and be ready to stop for traffic and pedestrians",
+   "b": "Always come to a full stop, as at a STOP sign",
+   "c": "Go first, because traffic on the other road has to stop for you"
+  },
+  "explain": "YIELD sign: slow down and be ready to stop to let others go first.",
+  "ref": {
+   "page": 35,
+   "section": "Red YIELD Sign",
+   "quote": "Slow down and be ready to stop to let any vehicle, bicyclist, or pedestrian pass before you proceed."
+  }
+ },
+ "q-c5e6fe": {
+  "q": "What does a five-sided sign tell you?",
+  "choices": {
+   "a": "You're near a school; drive slowly and stop for children crossing",
+   "b": "There's a work zone ahead; slow down and watch for road workers",
+   "c": "There are railroad tracks ahead; get ready to stop"
+  },
+  "explain": "A five-sided sign means a school is nearby.",
+  "ref": {
+   "page": 38,
+   "section": "5-sided Sign",
+   "quote": "You are near a school. Drive slowly and stop for children in the crosswalk."
+  }
+ },
+ "q-7dc736": {
+  "q": "What does a round yellow and black sign, or an X-shaped sign, tell you?",
+  "choices": {
+   "a": "You're coming to a railroad crossing",
+   "b": "You're coming to an intersection with a traffic light",
+   "c": "You're coming to a hospital zone; keep quiet"
+  },
+  "explain": "A round yellow and black sign or an X-shaped sign warns of a railroad crossing ahead.",
+  "ref": {
+   "page": 38,
+   "section": "Yellow and Black Circular Sign or X-shaped Sign",
+   "quote": "You are approaching a railroad crossing."
+  }
+ },
+ "q-32e96f": {
+  "q": "What are yellow diamond-shaped signs usually for?",
+  "choices": {
+   "a": "To warn of road conditions or dangers ahead",
+   "b": "To give an order that every driver has to follow",
+   "c": "To point to services such as gas stations and food"
+  },
+  "explain": "A diamond-shaped sign warns of a danger ahead.",
+  "ref": {
+   "page": 38,
+   "section": "Diamond-shaped Sign",
+   "quote": "Warns you of specific road conditions and dangers ahead."
+  }
+ },
+ "q-ad3fde": {
+  "q": "You see an orange sign and cones on the freeway. You should:",
+  "choices": {
+   "a": "Watch out for workers and road equipment ahead",
+   "b": "Speed up to get through before the lane ends",
+   "c": "Move to another lane and keep the same speed"
+  },
+  "explain": "Orange signs mark a work zone. Slow down and be careful.",
+  "ref": {
+   "page": 49,
+   "section": "Road Workers and Work Zones",
+   "quote": "You will see warning signs and message boards when there are workers, slow-moving equipment, and closed lanes ahead."
+  }
+ },
+ "q-ba16d1": {
+  "q": "A pedestrian is still in the crosswalk. The DON'T WALK signal is flashing and your light turns green. You should:",
+  "choices": {
+   "a": "Wait until the pedestrian finishes crossing",
+   "b": "Wait for the pedestrian to wave you through",
+   "c": "Go, because your light is green"
+  },
+  "explain": "A pedestrian who is still in the crosswalk has the right-of-way.",
+  "ref": {
+   "page": 35,
+   "section": "Pedestrian Signals or Signs",
+   "quote": "Drivers must yield to pedestrians, even if the DON’T WALK light is flashing."
+  }
+ },
+ "q-b498fc": {
+  "q": "When must you follow the directions of a person directing traffic, such as a crossing guard?",
+  "choices": {
+   "a": "At all times",
+   "b": "Only when there are children in front of the school",
+   "c": "Only during school hours"
+  },
+  "explain": "You must always obey a person directing traffic.",
+  "ref": {
+   "page": 50,
+   "section": "Around Children",
+   "quote": "Be sure to obey their directions at all times."
+  }
+ },
+ "q-eec890": {
+  "q": "You see this sign at an intersection. You can't:",
+  "choices": {
+   "a": "Make a U-turn",
+   "b": "Turn left",
+   "c": "Turn right"
+  },
+  "explain": "A red circle with a slash means \"not allowed.\" The U-shaped arrow is a U-turn.",
+  "ref": {
+   "page": 36,
+   "section": "Red and White Regulatory Signs",
+   "quote": "No U-Turn"
+  }
+ },
+ "q-7957a6": {
+  "q": "What does this sign mean?",
+  "choices": {
+   "a": "No left turn",
+   "b": "Left turn only",
+   "c": "No U-turn"
+  },
+  "explain": "A red circle with a slash means \"not allowed.\" The arrow bending left is a left turn.",
+  "ref": {
+   "page": 36,
+   "section": "Red and White Regulatory Signs",
+   "quote": "No Left Turn"
+  }
+ },
+ "q-86876c": {
+  "q": "What do two sets of solid double yellow lines, 2 feet or more apart, mean?",
+  "choices": {
+   "a": "They're a barrier; don't drive over them",
+   "b": "They separate lanes going the same way",
+   "c": "They mark a carpool (HOV) lane"
+  },
+  "explain": "Two sets of solid double yellow lines 2 feet or more apart count as a barrier. Don't drive over it.",
+  "ref": {
+   "page": 13,
+   "section": "Double Solid Yellow Lines",
+   "quote": "spaced two or more feet apart are considered a barrier. Do not drive on or over this barrier"
+  }
+ },
+ "q-fffd9c": {
+  "q": "What does a broken yellow line on your side of the road mean?",
+  "choices": {
+   "a": "You can pass if it's safe",
+   "b": "You can't pass",
+   "c": "The lane is for buses only"
+  },
+  "explain": "A broken yellow line on your side: you can pass when it's safe.",
+  "ref": {
+   "page": 13,
+   "section": "Broken Yellow Line",
+   "quote": "A broken yellow line indicates you may pass if the broken line is next to your driving lane."
+  }
+ },
+ "q-ca2015": {
+  "q": "What does a solid yellow line on your side of the road mean?",
+  "choices": {
+   "a": "You can't pass",
+   "b": "You can pass if no one is coming",
+   "c": "It's a center left turn lane"
+  },
+  "explain": "A solid line on your side: no passing.",
+  "ref": {
+   "page": 13,
+   "section": "Single Solid Yellow Line",
+   "quote": "Do not pass a vehicle in front of you if there is only one lane of traffic going your direction and a solid yellow line on your side of the road."
+  }
+ },
+ "q-25b8fe": {
+  "q": "What do double solid yellow lines in the middle of the road mean?",
+  "choices": {
+   "a": "You can't cross them to pass",
+   "b": "You can cross them to pass when it's safe",
+   "c": "They mark a left turn lane"
+  },
+  "explain": "Don't drive over double solid yellow lines, except to turn left into a driveway or private road, or to make a U-turn where it's allowed.",
+  "ref": {
+   "page": 13,
+   "section": "Double Solid Yellow Lines",
+   "quote": "Do not pass over double solid yellow lines."
+  }
+ },
+ "q-d068dc": {
+  "q": "What are broken white lines for?",
+  "choices": {
+   "a": "To separate lanes going the same way; you can change lanes when it's safe",
+   "b": "To separate traffic going opposite ways; you can cross to pass when it's safe",
+   "c": "To show that you can't change lanes, except for an emergency vehicle"
+  },
+  "explain": "Broken white lines separate lanes going the same way.",
+  "ref": {
+   "page": 14,
+   "section": "Broken White Lines",
+   "quote": "Broken white lines separate traffic lanes on roads with two or more lanes in the same direction."
+  }
+ },
+ "q-824a34": {
+  "q": "What is the center left turn lane on a two-way street for?",
+  "choices": {
+   "a": "To get ready for a left turn, or a U-turn where allowed",
+   "b": "To pass vehicles that are going slowly in front of you",
+   "c": "To drive straight to the next light when traffic is backed up"
+  },
+  "explain": "Don't use the center left turn lane for regular driving or for passing.",
+  "ref": {
+   "page": 16,
+   "section": "Center Left Turn Lanes",
+   "quote": "Use the center left turn lane to prepare for and make a left turn or U-turn. It is not a regular traffic lane or passing lane."
+  }
+ },
+ "q-6736f8": {
+  "q": "Who can use an HOV (carpool) lane on the freeway?",
+  "choices": {
+   "a": "Carpools, buses, motorcycles and vehicles with the right decal",
+   "b": "Any vehicle, but only during the morning rush hour",
+   "c": "Only large trucks and vehicles towing slow trailers"
+  },
+  "explain": "HOV lanes are for carpools, buses, motorcycles and low-emission vehicles with a decal.",
+  "ref": {
+   "page": 15,
+   "section": "Carpool/High-Occupancy Vehicle (HOV) Lanes",
+   "quote": "An HOV lane is a special lane reserved for carpools, buses, motorcycles, or low-emission vehicles with decals."
+  }
+ },
+ "q-38785b": {
+  "q": "You want to turn right at the next intersection and there's a bike lane. You should:",
+  "choices": {
+   "a": "Move into the bike lane when it's safe, then turn",
+   "b": "Turn from your lane without entering the bike lane",
+   "c": "Wait until the bike lane ends, then turn"
+  },
+  "explain": "To turn right, move into the bike lane no more than 200 feet before the turn.",
+  "ref": {
+   "page": 18,
+   "section": "Right Turns",
+   "quote": "You can drive in a bike lane within 200 feet from the turn."
+  }
+ },
+ "q-53942e": {
+  "q": "What is the left lane usually for on a road with several lanes?",
+  "choices": {
+   "a": "To pass or to turn left",
+   "b": "For vehicles slower than the rest",
+   "c": "For short stops"
+  },
+  "explain": "Use the left lane to pass or turn left.",
+  "ref": {
+   "page": 15,
+   "section": "Choosing a Lane",
+   "quote": "Use the left lane to pass or turn left."
+  }
+ },
+ "q-f8f705": {
+  "q": "What is the right way to change lanes?",
+  "choices": {
+   "a": "Signal, check your mirrors and blind spot, then change lanes",
+   "b": "Signal, look in both mirrors, then change lanes right away",
+   "c": "Check your mirrors and over your shoulder, then change lanes without signaling"
+  },
+  "explain": "Always signal, check your mirrors and look over your shoulder at your blind spot.",
+  "ref": {
+   "page": 15,
+   "section": "Changing Lanes",
+   "quote": "Look over your shoulder in the direction you plan to move to make sure the lane is clear."
+  }
+ },
+ "q-8a9694": {
+  "q": "You're in the left of two lanes going the same way. Many vehicles are passing you on the right, and the driver behind you wants to go faster. You should:",
+  "choices": {
+   "a": "Move to the right lane when it's safe",
+   "b": "Stay in your lane so you don't block traffic",
+   "c": "Drive onto the left shoulder to let the driver pass"
+  },
+  "explain": "The left lane is for passing. If you're slower than traffic, move right.",
+  "ref": {
+   "page": 50,
+   "section": "Heavy Traffic or Bad Weather",
+   "quote": "When another driver is close behind you and wishes to drive faster, move to the right."
+  }
+ },
+ "q-275ebe": {
+  "q": "Your lane is marked with large, thick broken white lines. What does that mean?",
+  "choices": {
+   "a": "The lane is about to end or leave the freeway",
+   "b": "The lane is only for drivers who want to go fast",
+   "c": "You can stop there for a short time"
+  },
+  "explain": "Get ready to exit or merge, and look for the sign that goes with it.",
+  "ref": {
+   "page": 14,
+   "section": "End of Lane Markings",
+   "quote": "If you are driving in a lane marked with broken lines, be prepared to exit the freeway or for the lane to end."
+  }
+ },
+ "q-7bced8": {
+  "q": "What do double solid white lines between a regular lane and a carpool (HOV) lane mean?",
+  "choices": {
+   "a": "You can't change lanes across them",
+   "b": "You can change lanes across them if it's safe",
+   "c": "Only motorcycles can cross them"
+  },
+  "explain": "Wait for a single broken white line before you change lanes.",
+  "ref": {
+   "page": 14,
+   "section": "Double Solid White Lines",
+   "quote": "Never change lanes over double solid white lines."
+  }
+ },
+ "q-59f32c": {
+  "q": "What does a row of white triangles painted across your lane (a yield line) show?",
+  "choices": {
+   "a": "Where you must yield or stop",
+   "b": "Where you're allowed to pass",
+   "c": "A speed bump ahead; slow down"
+  },
+  "explain": "The triangles point at approaching traffic and show where to yield or stop.",
+  "ref": {
+   "page": 14,
+   "section": "Yield Line",
+   "quote": "A yield line is a line of solid white triangles that shows approaching vehicles where to yield or stop."
+  }
+ },
+ "q-7d48fc": {
+  "q": "At an intersection with no STOP or YIELD signs, who goes first?",
+  "choices": {
+   "a": "Whoever gets there first; if you arrive together, yield to the one on your right",
+   "b": "The one on the left always goes first, and the one on the right has to wait",
+   "c": "The bigger vehicle, because it needs more room to stop"
+  },
+  "explain": "Whoever arrives first has the right-of-way. If you arrive at the same time, the one on the right goes first.",
+  "ref": {
+   "page": 39,
+   "section": "Intersections",
+   "quote": "The vehicle that arrives to the intersection first has the right-of-way."
+  }
+ },
+ "q-d49050": {
+  "q": "You're at an intersection with STOP signs on all four corners. What do you do?",
+  "choices": {
+   "a": "Stop; first to arrive goes first. If you arrive together, yield to the right",
+   "b": "Stop; whoever is going straight always goes before whoever is turning",
+   "c": "Just slow down; there's no need to stop if you see no one coming"
+  },
+  "explain": "At a four-way stop, stop first, then use the same right-of-way rules as at other intersections.",
+  "ref": {
+   "page": 39,
+   "section": "Intersections",
+   "quote": "If you approach a stop sign and there is a stop sign on all four corners, stop first and proceed as above."
+  }
+ },
+ "q-502735": {
+  "q": "At a T intersection with no STOP or YIELD signs, who goes first?",
+  "choices": {
+   "a": "Vehicles and people on the through road, the one that keeps going straight",
+   "b": "Vehicles on the road that ends, because they've been waiting longer",
+   "c": "Whoever gets to the intersection first"
+  },
+  "explain": "At a T intersection, vehicles and people on the through road (the one that keeps going straight) go first.",
+  "ref": {
+   "page": 39,
+   "section": "Intersections",
+   "quote": "Vehicles, bicyclists, and pedestrians on the through road (continuing to go straight) have the right-of-way."
+  }
+ },
+ "q-3d466a": {
+  "q": "When you enter a roundabout, you must:",
+  "choices": {
+   "a": "Yield to traffic already in the roundabout",
+   "b": "Go first, because traffic inside has to yield to you",
+   "c": "Stop inside the roundabout to let others in"
+  },
+  "explain": "Yield to everyone who is already in the roundabout.",
+  "ref": {
+   "page": 40,
+   "section": "Roundabouts",
+   "quote": "Yield to all traffic already in the roundabout."
+  }
+ },
+ "q-1438dc": {
+  "q": "You're stopped at an intersection and want to turn left. You should:",
+  "choices": {
+   "a": "Yield to oncoming traffic that's close, and turn only when it's safe",
+   "b": "Turn first, because oncoming traffic has to yield to you",
+   "c": "Turn right away if there are no pedestrians"
+  },
+  "explain": "When you turn left, yield to oncoming traffic that's close. Wait for a safe gap, then turn.",
+  "ref": {
+   "page": 39,
+   "section": "Intersections",
+   "quote": "Give the right-of-way to any pedestrian or approaching vehicle that is close enough to be dangerous."
+  }
+ },
+ "q-a5f563": {
+  "q": "A pedestrian is crossing in front of you at a crosswalk with no lines. You should:",
+  "choices": {
+   "a": "Stop and let the pedestrian cross",
+   "b": "Drive around the pedestrian",
+   "c": "Honk and keep going"
+  },
+  "explain": "Pedestrians have the right-of-way in crosswalks, marked or not.",
+  "ref": {
+   "page": 41,
+   "section": "Crosswalks",
+   "quote": "Pedestrians have the right-of-way in marked or unmarked crosswalks."
+  }
+ },
+ "q-184be6": {
+  "q": "A pedestrian with a white cane or a guide dog is about to cross. You should:",
+  "choices": {
+   "a": "Stop and wait; they always have the right-of-way",
+   "b": "Honk so they know a vehicle is coming",
+   "c": "Go very slowly and pass behind them"
+  },
+  "explain": "Blind pedestrians with a white cane or a guide dog always have the right-of-way. Don't honk at them.",
+  "ref": {
+   "page": 42,
+   "section": "Pedestrians Who Are Blind",
+   "quote": "Pedestrians using guide dogs or white canes have the right-of-way at all times."
+  }
+ },
+ "q-d529a8": {
+  "q": "A person in an electric wheelchair has entered the crosswalk at an intersection. You should:",
+  "choices": {
+   "a": "Stop behind the line and wait until they finish crossing",
+   "b": "Go if they stop in the middle of the street",
+   "c": "Go as soon as the wheelchair is past your vehicle"
+  },
+  "explain": "Wait until the person is safely across.",
+  "ref": {
+   "page": 41,
+   "section": "Crosswalks",
+   "quote": "stop at the limit line and allow pedestrians to cross the street"
+  }
+ },
+ "q-e2464b": {
+  "q": "Your light is green, but traffic is backed up on the other side of the intersection. You should:",
+  "choices": {
+   "a": "Wait, and enter only when you can get all the way across",
+   "b": "Drive into the intersection and wait for the traffic ahead to move",
+   "c": "Drive on the right shoulder to get around the traffic"
+  },
+  "explain": "Don't enter an intersection if you can't get all the way across; you'd block traffic.",
+  "ref": {
+   "page": 39,
+   "section": "Intersections",
+   "quote": "It is against the law to stop or block an intersection where there is not enough space to completely cross"
+  }
+ },
+ "q-db69db": {
+  "q": "An emergency vehicle with its siren and red lights on is coming up. You must:",
+  "choices": {
+   "a": "Drive to the right edge of the road and stop until it passes",
+   "b": "Stop right where you are, in the middle of your lane",
+   "c": "Speed up and drive ahead of it to clear the way"
+  },
+  "explain": "Give way to emergency vehicles: pull over to the right edge and stop.",
+  "ref": {
+   "page": 45,
+   "section": "Emergency Vehicles",
+   "quote": "Drive to the right edge of the road and stop until the emergency vehicle(s) have passed."
+  }
+ },
+ "q-fb5810": {
+  "q": "How far must you stay behind a fire engine that has its siren or lights on?",
+  "choices": {
+   "a": "300 feet",
+   "b": "100 feet",
+   "c": "500 feet"
+  },
+  "explain": "Don't follow a fire engine or ambulance closer than 300 feet when its siren or flashing lights are on.",
+  "ref": {
+   "page": 45,
+   "section": "Emergency Vehicles",
+   "quote": "It is against the law to follow within 300 feet of any fire engine, law enforcement vehicle, ambulance, or other emergency vehicle when their siren or flashing lights are on."
+  },
+  "number": {
+   "what": "Distance behind a fire engine or ambulance on a call",
+   "value": "300 feet"
+  },
+  "pool": [
+   "100 feet",
+   "200 feet",
+   "250 feet",
+   "400 feet",
+   "500 feet",
+   "600 feet",
+   "1,000 feet"
+  ]
+ },
+ "q-6e26a4": {
+  "q": "You're in an intersection when you hear a siren behind you. You should:",
+  "choices": {
+   "a": "Drive through the intersection, then pull over to the right and stop",
+   "b": "Stop in the intersection so the emergency vehicle can get around you",
+   "c": "Back out of the intersection, then pull over"
+  },
+  "explain": "Don't stop in an intersection. Drive through it first, then pull over.",
+  "ref": {
+   "page": 45,
+   "section": "Emergency Vehicles",
+   "quote": "continue through the intersection. Drive to the right as soon as it is safe and stop."
+  }
+ },
+ "q-c319cf": {
+  "q": "A school bus ahead of you starts flashing its yellow lights. You should:",
+  "choices": {
+   "a": "Slow down and get ready to stop",
+   "b": "Stop right away and stay there",
+   "c": "Carefully pass the bus on the left"
+  },
+  "explain": "Flashing yellow lights: the bus is about to stop and let children off.",
+  "ref": {
+   "page": 50,
+   "section": "Around Children",
+   "quote": "The yellow flashing lights warn you to slow down and prepare to stop."
+  }
+ },
+ "q-326a64": {
+  "q": "A school bus is stopped and flashing its red lights. You must:",
+  "choices": {
+   "a": "Stop, whichever direction you're coming from, until the red lights go off",
+   "b": "Slow down to 25 mph, then pass the bus very carefully",
+   "c": "Stop only if you're going the same way as the bus"
+  },
+  "explain": "Flashing red lights on a school bus: traffic in both directions must stop, unless you're on the other side of a divided road.",
+  "ref": {
+   "page": 51,
+   "section": "Around Children",
+   "quote": "you must stop from either direction until the children are safely across the street and the lights stop flashing"
+  }
+ },
+ "q-509797": {
+  "q": "A school bus is flashing its red lights on the other side of a divided road. You:",
+  "choices": {
+   "a": "Don't have to stop, but should still watch carefully",
+   "b": "Must stop until the red lights go off",
+   "c": "Should slow down and honk to warn the children"
+  },
+  "explain": "If the bus is on the other side of a divided road, or of a road with two or more lanes each way, you don't have to stop.",
+  "ref": {
+   "page": 51,
+   "section": "Around Children",
+   "quote": "If the school bus is on the other side of a divided or multilane highway (two or more lanes in each direction), you do not need to stop."
+  }
+ },
+ "q-d3876b": {
+  "q": "You want to turn right in a roundabout with several lanes. You should:",
+  "choices": {
+   "a": "Enter in the right lane and exit in the right lane",
+   "b": "Enter in the left lane, then cut across to the exit",
+   "c": "Enter in any lane you like"
+  },
+  "explain": "Choose your lane for entering and exiting by where you want to go.",
+  "ref": {
+   "page": 40,
+   "section": "Roundabouts",
+   "quote": "Choose the right lane and exit in the right lane."
+  }
+ },
+ "q-970175": {
+  "q": "You missed your exit in a roundabout. You should:",
+  "choices": {
+   "a": "Keep going around until you're back at your exit",
+   "b": "Stop and back up",
+   "c": "Drive the wrong way for a short distance to reach it faster"
+  },
+  "explain": "Don't stop and don't back up; go around once more.",
+  "ref": {
+   "page": 40,
+   "section": "Roundabouts",
+   "quote": "If you miss your exit, continue around until you return to your exit."
+  }
+ },
+ "q-936e46": {
+  "q": "Which vehicles must stop before they cross railroad tracks?",
+  "choices": {
+   "a": "Vehicles with a diamond-shaped hazardous load sign",
+   "b": "Pickup trucks towing a boat",
+   "c": "Any vehicle with three or more axles, even if it only carries people"
+  },
+  "explain": "Buses, school buses and vehicles with hazardous loads must stop before railroad tracks. Watch for this when you follow one.",
+  "ref": {
+   "page": 50,
+   "section": "Vehicles with Hazardous Loads",
+   "quote": "Vehicles with these signs must stop before crossing railroad tracks."
+  }
+ },
+ "q-8748b3": {
+  "q": "A steep, narrow mountain road has this sign. You're going downhill and meet a vehicle going uphill, and neither of you can get by. You must:",
+  "choices": {
+   "a": "Back up until the vehicle going uphill can get by",
+   "b": "Stay where you are and wait for the other driver to back up",
+   "c": "Honk so the vehicle going uphill gives way"
+  },
+  "explain": "The vehicle going uphill has the right-of-way, because the one facing downhill has more control when backing up.",
+  "ref": {
+   "page": 42,
+   "section": "Mountain Roads",
+   "quote": "The vehicle facing downhill should back up until the vehicle going uphill can pass."
+  }
+ },
+ "q-6c982a": {
+  "q": "What does California's Basic Speed Law say?",
+  "choices": {
+   "a": "Never drive faster than is safe for current conditions",
+   "b": "Always drive exactly at the posted limit, even in bad weather",
+   "c": "Drive as fast as the traffic around you"
+  },
+  "explain": "Never drive faster than is safe for the conditions at that moment.",
+  "ref": {
+   "page": 67,
+   "section": "Manage Your Speed",
+   "quote": "you may never drive faster than is safe for the current road conditions"
+  }
+ },
+ "q-8e6401": {
+  "q": "When can you get a speeding ticket even if you're under the posted limit?",
+  "choices": {
+   "a": "When road or weather conditions call for a slower speed",
+   "b": "Never; driving under the posted limit is always legal",
+   "c": "Only when you're coming up to a sharp curve"
+  },
+  "explain": "Under the Basic Speed Law, your speed has to be safe for the conditions.",
+  "ref": {
+   "page": 50,
+   "section": "Heavy Traffic or Bad Weather",
+   "quote": "You must drive slower when there is heavy traffic or bad weather."
+  }
+ },
+ "q-cfaa26": {
+  "q": "What does a 65 mph speed limit sign on the freeway mean?",
+  "choices": {
+   "a": "65 is the most you can drive, and only in good conditions",
+   "b": "You must always drive exactly 65 mph when the road is clear",
+   "c": "You can go faster than 65 if no one else is around"
+  },
+  "explain": "65 is the maximum in good conditions, not a speed you have to drive.",
+  "ref": {
+   "page": 67,
+   "section": "Manage Your Speed",
+   "quote": "the ideal maximum speed limit on most California highways is 65 mph"
+  }
+ },
+ "q-64efc7": {
+  "q": "What is the speed limit on a two-lane undivided highway, unless a sign says otherwise?",
+  "choices": {
+   "a": "55 mph",
+   "b": "65 mph",
+   "c": "45 mph"
+  },
+  "explain": "It's 55 mph on a two-lane undivided highway.",
+  "ref": {
+   "page": 67,
+   "section": "Manage Your Speed",
+   "quote": "It is 55 mph on a two-lane undivided highway and for vehicles towing trailers."
+  },
+  "number": {
+   "what": "Two-lane undivided highway",
+   "value": "55 mph"
+  },
+  "pool": [
+   "35 mph",
+   "40 mph",
+   "45 mph",
+   "50 mph",
+   "60 mph",
+   "65 mph",
+   "70 mph"
+  ]
+ },
+ "q-6f5fb6": {
+  "q": "When you're towing a trailer, you must:",
+  "choices": {
+   "a": "Drive 55 mph at most, in the far-right lane or a lane for slower vehicles",
+   "b": "Drive at the posted limit, even if it's 70 mph",
+   "c": "Always drive in the left lane so others can pass on the right"
+  },
+  "explain": "Towing a trailer: 55 mph at most, in the far-right lane.",
+  "ref": {
+   "page": 67,
+   "section": "Manage Your Speed",
+   "quote": "It is 55 mph on a two-lane undivided highway and for vehicles towing trailers."
+  },
+  "number": {
+   "what": "When towing a trailer",
+   "value": "55 mph"
+  },
+  "pool": [
+   "Drive 35 mph at most, in the far-right lane or a lane for slower vehicles",
+   "Drive 40 mph at most, in the far-right lane or a lane for slower vehicles",
+   "Drive 45 mph at most, in the far-right lane or a lane for slower vehicles",
+   "Drive 50 mph at most, in the far-right lane or a lane for slower vehicles",
+   "Drive 60 mph at most, in the far-right lane or a lane for slower vehicles",
+   "Drive 65 mph at most, in the far-right lane or a lane for slower vehicles",
+   "Drive 70 mph at most, in the far-right lane or a lane for slower vehicles"
+  ]
+ },
+ "q-361e61": {
+  "q": "What is the speed limit in a residential or business district, unless a sign says otherwise?",
+  "choices": {
+   "a": "25 mph",
+   "b": "35 mph",
+   "c": "15 mph"
+  },
+  "explain": "Business or residential district: 25 mph, unless a sign says otherwise.",
+  "ref": {
+   "page": 52,
+   "section": "Business or Residential Districts",
+   "quote": "The speed limit is 25 mph, unless otherwise posted."
+  },
+  "number": {
+   "what": "Residential or business district",
+   "value": "25 mph"
+  },
+  "pool": [
+   "15 mph",
+   "20 mph",
+   "30 mph",
+   "35 mph",
+   "40 mph",
+   "45 mph"
+  ]
+ },
+ "q-5974e8": {
+  "q": "What is the speed limit within 500 feet of a school when children are around, unless a sign says otherwise?",
+  "choices": {
+   "a": "25 mph",
+   "b": "15 mph",
+   "c": "35 mph"
+  },
+  "explain": "It's 25 mph within 500 feet of a school. Some school zones go as low as 15.",
+  "ref": {
+   "page": 50,
+   "section": "Around Children",
+   "quote": "The speed limit is 25 mph within 500 feet of a school while children are outside or crossing the street."
+  },
+  "number": {
+   "what": "Near a school with children around (within 500 feet)",
+   "value": "25 mph"
+  },
+  "pool": [
+   "10 mph",
+   "15 mph",
+   "20 mph",
+   "30 mph",
+   "35 mph",
+   "40 mph"
+  ]
+ },
+ "q-58440f": {
+  "q": "What is the speed limit in an alley?",
+  "choices": {
+   "a": "15 mph",
+   "b": "25 mph",
+   "c": "10 mph"
+  },
+  "explain": "Alley: 15 mph.",
+  "ref": {
+   "page": 51,
+   "section": "Alleys",
+   "quote": "The speed limit in an alley is 15 mph."
+  },
+  "number": {
+   "what": "Alley",
+   "value": "15 mph"
+  },
+  "pool": [
+   "5 mph",
+   "10 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph",
+   "35 mph"
+  ]
+ },
+ "q-959cb8": {
+  "q": "You're within 100 feet of a railroad crossing that has no lights or gates, and you can't see the tracks for 400 feet in both directions. What is the speed limit?",
+  "choices": {
+   "a": "15 mph",
+   "b": "25 mph",
+   "c": "10 mph"
+  },
+  "explain": "Within 100 feet of the tracks, if you can't see 400 feet both ways: 15 mph at most.",
+  "ref": {
+   "page": 51,
+   "section": "Near Railroad or Light Rail Tracks",
+   "quote": "The speed limit is 15 mph within 100 feet of a railroad crossing and you cannot see the tracks for 400 feet in both directions."
+  },
+  "number": {
+   "what": "Railroad crossing with a blocked view (last 100 feet)",
+   "value": "15 mph"
+  },
+  "pool": [
+   "5 mph",
+   "10 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph",
+   "35 mph"
+  ]
+ },
+ "q-1d5d7b": {
+  "q": "Can you get a ticket for driving too slowly?",
+  "choices": {
+   "a": "Yes, if you block normal traffic",
+   "b": "No, because driving slowly is always safe",
+   "c": "Only if you're on a dirt road"
+  },
+  "explain": "You can't block normal traffic by driving too slowly.",
+  "ref": {
+   "page": 50,
+   "section": "Heavy Traffic or Bad Weather",
+   "quote": "you should not block normal and reasonable traffic flow by driving too slowly"
+  }
+ },
+ "q-b1f14d": {
+  "q": "When are collisions more likely?",
+  "choices": {
+   "a": "When a vehicle is going faster or slower than traffic",
+   "b": "When everyone is going about the same speed",
+   "c": "When one lane is moving faster than the others"
+  },
+  "explain": "A vehicle that goes faster or slower than traffic can easily cause a collision.",
+  "ref": {
+   "page": 77,
+   "section": "Causes of Collisions",
+   "quote": "A vehicle traveling faster or slower than the flow of traffic."
+  }
+ },
+ "q-3e9167": {
+  "q": "A bus or streetcar is stopped at a safety zone to pick up passengers. How fast can you pass it?",
+  "choices": {
+   "a": "10 mph",
+   "b": "15 mph",
+   "c": "25 mph"
+  },
+  "explain": "You can pass, but no faster than 10 mph.",
+  "ref": {
+   "page": 43,
+   "section": "Buses, Streetcars, Trolleys",
+   "quote": "you may pass at no more than 10 mph"
+  },
+  "number": {
+   "what": "Passing a bus or streetcar stopped at a safety zone",
+   "value": "10 mph"
+  },
+  "pool": [
+   "5 mph",
+   "15 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph"
+  ]
+ },
+ "q-d88c99": {
+  "q": "How much should you slow down on a wet road?",
+  "choices": {
+   "a": "5 to 10 mph",
+   "b": "Half your speed",
+   "c": "Not at all"
+  },
+  "explain": "Wet road: slow down by 5 to 10 mph.",
+  "ref": {
+   "page": 61,
+   "section": "Slippery Roads",
+   "quote": "Reduce your speed by 5 to 10 mph."
+  },
+  "number": {
+   "what": "Wet road: slow down by",
+   "value": "5 to 10 mph"
+  },
+  "pool": [
+   "1 to 2 mph",
+   "2 to 5 mph",
+   "10 to 15 mph",
+   "15 to 20 mph",
+   "20 to 25 mph",
+   "25 to 30 mph"
+  ]
+ },
+ "q-94c17c": {
+  "q": "What should you do on a road covered with packed snow?",
+  "choices": {
+   "a": "Slow down by half",
+   "b": "Slow down by 5 mph",
+   "c": "Use cruise control to keep a steady speed"
+  },
+  "explain": "Packed snow: cut your speed in half.",
+  "ref": {
+   "page": 61,
+   "section": "Slippery Roads",
+   "quote": "Packed snow: Reduce your speed by half."
+  },
+  "number": {
+   "what": "Packed snow",
+   "value": "slow down by half"
+  },
+  "pool": [
+   "Slow down by a third",
+   "Slow down by a quarter",
+   "Slow down by a fifth",
+   "Slow down by two-thirds",
+   "Slow down by three-quarters"
+  ]
+ },
+ "q-c13918": {
+  "q": "On an icy road, you should drive no faster than:",
+  "choices": {
+   "a": "5 mph",
+   "b": "15 mph",
+   "c": "25 mph"
+  },
+  "explain": "Ice: slow down to no more than 5 mph.",
+  "ref": {
+   "page": 61,
+   "section": "Slippery Roads",
+   "quote": "Reduce your speed to no more than 5 mph."
+  },
+  "number": {
+   "what": "Icy road: no more than",
+   "value": "5 mph"
+  },
+  "pool": [
+   "10 mph",
+   "15 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph"
+  ]
+ },
+ "q-c849d5": {
+  "q": "In normal conditions, how much distance should you keep from the vehicle ahead?",
+  "choices": {
+   "a": "3 seconds",
+   "b": "1 second",
+   "c": "One car length"
+  },
+  "explain": "Use the three-second rule: when the vehicle ahead passes a point, count three seconds before you reach it.",
+  "ref": {
+   "page": 57,
+   "section": "Tailgating (Following Too Closely)",
+   "quote": "Use the three-second rule to ensure a safe following distance and avoid a collision."
+  },
+  "number": {
+   "what": "Distance from the vehicle ahead",
+   "value": "3 seconds"
+  },
+  "pool": [
+   "1 second",
+   "2 seconds",
+   "4 seconds",
+   "5 seconds",
+   "6 seconds",
+   "10 seconds"
+  ]
+ },
+ "q-53c6d2": {
+  "q": "How far ahead should you look while driving?",
+  "choices": {
+   "a": "At least as far as you'll drive in 10 seconds",
+   "b": "About as far as you'll drive in 2 seconds",
+   "c": "Only at the back of the vehicle ahead"
+  },
+  "explain": "Look about 10 seconds ahead so you can see dangers early.",
+  "ref": {
+   "page": 57,
+   "section": "Scan Your Surroundings",
+   "quote": "scan the road at least 10 seconds ahead of your vehicle"
+  },
+  "number": {
+   "what": "How far to look ahead",
+   "value": "10 seconds"
+  },
+  "pool": [
+   "At least as far as you'll drive in 2 seconds",
+   "At least as far as you'll drive in 3 seconds",
+   "At least as far as you'll drive in 4 seconds",
+   "At least as far as you'll drive in 5 seconds",
+   "At least as far as you'll drive in 15 seconds",
+   "At least as far as you'll drive in 20 seconds",
+   "At least as far as you'll drive in 30 seconds"
+  ]
+ },
+ "q-74620c": {
+  "q": "Which one is a safe driving habit?",
+  "choices": {
+   "a": "Keeping your eyes moving to see what's around you",
+   "b": "Staring at the middle of the road",
+   "c": "Using high beams in fog"
+  },
+  "explain": "Keep your eyes moving and scan all around you.",
+  "ref": {
+   "page": 57,
+   "section": "Scan Your Surroundings",
+   "quote": "always keep your eyes moving"
+  }
+ },
+ "q-baad6a": {
+  "q": "A vehicle suddenly cuts in right in front of you. You should:",
+  "choices": {
+   "a": "Take your foot off the gas to make space",
+   "b": "Brake hard right away",
+   "c": "Speed up and pass to get away from it"
+  },
+  "explain": "Ease off the gas to get a safe distance back.",
+  "ref": {
+   "page": 57,
+   "section": "Tailgating (Following Too Closely)",
+   "quote": "If a vehicle merges in front of you too closely, take your foot off the accelerator."
+  }
+ },
+ "q-63888d": {
+  "q": "A driver is tailgating you. You should:",
+  "choices": {
+   "a": "Change lanes when it's safe and let them pass",
+   "b": "Speed up to keep some distance",
+   "c": "Tap the brakes as a warning"
+  },
+  "explain": "Don't fight back: let the driver pass, and leave more space in front of you.",
+  "ref": {
+   "page": 57,
+   "section": "Tailgating (Following Too Closely)",
+   "quote": "merge right to change into another lane and allow the tailgater to pass"
+  }
+ },
+ "q-790f38": {
+  "q": "When should you leave more space between you and the vehicle ahead?",
+  "choices": {
+   "a": "When someone is tailgating you",
+   "b": "When you're behind a small vehicle",
+   "c": "When you're driving below the speed limit"
+  },
+  "explain": "With a tailgater behind you, leave more space in front so you won't have to brake hard.",
+  "ref": {
+   "page": 57,
+   "section": "Tailgating (Following Too Closely)",
+   "quote": "Create more space in front of your vehicle when: • A tailgater is behind you."
+  }
+ },
+ "q-9191af": {
+  "q": "How should you check your blind spots?",
+  "choices": {
+   "a": "Turn only your head to look over your shoulder, not your body or the wheel",
+   "b": "Just look in the mirrors; there's no need to turn your head",
+   "c": "Turn your whole body and the steering wheel so you can see behind you clearly"
+  },
+  "explain": "Turn only your head and look over your shoulder. Don't turn your body or the steering wheel.",
+  "ref": {
+   "page": 58,
+   "section": "Blind Spots",
+   "quote": "Only turn your head when you look. Do not turn your whole body or steering wheel."
+  }
+ },
+ "q-4b5795": {
+  "q": "When you drive through a work zone, you should:",
+  "choices": {
+   "a": "Go through carefully and not get distracted looking around",
+   "b": "Slow down to watch the workers",
+   "c": "Follow the vehicle ahead more closely"
+  },
+  "explain": "Go through a work zone carefully and keep your attention on the road.",
+  "ref": {
+   "page": 49,
+   "section": "Road Workers and Work Zones",
+   "quote": "Go through the work zone carefully by: … Avoiding distractions."
+  }
+ },
+ "q-1e21d4": {
+  "q": "How fast should you be going when you enter a freeway?",
+  "choices": {
+   "a": "At or near the speed of the freeway traffic",
+   "b": "Much slower than traffic, while you wait for a gap",
+   "c": "Much faster than traffic, so you can get in"
+  },
+  "explain": "Enter the freeway at close to the speed of traffic.",
+  "ref": {
+   "page": 23,
+   "section": "Merging",
+   "quote": "Be at or near the speed of traffic."
+  }
+ },
+ "q-d9d9fd": {
+  "q": "Who has the right-of-way when you enter a freeway?",
+  "choices": {
+   "a": "Traffic already on the freeway",
+   "b": "Vehicles coming in from the on-ramp",
+   "c": "The bigger vehicle"
+  },
+  "explain": "Traffic already on the freeway has the right-of-way.",
+  "ref": {
+   "page": 23,
+   "section": "Merging",
+   "quote": "Highway traffic has the right-of-way."
+  }
+ },
+ "q-630c97": {
+  "q": "How long before your freeway exit should you signal?",
+  "choices": {
+   "a": "5 seconds (about 400 feet)",
+   "b": "1 second",
+   "c": "Right as you exit"
+  },
+  "explain": "Signal about 5 seconds (about 400 feet) before you exit.",
+  "ref": {
+   "page": 23,
+   "section": "Exiting",
+   "quote": "signal five seconds (approximately 400 feet) before you exit"
+  },
+  "number": {
+   "what": "Signal before a freeway exit",
+   "value": "5 seconds"
+  },
+  "pool": [
+   "1 second (about 100 feet)",
+   "2 seconds (about 150 feet)",
+   "3 seconds (about 250 feet)",
+   "8 seconds (about 650 feet)",
+   "10 seconds (about 800 feet)",
+   "15 seconds (about 1,200 feet)"
+  ]
+ },
+ "q-ffaa76": {
+  "q": "You're in the innermost lane of a freeway with 5 lanes and need the exit on the right. You should:",
+  "choices": {
+   "a": "Move over one lane at a time to the exit",
+   "b": "Cross all the lanes at once",
+   "c": "Slow down before each lane change"
+  },
+  "explain": "Change one lane at a time. Signal and check your blind spot each time.",
+  "ref": {
+   "page": 23,
+   "section": "Exiting",
+   "quote": "If you plan to change lanes, do so one at a time."
+  }
+ },
+ "q-26ddb2": {
+  "q": "You're pulling away from the curb into traffic. What do you need?",
+  "choices": {
+   "a": "A gap big enough to get up to the speed of traffic",
+   "b": "To drive slower than traffic for the first 200 feet",
+   "c": "To wait for the first two vehicles to pass, then go"
+  },
+  "explain": "Pull out only when the gap is big enough to join traffic safely.",
+  "ref": {
+   "page": 24,
+   "section": "Crossing or Entering Traffic",
+   "quote": "signal and leave a large enough space to get up to the speed of traffic"
+  }
+ },
+ "q-4c4c04": {
+  "q": "When must you not pass another vehicle?",
+  "choices": {
+   "a": "Within 100 feet of an intersection, bridge, tunnel or railroad crossing",
+   "b": "When there's a broken yellow line on your side",
+   "c": "When there are two lanes going your way and you can see well"
+  },
+  "explain": "Don't pass within 100 feet of an intersection, bridge, tunnel or railroad crossing.",
+  "ref": {
+   "page": 24,
+   "section": "Passing",
+   "quote": "Within 100 feet of an intersection, bridge, tunnel, railroad crossing, or other hazardous area."
+  },
+  "number": {
+   "what": "No passing this close to an intersection, bridge, tunnel or railroad crossing",
+   "value": "100 feet"
+  },
+  "pool": [
+   "Within 25 feet of an intersection, bridge, tunnel or railroad crossing",
+   "Within 50 feet of an intersection, bridge, tunnel or railroad crossing",
+   "Within 150 feet of an intersection, bridge, tunnel or railroad crossing",
+   "Within 200 feet of an intersection, bridge, tunnel or railroad crossing",
+   "Within 300 feet of an intersection, bridge, tunnel or railroad crossing",
+   "Within 500 feet of an intersection, bridge, tunnel or railroad crossing"
+  ]
+ },
+ "q-ddc57d": {
+  "q": "When can you pass another vehicle on the right?",
+  "choices": {
+   "a": "When there are two or more lanes going your way",
+   "b": "When the driver ahead is turning right",
+   "c": "Never, not even on a road with many lanes"
+  },
+  "explain": "You can pass on the right where there are 2 or more lanes going your way, or when the driver ahead is turning left.",
+  "ref": {
+   "page": 25,
+   "section": "How to Pass",
+   "quote": "You may pass on the right only when: • An open highway has two or more lanes going in your direction."
+  }
+ },
+ "q-bc2177": {
+  "q": "Can you pass by driving on the shoulder?",
+  "choices": {
+   "a": "No, never",
+   "b": "Yes, if the shoulder is wide enough",
+   "c": "Yes, if the driver ahead is turning left"
+  },
+  "explain": "You can't pass by driving on the shoulder or off the pavement.",
+  "ref": {
+   "page": 25,
+   "section": "How to Pass",
+   "quote": "Never drive off the paved or main-traveled part of the road to pass."
+  }
+ },
+ "q-3ec431": {
+  "q": "Someone is passing you. You should:",
+  "choices": {
+   "a": "Keep your speed and don't speed up, so they can pass safely",
+   "b": "Speed up to keep your distance and stop them from passing",
+   "c": "Move toward the middle of the road"
+  },
+  "explain": "Keep your speed and let them pass safely.",
+  "ref": {
+   "page": 25,
+   "section": "Being Passed",
+   "quote": "Maintain your lane position and your speed."
+  }
+ },
+ "q-56e7df": {
+  "q": "In which lane should you end a right turn?",
+  "choices": {
+   "a": "The far-right lane",
+   "b": "Any open lane",
+   "c": "The far-left lane"
+  },
+  "explain": "End the turn in the lane closest to the right edge. Don't swing wide.",
+  "ref": {
+   "page": 21,
+   "section": "Examples of Turns",
+   "quote": "Begin and end the turn in the lane closest to the right edge of the road."
+  }
+ },
+ "q-cd2b13": {
+  "q": "You're turning left from a one-way street onto a one-way street. Where do you start?",
+  "choices": {
+   "a": "The far-left lane",
+   "b": "The lane closest to the middle of the street",
+   "c": "Any lane"
+  },
+  "explain": "Start the turn from the far-left lane.",
+  "ref": {
+   "page": 22,
+   "section": "Examples of Turns",
+   "quote": "Start the turn from the far-left lane."
+  }
+ },
+ "q-59925d": {
+  "q": "How far before a turn must you start signaling?",
+  "choices": {
+   "a": "At least 100 feet",
+   "b": "At least 50 feet",
+   "c": "At least 300 feet"
+  },
+  "explain": "Signal at least 100 feet before you turn.",
+  "ref": {
+   "page": 11,
+   "section": "Signaling",
+   "quote": "At least 100 feet before you turn."
+  },
+  "number": {
+   "what": "Signal before a turn",
+   "value": "100 feet"
+  },
+  "pool": [
+   "At least 20 feet",
+   "At least 25 feet",
+   "At least 50 feet",
+   "At least 150 feet",
+   "At least 200 feet",
+   "At least 300 feet",
+   "At least 500 feet"
+  ]
+ },
+ "q-4ea3c5": {
+  "q": "Where can you make a U-turn in a business district?",
+  "choices": {
+   "a": "At an intersection or an opening in the divider, unless a sign says not to",
+   "b": "Nowhere; U-turns aren't allowed anywhere in a business district",
+   "c": "Anywhere, as long as oncoming traffic isn't in danger"
+  },
+  "explain": "In a business district, make a U-turn only at an intersection or at an opening made for it, unless a sign says not to.",
+  "ref": {
+   "page": 20,
+   "section": "U-Turn",
+   "quote": "Except at an intersection, or on a divided highway where an opening has been provided."
+  }
+ },
+ "q-c4b471": {
+  "q": "When is a U-turn legal in a residential district?",
+  "choices": {
+   "a": "When no vehicle is coming within 200 feet",
+   "b": "On a one-way street with a green arrow",
+   "c": "Any time, as long as you signal"
+  },
+  "explain": "In a residential district, you can make a U-turn when no vehicle is coming within 200 feet.",
+  "ref": {
+   "page": 20,
+   "section": "U-Turn",
+   "quote": "In a residential district if no vehicles are approaching you within 200 feet."
+  },
+  "number": {
+   "what": "U-turn in a residential district: no vehicle coming within",
+   "value": "200 feet"
+  },
+  "pool": [
+   "When no vehicle is coming within 50 feet",
+   "When no vehicle is coming within 100 feet",
+   "When no vehicle is coming within 150 feet",
+   "When no vehicle is coming within 300 feet",
+   "When no vehicle is coming within 400 feet",
+   "When no vehicle is coming within 500 feet"
+  ]
+ },
+ "q-32ecca": {
+  "q": "Where can't you make a U-turn?",
+  "choices": {
+   "a": "On a hill or curve where you can't see 200 feet each way",
+   "b": "At an intersection in a residential district when no one is coming",
+   "c": "At an opening in the divider where U-turns are allowed"
+  },
+  "explain": "Don't make a U-turn where you can't see far enough, on a one-way street, or where there's a NO U-TURN sign.",
+  "ref": {
+   "page": 20,
+   "section": "U-Turn",
+   "quote": "When you cannot see clearly for 200 feet in each direction."
+  },
+  "number": {
+   "what": "No U-turn if you can't see this far each way",
+   "value": "200 feet"
+  },
+  "pool": [
+   "On a hill or curve where you can't see 50 feet each way",
+   "On a hill or curve where you can't see 100 feet each way",
+   "On a hill or curve where you can't see 150 feet each way",
+   "On a hill or curve where you can't see 300 feet each way",
+   "On a hill or curve where you can't see 400 feet each way",
+   "On a hill or curve where you can't see 500 feet each way"
+  ]
+ },
+ "q-a80ae6": {
+  "q": "You're almost through an intersection when you remember that you needed to turn left there. You should:",
+  "choices": {
+   "a": "Keep going to the next intersection and find a way back",
+   "b": "Stop in the intersection and wait until you can turn",
+   "c": "Back up a little, then turn left"
+  },
+  "explain": "Don't stop or back up in an intersection. Keep going and find another way.",
+  "ref": {
+   "page": 15,
+   "section": "Changing Lanes",
+   "quote": "If you miss a turn, keep driving until you can safely and legally turn around."
+  }
+ },
+ "q-810b8d": {
+  "q": "You've stopped at an intersection, but buildings or parked vehicles block your view. You should:",
+  "choices": {
+   "a": "Move forward slowly until you can see both ways, then go",
+   "b": "Go right away if the cross street also has STOP signs",
+   "c": "Drive through quickly"
+  },
+  "explain": "When your view is blocked, move forward slowly until you can see.",
+  "ref": {
+   "page": 51,
+   "section": "Blind Intersections",
+   "quote": "If your view is blocked, move slowly forward until you can see."
+  }
+ },
+ "q-072910": {
+  "q": "You have to cross railroad tracks to reach the light ahead, but traffic is heavy and barely moving. You should:",
+  "choices": {
+   "a": "Wait until there's room for you on the other side, then cross",
+   "b": "Follow closely behind the vehicle that just crossed",
+   "c": "Stop on the tracks until the light turns green"
+  },
+  "explain": "Never stop on railroad tracks. Cross only when you're sure there's room on the other side.",
+  "ref": {
+   "page": 52,
+   "section": "Near Railroad or Light Rail Tracks",
+   "quote": "Wait and do not begin proceeding if you do not have enough room to completely cross the tracks."
+  }
+ },
+ "q-d1c919": {
+  "q": "When you have to stop for a train, how far from the nearest track must you stop?",
+  "choices": {
+   "a": "At least 15 feet",
+   "b": "At least 5 feet",
+   "c": "At least 50 feet"
+  },
+  "explain": "Stop at least 15 feet from the nearest track.",
+  "ref": {
+   "page": 51,
+   "section": "Near Railroad or Light Rail Tracks",
+   "quote": "stop at least 15 feet from the nearest track"
+  },
+  "number": {
+   "what": "Stopping distance from the nearest railroad track: at least",
+   "value": "15 feet"
+  },
+  "pool": [
+   "At least 3 feet",
+   "At least 5 feet",
+   "At least 10 feet",
+   "At least 20 feet",
+   "At least 25 feet",
+   "At least 30 feet",
+   "At least 50 feet"
+  ]
+ },
+ "q-8a7dad": {
+  "q": "Your vehicle stalls on the railroad tracks and a train is coming. You should:",
+  "choices": {
+   "a": "Get out right away, run away from the tracks, then call 911",
+   "b": "Stay in and keep trying to start the engine",
+   "c": "Turn on your flashers and wait inside for the train to stop"
+  },
+  "explain": "Get out right away, run away from the tracks, then call 911.",
+  "ref": {
+   "page": 70,
+   "section": "Disabled Vehicles on Railroad Tracks",
+   "quote": "Immediately exit your vehicle."
+  }
+ },
+ "q-b9ab48": {
+  "q": "When can you drive off the road, for example onto the shoulder, to pass another vehicle?",
+  "choices": {
+   "a": "When the driver ahead is turning left",
+   "b": "Never",
+   "c": "When there are two or more lanes going your way"
+  },
+  "explain": "Never drive off the paved or main part of the road to pass, even if the shoulder is wide enough.",
+  "ref": {
+   "page": 25,
+   "section": "How to Pass",
+   "quote": "Never drive off the paved or main-traveled part of the road to pass."
+  }
+ },
+ "q-629ba7": {
+  "q": "What does a dedicated right turn lane, one that doesn't merge into another lane, let you do?",
+  "choices": {
+   "a": "Turn right without stopping, even on a red light",
+   "b": "Turn without yielding to pedestrians",
+   "c": "Go straight without stopping if the road is clear"
+  },
+  "explain": "That's true unless the lane has its own light or sign. Always yield to pedestrians.",
+  "ref": {
+   "page": 19,
+   "section": "Right Turn onto a Road with a Dedicated Lane",
+   "quote": "A dedicated right turn lane does not merge into another lane and allows you to make a right turn without stopping."
+  }
+ },
+ "q-09f5d5": {
+  "q": "While you wait to turn left, your wheels should be:",
+  "choices": {
+   "a": "Pointed straight ahead until you turn",
+   "b": "Already turned left, so you can turn faster",
+   "c": "Turned right, to stay away from oncoming traffic"
+  },
+  "explain": "If your wheels are turned left and someone hits you from behind, you could be pushed into oncoming traffic.",
+  "ref": {
+   "page": 19,
+   "section": "Left Turns",
+   "quote": "Keep your wheels pointed straight ahead until it is safe to start your turn."
+  }
+ },
+ "q-292652": {
+  "q": "What curb color means no stopping, standing or parking?",
+  "choices": {
+   "a": "Red",
+   "b": "Yellow",
+   "c": "White"
+  },
+  "explain": "Red curb: no stopping, standing or parking.",
+  "ref": {
+   "page": 28,
+   "section": "Parking at Colored Curbs",
+   "quote": "Red: No stopping, standing, or parking."
+  }
+ },
+ "q-5b002b": {
+  "q": "Who can legally park at a blue curb?",
+  "choices": {
+   "a": "People with a disabled person placard or license plate",
+   "b": "Anyone making a quick stop to pick up or drop off a passenger",
+   "c": "Anyone, for less than 15 minutes"
+  },
+  "explain": "Blue curb: for disabled people with a special placard or license plate.",
+  "ref": {
+   "page": 28,
+   "section": "Parking at Colored Curbs",
+   "quote": "Blue: Parking for a disabled person or someone driving a disabled person with a special placard or special license plate."
+  }
+ },
+ "q-5cd04b": {
+  "q": "What can you do at a yellow curb?",
+  "choices": {
+   "a": "Load and unload people or goods, no longer than the posted time",
+   "b": "Park all day if you have a neighborhood permit",
+   "c": "Park only if you have a disabled person placard or license plate"
+  },
+  "explain": "Yellow: load and unload passengers and freight within the posted time.",
+  "ref": {
+   "page": 28,
+   "section": "Parking at Colored Curbs",
+   "quote": "Yellow: Load and unload passengers and freight. Do not stop longer than the time posted."
+  }
+ },
+ "q-ab603d": {
+  "q": "What does a green curb mean?",
+  "choices": {
+   "a": "You can park for a limited time",
+   "b": "No stopping or parking at any time",
+   "c": "Only for electric vehicles that are charging"
+  },
+  "explain": "Green: parking for a limited time.",
+  "ref": {
+   "page": 28,
+   "section": "Parking at Colored Curbs",
+   "quote": "Green: Park for a limited time."
+  }
+ },
+ "q-32434b": {
+  "q": "What is the right way to parallel park at a curb?",
+  "choices": {
+   "a": "Front and back wheels no more than 18 inches from the curb",
+   "b": "Wheels touching the curb",
+   "c": "At least two feet from other vehicles"
+  },
+  "explain": "When you parallel park, your front and back wheels must be within 18 inches of the curb.",
+  "ref": {
+   "page": 26,
+   "section": "Parallel Parking",
+   "quote": "parallel and within 18 inches of the curb"
+  },
+  "number": {
+   "what": "Parallel parking: wheels no farther from the curb than",
+   "value": "18 inches"
+  },
+  "pool": [
+   "Front and back wheels no more than 6 inches from the curb",
+   "Front and back wheels no more than 10 inches from the curb",
+   "Front and back wheels no more than 12 inches from the curb",
+   "Front and back wheels no more than 24 inches from the curb",
+   "Front and back wheels no more than 30 inches from the curb",
+   "Front and back wheels no more than 36 inches from the curb"
+  ]
+ },
+ "q-f42345": {
+  "q": "For parallel parking, how much longer than your vehicle should the space be?",
+  "choices": {
+   "a": "At least 3 feet",
+   "b": "At least 1 foot",
+   "c": "At least 10 feet"
+  },
+  "explain": "Look for a space at least 3 feet longer than your vehicle.",
+  "ref": {
+   "page": 26,
+   "section": "Parallel Parking",
+   "quote": "Look for a space at least three feet longer than your vehicle."
+  },
+  "number": {
+   "what": "Parallel parking: space longer than your vehicle by at least",
+   "value": "3 feet"
+  },
+  "pool": [
+   "At least 1 foot",
+   "At least 2 feet",
+   "At least 4 feet",
+   "At least 5 feet",
+   "At least 6 feet",
+   "At least 8 feet",
+   "At least 10 feet"
+  ]
+ },
+ "q-16f2e3": {
+  "q": "You're parking downhill next to a curb. Which way do you turn your front wheels?",
+  "choices": {
+   "a": "Toward the curb",
+   "b": "Toward the middle of the street",
+   "c": "Straight, along the curb"
+  },
+  "explain": "Downhill: turn your front wheels toward the curb.",
+  "ref": {
+   "page": 27,
+   "section": "Parking on a Hill",
+   "quote": "Downhill: turn the wheels toward the curb."
+  }
+ },
+ "q-38cf13": {
+  "q": "You're parking uphill next to a curb. Which way do you turn your front wheels?",
+  "choices": {
+   "a": "Away from the curb (toward the middle of the street)",
+   "b": "Toward the curb (to the right)",
+   "c": "Straight, along the edge of the curb"
+  },
+  "explain": "Uphill with a curb: turn your wheels away from the curb (to the left).",
+  "ref": {
+   "page": 27,
+   "section": "Parking on a Hill",
+   "quote": "Turn your front wheels away from the curb"
+  }
+ },
+ "q-4f2d13": {
+  "q": "You're parking on a hill, up or down, where there's no curb. Which way do you turn your front wheels?",
+  "choices": {
+   "a": "Toward the edge of the road (to the right)",
+   "b": "Toward the middle of the road (to the left)",
+   "c": "Straight; there's no need to turn them"
+  },
+  "explain": "With no curb, turn your wheels toward the edge of the road so the vehicle can't roll into the middle.",
+  "ref": {
+   "page": 27,
+   "section": "Parking on a Hill",
+   "quote": "Turn the wheels to the right so the vehicle will roll away from the center of the road if the brakes fail."
+  }
+ },
+ "q-bf868f": {
+  "q": "Besides setting the parking brake, what should you do when you park on a hill?",
+  "choices": {
+   "a": "Shift to Park (P) with an automatic transmission, or leave it in gear, not in neutral, with a manual",
+   "b": "Leave it in neutral (N) so the vehicle doesn't jerk forward when you start the engine again",
+   "c": "Leave the front wheels straight, along the curb, so it's easier to drive out of the space"
+  },
+  "explain": "Set the parking brake. Then leave an automatic in Park (P) and a manual in gear. The handbook doesn't say which gear, just not neutral.",
+  "ref": {
+   "page": 27,
+   "section": "Parking on a Hill",
+   "quote": "set the parking brake and leave the vehicle in park, or in gear for manual transmission"
+  }
+ },
+ "q-846216": {
+  "q": "How close to a fire hydrant can't you park?",
+  "choices": {
+   "a": "Within 15 feet",
+   "b": "Within 5 feet",
+   "c": "Within 30 feet"
+  },
+  "explain": "You can't park within 15 feet of a fire hydrant.",
+  "ref": {
+   "page": 28,
+   "section": "Illegal Parking",
+   "quote": "Within 15 feet of a fire hydrant or fire station driveway."
+  },
+  "number": {
+   "what": "No parking near a fire hydrant",
+   "value": "15 feet"
+  },
+  "pool": [
+   "Within 3 feet",
+   "Within 5 feet",
+   "Within 10 feet",
+   "Within 20 feet",
+   "Within 25 feet",
+   "Within 30 feet",
+   "Within 50 feet"
+  ]
+ },
+ "q-b3330e": {
+  "q": "How close to a crosswalk, marked or not, can't you park?",
+  "choices": {
+   "a": "Within 20 feet",
+   "b": "Within 10 feet",
+   "c": "Within 50 feet"
+  },
+  "explain": "You can't park within 20 feet of a crosswalk (15 feet if the curb is extended there).",
+  "ref": {
+   "page": 28,
+   "section": "Illegal Parking",
+   "quote": "Within 20 feet of an unmarked or marked crosswalk"
+  },
+  "number": {
+   "what": "No parking near a crosswalk",
+   "value": "20 feet"
+  },
+  "pool": [
+   "Within 5 feet",
+   "Within 10 feet",
+   "Within 15 feet",
+   "Within 25 feet",
+   "Within 30 feet",
+   "Within 50 feet"
+  ]
+ },
+ "q-7a1483": {
+  "q": "How close to a sidewalk ramp for disabled people can't you park?",
+  "choices": {
+   "a": "Within 3 feet",
+   "b": "Within 10 feet",
+   "c": "Within 15 feet"
+  },
+  "explain": "You can't park within 3 feet of a sidewalk ramp for disabled people.",
+  "ref": {
+   "page": 28,
+   "section": "Illegal Parking",
+   "quote": "Within three feet of a sidewalk ramp for disabled persons."
+  },
+  "number": {
+   "what": "No parking near a sidewalk ramp for disabled people",
+   "value": "3 feet"
+  },
+  "pool": [
+   "Within 1 foot",
+   "Within 2 feet",
+   "Within 5 feet",
+   "Within 10 feet",
+   "Within 15 feet",
+   "Within 20 feet"
+  ]
+ },
+ "q-4b9f31": {
+  "q": "When can you park in an area with diagonal (crosshatched) lines?",
+  "choices": {
+   "a": "Never",
+   "b": "If you're at least 20 feet from railroad tracks",
+   "c": "If there's a bicycle sign"
+  },
+  "explain": "You can't park in a crosshatched area.",
+  "ref": {
+   "page": 28,
+   "section": "Illegal Parking",
+   "quote": "Never park or leave your vehicle: … In the crosshatched (diagonal lines) area"
+  }
+ },
+ "q-64f1ff": {
+  "q": "After how long can a vehicle left on the freeway be towed away?",
+  "choices": {
+   "a": "4 hours",
+   "b": "1 hour",
+   "c": "24 hours"
+  },
+  "explain": "A vehicle left on the freeway for more than 4 hours can be towed away.",
+  "ref": {
+   "page": 29,
+   "section": "Illegal Parking",
+   "quote": "left standing on a freeway for more than four hours may be removed"
+  },
+  "number": {
+   "what": "A vehicle left on the freeway can be towed after",
+   "value": "4 hours"
+  },
+  "pool": [
+   "1 hour",
+   "2 hours",
+   "3 hours",
+   "6 hours",
+   "8 hours",
+   "12 hours",
+   "24 hours"
+  ]
+ },
+ "q-9ec470": {
+  "q": "You must switch from high beams to low beams when an oncoming vehicle is within:",
+  "choices": {
+   "a": "500 feet",
+   "b": "700 feet",
+   "c": "900 feet"
+  },
+  "explain": "Switch to low beams when an oncoming vehicle is within 500 feet.",
+  "ref": {
+   "page": 11,
+   "section": "Using Your Headlights",
+   "quote": "Dim your high-beam headlights to low beams within 500 feet of a vehicle coming toward you"
+  },
+  "number": {
+   "what": "Low beams for an oncoming vehicle within",
+   "value": "500 feet"
+  },
+  "pool": [
+   "100 feet",
+   "200 feet",
+   "300 feet",
+   "700 feet",
+   "900 feet",
+   "1,000 feet"
+  ]
+ },
+ "q-f2ff60": {
+  "q": "You're behind another vehicle. You must switch to low beams when you're within:",
+  "choices": {
+   "a": "300 feet",
+   "b": "100 feet",
+   "c": "1,000 feet"
+  },
+  "explain": "Switch to low beams when you're within 300 feet of the vehicle ahead.",
+  "ref": {
+   "page": 11,
+   "section": "Using Your Headlights",
+   "quote": "within 300 feet of a vehicle you are following"
+  },
+  "number": {
+   "what": "Low beams when following a vehicle within",
+   "value": "300 feet"
+  },
+  "pool": [
+   "100 feet",
+   "200 feet",
+   "400 feet",
+   "500 feet",
+   "700 feet",
+   "1,000 feet"
+  ]
+ },
+ "q-e5c618": {
+  "q": "You must turn on your headlights when it's too dark to see from how far away?",
+  "choices": {
+   "a": "1,000 feet",
+   "b": "500 feet",
+   "c": "200 feet"
+  },
+  "explain": "Turn on your headlights when it's too dark to see a person or vehicle 1,000 feet away.",
+  "ref": {
+   "page": 11,
+   "section": "Using Your Headlights",
+   "quote": "When it is too dark to see from 1,000 feet away."
+  },
+  "number": {
+   "what": "Headlights on when you can't see this far",
+   "value": "1,000 feet"
+  },
+  "pool": [
+   "100 feet",
+   "200 feet",
+   "300 feet",
+   "500 feet",
+   "1,500 feet",
+   "2,000 feet"
+  ]
+ },
+ "q-b408bd": {
+  "q": "When you need your windshield wipers because of rain, fog or snow, you must also:",
+  "choices": {
+   "a": "Turn on your low-beam headlights",
+   "b": "Turn on your emergency flashers",
+   "c": "Use fog lights in place of your headlights"
+  },
+  "explain": "If the weather makes you use your wipers, you must have your headlights on.",
+  "ref": {
+   "page": 11,
+   "section": "Using Your Headlights",
+   "quote": "If you need to use your windshield wipers due to fog, rain, or snow, you must turn on your low-beam headlights."
+  }
+ },
+ "q-fc9060": {
+  "q": "When can you drive with only your parking lights on?",
+  "choices": {
+   "a": "Never",
+   "b": "30 minutes after sunset",
+   "c": "When it's foggy"
+  },
+  "explain": "Never drive with only your parking lights or fog lights on.",
+  "ref": {
+   "page": 11,
+   "section": "Using Your Headlights",
+   "quote": "It is illegal to drive using only parking lights."
+  }
+ },
+ "q-7cf0a8": {
+  "q": "Smoke or fog makes it hard to see other vehicles. Which lights should you use?",
+  "choices": {
+   "a": "Low beams",
+   "b": "High beams",
+   "c": "Parking lights only"
+  },
+  "explain": "Use your low beams. High beams reflect back and cause glare.",
+  "ref": {
+   "page": 64,
+   "section": "Fog or Heavy Smoke",
+   "quote": "Use your low-beam headlights. High-beam headlights will reflect back and cause glare."
+  }
+ },
+ "q-7622b9": {
+  "q": "At night, an oncoming driver's high beams are blinding you. You should:",
+  "choices": {
+   "a": "Look toward the right edge of your lane",
+   "b": "Look straight at the lights until the vehicle passes",
+   "c": "Turn on your high beams to remind the driver"
+  },
+  "explain": "Look toward the right edge of your lane. Don't answer with your own high beams.",
+  "ref": {
+   "page": 59,
+   "section": "Darkness",
+   "quote": "Look toward the right edge of your lane."
+  }
+ },
+ "q-a5c29e": {
+  "q": "When you drive at night on a poorly lit road, you should:",
+  "choices": {
+   "a": "Drive slowly enough to stop within the area your headlights light up",
+   "b": "Turn on the light inside the vehicle so you can see better",
+   "c": "Make the dashboard lights bright so they're easy to read"
+  },
+  "explain": "Drive slowly enough that you can stop within the distance your headlights reach.",
+  "ref": {
+   "page": 59,
+   "section": "Darkness",
+   "quote": "Make sure you can stop in the distance lit by your headlights."
+  }
+ },
+ "q-6305a0": {
+  "q": "When is it right to use your horn?",
+  "choices": {
+   "a": "To let other drivers know you're there and avoid a collision",
+   "b": "To show a slow driver in front of you that you're annoyed",
+   "c": "To hurry pedestrians across the street"
+  },
+  "explain": "Use your horn to let others know you're there.",
+  "ref": {
+   "page": 11,
+   "section": "Using Your Horn",
+   "quote": "Use your vehicle’s horn to let other drivers know you are there or warn others of a hazard."
+  }
+ },
+ "q-52fa68": {
+  "q": "When must you signal, with your lights or your arm?",
+  "choices": {
+   "a": "When you turn, change lanes, slow down or stop",
+   "b": "Only when you turn at an intersection with a traffic light",
+   "c": "Only when there's a vehicle behind you"
+  },
+  "explain": "Always signal when you turn, change lanes, slow down or stop.",
+  "ref": {
+   "page": 10,
+   "section": "Signaling",
+   "quote": "Always signal when you turn, change lanes, slow down, or stop."
+  }
+ },
+ "q-63e22b": {
+  "q": "A driver's left arm is held straight out the window. What does this hand signal mean?",
+  "choices": {
+   "a": "Left turn",
+   "b": "Right turn",
+   "c": "Slowing down or stopping"
+  },
+  "explain": "Left arm straight out: left turn. Bent up: right turn. Pointing down: slowing or stopping.",
+  "ref": {
+   "page": 10,
+   "section": "Signaling",
+   "quote": "use the hand-and-arm signals shown in the image below"
+  }
+ },
+ "q-6db703": {
+  "q": "It starts to rain on a hot day. When is the road most slippery?",
+  "choices": {
+   "a": "In the first few minutes",
+   "b": "After a few hours of rain",
+   "c": "Right after the rain stops"
+  },
+  "explain": "In the first few minutes of rain, oil on the road rises to the surface, so that's when it's most slippery.",
+  "ref": {
+   "page": 61,
+   "section": "Slippery Roads",
+   "quote": "When it starts to rain, the pavement can be very slippery."
+  }
+ },
+ "q-977325": {
+  "q": "On a slippery road, you should:",
+  "choices": {
+   "a": "Avoid fast turns and quick stops",
+   "b": "Test your tires' grip while going uphill",
+   "c": "Look at the road right in front of you"
+  },
+  "explain": "On slippery roads, drive slowly and avoid fast turns and quick stops.",
+  "ref": {
+   "page": 60,
+   "section": "Slippery Surface Skids",
+   "quote": "Avoid fast turns and quick stops."
+  }
+ },
+ "q-f25160": {
+  "q": "In icy weather, which places are usually the most slippery?",
+  "choices": {
+   "a": "Shady spots, bridges and overpasses",
+   "b": "Hilltops that are sunny all day",
+   "c": "New pavement at noon on a hot, sunny day"
+  },
+  "explain": "Ice often stays in shady spots and on bridges and overpasses.",
+  "ref": {
+   "page": 61,
+   "section": "Slippery Roads",
+   "quote": "Shade from trees or buildings can hide icy spots on cold, wet days. … Bridges and overpasses tend to freeze before the rest of the road."
+  }
+ },
+ "q-83896f": {
+  "q": "Your vehicle starts to slide on water (hydroplane). You should:",
+  "choices": {
+   "a": "Slow down gradually and not brake",
+   "b": "Brake hard",
+   "c": "Keep a steady speed to get your grip back"
+  },
+  "explain": "Don't brake. Braking suddenly can make you lose control.",
+  "ref": {
+   "page": 62,
+   "section": "Hydroplaning",
+   "quote": "Slow down gradually. • Do not use the brakes."
+  }
+ },
+ "q-24e715": {
+  "q": "Your vehicle starts to skid on a slippery road. You should:",
+  "choices": {
+   "a": "Slowly take your foot off the gas and not brake",
+   "b": "Brake as hard as you can",
+   "c": "Turn the wheel hard the opposite way"
+  },
+  "explain": "Slowly take your foot off the gas, and don't brake.",
+  "ref": {
+   "page": 60,
+   "section": "Slippery Surface Skids",
+   "quote": "Slowly remove your foot from the accelerator. 2. Do not use the brakes."
+  }
+ },
+ "q-8d7af8": {
+  "q": "Your vehicle has four-wheel antilock brakes (ABS) and you have to stop suddenly. You should:",
+  "choices": {
+   "a": "Press the brake pedal firmly and hold it down",
+   "b": "Pump the brake pedal again and again",
+   "c": "Pull the parking brake to stop faster"
+  },
+  "explain": "With ABS, press the brake firmly and keep it down. Don't pump it.",
+  "ref": {
+   "page": 60,
+   "section": "Locked Wheel Skids",
+   "quote": "Four-wheel antilock braking system (ABS), apply firm pressure on the brake pedal."
+  }
+ },
+ "q-edc6a5": {
+  "q": "A tire blows out while you're driving. You should:",
+  "choices": {
+   "a": "Hold the wheel with both hands and slowly let off the gas",
+   "b": "Brake hard to stop right away",
+   "c": "Turn the wheel hard to get onto the shoulder right away"
+  },
+  "explain": "Hold the steering wheel with both hands and ease off the gas.",
+  "ref": {
+   "page": 68,
+   "section": "Tire Blowouts",
+   "quote": "Hold the steering wheel with both hands. … Gradually release the accelerator."
+  }
+ },
+ "q-506735": {
+  "q": "Your wheels drift off the edge of the pavement. You should:",
+  "choices": {
+   "a": "Hold the wheel firmly, slow down, then steer back gently",
+   "b": "Jerk the wheel to get back on the pavement right away",
+   "c": "Brake as hard as you can to stop"
+  },
+  "explain": "Jerking the wheel could send you into oncoming traffic.",
+  "ref": {
+   "page": 68,
+   "section": "Driving Off the Pavement",
+   "quote": "Grip the steering wheel firmly. … Carefully steer back onto the pavement."
+  }
+ },
+ "q-708f8f": {
+  "q": "When there's a strong wind, you should:",
+  "choices": {
+   "a": "Slow down and not use cruise control",
+   "b": "Speed up to get through the windy stretch",
+   "c": "Use cruise control so the vehicle runs more steadily"
+  },
+  "explain": "High winds: slow down and turn off cruise control.",
+  "ref": {
+   "page": 63,
+   "section": "High Winds",
+   "quote": "Reduce your speed. … Do not use cruise control."
+  }
+ },
+ "q-e8dbd6": {
+  "q": "You come to a road covered by deep water. You should:",
+  "choices": {
+   "a": "Find another way; if you do drive through water, test your brakes after",
+   "b": "Drive through very fast so water can't get into the engine",
+   "c": "Turn off the engine and push the vehicle through"
+  },
+  "explain": "Deep water is very dangerous. If you've driven through water, test your brakes.",
+  "ref": {
+   "page": 63,
+   "section": "Flooded Roads",
+   "quote": "It is best to find another route. … test your brakes to make sure they work correctly"
+  }
+ },
+ "q-fc2d4e": {
+  "q": "Your vehicle breaks down on the freeway. You should:",
+  "choices": {
+   "a": "Pull onto the right shoulder, call 511 or use a call box, and stay inside with your seat belt on",
+   "b": "Stop in your lane, turn on your flashers and walk to find someone who can help",
+   "c": "Push it to the left shoulder and stand outside near traffic, so people can see you"
+  },
+  "explain": "Pull onto the right shoulder, call 511, then stay in your vehicle with your seat belt on.",
+  "ref": {
+   "page": 69,
+   "section": "If Your Vehicle Becomes Disabled on the Freeway",
+   "quote": "Stay inside your vehicle with your seat belt on until help arrives."
+  }
+ },
+ "q-e9b189": {
+  "q": "The fog gets so thick that you can't keep driving. You should:",
+  "choices": {
+   "a": "Pull off the road, turn on your flashers and wait for it to clear",
+   "b": "Stop in your lane and turn on your high beams",
+   "c": "Turn on your high beams to see better and keep driving as before"
+  },
+  "explain": "Pull off the road, turn on your emergency flashers and wait until the fog thins out.",
+  "ref": {
+   "page": 64,
+   "section": "Fog or Heavy Smoke",
+   "quote": "consider pulling off the road. Activate your emergency flashers and wait for conditions to improve."
+  }
+ },
+ "q-a5a990": {
+  "q": "You see a collision ahead. How do you warn drivers behind you?",
+  "choices": {
+   "a": "Turn on your emergency flashers or tap the brakes a few times",
+   "b": "Honk without stopping until you're completely past it",
+   "c": "Turn on your high beams and drive slower"
+  },
+  "explain": "Turn on your emergency flashers, lightly tap the brakes 3 or 4 times, or use a hand signal when you slow down and stop.",
+  "ref": {
+   "page": 12,
+   "section": "Using Your Emergency Flashers",
+   "quote": "Lightly tap your brake pedal three or four times."
+  }
+ },
+ "q-e27eb0": {
+  "q": "Your vehicle has trouble and you have to stop at the side of the road, but it has no emergency flashers. You should:",
+  "choices": {
+   "a": "Use your turn signals",
+   "b": "Turn on the light inside",
+   "c": "Do nothing to warn others"
+  },
+  "explain": "If your vehicle has no emergency flashers, use your turn signals.",
+  "ref": {
+   "page": 12,
+   "section": "Using Your Emergency Flashers",
+   "quote": "If your vehicle does not have emergency flashers, use your turn signals."
+  }
+ },
+ "q-b8f9fd": {
+  "q": "Your vehicle has trouble and you have to stop. Where should you not stop?",
+  "choices": {
+   "a": "Just past the top of a hill or just around a curve",
+   "b": "Far to the right, away from traffic",
+   "c": "Where drivers behind you can see you"
+  },
+  "explain": "Just over a hill or around a curve, drivers behind may not see you in time.",
+  "ref": {
+   "page": 12,
+   "section": "Using Your Emergency Flashers",
+   "quote": "Do not stop just over a hill or just around a curve."
+  }
+ },
+ "q-5be2ba": {
+  "q": "Your vehicle is stuck in snow or mud. You should:",
+  "choices": {
+   "a": "Use a low gear, keep the wheels straight and press the gas gently",
+   "b": "Press the gas hard so the wheels spin fast",
+   "c": "Turn off the engine and push"
+  },
+  "explain": "Slowly go forward, then back, without letting the wheels spin. You can also put boards or branches under the tires.",
+  "ref": {
+   "page": 62,
+   "section": "Stuck in Snow or Mud",
+   "quote": "Shift into a low gear and keep the front wheels straight. 2. Gently step on the accelerator."
+  }
+ },
+ "q-a14529": {
+  "q": "It's extremely hot. What should you do to keep the engine from overheating?",
+  "choices": {
+   "a": "Watch the temperature gauge and turn off the air conditioner",
+   "b": "Drive fast so the wind cools the engine",
+   "c": "Set the air conditioner to its coldest level"
+  },
+  "explain": "Also avoid driving at high speed for a long time.",
+  "ref": {
+   "page": 69,
+   "section": "Overheating Conditions",
+   "quote": "Watch the temperature gauge. • Avoid driving at high speeds for long periods. • Turn off the air conditioner."
+  }
+ },
+ "q-6e196f": {
+  "q": "Which statement about large trucks is true?",
+  "choices": {
+   "a": "They have large blind spots where drivers can't see other vehicles",
+   "b": "They stop faster than cars because their brakes are stronger",
+   "c": "They're easier to maneuver than cars"
+  },
+  "explain": "Large trucks have very large blind spots.",
+  "ref": {
+   "page": 42,
+   "section": "Blind Spots (the No Zone)",
+   "quote": "they also have large blind spots, also called No Zones"
+  }
+ },
+ "q-c3b181": {
+  "q": "Why should you leave extra space in front of a large truck?",
+  "choices": {
+   "a": "The truck needs more distance to stop",
+   "b": "It makes it easier for others to enter the freeway",
+   "c": "It lets other drivers slow down gradually"
+  },
+  "explain": "Large trucks take longer to stop. Don't cut in front of one and then slow down or stop suddenly.",
+  "ref": {
+   "page": 42,
+   "section": "Braking",
+   "quote": "Large vehicles and commercial trucks take longer to stop than passenger vehicles"
+  }
+ },
+ "q-889399": {
+  "q": "If you can't see a truck's side mirrors, what does it mean?",
+  "choices": {
+   "a": "The truck driver can't see you",
+   "b": "The driver can still see you on the rear camera",
+   "c": "You're at a safe distance"
+  },
+  "explain": "If you can't see the truck's side mirrors, the driver can't see you.",
+  "ref": {
+   "page": 42,
+   "section": "Blind Spots (the No Zone)",
+   "quote": "If you cannot see the truck’s side mirrors, the truck driver cannot see you."
+  }
+ },
+ "q-75a5f8": {
+  "q": "How much space must you leave when you pass a bicyclist?",
+  "choices": {
+   "a": "At least 3 feet",
+   "b": "At least 1 foot",
+   "c": "At least 10 feet"
+  },
+  "explain": "Leave at least 3 feet when you pass a bicyclist.",
+  "ref": {
+   "page": 48,
+   "section": "Passing a Bicyclist",
+   "quote": "allow at least three feet between your vehicle and the bicyclist"
+  },
+  "number": {
+   "what": "Space when passing a bicyclist",
+   "value": "3 feet"
+  },
+  "pool": [
+   "At least 1 foot",
+   "At least 2 feet",
+   "At least 4 feet",
+   "At least 5 feet",
+   "At least 6 feet",
+   "At least 10 feet"
+  ]
+ },
+ "q-428a95": {
+  "q": "What must you never do around a light rail vehicle?",
+  "choices": {
+   "a": "Turn in front of one that's coming",
+   "b": "Drive alongside the tracks",
+   "c": "Wait at a red light near the tracks"
+  },
+  "explain": "Never turn in front of an approaching light rail vehicle.",
+  "ref": {
+   "page": 44,
+   "section": "Light Rail Vehicles",
+   "quote": "Do not turn in front of light rail"
+  }
+ },
+ "q-c1487e": {
+  "q": "Smoking in a vehicle with someone under 18 inside is:",
+  "choices": {
+   "a": "Illegal, and you can be fined",
+   "b": "OK if a window is open",
+   "c": "OK if the vehicle is stopped"
+  },
+  "explain": "Don't smoke with anyone under 18 in the vehicle. You can be fined.",
+  "ref": {
+   "page": 52,
+   "section": "Other Important Roadway Information",
+   "quote": "Not smoke when a minor is in the vehicle. You can be fined."
+  }
+ },
+ "q-fbac72": {
+  "q": "When can you carry an animal in the back of a pickup truck?",
+  "choices": {
+   "a": "Only when it's properly secured or in a cage",
+   "b": "Any time, as long as the truck bed has sides",
+   "c": "Only when driving slowly on city streets"
+  },
+  "explain": "Don't carry an animal in the back unless it's properly secured.",
+  "ref": {
+   "page": 52,
+   "section": "Other Important Roadway Information",
+   "quote": "Not transport animals in the back of a pickup or other truck unless the animal is properly secured."
+  }
+ },
+ "q-ce5e61": {
+  "q": "What is the penalty for abandoning an animal on a road?",
+  "choices": {
+   "a": "A fine of up to $1,000, up to 6 months in jail, or both",
+   "b": "Only a warning the first time it happens",
+   "c": "A $50 fine and no jail"
+  },
+  "explain": "Abandoning an animal on a road is a crime. You can be fined up to $1,000, get 6 months in jail, or both.",
+  "ref": {
+   "page": 52,
+   "section": "Other Important Roadway Information",
+   "quote": "This crime is punishable by a fine of up to $1,000, six months in jail, or both."
+  },
+  "number": {
+   "what": "Abandoning an animal on a road",
+   "value": "a fine of up to $1,000, up to 6 months in jail"
+  },
+  "pool": [
+   "A fine of up to $100, up to 1 month in jail, or both",
+   "A fine of up to $500, up to 3 months in jail, or both",
+   "A fine of up to $2,000, up to 6 months in jail, or both",
+   "A fine of up to $1,000, up to 12 months in jail, or both",
+   "A fine of up to $5,000, up to 12 months in jail, or both",
+   "A fine of up to $500, up to 6 months in jail, or both"
+  ]
+ },
+ "q-8ea397": {
+  "q": "You can drive in a bike lane only when you are:",
+  "choices": {
+   "a": "Parking, entering or leaving the road, or turning within 200 feet",
+   "b": "In heavy rush hour traffic and your own lane isn't moving",
+   "c": "Sure there are no bicyclists nearby"
+  },
+  "explain": "In any other case, it's illegal to drive in a bike lane.",
+  "ref": {
+   "page": 17,
+   "section": "Bicycle Lanes",
+   "quote": "It is illegal to drive in a bicycle lane unless you are: • Parking (where permitted). • Entering or leaving the road. • Turning (within 200 feet of an intersection)."
+  },
+  "number": {
+   "what": "Driving in a bike lane to turn, within",
+   "value": "200 feet"
+  },
+  "pool": [
+   "Parking, entering or leaving the road, or turning within 50 feet",
+   "Parking, entering or leaving the road, or turning within 100 feet",
+   "Parking, entering or leaving the road, or turning within 300 feet",
+   "Parking, entering or leaving the road, or turning within 400 feet",
+   "Parking, entering or leaving the road, or turning within 500 feet"
+  ]
+ },
+ "q-147605": {
+  "q": "What does an orange and red triangle on the back of a vehicle mean?",
+  "choices": {
+   "a": "It's a slow-moving vehicle",
+   "b": "It carries a hazardous load",
+   "c": "It has children on board"
+  },
+  "explain": "These vehicles usually go 25 mph or slower.",
+  "ref": {
+   "page": 45,
+   "section": "Slow-moving Vehicles",
+   "quote": "Some slow-moving vehicles have an orange and red triangle on their back"
+  }
+ },
+ "q-0a7a08": {
+  "q": "You come up to people on horseback or livestock on the road. You should:",
+  "choices": {
+   "a": "Slow down or stop, and go on when it's safe",
+   "b": "Honk so they get out of the way",
+   "c": "Speed up to get past them quickly"
+  },
+  "explain": "It's illegal to scare horses or livestock on purpose. Follow directions from the person in charge of the animals.",
+  "ref": {
+   "page": 46,
+   "section": "Near Animals",
+   "quote": "slow down or stop and proceed when it is safe"
+  }
+ },
+ "q-5c2163": {
+  "q": "Which way must bicyclists ride?",
+  "choices": {
+   "a": "In the same direction as traffic",
+   "b": "Against traffic, to see who's coming",
+   "c": "On the sidewalk, everywhere"
+  },
+  "explain": "Bicyclists follow the same rules as drivers and ride in the same direction as traffic.",
+  "ref": {
+   "page": 47,
+   "section": "Bicyclist Responsibilities",
+   "quote": "Ride in the same direction as traffic."
+  }
+ },
+ "q-8add10": {
+  "q": "How can a bicyclist turn left?",
+  "choices": {
+   "a": "The same way drivers do, from the left turn lane",
+   "b": "Only by getting off and walking the bike across",
+   "c": "By turning left straight from the right edge"
+  },
+  "explain": "Bicyclists use hand signals and turn lanes as drivers do, or they can cross as a pedestrian.",
+  "ref": {
+   "page": 47,
+   "section": "Bicyclist Responsibilities",
+   "quote": "same way drivers do, using hand signals and turn lanes"
+  }
+ },
+ "q-ccf8d4": {
+  "q": "When do you have to wear a seat belt?",
+  "choices": {
+   "a": "Always, the driver and every passenger, if the vehicle has seat belts",
+   "b": "Only the driver has to; for passengers it's a choice",
+   "c": "Only on the freeway, not in town"
+  },
+  "explain": "The driver and all passengers must wear seat belts.",
+  "ref": {
+   "page": 65,
+   "section": "Seat Belts",
+   "quote": "You and your passengers must wear seat belts."
+  }
+ },
+ "q-7b4a8a": {
+  "q": "The driver can get a ticket when which passengers aren't wearing a seat belt?",
+  "choices": {
+   "a": "Anyone under 16",
+   "b": "Only children under 8",
+   "c": "Only people in the front seat"
+  },
+  "explain": "You can get a ticket if anyone under 16 in your vehicle isn't wearing a seat belt.",
+  "ref": {
+   "page": 65,
+   "section": "Seat Belts",
+   "quote": "If your passenger is under 16 years old, you can also get a ticket if they are not wearing their seat belt."
+  },
+  "number": {
+   "what": "The driver gets a ticket for a passenger with no seat belt who is",
+   "value": "under 16"
+  },
+  "pool": [
+   "Anyone under 8",
+   "Anyone under 10",
+   "Anyone under 12",
+   "Anyone under 14",
+   "Anyone under 18",
+   "Anyone under 21"
+  ]
+ },
+ "q-de2f00": {
+  "q": "What is the right way to wear a seat belt?",
+  "choices": {
+   "a": "Across your shoulder and chest, not under your arm or behind your back",
+   "b": "With the shoulder belt under your arm or behind your back, for comfort",
+   "c": "Just the lap belt; you can skip the shoulder belt"
+  },
+  "explain": "Wear the shoulder belt across your shoulder and chest.",
+  "ref": {
+   "page": 65,
+   "section": "Seat Belts",
+   "quote": "Do not wear the shoulder belt under your arm or behind your back."
+  }
+ },
+ "q-0dffba": {
+  "q": "A child who is under 8 years old, or less than 4 feet 9 inches tall, must:",
+  "choices": {
+   "a": "Ride in a federally approved child seat in the back seat",
+   "b": "Just wear an adult seat belt when riding in the back seat",
+   "c": "Ride in front if there's an airbag there"
+  },
+  "explain": "Under 8 years old or under 4'9\": in a child seat, in the back.",
+  "ref": {
+   "page": 66,
+   "section": "Child Restraint System and Safety Seats",
+   "quote": "Children who are under 8 years old, or who are less than 4 feet 9 inches tall: Secure in a child passenger restraint system in a rear seat."
+  }
+ },
+ "q-3e0d3b": {
+  "q": "A child under 2 years old (under 40 pounds and under 3'4\" tall) must ride:",
+  "choices": {
+   "a": "In a rear-facing child seat, not in front of an airbag",
+   "b": "In a forward-facing child seat in front, next to the driver",
+   "c": "On an adult's lap, with a seat belt on"
+  },
+  "explain": "Under 2 years old: a rear-facing seat, and never in a front seat that has an airbag.",
+  "ref": {
+   "page": 66,
+   "section": "Child Restraint System and Safety Seats",
+   "quote": "Secure in a rear-facing child passenger restraint system."
+  }
+ },
+ "q-824736": {
+  "q": "How far should the driver sit from the airbag cover on the steering wheel?",
+  "choices": {
+   "a": "At least 10 inches",
+   "b": "At least 2 inches",
+   "c": "At least 3 feet"
+  },
+  "explain": "Sit at least 10 inches from the airbag cover.",
+  "ref": {
+   "page": 67,
+   "section": "Air Bags",
+   "quote": "Ride at least 10 inches from the airbag cover"
+  },
+  "number": {
+   "what": "Distance from the airbag cover: at least",
+   "value": "10 inches"
+  },
+  "pool": [
+   "At least 2 inches",
+   "At least 4 inches",
+   "At least 5 inches",
+   "At least 6 inches",
+   "At least 8 inches",
+   "At least 12 inches",
+   "At least 18 inches"
+  ]
+ },
+ "q-e41cfb": {
+  "q": "Leaving a child 6 years old or younger alone in a vehicle is:",
+  "choices": {
+   "a": "Illegal (unless someone 12 or older is watching the child)",
+   "b": "OK if the doors are locked and the air conditioner is on",
+   "c": "OK if it's only for a few minutes"
+  },
+  "explain": "You can't leave a child 6 or younger alone in a vehicle. Whoever watches the child must be at least 12.",
+  "ref": {
+   "page": 67,
+   "section": "Unattended Children and Pets",
+   "quote": "It is illegal to leave a child who is six years old or younger unattended in a vehicle. A child may be left under the supervision of a person who is at least 12 years old."
+  },
+  "number": {
+   "what": "A child 6 or younger in a vehicle must be watched by someone at least",
+   "value": "12"
+  },
+  "pool": [
+   "Illegal (unless someone 10 or older is watching the child)",
+   "Illegal (unless someone 14 or older is watching the child)",
+   "Illegal (unless someone 16 or older is watching the child)",
+   "Illegal (unless someone 18 or older is watching the child)",
+   "Illegal (unless someone 21 or older is watching the child)"
+  ]
+ },
+ "q-10be1d": {
+  "q": "Your cell phone rings while you're driving and you have no hands-free device. You should:",
+  "choices": {
+   "a": "Not answer, and let it go to voicemail",
+   "b": "Answer, but keep it very short",
+   "c": "Wait for a red light, then answer"
+  },
+  "explain": "Don't answer. Let the call go to voicemail.",
+  "ref": {
+   "page": 70,
+   "section": "Cell Phones and Texting",
+   "quote": "Do not answer your cell phone if it rings. Let the call go to voicemail."
+  }
+ },
+ "q-640a89": {
+  "q": "How can a driver who is 18 or older use a cell phone while driving?",
+  "choices": {
+   "a": "Hands-free only; if it's mounted, with a single swipe or tap",
+   "b": "Holding it to talk, as long as the call is short",
+   "c": "Reading and sending texts in slow traffic or at a red light"
+  },
+  "explain": "It's illegal to hold a cell phone while driving. Use it hands-free only, with a single swipe or tap.",
+  "ref": {
+   "page": 71,
+   "section": "Cell Phones and Texting",
+   "quote": "Use the single swipe or touch feature on the mounted cell phone."
+  }
+ },
+ "q-8b79d8": {
+  "q": "Can you send or read text messages while driving?",
+  "choices": {
+   "a": "No",
+   "b": "Yes, at a red light",
+   "c": "Yes, if you use one hand"
+  },
+  "explain": "Don't send or read texts or emails while driving.",
+  "ref": {
+   "page": 70,
+   "section": "Cell Phones and Texting",
+   "quote": "Do not send or read text messages or emails while driving."
+  }
+ },
+ "q-aac700": {
+  "q": "Which one is illegal while driving?",
+  "choices": {
+   "a": "Wearing a headset or earplugs in both ears",
+   "b": "Wearing a headset in one ear",
+   "c": "Using cruise control in a residential district"
+  },
+  "explain": "You can't cover both ears with a headset or earplugs while driving.",
+  "ref": {
+   "page": 9,
+   "section": "Your health may affect your driving",
+   "quote": "It is illegal to wear a headset or earplugs in both ears while driving."
+  }
+ },
+ "q-d03169": {
+  "q": "What is one of the most common causes of traffic collisions?",
+  "choices": {
+   "a": "Distracted drivers",
+   "b": "Looking carefully all around",
+   "c": "Roads with less traffic"
+  },
+  "explain": "Distraction is a leading cause of collisions.",
+  "ref": {
+   "page": 77,
+   "section": "Causes of Collisions",
+   "quote": "The most common causes of collisions are: • Driver distractions."
+  }
+ },
+ "q-16f13c": {
+  "q": "What can happen if you hurt someone while driving recklessly or racing?",
+  "choices": {
+   "a": "Jail, a fine, or both",
+   "b": "Only a warning",
+   "c": "Only one point on your record"
+  },
+  "explain": "This is a crime, and you can go to jail for it.",
+  "ref": {
+   "page": 53,
+   "section": "Speed Contests and Reckless Driving",
+   "quote": "engaging in a speed contest that causes injury to another person is subject to imprisonment, a fine, or both"
+  }
+ },
+ "q-5b67ea": {
+  "q": "What can happen if you use your vehicle to run from the police and no one is hurt?",
+  "choices": {
+   "a": "Up to 1 year in county jail",
+   "b": "Only a $100 fine",
+   "c": "Nothing, if you stop later"
+  },
+  "explain": "This is a misdemeanor. If someone is seriously hurt, it can be up to 7 years in state prison (#188).",
+  "ref": {
+   "page": 53,
+   "section": "Evading Law Enforcement",
+   "quote": "This is punishable by imprisonment in a county jail for one year or less."
+  },
+  "number": {
+   "what": "Running from the police, no one hurt: up to",
+   "value": "1 year"
+  },
+  "pool": [
+   "Up to 2 years in county jail",
+   "Up to 3 years in county jail",
+   "Up to 4 years in county jail",
+   "Up to 5 years in county jail",
+   "Up to 7 years in county jail"
+  ]
+ },
+ "q-9d2e44": {
+  "q": "You're under 18 and have had your license for eight months. When can you drive alone?",
+  "choices": {
+   "a": "From 5 in the morning to 11 at night",
+   "b": "At any time",
+   "c": "From 7 in the morning to 8 at night"
+  },
+  "explain": "For the first 12 months, you can't drive between 11 p.m. and 5 a.m. (with some exceptions).",
+  "ref": {
+   "page": 4,
+   "section": "Minor’s Restrictions and Exceptions",
+   "quote": "Between 11 p.m. and 5 a.m. during the first 12 months you have your license."
+  },
+  "number": {
+   "what": "Under 18, licensed less than 12 months: can drive alone from",
+   "value": "5 in the morning to 11 at night"
+  },
+  "pool": [
+   "From 6 in the morning to 10 at night",
+   "From 7 in the morning to 9 at night",
+   "From 6 in the morning to 11 at night",
+   "From 5 in the morning to 10 at night",
+   "From 7 in the morning to 8 at night",
+   "From 4 in the morning to 12 at night"
+  ]
+ },
+ "q-d9d648": {
+  "q": "How many hours must someone under 18 practice driving with a supervising adult?",
+  "choices": {
+   "a": "50 hours, 10 of them at night",
+   "b": "20 hours",
+   "c": "100 hours, 20 of them at night"
+  },
+  "explain": "At least 50 hours with a California-licensed driver who is 25 or older, including 10 hours at night.",
+  "ref": {
+   "page": 3,
+   "section": "Applying For A Driver’s License",
+   "quote": "Practice driving for at least 50 hours with a California-licensed driver who is at least 25 years old. Ten hours must be at night."
+  },
+  "number": {
+   "what": "Practice hours with an adult (under 18)",
+   "value": "50 hours, 10 of them at night"
+  },
+  "pool": [
+   "20 hours, 5 of them at night",
+   "30 hours, 5 of them at night",
+   "40 hours, 10 of them at night",
+   "50 hours, 20 of them at night",
+   "60 hours, 10 of them at night",
+   "100 hours, 20 of them at night"
+  ]
+ },
+ "q-fdca97": {
+  "q": "You've moved. How soon must you tell the DMV your new address?",
+  "choices": {
+   "a": "Within 10 days",
+   "b": "Within 30 days",
+   "c": "Within 5 days"
+  },
+  "explain": "Tell the DMV your new address within 10 days.",
+  "ref": {
+   "page": 8,
+   "section": "Change Your Address",
+   "quote": "you must notify DMV of your new address within ten days"
+  },
+  "number": {
+   "what": "Tell the DMV your new address within",
+   "value": "10 days"
+  },
+  "pool": [
+   "Within 3 days",
+   "Within 5 days",
+   "Within 7 days",
+   "Within 14 days",
+   "Within 15 days",
+   "Within 30 days"
+  ]
+ },
+ "q-516aff": {
+  "q": "You must tell the DMV within 5 days if you:",
+  "choices": {
+   "a": "Sell or transfer your vehicle",
+   "b": "Get a traffic ticket",
+   "c": "Paint your vehicle another color"
+  },
+  "explain": "If you sell or transfer your vehicle, tell the DMV within 5 days.",
+  "ref": {
+   "page": 79,
+   "section": "Buying or Selling a Vehicle",
+   "quote": "When you sell a vehicle, you must notify DMV within five days"
+  }
+ },
+ "q-aa6484": {
+  "q": "How many times can you take the written test before you have to apply again?",
+  "choices": {
+   "a": "3 times",
+   "b": "1 time",
+   "c": "5 times"
+  },
+  "explain": "You get 3 tries for each application.",
+  "ref": {
+   "page": 5,
+   "section": "Knowledge Test",
+   "quote": "You are allowed three attempts to pass before you must reapply."
+  },
+  "number": {
+   "what": "Written test tries per application",
+   "value": "3 times"
+  },
+  "pool": [
+   "1 time",
+   "2 times",
+   "4 times",
+   "5 times",
+   "6 times",
+   "10 times"
+  ]
+ },
+ "q-85863f": {
+  "q": "Someone under 18 fails the written test. How long must they wait to take it again?",
+  "choices": {
+   "a": "7 days (not counting the day they failed)",
+   "b": "Until the next day",
+   "c": "30 days from the day they failed"
+  },
+  "explain": "A driver under 18 has to wait 7 days to retake the test.",
+  "ref": {
+   "page": 5,
+   "section": "Knowledge Test",
+   "quote": "Minors must wait seven days to retake a failed knowledge test, not including the day of the failure."
+  },
+  "number": {
+   "what": "Under 18, failed the written test: wait",
+   "value": "7 days"
+  },
+  "pool": [
+   "1 day (not counting the day they failed)",
+   "3 days (not counting the day they failed)",
+   "5 days (not counting the day they failed)",
+   "10 days (not counting the day they failed)",
+   "14 days (not counting the day they failed)",
+   "30 days (not counting the day they failed)"
+  ]
+ },
+ "q-23115f": {
+  "q": "When can the DMV consider an adult a negligent driver and suspend their license?",
+  "choices": {
+   "a": "With 4 points in 12 months, 6 in 24 months, or 8 in 36 months",
+   "b": "With 2 points in 12 months or 3 points in 24 months",
+   "c": "With 10 points in 5 years, not counting old points"
+  },
+  "explain": "The limits are 4 points in 12 months, 6 in 24 months and 8 in 36 months.",
+  "ref": {
+   "page": 54,
+   "section": "Points on Your Driver’s Record",
+   "quote": "4 points in 12 months. • 6 points in 24 months. • 8 points in 36 months."
+  },
+  "number": {
+   "what": "Points that make you a negligent driver",
+   "value": "4 points in 12 months, 6 in 24 months, or 8 in 36 months"
+  },
+  "pool": [
+   "With 2 points in 12 months, 3 in 24 months, or 4 in 36 months",
+   "With 3 points in 12 months, 5 in 24 months, or 7 in 36 months",
+   "With 5 points in 12 months, 7 in 24 months, or 9 in 36 months",
+   "With 6 points in 12 months, 8 in 24 months, or 10 in 36 months",
+   "With 4 points in 12 months, 5 in 24 months, or 6 in 36 months",
+   "With 3 points in 12 months, 4 in 24 months, or 5 in 36 months"
+  ]
+ },
+ "q-985fc9": {
+  "q": "A driver runs from the police on purpose and seriously injures someone. What can happen?",
+  "choices": {
+   "a": "Up to 7 years in state prison",
+   "b": "A fine of less than $1,000",
+   "c": "An anger management class"
+  },
+  "explain": "Causing a serious injury while running from the police can mean up to 7 years in state prison.",
+  "ref": {
+   "page": 53,
+   "section": "Evading Law Enforcement",
+   "quote": "is subject to imprisonment in a state prison for up to seven years"
+  },
+  "number": {
+   "what": "Running from the police, someone seriously hurt: up to",
+   "value": "7 years"
+  },
+  "pool": [
+   "Up to 1 year in state prison",
+   "Up to 2 years in state prison",
+   "Up to 3 years in state prison",
+   "Up to 5 years in state prison",
+   "Up to 10 years in state prison",
+   "Up to 15 years in state prison"
+  ]
+ },
+ "q-a69e7a": {
+  "q": "For a driver 21 or older, driving is illegal at what blood alcohol concentration (BAC)?",
+  "choices": {
+   "a": "0.08% or higher",
+   "b": "0.10% or higher",
+   "c": "0.05% or higher"
+  },
+  "explain": "21 or older: a BAC of 0.08% or higher is illegal.",
+  "ref": {
+   "page": 73,
+   "section": "Blood Alcohol Concentration (BAC) Limits",
+   "quote": "0.08% or higher if you are over 21 years old."
+  },
+  "number": {
+   "what": "BAC limit, 21 or older",
+   "value": "0.08%"
+  },
+  "pool": [
+   "0.01% or higher",
+   "0.04% or higher",
+   "0.05% or higher",
+   "0.06% or higher",
+   "0.10% or higher",
+   "0.12% or higher"
+  ]
+ },
+ "q-7de035": {
+  "q": "For a driver under 21, driving is illegal at what blood alcohol concentration (BAC)?",
+  "choices": {
+   "a": "0.01% or higher",
+   "b": "0.05% or higher",
+   "c": "0.08% or higher"
+  },
+  "explain": "Under 21: 0.01% or higher.",
+  "ref": {
+   "page": 73,
+   "section": "Blood Alcohol Concentration (BAC) Limits",
+   "quote": "0.01% or higher if you are under 21 years old."
+  },
+  "number": {
+   "what": "BAC limit, under 21",
+   "value": "0.01%"
+  },
+  "pool": [
+   "0.02% or higher",
+   "0.03% or higher",
+   "0.04% or higher",
+   "0.05% or higher",
+   "0.08% or higher"
+  ]
+ },
+ "q-28afe1": {
+  "q": "If you're paid to drive passengers, or drive a vehicle that needs a commercial license, driving is illegal at what blood alcohol concentration (BAC)?",
+  "choices": {
+   "a": "0.04% or higher",
+   "b": "0.08% or higher",
+   "c": "0.01% or higher"
+  },
+  "explain": "Paid passengers or a commercial vehicle: 0.04%.",
+  "ref": {
+   "page": 73,
+   "section": "Blood Alcohol Concentration (BAC) Limits",
+   "quote": "0.04% or higher if you are driving a passenger for hire."
+  },
+  "number": {
+   "what": "BAC limit, paid passengers or commercial vehicle",
+   "value": "0.04%"
+  },
+  "pool": [
+   "0.01% or higher",
+   "0.02% or higher",
+   "0.05% or higher",
+   "0.06% or higher",
+   "0.08% or higher",
+   "0.10% or higher"
+  ]
+ },
+ "q-89eb82": {
+  "q": "By driving in California, you've already agreed to a breath, blood or urine test. When does this apply?",
+  "choices": {
+   "a": "When an officer suspects you of DUI (driving under the influence of alcohol or drugs)",
+   "b": "Only when you really have been drinking and an officer stops you",
+   "c": "Only when you cause a collision in which someone is hurt or killed"
+  },
+  "explain": "This is implied consent: by driving in California, you agree to be tested if you're suspected of DUI.",
+  "ref": {
+   "page": 74,
+   "section": "DUI Arrests",
+   "quote": "you consent to a breath, blood, or urine test if a law enforcement officer suspects you of DUI"
+  }
+ },
+ "q-2dd9f6": {
+  "q": "What happens if you refuse an alcohol test when you're suspected of DUI (driving under the influence of alcohol or drugs)?",
+  "choices": {
+   "a": "The DMV will suspend or revoke your license for 1 year",
+   "b": "Nothing, if you later prove you weren't drunk",
+   "c": "You only pay a $100 fine and keep your license"
+  },
+  "explain": "If you refuse the test, your license is suspended or revoked for 1 year.",
+  "ref": {
+   "page": 72,
+   "section": "Alcohol and Drugs",
+   "quote": "DMV will suspend or revoke your driving privilege for one year"
+  },
+  "number": {
+   "what": "Refusing an alcohol test: no license for",
+   "value": "1 year"
+  },
+  "pool": [
+   "The DMV will suspend or revoke your license for 2 years",
+   "The DMV will suspend or revoke your license for 3 years",
+   "The DMV will suspend or revoke your license for 4 years",
+   "The DMV will suspend or revoke your license for 5 years"
+  ]
+ },
+ "q-669fc6": {
+  "q": "Where in your vehicle can you keep an open bottle of alcohol?",
+  "choices": {
+   "a": "In the trunk, or where no one sits",
+   "b": "Under the front seat, if the cap is back on",
+   "c": "In the glove box in front of the passenger"
+  },
+  "explain": "Open alcohol has to be in the trunk or where no one sits. The glove box isn't allowed either.",
+  "ref": {
+   "page": 72,
+   "section": "Use or Possession of Alcohol or Cannabis Products in a Vehicle",
+   "quote": "If it is open, you must keep the container in the trunk or place where passengers do not sit."
+  }
+ },
+ "q-c02267": {
+  "q": "When can a driver under 21 carry alcohol in the vehicle?",
+  "choices": {
+   "a": "When someone 21 or older is along",
+   "b": "When the bottle has never been opened",
+   "c": "Never, no matter what"
+  },
+  "explain": "A driver under 21 can't carry alcohol in the vehicle unless someone 21 or older is with them.",
+  "ref": {
+   "page": 75,
+   "section": "Drivers Under 21",
+   "quote": "You may not carry any alcohol beverage inside a vehicle unless an individual who is 21 years old or older is with you."
+  }
+ },
+ "q-2cbfd3": {
+  "q": "You've been arrested for DUI (driving under the influence of alcohol or drugs). How soon can you ask for a DMV administrative hearing?",
+  "choices": {
+   "a": "Within 10 days",
+   "b": "Within 30 days",
+   "c": "Within 5 days"
+  },
+  "explain": "Ask for the hearing within 10 days.",
+  "ref": {
+   "page": 74,
+   "section": "DUI Arrests",
+   "quote": "You may request a DMV administrative hearing within 10 days from the date of your arrest."
+  },
+  "number": {
+   "what": "Ask for a DMV hearing after a DUI arrest within",
+   "value": "10 days"
+  },
+  "pool": [
+   "Within 3 days",
+   "Within 5 days",
+   "Within 7 days",
+   "Within 14 days",
+   "Within 15 days",
+   "Within 30 days"
+  ]
+ },
+ "q-07fada": {
+  "q": "What if you drive after taking a prescription or over-the-counter medicine that makes you sleepy?",
+  "choices": {
+   "a": "You can still be convicted of DUI (driving under the influence of alcohol or drugs) if you can't drive safely",
+   "b": "It's fine, because a doctor prescribed it for you",
+   "c": "It's fine; only illegal drugs count"
+  },
+  "explain": "The law doesn't separate illegal drugs from medicine you get from a doctor or pharmacy.",
+  "ref": {
+   "page": 72,
+   "section": "Alcohol and Drugs",
+   "quote": "The law does not see a difference between illegal drugs and medications you get from a doctor or pharmacy."
+  }
+ },
+ "q-f6b94e": {
+  "q": "Smoking or eating a cannabis product while driving is:",
+  "choices": {
+   "a": "Illegal",
+   "b": "Legal, because cannabis is legal in California",
+   "c": "OK if it's only a little"
+  },
+  "explain": "It's illegal to drink alcohol, or to smoke or eat cannabis, while driving.",
+  "ref": {
+   "page": 72,
+   "section": "Use or Possession of Alcohol or Cannabis Products in a Vehicle",
+   "quote": "It is illegal to drink any alcohol, to smoke or eat a cannabis product while you are driving"
+  }
+ },
+ "q-d2b1e7": {
+  "q": "How long does a DUI (driving under the influence of alcohol or drugs) conviction stay on your driving record?",
+  "choices": {
+   "a": "10 years",
+   "b": "3 years",
+   "c": "Your whole life"
+  },
+  "explain": "Every DUI conviction stays on your record for 10 years.",
+  "ref": {
+   "page": 74,
+   "section": "DUI Convictions",
+   "quote": "All DUI convictions remain on your driver’s record for 10 years."
+  },
+  "number": {
+   "what": "A DUI stays on your driving record for",
+   "value": "10 years"
+  },
+  "pool": [
+   "1 year",
+   "3 years",
+   "5 years",
+   "7 years",
+   "15 years",
+   "20 years"
+  ]
+ },
+ "q-4b6484": {
+  "q": "What is the least liability insurance you must have in California now?",
+  "choices": {
+   "a": "$30,000 for one person / $60,000 for more than one / $15,000 for property",
+   "b": "$15,000 for one person / $30,000 for more than one / $5,000 for property",
+   "c": "$50,000 for one person / $100,000 for more than one / $25,000 for property"
+  },
+  "explain": "Since 2025 the minimum is 30,000/60,000/15,000. Many old practice tests still say 15/30/5, which is outdated.",
+  "ref": {
+   "page": 76,
+   "section": "Insurance Requirements",
+   "quote": "$30,000 for a single death or injury. • $60,000 for death or injury to more than one person. • $15,000 for property damage."
+  },
+  "number": {
+   "what": "Minimum insurance",
+   "value": "$30,000 for one person / $60,000 for more than one / $15,000 for property"
+  },
+  "pool": [
+   "$15,000 for one person / $30,000 for more than one / $5,000 for property",
+   "$25,000 for one person / $50,000 for more than one / $10,000 for property",
+   "$50,000 for one person / $100,000 for more than one / $25,000 for property",
+   "$20,000 for one person / $40,000 for more than one / $10,000 for property",
+   "$30,000 for one person / $50,000 for more than one / $10,000 for property",
+   "$100,000 for one person / $300,000 for more than one / $50,000 for property"
+  ]
+ },
+ "q-f4b7e4": {
+  "q": "When must you send an SR-1 form to the DMV within 10 days?",
+  "choices": {
+   "a": "After a collision with more than $1,000 in damage, or anyone hurt or killed",
+   "b": "When your vehicle fails its smog check",
+   "c": "When you change insurance companies during the year"
+  },
+  "explain": "Report it to the DMV within 10 days if there's more than $1,000 in damage or anyone was hurt or killed.",
+  "ref": {
+   "page": 78,
+   "section": "Reporting a Collision",
+   "quote": "The collision caused more than $1,000 in damage to property. • Anyone was injured or killed."
+  },
+  "number": {
+   "what": "Send an SR-1 form when the damage is more than",
+   "value": "$1,000"
+  },
+  "pool": [
+   "After a collision with more than $200 in damage, or anyone hurt or killed",
+   "After a collision with more than $500 in damage, or anyone hurt or killed",
+   "After a collision with more than $750 in damage, or anyone hurt or killed",
+   "After a collision with more than $1,500 in damage, or anyone hurt or killed",
+   "After a collision with more than $2,000 in damage, or anyone hurt or killed",
+   "After a collision with more than $2,500 in damage, or anyone hurt or killed"
+  ]
+ },
+ "q-e59f21": {
+  "q": "After a collision that has to be reported, who must file an SR-1 report?",
+  "choices": {
+   "a": "Each driver involved, whether or not they caused it",
+   "b": "Only the driver who caused it, not the other one",
+   "c": "Only the insurance companies"
+  },
+  "explain": "Each driver must file, whether or not they caused the collision.",
+  "ref": {
+   "page": 78,
+   "section": "Reporting a Collision",
+   "quote": "You (or your representative) must file a report whether or not you caused the collision."
+  }
+ },
+ "q-9e63e9": {
+  "q": "Someone is hurt or killed in a collision. How soon must you report it to the police?",
+  "choices": {
+   "a": "Within 24 hours",
+   "b": "Within 10 days",
+   "c": "Within 1 week"
+  },
+  "explain": "Report it to the police within 24 hours if anyone is hurt or killed.",
+  "ref": {
+   "page": 77,
+   "section": "What to Do if You Are in a Collision",
+   "quote": "You must make a report to law enforcement within 24 hours of the collision if anyone is injured or killed."
+  },
+  "number": {
+   "what": "Report an injury or death to the police within",
+   "value": "24 hours"
+  },
+  "pool": [
+   "Within 1 hour",
+   "Within 6 hours",
+   "Within 12 hours",
+   "Within 36 hours",
+   "Within 48 hours",
+   "Within 72 hours"
+  ]
+ },
+ "q-70b12a": {
+  "q": "You hit a parked vehicle and can't find the owner. You must:",
+  "choices": {
+   "a": "Leave a note with your name and address, and tell the police",
+   "b": "Drive away if it's just a small scratch and no one saw",
+   "c": "Take a photo and then drive away"
+  },
+  "explain": "Leave a note with your name and address, and report it to the police.",
+  "ref": {
+   "page": 77,
+   "section": "What to Do if You Are in a Collision",
+   "quote": "If you cannot find the owner, leave a note with your name, phone number, and address."
+  }
+ },
+ "q-335511": {
+  "q": "You're in a collision and have no insurance, even if it wasn't your fault. How long can your license be suspended?",
+  "choices": {
+   "a": "Up to 4 years",
+   "b": "30 days",
+   "c": "Not at all if it wasn't your fault"
+  },
+  "explain": "If you're in a collision without insurance, your license can be suspended for up to four years.",
+  "ref": {
+   "page": 76,
+   "section": "Driving Without Insurance",
+   "quote": "Your driving privilege will be suspended for up to four years if you are in a collision and do not have proper insurance coverage."
+  },
+  "number": {
+   "what": "A collision with no insurance: license suspended for up to",
+   "value": "4 years"
+  },
+  "pool": [
+   "Up to 1 year",
+   "Up to 2 years",
+   "Up to 3 years",
+   "Up to 5 years",
+   "Up to 6 years"
+  ]
+ }
+}

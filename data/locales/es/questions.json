@@ -1,1 +1,3328 @@
-{}
+{
+ "q-891b64": {
+  "q": "¿Qué significa una luz roja intermitente en una intersección?",
+  "choices": {
+   "a": "Haga alto total y siga cuando sea seguro",
+   "b": "Reduzca la velocidad y siga con cuidado, sin necesidad de parar",
+   "c": "Pare y espere a que la luz cambie a verde"
+  },
+  "explain": "Una luz roja intermitente es como una señal de ALTO (STOP): pare por completo y siga cuando sea seguro.",
+  "ref": {
+   "page": 33,
+   "section": "Semáforos",
+   "quote": "Después de parar, prosiga cuando sea seguro."
+  }
+ },
+ "q-0b455e": {
+  "q": "¿Qué debe hacer ante una luz amarilla intermitente?",
+  "choices": {
+   "a": "Reducir la velocidad y seguir con precaución",
+   "b": "Hacer alto total, como en una señal de ALTO (STOP), y luego seguir",
+   "c": "Parar y esperar la luz verde"
+  },
+  "explain": "Una luz amarilla intermitente es una advertencia: reduzca la velocidad y siga con cuidado.",
+  "ref": {
+   "page": 34,
+   "section": "Semáforos",
+   "quote": "Reduzca la velocidad y esté alerta. No necesita parar."
+  }
+ },
+ "q-41f78e": {
+  "q": "¿Qué significa una luz amarilla fija?",
+  "choices": {
+   "a": "El semáforo está por cambiar a rojo; pare si puede hacerlo de manera segura",
+   "b": "Acelere para pasar la intersección antes de que cambie a rojo",
+   "c": "El semáforo está por cambiar a verde; prepárese para avanzar"
+  },
+  "explain": "La luz amarilla significa PRECAUCIÓN: el semáforo está por cambiar a rojo.",
+  "ref": {
+   "page": 33,
+   "section": "Semáforos",
+   "quote": "el semáforo está a punto de cambiar a rojo"
+  }
+ },
+ "q-517901": {
+  "q": "Está parado ante una flecha roja y quiere dar vuelta a la derecha. Usted debe:",
+  "choices": {
+   "a": "Esperar; no puede dar vuelta mientras la flecha esté en rojo",
+   "b": "Dar vuelta después de hacer alto total si no viene nadie",
+   "c": "Dar vuelta si no hay peatones"
+  },
+  "explain": "No se puede dar vuelta con flecha roja, ni siquiera a la derecha.",
+  "ref": {
+   "page": 18,
+   "section": "Vuelta a la derecha con el semáforo en flecha roja",
+   "quote": "No puede dar vuelta a la derecha si se encuentra ante un semáforo en flecha roja."
+  }
+ },
+ "q-0c0982": {
+  "q": "¿Qué le indica una flecha amarilla fija?",
+  "choices": {
+   "a": "Su turno protegido para dar vuelta está por terminar; prepárese para parar",
+   "b": "Puede dar vuelta y el tráfico en sentido contrario debe parar",
+   "c": "Solo puede dar vuelta en U, no una vuelta normal"
+  },
+  "explain": "La flecha amarilla indica que su vuelta protegida (con el tráfico contrario parado) está por terminar. Prepárese para parar.",
+  "ref": {
+   "page": 33,
+   "section": "Semáforos",
+   "quote": "Una flecha amarilla significa que se está terminando el turno amparado para dar vuelta."
+  }
+ },
+ "q-44a473": {
+  "q": "¿Qué significa una flecha amarilla intermitente?",
+  "choices": {
+   "a": "Puede dar vuelta, pero debe ceder el paso al tráfico contrario y a los peatones",
+   "b": "Tiene una vuelta protegida; los demás vehículos deben parar",
+   "c": "No puede dar vuelta en esa dirección hasta que la luz cambie a verde"
+  },
+  "explain": "Con la flecha amarilla intermitente puede dar vuelta, pero los demás no están parados, así que usted debe ceder el paso.",
+  "ref": {
+   "page": 34,
+   "section": "Semáforos",
+   "quote": "Puede dar vuelta, pero la vuelta no está amparada del resto del tráfico."
+  }
+ },
+ "q-149799": {
+  "q": "Un semáforo está apagado y no funciona. Usted debe:",
+  "choices": {
+   "a": "Parar como si hubiera señales de ALTO (STOP) en todas las direcciones y seguir cuando sea seguro",
+   "b": "Reducir la velocidad y parar solo si ve que viene alguien",
+   "c": "Seguir si va por la calle más grande; los de la calle pequeña esperan"
+  },
+  "explain": "Si el semáforo no funciona, actúe como si la intersección tuviera señales de ALTO (STOP) en todas las direcciones.",
+  "ref": {
+   "page": 34,
+   "section": "Semáforo apagado",
+   "quote": "pare como si la intersección estuviera controlada por una señal de ALTO en todas las direcciones"
+  }
+ },
+ "q-9ac56b": {
+  "q": "¿Es legal dar vuelta a la derecha con el semáforo en rojo?",
+  "choices": {
+   "a": "Sí, después de hacer alto total y ceder el paso, a menos que una señal lo prohíba",
+   "b": "No, en California nunca se puede dar vuelta a la derecha en rojo",
+   "c": "Sí, y basta con reducir la velocidad si no viene nadie"
+  },
+  "explain": "Puede dar vuelta a la derecha en rojo después de hacer alto total, a menos que haya una señal de NO TURN ON RED.",
+  "ref": {
+   "page": 33,
+   "section": "Semáforos",
+   "quote": "Se detiene en la línea de alto o línea límite, cede el paso a los peatones y da vuelta cuando sea seguro."
+  }
+ },
+ "q-e1d9b7": {
+  "q": "¿Cuándo puede dar vuelta a la izquierda con el semáforo en rojo?",
+  "choices": {
+   "a": "De una calle de un solo sentido a otra de un solo sentido, después de hacer alto total",
+   "b": "Siempre que la calle esté libre y no haya peatones",
+   "c": "Nunca, ni siquiera entre dos calles de un solo sentido"
+  },
+  "explain": "Solo se puede dar vuelta a la izquierda en rojo de una calle de un solo sentido a otra igual, a menos que una señal lo prohíba.",
+  "ref": {
+   "page": 20,
+   "section": "Vuelta a la izquierda con semáforo en rojo",
+   "quote": "cuando va a dar vuelta desde una calle de un solo sentido a una calle de un solo sentido"
+  }
+ },
+ "q-8589a8": {
+  "q": "¿Dónde debe parar ante una señal de ALTO (STOP)?",
+  "choices": {
+   "a": "Por completo, en la línea límite o antes del cruce peatonal",
+   "b": "En ningún lugar; basta con ir más despacio si no viene nadie",
+   "c": "En medio de la intersección, para ver mejor"
+  },
+  "explain": "Haga alto total en la línea límite o antes del cruce peatonal.",
+  "ref": {
+   "page": 35,
+   "section": "Señal de alto (STOP)",
+   "quote": "Haga alto total antes de entrar al cruce peatonal o línea límite."
+  }
+ },
+ "q-68ee91": {
+  "q": "¿Qué le indica una señal de CEDER EL PASO (YIELD)?",
+  "choices": {
+   "a": "Reducir la velocidad y estar listo para parar y ceder el paso",
+   "b": "Hacer siempre alto total, como en una señal de ALTO (STOP)",
+   "c": "Pasar primero, porque los de la otra calle deben parar por usted"
+  },
+  "explain": "Señal de CEDER EL PASO (YIELD): reduzca la velocidad y esté listo para parar y dejar pasar a los demás.",
+  "ref": {
+   "page": 38,
+   "section": "Señal roja de ceder el paso (YIELD)",
+   "quote": "esté listo a parar para dejar que otros vehículos, ciclistas o peatones pasen antes de proseguir"
+  }
+ },
+ "q-c5e6fe": {
+  "q": "¿Qué le indica una señal de cinco lados?",
+  "choices": {
+   "a": "Está cerca de una escuela; maneje despacio y pare si cruzan niños",
+   "b": "Hay una zona de obras más adelante; vaya despacio y fíjese en los obreros",
+   "c": "Hay vías del tren más adelante; prepárese para parar"
+  },
+  "explain": "La señal de cinco lados indica que hay una escuela cerca.",
+  "ref": {
+   "page": 38,
+   "section": "Señal de 5 lados",
+   "quote": "Está cerca de una escuela. Circule despacio y pare si hay niños en el cruce peatonal."
+  }
+ },
+ "q-7dc736": {
+  "q": "¿Qué le indica una señal circular amarilla y negra, o una en forma de X?",
+  "choices": {
+   "a": "Se acerca a un cruce de tren",
+   "b": "Se acerca a una intersección con semáforo",
+   "c": "Se acerca a una zona de hospital; no haga ruido"
+  },
+  "explain": "La señal circular amarilla y negra o en forma de X advierte que hay un cruce de tren más adelante.",
+  "ref": {
+   "page": 38,
+   "section": "Señal circular amarilla y negra o en forma de X",
+   "quote": "Se aproxima a un paso a nivel."
+  }
+ },
+ "q-32e96f": {
+  "q": "¿Para qué se usan casi siempre las señales amarillas en forma de rombo?",
+  "choices": {
+   "a": "Para advertir de condiciones o peligros más adelante",
+   "b": "Para dar una orden que todos los conductores deben cumplir",
+   "c": "Para indicar servicios como gasolineras y restaurantes"
+  },
+  "explain": "La señal en forma de rombo advierte de un peligro más adelante.",
+  "ref": {
+   "page": 38,
+   "section": "Señal en forma de rombo",
+   "quote": "Le advierte que se aproxima a condiciones y peligros específicos."
+  }
+ },
+ "q-ad3fde": {
+  "q": "Ve una señal anaranjada y conos en la autopista. Usted debe:",
+  "choices": {
+   "a": "Tener cuidado, porque hay obreros y maquinaria más adelante",
+   "b": "Acelerar para pasar antes de que se acabe el carril",
+   "c": "Cambiarse de carril y seguir a la misma velocidad"
+  },
+  "explain": "Las señales anaranjadas marcan una zona de obras. Vaya despacio y con cuidado.",
+  "ref": {
+   "page": 49,
+   "section": "Obreros y zonas de obras viales",
+   "quote": "Verá señales y letreros de advertencia que le indicarán cuando haya obreros, equipo de marcha lenta y carriles cerrados más adelante."
+  }
+ },
+ "q-ba16d1": {
+  "q": "Un peatón sigue en el cruce peatonal. La señal DON'T WALK está intermitente y su semáforo cambia a verde. Usted debe:",
+  "choices": {
+   "a": "Esperar a que el peatón termine de cruzar",
+   "b": "Esperar a que el peatón le haga una seña para pasar",
+   "c": "Avanzar, porque su semáforo está en verde"
+  },
+  "explain": "El peatón que todavía está en el cruce tiene la preferencia de paso.",
+  "ref": {
+   "page": 35,
+   "section": "Semáforos o señales peatonales",
+   "quote": "Los conductores deben ceder el paso a los peatones, aun si el semáforo peatonal que dice “DON’T WALK” está intermitente."
+  }
+ },
+ "q-b498fc": {
+  "q": "¿Cuándo debe obedecer a una persona que dirige el tráfico, como un guardia escolar?",
+  "choices": {
+   "a": "En todo momento",
+   "b": "Solo cuando hay niños frente a la escuela",
+   "c": "Solo en horas de clase"
+  },
+  "explain": "Siempre debe obedecer a la persona que dirige el tráfico.",
+  "ref": {
+   "page": 50,
+   "section": "En proximidad de niños",
+   "quote": "Asegúrese de obedecer sus instrucciones en todo momento."
+  }
+ },
+ "q-eec890": {
+  "q": "Ve esta señal en una intersección. Usted no puede:",
+  "choices": {
+   "a": "Dar vuelta en U",
+   "b": "Dar vuelta a la izquierda",
+   "c": "Dar vuelta a la derecha"
+  },
+  "explain": "Un círculo rojo con una línea cruzada significa \"prohibido\". La flecha en forma de U es una vuelta en U.",
+  "ref": {
+   "page": 36,
+   "section": "Señales regulatorias rojas y blancas",
+   "quote": "Prohibido dar vuelta en U"
+  }
+ },
+ "q-7957a6": {
+  "q": "¿Qué significa esta señal?",
+  "choices": {
+   "a": "Prohibido dar vuelta a la izquierda",
+   "b": "Solo se puede dar vuelta a la izquierda",
+   "c": "Prohibido dar vuelta en U"
+  },
+  "explain": "Un círculo rojo con una línea cruzada significa \"prohibido\". La flecha doblada a la izquierda es una vuelta a la izquierda.",
+  "ref": {
+   "page": 36,
+   "section": "Señales regulatorias rojas y blancas",
+   "quote": "Prohibido dar vuelta a la izquierda"
+  }
+ },
+ "q-86876c": {
+  "q": "¿Qué significan dos juegos de líneas amarillas dobles y continuas, separados por 2 pies o más?",
+  "choices": {
+   "a": "Son como un muro; no las cruce",
+   "b": "Separan carriles que van en la misma dirección",
+   "c": "Marcan un carril de transporte colectivo (HOV)"
+  },
+  "explain": "Dos juegos de líneas amarillas dobles separados por 2 pies o más se consideran un muro. No lo cruce.",
+  "ref": {
+   "page": 13,
+   "section": "Líneas amarillas dobles y continuas",
+   "quote": "separadas por un espacio de dos pies o más se consideran como si fueran un muro. No maneje sobre este “muro” ni lo cruce"
+  }
+ },
+ "q-fffd9c": {
+  "q": "¿Qué significa una línea amarilla discontinua de su lado de la vía?",
+  "choices": {
+   "a": "Puede rebasar si es seguro",
+   "b": "No puede rebasar",
+   "c": "El carril es solo para autobuses"
+  },
+  "explain": "Línea amarilla discontinua de su lado: puede rebasar cuando sea seguro.",
+  "ref": {
+   "page": 13,
+   "section": "Línea amarilla discontinua",
+   "quote": "Una línea amarilla discontinua indica que se puede rebasar, si la línea discontinua está del lado del carril por el que circula."
+  }
+ },
+ "q-ca2015": {
+  "q": "¿Qué significa una línea amarilla continua de su lado de la vía?",
+  "choices": {
+   "a": "No puede rebasar",
+   "b": "Puede rebasar si no viene nadie en sentido contrario",
+   "c": "Es un carril central para dar vuelta a la izquierda"
+  },
+  "explain": "Línea continua de su lado: no rebase.",
+  "ref": {
+   "page": 13,
+   "section": "Línea amarilla continua",
+   "quote": "No rebase al vehículo que vaya delante de usted si solo hay un carril de tráfico que va en su misma dirección y hay una línea amarilla continua de su lado de la carretera."
+  }
+ },
+ "q-25b8fe": {
+  "q": "¿Qué significan las líneas amarillas dobles y continuas en el centro de la vía?",
+  "choices": {
+   "a": "No puede cruzarlas para rebasar",
+   "b": "Puede cruzarlas para rebasar cuando sea seguro",
+   "c": "Marcan un carril para dar vuelta a la izquierda"
+  },
+  "explain": "No cruce las líneas amarillas dobles y continuas, excepto para dar vuelta a la izquierda hacia una entrada o camino particular, o en U donde se permita.",
+  "ref": {
+   "page": 13,
+   "section": "Líneas amarillas dobles y continuas",
+   "quote": "No cruce líneas amarillas dobles y continuas."
+  }
+ },
+ "q-d068dc": {
+  "q": "¿Para qué sirven las líneas blancas discontinuas?",
+  "choices": {
+   "a": "Separan carriles en la misma dirección; puede cambiar de carril cuando sea seguro",
+   "b": "Separan el tráfico en sentidos contrarios; puede cruzarlas para rebasar cuando sea seguro",
+   "c": "Indican que no puede cambiar de carril, excepto por un vehículo de emergencia"
+  },
+  "explain": "Las líneas blancas discontinuas separan carriles que van en la misma dirección.",
+  "ref": {
+   "page": 14,
+   "section": "Línea blanca discontinua",
+   "quote": "Una línea blanca discontinua separa carriles de tráfico de dos o más carriles que circulan en el mismo sentido."
+  }
+ },
+ "q-824a34": {
+  "q": "¿Para qué sirve el carril central para dar vuelta a la izquierda en una calle de doble sentido?",
+  "choices": {
+   "a": "Para prepararse a dar vuelta a la izquierda, o en U donde se permita",
+   "b": "Para rebasar a los vehículos que van despacio delante de usted",
+   "c": "Para seguir recto hasta la siguiente intersección cuando hay mucho tráfico"
+  },
+  "explain": "No use el carril central para circular normalmente ni para rebasar.",
+  "ref": {
+   "page": 16,
+   "section": "Carril central para dar vuelta a la izquierda",
+   "quote": "Úselo para prepararse o para dar vuelta a la izquierda o vuelta en U. No es un carril normal de tráfico ni un carril para rebasar."
+  }
+ },
+ "q-6736f8": {
+  "q": "¿Quién puede usar un carril HOV (de transporte colectivo) en la autopista?",
+  "choices": {
+   "a": "Transporte colectivo, autobuses, motocicletas y vehículos con etiqueta",
+   "b": "Cualquier vehículo, pero solo en las horas pico de la mañana",
+   "c": "Solo camiones grandes y vehículos con remolques lentos"
+  },
+  "explain": "Los carriles HOV son para transporte colectivo, autobuses, motocicletas y vehículos de baja emisión con etiqueta.",
+  "ref": {
+   "page": 15,
+   "section": "Carril de transporte colectivo",
+   "quote": "Un carril HOV es un carril especial solo para el uso de transporte colectivo, autobuses, motocicletas o vehículos de baja emisión contaminante con etiquetas."
+  }
+ },
+ "q-38785b": {
+  "q": "Quiere dar vuelta a la derecha en la próxima intersección y hay una ciclovía. Usted debe:",
+  "choices": {
+   "a": "Entrar a la ciclovía cuando sea seguro y luego dar vuelta",
+   "b": "Dar vuelta desde su carril sin entrar a la ciclovía",
+   "c": "Esperar a que termine la ciclovía y luego dar vuelta"
+  },
+  "explain": "Para dar vuelta a la derecha, entre a la ciclovía a no más de 200 pies de la vuelta.",
+  "ref": {
+   "page": 18,
+   "section": "Vuelta a la derecha",
+   "quote": "Puede circular en una ciclovía, cuando esté a 200 pies de distancia de donde va a dar vuelta."
+  }
+ },
+ "q-53942e": {
+  "q": "¿Para qué se usa normalmente el carril izquierdo en una vía de varios carriles?",
+  "choices": {
+   "a": "Para rebasar o dar vuelta a la izquierda",
+   "b": "Para vehículos más lentos que los demás",
+   "c": "Para paradas cortas"
+  },
+  "explain": "Use el carril izquierdo para rebasar o dar vuelta a la izquierda.",
+  "ref": {
+   "page": 15,
+   "section": "Elegir un carril",
+   "quote": "Use el carril izquierdo para rebasar o dar vuelta a la izquierda."
+  }
+ },
+ "q-f8f705": {
+  "q": "¿Cuál es la manera correcta de cambiar de carril?",
+  "choices": {
+   "a": "Señalizar, mirar los espejos y el punto ciego, y luego cambiar de carril",
+   "b": "Señalizar, mirar los dos espejos y cambiar de carril enseguida",
+   "c": "Mirar los espejos y sobre el hombro, y cambiar de carril sin señalizar"
+  },
+  "explain": "Siempre señalice, mire los espejos y revise el punto ciego sobre el hombro.",
+  "ref": {
+   "page": 15,
+   "section": "Cambiar de carril",
+   "quote": "Mire sobre su hombro en la dirección en que planea ir para asegurarse que el carril al que se quiere cambiar esté despejado."
+  }
+ },
+ "q-8a9694": {
+  "q": "Va en el carril izquierdo de dos carriles en la misma dirección. Muchos vehículos lo rebasan por la derecha y el de atrás quiere ir más rápido. Usted debe:",
+  "choices": {
+   "a": "Cambiarse al carril derecho cuando sea seguro",
+   "b": "Quedarse en su carril para no estorbar el tráfico",
+   "c": "Salirse al acotamiento izquierdo para que lo rebasen"
+  },
+  "explain": "El carril izquierdo es para rebasar. Si va más lento que el tráfico, hágase a la derecha.",
+  "ref": {
+   "page": 50,
+   "section": "Congestión de tráfico o mal tiempo",
+   "quote": "Cuando otro vehículo esté justo detrás de usted y quiera ir más rápido, hágase a la derecha."
+  }
+ },
+ "q-275ebe": {
+  "q": "Su carril está marcado con líneas blancas discontinuas, grandes y gruesas. ¿Qué significa?",
+  "choices": {
+   "a": "El carril está por terminar o por salir de la autopista",
+   "b": "El carril es solo para los que quieren ir rápido",
+   "c": "Puede parar ahí por un momento"
+  },
+  "explain": "Prepárese para salir o incorporarse, y busque la señal que lo indique.",
+  "ref": {
+   "page": 14,
+   "section": "Demarcaciones de fin de carril",
+   "quote": "Si va circulando en un carril marcado con líneas discontinuas, esté listo para salir de la autopista o encontrarse con el fin del carril."
+  }
+ },
+ "q-7bced8": {
+  "q": "¿Qué significan las líneas blancas dobles y continuas entre un carril normal y uno de transporte colectivo (HOV)?",
+  "choices": {
+   "a": "No puede cruzarlas para cambiar de carril",
+   "b": "Puede cruzarlas para cambiar de carril si es seguro",
+   "c": "Solo las motocicletas pueden cruzarlas"
+  },
+  "explain": "Espere hasta ver una sola línea blanca discontinua para cambiar de carril.",
+  "ref": {
+   "page": 14,
+   "section": "Líneas blancas dobles y continuas",
+   "quote": "Nunca cruce sobre estas líneas para cambiar de carril."
+  }
+ },
+ "q-59f32c": {
+  "q": "¿Qué indica una fila de triángulos blancos pintados a lo ancho del carril (línea para ceder el paso)?",
+  "choices": {
+   "a": "Dónde debe ceder el paso o parar",
+   "b": "Dónde se permite rebasar",
+   "c": "Que hay un tope más adelante; vaya más despacio"
+  },
+  "explain": "Los triángulos apuntan hacia los vehículos que se acercan y muestran dónde ceder el paso o parar.",
+  "ref": {
+   "page": 14,
+   "section": "Línea para ceder el paso",
+   "quote": "una línea continua de triángulos blancos que muestran a los conductores que se aproximan dónde deben ceder el paso o detenerse"
+  }
+ },
+ "q-7d48fc": {
+  "q": "En una intersección sin señales de ALTO (STOP) ni de CEDER EL PASO (YIELD), ¿quién pasa primero?",
+  "choices": {
+   "a": "El que llega primero; si llegan juntos, ceda el paso al de su derecha",
+   "b": "El de la izquierda siempre pasa primero y el de la derecha debe esperar",
+   "c": "El vehículo más grande, porque necesita más espacio para parar"
+  },
+  "explain": "El que llega primero tiene la preferencia de paso. Si llegan al mismo tiempo, pasa primero el de la derecha.",
+  "ref": {
+   "page": 39,
+   "section": "Intersecciones",
+   "quote": "el vehículo que llegue primero a la intersección tiene la preferencia de paso"
+  }
+ },
+ "q-d49050": {
+  "q": "Está en una intersección con señales de ALTO (STOP) en las cuatro esquinas. ¿Qué hace?",
+  "choices": {
+   "a": "Parar; el primero en llegar pasa primero. Si llegan juntos, ceder al de la derecha",
+   "b": "Parar; el que va recto siempre pasa antes que el que da vuelta",
+   "c": "Solo ir más despacio; no hace falta parar si no viene nadie"
+  },
+  "explain": "Con señales de ALTO (STOP) en las cuatro esquinas, pare primero y luego siga las mismas reglas de preferencia de paso.",
+  "ref": {
+   "page": 39,
+   "section": "Intersecciones",
+   "quote": "Si se aproxima una señal de alto y hay una señal de alto en todas las esquinas, pare primero y luego prosiga como se describió antes."
+  }
+ },
+ "q-502735": {
+  "q": "En una intersección en forma de T sin señales de ALTO (STOP) ni de CEDER EL PASO (YIELD), ¿quién pasa primero?",
+  "choices": {
+   "a": "Los vehículos y personas en la vía principal, la que sigue recto",
+   "b": "Los vehículos de la calle que termina, porque llevan más tiempo esperando",
+   "c": "El que llegue primero a la intersección"
+  },
+  "explain": "En una intersección en forma de T, pasan primero los vehículos y personas en la vía principal (la que sigue recto).",
+  "ref": {
+   "page": 39,
+   "section": "Intersecciones",
+   "quote": "los vehículos, ciclistas y peatones en una vía principal (que sigue recto) tienen la preferencia de paso"
+  }
+ },
+ "q-3d466a": {
+  "q": "Al entrar a una glorieta, usted debe:",
+  "choices": {
+   "a": "Ceder el paso al tráfico que ya está en la glorieta",
+   "b": "Pasar primero, porque los que están adentro deben cederle el paso",
+   "c": "Parar dentro de la glorieta para dejar entrar a otros"
+  },
+  "explain": "Ceda el paso a todos los que ya están en la glorieta.",
+  "ref": {
+   "page": 40,
+   "section": "Glorietas",
+   "quote": "Ceda el paso a todo tráfico que ya se encuentre en la glorieta."
+  }
+ },
+ "q-1438dc": {
+  "q": "Está parado en una intersección y quiere dar vuelta a la izquierda. Usted debe:",
+  "choices": {
+   "a": "Ceder el paso al tráfico contrario que esté cerca y dar vuelta solo cuando sea seguro",
+   "b": "Dar vuelta primero, porque el tráfico contrario debe cederle el paso",
+   "c": "Dar vuelta enseguida si no hay peatones"
+  },
+  "explain": "Al dar vuelta a la izquierda, ceda el paso al tráfico contrario que esté cerca. Espere un espacio seguro y luego dé vuelta.",
+  "ref": {
+   "page": 39,
+   "section": "Intersecciones",
+   "quote": "Cédale el paso a cualquier peatón o vehículo que se aproxime tanto como para representar un peligro."
+  }
+ },
+ "q-a5f563": {
+  "q": "Un peatón cruza delante de usted en un cruce peatonal sin líneas pintadas. Usted debe:",
+  "choices": {
+   "a": "Parar y dejarlo cruzar",
+   "b": "Rodear al peatón",
+   "c": "Tocar el claxon y seguir"
+  },
+  "explain": "Los peatones tienen la preferencia de paso en los cruces peatonales, con líneas o sin ellas.",
+  "ref": {
+   "page": 41,
+   "section": "Cruces peatonales",
+   "quote": "Los peatones tienen la preferencia de paso en cruces peatonales, ya sea que estén demarcados o no."
+  }
+ },
+ "q-184be6": {
+  "q": "Un peatón con bastón blanco o perro guía está por cruzar. Usted debe:",
+  "choices": {
+   "a": "Parar y esperar; siempre tiene la preferencia de paso",
+   "b": "Tocar el claxon para que sepa que viene un vehículo",
+   "c": "Avanzar muy despacio y pasar por detrás"
+  },
+  "explain": "Los peatones ciegos con bastón blanco o perro guía siempre tienen la preferencia de paso. No les toque el claxon.",
+  "ref": {
+   "page": 42,
+   "section": "Peatones ciegos",
+   "quote": "Los peatones que lleven un perro guía o un bastón blanco tienen la preferencia de paso en todo momento."
+  }
+ },
+ "q-d529a8": {
+  "q": "Una persona en silla de ruedas eléctrica ya entró al cruce peatonal de una intersección. Usted debe:",
+  "choices": {
+   "a": "Parar detrás de la línea y esperar a que termine de cruzar",
+   "b": "Avanzar si se detiene a media calle",
+   "c": "Avanzar en cuanto la silla pase su vehículo"
+  },
+  "explain": "Espere a que la persona termine de cruzar de manera segura.",
+  "ref": {
+   "page": 41,
+   "section": "Cruces peatonales",
+   "quote": "pare en la línea límite y deje que los peatones crucen la calle"
+  }
+ },
+ "q-e2464b": {
+  "q": "Su semáforo está en verde, pero hay tráfico parado al otro lado de la intersección. Usted debe:",
+  "choices": {
+   "a": "Esperar y entrar solo cuando pueda cruzar por completo",
+   "b": "Entrar a la intersección y esperar a que avancen los de adelante",
+   "c": "Irse por el acotamiento derecho para rodear el tráfico"
+  },
+  "explain": "No entre a una intersección si no puede cruzarla por completo; bloquearía el tráfico.",
+  "ref": {
+   "page": 39,
+   "section": "Intersecciones",
+   "quote": "Es contra la ley detenerse o bloquear una intersección donde no hay suficiente espacio para terminar de cruzar"
+  }
+ },
+ "q-db69db": {
+  "q": "Se acerca un vehículo de emergencia con la sirena y las luces rojas encendidas. Usted debe:",
+  "choices": {
+   "a": "Moverse a la orilla derecha y parar hasta que pase",
+   "b": "Parar ahí mismo, en medio de su carril",
+   "c": "Acelerar e ir delante para abrirle camino"
+  },
+  "explain": "Ceda el paso a los vehículos de emergencia: vaya a la orilla derecha y pare.",
+  "ref": {
+   "page": 45,
+   "section": "Vehículos de emergencia",
+   "quote": "Muévase a la orilla derecha de la vía y pare hasta que los vehículos de emergencia hayan pasado."
+  }
+ },
+ "q-fb5810": {
+  "q": "¿A qué distancia debe ir de un camión de bomberos con la sirena o las luces encendidas?",
+  "choices": {
+   "a": "300 pies",
+   "b": "100 pies",
+   "c": "500 pies"
+  },
+  "explain": "No siga a un camión de bomberos o una ambulancia a menos de 300 pies cuando lleve la sirena o las luces encendidas.",
+  "ref": {
+   "page": 45,
+   "section": "Vehículos de emergencia",
+   "quote": "Es contra la ley seguir a menos de 300 pies a cualquier vehículo de bomberos, policía, ambulancia u otro vehículo de emergencia con una sirena o luces intermitentes encendidas."
+  },
+  "number": {
+   "what": "Distancia de un camión de bomberos o ambulancia en servicio",
+   "value": "300 pies"
+  },
+  "pool": [
+   "100 pies",
+   "200 pies",
+   "250 pies",
+   "400 pies",
+   "500 pies",
+   "600 pies",
+   "1,000 pies"
+  ]
+ },
+ "q-6e26a4": {
+  "q": "Está dentro de una intersección cuando oye una sirena detrás. Usted debe:",
+  "choices": {
+   "a": "Terminar de cruzar la intersección y luego orillarse a la derecha y parar",
+   "b": "Parar en la intersección para que el vehículo de emergencia lo rodee",
+   "c": "Salir de la intersección en reversa y luego orillarse"
+  },
+  "explain": "No pare en una intersección. Crúcela primero y luego oríllese.",
+  "ref": {
+   "page": 45,
+   "section": "Vehículos de emergencia",
+   "quote": "siga cruzándola. En cuanto sea seguro, diríjase hacia la derecha y pare."
+  }
+ },
+ "q-c319cf": {
+  "q": "Un autobús escolar delante de usted enciende las luces amarillas intermitentes. Usted debe:",
+  "choices": {
+   "a": "Reducir la velocidad y prepararse para parar",
+   "b": "Parar de inmediato y no moverse",
+   "c": "Rebasar el autobús con cuidado por la izquierda"
+  },
+  "explain": "Luces amarillas intermitentes: el autobús está por parar para que bajen los niños.",
+  "ref": {
+   "page": 50,
+   "section": "En proximidad de niños",
+   "quote": "Estas luces le indican que reduzca la velocidad y se prepare a detenerse."
+  }
+ },
+ "q-326a64": {
+  "q": "Un autobús escolar está parado con las luces rojas intermitentes. Usted debe:",
+  "choices": {
+   "a": "Parar, venga de la dirección que venga, hasta que se apaguen las luces rojas",
+   "b": "Bajar a 25 mph y luego rebasar el autobús con mucho cuidado",
+   "c": "Parar solo si va en la misma dirección que el autobús"
+  },
+  "explain": "Luces rojas intermitentes en un autobús escolar: deben parar los de ambas direcciones, a menos que usted esté del otro lado de una carretera dividida.",
+  "ref": {
+   "page": 51,
+   "section": "En proximidad de niños",
+   "quote": "usted debe parar desde cualquier dirección que venga hasta que los niños atraviesen la calle de manera segura y las luces se apaguen"
+  }
+ },
+ "q-509797": {
+  "q": "Un autobús escolar tiene las luces rojas intermitentes del otro lado de una carretera dividida. Usted:",
+  "choices": {
+   "a": "No tiene que parar, pero debe estar atento",
+   "b": "Debe parar hasta que se apaguen las luces rojas",
+   "c": "Debe ir más despacio y tocar el claxon para avisar a los niños"
+  },
+  "explain": "Si el autobús está del otro lado de una carretera dividida, o de una con dos o más carriles por sentido, no tiene que parar.",
+  "ref": {
+   "page": 51,
+   "section": "En proximidad de niños",
+   "quote": "Si el autobús escolar está del otro lado de una carretera dividida o de múltiples carriles (dos o más en cada dirección), no es necesario que se detenga."
+  }
+ },
+ "q-d3876b": {
+  "q": "Quiere dar vuelta a la derecha en una glorieta de varios carriles. Usted debe:",
+  "choices": {
+   "a": "Entrar por el carril derecho y salir por el carril derecho",
+   "b": "Entrar por el carril izquierdo y cruzarse hacia la salida",
+   "c": "Entrar por el carril que quiera"
+  },
+  "explain": "Elija el carril de entrada y de salida según adónde quiera ir.",
+  "ref": {
+   "page": 40,
+   "section": "Glorietas",
+   "quote": "elija el carril de la derecha y salga por el carril de la derecha"
+  }
+ },
+ "q-970175": {
+  "q": "Se pasó de su salida en una glorieta. Usted debe:",
+  "choices": {
+   "a": "Seguir dando la vuelta hasta volver a su salida",
+   "b": "Parar y dar marcha atrás",
+   "c": "Ir un tramo corto en sentido contrario para llegar más rápido"
+  },
+  "explain": "No pare ni dé marcha atrás; dé otra vuelta.",
+  "ref": {
+   "page": 40,
+   "section": "Glorietas",
+   "quote": "Si se pasa la salida, siga circulando hasta regresar a la salida deseada."
+  }
+ },
+ "q-936e46": {
+  "q": "¿Qué vehículos deben parar antes de cruzar las vías del tren?",
+  "choices": {
+   "a": "Los que llevan un cartel de carga peligrosa en forma de rombo",
+   "b": "Las camionetas que remolcan un bote",
+   "c": "Cualquier vehículo de tres o más ejes, aunque solo lleve pasajeros"
+  },
+  "explain": "Los autobuses, autobuses escolares y vehículos con cargas peligrosas deben parar antes de las vías. Téngalo en cuenta si va detrás de uno.",
+  "ref": {
+   "page": 52,
+   "section": "En proximidad de pasos a nivel o cruces de tren ligero",
+   "quote": "Estos vehículos incluyen autobuses, autobuses escolares y vehículos marcados con letreros de transporte de cargas peligrosas."
+  }
+ },
+ "q-8748b3": {
+  "q": "En un camino de montaña empinado y estrecho está esta señal. Usted va cuesta abajo, se encuentra con un vehículo que va cuesta arriba y ninguno puede pasar. Usted debe:",
+  "choices": {
+   "a": "Dar marcha atrás hasta que pueda pasar el que va cuesta arriba",
+   "b": "Quedarse ahí y esperar a que el otro dé marcha atrás",
+   "c": "Tocar el claxon para que el que va cuesta arriba le ceda el paso"
+  },
+  "explain": "El vehículo que va cuesta arriba tiene la preferencia de paso, porque el que va cuesta abajo tiene más control al dar marcha atrás.",
+  "ref": {
+   "page": 42,
+   "section": "Caminos montañosos",
+   "quote": "El vehículo que va cuesta abajo debe dar marcha atrás hasta que el que va cuesta arriba pueda pasar."
+  }
+ },
+ "q-6c982a": {
+  "q": "¿Qué dice la ley de velocidad básica de California?",
+  "choices": {
+   "a": "Nunca maneje más rápido de lo que sea seguro en ese momento",
+   "b": "Maneje siempre justo al límite señalado, aun con mal tiempo",
+   "c": "Maneje tan rápido como el tráfico a su alrededor"
+  },
+  "explain": "Nunca maneje más rápido de lo que sea seguro para las condiciones del momento.",
+  "ref": {
+   "page": 67,
+   "section": "Controlar la velocidad",
+   "quote": "nunca se debe manejar más rápido de lo que sea seguro para las condiciones viales existentes"
+  }
+ },
+ "q-8e6401": {
+  "q": "¿Cuándo le pueden poner una multa por exceso de velocidad aunque vaya por debajo del límite?",
+  "choices": {
+   "a": "Cuando el estado de la vía o el tiempo exigen ir más despacio",
+   "b": "Nunca; ir por debajo del límite siempre es legal",
+   "c": "Solo cuando se acerca a una curva cerrada"
+  },
+  "explain": "Según la ley de velocidad básica, su velocidad debe ser segura para las condiciones.",
+  "ref": {
+   "page": 50,
+   "section": "Congestión de tráfico o mal tiempo",
+   "quote": "Debe manejar más despacio cuando haya mucho tráfico o haga mal tiempo."
+  }
+ },
+ "q-cfaa26": {
+  "q": "¿Qué significa una señal de límite de 65 mph en la autopista?",
+  "choices": {
+   "a": "65 es lo máximo, y solo cuando las condiciones son buenas",
+   "b": "Debe ir siempre exactamente a 65 mph cuando no hay tráfico",
+   "c": "Puede ir a más de 65 si no hay otros vehículos"
+  },
+  "explain": "65 es el máximo en buenas condiciones, no una velocidad obligatoria.",
+  "ref": {
+   "page": 67,
+   "section": "Controlar la velocidad",
+   "quote": "el límite máximo ideal en la mayoría de las autopistas de California es de 65 millas por hora (mph)"
+  }
+ },
+ "q-64efc7": {
+  "q": "¿Cuál es el límite de velocidad en una carretera no dividida de dos carriles, si no hay otra señal?",
+  "choices": {
+   "a": "55 mph",
+   "b": "65 mph",
+   "c": "45 mph"
+  },
+  "explain": "Es de 55 mph en una carretera no dividida de dos carriles.",
+  "ref": {
+   "page": 67,
+   "section": "Controlar la velocidad",
+   "quote": "El límite de velocidad es de 55 mph en carreteras no divididas de dos carriles y para los vehículos que lleven remolques."
+  },
+  "number": {
+   "what": "Carretera no dividida de dos carriles",
+   "value": "55 mph"
+  },
+  "pool": [
+   "35 mph",
+   "40 mph",
+   "45 mph",
+   "50 mph",
+   "60 mph",
+   "65 mph",
+   "70 mph"
+  ]
+ },
+ "q-6f5fb6": {
+  "q": "Cuando lleva un remolque, usted debe:",
+  "choices": {
+   "a": "Ir a 55 mph como máximo, en el carril extremo derecho o en uno para vehículos lentos",
+   "b": "Ir al límite señalado, aunque sea de 70 mph",
+   "c": "Ir siempre por el carril izquierdo para que lo rebasen por la derecha"
+  },
+  "explain": "Con remolque: 55 mph como máximo, en el carril extremo derecho.",
+  "ref": {
+   "page": 67,
+   "section": "Controlar la velocidad",
+   "quote": "El límite de velocidad es de 55 mph en carreteras no divididas de dos carriles y para los vehículos que lleven remolques."
+  },
+  "number": {
+   "what": "Al llevar un remolque",
+   "value": "55 mph"
+  },
+  "pool": [
+   "Ir a 35 mph como máximo, en el carril extremo derecho o en uno para vehículos lentos",
+   "Ir a 40 mph como máximo, en el carril extremo derecho o en uno para vehículos lentos",
+   "Ir a 45 mph como máximo, en el carril extremo derecho o en uno para vehículos lentos",
+   "Ir a 50 mph como máximo, en el carril extremo derecho o en uno para vehículos lentos",
+   "Ir a 60 mph como máximo, en el carril extremo derecho o en uno para vehículos lentos",
+   "Ir a 65 mph como máximo, en el carril extremo derecho o en uno para vehículos lentos",
+   "Ir a 70 mph como máximo, en el carril extremo derecho o en uno para vehículos lentos"
+  ]
+ },
+ "q-361e61": {
+  "q": "¿Cuál es el límite de velocidad en una zona residencial o comercial, si no hay otra señal?",
+  "choices": {
+   "a": "25 mph",
+   "b": "35 mph",
+   "c": "15 mph"
+  },
+  "explain": "Zona comercial o residencial: 25 mph, a menos que una señal indique otra cosa.",
+  "ref": {
+   "page": 52,
+   "section": "Distritos comerciales o residenciales",
+   "quote": "El límite de velocidad es de 25 mph, a menos que se indique lo contrario."
+  },
+  "number": {
+   "what": "Zona residencial o comercial",
+   "value": "25 mph"
+  },
+  "pool": [
+   "15 mph",
+   "20 mph",
+   "30 mph",
+   "35 mph",
+   "40 mph",
+   "45 mph"
+  ]
+ },
+ "q-5974e8": {
+  "q": "¿Cuál es el límite de velocidad a menos de 500 pies de una escuela cuando hay niños, si no hay otra señal?",
+  "choices": {
+   "a": "25 mph",
+   "b": "15 mph",
+   "c": "35 mph"
+  },
+  "explain": "Es de 25 mph a menos de 500 pies de una escuela. En algunas zonas escolares puede ser de solo 15.",
+  "ref": {
+   "page": 50,
+   "section": "En proximidad de niños",
+   "quote": "El límite de velocidad es de 25 mph cuando esté a menos de 500 pies de una escuela mientras haya niños afuera o estén cruzando la calle."
+  },
+  "number": {
+   "what": "Cerca de una escuela cuando hay niños (a menos de 500 pies)",
+   "value": "25 mph"
+  },
+  "pool": [
+   "10 mph",
+   "15 mph",
+   "20 mph",
+   "30 mph",
+   "35 mph",
+   "40 mph"
+  ]
+ },
+ "q-58440f": {
+  "q": "¿Cuál es el límite de velocidad en un callejón?",
+  "choices": {
+   "a": "15 mph",
+   "b": "25 mph",
+   "c": "10 mph"
+  },
+  "explain": "Callejón: 15 mph.",
+  "ref": {
+   "page": 51,
+   "section": "Callejones",
+   "quote": "El límite de velocidad en un callejón es de 15 mph."
+  },
+  "number": {
+   "what": "Callejón",
+   "value": "15 mph"
+  },
+  "pool": [
+   "5 mph",
+   "10 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph",
+   "35 mph"
+  ]
+ },
+ "q-959cb8": {
+  "q": "Está a menos de 100 pies de un cruce de tren sin luces ni barreras y no puede ver las vías a 400 pies en ambas direcciones. ¿Cuál es el límite de velocidad?",
+  "choices": {
+   "a": "15 mph",
+   "b": "25 mph",
+   "c": "10 mph"
+  },
+  "explain": "A menos de 100 pies de las vías, si no puede ver 400 pies en ambas direcciones: 15 mph como máximo.",
+  "ref": {
+   "page": 51,
+   "section": "En proximidad de pasos a nivel o cruces de tren ligero",
+   "quote": "El límite de velocidad es de 15 mph cuando se encuentra a 100 pies de distancia antes de llegar a un paso a nivel y no puede ver las vías del tren a 400 pies en ambas direcciones."
+  },
+  "number": {
+   "what": "Cruce de tren sin visibilidad (últimos 100 pies)",
+   "value": "15 mph"
+  },
+  "pool": [
+   "5 mph",
+   "10 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph",
+   "35 mph"
+  ]
+ },
+ "q-1d5d7b": {
+  "q": "¿Le pueden poner una multa por manejar demasiado despacio?",
+  "choices": {
+   "a": "Sí, si estorba el tráfico normal",
+   "b": "No, porque ir despacio siempre es seguro",
+   "c": "Solo si va por un camino de tierra"
+  },
+  "explain": "No puede estorbar el tráfico normal por manejar demasiado despacio.",
+  "ref": {
+   "page": 50,
+   "section": "Congestión de tráfico o mal tiempo",
+   "quote": "Tampoco debe interferir con el flujo normal del tráfico al manejar demasiado lento."
+  }
+ },
+ "q-b1f14d": {
+  "q": "¿Cuándo es más probable un choque?",
+  "choices": {
+   "a": "Cuando un vehículo va más rápido o más lento que el tráfico",
+   "b": "Cuando todos van casi a la misma velocidad",
+   "c": "Cuando un carril avanza más rápido que los demás"
+  },
+  "explain": "Un vehículo que va más rápido o más lento que el tráfico puede causar un choque.",
+  "ref": {
+   "page": 77,
+   "section": "Causas de choques",
+   "quote": "Vehículos que circulan más rápido o más lento que el flujo del tráfico."
+  }
+ },
+ "q-3e9167": {
+  "q": "Un autobús o tranvía está parado en una zona de seguridad recogiendo pasajeros. ¿A qué velocidad máxima puede pasarlo?",
+  "choices": {
+   "a": "10 mph",
+   "b": "15 mph",
+   "c": "25 mph"
+  },
+  "explain": "Puede pasarlo, pero a no más de 10 mph.",
+  "ref": {
+   "page": 43,
+   "section": "Autobuses, tranvías y trolebuses",
+   "quote": "usted puede pasar a una velocidad máxima de 10 mph"
+  },
+  "number": {
+   "what": "Pasar un autobús o tranvía parado en una zona de seguridad",
+   "value": "10 mph"
+  },
+  "pool": [
+   "5 mph",
+   "15 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph"
+  ]
+ },
+ "q-d88c99": {
+  "q": "¿Cuánto debe reducir la velocidad en una vía mojada?",
+  "choices": {
+   "a": "De 5 a 10 mph",
+   "b": "A la mitad",
+   "c": "Nada"
+  },
+  "explain": "Vía mojada: reduzca la velocidad de 5 a 10 mph.",
+  "ref": {
+   "page": 61,
+   "section": "Vías resbaladizas",
+   "quote": "Vía mojada: reduzca la velocidad de 5 a 10 mph."
+  },
+  "number": {
+   "what": "Vía mojada: reducir la velocidad",
+   "value": "de 5 a 10 mph"
+  },
+  "pool": [
+   "De 1 a 2 mph",
+   "De 2 a 5 mph",
+   "De 10 a 15 mph",
+   "De 15 a 20 mph",
+   "De 20 a 25 mph",
+   "De 25 a 30 mph"
+  ]
+ },
+ "q-94c17c": {
+  "q": "¿Qué debe hacer en una vía con nieve compacta?",
+  "choices": {
+   "a": "Reducir la velocidad a la mitad",
+   "b": "Reducir la velocidad 5 mph",
+   "c": "Usar el control de crucero para ir a velocidad constante"
+  },
+  "explain": "Nieve compacta: reduzca la velocidad a la mitad.",
+  "ref": {
+   "page": 61,
+   "section": "Vías resbaladizas",
+   "quote": "Nieve compacta: reduzca la velocidad a la mitad."
+  },
+  "number": {
+   "what": "Nieve compacta",
+   "value": "reducir la velocidad a la mitad"
+  },
+  "pool": [
+   "Reducir la velocidad a un tercio",
+   "Reducir la velocidad a un cuarto",
+   "Reducir la velocidad a un quinto",
+   "Reducir la velocidad a dos tercios",
+   "Reducir la velocidad a tres cuartos"
+  ]
+ },
+ "q-c13918": {
+  "q": "En una vía con hielo, no debe manejar a más de:",
+  "choices": {
+   "a": "5 mph",
+   "b": "15 mph",
+   "c": "25 mph"
+  },
+  "explain": "Hielo: reduzca la velocidad a no más de 5 mph.",
+  "ref": {
+   "page": 61,
+   "section": "Vías resbaladizas",
+   "quote": "reduzca la velocidad a no más de 5 mph"
+  },
+  "number": {
+   "what": "Vía con hielo: no más de",
+   "value": "5 mph"
+  },
+  "pool": [
+   "10 mph",
+   "15 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph"
+  ]
+ },
+ "q-c849d5": {
+  "q": "En condiciones normales, ¿cuánta distancia debe dejar con el vehículo de adelante?",
+  "choices": {
+   "a": "3 segundos",
+   "b": "1 segundo",
+   "c": "El largo de un vehículo"
+  },
+  "explain": "Use la regla de tres segundos: cuando el vehículo de adelante pase por un punto, cuente tres segundos antes de llegar usted.",
+  "ref": {
+   "page": 57,
+   "section": "Seguir demasiado cerca (ir pegado)",
+   "quote": "Use la “regla de tres segundos” para asegurarse de ir a una distancia segura y evitar un choque."
+  },
+  "number": {
+   "what": "Distancia con el vehículo de adelante",
+   "value": "3 segundos"
+  },
+  "pool": [
+   "1 segundo",
+   "2 segundos",
+   "4 segundos",
+   "5 segundos",
+   "6 segundos",
+   "10 segundos"
+  ]
+ },
+ "q-53c6d2": {
+  "q": "¿Qué tan lejos debe mirar hacia adelante al manejar?",
+  "choices": {
+   "a": "Por lo menos lo que recorrerá en 10 segundos",
+   "b": "Más o menos lo que recorrerá en 2 segundos",
+   "c": "Solo la parte trasera del vehículo de adelante"
+  },
+  "explain": "Mire unos 10 segundos hacia adelante para ver los peligros con tiempo.",
+  "ref": {
+   "page": 57,
+   "section": "Monitorear su entorno",
+   "quote": "monitorear la vía por lo menos 10 segundos delante de su vehículo"
+  },
+  "number": {
+   "what": "Qué tan lejos mirar hacia adelante",
+   "value": "10 segundos"
+  },
+  "pool": [
+   "Por lo menos lo que recorrerá en 2 segundos",
+   "Por lo menos lo que recorrerá en 3 segundos",
+   "Por lo menos lo que recorrerá en 4 segundos",
+   "Por lo menos lo que recorrerá en 5 segundos",
+   "Por lo menos lo que recorrerá en 15 segundos",
+   "Por lo menos lo que recorrerá en 20 segundos",
+   "Por lo menos lo que recorrerá en 30 segundos"
+  ]
+ },
+ "q-74620c": {
+  "q": "¿Cuál es un hábito de manejo seguro?",
+  "choices": {
+   "a": "Mover la vista para ver todo a su alrededor",
+   "b": "Mirar fijamente el centro de la vía",
+   "c": "Usar las luces altas con niebla"
+  },
+  "explain": "Mantenga la vista en movimiento y observe todo a su alrededor.",
+  "ref": {
+   "page": 57,
+   "section": "Monitorear su entorno",
+   "quote": "siempre mantenga su vista en movimiento"
+  }
+ },
+ "q-baad6a": {
+  "q": "Un vehículo se mete de repente justo delante de usted. Usted debe:",
+  "choices": {
+   "a": "Quitar el pie del acelerador para ganar distancia",
+   "b": "Frenar fuerte de inmediato",
+   "c": "Acelerar y rebasar para alejarse"
+  },
+  "explain": "Quite el pie del acelerador para recuperar una distancia segura.",
+  "ref": {
+   "page": 57,
+   "section": "Seguir demasiado cerca (ir pegado)",
+   "quote": "Si un vehículo se incorpora delante del suyo dejando poca distancia, quite el pie del acelerador."
+  }
+ },
+ "q-63888d": {
+  "q": "Un conductor va pegado detrás de usted. Usted debe:",
+  "choices": {
+   "a": "Cambiar de carril cuando sea seguro para que lo rebase",
+   "b": "Acelerar para mantener la distancia",
+   "c": "Tocar el freno como advertencia"
+  },
+  "explain": "No lo enfrente: deje que lo rebase y deje más espacio delante de usted.",
+  "ref": {
+   "page": 57,
+   "section": "Seguir demasiado cerca (ir pegado)",
+   "quote": "incorpórese a otro carril a la derecha y deje que lo rebase el conductor que lo sigue demasiado cerca"
+  }
+ },
+ "q-790f38": {
+  "q": "¿Cuándo debe dejar más espacio con el vehículo de adelante?",
+  "choices": {
+   "a": "Cuando alguien va pegado detrás de usted",
+   "b": "Cuando va detrás de un vehículo pequeño",
+   "c": "Cuando va por debajo del límite de velocidad"
+  },
+  "explain": "Si alguien va pegado detrás de usted, deje más espacio adelante para no tener que frenar fuerte.",
+  "ref": {
+   "page": 57,
+   "section": "Seguir demasiado cerca (ir pegado)",
+   "quote": "Deje más espacio delante de su vehículo cuando: • Alguien lo siga demasiado cerca."
+  }
+ },
+ "q-9191af": {
+  "q": "¿Cómo debe revisar sus puntos ciegos?",
+  "choices": {
+   "a": "Girar solo la cabeza para mirar sobre el hombro, sin mover el cuerpo ni el volante",
+   "b": "Solo mirar los espejos; no hace falta girar la cabeza",
+   "c": "Girar todo el cuerpo y el volante para poder ver bien hacia atrás"
+  },
+  "explain": "Gire solo la cabeza y mire sobre el hombro. No gire el cuerpo ni el volante.",
+  "ref": {
+   "page": 58,
+   "section": "Puntos ciegos",
+   "quote": "Solo gire la cabeza para fijarse. No gire todo el cuerpo ni el volante."
+  }
+ },
+ "q-4b5795": {
+  "q": "Al pasar por una zona de obras, usted debe:",
+  "choices": {
+   "a": "Pasar con cuidado y no distraerse mirando",
+   "b": "Ir más despacio para ver a los obreros",
+   "c": "Acercarse más al vehículo de adelante"
+  },
+  "explain": "Pase por la zona de obras con cuidado y con la atención en la vía.",
+  "ref": {
+   "page": 49,
+   "section": "Obreros y zonas de obras viales",
+   "quote": "Para manejar con cuidado en zonas de obras: … Evite distracciones."
+  }
+ },
+ "q-1e21d4": {
+  "q": "¿A qué velocidad debe entrar a una autopista?",
+  "choices": {
+   "a": "A la misma o casi a la misma velocidad del tráfico",
+   "b": "Mucho más despacio que el tráfico, para esperar un espacio",
+   "c": "Mucho más rápido que el tráfico, para poder entrar"
+  },
+  "explain": "Entre a la autopista casi a la misma velocidad del tráfico.",
+  "ref": {
+   "page": 23,
+   "section": "Incorporación",
+   "quote": "Entre a la misma o casi a la misma velocidad del tráfico."
+  }
+ },
+ "q-d9d9fd": {
+  "q": "Al entrar a una autopista, ¿quién tiene la preferencia de paso?",
+  "choices": {
+   "a": "Los que ya van por la autopista",
+   "b": "Los que entran por la rampa",
+   "c": "El vehículo más grande"
+  },
+  "explain": "El tráfico que ya va por la autopista tiene la preferencia de paso.",
+  "ref": {
+   "page": 23,
+   "section": "Incorporación",
+   "quote": "El tráfico de la autopista tiene la preferencia de paso."
+  }
+ },
+ "q-630c97": {
+  "q": "¿Con cuánta anticipación debe señalizar antes de salir de la autopista?",
+  "choices": {
+   "a": "5 segundos (unos 400 pies)",
+   "b": "1 segundo",
+   "c": "Justo al salir"
+  },
+  "explain": "Señalice unos 5 segundos (unos 400 pies) antes de salir.",
+  "ref": {
+   "page": 23,
+   "section": "Salida",
+   "quote": "señalice cinco segundos (aproximadamente 400 pies) antes de salir"
+  },
+  "number": {
+   "what": "Señalizar antes de salir de la autopista",
+   "value": "5 segundos"
+  },
+  "pool": [
+   "1 segundo (unos 100 pies)",
+   "2 segundos (unos 150 pies)",
+   "3 segundos (unos 250 pies)",
+   "8 segundos (unos 650 pies)",
+   "10 segundos (unos 800 pies)",
+   "15 segundos (unos 1,200 pies)"
+  ]
+ },
+ "q-ffaa76": {
+  "q": "Va en el carril de la extrema izquierda de una autopista de 5 carriles y necesita la salida a la derecha. Usted debe:",
+  "choices": {
+   "a": "Cambiar de carril uno a la vez hasta llegar al de salida",
+   "b": "Cruzar todos los carriles de una vez",
+   "c": "Reducir la velocidad antes de cada cambio de carril"
+  },
+  "explain": "Cambie de carril uno a la vez. Cada vez, señalice y revise el punto ciego.",
+  "ref": {
+   "page": 23,
+   "section": "Salida",
+   "quote": "Si tiene pensado cambiar de carril, hágalo uno a la vez."
+  }
+ },
+ "q-26ddb2": {
+  "q": "Se aleja del borde de acera para incorporarse al tráfico. ¿Qué necesita?",
+  "choices": {
+   "a": "Un espacio suficiente para alcanzar la velocidad del tráfico",
+   "b": "Ir más despacio que el tráfico los primeros 200 pies",
+   "c": "Esperar a que pasen los dos primeros vehículos y luego entrar"
+  },
+  "explain": "Entre solo cuando haya espacio suficiente para incorporarse de manera segura.",
+  "ref": {
+   "page": 24,
+   "section": "Tráfico que cruza o se incorpora",
+   "quote": "deje un espacio lo suficientemente grande para alcanzar la velocidad del tráfico"
+  }
+ },
+ "q-4c4c04": {
+  "q": "¿Cuándo no debe rebasar a otro vehículo?",
+  "choices": {
+   "a": "A 100 pies o menos de una intersección, puente, túnel o cruce de tren",
+   "b": "Cuando hay una línea amarilla discontinua de su lado",
+   "c": "Cuando hay dos carriles en su dirección y se ve bien"
+  },
+  "explain": "No rebase a 100 pies o menos de una intersección, puente, túnel o cruce de tren.",
+  "ref": {
+   "page": 24,
+   "section": "Rebasar",
+   "quote": "A 100 pies de una intersección, puente, túnel, paso a nivel u otra zona peligrosa."
+  },
+  "number": {
+   "what": "No rebasar a esta distancia de una intersección, puente, túnel o cruce de tren",
+   "value": "100 pies"
+  },
+  "pool": [
+   "A 25 pies o menos de una intersección, puente, túnel o cruce de tren",
+   "A 50 pies o menos de una intersección, puente, túnel o cruce de tren",
+   "A 150 pies o menos de una intersección, puente, túnel o cruce de tren",
+   "A 200 pies o menos de una intersección, puente, túnel o cruce de tren",
+   "A 300 pies o menos de una intersección, puente, túnel o cruce de tren",
+   "A 500 pies o menos de una intersección, puente, túnel o cruce de tren"
+  ]
+ },
+ "q-ddc57d": {
+  "q": "¿Cuándo puede rebasar por la derecha?",
+  "choices": {
+   "a": "Cuando hay dos o más carriles en su dirección",
+   "b": "Cuando el de adelante va a dar vuelta a la derecha",
+   "c": "Nunca, ni siquiera en una vía de muchos carriles"
+  },
+  "explain": "Puede rebasar por la derecha donde hay 2 o más carriles en su dirección, o cuando el de adelante va a dar vuelta a la izquierda.",
+  "ref": {
+   "page": 25,
+   "section": "Cómo rebasar",
+   "quote": "Puede rebasar por la derecha solo cuando: • Una carretera está despejada y tiene dos o más carriles de tráfico que circulan en la misma dirección que usted."
+  }
+ },
+ "q-bc2177": {
+  "q": "¿Puede rebasar por el acotamiento?",
+  "choices": {
+   "a": "No, nunca",
+   "b": "Sí, si el acotamiento es bastante ancho",
+   "c": "Sí, si el de adelante va a dar vuelta a la izquierda"
+  },
+  "explain": "No puede rebasar por el acotamiento ni salirse del pavimento.",
+  "ref": {
+   "page": 25,
+   "section": "Cómo rebasar",
+   "quote": "Nunca se salga de la parte pavimentada o transitada de la vía para rebasar."
+  }
+ },
+ "q-3ec431": {
+  "q": "Alguien lo está rebasando. Usted debe:",
+  "choices": {
+   "a": "Mantener la velocidad, sin acelerar, para que rebase de manera segura",
+   "b": "Acelerar para mantener la distancia y no dejar que lo rebase",
+   "c": "Acercarse al centro de la vía"
+  },
+  "explain": "Mantenga la velocidad y deje que lo rebasen de manera segura.",
+  "ref": {
+   "page": 25,
+   "section": "Cuando lo rebasen",
+   "quote": "Mantenga la velocidad y su posición en el carril."
+  }
+ },
+ "q-56e7df": {
+  "q": "¿En qué carril debe terminar una vuelta a la derecha?",
+  "choices": {
+   "a": "El de la extrema derecha",
+   "b": "Cualquiera que esté libre",
+   "c": "El de la extrema izquierda"
+  },
+  "explain": "Termine la vuelta en el carril más cercano al borde derecho. No se abra.",
+  "ref": {
+   "page": 21,
+   "section": "Ejemplos de vueltas",
+   "quote": "Empiece y termine la vuelta en el carril más cercano al borde derecho de la vía."
+  }
+ },
+ "q-cd2b13": {
+  "q": "Va a dar vuelta a la izquierda de una calle de un solo sentido a otra de un solo sentido. ¿Desde dónde empieza?",
+  "choices": {
+   "a": "El carril de la extrema izquierda",
+   "b": "El carril más cercano al centro de la calle",
+   "c": "Cualquier carril"
+  },
+  "explain": "Empiece la vuelta desde el carril de la extrema izquierda.",
+  "ref": {
+   "page": 22,
+   "section": "Ejemplos de vueltas",
+   "quote": "Empiece la vuelta desde el carril extremo izquierdo."
+  }
+ },
+ "q-59925d": {
+  "q": "¿Cuánto antes de dar vuelta debe empezar a señalizar?",
+  "choices": {
+   "a": "Por lo menos 100 pies",
+   "b": "Por lo menos 50 pies",
+   "c": "Por lo menos 300 pies"
+  },
+  "explain": "Señalice por lo menos 100 pies antes de dar vuelta.",
+  "ref": {
+   "page": 11,
+   "section": "Señalizar",
+   "quote": "Por lo menos 100 pies antes de dar vuelta."
+  },
+  "number": {
+   "what": "Señalizar antes de dar vuelta",
+   "value": "100 pies"
+  },
+  "pool": [
+   "Por lo menos 20 pies",
+   "Por lo menos 25 pies",
+   "Por lo menos 50 pies",
+   "Por lo menos 150 pies",
+   "Por lo menos 200 pies",
+   "Por lo menos 300 pies",
+   "Por lo menos 500 pies"
+  ]
+ },
+ "q-4ea3c5": {
+  "q": "¿Dónde puede dar vuelta en U en una zona comercial?",
+  "choices": {
+   "a": "En una intersección o una apertura del divisor, a menos que una señal lo prohíba",
+   "b": "En ningún lugar; no se permite dar vuelta en U en una zona comercial",
+   "c": "En cualquier lugar, si no pone en peligro al tráfico contrario"
+  },
+  "explain": "En una zona comercial, dé vuelta en U solo en una intersección o en una apertura para eso, a menos que una señal lo prohíba.",
+  "ref": {
+   "page": 20,
+   "section": "Vuelta en U",
+   "quote": "Excepto en intersecciones o en carreteras divididas donde haya una apertura."
+  }
+ },
+ "q-c4b471": {
+  "q": "¿Cuándo es legal dar vuelta en U en una zona residencial?",
+  "choices": {
+   "a": "Cuando no viene ningún vehículo a menos de 200 pies",
+   "b": "En una calle de un solo sentido con flecha verde",
+   "c": "En cualquier momento, si señaliza"
+  },
+  "explain": "En una zona residencial, puede dar vuelta en U cuando no viene ningún vehículo a menos de 200 pies.",
+  "ref": {
+   "page": 20,
+   "section": "Vuelta en U",
+   "quote": "En una zona residencial, si no se aproximan vehículos a menos de 200 pies."
+  },
+  "number": {
+   "what": "Vuelta en U en zona residencial: ningún vehículo a menos de",
+   "value": "200 pies"
+  },
+  "pool": [
+   "Cuando no viene ningún vehículo a menos de 50 pies",
+   "Cuando no viene ningún vehículo a menos de 100 pies",
+   "Cuando no viene ningún vehículo a menos de 150 pies",
+   "Cuando no viene ningún vehículo a menos de 300 pies",
+   "Cuando no viene ningún vehículo a menos de 400 pies",
+   "Cuando no viene ningún vehículo a menos de 500 pies"
+  ]
+ },
+ "q-32ecca": {
+  "q": "¿Dónde no puede dar vuelta en U?",
+  "choices": {
+   "a": "En una cuesta o curva donde no pueda ver 200 pies en cada dirección",
+   "b": "En una intersección de una zona residencial cuando no viene nadie",
+   "c": "En una apertura del divisor donde se permita"
+  },
+  "explain": "No dé vuelta en U donde no se ve bien, en una calle de un solo sentido ni donde haya una señal de NO U-TURN.",
+  "ref": {
+   "page": 20,
+   "section": "Vuelta en U",
+   "quote": "Cuando no pueda ver bien a 200 pies en cada dirección."
+  },
+  "number": {
+   "what": "No dar vuelta en U si no ve a esta distancia en cada dirección",
+   "value": "200 pies"
+  },
+  "pool": [
+   "En una cuesta o curva donde no pueda ver 50 pies en cada dirección",
+   "En una cuesta o curva donde no pueda ver 100 pies en cada dirección",
+   "En una cuesta o curva donde no pueda ver 150 pies en cada dirección",
+   "En una cuesta o curva donde no pueda ver 300 pies en cada dirección",
+   "En una cuesta o curva donde no pueda ver 400 pies en cada dirección",
+   "En una cuesta o curva donde no pueda ver 500 pies en cada dirección"
+  ]
+ },
+ "q-a80ae6": {
+  "q": "Ya casi terminó de cruzar una intersección cuando recuerda que tenía que dar vuelta a la izquierda. Usted debe:",
+  "choices": {
+   "a": "Seguir hasta la próxima intersección y buscar cómo regresar",
+   "b": "Parar en la intersección y esperar hasta poder dar vuelta",
+   "c": "Dar marcha atrás un poco y luego dar vuelta a la izquierda"
+  },
+  "explain": "No pare ni dé marcha atrás en una intersección. Siga y busque otro camino.",
+  "ref": {
+   "page": 15,
+   "section": "Cambiar de carril",
+   "quote": "Si se pasa del punto donde quería dar vuelta, siga hasta que pueda regresar de manera segura y legal."
+  }
+ },
+ "q-810b8d": {
+  "q": "Ya paró en una intersección, pero los edificios o los vehículos estacionados no lo dejan ver. Usted debe:",
+  "choices": {
+   "a": "Avanzar poco a poco hasta ver a ambos lados y luego seguir",
+   "b": "Seguir enseguida si la otra calle también tiene señales de ALTO (STOP)",
+   "c": "Cruzar rápido"
+  },
+  "explain": "Si no puede ver bien, avance poco a poco hasta que pueda.",
+  "ref": {
+   "page": 51,
+   "section": "Intersecciones sin visibilidad",
+   "quote": "Si su campo visual está obstruido, avance lentamente hasta que pueda ver."
+  }
+ },
+ "q-072910": {
+  "q": "Tiene que cruzar las vías del tren para llegar al semáforo, pero hay mucho tráfico y casi no avanza. Usted debe:",
+  "choices": {
+   "a": "Esperar a que haya lugar para usted del otro lado y luego cruzar",
+   "b": "Seguir de cerca al vehículo que acaba de cruzar",
+   "c": "Parar sobre las vías hasta que el semáforo cambie a verde"
+  },
+  "explain": "Nunca pare sobre las vías del tren. Cruce solo cuando esté seguro de que hay lugar del otro lado.",
+  "ref": {
+   "page": 52,
+   "section": "En proximidad de pasos a nivel o cruces de tren ligero",
+   "quote": "suficiente espacio para terminar de cruzar las vías del tren por completo"
+  }
+ },
+ "q-d1c919": {
+  "q": "Cuando debe parar porque viene un tren, ¿a qué distancia de la vía más cercana debe quedar?",
+  "choices": {
+   "a": "Por lo menos 15 pies",
+   "b": "Por lo menos 5 pies",
+   "c": "Por lo menos 50 pies"
+  },
+  "explain": "Pare por lo menos a 15 pies de la vía más cercana.",
+  "ref": {
+   "page": 51,
+   "section": "En proximidad de pasos a nivel o cruces de tren ligero",
+   "quote": "pare por lo menos a 15 pies de distancia de las vías más cercanas"
+  },
+  "number": {
+   "what": "Distancia para parar antes de la vía más cercana: por lo menos",
+   "value": "15 pies"
+  },
+  "pool": [
+   "Por lo menos 3 pies",
+   "Por lo menos 5 pies",
+   "Por lo menos 10 pies",
+   "Por lo menos 20 pies",
+   "Por lo menos 25 pies",
+   "Por lo menos 30 pies",
+   "Por lo menos 50 pies"
+  ]
+ },
+ "q-8a7dad": {
+  "q": "Su vehículo se para sobre las vías y viene un tren. Usted debe:",
+  "choices": {
+   "a": "Bajarse de inmediato, correr lejos de las vías y luego llamar al 911",
+   "b": "Quedarse adentro y tratar de arrancar el motor",
+   "c": "Encender las luces de emergencia y esperar adentro a que pare el tren"
+  },
+  "explain": "Bájese de inmediato, corra lejos de las vías y luego llame al 911.",
+  "ref": {
+   "page": 70,
+   "section": "Vehículos averiados sobre las vías del tren",
+   "quote": "Bájese inmediatamente del vehículo."
+  }
+ },
+ "q-b9ab48": {
+  "q": "¿Cuándo puede salirse de la vía, por ejemplo al acotamiento, para rebasar a otro vehículo?",
+  "choices": {
+   "a": "Cuando el de adelante va a dar vuelta a la izquierda",
+   "b": "Nunca",
+   "c": "Cuando hay dos o más carriles en su dirección"
+  },
+  "explain": "Nunca se salga de la parte pavimentada o principal de la vía para rebasar, aunque el acotamiento sea ancho.",
+  "ref": {
+   "page": 25,
+   "section": "Cómo rebasar",
+   "quote": "Nunca se salga de la parte pavimentada o transitada de la vía para rebasar."
+  }
+ },
+ "q-629ba7": {
+  "q": "¿Qué le permite un carril exclusivo para dar vuelta a la derecha, que no se incorpora a otro carril?",
+  "choices": {
+   "a": "Dar vuelta a la derecha sin parar, aun con luz roja",
+   "b": "Dar vuelta sin ceder el paso a los peatones",
+   "c": "Seguir recto sin parar si la vía está libre"
+  },
+  "explain": "Es así, a menos que el carril tenga su propio semáforo o señal. Siempre ceda el paso a los peatones.",
+  "ref": {
+   "page": 19,
+   "section": "Vuelta a la derecha en una calle con carril exclusivo para dar vuelta",
+   "quote": "Un carril exclusivo para dar vuelta a la derecha no se incorpora a otro carril y le permite dar una vuelta a la derecha sin tener que parar primero."
+  }
+ },
+ "q-09f5d5": {
+  "q": "Mientras espera para dar vuelta a la izquierda, las llantas deben estar:",
+  "choices": {
+   "a": "Rectas hacia adelante hasta que dé vuelta",
+   "b": "Ya giradas a la izquierda, para dar vuelta más rápido",
+   "c": "Giradas a la derecha, para alejarse del tráfico contrario"
+  },
+  "explain": "Si las llantas están giradas a la izquierda y lo chocan por detrás, lo pueden empujar hacia el tráfico contrario.",
+  "ref": {
+   "page": 19,
+   "section": "Vuelta a la izquierda",
+   "quote": "Mantenga las llantas apuntando hacia adelante hasta que sea seguro empezar a dar vuelta."
+  }
+ },
+ "q-292652": {
+  "q": "¿Qué color de borde de acera prohíbe parar, esperar y estacionarse?",
+  "choices": {
+   "a": "Rojo",
+   "b": "Amarillo",
+   "c": "Blanco"
+  },
+  "explain": "Borde rojo: se prohíbe parar, esperar o estacionarse.",
+  "ref": {
+   "page": 28,
+   "section": "Estacionarse junto a bordes de acera de diferentes colores",
+   "quote": "Rojo: se prohíbe parar, esperar o estacionarse."
+  }
+ },
+ "q-5b002b": {
+  "q": "¿Quién puede estacionarse legalmente junto a un borde de acera azul?",
+  "choices": {
+   "a": "Quien tenga un cartel o placa para personas discapacitadas",
+   "b": "Cualquiera que pare un momento a recoger o dejar a alguien",
+   "c": "Cualquiera, por menos de 15 minutos"
+  },
+  "explain": "Borde azul: para personas discapacitadas con un cartel o placa especial.",
+  "ref": {
+   "page": 28,
+   "section": "Estacionarse junto a bordes de acera de diferentes colores",
+   "quote": "Azul: estacionamiento exclusivo para personas discapacitadas o alguien que lleve a una persona discapacitada que tenga un cartel o placa especial."
+  }
+ },
+ "q-5cd04b": {
+  "q": "¿Qué puede hacer junto a un borde de acera amarillo?",
+  "choices": {
+   "a": "Subir y bajar pasajeros o carga, sin pasar del tiempo indicado",
+   "b": "Estacionarse todo el día con un permiso del vecindario",
+   "c": "Estacionarse solo con cartel o placa para personas discapacitadas"
+  },
+  "explain": "Amarillo: subir y bajar pasajeros o carga dentro del tiempo indicado.",
+  "ref": {
+   "page": 28,
+   "section": "Estacionarse junto a bordes de acera de diferentes colores",
+   "quote": "Amarillo: parar solo el tiempo permitido para recoger o dejar pasajeros o cargar y descargar."
+  }
+ },
+ "q-ab603d": {
+  "q": "¿Qué significa un borde de acera verde?",
+  "choices": {
+   "a": "Puede estacionarse por tiempo limitado",
+   "b": "Prohibido parar y estacionarse a toda hora",
+   "c": "Solo para vehículos eléctricos que se están cargando"
+  },
+  "explain": "Verde: estacionamiento por tiempo limitado.",
+  "ref": {
+   "page": 28,
+   "section": "Estacionarse junto a bordes de acera de diferentes colores",
+   "quote": "Verde: estacionarse por tiempo limitado."
+  }
+ },
+ "q-32434b": {
+  "q": "¿Cuál es la manera correcta de estacionarse en paralelo junto a un borde de acera?",
+  "choices": {
+   "a": "Llantas delanteras y traseras a no más de 18 pulgadas del borde",
+   "b": "Llantas tocando el borde de acera",
+   "c": "Por lo menos a dos pies de otros vehículos"
+  },
+  "explain": "Al estacionarse en paralelo, las llantas delanteras y traseras deben quedar a no más de 18 pulgadas del borde.",
+  "ref": {
+   "page": 26,
+   "section": "Estacionarse en paralelo",
+   "quote": "paralelo y a no más de 18 pulgadas del borde de acera"
+  },
+  "number": {
+   "what": "Estacionarse en paralelo: llantas a no más de esta distancia del borde",
+   "value": "18 pulgadas"
+  },
+  "pool": [
+   "Llantas delanteras y traseras a no más de 6 pulgadas del borde",
+   "Llantas delanteras y traseras a no más de 10 pulgadas del borde",
+   "Llantas delanteras y traseras a no más de 12 pulgadas del borde",
+   "Llantas delanteras y traseras a no más de 24 pulgadas del borde",
+   "Llantas delanteras y traseras a no más de 30 pulgadas del borde",
+   "Llantas delanteras y traseras a no más de 36 pulgadas del borde"
+  ]
+ },
+ "q-f42345": {
+  "q": "Para estacionarse en paralelo, ¿cuánto más largo que su vehículo debe ser el espacio?",
+  "choices": {
+   "a": "Por lo menos 3 pies",
+   "b": "Por lo menos 1 pie",
+   "c": "Por lo menos 10 pies"
+  },
+  "explain": "Busque un espacio por lo menos 3 pies más largo que su vehículo.",
+  "ref": {
+   "page": 26,
+   "section": "Estacionarse en paralelo",
+   "quote": "Busque un espacio que sea al menos tres pies más largo que su vehículo."
+  },
+  "number": {
+   "what": "Estacionarse en paralelo: espacio más largo que su vehículo por lo menos",
+   "value": "3 pies"
+  },
+  "pool": [
+   "Por lo menos 1 pie",
+   "Por lo menos 2 pies",
+   "Por lo menos 4 pies",
+   "Por lo menos 5 pies",
+   "Por lo menos 6 pies",
+   "Por lo menos 8 pies",
+   "Por lo menos 10 pies"
+  ]
+ },
+ "q-16f2e3": {
+  "q": "Se estaciona cuesta abajo junto a un borde de acera. ¿Hacia dónde gira las llantas delanteras?",
+  "choices": {
+   "a": "Hacia el borde de acera",
+   "b": "Hacia el centro de la calle",
+   "c": "Rectas, a lo largo del borde"
+  },
+  "explain": "Cuesta abajo: gire las llantas delanteras hacia el borde de acera.",
+  "ref": {
+   "page": 27,
+   "section": "Estacionamiento en cuesta",
+   "quote": "Cuesta abajo: gire las ruedas hacia el borde de acera."
+  }
+ },
+ "q-38cf13": {
+  "q": "Se estaciona cuesta arriba junto a un borde de acera. ¿Hacia dónde gira las llantas delanteras?",
+  "choices": {
+   "a": "Al lado contrario del borde (hacia el centro de la calle)",
+   "b": "Hacia el borde de acera (a la derecha)",
+   "c": "Rectas, a lo largo del borde de acera"
+  },
+  "explain": "Cuesta arriba con borde de acera: gire las llantas al lado contrario del borde (a la izquierda).",
+  "ref": {
+   "page": 27,
+   "section": "Estacionamiento en cuesta",
+   "quote": "gire las ruedas delanteras hacia el lado opuesto del borde de acera"
+  }
+ },
+ "q-4f2d13": {
+  "q": "Se estaciona en una cuesta, hacia arriba o hacia abajo, donde no hay borde de acera. ¿Hacia dónde gira las llantas delanteras?",
+  "choices": {
+   "a": "Hacia la orilla de la vía (a la derecha)",
+   "b": "Hacia el centro de la vía (a la izquierda)",
+   "c": "Rectas; no hace falta girarlas"
+  },
+  "explain": "Sin borde de acera, gire las llantas hacia la orilla para que el vehículo no ruede hacia el centro de la vía.",
+  "ref": {
+   "page": 27,
+   "section": "Estacionamiento en cuesta",
+   "quote": "gire las ruedas a la derecha para que el vehículo no ruede hacia el centro de la vía, si fallan los frenos"
+  }
+ },
+ "q-bf868f": {
+  "q": "Además de poner el freno de estacionamiento, ¿qué debe hacer al estacionarse en una cuesta?",
+  "choices": {
+   "a": "Ponerlo en estacionamiento (P) si es automático, o dejarlo con un cambio puesto, no en neutral, si es manual",
+   "b": "Dejarlo en neutral (N) para que el vehículo no dé un tirón hacia adelante al arrancar otra vez",
+   "c": "Dejar las llantas delanteras rectas, a lo largo del borde, para salir más fácil del espacio"
+  },
+  "explain": "Ponga el freno de estacionamiento. Luego deje un automático en estacionamiento (P) y uno manual con un cambio puesto. El manual no dice cuál; solo que no sea neutral.",
+  "ref": {
+   "page": 27,
+   "section": "Estacionamiento en cuesta",
+   "quote": "poner el freno de mano y dejar el vehículo en la posición de estacionamiento o con un cambio puesto para los vehículos de transmisión manual"
+  }
+ },
+ "q-846216": {
+  "q": "¿A cuántos pies o menos de una toma de agua para incendios no puede estacionarse?",
+  "choices": {
+   "a": "15 pies",
+   "b": "5 pies",
+   "c": "30 pies"
+  },
+  "explain": "No puede estacionarse a 15 pies o menos de una toma de agua para incendios.",
+  "ref": {
+   "page": 28,
+   "section": "Estacionamiento prohibido",
+   "quote": "A 15 pies o menos de una toma de agua para incendios"
+  },
+  "number": {
+   "what": "No estacionarse cerca de una toma de agua para incendios",
+   "value": "15 pies"
+  },
+  "pool": [
+   "3 pies",
+   "5 pies",
+   "10 pies",
+   "20 pies",
+   "25 pies",
+   "30 pies",
+   "50 pies"
+  ]
+ },
+ "q-b3330e": {
+  "q": "¿A cuántos pies o menos de un cruce peatonal, con líneas o sin ellas, no puede estacionarse?",
+  "choices": {
+   "a": "20 pies",
+   "b": "10 pies",
+   "c": "50 pies"
+  },
+  "explain": "No puede estacionarse a 20 pies o menos de un cruce peatonal (15 pies si ahí hay una extensión del borde de acera).",
+  "ref": {
+   "page": 28,
+   "section": "Estacionamiento prohibido",
+   "quote": "A 20 pies de un cruce peatonal ya sea que esté marcado o no"
+  },
+  "number": {
+   "what": "No estacionarse cerca de un cruce peatonal",
+   "value": "20 pies"
+  },
+  "pool": [
+   "5 pies",
+   "10 pies",
+   "15 pies",
+   "25 pies",
+   "30 pies",
+   "50 pies"
+  ]
+ },
+ "q-7a1483": {
+  "q": "¿A cuántos pies o menos de una rampa de acera para personas discapacitadas no puede estacionarse?",
+  "choices": {
+   "a": "3 pies",
+   "b": "10 pies",
+   "c": "15 pies"
+  },
+  "explain": "No puede estacionarse a menos de 3 pies de una rampa de acera para personas discapacitadas.",
+  "ref": {
+   "page": 28,
+   "section": "Estacionamiento prohibido",
+   "quote": "A menos de tres pies de una acera con rampa para personas discapacitadas."
+  },
+  "number": {
+   "what": "No estacionarse cerca de una rampa para personas discapacitadas",
+   "value": "3 pies"
+  },
+  "pool": [
+   "1 pie",
+   "2 pies",
+   "5 pies",
+   "10 pies",
+   "15 pies",
+   "20 pies"
+  ]
+ },
+ "q-4b9f31": {
+  "q": "¿Cuándo puede estacionarse en una zona con líneas diagonales (cruzadas)?",
+  "choices": {
+   "a": "Nunca",
+   "b": "Si está por lo menos a 20 pies de las vías del tren",
+   "c": "Si hay una señal de bicicletas"
+  },
+  "explain": "No puede estacionarse en una zona con líneas diagonales.",
+  "ref": {
+   "page": 28,
+   "section": "Estacionamiento prohibido",
+   "quote": "En el espacio con líneas cruzadas (líneas diagonales)"
+  }
+ },
+ "q-64f1ff": {
+  "q": "¿Después de cuánto tiempo pueden remolcar un vehículo que se dejó en la autopista?",
+  "choices": {
+   "a": "4 horas",
+   "b": "1 hora",
+   "c": "24 horas"
+  },
+  "explain": "Un vehículo que se deja en la autopista por más de 4 horas puede ser remolcado.",
+  "ref": {
+   "page": 29,
+   "section": "Estacionamiento prohibido",
+   "quote": "en una autopista por más de cuatro horas puede ser remolcado"
+  },
+  "number": {
+   "what": "Un vehículo dejado en la autopista puede ser remolcado después de",
+   "value": "4 horas"
+  },
+  "pool": [
+   "1 hora",
+   "2 horas",
+   "3 horas",
+   "6 horas",
+   "8 horas",
+   "12 horas",
+   "24 horas"
+  ]
+ },
+ "q-9ec470": {
+  "q": "Debe cambiar de luces altas a bajas cuando un vehículo en sentido contrario está a menos de:",
+  "choices": {
+   "a": "500 pies",
+   "b": "700 pies",
+   "c": "900 pies"
+  },
+  "explain": "Cambie a luces bajas cuando un vehículo en sentido contrario esté a menos de 500 pies.",
+  "ref": {
+   "page": 11,
+   "section": "Encender las luces delanteras",
+   "quote": "Haga cambio de luces altas a bajas por lo menos a 500 pies de un vehículo que se aproxime en sentido contrario"
+  },
+  "number": {
+   "what": "Luces bajas para un vehículo en sentido contrario a menos de",
+   "value": "500 pies"
+  },
+  "pool": [
+   "100 pies",
+   "200 pies",
+   "300 pies",
+   "700 pies",
+   "900 pies",
+   "1,000 pies"
+  ]
+ },
+ "q-f2ff60": {
+  "q": "Va detrás de otro vehículo. Debe cambiar a luces bajas cuando está a menos de:",
+  "choices": {
+   "a": "300 pies",
+   "b": "100 pies",
+   "c": "1,000 pies"
+  },
+  "explain": "Cambie a luces bajas cuando esté a menos de 300 pies del vehículo de adelante.",
+  "ref": {
+   "page": 11,
+   "section": "Encender las luces delanteras",
+   "quote": "a 300 pies de un vehículo al que usted va siguiendo"
+  },
+  "number": {
+   "what": "Luces bajas al ir detrás de un vehículo a menos de",
+   "value": "300 pies"
+  },
+  "pool": [
+   "100 pies",
+   "200 pies",
+   "400 pies",
+   "500 pies",
+   "700 pies",
+   "1,000 pies"
+  ]
+ },
+ "q-e5c618": {
+  "q": "Debe encender las luces delanteras cuando está tan oscuro que no puede ver a:",
+  "choices": {
+   "a": "1,000 pies",
+   "b": "500 pies",
+   "c": "200 pies"
+  },
+  "explain": "Encienda las luces delanteras cuando esté tan oscuro que no pueda ver a una persona o vehículo a 1,000 pies.",
+  "ref": {
+   "page": 11,
+   "section": "Encender las luces delanteras",
+   "quote": "Cuando esté demasiado oscuro y no pueda ver a 1,000 pies de distancia."
+  },
+  "number": {
+   "what": "Encender las luces cuando no puede ver a",
+   "value": "1,000 pies"
+  },
+  "pool": [
+   "100 pies",
+   "200 pies",
+   "300 pies",
+   "500 pies",
+   "1,500 pies",
+   "2,000 pies"
+  ]
+ },
+ "q-b408bd": {
+  "q": "Cuando necesita el limpiaparabrisas por lluvia, niebla o nieve, también debe:",
+  "choices": {
+   "a": "Encender las luces bajas",
+   "b": "Encender las luces de emergencia",
+   "c": "Usar las luces de niebla en lugar de las delanteras"
+  },
+  "explain": "Si usa el limpiaparabrisas por el mal tiempo, debe llevar encendidas las luces.",
+  "ref": {
+   "page": 11,
+   "section": "Encender las luces delanteras",
+   "quote": "Si necesita activar el limpiaparabrisas debido a que hay niebla, lluvia o nieve, debe encender las luces bajas."
+  }
+ },
+ "q-fc9060": {
+  "q": "¿Cuándo puede manejar solo con las luces de estacionamiento encendidas?",
+  "choices": {
+   "a": "Nunca",
+   "b": "30 minutos después del atardecer",
+   "c": "Cuando hay niebla"
+  },
+  "explain": "Nunca maneje solo con las luces de estacionamiento o de niebla.",
+  "ref": {
+   "page": 11,
+   "section": "Encender las luces delanteras",
+   "quote": "Es contra la ley manejar solo con las luces de estacionamiento encendidas."
+  }
+ },
+ "q-7cf0a8": {
+  "q": "El humo o la niebla no lo dejan ver bien a otros vehículos. ¿Qué luces debe usar?",
+  "choices": {
+   "a": "Las luces bajas",
+   "b": "Las luces altas",
+   "c": "Solo las luces de estacionamiento"
+  },
+  "explain": "Use las luces bajas. Las altas se reflejan y lo encandilan.",
+  "ref": {
+   "page": 64,
+   "section": "Niebla o humo denso",
+   "quote": "Use las luces bajas. Las luces altas causarán reflejo y lo pueden encandilar."
+  }
+ },
+ "q-7622b9": {
+  "q": "De noche, las luces altas de un vehículo en sentido contrario lo encandilan. Usted debe:",
+  "choices": {
+   "a": "Mirar hacia la orilla derecha de su carril",
+   "b": "Mirar directo a las luces hasta que pase",
+   "c": "Encender sus luces altas para avisarle"
+  },
+  "explain": "Mire hacia la orilla derecha de su carril. No responda con sus luces altas.",
+  "ref": {
+   "page": 59,
+   "section": "Manejar en la oscuridad",
+   "quote": "Mire hacia la orilla derecha de su carril."
+  }
+ },
+ "q-a5c29e": {
+  "q": "Al manejar de noche en una vía mal iluminada, usted debe:",
+  "choices": {
+   "a": "Ir lo bastante despacio para poder parar dentro de lo que alumbran sus luces",
+   "b": "Encender la luz interior del vehículo para ver mejor",
+   "c": "Poner muy brillantes las luces del tablero para verlo bien"
+  },
+  "explain": "Vaya lo bastante despacio para poder parar en la distancia que alcanzan sus luces.",
+  "ref": {
+   "page": 59,
+   "section": "Manejar en la oscuridad",
+   "quote": "Asegúrese de poder parar en la distancia iluminada por las luces delanteras."
+  }
+ },
+ "q-6305a0": {
+  "q": "¿Cuándo es correcto tocar el claxon?",
+  "choices": {
+   "a": "Para avisar a otros que usted está ahí y evitar un choque",
+   "b": "Para mostrarle su enojo al que va despacio delante de usted",
+   "c": "Para que los peatones crucen más rápido"
+  },
+  "explain": "Toque el claxon para que los demás sepan que usted está ahí.",
+  "ref": {
+   "page": 11,
+   "section": "Tocar el claxon",
+   "quote": "Toque el claxon del vehículo para avisar a otros conductores de su presencia o advertir que hay un peligro."
+  }
+ },
+ "q-52fa68": {
+  "q": "¿Cuándo debe señalizar, con las luces o con el brazo?",
+  "choices": {
+   "a": "Al dar vuelta, cambiar de carril, reducir la velocidad o parar",
+   "b": "Solo al dar vuelta en una intersección con semáforo",
+   "c": "Solo cuando hay un vehículo detrás de usted"
+  },
+  "explain": "Siempre señalice al dar vuelta, cambiar de carril, reducir la velocidad o parar.",
+  "ref": {
+   "page": 10,
+   "section": "Señalizar",
+   "quote": "Siempre señalice al dar vuelta, cambiar de carril, reducir la velocidad o detenerse."
+  }
+ },
+ "q-63e22b": {
+  "q": "Un conductor saca el brazo izquierdo recto por la ventanilla. ¿Qué significa esta señal de mano?",
+  "choices": {
+   "a": "Vuelta a la izquierda",
+   "b": "Vuelta a la derecha",
+   "c": "Va a reducir la velocidad o parar"
+  },
+  "explain": "Brazo izquierdo recto: vuelta a la izquierda. Hacia arriba: vuelta a la derecha. Hacia abajo: reducir la velocidad o parar.",
+  "ref": {
+   "page": 10,
+   "section": "Señalizar",
+   "quote": "use las señales de mano y brazo como se muestran en la imagen de abajo"
+  }
+ },
+ "q-6db703": {
+  "q": "Empieza a llover en un día caluroso. ¿Cuándo está más resbaladiza la vía?",
+  "choices": {
+   "a": "En los primeros minutos",
+   "b": "Después de unas horas de lluvia",
+   "c": "Justo cuando deja de llover"
+  },
+  "explain": "En los primeros minutos de lluvia, el aceite de la vía sube a la superficie, y por eso está más resbaladiza.",
+  "ref": {
+   "page": 61,
+   "section": "Vías resbaladizas",
+   "quote": "Cuando empieza a llover, el pavimento puede estar muy resbaladizo."
+  }
+ },
+ "q-977325": {
+  "q": "En una vía resbaladiza, usted debe:",
+  "choices": {
+   "a": "Evitar vueltas rápidas y paradas repentinas",
+   "b": "Probar el agarre de las llantas cuesta arriba",
+   "c": "Mirar la vía justo delante de usted"
+  },
+  "explain": "En vías resbaladizas, vaya despacio y evite vueltas rápidas y paradas repentinas.",
+  "ref": {
+   "page": 60,
+   "section": "Derrapes en superficies resbaladizas",
+   "quote": "Evite dar vueltas rápidas y parar repentinamente."
+  }
+ },
+ "q-f25160": {
+  "q": "Cuando hay hielo, ¿qué lugares suelen ser los más resbaladizos?",
+  "choices": {
+   "a": "Lugares con sombra, puentes y pasos a desnivel",
+   "b": "Cimas de cuestas con sol todo el día",
+   "c": "Pavimento nuevo al mediodía de un día de mucho sol y calor"
+  },
+  "explain": "El hielo suele quedarse en los lugares con sombra, los puentes y los pasos a desnivel.",
+  "ref": {
+   "page": 61,
+   "section": "Vías resbaladizas",
+   "quote": "Las sombras de árboles o edificios pueden ocultar tramos de hielo en días fríos o lluviosos. … Los puentes y pasos a desnivel tienden a congelarse antes que el resto de la vía"
+  }
+ },
+ "q-83896f": {
+  "q": "Su vehículo empieza a deslizarse sobre el agua (hidroplanear). Usted debe:",
+  "choices": {
+   "a": "Reducir la velocidad poco a poco, sin frenar",
+   "b": "Frenar fuerte",
+   "c": "Mantener la velocidad para recuperar el agarre"
+  },
+  "explain": "No frene. Frenar de repente puede hacer que pierda el control.",
+  "ref": {
+   "page": 62,
+   "section": "Hidroplanear",
+   "quote": "Reduzca la velocidad gradualmente. • No frene."
+  }
+ },
+ "q-24e715": {
+  "q": "Su vehículo empieza a derrapar en una vía resbaladiza. Usted debe:",
+  "choices": {
+   "a": "Quitar poco a poco el pie del acelerador, sin frenar",
+   "b": "Frenar lo más fuerte que pueda",
+   "c": "Girar el volante con fuerza al lado contrario"
+  },
+  "explain": "Quite poco a poco el pie del acelerador y no frene.",
+  "ref": {
+   "page": 60,
+   "section": "Derrapes en superficies resbaladizas",
+   "quote": "Quite lentamente el pie del acelerador. 2. No frene."
+  }
+ },
+ "q-8d7af8": {
+  "q": "Su vehículo tiene frenos antibloqueo (ABS) en las cuatro ruedas y debe parar de repente. Usted debe:",
+  "choices": {
+   "a": "Pisar con firmeza el freno y mantenerlo pisado",
+   "b": "Pisar y soltar el freno muchas veces",
+   "c": "Jalar el freno de estacionamiento para parar más rápido"
+  },
+  "explain": "Con ABS, pise el freno con firmeza y no lo suelte. No lo bombee.",
+  "ref": {
+   "page": 60,
+   "section": "Derrapes por bloqueo de ruedas",
+   "quote": "Sistema de frenos antibloqueo (ABS) de cuatro ruedas, pise con firmeza el pedal de freno."
+  }
+ },
+ "q-edc6a5": {
+  "q": "Se le revienta una llanta mientras maneja. Usted debe:",
+  "choices": {
+   "a": "Sujetar el volante con ambas manos y soltar poco a poco el acelerador",
+   "b": "Frenar fuerte para parar enseguida",
+   "c": "Girar fuerte el volante para llegar de inmediato al acotamiento"
+  },
+  "explain": "Sujete el volante con ambas manos y suelte poco a poco el acelerador.",
+  "ref": {
+   "page": 68,
+   "section": "Reventón de llanta",
+   "quote": "Sujete el volante con ambas manos. … Quite el pie del acelerador lentamente."
+  }
+ },
+ "q-506735": {
+  "q": "Las llantas se le salen del pavimento. Usted debe:",
+  "choices": {
+   "a": "Agarrar bien el volante, ir más despacio y volver con suavidad",
+   "b": "Girar de golpe el volante para volver enseguida al pavimento",
+   "c": "Frenar lo más fuerte que pueda para parar"
+  },
+  "explain": "Girar de golpe el volante puede llevarlo hacia el tráfico contrario.",
+  "ref": {
+   "page": 68,
+   "section": "Circular fuera del pavimento",
+   "quote": "Agarre firmemente el volante. … Dirija el volante con cuidado para regresar al pavimento."
+  }
+ },
+ "q-708f8f": {
+  "q": "Cuando hay viento fuerte, usted debe:",
+  "choices": {
+   "a": "Reducir la velocidad y no usar el control de crucero",
+   "b": "Acelerar para salir pronto del tramo con viento",
+   "c": "Usar el control de crucero para que el vehículo vaya más estable"
+  },
+  "explain": "Viento fuerte: reduzca la velocidad y apague el control de crucero.",
+  "ref": {
+   "page": 63,
+   "section": "Vientos fuertes",
+   "quote": "Reduzca la velocidad. … No use el piloto automático."
+  }
+ },
+ "q-e8dbd6": {
+  "q": "Llega a una vía cubierta de agua profunda. Usted debe:",
+  "choices": {
+   "a": "Buscar otra ruta; si llega a cruzar agua, probar después los frenos",
+   "b": "Cruzar muy rápido para que el agua no entre al motor",
+   "c": "Apagar el motor y empujar el vehículo"
+  },
+  "explain": "El agua profunda es muy peligrosa. Si ya cruzó agua, pruebe los frenos.",
+  "ref": {
+   "page": 63,
+   "section": "Vías inundadas",
+   "quote": "Sería mejor buscar otra ruta. … revise los frenos para asegurarse que funcionen debidamente"
+  }
+ },
+ "q-fc2d4e": {
+  "q": "Su vehículo se avería en la autopista. Usted debe:",
+  "choices": {
+   "a": "Ir al acotamiento derecho, llamar al 511 o usar una caseta telefónica y quedarse adentro con el cinturón puesto",
+   "b": "Parar en su carril, encender las luces de emergencia e irse a pie a buscar ayuda",
+   "c": "Empujarlo al acotamiento izquierdo y quedarse afuera, cerca del tráfico, para que lo vean"
+  },
+  "explain": "Vaya al acotamiento derecho, llame al 511 y quédese dentro del vehículo con el cinturón puesto.",
+  "ref": {
+   "page": 69,
+   "section": "Si su vehículo se avería en la autopista",
+   "quote": "Quédese dentro del vehículo con el cinturón de seguridad abrochado hasta que llegue auxilio."
+  }
+ },
+ "q-e9b189": {
+  "q": "La niebla está tan densa que no puede seguir manejando. Usted debe:",
+  "choices": {
+   "a": "Salirse de la vía, encender las luces de emergencia y esperar a que mejore",
+   "b": "Parar en su carril y encender las luces altas",
+   "c": "Encender las luces altas para ver mejor y seguir manejando igual"
+  },
+  "explain": "Sálgase de la vía, encienda las luces de emergencia y espere a que baje la niebla.",
+  "ref": {
+   "page": 64,
+   "section": "Niebla o humo denso",
+   "quote": "considere salirse de la vía. Encienda las luces de emergencia y espere a que mejoren las condiciones."
+  }
+ },
+ "q-a5a990": {
+  "q": "Ve un choque más adelante. ¿Cómo avisa a los que vienen detrás?",
+  "choices": {
+   "a": "Encender las luces de emergencia o tocar el freno unas cuantas veces",
+   "b": "Tocar el claxon sin parar hasta pasar el lugar por completo",
+   "c": "Encender las luces altas e ir más despacio"
+  },
+  "explain": "Encienda las luces de emergencia, toque ligeramente el freno 3 o 4 veces, o use una señal de mano al reducir la velocidad y parar.",
+  "ref": {
+   "page": 12,
+   "section": "Activar las luces de emergencia",
+   "quote": "Pise ligeramente el pedal de freno tres o cuatro veces."
+  }
+ },
+ "q-e27eb0": {
+  "q": "Su vehículo falla y tiene que parar al lado de la vía, pero no tiene luces de emergencia. Usted debe:",
+  "choices": {
+   "a": "Usar las luces direccionales",
+   "b": "Encender la luz interior",
+   "c": "No avisar de ninguna manera"
+  },
+  "explain": "Si su vehículo no tiene luces de emergencia, use las direccionales.",
+  "ref": {
+   "page": 12,
+   "section": "Activar las luces de emergencia",
+   "quote": "Si su vehículo no las tiene, encienda las luces direccionales."
+  }
+ },
+ "q-b8f9fd": {
+  "q": "Su vehículo falla y tiene que parar. ¿Dónde no debe parar?",
+  "choices": {
+   "a": "Justo después de una cuesta o de una curva",
+   "b": "Bien a la derecha, lejos del tráfico",
+   "c": "Donde lo vean bien los que vienen detrás"
+  },
+  "explain": "Después de una cuesta o una curva, los que vienen detrás quizá no lo vean a tiempo.",
+  "ref": {
+   "page": 12,
+   "section": "Activar las luces de emergencia",
+   "quote": "No pare en la cima de una cuesta o en una curva."
+  }
+ },
+ "q-5be2ba": {
+  "q": "Su vehículo está atascado en nieve o lodo. Usted debe:",
+  "choices": {
+   "a": "Poner un cambio bajo, mantener rectas las llantas y acelerar suave",
+   "b": "Acelerar a fondo para que las llantas giren rápido",
+   "c": "Apagar el motor y empujar"
+  },
+  "explain": "Avance y retroceda poco a poco sin que las llantas patinen. También puede poner tablas o ramas debajo de las llantas.",
+  "ref": {
+   "page": 62,
+   "section": "Atascado en nieve o lodo",
+   "quote": "Ponga un cambio más bajo y mantenga las ruedas delanteras rectas. 2. Pise ligeramente el acelerador."
+  }
+ },
+ "q-a14529": {
+  "q": "Hace un calor extremo. ¿Qué debe hacer para que no se sobrecaliente el motor?",
+  "choices": {
+   "a": "Vigilar el medidor de temperatura y apagar el aire acondicionado",
+   "b": "Ir rápido para que el aire enfríe el motor",
+   "c": "Poner el aire acondicionado al máximo"
+  },
+  "explain": "También evite ir a alta velocidad por mucho tiempo.",
+  "ref": {
+   "page": 69,
+   "section": "Condiciones de sobrecalentamiento",
+   "quote": "Prestar atención al termostato. • Evitar circular a alta velocidad por periodos largos. • Apagar el aire acondicionado."
+  }
+ },
+ "q-6e196f": {
+  "q": "¿Cuál de estas afirmaciones sobre los camiones grandes es correcta?",
+  "choices": {
+   "a": "Tienen puntos ciegos grandes donde no se ven otros vehículos",
+   "b": "Paran más rápido que un auto porque tienen frenos más fuertes",
+   "c": "Son más fáciles de maniobrar que un auto"
+  },
+  "explain": "Los camiones grandes tienen puntos ciegos muy grandes.",
+  "ref": {
+   "page": 42,
+   "section": "Puntos ciegos (la “zona muerta”)",
+   "quote": "también tienen puntos ciegos extensos o “zonas muertas”"
+  }
+ },
+ "q-c3b181": {
+  "q": "¿Por qué debe dejar más espacio delante de un camión grande?",
+  "choices": {
+   "a": "El camión necesita más distancia para parar",
+   "b": "Así otros pueden entrar más fácil a la autopista",
+   "c": "Así los demás pueden ir más despacio poco a poco"
+  },
+  "explain": "Los camiones grandes tardan más en parar. No se meta delante de uno para luego reducir la velocidad o parar de repente.",
+  "ref": {
+   "page": 42,
+   "section": "Frenar",
+   "quote": "A los vehículos grandes y camiones comerciales grandes les toma más tiempo detenerse que a los vehículos de pasajeros"
+  }
+ },
+ "q-889399": {
+  "q": "Si no puede ver los espejos laterales de un camión, ¿qué significa?",
+  "choices": {
+   "a": "El conductor del camión no lo ve a usted",
+   "b": "El conductor todavía lo ve por la cámara trasera",
+   "c": "Usted está a una distancia segura"
+  },
+  "explain": "Si no ve los espejos laterales del camión, el conductor no lo ve a usted.",
+  "ref": {
+   "page": 42,
+   "section": "Puntos ciegos (la “zona muerta”)",
+   "quote": "Si no puede ver los espejos laterales del camión, el conductor no lo puede ver a usted."
+  }
+ },
+ "q-75a5f8": {
+  "q": "¿Cuánto espacio debe dejar al rebasar a un ciclista?",
+  "choices": {
+   "a": "Por lo menos 3 pies",
+   "b": "Por lo menos 1 pie",
+   "c": "Por lo menos 10 pies"
+  },
+  "explain": "Deje por lo menos 3 pies al rebasar a un ciclista.",
+  "ref": {
+   "page": 48,
+   "section": "Rebasar a un ciclista",
+   "quote": "deje por lo menos tres pies de distancia entre su vehículo y el ciclista"
+  },
+  "number": {
+   "what": "Espacio al rebasar a un ciclista",
+   "value": "3 pies"
+  },
+  "pool": [
+   "Por lo menos 1 pie",
+   "Por lo menos 2 pies",
+   "Por lo menos 4 pies",
+   "Por lo menos 5 pies",
+   "Por lo menos 6 pies",
+   "Por lo menos 10 pies"
+  ]
+ },
+ "q-428a95": {
+  "q": "¿Qué no debe hacer nunca cerca de un tren ligero?",
+  "choices": {
+   "a": "Dar vuelta delante de uno que se acerca",
+   "b": "Circular a lo largo de las vías",
+   "c": "Esperar en un semáforo en rojo cerca de las vías"
+  },
+  "explain": "Nunca dé vuelta delante de un tren ligero que se acerca.",
+  "ref": {
+   "page": 44,
+   "section": "Trenes ligeros",
+   "quote": "Nunca dé vuelta delante de un tren ligero que se aproxima."
+  }
+ },
+ "q-c1487e": {
+  "q": "Fumar en un vehículo cuando viaja alguien menor de 18 años:",
+  "choices": {
+   "a": "Es contra la ley y le pueden poner una multa",
+   "b": "Está bien si abre una ventanilla",
+   "c": "Está bien si el vehículo está parado"
+  },
+  "explain": "No fume si va alguien menor de 18 años en el vehículo. Le pueden poner una multa.",
+  "ref": {
+   "page": 52,
+   "section": "Otra información de tránsito importante",
+   "quote": "No debe fumar cuando haya un menor en el vehículo. Puede recibir una multa."
+  }
+ },
+ "q-fbac72": {
+  "q": "¿Cuándo puede llevar un animal en la parte trasera de una camioneta pickup?",
+  "choices": {
+   "a": "Solo si va bien sujetado o en una jaula",
+   "b": "Siempre, si la caja de la camioneta tiene bordes",
+   "c": "Solo si va despacio por calles de la ciudad"
+  },
+  "explain": "No lleve animales en la parte trasera a menos que vayan bien sujetados.",
+  "ref": {
+   "page": 52,
+   "section": "Otra información de tránsito importante",
+   "quote": "No debe transportar animales en la parte trasera de una camioneta pickup u otro camión, a menos que estén debidamente sujetados."
+  }
+ },
+ "q-ce5e61": {
+  "q": "¿Cuál es el castigo por abandonar un animal en la vía?",
+  "choices": {
+   "a": "Una multa de hasta $1,000, hasta 6 meses de cárcel, o ambos",
+   "b": "Solo una advertencia si es la primera vez",
+   "c": "Una multa de $50 y nada de cárcel"
+  },
+  "explain": "Abandonar un animal en la vía es un delito. Le pueden dar una multa de hasta $1,000, 6 meses de cárcel, o ambos.",
+  "ref": {
+   "page": 52,
+   "section": "Otra información de tránsito importante",
+   "quote": "Este delito se castiga con una multa de hasta $1,000, seis meses en la cárcel o ambos."
+  },
+  "number": {
+   "what": "Abandonar un animal en la vía",
+   "value": "una multa de hasta $1,000, hasta 6 meses de cárcel"
+  },
+  "pool": [
+   "Una multa de hasta $100, hasta 1 mes de cárcel, o ambos",
+   "Una multa de hasta $500, hasta 3 meses de cárcel, o ambos",
+   "Una multa de hasta $2,000, hasta 6 meses de cárcel, o ambos",
+   "Una multa de hasta $1,000, hasta 12 meses de cárcel, o ambos",
+   "Una multa de hasta $5,000, hasta 12 meses de cárcel, o ambos",
+   "Una multa de hasta $500, hasta 6 meses de cárcel, o ambos"
+  ]
+ },
+ "q-8ea397": {
+  "q": "Solo puede circular en una ciclovía cuando va a:",
+  "choices": {
+   "a": "Estacionarse, entrar o salir de la vía, o dar vuelta en 200 pies o menos",
+   "b": "Avanzar en hora pico porque su propio carril no se mueve",
+   "c": "Pasar y no ve ciclistas cerca"
+  },
+  "explain": "En cualquier otro caso, circular en una ciclovía es contra la ley.",
+  "ref": {
+   "page": 17,
+   "section": "Ciclovías",
+   "quote": "Es contra la ley circular en una ciclovía, a menos que vaya a: • Estacionarse (cuando sea permitido). • Incorporarse o salirse de la vía. • Dar vuelta (a menos de 200 pies de la intersección)."
+  },
+  "number": {
+   "what": "Circular en una ciclovía para dar vuelta, a no más de",
+   "value": "200 pies"
+  },
+  "pool": [
+   "Estacionarse, entrar o salir de la vía, o dar vuelta en 50 pies o menos",
+   "Estacionarse, entrar o salir de la vía, o dar vuelta en 100 pies o menos",
+   "Estacionarse, entrar o salir de la vía, o dar vuelta en 300 pies o menos",
+   "Estacionarse, entrar o salir de la vía, o dar vuelta en 400 pies o menos",
+   "Estacionarse, entrar o salir de la vía, o dar vuelta en 500 pies o menos"
+  ]
+ },
+ "q-147605": {
+  "q": "¿Qué significa un triángulo anaranjado y rojo en la parte trasera de un vehículo?",
+  "choices": {
+   "a": "Es un vehículo de marcha lenta",
+   "b": "Lleva una carga peligrosa",
+   "c": "Lleva niños a bordo"
+  },
+  "explain": "Estos vehículos suelen ir a 25 mph o menos.",
+  "ref": {
+   "page": 45,
+   "section": "Vehículos de marcha lenta",
+   "quote": "Algunos vehículos de marcha lenta llevan un triángulo anaranjado y rojo en la parte trasera"
+  }
+ },
+ "q-0a7a08": {
+  "q": "Se acerca a personas a caballo o a ganado en la vía. Usted debe:",
+  "choices": {
+   "a": "Reducir la velocidad o parar y seguir cuando sea seguro",
+   "b": "Tocar el claxon para que se quiten",
+   "c": "Acelerar para dejarlos atrás lo más pronto posible"
+  },
+  "explain": "Es contra la ley asustar a propósito a caballos o ganado. Siga las instrucciones de la persona a cargo de los animales.",
+  "ref": {
+   "page": 46,
+   "section": "En proximidad de animales",
+   "quote": "reduzca la velocidad o pare y prosiga cuando sea seguro"
+  }
+ },
+ "q-5c2163": {
+  "q": "¿En qué dirección deben circular los ciclistas?",
+  "choices": {
+   "a": "En la misma dirección que el tráfico",
+   "b": "En contra del tráfico, para ver quién viene",
+   "c": "Por la acera, en todas partes"
+  },
+  "explain": "Los ciclistas siguen las mismas reglas que los automovilistas y circulan en la misma dirección que el tráfico.",
+  "ref": {
+   "page": 47,
+   "section": "Responsabilidades de los ciclistas",
+   "quote": "Circular en la misma dirección que el tráfico."
+  }
+ },
+ "q-8add10": {
+  "q": "¿Cómo puede un ciclista dar vuelta a la izquierda?",
+  "choices": {
+   "a": "Igual que los automovilistas, desde el carril para dar vuelta",
+   "b": "Solo bajándose y cruzando a pie con la bicicleta",
+   "c": "Dando vuelta directo desde la orilla derecha"
+  },
+  "explain": "Los ciclistas usan señales de mano y carriles para dar vuelta como los automovilistas, o pueden cruzar como peatones.",
+  "ref": {
+   "page": 47,
+   "section": "Responsabilidades de los ciclistas",
+   "quote": "la misma manera que los automovilistas, haciendo las señales de mano y usando los carriles para dar vuelta"
+  }
+ },
+ "q-ccf8d4": {
+  "q": "¿Cuándo es obligatorio usar el cinturón de seguridad?",
+  "choices": {
+   "a": "Siempre, el conductor y todos los pasajeros, si el vehículo tiene cinturones",
+   "b": "Solo el conductor; para los pasajeros es opcional",
+   "c": "Solo en la autopista, no en la ciudad"
+  },
+  "explain": "El conductor y todos los pasajeros deben usar el cinturón de seguridad.",
+  "ref": {
+   "page": 65,
+   "section": "Cinturones de seguridad",
+   "quote": "Usted y sus pasajeros deben usar el cinturón de seguridad."
+  }
+ },
+ "q-7b4a8a": {
+  "q": "¿Por cuáles pasajeros sin cinturón de seguridad le pueden poner una multa al conductor?",
+  "choices": {
+   "a": "Los menores de 16 años",
+   "b": "Solo los menores de 8 años",
+   "c": "Solo los que van en el asiento delantero"
+  },
+  "explain": "Le pueden poner una multa si alguien menor de 16 años va sin cinturón en su vehículo.",
+  "ref": {
+   "page": 65,
+   "section": "Cinturones de seguridad",
+   "quote": "Si un pasajero es menor de 16 años y no lleva puesto el cinturón de seguridad, usted puede recibir una multa."
+  },
+  "number": {
+   "what": "Multa al conductor por pasajeros sin cinturón",
+   "value": "menores de 16 años"
+  },
+  "pool": [
+   "Los menores de 8 años",
+   "Los menores de 10 años",
+   "Los menores de 12 años",
+   "Los menores de 14 años",
+   "Los menores de 18 años",
+   "Los menores de 21 años"
+  ]
+ },
+ "q-de2f00": {
+  "q": "¿Cuál es la manera correcta de usar el cinturón de seguridad?",
+  "choices": {
+   "a": "Por el hombro y el pecho, no debajo del brazo ni detrás de la espalda",
+   "b": "Con la parte del hombro debajo del brazo o detrás de la espalda, por comodidad",
+   "c": "Solo la parte de la cadera; la del hombro no hace falta"
+  },
+  "explain": "Pase la parte del hombro por el hombro y el pecho.",
+  "ref": {
+   "page": 65,
+   "section": "Cinturones de seguridad",
+   "quote": "No se ponga el arnés de hombro debajo del brazo o detrás de la espalda."
+  }
+ },
+ "q-0dffba": {
+  "q": "Un niño menor de 8 años, o que mide menos de 4 pies 9 pulgadas, debe:",
+  "choices": {
+   "a": "Ir atrás en un asiento infantil aprobado por el gobierno federal",
+   "b": "Llevar solo el cinturón de adulto si va en el asiento trasero",
+   "c": "Ir adelante si ahí hay bolsa de aire"
+  },
+  "explain": "Menor de 8 años o menos de 4'9\": en un asiento infantil, atrás.",
+  "ref": {
+   "page": 66,
+   "section": "Sistema de sujeción y asiento de seguridad para niños",
+   "quote": "Niños menores de 8 años o que midan menos de 4 pies y 9 pulgadas de altura: deben viajar en el asiento trasero debidamente sujetados en un sistema de sujeción para niños."
+  }
+ },
+ "q-3e0d3b": {
+  "q": "Un niño menor de 2 años (de menos de 40 libras y menos de 3'4\" de altura) debe ir:",
+  "choices": {
+   "a": "En un asiento infantil cara atrás, no frente a una bolsa de aire",
+   "b": "En un asiento infantil cara adelante, al lado del conductor",
+   "c": "En las piernas de un adulto con el cinturón puesto"
+  },
+  "explain": "Menor de 2 años: asiento cara atrás, y nunca en un asiento delantero con bolsa de aire.",
+  "ref": {
+   "page": 66,
+   "section": "Sistema de sujeción y asiento de seguridad para niños",
+   "quote": "deben viajar en un sistema de sujeción para niños que esté instalado cara atrás"
+  }
+ },
+ "q-824736": {
+  "q": "¿A qué distancia debe sentarse el conductor de la bolsa de aire del volante?",
+  "choices": {
+   "a": "Por lo menos 10 pulgadas",
+   "b": "Por lo menos 2 pulgadas",
+   "c": "Por lo menos 3 pies"
+  },
+  "explain": "Siéntese por lo menos a 10 pulgadas de la bolsa de aire.",
+  "ref": {
+   "page": 67,
+   "section": "Bolsas de aire",
+   "quote": "Siéntese por lo menos a 10 pulgadas del panel de la bolsa de aire"
+  },
+  "number": {
+   "what": "Distancia de la bolsa de aire: por lo menos",
+   "value": "10 pulgadas"
+  },
+  "pool": [
+   "Por lo menos 2 pulgadas",
+   "Por lo menos 4 pulgadas",
+   "Por lo menos 5 pulgadas",
+   "Por lo menos 6 pulgadas",
+   "Por lo menos 8 pulgadas",
+   "Por lo menos 12 pulgadas",
+   "Por lo menos 18 pulgadas"
+  ]
+ },
+ "q-e41cfb": {
+  "q": "Dejar solo en un vehículo a un niño de 6 años o menos:",
+  "choices": {
+   "a": "Es contra la ley (a menos que lo cuide alguien de 12 años o más)",
+   "b": "Está bien si cierra las puertas y deja el aire acondicionado",
+   "c": "Está bien si es solo por unos minutos"
+  },
+  "explain": "No puede dejar solo en un vehículo a un niño de 6 años o menos. Quien lo cuide debe tener por lo menos 12 años.",
+  "ref": {
+   "page": 67,
+   "section": "Niños desatendidos y mascotas",
+   "quote": "Es contra la ley dejar a un niño de seis años o menor desatendido en un vehículo. Puede dejar a un niño bajo la supervisión de una persona de por lo menos 12 años."
+  },
+  "number": {
+   "what": "Un niño de 6 años o menos en un vehículo debe estar con alguien de por lo menos",
+   "value": "12 años"
+  },
+  "pool": [
+   "Es contra la ley (a menos que lo cuide alguien de 10 años o más)",
+   "Es contra la ley (a menos que lo cuide alguien de 14 años o más)",
+   "Es contra la ley (a menos que lo cuide alguien de 16 años o más)",
+   "Es contra la ley (a menos que lo cuide alguien de 18 años o más)",
+   "Es contra la ley (a menos que lo cuide alguien de 21 años o más)"
+  ]
+ },
+ "q-10be1d": {
+  "q": "Su teléfono celular suena mientras maneja y no tiene manos libres. Usted debe:",
+  "choices": {
+   "a": "No contestar y dejar que se vaya al buzón de voz",
+   "b": "Contestar, pero hablar muy poco",
+   "c": "Esperar a un semáforo en rojo y contestar"
+  },
+  "explain": "No conteste. Deje que la llamada se vaya al buzón de voz.",
+  "ref": {
+   "page": 70,
+   "section": "Mensajes de texto y teléfonos celulares",
+   "quote": "Si suena el teléfono, no conteste. Deje que la llamada se vaya al buzón de voz."
+  }
+ },
+ "q-640a89": {
+  "q": "¿Cómo puede usar el teléfono celular al manejar un conductor de 18 años o más?",
+  "choices": {
+   "a": "Solo con manos libres; si está montado, con un solo toque o deslizamiento",
+   "b": "Con el teléfono en la mano, si la llamada es corta",
+   "c": "Leyendo y enviando mensajes en tráfico lento o en un semáforo en rojo"
+  },
+  "explain": "Es contra la ley sujetar el teléfono al manejar. Úselo solo con manos libres, con un solo toque o deslizamiento.",
+  "ref": {
+   "page": 71,
+   "section": "Mensajes de texto y teléfonos celulares",
+   "quote": "Deslice o toque de pantalla del teléfono celular que está montado."
+  }
+ },
+ "q-8b79d8": {
+  "q": "¿Puede enviar o leer mensajes de texto mientras maneja?",
+  "choices": {
+   "a": "No",
+   "b": "Sí, en un semáforo en rojo",
+   "c": "Sí, si usa una sola mano"
+  },
+  "explain": "No envíe ni lea mensajes de texto o correos electrónicos mientras maneja.",
+  "ref": {
+   "page": 70,
+   "section": "Mensajes de texto y teléfonos celulares",
+   "quote": "No envíe o lea mensajes de texto o correos electrónicos mientras maneja."
+  }
+ },
+ "q-aac700": {
+  "q": "¿Qué es contra la ley mientras maneja?",
+  "choices": {
+   "a": "Usar audífonos o tapones en ambos oídos",
+   "b": "Usar un audífono en un solo oído",
+   "c": "Usar el control de crucero en una zona residencial"
+  },
+  "explain": "No puede llevar audífonos o tapones en ambos oídos al manejar.",
+  "ref": {
+   "page": 9,
+   "section": "Su salud puede afectar cómo maneja",
+   "quote": "Es contra la ley usar audífonos o tapones en ambos oídos mientras maneja."
+  }
+ },
+ "q-d03169": {
+  "q": "¿Cuál es una de las causas más comunes de los choques?",
+  "choices": {
+   "a": "Los conductores distraídos",
+   "b": "Observar bien alrededor",
+   "c": "Las vías con menos tráfico"
+  },
+  "explain": "La distracción es una de las causas principales de los choques.",
+  "ref": {
+   "page": 77,
+   "section": "Causas de choques",
+   "quote": "Las causas de choques más comunes son: • Distracciones del conductor."
+  }
+ },
+ "q-16f13c": {
+  "q": "¿Qué le puede pasar si lesiona a alguien por manejar imprudentemente o hacer arrancones?",
+  "choices": {
+   "a": "Cárcel, multa o ambas",
+   "b": "Solo una advertencia",
+   "c": "Solo un punto en su expediente"
+  },
+  "explain": "Es un delito y puede ir a la cárcel.",
+  "ref": {
+   "page": 53,
+   "section": "Arrancones y manejo imprudente",
+   "quote": "participar en arrancones que causen lesiones corporales a otra persona, está sujeta a encarcelamiento, multa o ambos"
+  }
+ },
+ "q-5b67ea": {
+  "q": "¿Qué le puede pasar si huye de la policía en su vehículo y nadie resulta lesionado?",
+  "choices": {
+   "a": "Hasta 1 año en una cárcel del condado",
+   "b": "Solo una multa de $100",
+   "c": "Nada, si para después"
+  },
+  "explain": "Es un delito menor. Si alguien resulta con lesiones graves, pueden ser hasta 7 años en una prisión estatal (#188).",
+  "ref": {
+   "page": 53,
+   "section": "Evadir a un oficial de policía",
+   "quote": "Este acto se castiga con encarcelamiento en una cárcel de condado por un año o menos."
+  },
+  "number": {
+   "what": "Huir de la policía, sin lesionados: hasta",
+   "value": "1 año"
+  },
+  "pool": [
+   "Hasta 2 años en una cárcel del condado",
+   "Hasta 3 años en una cárcel del condado",
+   "Hasta 4 años en una cárcel del condado",
+   "Hasta 5 años en una cárcel del condado",
+   "Hasta 7 años en una cárcel del condado"
+  ]
+ },
+ "q-9d2e44": {
+  "q": "Es menor de 18 años y tiene su licencia desde hace ocho meses. ¿A qué horas puede manejar solo?",
+  "choices": {
+   "a": "De las 5 de la mañana a las 11 de la noche",
+   "b": "A cualquier hora",
+   "c": "De las 7 de la mañana a las 8 de la noche"
+  },
+  "explain": "Durante los primeros 12 meses no puede manejar entre las 11 p.m. y las 5 a.m. (con algunas excepciones).",
+  "ref": {
+   "page": 4,
+   "section": "Restricciones y excepciones para menores",
+   "quote": "Entre 11 p.m. y 5 a.m. durante los primeros 12 meses de tener su licencia."
+  },
+  "number": {
+   "what": "Menor de 18, con licencia de menos de 12 meses: puede manejar solo",
+   "value": "de las 5 de la mañana a las 11 de la noche"
+  },
+  "pool": [
+   "De las 6 de la mañana a las 10 de la noche",
+   "De las 7 de la mañana a las 9 de la noche",
+   "De las 6 de la mañana a las 11 de la noche",
+   "De las 5 de la mañana a las 10 de la noche",
+   "De las 7 de la mañana a las 8 de la noche",
+   "De las 4 de la mañana a las 12 de la noche"
+  ]
+ },
+ "q-d9d648": {
+  "q": "¿Cuántas horas debe practicar con un adulto que lo supervise una persona menor de 18 años?",
+  "choices": {
+   "a": "50 horas, 10 de ellas de noche",
+   "b": "20 horas",
+   "c": "100 horas, 20 de ellas de noche"
+  },
+  "explain": "Por lo menos 50 horas con un conductor con licencia de California de 25 años o más, incluidas 10 de noche.",
+  "ref": {
+   "page": 3,
+   "section": "Solicitar",
+   "quote": "Practicar por lo menos 50 horas con un conductor que tenga licencia de manejar de California y tenga por lo menos 25 años. Diez horas deben ser de noche."
+  },
+  "number": {
+   "what": "Horas de práctica con un adulto (menor de 18)",
+   "value": "50 horas, 10 de ellas de noche"
+  },
+  "pool": [
+   "20 horas, 5 de ellas de noche",
+   "30 horas, 5 de ellas de noche",
+   "40 horas, 10 de ellas de noche",
+   "50 horas, 20 de ellas de noche",
+   "60 horas, 10 de ellas de noche",
+   "100 horas, 20 de ellas de noche"
+  ]
+ },
+ "q-fdca97": {
+  "q": "Se mudó. ¿En cuánto tiempo debe dar su nueva dirección al DMV?",
+  "choices": {
+   "a": "En 10 días",
+   "b": "En 30 días",
+   "c": "En 5 días"
+  },
+  "explain": "Dé su nueva dirección al DMV en un plazo de 10 días.",
+  "ref": {
+   "page": 8,
+   "section": "Cambio de dirección",
+   "quote": "debe reportar su nueva dirección al DMV en un plazo de diez días"
+  },
+  "number": {
+   "what": "Dar su nueva dirección al DMV en",
+   "value": "10 días"
+  },
+  "pool": [
+   "En 3 días",
+   "En 5 días",
+   "En 7 días",
+   "En 14 días",
+   "En 15 días",
+   "En 30 días"
+  ]
+ },
+ "q-516aff": {
+  "q": "Debe avisar al DMV en un plazo de 5 días si:",
+  "choices": {
+   "a": "Vende o traspasa su vehículo",
+   "b": "Recibe una multa de tráfico",
+   "c": "Pinta su vehículo de otro color"
+  },
+  "explain": "Si vende o traspasa su vehículo, avise al DMV en un plazo de 5 días.",
+  "ref": {
+   "page": 79,
+   "section": "Comprar o vender un vehículo",
+   "quote": "Si vende un vehículo, debe notificar al DMV en un plazo de cinco días"
+  }
+ },
+ "q-aa6484": {
+  "q": "¿Cuántas veces puede tomar el examen teórico antes de tener que presentar otra solicitud?",
+  "choices": {
+   "a": "3 veces",
+   "b": "1 vez",
+   "c": "5 veces"
+  },
+  "explain": "Tiene 3 intentos por cada solicitud.",
+  "ref": {
+   "page": 5,
+   "section": "Examen teórico",
+   "quote": "Se le permite tomar el examen tres veces antes de volver a solicitar."
+  },
+  "number": {
+   "what": "Intentos del examen teórico por solicitud",
+   "value": "3 veces"
+  },
+  "pool": [
+   "1 vez",
+   "2 veces",
+   "4 veces",
+   "5 veces",
+   "6 veces",
+   "10 veces"
+  ]
+ },
+ "q-85863f": {
+  "q": "Un menor de 18 años no aprueba el examen teórico. ¿Cuánto debe esperar para volver a tomarlo?",
+  "choices": {
+   "a": "7 días (sin contar el día en que no aprobó)",
+   "b": "Hasta el día siguiente",
+   "c": "30 días desde el día en que no aprobó"
+  },
+  "explain": "Un menor de 18 años debe esperar 7 días para volver a tomar el examen.",
+  "ref": {
+   "page": 5,
+   "section": "Examen teórico",
+   "quote": "Los menores deben esperar siete días para volver a"
+  },
+  "number": {
+   "what": "Menor de 18, no aprobó el examen teórico: esperar",
+   "value": "7 días"
+  },
+  "pool": [
+   "1 día (sin contar el día en que no aprobó)",
+   "3 días (sin contar el día en que no aprobó)",
+   "5 días (sin contar el día en que no aprobó)",
+   "10 días (sin contar el día en que no aprobó)",
+   "14 días (sin contar el día en que no aprobó)",
+   "30 días (sin contar el día en que no aprobó)"
+  ]
+ },
+ "q-23115f": {
+  "q": "¿Cuándo puede el DMV considerar a un adulto conductor negligente y suspenderle la licencia?",
+  "choices": {
+   "a": "Con 4 puntos en 12 meses, 6 en 24 meses u 8 en 36 meses",
+   "b": "Con 2 puntos en 12 meses o 3 puntos en 24 meses",
+   "c": "Con 10 puntos en 5 años, sin contar los puntos viejos"
+  },
+  "explain": "Los límites son 4 puntos en 12 meses, 6 en 24 meses y 8 en 36 meses.",
+  "ref": {
+   "page": 54,
+   "section": "Puntos en el expediente de conductor",
+   "quote": "4 puntos en 12 meses. • 6 puntos en 24 meses. • 8 puntos en 36 meses."
+  },
+  "number": {
+   "what": "Puntos para ser considerado conductor negligente",
+   "value": "4 puntos en 12 meses, 6 en 24 meses u 8 en 36 meses"
+  },
+  "pool": [
+   "Con 2 puntos en 12 meses, 3 en 24 meses o 4 en 36 meses",
+   "Con 3 puntos en 12 meses, 5 en 24 meses o 7 en 36 meses",
+   "Con 5 puntos en 12 meses, 7 en 24 meses o 9 en 36 meses",
+   "Con 6 puntos en 12 meses, 8 en 24 meses o 10 en 36 meses",
+   "Con 4 puntos en 12 meses, 5 en 24 meses o 6 en 36 meses",
+   "Con 3 puntos en 12 meses, 4 en 24 meses o 5 en 36 meses"
+  ]
+ },
+ "q-985fc9": {
+  "q": "Un conductor huye a propósito de la policía y lesiona gravemente a alguien. ¿Qué le puede pasar?",
+  "choices": {
+   "a": "Hasta 7 años en una prisión estatal",
+   "b": "Una multa de menos de $1,000",
+   "c": "Un curso para controlar el enojo"
+  },
+  "explain": "Causar una lesión grave al huir de la policía puede costar hasta 7 años en una prisión estatal.",
+  "ref": {
+   "page": 53,
+   "section": "Evadir a un oficial de policía",
+   "quote": "está sujeta a encarcelamiento en una prisión estatal hasta por siete años"
+  },
+  "number": {
+   "what": "Huir de la policía, con lesiones graves: hasta",
+   "value": "7 años"
+  },
+  "pool": [
+   "Hasta 1 año en una prisión estatal",
+   "Hasta 2 años en una prisión estatal",
+   "Hasta 3 años en una prisión estatal",
+   "Hasta 5 años en una prisión estatal",
+   "Hasta 10 años en una prisión estatal",
+   "Hasta 15 años en una prisión estatal"
+  ]
+ },
+ "q-a69e7a": {
+  "q": "Para un conductor de 21 años o más, ¿con qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
+  "choices": {
+   "a": "0.08% o más",
+   "b": "0.10% o más",
+   "c": "0.05% o más"
+  },
+  "explain": "De 21 años o más: una BAC de 0.08% o más es contra la ley.",
+  "ref": {
+   "page": 73,
+   "section": "Límites de concentración de alcohol en la sangre (BAC)",
+   "quote": "0.08% o más si es mayor de 21 años."
+  },
+  "number": {
+   "what": "Límite de BAC, 21 años o más",
+   "value": "0.08%"
+  },
+  "pool": [
+   "0.01% o más",
+   "0.04% o más",
+   "0.05% o más",
+   "0.06% o más",
+   "0.10% o más",
+   "0.12% o más"
+  ]
+ },
+ "q-7de035": {
+  "q": "Para un conductor menor de 21 años, ¿con qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
+  "choices": {
+   "a": "0.01% o más",
+   "b": "0.05% o más",
+   "c": "0.08% o más"
+  },
+  "explain": "Menor de 21 años: 0.01% o más.",
+  "ref": {
+   "page": 73,
+   "section": "Límites de concentración de alcohol en la sangre (BAC)",
+   "quote": "0.01% o más si es menor de 21 años."
+  },
+  "number": {
+   "what": "Límite de BAC, menor de 21 años",
+   "value": "0.01%"
+  },
+  "pool": [
+   "0.02% o más",
+   "0.03% o más",
+   "0.04% o más",
+   "0.05% o más",
+   "0.08% o más"
+  ]
+ },
+ "q-28afe1": {
+  "q": "Si le pagan por llevar pasajeros, o maneja un vehículo que requiere licencia comercial, ¿con qué concentración de alcohol en la sangre (BAC) es contra la ley manejar?",
+  "choices": {
+   "a": "0.04% o más",
+   "b": "0.08% o más",
+   "c": "0.01% o más"
+  },
+  "explain": "Pasajeros que pagan o vehículo comercial: 0.04%.",
+  "ref": {
+   "page": 73,
+   "section": "Límites de concentración de alcohol en la sangre (BAC)",
+   "quote": "0.04% o más si lleva un pasajero por compensación."
+  },
+  "number": {
+   "what": "Límite de BAC, pasajeros que pagan o vehículo comercial",
+   "value": "0.04%"
+  },
+  "pool": [
+   "0.01% o más",
+   "0.02% o más",
+   "0.05% o más",
+   "0.06% o más",
+   "0.08% o más",
+   "0.10% o más"
+  ]
+ },
+ "q-89eb82": {
+  "q": "Por manejar en California, usted ya aceptó una prueba de aliento, sangre u orina. ¿Cuándo se aplica esto?",
+  "choices": {
+   "a": "Cuando un policía sospecha un DUI (manejar bajo los efectos del alcohol, drogas o medicamentos)",
+   "b": "Solo si de verdad bebió alcohol y un policía lo detiene",
+   "c": "Solo si causa un choque en el que alguien se lesiona o muere"
+  },
+  "explain": "Es el consentimiento implícito: por manejar en California, acepta hacerse la prueba si sospechan un DUI.",
+  "ref": {
+   "page": 74,
+   "section": "Arrestos por manejar bajo los efectos del alcohol o drogas o medicamentos (DUI)",
+   "quote": "acepta tomar una prueba de aliento, de sangre u orina, si un oficial de policía sospecha que está manejando bajo los efectos (DUI)"
+  }
+ },
+ "q-2dd9f6": {
+  "q": "¿Qué pasa si se niega a una prueba de alcohol cuando sospechan un DUI (manejar bajo los efectos del alcohol, drogas o medicamentos)?",
+  "choices": {
+   "a": "El DMV suspenderá o revocará su licencia por 1 año",
+   "b": "Nada, si después demuestra que no estaba ebrio",
+   "c": "Solo paga una multa de $100 y conserva su licencia"
+  },
+  "explain": "Si se niega a la prueba, le suspenden o revocan la licencia por 1 año.",
+  "ref": {
+   "page": 72,
+   "section": "Alcohol y drogas/medicamentos",
+   "quote": "el DMV suspenderá o revocará su privilegio de manejar por un año"
+  },
+  "number": {
+   "what": "Negarse a una prueba de alcohol: sin licencia por",
+   "value": "1 año"
+  },
+  "pool": [
+   "El DMV suspenderá o revocará su licencia por 2 años",
+   "El DMV suspenderá o revocará su licencia por 3 años",
+   "El DMV suspenderá o revocará su licencia por 4 años",
+   "El DMV suspenderá o revocará su licencia por 5 años"
+  ]
+ },
+ "q-669fc6": {
+  "q": "¿En qué parte del vehículo puede llevar una botella de alcohol abierta?",
+  "choices": {
+   "a": "En la cajuela o donde no se siente nadie",
+   "b": "Debajo del asiento delantero, si la volvió a tapar",
+   "c": "En la guantera, frente al pasajero"
+  },
+  "explain": "El alcohol abierto debe ir en la cajuela o donde no se siente nadie. Tampoco se permite en la guantera.",
+  "ref": {
+   "page": 72,
+   "section": "Consumo o posesión de alcohol o productos derivados de marihuana en un vehículo",
+   "quote": "debe guardar el recipiente en la cajuela o en un lugar donde no se sienten pasajeros"
+  }
+ },
+ "q-c02267": {
+  "q": "¿Cuándo puede un conductor menor de 21 años llevar alcohol en el vehículo?",
+  "choices": {
+   "a": "Cuando va con alguien de 21 años o más",
+   "b": "Cuando la botella está sin abrir",
+   "c": "Nunca, en ningún caso"
+  },
+  "explain": "Un conductor menor de 21 años no puede llevar alcohol en el vehículo a menos que vaya con alguien de 21 años o más.",
+  "ref": {
+   "page": 75,
+   "section": "Conductores menores de 21 años",
+   "quote": "No puede llevar ninguna bebida alcohólica dentro de su vehículo, a menos que vaya acompañado por un individuo de 21 años o mayor."
+  }
+ },
+ "q-2cbfd3": {
+  "q": "Lo arrestaron por DUI (manejar bajo los efectos del alcohol, drogas o medicamentos). ¿En cuánto tiempo puede pedir una audiencia administrativa del DMV?",
+  "choices": {
+   "a": "En 10 días",
+   "b": "En 30 días",
+   "c": "En 5 días"
+  },
+  "explain": "Pida la audiencia en un plazo de 10 días.",
+  "ref": {
+   "page": 74,
+   "section": "Arrestos por manejar bajo los efectos del alcohol o drogas o medicamentos (DUI)",
+   "quote": "Puede solicitar al DMV una audiencia administrativa en un plazo de 10 días de la fecha en que fue arrestado."
+  },
+  "number": {
+   "what": "Pedir una audiencia del DMV tras un arresto por DUI en",
+   "value": "10 días"
+  },
+  "pool": [
+   "En 3 días",
+   "En 5 días",
+   "En 7 días",
+   "En 14 días",
+   "En 15 días",
+   "En 30 días"
+  ]
+ },
+ "q-07fada": {
+  "q": "¿Qué pasa si maneja después de tomar un medicamento, con o sin receta, que le da sueño?",
+  "choices": {
+   "a": "Lo pueden condenar por DUI (manejar bajo los efectos del alcohol, drogas o medicamentos) si no maneja de manera segura",
+   "b": "No hay problema, porque se lo recetó un médico",
+   "c": "No hay problema; solo cuentan las drogas ilegales"
+  },
+  "explain": "La ley no distingue entre las drogas ilegales y los medicamentos recetados o de farmacia.",
+  "ref": {
+   "page": 72,
+   "section": "Alcohol y drogas/medicamentos",
+   "quote": "La ley no distingue entre las drogas ilegales y los medicamentos recetados por un médico o los que compra en una farmacia."
+  }
+ },
+ "q-f6b94e": {
+  "q": "Fumar o comer un producto de marihuana mientras maneja:",
+  "choices": {
+   "a": "Es contra la ley",
+   "b": "Es legal, porque la marihuana es legal en California",
+   "c": "Está bien si es solo un poco"
+  },
+  "explain": "Es contra la ley beber alcohol, o fumar o comer marihuana, mientras maneja.",
+  "ref": {
+   "page": 72,
+   "section": "Consumo o posesión de alcohol o productos derivados de marihuana en un vehículo",
+   "quote": "fumar o ingerir cualquier producto derivado de la marihuana mientras maneja"
+  }
+ },
+ "q-d2b1e7": {
+  "q": "¿Cuánto tiempo queda en su expediente una condena por DUI (manejar bajo los efectos del alcohol, drogas o medicamentos)?",
+  "choices": {
+   "a": "10 años",
+   "b": "3 años",
+   "c": "Toda la vida"
+  },
+  "explain": "Toda condena por DUI queda en su expediente por 10 años.",
+  "ref": {
+   "page": 74,
+   "section": "Condenas por manejar bajo los efectos del alcohol o drogas o medicamentos (DUI)",
+   "quote": "Todas las condenas por DUI permanecen en su expediente de conductor por 10 años."
+  },
+  "number": {
+   "what": "Un DUI queda en su expediente por",
+   "value": "10 años"
+  },
+  "pool": [
+   "1 año",
+   "3 años",
+   "5 años",
+   "7 años",
+   "15 años",
+   "20 años"
+  ]
+ },
+ "q-4b6484": {
+  "q": "¿Cuál es el seguro de responsabilidad mínimo que debe tener ahora en California?",
+  "choices": {
+   "a": "$30,000 por una persona / $60,000 por más de una / $15,000 por propiedad",
+   "b": "$15,000 por una persona / $30,000 por más de una / $5,000 por propiedad",
+   "c": "$50,000 por una persona / $100,000 por más de una / $25,000 por propiedad"
+  },
+  "explain": "Desde 2025, el mínimo es 30,000/60,000/15,000. Muchos exámenes de práctica viejos todavía dicen 15/30/5, que ya no vale.",
+  "ref": {
+   "page": 76,
+   "section": "Requisitos de seguro",
+   "quote": "$30,000 por una sola muerte o lesiones. • $60,000 por muerte o lesiones a más de una persona. • $15,000 por daños a la propiedad."
+  },
+  "number": {
+   "what": "Seguro mínimo",
+   "value": "$30,000 por una persona / $60,000 por más de una / $15,000 por propiedad"
+  },
+  "pool": [
+   "$15,000 por una persona / $30,000 por más de una / $5,000 por propiedad",
+   "$25,000 por una persona / $50,000 por más de una / $10,000 por propiedad",
+   "$50,000 por una persona / $100,000 por más de una / $25,000 por propiedad",
+   "$20,000 por una persona / $40,000 por más de una / $10,000 por propiedad",
+   "$30,000 por una persona / $50,000 por más de una / $10,000 por propiedad",
+   "$100,000 por una persona / $300,000 por más de una / $50,000 por propiedad"
+  ]
+ },
+ "q-f4b7e4": {
+  "q": "¿Cuándo debe enviar el formulario SR-1 al DMV en un plazo de 10 días?",
+  "choices": {
+   "a": "Tras un choque con más de $1,000 en daños, o con alguien lesionado o muerto",
+   "b": "Cuando su vehículo no pasa la prueba de emisiones (smog check)",
+   "c": "Cuando cambia de compañía de seguros durante el año"
+  },
+  "explain": "Repórtelo al DMV en un plazo de 10 días si hay más de $1,000 en daños o alguien resultó lesionado o muerto.",
+  "ref": {
+   "page": 78,
+   "section": "Reportar un choque",
+   "quote": "El choque resultó en daños materiales a la propiedad de más de $1,000. • Alguien muere o resulta lesionado."
+  },
+  "number": {
+   "what": "Enviar el SR-1 cuando los daños pasan de",
+   "value": "$1,000"
+  },
+  "pool": [
+   "Tras un choque con más de $200 en daños, o con alguien lesionado o muerto",
+   "Tras un choque con más de $500 en daños, o con alguien lesionado o muerto",
+   "Tras un choque con más de $750 en daños, o con alguien lesionado o muerto",
+   "Tras un choque con más de $1,500 en daños, o con alguien lesionado o muerto",
+   "Tras un choque con más de $2,000 en daños, o con alguien lesionado o muerto",
+   "Tras un choque con más de $2,500 en daños, o con alguien lesionado o muerto"
+  ]
+ },
+ "q-e59f21": {
+  "q": "Después de un choque que se debe reportar, ¿quién tiene que presentar el SR-1?",
+  "choices": {
+   "a": "Cada conductor involucrado, haya tenido la culpa o no",
+   "b": "Solo el que causó el choque, el otro no",
+   "c": "Solo las compañías de seguros"
+  },
+  "explain": "Cada conductor debe presentarlo, haya causado el choque o no.",
+  "ref": {
+   "page": 78,
+   "section": "Reportar un choque",
+   "quote": "debe hacer este reporte sin importar si usted fue o no el causante del choque"
+  }
+ },
+ "q-9e63e9": {
+  "q": "Alguien se lesiona o muere en un choque. ¿En cuánto tiempo debe reportarlo a la policía?",
+  "choices": {
+   "a": "En 24 horas",
+   "b": "En 10 días",
+   "c": "En 1 semana"
+  },
+  "explain": "Repórtelo a la policía en 24 horas si alguien se lesiona o muere.",
+  "ref": {
+   "page": 77,
+   "section": "Qué debe hacer si choca",
+   "quote": "Debe hacer un reporte policial dentro de 24 horas después del choque si alguien resulta lesionado o muere."
+  },
+  "number": {
+   "what": "Reportar a la policía una lesión o muerte en",
+   "value": "24 horas"
+  },
+  "pool": [
+   "En 1 hora",
+   "En 6 horas",
+   "En 12 horas",
+   "En 36 horas",
+   "En 48 horas",
+   "En 72 horas"
+  ]
+ },
+ "q-70b12a": {
+  "q": "Golpea un vehículo estacionado y no encuentra al dueño. Usted debe:",
+  "choices": {
+   "a": "Dejar una nota con su nombre y dirección y avisar a la policía",
+   "b": "Irse si es solo un rasguño y nadie lo vio",
+   "c": "Tomar una foto y luego irse"
+  },
+  "explain": "Deje una nota con su nombre y dirección, y repórtelo a la policía.",
+  "ref": {
+   "page": 77,
+   "section": "Qué debe hacer si choca",
+   "quote": "Si no puede encontrar al dueño, deje una nota con su nombre, número telefónico y dirección."
+  }
+ },
+ "q-335511": {
+  "q": "Tiene un choque y no tiene seguro, aunque no haya sido su culpa. ¿Por cuánto tiempo le pueden suspender la licencia?",
+  "choices": {
+   "a": "Hasta 4 años",
+   "b": "30 días",
+   "c": "Nada, si no fue su culpa"
+  },
+  "explain": "Si tiene un choque sin seguro, le pueden suspender la licencia hasta por cuatro años.",
+  "ref": {
+   "page": 76,
+   "section": "Manejar sin seguro vehicular",
+   "quote": "Se suspenderá su privilegio de manejar hasta por cuatro años si choca y no tiene la cobertura de seguro apropiada"
+  },
+  "number": {
+   "what": "Choque sin seguro: licencia suspendida hasta por",
+   "value": "4 años"
+  },
+  "pool": [
+   "Hasta 1 año",
+   "Hasta 2 años",
+   "Hasta 3 años",
+   "Hasta 5 años",
+   "Hasta 6 años"
+  ]
+ }
+}
