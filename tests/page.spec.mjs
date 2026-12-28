@@ -787,6 +787,25 @@ test('bank topics start folded, open and close with one tap, and Mở tất cả
   await expect(page.locator('#b-list details.ritem:visible')).toHaveCount(N);
 });
 
+// Pine (Dec 28): with "Theo máy", the icon follows the phone while the page is open; a chosen theme stays.
+test('sun/moon icon follows the phone when the theme is "Theo máy", and only then', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' }); await page.goto(PAGE);
+  const phone = colorScheme => page.emulateMedia({ colorScheme });
+  const icon = name => expect(page.locator('#go-theme use')).toHaveAttribute('href', `#i-${name}`);
+  const saved = () => page.evaluate(() => localStorage.getItem('vndmv.theme'));
+  await icon('moon');
+  await phone('dark'); await icon('sun');
+  await phone('light'); await icon('moon');
+  expect(await saved()).toBe('');
+  for (const [theme, name] of [['light', 'moon'], ['dark', 'sun']]) {
+    await page.evaluate(t => document.querySelector(`[data-th="${t}"]`).click(), theme); await icon(name);
+    for (const scheme of ['dark', 'light']) { await phone(scheme); await page.waitForTimeout(100); await icon(name); expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme); }
+    expect(await saved()).toBe(theme);
+  }
+  await page.evaluate(() => document.querySelector('[data-th=""]').click()); await icon('moon'); // back to "Theo máy"
+  await phone('dark'); await icon('sun');
+});
+
 // Pine (Dec 16): basic on-page SEO so search engines and link previews describe the page well.
 test('search and link-preview basics are in place', async ({ page }) => {
   const { homepage } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
