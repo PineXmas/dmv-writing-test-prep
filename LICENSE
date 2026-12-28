@@ -22,7 +22,7 @@ SOFTWARE.
 
 This license covers the code and the project's own writing. It does not cover:
 - the handbook quotes and the questions taken from DMV sample tests in
-  data/question-bank.json: they keep the California DMV's terms.
+  data/: they keep the California DMV's terms.
 - data/handbook/ (the California Driver's Handbook PDF and its text): California
   Department of Motor Vehicles, licensed under CC BY-NC 4.0
   (https://creativecommons.org/licenses/by-nc/4.0/).
