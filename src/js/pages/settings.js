@@ -1,4 +1,4 @@
-// Cài đặt & Thông tin: about the app, its questions and sources. nav.js switches light and dark.
+// Cài đặt & Thông tin: about the app, its questions and sources. theme.js switches light and dark.
 import { $, el, link } from '../dom.js';
 import { FORMATS, HANDBOOK, Q, REMOVED, SOURCE_URLS, topics } from '../questions.js';
 import { keysOf, t } from '../text.js';

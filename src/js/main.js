@@ -1,7 +1,9 @@
 // Start-up, in order.
 import { DROPPED, SAVED } from './config.js';
 import { ART } from './art.js';
-import { addPage, page, showFromAddress } from './nav.js';
+import './theme.js';
+import { addPage, page, showFirst } from './nav.js';
+import { startOffline } from './offline.js';
 import { homePage } from './pages/home.js';
 import { numbersPage } from './pages/numbers.js';
 import { questionsPage } from './pages/questions.js';
@@ -26,12 +28,7 @@ addPage('nums', numbersPage);
 addPage('about', settingsPage);
 
 refresh(); // the unfinished test
-if (restoreResult()) {
-  try {
-    history.replaceState(null, '', '#result');
-  } catch (e) {}
-}
-showFromAddress();
+showFirst(restoreResult() ? 'result' : ''); // a saved result wins over the address
 if (page() === testPage) take(); // a reload, a copied tab or a phone reopening the test page carries on the saved test
 
 // Another tab saved the stats: the numbers on screen change and nothing else (Pine, Dec 25). Another tab took the key
@@ -52,12 +49,4 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-// Offline + "add to home screen" only on the GitHub Pages copy (and localhost, for the offline test). Other copies
-// (opened from disk or in a frame) skip it.
-if ((location.protocol === 'https:' && /\.github\.io$/.test(location.hostname)) || location.hostname === 'localhost') {
-  const link = document.createElement('link');
-  link.rel = 'manifest';
-  link.href = 'manifest.webmanifest';
-  document.head.append(link);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+startOffline();

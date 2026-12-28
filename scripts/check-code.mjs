@@ -10,7 +10,7 @@ const VI = /[ăâđêôơưàảãạằẳẵắặầẩẫấậèẻẽẹ�
 const LAYERS = [
   ['config', 'text', 'questions', 'save-formats', 'storage', 'dom'],
   ['stats', 'session', 'setups'],
-  ['art', 'question-view', 'nav'],
+  ['art', 'question-view', 'nav', 'note', 'theme', 'offline'],
   ['boxes/'],
   ['pages/'],
   ['main'],

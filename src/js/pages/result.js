@@ -2,7 +2,8 @@
 import { askThen, runSetup, startTest } from '../boxes/confirm.js';
 import { openWeak } from '../boxes/weak.js';
 import { $, el, icon, svg } from '../dom.js';
-import { hideNote, show } from '../nav.js';
+import { show } from '../nav.js';
+import { hideNote } from '../note.js';
 import { artFor, refFor } from '../question-view.js';
 import { right, shuffle } from '../questions.js';
 import { endResult, isDone, otherTabHasTest, quiz, score } from '../session.js';

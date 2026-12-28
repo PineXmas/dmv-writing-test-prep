@@ -42,7 +42,7 @@ npx playwright install chromium
 
 `src/js/main.js` starts everything; the first line of each file says what it does. Three tools help, only while building: [esbuild](https://esbuild.github.io/) puts the files together into the one page, [oxlint](https://oxc.rs/docs/guide/usage/linter) finds names that don't exist and imports in circles, and [Prettier](https://prettier.io/) lays out the code, one step per line.
 
-1. **One direction.** `config, text, questions, save-formats, storage, dom` ← `stats, session, setups` ← `art, question-view, nav` ← `boxes/` ← `pages/` ← `main`. A file uses its own group and the ones to its left.
+1. **One direction.** `config, text, questions, save-formats, storage, dom` ← `stats, session, setups` ← `art, question-view, nav, note, theme, offline` ← `boxes/` ← `pages/` ← `main`. A file uses its own group and the ones to its left.
 2. **One owner.** Each piece of changing data (the test, its settings, the stats, the page shown) is changed only in its own file. Others call its functions.
 3. **Logic never touches the screen.** `stats`, `session` and `setups` don't know the page exists.
 4. **Pages sign up.** `main.js` hands each page to `nav.js`, with what to do on opening and leaving it.

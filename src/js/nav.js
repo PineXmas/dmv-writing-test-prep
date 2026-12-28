@@ -1,7 +1,5 @@
-// Changing page: tabs, the address, Back, the "‹ Luyện thi" button, the short note, light and dark.
-import { NOTE_MS, SAVED } from './config.js';
+// Changing page: tabs, the address, Back, the "‹ Luyện thi" button. The only file that touches the address and history.
 import { $, boxOpen, closeBoxes } from './dom.js';
-import { readText, write } from './storage.js';
 
 /* Pages sign up here (main.js does it), so this file doesn't need to know them. A page may have:
    tab         the tab that is marked; none for a page of its own
@@ -64,7 +62,15 @@ const inAddress = () => {
   const v = location.hash.slice(1);
   return Object.keys(pages).includes(v) ? v : 'home';
 };
-export const showFromAddress = () => show(inAddress(), true);
+// The first page of a visit: the one in the address, or the one given, which then goes into the address.
+export const showFirst = name => {
+  if (name) {
+    try {
+      history.replaceState(null, '', '#' + name);
+    } catch (e) {}
+  }
+  show(inAddress(), true);
+};
 // Back and Forward (Pine, Dec 22): with a box open, Back closes the box and stays on the page; Back never brings
 // back the test page (only "Làm tiếp bài dang dở" does) or a result that was left. A reload still stays put.
 window.addEventListener('popstate', () => {
@@ -91,39 +97,3 @@ $('go-info2').onclick = () => show('about');
 document.querySelectorAll('nav.tabs button').forEach(b => {
   b.onclick = () => show(b.dataset.v);
 });
-
-/* The short note at the bottom */
-let noteTimer = 0;
-export const hideNote = () => {
-  clearTimeout(noteTimer);
-  $('toast').hidden = true;
-};
-export const showNote = txt => {
-  clearTimeout(noteTimer);
-  $('toast-t').textContent = txt;
-  $('toast').hidden = false;
-  noteTimer = setTimeout(hideNote, NOTE_MS);
-};
-$('toast-x').onclick = hideNote;
-
-/* Light and dark. The sun or moon switches; Cài đặt also offers "Theo máy" (''). */
-const root = document.documentElement;
-const isDark = () =>
-  (root.dataset.theme ||
-    (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-const setTheme = theme => {
-  if (theme) root.dataset.theme = theme;
-  else delete root.dataset.theme;
-  document
-    .querySelectorAll('[data-th]')
-    .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === (theme || ''))));
-  $('go-theme')
-    .querySelector('use')
-    .setAttribute('href', isDark() ? '#i-sun' : '#i-moon');
-  write(SAVED.theme, theme);
-};
-setTheme(readText(SAVED.theme) || '');
-document.querySelectorAll('[data-th]').forEach(b => {
-  b.onclick = () => setTheme(b.dataset.th);
-});
-$('go-theme').onclick = () => setTheme(isDark() ? 'light' : 'dark');

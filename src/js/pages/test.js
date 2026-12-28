@@ -2,7 +2,8 @@
 import { askStop, locked } from '../boxes/confirm.js';
 import { DOTS_UP_TO } from '../config.js';
 import { $, boxOpen, el } from '../dom.js';
-import { hideNote, show, showNote } from '../nav.js';
+import { show } from '../nav.js';
+import { hideNote, showNote } from '../note.js';
 import { artFor, chipsFor, markOpts, optBtn, verdict } from '../question-view.js';
 import { right, topicName, topics } from '../questions.js';
 import { choose, finish, goNext, isLast, isOpen, quiz } from '../session.js';
