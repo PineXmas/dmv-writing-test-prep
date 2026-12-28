@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses a push to main that the tests haven't passed: docs/PROTOCOL.md, Release. Switched on by: git config core.hooksPath .githooks
+exec node scripts/push-check.mjs "$@"

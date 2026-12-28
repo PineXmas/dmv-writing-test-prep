@@ -27,6 +27,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
 | Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words in the code, every text it asks for exists, every text is used |
+| Proof of the push check | `scripts/push-check.test.mjs` | real pushes to a throwaway repository: refused without a green check, let through with one |
 | Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
@@ -59,5 +60,5 @@ A Claude session uses the live site like a person and looks for what a script ca
 ## Release (only on Pine's word: a push to `main` goes live)
 1. Bump `version` in `package.json` (the only place) and add a `CHANGELOG.md` entry. Update [STATE](STATE.md) if something now waits on Pine or stopped waiting.
 2. Push the branch; wait for CI green.
-3. Push to `main`; CI checks and deploys GitHub Pages.
+3. Push the same commit to `main`. The push check (`.githooks/pre-push`) refuses it unless its `check` is green and it holds all of `main`; it can be skipped (`--no-verify`, or a clone that never [switched it on](../CLAUDE.md)), which GitHub's merge block, not on yet, can't. CI checks and deploys GitHub Pages.
    Confirm the live version with a plain page fetch (it shows "Phiên bản x.y.z"), not a browser.
