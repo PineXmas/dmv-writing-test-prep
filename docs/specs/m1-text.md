@@ -1,6 +1,6 @@
 # Milestone 1: English and Spanish text
 
-**Status: all questions answered, waiting for Pine's OK (Dec 27, 2026). Nothing is translated or built yet.**
+**Status: approved (Pine, Dec 27, 2026), work started.**
 The five milestones: **1 text**, 2 code split and merge block, 3 English live, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -187,7 +187,7 @@ The app names are ours to choose (see Decided); the driving terms are the DMV's.
 ## Steps
 | Step | What | Batches |
 |---|---|---|
-| 0 | Pine approves this spec and sends the two PDFs | |
+| 0 | Pine approves this spec and sends the two PDFs (done Dec 27) | |
 | 1 | Handbooks in: text by page, repair lost letters, both checked against the PDF | 1 |
 | 2 | Find the page and quote for all 206 in both languages, with the two searches below. Compare with the web version once. **Pine decides the odd cases** | 10, by handbook part |
 | 2b | Corrections to the Vietnamese questions, screenshots, release **on Pine's word** | 1 |
@@ -245,5 +245,4 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 - **The spell checker runs once, on the finished text** (Pine, Dec 27). It doesn't join the repo or the automatic tests.
 
 ## Waiting on Pine
-1. The OK on this spec.
-2. The English and Spanish handbook PDFs from the DMV site, needed before step 1.
+Nothing yet. The odd cases of step 2 come here.
