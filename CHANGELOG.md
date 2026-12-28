@@ -2,7 +2,7 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
-## 1.27.3 — unreleased
+## 1.27.3 — 2026-12-27
 Corrections found while checking all questions against the Vietnamese, English and Spanish handbooks (Pine, Dec 25 and 27).
 - #76 (distance behind a motorcycle) is removed: the handbooks disagree. 205 questions, 58 in Số cần nhớ. An unfinished test that holds #76 is dropped once; stats stay.
 - Details that no handbook has are gone: "70" in #59, "100 feet" in #64, fog in #74, "the three most important times" in #82, mail in #110, "no hard braking" in #146, "first time" in #196. #66 says "no wider than 25 feet".

@@ -1,6 +1,6 @@
 # Milestone 1: English and Spanish text
 
-**Status: approved (Pine, Dec 27, 2026), work started.**
+**Status: approved by Pine and done, Dec 27, 2026; released with 1.27.3.**
 The five milestones: **1 text**, 2 code split and merge block, 3 English live, 4 Spanish live, 5 Android.
 
 ## Goal
