@@ -50,6 +50,30 @@ npx playwright install chromium
 
 `npm run check` stops a change that breaks 1, 3 (as far as a script can see) or 5.
 
+## Names
+
+The docs and comments use the names on the Vietnamese page. The code's names stay as they are, because addresses and people's saved data depend on some of them.
+
+| On screen | In English | In the code | Main file |
+|---|---|---|---|
+| Luyện thi | Practice | `home` | `pages/home.js` |
+| the test page | Test | `quiz` (also the unfinished test) | `pages/test.js`, `session.js` |
+| Câu hỏi | Questions | `bank` | `pages/questions.js` |
+| Số cần nhớ | Key numbers | `nums`; in the data `number`, `fact` | `pages/numbers.js` |
+| Thống kê; Tiến độ | Stats; Progress | `stats` | `pages/stats.js`; `pages/home.js` |
+| Cài đặt & Thông tin | Settings & Info | `about` | `pages/settings.js` |
+| Làm 20 câu ngẫu nhiên | 20 random questions | kind `rand` | `setups.js` |
+| Thi thử | Mock test | kinds `adult`, `minor` | `boxes/exam.js` |
+| Ôn câu yếu; câu yếu | Weak spots | kind `weak`; level `r` or `y` | `boxes/weak.js`; `stats.js` |
+| Tự tạo đề, Đề tự chọn | Custom test | kind `custom` | `boxes/custom.js` |
+| Làm lại câu sai | Redo missed questions | kind `wrong` | `pages/result.js` |
+| Dừng | Stop | `stopEarly`, `early` | `boxes/confirm.js` |
+| Bỏ bài đó? | the question before a new test | `busy` | `boxes/confirm.js` |
+| Bài thi đang mở ở nhiều tab | the one-tab lock | `lock` | `boxes/confirm.js`, `session.js` |
+| Thường gặp | Common | `hot`; sort `freq` | `data/bank.json` |
+| Đề mẫu DMV | DMV sample | `official`; filter `dmv` | `data/bank.json` |
+| Tài liệu tham khảo | Reference | `ref` | `question-view.js` |
+
 ## Proposing a change
 
 1. For a wrong answer, a typo or an idea, open an issue. For a question, give its number (such as #59) and the handbook page.

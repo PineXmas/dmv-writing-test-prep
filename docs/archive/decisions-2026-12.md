@@ -136,3 +136,8 @@ Moved from STATE.md "Waiting on Pine" (1.7.0 to 1.24.1); all confirmed as they a
 - the README's "Built by PineXmas with Claude (AI)" became "PineXmas thực hiện cùng Claude (AI)". Why: Pine wants the README in Vietnamese only.
 - CONTRIBUTING.md invites visitors to report mistakes as GitHub issues. Why: that's the usual way on GitHub.
 - Tap size: the older "44 px everywhere" gave way to the style standard's numbers (36 to 40 px chips), which the app already used.
+
+## Kept with Pine's release word for 1.28.1 (Dec 28 2026: "Yes to all, go live")
+- When a phone can't save in one tab and another tab does save, the other tab's save wins, so tries that only the first tab counted go.
+- Leaving an old result keeps the test's settings only when another tab has an unfinished test saved, not just its key.
+- The note "Bài thi đã được lưu…" also shows when the phone couldn't save. It's true until the page is closed.
