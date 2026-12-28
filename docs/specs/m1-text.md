@@ -40,7 +40,7 @@ In all three the Vietnamese handbook is the odd one out.
 
 Three more hold a detail that we found in none of the books (English searched to p. 73, Spanish to p. 62, Vietnamese whole): #7 (yielding on a green arrow), #64 (the 100-feet view) and #181 (passenger rule only for the first 12 months). They go on the step 2 list too.
 
-About 10 to 20 such cases in all 206 is our guess. *This is a low-confidence hypothesis to explore, not a confirmed fact.* Step 2 finds the real list.
+Step 2 found the full list: see [Waiting on Pine](#waiting-on-pine-the-odd-cases-of-step-2-dec-27).
 
 Also found: in 12 number questions (#61, 63, 67, 74, 119, 160, 161, 172, 182, 187, 201, 202) the Vietnamese quote doesn't show the whole number asked. The answer is right; the quote should be longer.
 
@@ -244,5 +244,22 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 - **The Spanish gets the AI wording check only, for now** (Pine, Dec 27). No native reader.
 - **The spell checker runs once, on the finished text** (Pine, Dec 27). It doesn't join the repo or the automatic tests.
 
-## Waiting on Pine
-Nothing yet. The odd cases of step 2 come here.
+## Waiting on Pine: the odd cases of step 2 (Dec 27)
+All 205 questions have a page and a quote in the English and Spanish handbooks, checked by script. The DMV's web version has the same rules and numbers. Twelve questions hold a detail that a handbook doesn't have. They aren't written in English or Spanish until Pine decides.
+
+| # | Our question says | What the books say (same page in all three unless noted) | Pick |
+|---|---|---|---|
+| 7 | Green arrow: go, but yield to cars and people still in the intersection | p. 34, Green Arrow: only "GO in the direction the arrow is pointing". p. 33, for every signal: "yield to pedestrians, bicyclists, and other nearby vehicles that may have the right-of-way". Also in the DMV's 2014 booklet | Keep; use the p. 33 quote |
+| 16 | Picture: arrow bent at a right angle = sharp turn ahead | p. 37 shows only the curved arrow, "Curve". Ours was seen by test takers (3 Quizlet sets) | Keep, with "Curve" as the closest quote |
+| 48 | Move Over: change lanes if safe; if you can't, slow down | p. 49: "Drivers must move over **and** slow down" | Right answer becomes "Chuyển sang làn khác khi an toàn và giảm tốc độ" |
+| 64 | Blind intersection, 15 mph: in the last 100 feet, when you can't see 100 feet to both sides | p. 51: "considered blind if it has no stop signs at any corner ... The speed limit for a blind intersection is 15 mph". No 100 feet | Drop both "100 feet": "Ở giao lộ không có biển STOP ở góc nào và bạn bị khuất tầm nhìn, tốc độ tối đa là:" |
+| 82 | The **three most important** times to look behind: backing up, changing lanes, slowing suddenly | p. 59: a list of seven, none marked as most important; those three are in it | Ask "Khi nào bạn cần nhìn xe phía sau?": "Khi lùi xe, đổi làn hoặc giảm tốc độ" / "Chỉ khi lùi xe" / "Chỉ khi có xe bám sát phía sau" |
+| 110 | White curb: pick up or drop off passengers **or mail** | p. 28, English and Spanish: passengers only. Vietnamese: "hoặc bỏ thư" | Drop the mail in every language |
+| 146 | Police stop: signal, pull over to the right, **no hard braking** | p. 29: "Turn on your right turn signal ... Move completely onto the right shoulder". Nothing on braking | "Bật đèn báo rẽ phải và tấp hẳn vào lề phải" |
+| 181 | No passengers under 20 **in the first 12 months** | p. 4: the 12 months stand only at the night rule, not at the passenger rule | Drop the 12 months: "Khi chưa đủ 18 tuổi, bạn không được chở ..." |
+| 196 | DUI: jail up to 6 months **(first time)** | p. 74: "You may be sentenced to up to six months in jail". No "first time" | Drop "(lần đầu)" from the right answer and its pool |
+| 74 | **Fog** or heavy rain, can't see 100 feet: 30 mph | p. 61 (English p. 62): "In a heavy rainstorm or snowstorm". No fog | "Mưa lớn hoặc bão tuyết" |
+| 59 | Explanation: some freeways are posted 70 | p. 67: 65 mph "unless otherwise posted". No 70 | "Hầu hết xa lộ: 65 dặm/giờ, trừ khi có biển khác." |
+| 66 | An alley is **under** 25 feet wide | p. 51, English and Spanish: "no wider than 25 feet". Vietnamese: "dưới" | "không quá" |
+
+**Quotes to fix in the same Vietnamese release, nothing to decide:** 12 longer quotes that show the whole number (#61, 63, 67, 74, 119, 160, 161, 172, 182, 187, 201, 202), two that stop in the middle of a word (#45, #139), and one that says too little (#136, now from p. 60: "Tránh rẽ gấp và dừng nhanh").
