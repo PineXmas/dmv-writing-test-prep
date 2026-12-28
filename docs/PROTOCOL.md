@@ -29,7 +29,11 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Real-life cases | `tests/real.spec.mjs` | damaged or old saved data, storage that can't save, two open tabs (test lock, stats), double taps, Esc, long history, under 18 |
 | Random-tap stress | `tests/monkey.spec.mjs` | 220 random taps/keys per seed (11, 2026, 90210); page must stay healthy after every step |
 
-`npm run check` runs all of them. CI runs them on every push (free on a public repo). Playwright needs a browser, so a
+Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
+
+**Comparison with 1.27.3** (`npm run compare`, until 1.28.0 is live): `review/compare/` builds 1.27.3 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel must match: all main screens, all questions, three random-tap runs. It also proves that it catches planted mistakes.
+
+`npm run check` runs all of the tests above. CI runs them on every push (free on a public repo). Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.
 
 ## AI user review (only on Pine's word)

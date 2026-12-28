@@ -1,14 +1,9 @@
 // Rules from docs/BEHAVIOR.md (the rulebook, Pine's answers of Dec 21) that other test files don't cover yet.
 // When one fails, fix the code to match the rulebook; only Pine changes a rule.
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { PAGE, BANK, byText, filtering, statsIn, topicButton, ui } from './lib/app.mjs';
 
-const PAGE = pathToFileURL(resolve('dist/index.html')).href;
-const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
 const Q = BANK.questions, N = Q.length;
-const byText = new Map(Q.map(q => [q.q, q]));
 const ADULT = BANK.meta.testFormat.adult;
 
 let errors;
@@ -27,7 +22,7 @@ async function answer(page, correct) {
   await page.locator(`#qopts .opt[data-oi="${correct ? q.answer : (q.answer + 1) % q.options.length}"]`).click();
 }
 const next = page => page.locator('#q-next').click();
-const stats = page => page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.stats.v2') || '{}'));
+const stats = async page => statsIn(await page.evaluate(() => localStorage.getItem('vndmv.stats.v2')));
 const answered = s => Object.values(s).reduce((a, x) => a + x.s, 0);
 // Seeds stats before the page loads: per question [seen, wrong, last right? 1 : 0, right in a row].
 const seed = async (page, rows) => {
@@ -87,19 +82,19 @@ test('answering in Câu hỏi (tự kiểm tra) counts in the stats', async ({ p
 test('pass mark: 80% rounded up for every test but Thi thử', async ({ page }) => {
   await page.locator('#go-rand').click();
   for (let k = 0; k < 20; k++) { await answer(page, k >= 4); await next(page); } // 16/20 right
-  await expect(page.locator('#r-head')).toContainText('Cần đúng 16/20 câu');
-  await expect(page.locator('#r-head .rres')).toHaveText('Đạt');
+  await expect(page.locator('#r-head')).toContainText(ui('result.need', { i: 16, n: 20 }));
+  await expect(page.locator('#r-head .rres')).toHaveText(ui('result.pass'));
   await page.locator('#r-again').click();
   for (let k = 0; k < 20; k++) { await answer(page, k >= 5); await next(page); } // 15/20 right
-  await expect(page.locator('#r-head .rres')).toHaveText('Chưa đạt');
+  await expect(page.locator('#r-head .rres')).toHaveText(ui('result.fail'));
 });
 
 test('Thi thử uses its own pass mark; Làm lại câu sai after it shows the answer after each question', async ({ page }) => {
   await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
   for (let k = 0; k < ADULT.questions; k++) { await answer(page, k >= 2); await next(page); }
-  await expect(page.locator('#r-head')).toContainText(`Cần đúng ${ADULT.passCorrect}/${ADULT.questions} câu`);
+  await expect(page.locator('#r-head')).toContainText(ui('result.need', { i: ADULT.passCorrect, n: ADULT.questions }));
   await page.locator('#r-wrong').click();
-  await expect(page.locator('#tname')).toHaveText('Làm câu sai');
+  await expect(page.locator('#tname')).toHaveText(ui('names.wrong'));
   await answer(page, false);
   await expect(page.locator('#qopts .opt.right')).toHaveCount(1); // the answer shows at once
   await expect(page.locator('#qfb')).not.toBeEmpty();
@@ -117,18 +112,18 @@ test('one meaning of "câu yếu": the red/orange dots, the same count on every 
   // red: wrong 2 of 3; orange: wrong 1 of 4; green: wrong 1 of 10; red: wrong last time with 1 try; green: 5 right
   await seed(page, [[Q[0].id, 3, 2, 1, 1], [Q[1].id, 4, 1, 1, 3], [Q[2].id, 10, 1, 1, 9], [Q[3].id, 1, 1, 0, 0], [Q[4].id, 5, 0, 1, 5]]);
   const WEAK = 3;
-  await expect(page.locator('#home-sum .stats3 div').nth(2)).toContainText('câu yếu');
+  await expect(page.locator('#home-sum .stats3 div').nth(2)).toContainText(ui('home.weakCount'));
   await expect(page.locator('#home-sum .stats3 div').nth(2).locator('b')).toHaveText(String(WEAK));
   await page.locator('#go-weak').click();
-  await expect(page.locator('#weak-p')).toHaveText(`Bạn có ${WEAK} câu yếu. Chọn số câu:`);
+  await expect(page.locator('#weak-p')).toHaveText(ui('weak.have', { n: WEAK }));
   await page.locator('#weak-no').click();
   if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
-  await expect(page.locator('#s-sum .stats3 div').nth(3)).toContainText('câu đang yếu');
+  await expect(page.locator('#s-sum .stats3 div').nth(3)).toContainText(ui('stats.boxWeak'));
   await expect(page.locator('#s-sum .stats3 div').nth(3).locator('b')).toHaveText(String(WEAK));
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();
   await page.locator('[data-f="weak"]').click();
-  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: ${WEAK}/${N} câu`);
+  await expect(page.locator('#b-count')).toHaveText(filtering(WEAK));
 });
 
 test('question dots: red, orange, green and none follow the level rule', async ({ page }) => {
@@ -147,7 +142,7 @@ test('question dots: red, orange, green and none follow the level rule', async (
 test('Ôn câu yếu: default count is 20, else 10, else Tất cả', async ({ page }) => {
   const rows = n => Q.slice(0, n).map(q => [q.id, 2, 2, 0, 0]);
   const pressed = () => page.locator('#weak-seg button[aria-pressed="true"]');
-  for (const [n, want] of [[25, '20'], [12, '10'], [7, 'Tất cả (7)']]) {
+  for (const [n, want] of [[25, '20'], [12, '10'], [7, ui('weak.all', { n: 7 })]]) {
     await seed(page, rows(n));
     await page.locator('#go-weak').click();
     await expect(pressed()).toHaveText(want);
@@ -189,7 +184,7 @@ for (const [name, S] of Object.entries(STATES)) {
       await tab(page, to).click();
       await expectOnly(page, to, { lit: to, resume: S.resume });
     }
-    if (name.startsWith('Đề tự chọn')) { await goTo(page, 'quiz'); await expect(page.locator('#q-setinfo')).toBeHidden(); }
+    if (name.startsWith(ui('names.custom'))) { await goTo(page, 'quiz'); await expect(page.locator('#q-setinfo')).toBeHidden(); }
   });
 }
 test('navigation, result page: every tab opens its own page; the result page lights no tab', async ({ page }) => {
@@ -207,10 +202,10 @@ test('switching the theme mid-test keeps the test where it was', async ({ page }
   await answer(page, true); await next(page);
   await page.locator('#go-theme').click();
   await expectOnly(page, 'quiz', { lit: '' });
-  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
   await expect(page.locator('#toast')).toBeHidden();
   await page.locator('#go-theme').click();
-  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
 });
 test('reload on any page with an unfinished test keeps that page; the test waits behind Làm tiếp', async ({ page }) => {
   await page.locator('#go-rand').click();
@@ -253,7 +248,7 @@ test('?1 Back never reopens the test page; only Làm tiếp does', async ({ page
   await page.goBack(); // skips the test page, lands on Luyện thi
   await expectOnly(page, 'home', { lit: 'home', resume: true });
   await page.locator('#go-resume').click();
-  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
   await page.goBack(); // Back from the test page itself: the page before, test kept
   await expectOnly(page, 'home', { lit: 'home', resume: true });
 });
@@ -269,7 +264,7 @@ test('?3 ?5 leaving the result any way ends the test: settings cleared, Back nev
   await finishRand(page);
   await page.locator('#r-wrong').click(); for (let k = 0; k < 1; k++) { await answer(page, true); await next(page); }
   await page.locator('#r-again').click();
-  await expect(page.locator('#tname')).toHaveText('20 câu ngẫu nhiên');
+  await expect(page.locator('#tname')).toHaveText(ui('names.random'));
   expect(JSON.parse(await saved(page, SKEY))).toEqual({ kind: 'rand' });
 });
 
@@ -282,7 +277,7 @@ test('?4 the result stays on a reload and on a new visit, until the result page 
   await page.goto(PAGE);
   await expectOnly(page, 'result', { lit: '' });
   await page.locator('#r-again').click(); // its own buttons still work after a reload
-  await expect(page.locator('#tname')).toHaveText('20 câu ngẫu nhiên');
+  await expect(page.locator('#tname')).toHaveText(ui('names.random'));
   await page.goto(PAGE); // the result was left: a new visit opens Luyện thi, with the new test waiting
   await expectOnly(page, 'home', { lit: 'home', resume: true });
 });
@@ -292,22 +287,22 @@ test('Tự tạo đề opens on its defaults every time: after Hủy, after a st
   await page.reload();
   const T = [...new Set(Q.map(q => q.topic))];
   const change = async () => {
-    await page.locator(`#o-topics button[data-t="${T[0]}"]`).click();
+    await topicButton(page, '#o-topics', T[0]).click();
     await page.locator('label:has(#common)').click(); await page.locator('label:has(#o-nums)').click();
     await page.locator('#n').fill('7'); await page.locator('#o-inst-n').click();
   };
   const openOnDefaults = async () => {
     await page.locator('#go-custom').click();
-    await expect(page.locator('#o-topics button[aria-pressed="true"]')).toHaveText(['Tất cả']);
+    await expect(page.locator('#o-topics button[aria-pressed="true"]')).toHaveText([ui('custom.allTopics')]);
     await expect(page.locator('#common')).not.toBeChecked(); await expect(page.locator('#o-nums')).not.toBeChecked();
     await expect(page.locator('#n')).toHaveValue('20');
     await expect(page.locator('#o-nseg button[aria-pressed="true"]')).toHaveText(['20']);
     await expect(page.locator('#o-inst-y')).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('#o-inst-n')).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('#custom-yes')).toHaveText('Bắt đầu (20 câu)'); await expect(page.locator('#o-reset')).toBeHidden();
+    await expect(page.locator('#custom-yes')).toHaveText(ui('custom.startCount', { n: 20 })); await expect(page.locator('#o-reset')).toBeHidden();
   };
   await openOnDefaults(); await change(); await page.locator('#custom-no').click(); // Hủy
   await openOnDefaults(); await page.locator('#n').fill('7'); await page.locator('#custom-yes').click(); // a started test
-  await expect(page.locator('#qpos')).toHaveText('Câu 1/7');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 7 }));
   await page.locator('#q-quit').click(); await page.locator('#quit-yes').click();
   await openOnDefaults(); await change(); await page.reload();
   await openOnDefaults();

@@ -1,13 +1,8 @@
 // The 10 UX review items Pine asked to build (Dec 22). Layout facts a script can measure.
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { PAGE, BANK, byText, filtering, topicButton, ui } from './lib/app.mjs';
 
-const PAGE = pathToFileURL(resolve('dist/index.html')).href;
-const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
 const Q = BANK.questions, N = Q.length;
-const byText = new Map(Q.map(q => [q.q, q]));
 
 let errors;
 test.beforeEach(async ({ page }) => {
@@ -34,7 +29,7 @@ test('1 Luyện thi: the 4 test types are a 2x2 grid; Tiến độ folds to one 
   expect(t[2].y).toBeGreaterThan(t[0].y + t[0].height - 2);
   for (const b of t) expect(b.height).toBeGreaterThanOrEqual(44);
   const sum = page.locator('#home-sum summary');
-  await expect(sum).toHaveText(`Tiến độ30/${N} câu`); // ring, "Tiến độ", count (Pine picked M1b)
+  await expect(sum).toHaveText(`${ui('home.progress')}${ui('common.ofQuestions', { i: 30, n: N })}`); // ring, "Tiến độ", count (Pine picked M1b)
   await expect(sum.locator('svg.sring .f')).toHaveAttribute('stroke-dasharray', `${(30 / N * 94.25).toFixed(2)} 94.25`);
   await expect(page.locator('#go-stats')).toBeVisible({ visible: !phone() });
   if (phone()) { await sum.click(); await expect(page.locator('#go-stats')).toBeVisible(); await expect(page.locator('#home-sum .stats3')).toBeVisible(); }
@@ -44,11 +39,11 @@ test('1 Luyện thi: the 4 test types are a 2x2 grid; Tiến độ folds to one 
 test('2 Câu hỏi count bar: the reset button shows only while filtering, on its own row above the count', async ({ page }) => {
   await tab(page, 'bank').click();
   await expect(page.locator('#b-reset')).toBeHidden();
-  await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
+  await expect(page.locator('#b-count')).toHaveText(ui('common.questions', { n: N }));
   await page.locator('#b-ftoggle').click();
   await page.locator('[data-f="img"]').click();
   const n = Q.filter(q => q.img).length;
-  await expect(page.locator('#b-count')).toHaveText(`Đang lọc: ${n}/${N} câu`); // "Đang lọc" is read out, the eye sees the filter icon
+  await expect(page.locator('#b-count')).toHaveText(filtering(n)); // "Đang lọc" is read out, the eye sees the filter icon
   await expect(page.locator('#b-count .fmark svg')).toHaveCount(1);
   const r = await box(page.locator('#b-reset')), c = await box(page.locator('#b-count'));
   expect(r.y + r.height).toBeLessThanOrEqual(c.y + 1);
@@ -61,17 +56,17 @@ test('2 Câu hỏi count bar: the reset button shows only while filtering, on it
 test('3 Đề tự chọn (i): the chosen topics show as pills', async ({ page }) => {
   await page.locator('#go-custom').click();
   const names = [];
-  for (const k of [1, 3]) { const b = page.locator('#o-topics button[data-t]').nth(k); names.push(await b.getAttribute('data-t')); await b.click(); }
+  for (const k of [1, 3]) { const b = page.locator('#o-topics button[data-t]').nth(k); names.push(await b.textContent()); await b.click(); }
   await page.locator('#custom-yes').click();
   await page.locator('#q-set').click();
   await expect(page.locator('#q-setinfo .pills span')).toHaveText(names);
-  await expect(page.locator('#q-setinfo')).not.toContainText('câu'); // topics only (Pine, Dec 22)
+  await expect(page.locator('#q-setinfo')).not.toContainText(ui('common.questions', { n: 20 })); // topics only (Pine, Dec 22)
 });
 
 test('3 Đề tự chọn (i): a topic with a comma in its name stays one pill', async ({ page }) => {
-  const names = ['Tốc độ', 'Xa lộ, vượt & rẽ'];
+  const names = [ui('topics.speed'), ui('topics.freeway')];
   await page.locator('#go-custom').click();
-  for (const t of names) await page.locator(`#o-topics button[data-t="${t}"]`).click();
+  for (const t of names) await topicButton(page, '#o-topics', t).click();
   await page.locator('#custom-yes').click();
   await page.locator('#q-set').click();
   expect((await page.locator('#q-setinfo .pills span').allTextContents()).sort()).toEqual(names);
@@ -82,13 +77,13 @@ test('5 Tài liệu tham khảo: only the handbook part, page, link and quote', 
   const q = await answer(page, false);
   const ref = page.locator('#qfb .refbox');
   await expect(ref).not.toContainText('Cũng có trong');
-  await expect(ref.locator('p')).toHaveText([/^Mở Sổ tay lái xe DMV \d{4}$/, `${[q.ref.part, q.ref.section].filter(Boolean).join(', ')}, trang ${q.ref.page}`, ...(q.ref.quote ? [`Trích dẫn: “${q.ref.quote}”`] : [])]);
+  await expect(ref.locator('p')).toHaveText([`${ui('reference.open')} ${ui('reference.handbook', { year: BANK.meta.handbook.edition.match(/\d{4}/)[0] })}`, [q.ref.part, q.ref.section, ui('reference.page', { n: q.ref.page })].filter(Boolean).join(', '), ...(q.ref.quote ? [`${ui('reference.quote')} “${q.ref.quote}”`] : [])]);
 });
 
 test('6 Số cần nhớ: its start button has the same name as on Luyện thi', async ({ page }) => {
   await tab(page, 'nums').click();
-  await expect(page.locator('#go-nums')).toHaveText('Làm 20 câu số cần nhớ');
-  await expect(page.locator('#go-numsP')).toHaveText('Làm 20 câu số cần nhớ');
+  await expect(page.locator('#go-nums')).toHaveText(ui('home.numbers'));
+  await expect(page.locator('#go-numsP')).toHaveText(ui('home.numbers'));
 });
 
 test('7 Ghi chú folds to one line; its dots and icons sit by the arrow; a tap shows the legend', async ({ page }) => {
@@ -98,7 +93,7 @@ test('7 Ghi chú folds to one line; its dots and icons sit by the arrow; a tap s
   expect(c.x - (p.x + p.width)).toBeGreaterThanOrEqual(6); expect(c.x - (p.x + p.width)).toBeLessThan(30); // close to the arrow, still apart
   expect(s.height).toBeGreaterThanOrEqual(44);
   await page.locator('#b-gfold summary').click();
-  await expect(page.locator('#b-legend')).toContainText('Hình tình huống tự vẽ');
+  await expect(page.locator('#b-legend')).toContainText(ui('bank.scene'));
 });
 
 test('8 Cài đặt: the handbook note is short and plain', async ({ page }) => {

@@ -2,12 +2,7 @@
 // (fixed random seed, empty storage, light theme). CI regenerates them on `main` and commits them when they change.
 // Run locally: npx playwright test -c review/readme.config.mjs  -> docs/screenshots/*.png and docs/og.png (link preview)
 import { test } from '@playwright/test';
-import { pathToFileURL } from 'node:url';
-import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
-const PAGE = pathToFileURL(resolve('dist/index.html')).href;
-const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
-const byText = new Map(BANK.questions.map(q => [q.q, q]));
+import { PAGE, byText } from '../tests/lib/app.mjs';
 const shot = (page, name) => page.screenshot({ path: `docs/screenshots/${name}.png` });
 
 test('readme screenshots', async ({ page, browser }) => {

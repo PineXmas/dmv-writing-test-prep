@@ -1,12 +1,8 @@
 // Screenshots for a human or AI look-over (not part of `npm run check`).
 // Run: npx playwright test -c review/playwright.config.mjs  -> review/out/*.png
 import { test } from '@playwright/test';
-import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
-const PAGE = pathToFileURL(resolve('dist/index.html')).href;
-const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
-const byText = new Map(BANK.questions.map(q => [q.q, q]));
+import { PAGE, BANK, byText, topicButton, ui } from '../tests/lib/app.mjs';
 const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, fullPage: false, animations: 'disabled' });
 // Same random questions on every run, so two runs can be compared picture by picture (e.g. "a tidy-up changed nothing").
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => { let s = 20261221; Math.random = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; }); });
@@ -66,7 +62,7 @@ test('tour', async ({ page }) => {
   await page.locator('#busy-no').click();
   await page.locator('#go-custom').click();
   await shot(page, 'F08-tu-tao-de-3-columns');
-  await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
+  await topicButton(page, '#o-topics', ui('topics.insurance')).click();
   await shot(page, 'F08d-tu-tao-de-small-topic');             // 6 questions: 10/20/36 greyed out
   await page.locator('#o-reset').click();
   await page.locator('#o-nseg [data-n="all"]').click();
@@ -102,7 +98,7 @@ test('tour', async ({ page }) => {
   await shot(page, 'F15b-dark-scrolled-top-stays');
   await page.locator('nav.tabs button[data-v="home"]').click();
   await page.locator('#go-custom').click();
-  await page.locator('#o-topics button[data-t="Bảo hiểm & va chạm"]').click();
+  await topicButton(page, '#o-topics', ui('topics.insurance')).click();
   await shot(page, 'F08f-tu-tao-de-dark');
   if (test.info().project.name === 'phone') { // Thống kê with this tour's history
     await page.goto(PAGE); await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); await shot(page, 'F11-thong-ke');
@@ -114,7 +110,7 @@ test('result: failed', async ({ page }) => {
   await page.addInitScript(ids => { const S = {}; ids.forEach(id => S[id] = { s: 2, w: 2, l: 0, k: 0, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, ids);
   await page.goto(PAGE);
   await page.locator('#go-weak').click();
-  await page.locator('#weak-seg button', { hasText: 'Tự chọn' }).click();
+  await page.locator('#weak-seg button', { hasText: ui('weak.own') }).click();
   await page.locator('#weak-n').fill('5');
   await page.locator('#weak-yes').click();
   for (let i = 0; i < 5; i++) { await ([1].includes(i) ? right(page) : wrong(page)); await page.locator('#q-next').click(); }
@@ -134,9 +130,9 @@ test('weak dialog: many, and a 120-question test', async ({ page }) => {
   await page.goto(PAGE);
   await page.locator('#go-weak').click();
   await shot(page, 'F17-weak-many');
-  await page.locator('#weak-seg button', { hasText: 'Tự chọn' }).click();
+  await page.locator('#weak-seg button', { hasText: ui('weak.own') }).click();
   await shot(page, 'F17b-weak-own-number');
-  await page.locator('#weak-seg button', { hasText: 'Tất cả' }).click();
+  await page.locator('#weak-seg button', { hasText: ui('custom.allTopics') }).click();
   await page.locator('#weak-yes').click();
   for (let i = 0; i < 6; i++) { await wrong(page); await page.locator('#q-next').click(); }
   await shot(page, 'F18-test-120-bar');                      // more than 40: thin segmented bar

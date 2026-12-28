@@ -1,14 +1,9 @@
 // Real-life cases (overnight run, Dec 22): damaged or old saved data, storage that can't save,
 // fast double taps, a device with a long history. The page must keep working and never show a script error.
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { PAGE, BANK, FIND, byText, statsIn, ui, uiStart } from './lib/app.mjs';
 
-const PAGE = pathToFileURL(resolve('dist/index.html')).href;
-const BANK = JSON.parse(readFileSync(resolve('data/question-bank.json'), 'utf8'));
 const Q = BANK.questions, N = Q.length;
-const byText = new Map(Q.map(q => [q.q, q]));
 
 let errors;
 test.beforeEach(async ({ page }) => {
@@ -27,7 +22,7 @@ const next = page => page.locator('#q-next').click();
 const openTabsWork = async page => {
   for (const v of ['bank', 'nums', 'home']) { await tab(page, v).click(); await expect(page.locator('#v-' + v)).toBeVisible(); }
   await page.locator('#go-rand').click();
-  await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 20 }));
 };
 
 const KEYS = ['vndmv.stats.v2', 'vndmv.quiz.v2', 'vndmv.setup.v1', 'vndmv.result.v1', 'vndmv.age.v1'];
@@ -47,7 +42,7 @@ for (const [name, value] of Object.entries(BAD)) {
     await openTabsWork(page);
     await answer(page); await next(page);
     await page.reload();
-    await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+    await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
   });
 }
 
@@ -60,7 +55,7 @@ test('stats with odd numbers in them still show sensible levels and counts', asy
   await expect(page.locator('#s-sum')).not.toContainText('NaN');
   await expect(page.locator('#v-stats')).toBeVisible();
   await tab(page, 'bank').click();
-  await expect(page.locator('#b-count')).toHaveText(`${N} câu`);
+  await expect(page.locator('#b-count')).toHaveText(ui('common.questions', { n: N }));
 });
 
 test('a phone that can\'t save (private mode, full storage) still runs every page and test', async ({ page }) => {
@@ -70,7 +65,7 @@ test('a phone that can\'t save (private mode, full storage) still runs every pag
   for (let k = 0; k < 20; k++) { await answer(page, k > 2); await next(page); }
   await expect(page.locator('#v-result')).toBeVisible();
   await page.locator('#r-wrong').click();
-  await expect(page.locator('#tname')).toHaveText('Làm câu sai');
+  await expect(page.locator('#tname')).toHaveText(ui('names.wrong'));
   await page.locator('#go-theme').click();
   errors = errors.filter(e => !/QuotaExceeded/.test(e)); // the page itself must swallow it; only this test's stub may log
 });
@@ -78,18 +73,18 @@ test('a phone that can\'t save (private mode, full storage) still runs every pag
 test('fast double taps: a preset starts one test, an answer counts once, Câu tiếp theo moves one step', async ({ page }) => {
   await page.goto(PAGE);
   await page.locator('#go-rand').dblclick();
-  await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 20 }));
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   const q = byText.get(await page.locator('#qtext').textContent());
   await page.locator(`#qopts .opt[data-oi="${(q.answer + 1) % 3}"]`).dblclick();
-  const s = await page.evaluate(() => JSON.parse(localStorage.getItem('vndmv.stats.v2')));
+  const s = statsIn(await page.evaluate(() => localStorage.getItem('vndmv.stats.v2')));
   expect(Object.values(s).reduce((a, x) => a + x.s, 0)).toBe(1);
   await page.locator('#q-next').dblclick();
-  await expect(page.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
   await expect(page.locator('#qfb')).toBeEmpty(); // the second tap must not answer the new question
   for (let k = 1; k < 20; k++) { await answer(page); await next(page); }
   await page.locator('#r-again').dblclick();
-  await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 20 }));
   await expect(page.locator('dialog[open]')).toHaveCount(0);
 });
 
@@ -120,7 +115,7 @@ test('a long history (every question tried many times) keeps every page working'
   await expect(page.locator('#b-list details').first()).toBeVisible();
   await tab(page, 'home').click();
   await page.locator('#go-weak').click();
-  await expect(page.locator('#weak-p')).toContainText('câu yếu');
+  await expect(page.locator('#weak-p')).toContainText(uiStart('weak.have'));
 });
 
 test('under 18: the whole test runs to a result with its own pass mark', async ({ page }) => {
@@ -130,7 +125,7 @@ test('under 18: the whole test runs to a result with its own pass mark', async (
   await page.locator('#age-seg [data-age="minor"]').click();
   await page.locator('#exam-yes').click();
   for (let k = 0; k < M.questions; k++) { await answer(page); await next(page); }
-  await expect(page.locator('#r-head')).toContainText(`Cần đúng ${M.passCorrect}/${M.questions} câu`);
+  await expect(page.locator('#r-head')).toContainText(ui('result.need', { i: M.passCorrect, n: M.questions }));
 });
 
 /* ---- The test is locked to one tab (Pine, Dec 23). Case numbers are the 11 cases agreed with Pine. ---- */
@@ -144,7 +139,7 @@ test('test lock, cases 1, 7, 10: Làm tiếp in a second tab moves the test ther
   await page.locator('#q-quit').click(); await expect(page.locator('#quit-ask')).toBeVisible(); // case 7: Dừng is open
   const b = await tab2(context);
   await b.locator('#go-resume').click(); // case 1
-  await expect(b.locator('#qpos')).toHaveText('Câu 3/20');
+  await expect(b.locator('#qpos')).toHaveText(ui('test.position', { i: 3, n: 20 }));
   await expect(page.locator('#lock-ask')).toBeVisible();
   await expect(page.locator('#quit-ask')).toBeHidden(); // case 7: the note replaces Dừng
   const before = await saved(b);
@@ -153,11 +148,11 @@ test('test lock, cases 1, 7, 10: Làm tiếp in a second tab moves the test ther
   expect(await saved(b)).toEqual(before);
   await answer(b); // the key holder saves as usual
   await page.locator('#lock-here').click(); // "Tiếp tục ở tab này" takes the key and loads the latest save
-  await expect(page.locator('#qpos')).toHaveText('Câu 3/20');
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 3, n: 20 }));
   await expect(page.locator('#q-next')).toBeEnabled(); // b's answer to Câu 3 is there
   await expect(b.locator('#lock-ask')).toBeVisible(); // b no longer has the key: the note shows at once
   await b.reload(); // case 10: a reload on the test page carries on the saved test and takes the key
-  await expect(b.locator('#qpos')).toHaveText('Câu 3/20');
+  await expect(b.locator('#qpos')).toHaveText(ui('test.position', { i: 3, n: 20 }));
   await expect(b.locator('#lock-ask')).toBeHidden();
   await expect(page.locator('#lock-ask')).toBeVisible(); // and the other tab shows the note
 });
@@ -168,26 +163,26 @@ test('test lock, cases 2, 3, 6, 11: a new test in another tab asks first; closin
   const b = await tab2(context);
   await b.locator('#go-numsP').click(); // case 3: B starts a new one too, so it asks about A's test
   await expect(b.locator('#busy-ask')).toBeVisible();
-  await expect(b.locator('#busy-p')).toContainText('20 câu ngẫu nhiên');
+  await expect(b.locator('#busy-p')).toContainText(ui('names.random'));
   await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); // case 6: A drops its test while B's question is open
   await expect(page.locator('#v-home')).toBeVisible();
   await b.locator('#busy-yes').click();
-  await expect(b.locator('#qlbl')).toHaveText('20 câu số cần nhớ');
+  await expect(b.locator('#qlbl')).toHaveText(ui('names.numbers'));
   await answer(b);
   await page.locator('#go-rand').click(); // case 2: A asks about B's test
-  await expect(page.locator('#busy-p')).toContainText('20 câu số cần nhớ');
+  await expect(page.locator('#busy-p')).toContainText(ui('names.numbers'));
   await page.locator('#busy-no').click(); // No changes nothing: B keeps going
   await b.locator('#q-next').click();
-  await expect(b.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(b.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
   await expect(b.locator('#lock-ask')).toBeHidden();
   await page.locator('#go-rand').click(); await page.locator('#busy-yes').click(); // Yes: B's test goes, A's new one starts
-  await expect(page.locator('#qlbl')).toHaveText('20 câu ngẫu nhiên');
+  await expect(page.locator('#qlbl')).toHaveText(ui('names.random'));
   await expect(b.locator('#lock-ask')).toBeVisible();
   await answer(page); await next(page);
   await page.close(); // case 11: the tab with the key closes
   await b.locator('#lock-here').click();
-  await expect(b.locator('#qlbl')).toHaveText('20 câu ngẫu nhiên');
-  await expect(b.locator('#qpos')).toHaveText('Câu 2/20');
+  await expect(b.locator('#qlbl')).toHaveText(ui('names.random'));
+  await expect(b.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
   await answer(b); await expect(b.locator('#lock-ask')).toBeHidden();
 });
 
@@ -196,7 +191,7 @@ test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test
   const b = await tab2(context);
   await b.locator('#go-rand').click(); await answer(b);
   await expect(page.locator('#go-resume')).toBeVisible(); // case 4: the older Luyện thi shows Làm tiếp
-  await page.locator('#go-resume').click(); await expect(page.locator('#qpos')).toHaveText('Câu 1/20');
+  await page.locator('#go-resume').click(); await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 20 }));
   await tab(page, 'bank').click(); // A leaves the test page
   await b.locator('#lock-here').click(); await quitAndGrade(b); // B finishes the test
   await tab(page, 'home').click();
@@ -204,7 +199,7 @@ test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test
   await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('#go-resume')).toBeHidden();
   await page.locator('#go-numsP').click(); // case 8: A starts a new test while B shows its result
-  await expect(page.locator('#qlbl')).toHaveText('20 câu số cần nhớ');
+  await expect(page.locator('#qlbl')).toHaveText(ui('names.numbers'));
   const setupA = await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'));
   await b.locator('#r-again').click(); // B's Làm đề khác counts as a new test: it asks first
   await expect(b.locator('#busy-ask')).toBeVisible();
@@ -214,13 +209,13 @@ test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test
   await answer(page); await quitAndGrade(page); // case 9: only the latest result is kept
   await b.reload(); // a saved result wins over the page it's on
   await expect(b.locator('#v-result')).toBeVisible();
-  await expect(b.locator('#v-result')).toContainText('20 câu số cần nhớ');
+  await expect(b.locator('#v-result')).toContainText(ui('names.numbers'));
 });
 
 /* ---- Stats between open tabs (Pine, Dec 25): every change adds to the stats as saved now; other tabs refresh their numbers and stay put. ---- */
 const SKEY = 'vndmv.stats.v2', QKEY = 'vndmv.quiz.v2';
 const no = n => Q.find(q => q.no === n);
-const stats = p => p.evaluate(k => JSON.parse(localStorage.getItem(k) || '{}'), SKEY);
+const stats = async p => statsIn(await p.evaluate(k => localStorage.getItem(k), SKEY));
 // Waits until tab p sees exactly these tries, so the next step in p never races the browser's own copy between tabs.
 const tries = (p, want) => expect.poll(async () => Object.fromEntries(Object.entries(await stats(p)).map(([id, x]) => [Q.find(q => q.id === id).no, [x.s, x.w]]))).toEqual(want);
 const plantTest = async (p, nos, instant) => {
@@ -240,7 +235,7 @@ test('stats, Pine\'s #55 case: answered in a test in tab A, then in Câu hỏi i
   const b = await tab2(context);
   await bankAnswer(b, 55, true);
   await tries(page, { 55: [2, 1] });
-  await expect(page.locator('#qpos')).toHaveText('Câu 1/3'); // A stays on its question, with its explanation and no pop-up
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 3 })); // A stays on its question, with its explanation and no pop-up
   await expect(page.locator('#qfb .v.no')).toBeVisible();
   await expect(page.locator('#lock-ask')).toBeHidden();
   await next(page); await answer(page, true);
@@ -282,7 +277,7 @@ test('stats: a test moved between tabs that were already open keeps the answers 
   await answer(page, false); await next(page); await tries(b, { 55: [1, 1] });
   await b.locator('#go-resume').click(); await answer(b, true); await b.locator('#q-next').click();
   await tries(page, { 55: [1, 1], 60: [1, 0] });
-  await page.locator('#lock-here').click(); await expect(page.locator('#qpos')).toHaveText('Câu 3/3');
+  await page.locator('#lock-here').click(); await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 3, n: 3 }));
   await answer(page, true);
   await tries(page, { 55: [1, 1], 60: [1, 0], 61: [1, 0] });
 });
@@ -305,34 +300,34 @@ test('stats: Luyện thi and Thống kê in another tab refresh their numbers an
   const y = await page.evaluate(() => { scrollTo(0, 600); return scrollY; }); expect(y).toBeGreaterThan(0);
   await bankAnswer(b, 61, true);
   await expect(page.locator('#s-sum .stats3 b')).toHaveText([`3/${N}`, '3', '67%', '1']);
-  await expect(page.locator('.srow[data-no="61"]')).toContainText('Làm 1 · Sai 0');
+  await expect(page.locator('.srow[data-no="61"]')).toContainText(ui('stats.lineRight', { n: 1, i: 0, p: 0 }));
   await expect(page.locator('#s-filter')).toHaveValue('all'); await expect(page.locator('#s-sort')).toHaveValue('id');
   await expect(page.locator('#s-yes')).toBeVisible();
   expect(await page.evaluate(() => scrollY)).toBe(y);
   await clearStats(b);
-  await expect(page.locator('#s-sum')).toContainText('Chưa có dữ liệu');
+  await expect(page.locator('#s-sum')).toContainText(ui('stats.empty'));
 });
 
 test('stats: Câu hỏi in another tab refreshes its dots and counts; the shown answer, search, filters and scroll stay', async ({ page, context }) => {
   await page.goto(PAGE); await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click(); await expect(page.locator('[data-f="weak"]')).toBeDisabled();
-  await page.locator('#b-q').fill('xe');
+  await page.locator('#b-q').fill(FIND.short);
   const [n1, n2] = (await page.locator('#b-list .qid').allTextContents()).slice(0, 2).map(t => +t.slice(1));
   await row(page, n1).locator('summary').first().click(); await bankPick(page, n1, false);
   const count = await page.locator('#b-count').textContent();
   const b = await tab2(context);
   await bankAnswer(b, n1, true); // the opened question gets its "Bạn đã làm" line while its answer is on screen
-  await expect(row(page, n1)).toContainText('Bạn đã làm 2 lần, sai 1 lần.');
+  await expect(row(page, n1)).toContainText(ui('bank.history', { n: 2, i: 1 }));
   const y = await page.evaluate(() => { scrollTo(0, 300); return scrollY; }); expect(y).toBeGreaterThan(0);
   await bankAnswer(b, n2, false);
   await expect(row(page, n2).locator('.dot').first()).toHaveClass('dot r');
   await expect(row(page, n1).locator('.verdict')).toBeVisible(); await expect(row(page, n1).locator('.opt.wrong')).toHaveCount(1);
-  await expect(page.locator('#b-q')).toHaveValue('xe'); await expect(page.locator('#b-filters')).toBeVisible();
+  await expect(page.locator('#b-q')).toHaveValue(FIND.short); await expect(page.locator('#b-filters')).toBeVisible();
   await expect(page.locator('#b-count')).toHaveText(count);
   await expect(page.locator('[data-f="weak"]')).toBeEnabled(); // there is a wrong answer now
   expect(await page.evaluate(() => scrollY)).toBe(y);
   await clearStats(b);
-  await expect(row(page, n1)).not.toContainText('Bạn đã làm');
+  await expect(row(page, n1)).not.toContainText(uiStart('bank.history'));
   await expect(row(page, n1).locator('.verdict')).toBeVisible();
 });
 
@@ -340,9 +335,9 @@ test('stats: a tab that slept through the news still adds to the latest, and ref
   await page.addInitScript(() => addEventListener('storage', e => e.stopImmediatePropagation(), true)); // a frozen phone tab hears nothing
   await page.goto(PAGE); const b = await tab2(context);
   await bankAnswer(b, 55, false); await tries(page, { 55: [1, 1] });
-  await expect(page.locator('#home-sum')).toContainText('Chưa có lịch sử');
+  await expect(page.locator('#home-sum')).toContainText(ui('home.noHistory'));
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-  await expect(page.locator('#home-sum .snum')).toHaveText(`1/${N} câu`);
+  await expect(page.locator('#home-sum .snum')).toHaveText(ui('common.ofQuestions', { i: 1, n: N }));
   await bankAnswer(b, 60, true); await tries(page, { 55: [1, 1], 60: [1, 0] });
   await bankAnswer(page, 55, true);
   await tries(page, { 55: [2, 1], 60: [1, 0] });
@@ -353,16 +348,16 @@ test('stats: a phone that can\'t save still counts every answer of this visit', 
   await page.goto(PAGE);
   await bankAnswer(page, 55, false); await bankAnswer(page, 60, true);
   await tab(page, 'home').click();
-  await expect(page.locator('#home-sum .snum')).toHaveText(`2/${N} câu`);
+  await expect(page.locator('#home-sum .snum')).toHaveText(ui('common.ofQuestions', { i: 2, n: N }));
 });
 
 /* ---- "Bỏ bài đó?" comes once, when the test starts, never when a box opens (Pine, Dec 25). ---- */
 const slot = p => p.evaluate(k => localStorage.getItem(k), QKEY);
 const setupOf = p => p.evaluate(() => localStorage.getItem('vndmv.setup.v1'));
 const BOXES = {
-  'Tự tạo đề': { go: '#go-custom', ask: '#custom-ask', yes: '#custom-yes', set: p => p.locator('#n').fill('7'), n: 7, label: 'Đề tự chọn' },
-  'Thi thử': { go: '#go-adult', ask: '#exam-ask', yes: '#exam-yes', set: p => p.locator('#age-seg [data-age="minor"]').click(), n: BANK.meta.testFormat.minor.questions, label: 'Thi thử' },
-  'Ôn câu yếu': { go: '#go-weak', ask: '#weak-ask', yes: '#weak-yes', set: async p => { await p.locator('#weak-seg button').last().click(); await p.locator('#weak-n').fill('1'); }, n: 1, label: 'Ôn 1 câu yếu' },
+  'Tự tạo đề': { go: '#go-custom', ask: '#custom-ask', yes: '#custom-yes', set: p => p.locator('#n').fill('7'), n: 7, label: ui('names.custom') },
+  'Thi thử': { go: '#go-adult', ask: '#exam-ask', yes: '#exam-yes', set: p => p.locator('#age-seg [data-age="minor"]').click(), n: BANK.meta.testFormat.minor.questions, label: ui('names.exam') },
+  'Ôn câu yếu': { go: '#go-weak', ask: '#weak-ask', yes: '#weak-yes', set: async p => { await p.locator('#weak-seg button').last().click(); await p.locator('#weak-n').fill('1'); }, n: 1, label: ui('names.weak', { n: 1 }) },
 };
 for (const [name, x] of Object.entries(BOXES)) test(`${name}: a test started in tab B while the box is open in tab A is asked about at Bắt đầu, once, and the chosen settings are kept`, async ({ page, context }) => {
   await page.goto(PAGE); await bankAnswer(page, 55, false); await bankAnswer(page, 60, false); await tab(page, 'home').click();
@@ -371,9 +366,9 @@ for (const [name, x] of Object.entries(BOXES)) test(`${name}: a test started in 
   const test1 = await slot(b), setup1 = await setupOf(b);
   await expect.poll(() => slot(page)).toBe(test1);
   await expect(page.locator(x.ask)).toBeVisible(); // the box stays open meanwhile
-  for (const leave of ['Quay lại', 'Back']) { // both keep B's test and its settings, and land on Luyện thi
+  for (const leave of [ui('busy.back'), 'Back']) { // both keep B's test and its settings, and land on Luyện thi
     await page.locator(x.yes).click();
-    await expect(page.locator('#busy-p')).toContainText('"20 câu ngẫu nhiên", đã làm 1/20 câu');
+    await expect(page.locator('#busy-p')).toHaveText(ui('busy.named', { name: ui('names.random'), i: 1, n: 20 }));
     if (leave === 'Back') await page.goBack(); else await page.locator('#busy-no').click();
     await expect(page.locator('dialog[open]')).toHaveCount(0);
     await expect(page.locator('#v-home')).toBeVisible();
@@ -383,7 +378,7 @@ for (const [name, x] of Object.entries(BOXES)) test(`${name}: a test started in 
   }
   await page.locator(x.yes).click(); await page.locator('#busy-yes').click();
   await expect(page.locator('#qlbl')).toHaveText(x.label);
-  await expect(page.locator('#qpos')).toHaveText(`Câu 1/${x.n}`);
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: x.n }));
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await expect(b.locator('#lock-ask')).toBeVisible();
 });
