@@ -4,6 +4,7 @@
 
 ## Content rules (Pine)
 - **The handbook decides.** Every question has a part, section, printed page (PDF page minus 6) and a short quote that is on that page ✓. Claims that contradict the handbook or aren't in it are kept under `flags` (10 of them), shown in Cài đặt and never asked.
+- **English first** (Pine, Dec 27): where the handbooks disagree, the English one is the reference, and Vietnamese and Spanish are adjusted to it. Decisions made before that stay.
 - **Thường gặp** (`hot`, 54 questions) ✓: in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2 or more Quizlet sets shared by real test takers. Other practice sites don't count.
 - **Đề mẫu DMV** (`official`, 51) ✓: in one of the 4 current DMV Vietnamese sample tests (all 40 questions are in) or DL 5S.
 - **Số cần nhớ** (`fact`, 58) ✓: each row of the numbers table maps to the one question that asks it.

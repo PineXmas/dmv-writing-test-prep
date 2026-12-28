@@ -83,6 +83,20 @@
    "quote": "You can turn, but your turn is not protected from other traffic."
   }
  },
+ "q-982d6c": {
+  "q": "What does a green arrow mean for you?",
+  "choices": {
+   "a": "Go in the direction of the arrow, but yield to anyone still in the intersection",
+   "b": "Go right away in the direction of the arrow, because everyone else has to yield to you",
+   "c": "Wait a few seconds to be sure before you go, even if the intersection is empty"
+  },
+  "explain": "A green arrow means GO in the direction of the arrow, but you still yield to anyone in the intersection.",
+  "ref": {
+   "page": 33,
+   "section": "Traffic Control",
+   "quote": "yield to pedestrians, bicyclists, and other nearby vehicles that may have the right-of-way"
+  }
+ },
  "q-149799": {
   "q": "A traffic light is out and not working. You must:",
   "choices": {
@@ -193,6 +207,20 @@
    "page": 38,
    "section": "Diamond-shaped Sign",
    "quote": "Warns you of specific road conditions and dangers ahead."
+  }
+ },
+ "q-f4e0c9": {
+  "q": "What does a yellow diamond-shaped sign with an arrow that bends sharply to the left mean?",
+  "choices": {
+   "a": "There's a sharp left turn in the road ahead",
+   "b": "You can only turn left from this lane",
+   "c": "You can turn left only on a green arrow"
+  },
+  "explain": "This sign warns you of a sharp turn in the road.",
+  "ref": {
+   "page": 37,
+   "section": "Warning Signs",
+   "quote": "Curve"
   }
  },
  "q-ad3fde": {
@@ -642,6 +670,20 @@
    "quote": "continue through the intersection. Drive to the right as soon as it is safe and stop."
   }
  },
+ "q-6d650e": {
+  "q": "An emergency or road work vehicle is stopped ahead at the side of the road with its warning lights on. What does the \"Move Over\" law say you must do?",
+  "choices": {
+   "a": "Change lanes if it's safe; if you can't, slow down",
+   "b": "Keep your speed and your lane, because that vehicle is off the road",
+   "c": "Come to a full stop in your lane until that vehicle leaves"
+  },
+  "explain": "Move to a lane farther from that vehicle if it's safe. If you can't, slow down.",
+  "ref": {
+   "page": 49,
+   "section": "Move Over and Slow Down",
+   "quote": "Drivers must move over and slow down for emergency and road work vehicles."
+  }
+ },
  "q-c319cf": {
   "q": "A school bus ahead of you starts flashing its yellow lights. You should:",
   "choices": {
@@ -782,6 +824,32 @@
    "quote": "the ideal maximum speed limit on most California highways is 65 mph"
   }
  },
+ "q-9d5f95": {
+  "q": "Unless a sign says otherwise, what is the speed limit on most California freeways?",
+  "choices": {
+   "a": "65 mph",
+   "b": "55 mph",
+   "c": "70 mph"
+  },
+  "explain": "Most freeways: 65 mph, unless a sign says otherwise.",
+  "ref": {
+   "page": 67,
+   "section": "Manage Your Speed",
+   "quote": "the ideal maximum speed limit on most California highways is 65 mph"
+  },
+  "number": {
+   "what": "Speed limit on most freeways",
+   "value": "65 mph"
+  },
+  "pool": [
+   "50 mph",
+   "55 mph",
+   "60 mph",
+   "70 mph",
+   "75 mph",
+   "80 mph"
+  ]
+ },
  "q-64efc7": {
   "q": "What is the speed limit on a two-lane undivided highway, unless a sign says otherwise?",
   "choices": {
@@ -888,6 +956,32 @@
    "40 mph"
   ]
  },
+ "q-fb8627": {
+  "q": "You come to an intersection with no STOP signs at any corner, and you can't see cross traffic well. What is the speed limit?",
+  "choices": {
+   "a": "15 mph",
+   "b": "25 mph",
+   "c": "20 mph"
+  },
+  "explain": "Blind intersection: 15 mph at most.",
+  "ref": {
+   "page": 51,
+   "section": "Blind Intersections",
+   "quote": "The speed limit for a blind intersection is 15 mph."
+  },
+  "number": {
+   "what": "Speed limit at a blind intersection",
+   "value": "15 mph"
+  },
+  "pool": [
+   "5 mph",
+   "10 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph",
+   "35 mph"
+  ]
+ },
  "q-58440f": {
   "q": "What is the speed limit in an alley?",
   "choices": {
@@ -912,6 +1006,33 @@
    "25 mph",
    "30 mph",
    "35 mph"
+  ]
+ },
+ "q-40b96c": {
+  "q": "According to the driver's handbook, an alley is a road no wider than:",
+  "choices": {
+   "a": "25 feet",
+   "b": "15 feet",
+   "c": "40 feet"
+  },
+  "explain": "An alley is any road no wider than 25 feet.",
+  "ref": {
+   "page": 51,
+   "section": "Alleys",
+   "quote": "An alley is any road no wider than 25 feet"
+  },
+  "number": {
+   "what": "An alley is no wider than",
+   "value": "25 feet"
+  },
+  "pool": [
+   "10 feet",
+   "15 feet",
+   "20 feet",
+   "30 feet",
+   "35 feet",
+   "40 feet",
+   "50 feet"
   ]
  },
  "q-959cb8": {
@@ -1069,6 +1190,33 @@
    "30 mph"
   ]
  },
+ "q-255c87": {
+  "q": "You're driving in heavy rain or a snowstorm and can't see farther than 100 feet. What is the fastest it's safe to drive?",
+  "choices": {
+   "a": "30 mph",
+   "b": "45 mph",
+   "c": "15 mph"
+  },
+  "explain": "If you can't see farther than 100 feet, don't drive faster than 30 mph.",
+  "ref": {
+   "page": 62,
+   "section": "Slippery Roads",
+   "quote": "If you cannot see farther than 100 feet, it is not safe to drive faster than 30 mph."
+  },
+  "number": {
+   "what": "Heavy rain or snow, can't see farther than 100 feet: no faster than",
+   "value": "30 mph"
+  },
+  "pool": [
+   "10 mph",
+   "15 mph",
+   "20 mph",
+   "25 mph",
+   "35 mph",
+   "40 mph",
+   "45 mph"
+  ]
+ },
  "q-c849d5": {
   "q": "In normal conditions, how much distance should you keep from the vehicle ahead?",
   "choices": {
@@ -1176,6 +1324,20 @@
    "page": 57,
    "section": "Tailgating (Following Too Closely)",
    "quote": "Create more space in front of your vehicle when: • A tailgater is behind you."
+  }
+ },
+ "q-eff475": {
+  "q": "When do you need to check the traffic behind you?",
+  "choices": {
+   "a": "When you back up, change lanes or slow down",
+   "b": "Only when you back up",
+   "c": "Only when someone is following you too closely"
+  },
+  "explain": "Check behind you when you back up, change lanes or slow down.",
+  "ref": {
+   "page": 59,
+   "section": "Know What is Behind You",
+   "quote": "Check traffic behind you often"
   }
  },
  "q-9191af": {
@@ -1628,6 +1790,20 @@
    "page": 28,
    "section": "Parking at Colored Curbs",
    "quote": "Blue: Parking for a disabled person or someone driving a disabled person with a special placard or special license plate."
+  }
+ },
+ "q-e9ba28": {
+  "q": "What can you do at a white curb?",
+  "choices": {
+   "a": "Stop only long enough to pick up or drop off passengers",
+   "b": "Park for a limited time",
+   "c": "Load and unload goods for as long as you need, with no time limit"
+  },
+  "explain": "White: stop only long enough to pick up or drop off passengers.",
+  "ref": {
+   "page": 28,
+   "section": "Parking at Colored Curbs",
+   "quote": "White: Stop only long enough to pick up or drop off passengers."
   }
  },
  "q-5cd04b": {
@@ -2231,6 +2407,20 @@
    "quote": "Stay inside your vehicle with your seat belt on until help arrives."
   }
  },
+ "q-f72e06": {
+  "q": "A police officer signals you to stop. You should:",
+  "choices": {
+   "a": "Turn on your right turn signal and move all the way onto the right shoulder",
+   "b": "Brake hard and stop right there in your lane",
+   "c": "Speed up and look for a wider place to stop farther ahead"
+  },
+  "explain": "Use your right turn signal to show the officer you've noticed, then move all the way onto the right shoulder.",
+  "ref": {
+   "page": 29,
+   "section": "Law Enforcement Stops",
+   "quote": "Turn on your right turn signal to acknowledge that you see the officer. • Move completely onto the right shoulder"
+  }
+ },
  "q-e9b189": {
   "q": "The fog gets so thick that you can't keep driving. You should:",
   "choices": {
@@ -2801,6 +2991,32 @@
    "From 4 in the morning to 12 at night"
   ]
  },
+ "q-738857": {
+  "q": "You're under 18 and in your first 12 months with a license. Without a qualified adult in the vehicle, you can't carry passengers under what age?",
+  "choices": {
+   "a": "20",
+   "b": "18",
+   "c": "16"
+  },
+  "explain": "No passengers under 20 unless a licensed driver who is 25 or older rides with you (with some exceptions).",
+  "ref": {
+   "page": 4,
+   "section": "Minor’s Restrictions and Exceptions",
+   "quote": "With passengers under 20 years old, unless your parent or guardian or other California-licensed driver (at least 25 years old) rides with you."
+  },
+  "number": {
+   "what": "Under 18, first 12 months: no passengers under",
+   "value": "20"
+  },
+  "pool": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "21",
+   "25"
+  ]
+ },
  "q-d9d648": {
   "q": "How many hours must someone under 18 practice driving with a supervising adult?",
   "choices": {
@@ -3113,6 +3329,31 @@
    "section": "Drivers Under 21",
    "quote": "You may not carry any alcohol beverage inside a vehicle unless an individual who is 21 years old or older is with you."
   }
+ },
+ "q-024eed": {
+  "q": "If you're convicted of DUI (driving under the influence of alcohol or drugs), what can happen?",
+  "choices": {
+   "a": "Up to 6 months in jail, and your license is suspended",
+   "b": "Only a $500 fine, with no jail and no loss of your license",
+   "c": "At least 12 months in jail, even the first time"
+  },
+  "explain": "You can be sentenced to up to six months in jail.",
+  "ref": {
+   "page": 74,
+   "section": "DUI Convictions",
+   "quote": "You may be sentenced to up to six months in jail."
+  },
+  "number": {
+   "what": "DUI: jail for up to",
+   "value": "6 months"
+  },
+  "pool": [
+   "Up to 1 month in jail, and your license is suspended",
+   "Up to 2 months in jail, and your license is suspended",
+   "Up to 3 months in jail, and your license is suspended",
+   "Up to 9 months in jail, and your license is suspended",
+   "Up to 12 months in jail, and your license is suspended"
+  ]
  },
  "q-2cbfd3": {
   "q": "You've been arrested for DUI (driving under the influence of alcohol or drugs) and want a DMV administrative hearing. How soon must you ask for it?",

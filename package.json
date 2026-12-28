@@ -1,6 +1,6 @@
 {
   "name": "dmv-writing-test-prep",
-  "version": "1.27.2",
+  "version": "1.27.3",
   "private": true,
   "license": "MIT",
   "homepage": "https://pinexmas.github.io/dmv-writing-test-prep/",
@@ -10,7 +10,7 @@
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-bank.mjs",
     "test": "playwright test",
-    "check": "node scripts/build.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs --partial && node scripts/validate-text.test.mjs --partial && playwright test"
+    "check": "node scripts/build.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs && node scripts/validate-text.test.mjs && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0"

@@ -1,6 +1,6 @@
 # AI wording check: what changed
 
-Dec 27, 2026. Eight fresh readers, each seeing one language only, read the 193 written questions in batches of 10 and all app labels (text files, no browser). Every change below was compared with the handbook quote, and `validate-text.mjs` passed after it.
+Dec 27, 2026. Eight fresh readers, each seeing one language only, read 193 questions in batches of 10 and all app labels (text files, no browser). Every change below was compared with the handbook quote, and `validate-text.mjs` passed after it. Two more readers read the 12 odd cases once Pine had decided them.
 
 Marked but kept:
 - `examen teórico`, `apertura`: the Spanish handbook's own words.
@@ -8,7 +8,7 @@ Marked but kept:
 - Wrong values that are also true, only less complete, like "within 25 feet" next to "within 100 feet" (#90, 99, 167): the same in Vietnamese; the best answer is still clear.
 - #87: only the right choice shows a distance, in every language.
 
-## English: 75 changes
+## English: 79 changes
 
 | Where | Before | After |
 |---|---|---|
@@ -87,8 +87,12 @@ Marked but kept:
 | art.words.dirtShoulder | dirt edge | Dirt shoulder |
 | art.alt.park-no-curb | Seen from above: your vehicle is parked on a hill and the road has only a dirt edge | Seen from above: your vehicle is parked on a hill and the road has a dirt shoulder and no curb |
 | removed.4.note | The California handbook only says to move over and slow down; it gives no 20 mph figure (Section 7, page 49). | The driver's handbook only says to move over and slow down; it gives no 20 mph figure (Section 7, page 49). |
+| #74 | In heavy rain or a snowstorm, you can't see farther than 100 feet. It's not safe to drive faster than: | You're driving in heavy rain or a snowstorm and can't see farther than 100 feet. What is the fastest it's safe to drive? |
+| #146 c | Speed ahead to find a wider place to stop farther away | Speed up and look for a wider place to stop farther ahead |
+| #146 b | Stop right there in your lane and brake hard | Brake hard and stop right there in your lane |
+| #196 c | Always 12 months in jail, even the first time | At least 12 months in jail, even the first time |
 
-## Spanish: 78 changes
+## Spanish: 83 changes
 
 | Where | Before | After |
 |---|---|---|
@@ -170,3 +174,8 @@ Marked but kept:
 | art.words.dirtShoulder | orilla | Orilla |
 | art.alt.sc-bike-lane | Va a dar vuelta a la derecha y hay una ciclovía a su derecha; cerca de la esquina su línea se vuelve discontinua | Va a dar vuelta a la derecha y hay una ciclovía a su derecha; cerca de la esquina, la línea de la ciclovía se vuelve discontinua |
 | removed.3.note | Ahora la regla es menor de 8 años o menos de 4'9" de altura (Sección 8, página 66). | Ahora la regla es para niños menores de 8 años o que midan menos de 4'9" (Sección 8, página 66). |
+| #7 a | Seguir en la dirección de la flecha, pero ceder el paso a quien siga en la intersección | Seguir en la dirección de la flecha, pero ceder el paso a quien todavía esté en la intersección |
+| #7 explanation | La flecha verde significa SIGA en la dirección de la flecha, pero ceda el paso a quien siga en la intersección. | La flecha verde significa SIGA en la dirección de la flecha, pero ceda el paso a quien todavía esté en la intersección. |
+| #66 | Según el manual del automovilista, un callejón es una vía de no más de: | Según el manual del automovilista, ¿cuál es el ancho máximo de un callejón? |
+| #74 | Con lluvia fuerte o tormenta de nieve, no puede ver a más de 100 pies. No es seguro manejar a más de: | Con lluvia fuerte o tormenta de nieve, no puede ver a más de 100 pies. ¿Cuál es la velocidad máxima a la que es seguro manejar? |
+| #181 | Es menor de 18 años y lleva menos de 12 meses con su licencia. Si no va con un adulto autorizado, ¿a pasajeros menores de qué edad no puede llevar? | Es menor de 18 años y lleva menos de 12 meses con su licencia. Si no va con un adulto autorizado, ¿qué edad mínima deben tener sus pasajeros? |

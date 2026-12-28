@@ -244,10 +244,13 @@ New `scripts/validate-text.mjs`, part of `npm run check`, with its own proof tes
 - **The Spanish gets the AI wording check only, for now** (Pine, Dec 27). No native reader.
 - **The spell checker runs once, on the finished text** (Pine, Dec 27). It doesn't join the repo or the automatic tests.
 
-## Waiting on Pine: the odd cases of step 2 (Dec 27)
-All 205 questions have a page and a quote in the English and Spanish handbooks, checked by script. The DMV's web version has the same rules and numbers. Twelve questions hold a detail that a handbook doesn't have. They aren't written in English or Spanish until Pine decides.
+- **The 12 odd cases** (Pine, Dec 27): changed as in the table below: #59, 64, 66, 74, 82, 110, 146, 196. Kept as they were: #7 (now with the p. 33 quote), #16, #48, #181.
+- **English first** (Pine, Dec 27): from now on, where the handbooks disagree, the English one is the reference and the other two languages are adjusted to it. Decisions made so far stay.
 
-| # | Our question says | What the books say (same page in all three unless noted) | Pick |
+## The odd cases of step 2 (Dec 27, decided)
+All 205 questions have a page and a quote in the English and Spanish handbooks, checked by script. The DMV's web version has the same rules and numbers. Twelve questions hold a detail that a handbook doesn't have.
+
+| # | Our question says | What the books say (same page in all three unless noted) | My pick (#48 and #181 were kept instead) |
 |---|---|---|---|
 | 7 | Green arrow: go, but yield to cars and people still in the intersection | p. 34, Green Arrow: only "GO in the direction the arrow is pointing". p. 33, for every signal: "yield to pedestrians, bicyclists, and other nearby vehicles that may have the right-of-way". Also in the DMV's 2014 booklet | Keep; use the p. 33 quote |
 | 16 | Picture: arrow bent at a right angle = sharp turn ahead | p. 37 shows only the curved arrow, "Curve". Ours was seen by test takers (3 Quizlet sets) | Keep, with "Curve" as the closest quote |

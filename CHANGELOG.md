@@ -2,6 +2,14 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.27.3 — unreleased
+Corrections found while checking all questions against the Vietnamese, English and Spanish handbooks (Pine, Dec 25 and 27).
+- #76 (distance behind a motorcycle) is removed: the handbooks disagree. 205 questions, 58 in Số cần nhớ. An unfinished test that holds #76 is dropped once; stats stay.
+- Details that no handbook has are gone: "70" in #59, "100 feet" in #64, fog in #74, "the three most important times" in #82, mail in #110, "no hard braking" in #146, "first time" in #196. #66 says "no wider than 25 feet".
+- #193 says where the "1 year" comes from: the English handbook, page 72.
+- References: 15 quotes that were cut off or didn't show the number are longer (#45, 61, 63, 67, 74, 119, 136, 139, 160, 161, 172, 182, 187, 201, 202), and #7 quotes page 33. Three page numbers in Cài đặt are corrected. Wrong answers say "1 foot", not "1 feet".
+- Not visible yet: all text in English and Spanish, with its own check in `npm run check`.
+
 ## 1.27.2 — 2026-12-25
 - Stats with two tabs open (Pine, Dec 25): every answer and "Xóa thống kê" now changes the stats as saved at that moment, not the tab's older copy, so no answers are lost and cleared stats stay cleared. Other open tabs refresh their numbers and stay where they are. The test key and its pop-up are unchanged.
 - Tự tạo đề opens on its defaults every time; its choices are no longer saved (Pine, Dec 25). Làm đề khác still repeats the test you just did.

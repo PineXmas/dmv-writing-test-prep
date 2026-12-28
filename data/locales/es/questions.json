@@ -83,6 +83,20 @@
    "quote": "Puede dar vuelta, pero la vuelta no está amparada del resto del tráfico."
   }
  },
+ "q-982d6c": {
+  "q": "¿Qué debe hacer ante una flecha verde?",
+  "choices": {
+   "a": "Seguir en la dirección de la flecha, pero ceder el paso a quien todavía esté en la intersección",
+   "b": "Seguir de inmediato en la dirección de la flecha, porque todos deben cederle el paso",
+   "c": "Esperar unos segundos para estar seguro, aunque la intersección esté vacía"
+  },
+  "explain": "La flecha verde significa SIGA en la dirección de la flecha, pero ceda el paso a quien todavía esté en la intersección.",
+  "ref": {
+   "page": 33,
+   "section": "Control de tráfico",
+   "quote": "ceda el paso a peatones, ciclistas u otros vehículos cercanos que puedan tener la preferencia de paso"
+  }
+ },
  "q-149799": {
   "q": "Un semáforo está apagado y no funciona. Usted debe:",
   "choices": {
@@ -193,6 +207,20 @@
    "page": 38,
    "section": "Señal en forma de rombo",
    "quote": "Le advierte que se aproxima a condiciones y peligros específicos."
+  }
+ },
+ "q-f4e0c9": {
+  "q": "¿Qué significa una señal amarilla en forma de rombo con una flecha que dobla en ángulo recto a la izquierda?",
+  "choices": {
+   "a": "Más adelante hay una curva cerrada a la izquierda",
+   "b": "Desde este carril solo puede dar vuelta a la izquierda",
+   "c": "Solo puede dar vuelta a la izquierda con flecha verde"
+  },
+  "explain": "Esta señal advierte de una curva cerrada.",
+  "ref": {
+   "page": 37,
+   "section": "Señales de advertencia",
+   "quote": "Curva"
   }
  },
  "q-ad3fde": {
@@ -642,6 +670,20 @@
    "quote": "siga cruzándola. En cuanto sea seguro, diríjase hacia la derecha y pare."
   }
  },
+ "q-6d650e": {
+  "q": "Más adelante hay un vehículo de emergencia o de obras viales parado al lado de la vía con las luces de advertencia encendidas. ¿Qué debe hacer según la ley \"Move Over\"?",
+  "choices": {
+   "a": "Cambiar de carril si es seguro; si no puede, ir más despacio",
+   "b": "Seguir igual, porque ese vehículo está fuera de la vía",
+   "c": "Parar por completo en su carril hasta que ese vehículo se vaya"
+  },
+  "explain": "Cámbiese a un carril más alejado de ese vehículo si es seguro. Si no puede, vaya más despacio.",
+  "ref": {
+   "page": 49,
+   "section": "Hacerse a un lado y reducir la velocidad",
+   "quote": "Los conductores deben hacerse a un lado y reducir la velocidad al acercarse a vehículos de emergencia o vehículos de obras viales."
+  }
+ },
  "q-c319cf": {
   "q": "Un autobús escolar delante de usted enciende las luces amarillas intermitentes. Usted debe:",
   "choices": {
@@ -782,6 +824,32 @@
    "quote": "el límite máximo ideal en la mayoría de las autopistas de California es de 65 millas por hora (mph)"
   }
  },
+ "q-9d5f95": {
+  "q": "A menos que una señal indique otra cosa, ¿cuál es el límite de velocidad en la mayoría de las autopistas de California?",
+  "choices": {
+   "a": "65 mph",
+   "b": "55 mph",
+   "c": "70 mph"
+  },
+  "explain": "La mayoría de las autopistas: 65 mph, a menos que una señal indique otra cosa.",
+  "ref": {
+   "page": 67,
+   "section": "Controlar la velocidad",
+   "quote": "el límite máximo ideal en la mayoría de las autopistas de California es de 65 millas por hora (mph)"
+  },
+  "number": {
+   "what": "Límite de velocidad en la mayoría de las autopistas",
+   "value": "65 mph"
+  },
+  "pool": [
+   "50 mph",
+   "55 mph",
+   "60 mph",
+   "70 mph",
+   "75 mph",
+   "80 mph"
+  ]
+ },
  "q-64efc7": {
   "q": "¿Cuál es el límite de velocidad en una carretera no dividida de dos carriles, si no hay otra señal?",
   "choices": {
@@ -888,6 +956,32 @@
    "40 mph"
   ]
  },
+ "q-fb8627": {
+  "q": "Llega a una intersección sin señales de ALTO (STOP) en ninguna esquina y no puede ver bien el tráfico que cruza. ¿Cuál es el límite de velocidad?",
+  "choices": {
+   "a": "15 mph",
+   "b": "25 mph",
+   "c": "20 mph"
+  },
+  "explain": "Intersección sin visibilidad: 15 mph como máximo.",
+  "ref": {
+   "page": 51,
+   "section": "Intersecciones sin visibilidad",
+   "quote": "El límite de velocidad en intersecciones sin visibilidad es de 15 mph."
+  },
+  "number": {
+   "what": "Límite de velocidad en una intersección sin visibilidad",
+   "value": "15 mph"
+  },
+  "pool": [
+   "5 mph",
+   "10 mph",
+   "20 mph",
+   "25 mph",
+   "30 mph",
+   "35 mph"
+  ]
+ },
  "q-58440f": {
   "q": "¿Cuál es el límite de velocidad en un callejón?",
   "choices": {
@@ -912,6 +1006,33 @@
    "25 mph",
    "30 mph",
    "35 mph"
+  ]
+ },
+ "q-40b96c": {
+  "q": "Según el manual del automovilista, ¿cuál es el ancho máximo de un callejón?",
+  "choices": {
+   "a": "25 pies",
+   "b": "15 pies",
+   "c": "40 pies"
+  },
+  "explain": "Un callejón es una vía de no más de 25 pies de ancho.",
+  "ref": {
+   "page": 51,
+   "section": "Callejones",
+   "quote": "Un callejón es cualquier vía que no sobrepase 25 pies de ancho"
+  },
+  "number": {
+   "what": "El ancho de un callejón no pasa de",
+   "value": "25 pies"
+  },
+  "pool": [
+   "10 pies",
+   "15 pies",
+   "20 pies",
+   "30 pies",
+   "35 pies",
+   "40 pies",
+   "50 pies"
   ]
  },
  "q-959cb8": {
@@ -1069,6 +1190,33 @@
    "30 mph"
   ]
  },
+ "q-255c87": {
+  "q": "Con lluvia fuerte o tormenta de nieve, no puede ver a más de 100 pies. ¿Cuál es la velocidad máxima a la que es seguro manejar?",
+  "choices": {
+   "a": "30 mph",
+   "b": "45 mph",
+   "c": "15 mph"
+  },
+  "explain": "Si no puede ver a más de 100 pies, no maneje a más de 30 mph.",
+  "ref": {
+   "page": 61,
+   "section": "Vías resbaladizas",
+   "quote": "Si no puede ver más allá de 100 pies, no es seguro circular a más de 30 mph."
+  },
+  "number": {
+   "what": "Lluvia o nieve fuerte, no ve a más de 100 pies: no más de",
+   "value": "30 mph"
+  },
+  "pool": [
+   "10 mph",
+   "15 mph",
+   "20 mph",
+   "25 mph",
+   "35 mph",
+   "40 mph",
+   "45 mph"
+  ]
+ },
  "q-c849d5": {
   "q": "En condiciones normales, ¿cuánta distancia debe dejar con el vehículo de adelante?",
   "choices": {
@@ -1176,6 +1324,20 @@
    "page": 57,
    "section": "Seguir demasiado cerca (ir pegado)",
    "quote": "Deje más espacio delante de su vehículo cuando: • Alguien lo siga demasiado cerca."
+  }
+ },
+ "q-eff475": {
+  "q": "¿Cuándo debe revisar el tráfico que viene detrás de usted?",
+  "choices": {
+   "a": "Al ir en reversa, cambiar de carril o reducir la velocidad",
+   "b": "Solo al ir en reversa",
+   "c": "Solo cuando alguien va pegado detrás de usted"
+  },
+  "explain": "Revise el tráfico de atrás al ir en reversa, cambiar de carril o reducir la velocidad.",
+  "ref": {
+   "page": 59,
+   "section": "Saber lo que hay detrás",
+   "quote": "Revise el tráfico detrás de usted con frecuencia"
   }
  },
  "q-9191af": {
@@ -1628,6 +1790,20 @@
    "page": 28,
    "section": "Estacionarse junto a bordes de acera de diferentes colores",
    "quote": "Azul: estacionamiento exclusivo para personas discapacitadas o alguien que lleve a una persona discapacitada que tenga un cartel o placa especial."
+  }
+ },
+ "q-e9ba28": {
+  "q": "¿Qué puede hacer junto a un borde de acera blanco?",
+  "choices": {
+   "a": "Parar solo el tiempo necesario para recoger o dejar pasajeros",
+   "b": "Estacionarse por tiempo limitado",
+   "c": "Subir y bajar carga todo el tiempo que necesite, sin límite"
+  },
+  "explain": "Blanco: parar solo el tiempo necesario para recoger o dejar pasajeros.",
+  "ref": {
+   "page": 28,
+   "section": "Estacionarse junto a bordes de acera de diferentes colores",
+   "quote": "Blanco: parar solo el tiempo necesario … para recoger o dejar pasajeros"
   }
  },
  "q-5cd04b": {
@@ -2231,6 +2407,20 @@
    "quote": "Quédese dentro del vehículo con el cinturón de seguridad abrochado hasta que llegue auxilio."
   }
  },
+ "q-f72e06": {
+  "q": "Un policía le indica que pare. Usted debe:",
+  "choices": {
+   "a": "Encender la luz direccional derecha y entrar por completo al acotamiento derecho",
+   "b": "Parar ahí mismo en su carril y frenar fuerte",
+   "c": "Acelerar para buscar más lejos un lugar más amplio donde parar"
+  },
+  "explain": "Use la direccional derecha para mostrarle al policía que ya lo vio y luego entre por completo al acotamiento derecho.",
+  "ref": {
+   "page": 29,
+   "section": "Paradas policiales",
+   "quote": "Encienda la luz direccional derecha para darse por enterado de la presencia del oficial. • Diríjase hasta entrar al acotamiento/arcén derecho completamente"
+  }
+ },
  "q-e9b189": {
   "q": "La niebla está tan densa que no puede seguir manejando. Usted debe:",
   "choices": {
@@ -2801,6 +2991,32 @@
    "De las 4 de la mañana a las 12 de la noche"
   ]
  },
+ "q-738857": {
+  "q": "Es menor de 18 años y lleva menos de 12 meses con su licencia. Si no va con un adulto autorizado, ¿qué edad mínima deben tener sus pasajeros?",
+  "choices": {
+   "a": "20 años",
+   "b": "18 años",
+   "c": "16 años"
+  },
+  "explain": "No lleve pasajeros menores de 20 años a menos que vaya con usted un conductor con licencia de 25 años o más (con algunas excepciones).",
+  "ref": {
+   "page": 4,
+   "section": "Restricciones y excepciones para menores",
+   "quote": "Con pasajeros menores de 20 años, a menos que vaya acompañado por un padre de familia o tutor legal u otro conductor con licencia de California (que tenga por lo menos 25 años)."
+  },
+  "number": {
+   "what": "Menor de 18, primeros 12 meses: no llevar pasajeros menores de",
+   "value": "20 años"
+  },
+  "pool": [
+   "16 años",
+   "17 años",
+   "18 años",
+   "19 años",
+   "21 años",
+   "25 años"
+  ]
+ },
  "q-d9d648": {
   "q": "Si es menor de 18 años, ¿cuántas horas debe practicar con un adulto que lo supervise?",
   "choices": {
@@ -3113,6 +3329,31 @@
    "section": "Conductores menores de 21 años",
    "quote": "No puede llevar ninguna bebida alcohólica dentro de su vehículo, a menos que vaya acompañado por un individuo de 21 años o mayor."
   }
+ },
+ "q-024eed": {
+  "q": "Si lo condenan por DUI (manejar bajo los efectos del alcohol, drogas o medicamentos), ¿qué le puede pasar?",
+  "choices": {
+   "a": "Hasta 6 meses de cárcel, y le suspenden la licencia",
+   "b": "Solo una multa de $500, sin cárcel y sin perder la licencia",
+   "c": "Siempre 12 meses de cárcel, aun la primera vez"
+  },
+  "explain": "Lo pueden condenar a hasta seis meses de cárcel.",
+  "ref": {
+   "page": 74,
+   "section": "Condenas por manejar bajo los efectos del alcohol o drogas o medicamentos (DUI)",
+   "quote": "Hasta seis meses de cárcel."
+  },
+  "number": {
+   "what": "DUI: cárcel de hasta",
+   "value": "6 meses"
+  },
+  "pool": [
+   "Hasta 1 mes de cárcel, y le suspenden la licencia",
+   "Hasta 2 meses de cárcel, y le suspenden la licencia",
+   "Hasta 3 meses de cárcel, y le suspenden la licencia",
+   "Hasta 9 meses de cárcel, y le suspenden la licencia",
+   "Hasta 12 meses de cárcel, y le suspenden la licencia"
+  ]
  },
  "q-2cbfd3": {
   "q": "Lo arrestaron por DUI (manejar bajo los efectos del alcohol, drogas o medicamentos). ¿Cuánto tiempo tiene para pedir una audiencia administrativa del DMV?",

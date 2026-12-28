@@ -15,6 +15,22 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => { let s = 2
 const right = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click(); };
 const wrong = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${(q.answer + 1) % q.options.length}"]`).click(); };
 
+// Questions whose text the next release changes, opened in Câu hỏi with their reference: Pine sees these before the word to release.
+const CHANGED = [7, 59, 64, 66, 74, 82, 110, 146, 193, 196];
+test('changed questions', async ({ page }) => {
+  test.skip(test.info().project.name !== 'phone');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(PAGE);
+  await page.locator('nav.tabs button[data-v="bank"]').click();
+  for (const n of CHANGED) {
+    await page.locator('#b-q').fill(`#${n}`);
+    await page.locator('#b-list .ritem').first().waitFor();
+    await page.evaluate(() => { for (let i = 0; i < 3; i++) document.querySelectorAll('#b-list details').forEach(d => { d.open = true; }); });
+    await page.waitForTimeout(200);
+    await page.locator('#b-list').screenshot({ path: `review/out/phone-CHANGED-${String(n).padStart(3, '0')}.png`, animations: 'disabled' });
+  }
+});
+
 test('tour', async ({ page }) => {
   test.setTimeout(150000);
   await page.emulateMedia({ colorScheme: 'light' });

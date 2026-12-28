@@ -92,9 +92,9 @@
   },
   "explain": "Mũi tên xanh là ĐI theo hướng mũi tên, nhưng vẫn nhường ai còn trong giao lộ.",
   "ref": {
-   "page": 34,
-   "section": "Tín hiệu giao thông",
-   "quote": "mũi tên màu xanh lá cây có nghĩa là đi theo hướng mũi tên chỉ"
+   "page": 33,
+   "section": "Kiểm soát giao thông",
+   "quote": "hãy nhường đường cho người đi bộ, người đi xe đạp và các phương tiện khác ở gần có quyền ưu tiên"
   }
  },
  "q-149799": {
@@ -831,7 +831,7 @@
    "b": "55 dặm/giờ",
    "c": "70 dặm/giờ"
   },
-  "explain": "Hầu hết xa lộ: 65 dặm/giờ; một số đoạn có biển 70.",
+  "explain": "Hầu hết xa lộ: 65 dặm/giờ, trừ khi có biển khác.",
   "ref": {
    "page": 67,
    "section": "Tốc độ",
@@ -957,7 +957,7 @@
   ]
  },
  "q-fb8627": {
-  "q": "Trong 100 feet cuối trước một giao lộ không có đèn hay biển, nếu bạn không nhìn được 100 feet về hai phía đường ngang, tốc độ tối đa là:",
+  "q": "Ở giao lộ không có biển STOP ở góc nào và bạn bị khuất tầm nhìn, tốc độ tối đa là:",
   "choices": {
    "a": "15 dặm/giờ",
    "b": "25 dặm/giờ",
@@ -970,7 +970,7 @@
    "quote": "vận tốc giới hạn tại một giao lộ bị khuất là 15 dặm/giờ"
   },
   "number": {
-   "what": "Giao lộ khuất tầm nhìn (100 feet cuối)",
+   "what": "Giao lộ khuất tầm nhìn",
    "value": "15 dặm/giờ"
   },
   "pool": [
@@ -1009,20 +1009,20 @@
   ]
  },
  "q-40b96c": {
-  "q": "Theo sổ tay lái xe, đường hẻm là đường rộng dưới bao nhiêu?",
+  "q": "Theo sổ tay lái xe, đường hẻm là đường rộng không quá bao nhiêu?",
   "choices": {
    "a": "25 feet",
    "b": "15 feet",
    "c": "40 feet"
   },
-  "explain": "Đường hẻm là đường rộng dưới 25 feet.",
+  "explain": "Đường hẻm là đường rộng không quá 25 feet.",
   "ref": {
    "page": 51,
    "section": "Đường hẻm",
    "quote": "rộng dưới 25 feet"
   },
   "number": {
-   "what": "Đường hẻm là đường rộng dưới",
+   "what": "Đường hẻm là đường rộng không quá",
    "value": "25 feet"
   },
   "pool": [
@@ -1191,7 +1191,7 @@
   ]
  },
  "q-255c87": {
-  "q": "Sương mù hoặc mưa lớn khiến bạn chỉ nhìn được dưới 100 feet. Chạy nhanh hơn bao nhiêu thì không an toàn?",
+  "q": "Mưa lớn hoặc bão tuyết khiến bạn chỉ nhìn được dưới 100 feet. Chạy nhanh hơn bao nhiêu thì không an toàn?",
   "choices": {
    "a": "30 dặm/giờ",
    "b": "45 dặm/giờ",
@@ -1204,7 +1204,7 @@
    "quote": "Nếu bạn không thể nhìn xa hơn 100 feet, không an toàn nếu lái xe nhanh hơn 30 dặm/giờ"
   },
   "number": {
-   "what": "Sương mù, mưa lớn, nhìn dưới 100 feet: không nhanh hơn",
+   "what": "Mưa lớn, bão tuyết, nhìn dưới 100 feet: không nhanh hơn",
    "value": "30 dặm/giờ"
   },
   "pool": [
@@ -1327,13 +1327,13 @@
   }
  },
  "q-eff475": {
-  "q": "Ba lúc quan trọng nhất cần nhìn ra phía sau là trước khi:",
+  "q": "Khi nào bạn cần nhìn xe phía sau?",
   "choices": {
-   "a": "Lùi xe, đổi làn, hoặc giảm tốc đột ngột",
-   "b": "Quẹo gắt, lùi xe, hoặc qua giao lộ",
-   "c": "Đổi làn, qua giao lộ, hoặc giảm tốc đột ngột"
+   "a": "Khi lùi xe, đổi làn hoặc giảm tốc độ",
+   "b": "Chỉ khi lùi xe",
+   "c": "Chỉ khi có xe bám sát phía sau"
   },
-  "explain": "Nhìn ra phía sau khi lùi xe, đổi làn, giảm tốc đột ngột.",
+  "explain": "Nhìn xe phía sau khi lùi xe, đổi làn hoặc giảm tốc độ.",
   "ref": {
    "page": 59,
    "section": "Không gian phía sau",
@@ -1795,11 +1795,11 @@
  "q-e9ba28": {
   "q": "Lề đường sơn màu trắng cho phép:",
   "choices": {
-   "a": "Chỉ dừng đủ lâu để đón trả khách hoặc bỏ thư",
+   "a": "Chỉ dừng đủ lâu để đón trả khách",
    "b": "Đỗ xe thời gian hạn chế",
    "c": "Bốc dỡ hàng hóa bao lâu cũng được, không giới hạn thời gian"
   },
-  "explain": "Trắng: chỉ dừng vừa đủ đón/trả khách hoặc bỏ thư.",
+  "explain": "Trắng: chỉ dừng vừa đủ đón/trả khách.",
   "ref": {
    "page": 28,
    "section": "Đỗ xe tại lề đường sơn màu",
@@ -2410,11 +2410,11 @@
  "q-f72e06": {
   "q": "Cảnh sát bật đèn ra hiệu cho bạn dừng xe. Bạn nên:",
   "choices": {
-   "a": "Bật đèn báo, tấp an toàn vào lề phải, không phanh gấp",
+   "a": "Bật đèn báo rẽ phải và tấp hẳn vào lề phải",
    "b": "Dừng ngay giữa làn và đạp phanh gấp",
    "c": "Chạy nhanh lên phía trước để tìm chỗ rộng hơn ở xa mới dừng"
   },
-  "explain": "Tấp vào lề phải an toàn; không phanh gấp trừ khi cần.",
+  "explain": "Bật đèn báo rẽ phải để cảnh sát biết bạn đã thấy, rồi tấp hẳn vào lề phải.",
   "ref": {
    "page": 29,
    "section": "Các điểm dừng thi hành luật",
@@ -3333,7 +3333,7 @@
  "q-024eed": {
   "q": "Nếu bị kết tội DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc), bạn có thể bị:",
   "choices": {
-   "a": "Tù đến 6 tháng (lần đầu), kèm đình chỉ bằng",
+   "a": "Tù đến 6 tháng, kèm đình chỉ bằng",
    "b": "Chỉ bị phạt $500, không bị tù hay mất bằng",
    "c": "Tù bắt buộc 12 tháng ngay lần đầu"
   },
@@ -3344,15 +3344,15 @@
    "quote": "phạt tù lên đến 6 tháng"
   },
   "number": {
-   "what": "DUI lần đầu: tù đến",
+   "what": "DUI: tù đến",
    "value": "6 tháng"
   },
   "pool": [
-   "Tù đến 1 tháng (lần đầu), kèm đình chỉ bằng",
-   "Tù đến 2 tháng (lần đầu), kèm đình chỉ bằng",
-   "Tù đến 3 tháng (lần đầu), kèm đình chỉ bằng",
-   "Tù đến 9 tháng (lần đầu), kèm đình chỉ bằng",
-   "Tù đến 12 tháng (lần đầu), kèm đình chỉ bằng"
+   "Tù đến 1 tháng, kèm đình chỉ bằng",
+   "Tù đến 2 tháng, kèm đình chỉ bằng",
+   "Tù đến 3 tháng, kèm đình chỉ bằng",
+   "Tù đến 9 tháng, kèm đình chỉ bằng",
+   "Tù đến 12 tháng, kèm đình chỉ bằng"
   ]
  },
  "q-2cbfd3": {
