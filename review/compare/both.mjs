@@ -55,7 +55,7 @@ export class Both {
   same(what, { scroll = true, saved = true } = {}) {
     return this.retry(what, async () => {
       const got = await this.do(p => p.evaluate(read, TOPICS));
-      if (!scroll) for (const s of got) { s.place.y = 0; s.screen = s.screen.map(l => l.startsWith(' <body') ? l.replace(/ ?\bscrolled\b/, '') : l); }
+      if (!scroll) for (const s of got) { s.place.y = 0; s.screen = s.screen.map(l => l.startsWith(' <body') ? l.replace(/ ?\bscrolled\b/, '').replace('class=""', '') : l); }
       if (!saved) for (const s of got) s.saved = {};
       return this.compareState(got);
     });

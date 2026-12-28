@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        commit: [f49549d, 4e1df49, 6e97ce5]
+        commit: [f49549d, 4e1df49, 6e97ce5, 34de22f]
         part: [1, 2]
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +93,7 @@ jobs:
       - run: |
           git worktree add ../step ${{ matrix.commit }} && (cd ../step && npm ci && npm pkg set version=1.28.0 && npm run build)
           rm -rf dist && cp -r ../step/dist dist && node review/compare/files.mjs || true
-          npx playwright test -c review/compare/playwright.config.mjs tour questions taps ${{ matrix.commit == '6e97ce5' && 'saves update' || '' }} --shard=${{ matrix.part }}/2
+          npx playwright test -c review/compare/playwright.config.mjs tour questions taps ${{ (matrix.commit == '6e97ce5' || matrix.commit == '34de22f') && 'saves update' || '' }} --shard=${{ matrix.part }}/2
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
