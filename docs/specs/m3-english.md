@@ -1,6 +1,6 @@
 # Milestone 3: the English version
 
-**Status: written Dec 28, 2026, waits for Pine's answers and OK. Nothing is built.**
+**Status: written Dec 28, 2026. Question 1 is answered; the others and Pine's OK are open. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -24,7 +24,8 @@ In this order. Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 
 | # | Question | Choices, my pick first | Why my pick |
 |---|---|---|---|
-| 1 | **Picker** (picture 1) | **A** one tap on a language opens the app. **B** choose, then Continue | A wrong tap is fixed with the icon, so a second tap protects nothing |
+| 1 | **Picker** (picture 1) | **Answered: B**, choose, then Continue (Pine, Dec 28: "Do B, and change the check image by something more relevant") | |
+| 1b | **The image above "Chọn ngôn ngữ"**, in place of the check (picture 1b) | Two speech bubbles, "ă" and "A". Or a globe like the language icon | The bubbles say "language" by themselves. The globe already stands in the line below, so it would show twice |
 | 2 | **Icon** (picture 2) | **A** a globe that opens a short list. **B** the globe with "VI" or "EN" beside it, same list. **C** only "VI" or "EN", switches at once | Everyone knows the globe, it matches the moon, and the list has room for Spanish. C is one tap less but stops working with three languages |
 | 3 | **English title** (picture 5): "DMV Written Test Practice" is too long beside two icons on a phone | **A** a little smaller, one line. **B** same size, two lines. **C** a shorter name, "DMV Test Practice" | Keeps the name and the height of the top |
 | 4 | **Someone who uses Vietnamese opens a friend's `/en` link** | **A** English opens, their own language stays Vietnamese until they switch. **B** English opens and becomes their language. **C** Vietnamese opens anyway | A link shows what it says, and one tap on it shouldn't change their settings |
@@ -34,7 +35,7 @@ In this order. Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 | 8 | **One release or two** | **A** two: first the new addresses and offline worker, Vietnamese only, nothing new on screen; then English. **B** all at once | The addresses and the worker are the only part that could lock someone out. Alone, they can be compared with today's app point by point |
 
 ## What changes for people
-**New person, main address.** The picker, then the app. Their language is saved.
+**New person, main address.** The picker: the device's language is already selected, a tap on another selects that one, and "Tiếp tục" / "Continue" opens the app. The title and the button follow the selected language. The language is saved on that button, not before.
 
 **Person who uses the app today.** Opens it as always, from the same link or home-screen icon, in Vietnamese. New for them: the language icon, and "Ngôn ngữ" above "Giao diện" in Cài đặt.
 
@@ -96,7 +97,7 @@ One new entry, `vndmv.lang`: `vi` or `en`. A single word like the theme, so no n
 | Switching on the result page | The same result in English; Làm đề khác works | tried |
 | The same, while another tab has a test going | As with a reload today: the result closes and Luyện thi opens | from the code |
 | A box is open (Dừng, Tự tạo đề) | The icon can't be tapped until it's closed, like sun/moon | from the code |
-| Phone in a third language | Both languages show, English first | |
+| Phone in a third language | Both languages show, English first and selected | |
 | Saved language that isn't live (after going back a version) | Counts as none saved | |
 | iPhone home-screen icon | It keeps its own data, apart from Safari (as far as I know; no iPhone to try). Old icons stay in Vietnamese; a new one asks once more | not tried |
 | `/es` before Spanish is live | "Not found", as for any wrong address | |
@@ -138,7 +139,7 @@ Automatic, on GitHub, no AI.
 
 ## Small choices
 Mine, for Pine to check.
-1. The device's language comes first in the picker, in green. The other order (Tiếng Việt, English) is fixed in the icon's list and the setting.
+1. The device's language comes first in the picker, already selected. Tapping another one doesn't move the rows. The other order (Tiếng Việt, English) is fixed in the icon's list and the setting.
 2. Languages are written in their own name, with no flags: a flag is a country, not a language.
 3. The setting looks like Giao diện and sits above it in the same box (picture 4).
 4. A home-screen icon always opens the last chosen language. A new one is named in the language it's added from.
