@@ -16,6 +16,18 @@ Everything stays on the device (`localStorage`). Damaged data is ignored and nev
 | `vndmv.result.v1` | the result on screen, so a reload or new visit shows it again; only the latest one | when the result page is left |
 | `vndmv.age.v1`, `vndmv.theme` | Thi thử age group, theme | never |
 
+### Save formats
+**Agreed (Pine, Dec 28), not built yet: comes with 1.28.0.** Until then every save is format 1.
+- The unfinished test, its settings and the result each carry `format`, a number apart from the app version. No number means format 1. The `v1` and `v2` in the key names are older and stay as they are.
+- An older save is converted when it's opened, one step at a time (1 to 2, then 2 to 3). The rest of the app knows only the newest format. Reading never writes: the new form is stored the next time the app saves it, so a tab without the test's key still saves nothing.
+- Each step is one function in `src/js/save-formats.js`, never changed once released. A new form means a new number, a row here, one new function and one sample save in the tests.
+- Stats, age group, theme and lock have no number. Their form hasn't changed.
+
+| Format | App versions | Unfinished test (`quiz`) | Settings (`setup`) | Result (`result`) | To the next format |
+|---|---|---|---|---|---|
+| 1 | up to 1.27.3 | `ids`, `alts`, `order`, `picks`, `i`, `instant`, `pass`, `kind`; `label` = name, `info` = settings line, both in Vietnamese | `kind`; `n` for câu yếu; `c` for Tự tạo đề: `topics` (Vietnamese names), `all`, `n`, `instant`, `common`, `nums` | as the unfinished test without `i` and `instant`, plus `early` (count before Dừng) | `from1to2`: topic names become keys (Tốc độ → `speed`), also those in `info`; `label` and `info` go |
+| 2 | from 1.28.0 | `format`; no `label` or `info`; `topics` (keys) for Tự tạo đề | `format`; `c.topics` holds keys | `format`; same changes as the unfinished test | newest |
+
 **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried. Câu yếu = red or orange.
 
 ## Test lock: one tab (Pine, Dec 23)
@@ -48,7 +60,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 ## Luyện thi
 - **Age-only questions (Pine's OK, Dec 23):** a question tagged for one age group (`age` in the bank) appears in that age's Thi thử only; every other test can show it.
 - **Làm 20 câu ngẫu nhiên:** 20 random questions from all 205, answer shown after each. No dialog.
-- **Làm 20 câu số cần nhớ:** 20 random from the 59 number questions, answer after each. No dialog.
+- **Làm 20 câu số cần nhớ:** 20 random from the 58 number questions, answer after each. No dialog.
 - **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
 - **Ôn câu yếu:** dialog. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
 - **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. The box opens on the defaults every time; its choices aren't saved (Pine, Dec 25). "Về mặc định" resets them while it is open.
@@ -79,7 +91,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 - Answering in Tự kiểm tra counts in the stats, like a test (Pine, Dec 21).
 
 ## Số cần nhớ
-- Every number question (59) by topic: what, value, #number. "Làm 20 câu số cần nhớ" from Luyện thi practises them.
+- Every number question (58) by topic: what, value, #number. "Làm 20 câu số cần nhớ" from Luyện thi practises them.
 - **Wrong-answer pools (Pine, Dec 20/22):** in any test, a number question shows its right answer and 2 wrong values drawn at random from its pool (4 to 7 values, same wording with only the numbers changed), so the number has to be remembered. A saved test, its result and a reload keep the same two; a retry or a new test draws again. Câu hỏi keeps each question's own fixed choices.
 
 ## Thống kê (from Tiến độ)

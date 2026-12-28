@@ -10,6 +10,8 @@ The app does and looks exactly the same as 1.27.3, but its text, facts, logic an
 
 ## Decided
 - **One page per language** (Pine, Dec 28, after briefly choosing one page for all three). So `/vi`, `/en` and `/es` (Pine, Dec 25) stand. Each language gets its own page, title and link preview. Switching opens the other page; a test goes on, because it's saved on the phone.
+- **Two free tools, only while building** (Pine, Dec 28: "Ok 2 tools"): `esbuild` packs the small files into one page, `oxlint` finds a name that a file uses but doesn't have. In a small trial esbuild let that mistake through and oxlint caught it.
+- **Saves carry a format number, and old ones are converted step by step** (Pine's design, Dec 28). The app saves only the new form. The rules and the table of formats are in [BEHAVIOR](../BEHAVIOR.md#save-formats). No function for going back; it's written if we ever need it.
 
 ## The code today (1.27.3)
 | Part | Where | Size |
@@ -38,7 +40,8 @@ src/
     config.js         numbers (20 questions, 80%, levels, note time) and saved-data names
     text.js           t('test.position', { i, n }) gives the text, with "one"/"other"
     questions.js      the questions, topics and test formats the build put in the page
-    storage.js        safe read and write; understands the older saved data
+    storage.js        safe read and write
+    save-formats.js   one conversion per format to the next, run in steps
     stats.js          tries, levels, weak questions
     session.js        the unfinished test: questions, picks, saving, the one-tab lock, score
     setups.js         the kinds of test: which questions, name, pass mark
@@ -59,7 +62,7 @@ scripts/
 `data/question-bank.json` and `scripts/split-bank.mjs` are deleted.
 
 ### How the parts talk
-1. **One direction.** `config, text, questions, storage, dom` ← `stats, session, setups` ← `art, question-view, nav` ← `pages, boxes` ← `main`. A file only uses files to its left. A check stops circles.
+1. **One direction.** `config, text, questions, save-formats, storage, dom` ← `stats, session, setups` ← `art, question-view, nav` ← `pages, boxes` ← `main`. A file only uses files to its left. A check stops circles.
 2. **One owner.** Each piece of changing data (the current test, its settings, the stats, the page shown) is changed only in its own file. Others call its functions.
 3. **Logic never touches the screen.** `stats`, `session` and `setups` don't know the page exists. This is what lets every language and the Android app share them.
 4. **Pages sign up.** `main.js` tells `nav.js` which pages exist and what to do on opening or leaving one, so `nav.js` doesn't need to know them.
@@ -82,28 +85,41 @@ $('qpos').textContent = t('test.position', { i: quiz.i + 1, n });
 - **Later.** Milestone 3 runs the same build three times. Each language then gets its own page with its own title, and links that tell Google the three belong together. The worker's list and fingerprint file grow to three, about 220 KB of download for all three offline. Android packs the same `dist/`.
 
 ## Saved data
-The names in the browser (`vndmv.…`) don't change, so nothing gets lost. Stats, age group, theme and lock hold no language and stay as they are. Answers are saved by position, which is the same in every language.
+The rules and what each format looks like: [BEHAVIOR, Save formats](../BEHAVIOR.md#save-formats). The names in the browser (`vndmv.…`) don't change, so nothing gets lost.
 
-| Saved | Vietnamese in it today | After |
+| Saved | Vietnamese in it today | Number? |
 |---|---|---|
-| Settings of the test (`setup.v1`) | topic names | adds `topicKeys` |
-| Unfinished test (`quiz.v2`) | name, settings line | adds `topicKeys`; the name comes from the kind |
-| Result on screen (`result.v1`) | name, settings line | the same |
+| Unfinished test (`quiz.v2`) | name, settings line | yes |
+| Settings of the test (`setup.v1`) | topic names | yes |
+| Result on screen (`result.v1`) | name, settings line | yes |
+| Stats | none | no: the form doesn't change, and the most valuable data stays untouched. "No number = format 1" lets us add one the day it does change |
+| Age group, theme, lock | none | no: each is one word, with no room or need for a number |
 
 ```json
-{ "kind": "custom", "c": { "topics": ["Tốc độ"], "topicKeys": ["speed"], "n": 10, "all": false, "instant": true, "common": false, "nums": false } }
+{ "format": 2, "kind": "custom", "c": { "topics": ["speed"], "n": 10, "all": false, "instant": true, "common": false, "nums": false } }
 ```
-- **Reading:** uses `topicKeys` if there; otherwise turns the 14 Vietnamese names into keys with a fixed list in `storage.js`. The names never changed since the first version, so the list is complete. It is the one place in the code where Vietnamese is allowed.
-- **Writing:** both forms, until milestone 3. So version 1.27.3 can still read what the new version saved ([question 3](#open-questions)).
+- **Topics:** `save-formats.js` holds a fixed list of the 14 Vietnamese names and their keys. The names never changed since the first version, so it's complete. It is the one place in the code where Vietnamese is allowed.
+- **Names of tests** come from the kind and the count, so they aren't saved any more.
+- **Reading never writes.** Any tab may read the unfinished test, but only the tab with the key may save it. So a save is converted in memory and stored in the new form when the app next saves it anyway.
+
+**Can 1.27.3 open the new form?** Checked in its code. This matters in an old tab, and if we go back.
+| Opens as before | Doesn't |
+|---|---|
+| Stats, age group, theme, lock | "Làm đề khác" does nothing after a test made from chosen topics (with all topics it works) |
+| Unfinished tests: question, order, picks, name | The (i) box is gone for a test from Tự tạo đề |
+| Result: score, list, Làm lại câu sai | The result page shows no test name, until it's left |
+
+Pine accepted the first two (Dec 28); the third was found while checking.
 
 ## Unusual cases
 | Case | What happens |
 |---|---|
 | Half-finished test from 1.27.3 | Opens at the same question with the same choices, order and picks |
-| An old tab still open next to an updated one | Both read each other's data, because both forms are written. The one-tab lock works across them |
+| An old tab still open next to an updated one | The one-tab lock works across them: its form doesn't change. A test continued in the old tab is saved as format 1 and converted again in the new one; only its (i) box is lost. Other gaps as in the table above |
 | Offline during the update | The saved 1.27.3 opens; the update comes at the next visit online |
-| Ôn câu yếu stopped early, then reloaded | The name keeps the full count ("Ôn 20 câu yếu"), rebuilt from the saved `early` number |
-| Saved test of a kind the code doesn't know | Shows its saved name, else "Bài đang làm", as today |
+| Ôn câu yếu stopped early, then reloaded | The name keeps the full count ("Ôn 20 câu yếu"), counted from the saved `early` number |
+| Saved test of a kind the code doesn't know | Shows as "Bài đang làm". Only possible for a test left unfinished since before Dec 21 |
+| A save with a newer number than the app knows | Can't happen before a format 3 exists. Not read, changed or deleted, and a note asks to reload. If it's still newer after the reload (we went back a version), it counts as no saved test, and the next test replaces it. New words on screen, so [Pine's OK first](#open-questions) |
 | Damaged saved data, or storage that can't save | Ignored or kept in memory, as today |
 | A label has `"`, `<` or `&` | The build escapes it; a test tries all three |
 | A label or question is missing | The build stops with its name; no empty label can go live |
@@ -119,11 +135,11 @@ Each step ends with all tests green on GitHub and one commit. If a step can't ge
 | **B1** | Safety net, still on today's code: tests take their words from `ui.json`; comparison tool | tool finds no difference between 1.27.3 and itself, and catches planted ones |
 | **B2** | Labels out of the page, styles into `style.css`, texts of `sw.js` and manifest | built files are **byte for byte** the same |
 | **B3** | Build reads `bank.json` + `vi/`; checks move over; old bank deleted | page and styles byte for byte the same, questions equal one by one |
-| **B4** | Labels in the code become `t(…)`, topics become keys, saved data in both forms | tests + comparison |
+| **B4** | Labels in the code become `t(…)`, topics become keys, save format 2 with its conversion | tests + comparison, one sample save per format |
 | **B5** | Code cut into the files above, one layer at a time | tests + comparison after each layer |
 | **B6** | Docs, update and go-back test, full run, screenshots for Pine | Pine's word, then live as **1.28.0** |
 
-About 190 lines in the tests hold Vietnamese words. The `check` job takes about 6 minutes today; its limit goes from 15 to 25 for the comparison. After B1 the tests are frozen: B2 to B5 may not change what a test expects, only where it finds the data file.
+About 190 lines in the tests hold Vietnamese words. The `check` job takes about 6 minutes today; its limit goes from 15 to 25 for the comparison. After B1 the tests are frozen: B2 to B5 may not change what a test expects, only where it finds the data file. One exception in B4: the test that expects the saved settings to be exactly `{ kind: 'rand' }` gets the format number.
 
 ## Checks before and after
 Automatic, on GitHub, no AI. Any difference stops the release.
@@ -132,11 +148,11 @@ Automatic, on GitHub, no AI. Any difference stops the release.
 2. **Comparison with 1.27.3.** The tool builds 1.27.3 from its commit and opens old and new side by side in the same run, with the same clock and the same random numbers. So there are no stored pictures that go stale.
    - *Pictures:* every main screen, phone and desktop, light and dark. All pages, all boxes, results passed and failed, tests of 20, 36 and more than 40 questions, filters, folded and open parts, the short note, the many-tabs note, the slow-network screen. Every pixel must match.
    - *Every question:* all 205 opened with answer, reference and picture; the words and drawings must match.
-   - *Random taps:* the three existing sequences of 220 taps run on both; after each tap the page's words and the saved data must match (except the added `topicKeys`).
+   - *Random taps:* the three existing sequences of 220 taps run on both; after each tap the page's words and the saved data must match. For the saved data, 1.27.3's save run through the conversion must equal the new one.
    - The version number is set the same on both, as the one expected difference.
-3. **Saved data.** 1.27.3 makes a half-finished test, a result and settings for each kind of test; the new version opens each. Then the other way round.
-4. **Update.** A page installed from 1.27.3 with its offline worker gets the new version, with stats and a half-finished test kept. Then back to 1.27.3.
-5. **New small checks:** no Vietnamese in `src/js` outside comments and the fixed list; every key used exists, every key in `ui.json` is used; no missing import; no circles.
+3. **Saved data.** 1.27.3 makes a half-finished test, a result and settings for each kind of test; the new version opens each, at the same place with the same picks. These saves stay in the tests as the samples of format 1. The other way round, 1.27.3 opens the new saves with only the gaps listed under [Saved data](#saved-data), and no script error.
+4. **Update.** A page installed from 1.27.3 with its offline worker gets the new version, with stats and a half-finished test kept. Then back to 1.27.3: stats and the half-finished test are still there.
+5. **New small checks:** no Vietnamese in `src/js` outside comments and the list of old topic names; every key used exists, every key in `ui.json` is used; no missing import; no circles.
 
 **Done when** all of this is green on the exact commit that goes live.
 
@@ -163,10 +179,10 @@ Automatic, on GitHub, no AI. Any difference stops the release.
 ## If something is wrong after the release
 1. I undo the release commit (one command), as version 1.28.1. The tests run on the branch and again on `main`, so 1.27.3's code is live again about 15 minutes after the word.
 2. Phones get it at the next open, like any update.
-3. Stats, results and half-finished tests stay, because the new version also saved the old form (check 3 and 4 prove it).
+3. The old code comes from git history; the data on people's phones stays in the new form. Stats and half-finished tests open (checks 3 and 4 prove it), with the three small gaps under [Saved data](#saved-data). If those matter then, we write the reverse conversion at that point.
 
 ## What later milestones get
-- **3 and 4:** a language is a folder of texts plus one more build run. Picker, icon, addresses and layout for longer words are still to do. The writing of the old saved form ends there.
+- **3 and 4:** a language is a folder of texts plus one more build run. Picker, icon, addresses and layout for longer words are still to do.
 - **3 and 4, pictures:** `art.js` already takes its few words from `ui.json`, so the shared base with a text layer is in place.
 - **5:** the same `dist/`.
 
@@ -182,21 +198,32 @@ Pine can change any of them.
 - **Wrong values per number question:** the two bank checks allow different maximums (12 and 7). The stricter 7 stays.
 - **Two notes in the old bank** (when the handbook was last checked, where 36/46 comes from) move to `QUESTIONS.md`.
 - **A1 gets no new version number**, because the app doesn't change.
-- Found on the way: `BEHAVIOR.md` still says 59 number questions in two places. It's 58 since #76 was removed. Fixed with B6.
+- Found on the way: `BEHAVIOR.md` still says 59 number questions in two places. It's 58 since #76 was removed. Fixed on this branch.
+
+## Docs
+Rules go to their permanent place, one place each. What describes the code after the split is written in the step that builds it, so no doc describes an app we don't have.
+
+| Rule | Place | When |
+|---|---|---|
+| Save formats, conversions, the format table | [BEHAVIOR](../BEHAVIOR.md#save-formats) | written, marked "not built yet"; the mark goes in B4 |
+| The five rules under [How the parts talk](#how-the-parts-talk); file layout; the two tools | CONTRIBUTING, Project layout | B5 |
+| What to edit, how the build fills texts, new checks and the comparison tool | PROTOCOL, Make a change and Testing | B2 to B5 |
+| The bank and the texts as sources; the split script goes | QUESTIONS, Languages | B3 |
+| Where the styles live | UI-UX, style standard | B2 |
+| One page per language, `/vi` `/en` `/es` | BEHAVIOR, Pages and tabs | milestone 3 |
+| Merge block, README pictures, how a release goes | PROTOCOL, Screenshots and Release | A1 and A2, after questions 4 to 6 |
+
+After that this spec is history, like milestone 1's.
 
 ## Usage
 We expect $15 to $30 for the build. It is based on milestone 1 ($22, more text written but fewer test rounds) and the size of the code to move (about 76 KB of program, 190 test lines). *This is a low-confidence hypothesis to explore, not a confirmed fact.* I report after B2 and B4, and the work can stop after any step.
 
 ## Open questions
-In the order to settle them. My pick is first.
+In the order to settle them. 1 to 3 are settled. In 4 to 6 my pick is first.
 
 1. **One page per language, or one page with all three?** Settled: one page per language ([Decided](#decided)).
-2. **Two free tools that only run while building?** The app itself gets nothing extra.
-   - *Yes (pick):* `esbuild` packs the small files into one page; `oxlint` finds a file that forgot to name what it uses. In a small trial esbuild let such a mistake through and oxlint caught it. That is the most likely mistake in this milestone.
-   - *No:* I write a small packing script myself. Fewer tools, but home-made and less familiar to the next developer.
-3. **Save the old form too, until milestone 3?**
-   - *Yes (pick):* going back to 1.27.3 loses nothing, and an old tab next to a new one keeps working. Costs a few lines.
-   - *No:* cleaner now, but after going back, "Làm đề khác" does nothing for a test made from chosen topics, and the (i) box of such a test is gone.
+2. **Two free tools?** Settled: both ([Decided](#decided)).
+3. **Save the old form too?** Settled: only the new form, with format numbers ([Decided](#decided)). One detail is left, the note for a save from a newer version. Suggested: "Trang này đang mở ở bản cũ. Tải lại để làm tiếp bài dang dở." with the button "Tải lại".
 4. **Turn the block on before the split?**
    - *Before (pick):* the big change is then the first one the block protects. It needs one extra small release first.
    - *After:* one release less, but the riskiest release goes without the block.
