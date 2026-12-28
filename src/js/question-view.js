@@ -1,0 +1,49 @@
+// Parts of one question that several pages show: picture, tags, choices, reference.
+import { ART } from './art.js';
+import { el, icon, link } from './dom.js';
+import { HANDBOOK, right, topicName, topics } from './questions.js';
+import { t } from './text.js';
+
+const SMALL = ['stop', 'yield', 'school', 'railroad', 'warn', 'curve-left', 'work-zone']; // and every traffic light
+export const artFor = q => {
+  if (!q.img || !ART[q.img]) return null;
+  const scene = q.imgKind === 'scene', d = el('figure', 'art' + (scene ? ' scene' : '') + (q.img.startsWith('tl-') || SMALL.includes(q.img) ? ' sm' : ''));
+  d.style.margin = '10px 0 0'; d.innerHTML = ART[q.img];
+  const c = el('figcaption'); c.append(icon(scene ? 'pen' : 'img'), document.createTextNode(t(scene ? 'art.caption.scene' : 'art.caption.sign')));
+  d.append(c); return d;
+};
+
+export const chipsFor = q => {
+  const d = el('div', 'chips'), add = (txt, hot) => d.append(el('span', 'chip l' + (hot ? ' hot' : ''), txt));
+  add(topicName(q.topic)); if (q.hot) add(t('bank.common'), true); if (q.official) add(t('bank.dmvSample'));
+  return d;
+};
+// One button per topic, after the "all topics" button that is in the page.
+export const addTopicButtons = box => {
+  for (const k of topics) { const b = el('button', null, topicName(k)); b.type = 'button'; b.dataset.t = k; b.setAttribute('aria-pressed', 'false'); box.append(b); }
+};
+
+// Pine's three lines (Dec 22): Mở <link> / part, page / Trích dẫn.
+export const refFor = q => {
+  const box = el('div', 'refbox'), r = q.ref || {};
+  const open = el('p', 'ropen', `${t('reference.open')} `); open.append(link(t('reference.handbook', { year: HANDBOOK.year }), HANDBOOK.url)); box.append(open);
+  const where = [r.part, r.section].filter(Boolean).join(', ') + (r.page ? `, ${t('reference.page', { n: r.page })}` : ''); if (where) box.append(el('p', 'rwhere', where));
+  if (r.quote) { const p = el('p', 'quote'); p.append(el('b', null, `${t('reference.quote')} `), el('span', null, '“' + r.quote + '”')); box.append(p); }
+  return box;
+};
+const more = q => { const d = el('details', 'more'); d.append(el('summary', null, t('reference.title')), refFor(q)); return d; };
+
+// A choice: oi is its place in the bank, k its place on screen.
+export const optBtn = (q, oi, k) => { const b = el('button', 'opt'); b.dataset.oi = oi; b.append(el('span', 'k', 'ABCDE'[k]), el('span', 't', q.options[oi])); return b; };
+export const markOpts = (box, pick, q) => {
+  for (const b of box.children) {
+    const oi = +b.dataset.oi; b.disabled = true;
+    if (right(q, oi)) { b.classList.add('right'); b.append(icon('check')); } else if (oi === pick) { b.classList.add('wrong'); b.append(icon('x')); }
+  }
+};
+// Explanation and reference; ok says Đúng or Sai above them, without it only they show.
+export const verdict = (q, ok) => {
+  const v = el('div', 'verdict');
+  if (ok != null) { const h = el('div', 'v ' + (ok ? 'ok' : 'no')); h.append(icon(ok ? 'check' : 'x'), document.createTextNode(t(ok ? 'common.right' : 'common.wrong'))); v.append(h); }
+  v.append(el('p', null, q.explain), more(q)); return v;
+};

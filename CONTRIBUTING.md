@@ -18,14 +18,14 @@ npx playwright install chromium
 | `npm run build` | writes `dist/index.html`, which opens straight from disk |
 | `npm run validate` | checks the question bank, including that every quote is on the handbook page it cites |
 | `npm test` | runs the browser tests on the built page, at phone and desktop size |
-| `npm run check` | all of the above and the bank check's own tests, same as CI |
+| `npm run check` | all of the above, the code checks and the checks' own tests, same as CI |
 
 ## Project layout
 
 | Path | What it holds |
 |---|---|
 | `src/index.html` | the page parts |
-| `src/js/` | the program |
+| `src/js/` | the program, in small files: [how it's cut](#how-the-code-is-cut) |
 | `src/style.css` | the styles |
 | `src/static/`, `src/fonts/` | the offline worker, manifest, icon, `robots.txt` and sitemap; the web fonts |
 | `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish (the page uses Vietnamese only for now); see [QUESTIONS](docs/QUESTIONS.md#files) |
@@ -36,6 +36,18 @@ npx playwright install chromium
 | `docs/` | how the site works, looks and is changed |
 
 `dist/` is built, so never edit it.
+
+## How the code is cut
+
+`src/js/main.js` starts everything; the first line of each file says what it does. Two tools help, both only while building: [esbuild](https://esbuild.github.io/) puts the files together into the one page, and [oxlint](https://oxc.rs/docs/guide/usage/linter) finds names that don't exist and imports in circles.
+
+1. **One direction.** `config, text, questions, save-formats, storage, dom` ← `stats, session, setups` ← `art, question-view, nav` ← `boxes/` ← `pages/` ← `main`. A file uses its own group and the ones to its left.
+2. **One owner.** Each piece of changing data (the test, its settings, the stats, the page shown) is changed only in its own file. Others call its functions.
+3. **Logic never touches the screen.** `stats`, `session` and `setups` don't know the page exists.
+4. **Pages sign up.** `main.js` hands each page to `nav.js`, with what to do on opening and leaving it.
+5. **No text in the code.** A label is always `t('key')` from `ui.json`, and a topic is `speed`, never its name.
+
+`npm run check` stops a change that breaks 1, 3 (as far as a script can see) or 5.
 
 ## Proposing a change
 

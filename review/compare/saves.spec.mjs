@@ -40,7 +40,7 @@ for (const [kind, start] of Object.entries(START)) test(`a test, its settings an
   await b.do((p, s) => load(p, s.url, saves)); await b.shot('the result after the update');
   await b.do(p => p.locator('#r-again').click()); await b.same('Làm đề khác'); await b.do(three);
 
-  // Back: 1.27.3 opens what the new version saved. The gaps we know: no (i), no name on a result, no Làm đề khác from chosen topics.
+  // Back: 1.27.3 opens what the new version saved. The gaps we know: no (i), no name on a result, no Làm đề khác from topics chosen in the new version.
   saves = await all(now.page);
   await b.do((p, s) => load(p, s.url, saves)); await b.do(p => p.locator('#go-resume').click());
   await b.do(p => p.evaluate(() => { document.getElementById('q-set').className = ''; document.getElementById('q-setinfo').replaceChildren(); }));
@@ -50,6 +50,8 @@ for (const [kind, start] of Object.entries(START)) test(`a test, its settings an
   const [x, y] = await b.do(p => p.evaluate(() => { const n = document.querySelector('#r-head .rname'), name = n.textContent; n.textContent = ''; return name; }));
   expect(x).toBe(''); expect(y).not.toBe('');
   await b.same('the new result in 1.27.3', { saved: false });
-  await b.do(p => p.locator('#r-again').click());
-  if (kind === 'custom') await expect(old.page.locator('#v-result')).toBeVisible(); else await b.same('and Làm đề khác there', { saved: false });
+  await b.do(p => p.locator('#r-again').click()); await b.same('and Làm đề khác there', { saved: false }); // its settings are still 1.27.3's: a part is saved in the new form only when it changes
+  if (kind !== 'custom') return;
+  await now.page.locator('#h-back').click(); await box(now.page, 'freeway', 'speed'); await now.page.locator('#busy-yes').click(); await three(now.page); await quit(now.page);
+  await load(old.page, OLD, await all(now.page)); await old.page.locator('#r-again').click(); await expect(old.page.locator('#v-result')).toBeVisible(); // settings saved by the new version: the gap
 });

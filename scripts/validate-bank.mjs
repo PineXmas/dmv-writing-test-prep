@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = readData('vi'), { numbering: NUM, partStarts } = data.bank;
 const { bank, numbering } = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : { bank: joinBank(data) }; // a file lets the tests feed a broken copy
 Object.assign(NUM, numbering);
-const page = readFileSync(join(root, 'src/js/main.js'), 'utf8');
+const page = readFileSync(join(root, 'src/js/art.js'), 'utf8');
 const errors = [];
 // Handbook text by printed page (CC BY-NC 4.0, DMV), used to check each reference quote.
 const HB = JSON.parse(readFileSync(join(root, 'data/handbook/vi-2025-pages.json'), 'utf8'));

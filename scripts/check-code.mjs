@@ -6,6 +6,10 @@ import { transformSync } from 'esbuild';
 
 const VI = /[ăâđêôơưàảãạằẳẵắặầẩẫấậèẻẽẹềểễếệìỉĩịòỏõọồổỗốộờởỡớợùủũụừửữứựỳỷỹỵý]/i;
 
+// A file uses only its own layer and the ones before it (docs: CONTRIBUTING.md, How the code is cut).
+const LAYERS = [['config', 'text', 'questions', 'save-formats', 'storage', 'dom'], ['stats', 'session', 'setups'], ['art', 'question-view', 'nav'], ['boxes/'], ['pages/'], ['main']];
+const layerOf = file => LAYERS.findIndex(l => l.some(x => (x.endsWith('/') ? file.startsWith(`js/${x}`) : file === `js/${x}.js`)));
+
 // files: { 'js/main.js': text, 'index.html': text, … } under src/. Returns the problems.
 export function checkCode(files, ui) {
   const bad = [], keys = new Set(), used = new Set();
@@ -18,6 +22,12 @@ export function checkCode(files, ui) {
     const js = file.endsWith('.js'), code = js ? transformSync(text.replace('/*FONTCSS*/', 'null'), { charset: 'utf8' }).code : text.replace(/<!--[\s\S]*?-->/g, ''); // comments go
     // 1. No words in the code. The one exception: the topic names that old saves hold.
     if (file !== 'js/save-formats.js') for (const line of code.split('\n')) if (VI.test(line)) bad.push(`${file}: Vietnamese in the code, use a text of ui.json: ${line.trim().slice(0, 120)}`);
+    // 1b. The files of the app stay in their layers, and the logic never touches the screen.
+    if (file.startsWith('js/')) {
+      const layer = layerOf(file); if (layer < 0) bad.push(`${file}: not in a layer, add it to LAYERS`);
+      for (const [, from] of code.matchAll(/\bfrom "([^"]+)"/g)) { const other = join(dirname(file), from); if (layerOf(other) > layer) bad.push(`${file}: uses ${other}, which is in a later layer`); }
+      if (layer === 1 && /\b(document|window)\b/.test(code)) bad.push(`${file}: logic must not touch the screen`);
+    }
     // 2. Every text the code asks for exists.
     for (const [, key] of code.matchAll(/\{\{(?:json:)?([\w-]+\.[\w.-]+)/g)) use(file, key);
     if (js) {

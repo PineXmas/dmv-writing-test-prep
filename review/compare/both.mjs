@@ -59,11 +59,23 @@ export class Both {
       return this.compareState(got);
     });
   }
+  // Where two pictures differ, and what is scrolled inside each page: a hint for the log.
+  async where(pics) {
+    const box = await this.first(p => p.evaluate(async list => {
+      const [a, b] = await Promise.all(list.map(async x => { const i = new Image(); i.src = `data:image/png;base64,${x}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d'); c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height); }));
+      if (a.width !== b.width || a.height !== b.height) return `${a.width}x${a.height} and ${b.width}x${b.height}`;
+      let n = 0, most = 0, x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+      for (let i = 0; i < a.data.length; i += 4) { const d = Math.max(...[0, 1, 2].map(k => Math.abs(a.data[i + k] - b.data[i + k]))); if (!d) continue; const x = i / 4 % a.width, y = Math.floor(i / 4 / a.width); n++; most = Math.max(most, d); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      return `${n} pixels, by ${most} of 255 at most, in x ${x0}-${x1}, y ${y0}-${y1} of ${a.width}x${a.height}`;
+    }, pics.map(x => x.toString('base64'))));
+    const inside = await this.do(p => p.evaluate(() => [...document.querySelectorAll('*')].filter(e => e.scrollTop || e.scrollLeft).map(e => `${e.tagName}#${e.id} ${e.scrollLeft},${e.scrollTop}`).join(' ')));
+    return `${box}; scrolled: ${inside.join(' | ')}`;
+  }
   async shot(what, opt = {}) {
     await this.do(p => p.mouse.move(0, 0)); // a pointer left over a button lights it up on one side only, at the browser's own pace
     await this.same(what);
     let pics;
-    try { await this.retry(what, async () => { pics = await this.do(p => (opt.at ? p.locator(opt.at).first() : p).screenshot({ animations: 'disabled', ...(opt.at ? {} : { fullPage: !!opt.full }) })); return pics[0].equals(pics[1]) ? null : 'the pixels differ'; }); }
+    try { await this.retry(what, async () => { pics = await this.do(p => (opt.at ? p.locator(opt.at).first() : p).screenshot({ animations: 'disabled', ...(opt.at ? {} : { fullPage: !!opt.full }) })); return pics[0].equals(pics[1]) ? null : `the pixels differ: ${await this.where(pics)}`; }); }
     catch (e) { for (const [i, n] of ['1.27.3', 'new'].entries()) await base.info().attach(`${what} ${n}.png`, { body: pics[i], contentType: 'image/png' }); throw e; }
   }
 }

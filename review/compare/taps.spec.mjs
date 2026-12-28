@@ -1,7 +1,7 @@
 // The random-tap runs of tests/monkey.spec.mjs on both builds; after every tap the page and the saved data must match.
 import { FIND } from '../../tests/lib/app.mjs';
 import { markTappable } from '../../tests/lib/taps.mjs';
-import { test, expect } from './both.mjs';
+import { test } from './both.mjs';
 
 const KEYS = ['Tab', 'Enter', 'Escape', '1', '2', '3', 'ArrowDown', 'Space'];
 
@@ -14,7 +14,7 @@ for (const seed of [11, 2026, 90210]) test(`random taps, seed ${seed}`, async ({
     else if (roll < 0.08) { log.push('back'); await b.do(async (p, x) => { await p.goBack().catch(() => {}); if (!p.url().startsWith('file:')) await p.goto(x.url); }); }
     else if (roll < 0.14) { const k = pick(KEYS); log.push('key ' + k); await b.do(p => p.keyboard.press(k)); }
     else {
-      const [n, m] = await b.do(p => p.evaluate(markTappable)); expect(m, `things to tap at step ${step}`).toBe(n);
+      let n; await b.retry(`things to tap at step ${step}`, async () => { const [x, y] = await b.do(p => p.evaluate(markTappable)); n = x; return x === y ? null : `${x} in 1.27.3, ${y} in the new one`; });
       const sel = `[data-monkey="${Math.floor(r() * n)}"]`, el = p => p.locator(sel);
       const what = await b.first(p => el(p).evaluate(e => ({ tag: e.tagName, type: e.type, name: `${e.tagName.toLowerCase()}#${e.id} "${(e.textContent || '').trim().slice(0, 40)}"`, values: e.tagName === 'SELECT' ? [...e.options].filter(o => !o.disabled).map(o => o.value) : [] })));
       log.push('tap ' + what.name);
