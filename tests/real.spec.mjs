@@ -382,3 +382,130 @@ for (const [name, x] of Object.entries(BOXES)) test(`${name}: a test started in 
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await expect(b.locator('#lock-ask')).toBeVisible();
 });
+
+/* ---- When the phone can't save (Pine, Dec 28; docs/BEHAVIOR.md): the app goes on as usual until the page is closed. storage.spec.mjs has the same rules without a page. ---- */
+// A phone whose storage each page can fill and empty (window.full), after a reload as it was first.
+const canFill = (p, full = false) => p.addInitScript(full => {
+  window.full = full; const set = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (...a) { if (window.full) throw new DOMException('full', 'QuotaExceededError'); return set.apply(this, a); };
+}, full);
+const setFull = (p, full) => p.evaluate(full => { window.full = full; }, full);
+const onPhone = (p, key) => p.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+const given = quiz => quiz.picks.filter(x => x != null).length;
+const LKEY = 'vndmv.lock.v1', TRIED = i => ui('common.ofQuestions', { i, n: N });
+const awayAndBack = async (p, name, i, n) => { // to Câu hỏi, to another app and back, then Làm tiếp
+  await tab(p, 'bank').click(); await tab(p, 'home').click();
+  await expect(p.locator('#resume-n')).toHaveText(`${name} · ${i}/${n}`);
+  await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(p.locator('#resume-n')).toHaveText(`${name} · ${i}/${n}`);
+  await p.locator('#go-resume').click(); await expect(p.locator('#v-quiz')).toBeVisible();
+  await expect(p.locator('#lock-ask')).toBeHidden();
+};
+const quit = async p => { await p.locator('#q-quit').click(); await p.locator('#quit-yes').click(); };
+
+const CANT = {
+  'full': p => canFill(p, true),
+  'blocked, also for reading': p => p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } })),
+};
+for (const [how, block] of Object.entries(CANT)) test(`can't save, ${how} from the start: the test, its settings, its result and the stats work until the page is closed`, async ({ page }) => {
+  await block(page); await page.goto(PAGE);
+  await page.locator('#go-rand').click(); await answer(page); await next(page); await answer(page, false);
+  const q = await page.locator('#qtext').textContent();
+  await awayAndBack(page, ui('names.random'), 2, 20);
+  await expect(page.locator('#qtext')).toHaveText(q); await expect(page.locator('#qfb .v.no')).toBeVisible();
+  await expect(page.locator('#qdots .ok')).toHaveCount(1); await expect(page.locator('#qdots .no')).toHaveCount(1);
+  await tab(page, 'home').click(); await page.locator('#go-numsP').click(); // another test asks first, as on any phone
+  await expect(page.locator('#busy-p')).toHaveText(ui('busy.named', { name: ui('names.random'), i: 2, n: 20 }));
+  await page.locator('#busy-no').click(); await page.locator('#go-resume').click();
+  await next(page); await answer(page); await quitAndGrade(page);
+  await expect(page.locator('#r-head .big')).toHaveText('2');
+  await page.locator('#r-again').click(); // the settings are known, and no finished test is in the way
+  await expect(page.locator('#qlbl')).toHaveText(ui('names.random')); await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 20 }));
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await quit(page); await expect(page.locator('#v-home')).toBeVisible();
+  await expect(page.locator('#go-resume')).toBeHidden();
+  await expect(page.locator('#home-sum .snum')).toHaveText(TRIED(3));
+  await page.reload();
+  await expect(page.locator('#go-resume')).toBeHidden(); await expect(page.locator('#home-sum')).toContainText(ui('home.noHistory'));
+});
+
+test('can\'t save, full in the middle of a test: the older copy on the phone never comes back, also after the test ends', async ({ page }) => {
+  await canFill(page); await page.goto(PAGE);
+  await page.locator('#go-rand').click(); for (let k = 0; k < 2; k++) { await answer(page); await next(page); }
+  await setFull(page, true); for (let k = 0; k < 3; k++) { await answer(page, false); await next(page); }
+  expect(given(await onPhone(page, QKEY))).toBe(2);
+  await awayAndBack(page, ui('names.random'), 5, 20);
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 6, n: 20 }));
+  await quitAndGrade(page); await expect(page.locator('#r-head .big')).toHaveText('2');
+  expect([await onPhone(page, QKEY), await onPhone(page, LKEY)]).toEqual([null, null]);
+  await page.locator('#h-back').click();
+  await expect(page.locator('#go-resume')).toBeHidden(); await expect(page.locator('#home-sum .snum')).toHaveText(TRIED(5));
+});
+
+test('can\'t save, then a reload: the page opens with what the phone saved last', async ({ page }) => {
+  await canFill(page); await page.goto(PAGE);
+  await page.locator('#go-rand').click(); for (let k = 0; k < 2; k++) { await answer(page); await next(page); }
+  await setFull(page, true); for (let k = 0; k < 3; k++) { await answer(page); await next(page); }
+  await page.reload();
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 3, n: 20 }));
+  await tab(page, 'home').click(); await expect(page.locator('#home-sum .snum')).toHaveText(TRIED(2));
+});
+
+test('can\'t save, then it can again: the next answer puts the whole test and all stats on the phone, and the note about two tabs works', async ({ page, context }) => {
+  await canFill(page, true); await page.goto(PAGE);
+  await page.locator('#go-rand').click(); for (let k = 0; k < 2; k++) { await answer(page); await next(page); }
+  expect([await onPhone(page, QKEY), await onPhone(page, SKEY)]).toEqual([null, null]);
+  await setFull(page, false); await answer(page);
+  expect(given(await onPhone(page, QKEY))).toBe(3); expect(Object.keys(await stats(page)).length).toBe(3);
+  const b = await tab2(context); await b.locator('#go-resume').click();
+  await expect(b.locator('#qpos')).toHaveText(ui('test.position', { i: 3, n: 20 }));
+  await expect(page.locator('#lock-ask')).toBeVisible(); // the key was only in this tab's memory; now the other tab's is on the phone
+  const before = await saved(b); await page.evaluate(() => document.getElementById('q-next').click()); expect(await saved(b)).toEqual(before);
+});
+
+test('can\'t save, two tabs: each goes on with its own test, no note shows, and neither deletes the other\'s key', async ({ page, context }) => {
+  await canFill(page); await page.goto(PAGE);
+  await page.locator('#go-rand').click(); await answer(page); await next(page);
+  const key = await onPhone(page, LKEY), b = await context.newPage(); b.on('pageerror', e => errors.push(e.message));
+  await canFill(b); await b.goto(PAGE);
+  await setFull(page, true); await setFull(b, true);
+  await b.locator('#go-resume').click(); await answer(b); await next(b);
+  await awayAndBack(b, ui('names.random'), 2, 20); await answer(page, false);
+  await quitAndGrade(b); expect(await onPhone(b, LKEY)).toBe(key);
+  await awayAndBack(page, ui('names.random'), 2, 20);
+  await tab(b, 'bank').click(); await tab(b, 'home').click(); await expect(b.locator('#go-resume')).toBeHidden();
+  await b.locator('#go-numsP').click(); await expect(b.locator('dialog[open]')).toHaveCount(0); await answer(b);
+  await quitAndGrade(page); expect(await onPhone(page, LKEY)).toBe(null);
+  await awayAndBack(b, ui('names.numbers'), 1, 20);
+});
+
+test('can\'t save, and another tab can: what it puts on the phone is the latest, and nothing of it is overwritten', async ({ page, context }) => {
+  await canFill(page); await page.goto(PAGE); await setFull(page, true);
+  await bankAnswer(page, 55, false); await tab(page, 'home').click(); await expect(page.locator('#home-sum .snum')).toHaveText(TRIED(1));
+  const b = await tab2(context); await bankAnswer(b, 60, true); await bankAnswer(b, 61, true);
+  await expect(page.locator('#home-sum .snum')).toHaveText(TRIED(2));
+  await setFull(page, false); await bankAnswer(page, 62, true); await tries(b, { 60: [1, 0], 61: [1, 0], 62: [1, 0] });
+  await setFull(page, true); await bankAnswer(page, 55, false); await clearStats(b); // cleared there is cleared here
+  await tab(page, 'home').click(); await expect(page.locator('#home-sum')).toContainText(ui('home.noHistory'));
+});
+
+test('can\'t save, with a test and stats from a newer version on the phone: they stay as they are', async ({ page }) => {
+  await canFill(page); await page.goto(PAGE);
+  const newer = { [QKEY]: { format: 3, questions: ['?'] }, [SKEY]: { format: 3, rows: { x: 1 } } };
+  await page.evaluate(all => { for (const [k, v] of Object.entries(all)) localStorage.setItem(k, JSON.stringify(v)); }, newer);
+  await page.reload(); await setFull(page, true);
+  await page.locator('#go-rand').click(); await expect(page.locator('dialog[open]')).toHaveCount(0); await answer(page);
+  await awayAndBack(page, ui('names.random'), 1, 20);
+  for (const [k, v] of Object.entries(newer)) expect(await onPhone(page, k)).toEqual(v);
+  await tab(page, 'home').click(); await expect(page.locator('#home-sum .snum')).toHaveText(TRIED(1));
+});
+
+test('a really full phone: the browser itself refuses to save, and the test goes on', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.evaluate(() => { let text = ''; for (let size = 1 << 22; size >= 1;) { try { localStorage.setItem('filler', text + 'x'.repeat(size)); text += 'x'.repeat(size); } catch (e) { size = Math.floor(size / 2); } } });
+  await page.locator('#go-rand').click(); await answer(page); await next(page);
+  expect(await onPhone(page, QKEY)).toBe(null);
+  await awayAndBack(page, ui('names.random'), 1, 20);
+  await page.evaluate(() => localStorage.removeItem('filler')); await answer(page);
+  expect(given(await onPhone(page, QKEY))).toBe(2); expect(Object.keys(await stats(page)).length).toBe(2);
+});

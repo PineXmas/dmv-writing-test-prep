@@ -60,7 +60,7 @@ test('3 Đề tự chọn (i): the chosen topics show as pills', async ({ page }
   await page.locator('#custom-yes').click();
   await page.locator('#q-set').click();
   await expect(page.locator('#q-setinfo .pills span')).toHaveText(names);
-  await expect(page.locator('#q-setinfo')).not.toContainText(ui('common.questions', { n: 20 })); // topics only (Pine, Dec 22)
+  await expect(page.locator('#q-setinfo')).not.toContainText(ui('common.questions', { n: '' }).trim()); // topics only, no "câu" at all (Pine, Dec 22)
 });
 
 test('3 Đề tự chọn (i): a topic with a comma in its name stays one pill', async ({ page }) => {

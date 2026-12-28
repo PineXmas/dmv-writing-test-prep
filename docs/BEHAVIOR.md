@@ -30,13 +30,22 @@ Agreed with Pine, Dec 28.
 | 1 | up to 1.27.3 | per question id: `s` tries, `w` wrong, `l` last right (1) or wrong (0), `k` right in a row, `t` time | `ids`, `alts`, `order`, `picks`, `i`, `instant`, `pass`, `kind`; `label` = name, `info` = settings line, both in Vietnamese | `kind`; `n` for câu yếu; `c` for Tự tạo đề: `topics` (Vietnamese names), `all`, `n`, `instant`, `common`, `nums` | as the unfinished test without `i` and `instant`, plus `early` (count before Dừng) | `adult` or `minor`; `light`, `dark` or empty | `from1to2`: topic names become keys (Tốc độ → `speed`), also those in `info`; `label` and `info` go; stats only get the number |
 | 2 | from 1.28.0 | the same, plus `format` beside the ids | `format`; no `label` or `info`; `topics` (keys) for Tự tạo đề | `format`; `c.topics` holds keys | `format`; same changes as the unfinished test | the same | newest |
 
+### When the phone can't save
+Agreed with Pine, Dec 28. Storage can be blocked from the start or fill up later. Only `src/js/storage.js` knows about it; everything else just saves, reads and removes, and works as usual for as long as the page stays open.
+- **Save:** to the phone. If that fails, the tab keeps that piece in memory. The next save of that piece that works goes to the phone, and the copy in memory goes.
+- **Read:** the piece in memory first, otherwise the phone. So an older copy still on the phone can't come back in "Làm tiếp bài dang dở". Removing a piece removes both.
+- **Reload or close:** what was only in memory is gone; the page opens with what the phone saved last, or with nothing.
+- **Another tab** can't see this tab's memory. If it saves the same piece to the phone, that save is the latest and wins: tries that only this tab counted go, and stats cleared there are cleared here. If it removes the piece, this tab keeps its own.
+- **Test lock:** a tab whose key can't be saved holds it in memory. Two such tabs each go on with their own test, and no note shows. Once another tab's new key is on the phone, the note shows as usual. A tab removes the key on the phone only if it's its own.
+- **A save from a newer version** stays on the phone as it is, until a new test that can be saved replaces it or ends.
+
 **Question levels** (dots), and the one meaning of "câu yếu" everywhere (Tiến độ, Ôn câu yếu, Thống kê, "Hay sai"; Pine, Dec 21): red = wrong half the time or more, or wrong last time with fewer than 3 tries; orange = wrong 20% or more; green = less; none = never tried. Câu yếu = red or orange.
 
 ## Test lock: one tab (Pine, Dec 23)
 One unfinished test is saved, and one tab holds its key: the tab that last starts it, taps "Làm tiếp bài dang dở", or reloads on the test page.
 - **A tab without the key** saves nothing to the test (no answer, grading or stats). On the test page it shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi".
 - **Starting a test, Làm lại câu sai and Làm đề khác** read the saved test fresh at that moment and ask "Bỏ bài đó?" if one is there, also when another tab started it.
-- **Leaving an old result page** while another tab has a test going keeps that tab's settings.
+- **Leaving an old result page** while another tab has a test going (an unfinished test is saved, with another tab's key) keeps that tab's settings.
 - **Everything else** has no lock: stats follow the next section, and for the rest (such as the Thi thử age group) the last change wins. Private tabs keep their own storage and aren't covered.
 
 ## Stats between tabs (Pine, Dec 25)
