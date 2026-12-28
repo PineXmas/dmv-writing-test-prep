@@ -38,8 +38,15 @@ for (const t of ['light', 'dark']) test(`icon, menu and setting, ${t}`, async ({
     await page.evaluate(() => { localStorage.removeItem('vndmv.quiz.v2'); });
   }
 });
+test('English title', async ({ page }) => {
+  await theme(page, 'light');
+  for (const w of size() === 'phone' ? [390, 360] : [1280]) for (const title of ['2', 'S', 'short']) {
+    await page.setViewportSize({ width: w, height: 844 }); await page.goto(url('mock-en.html')); await addParts(page, { lang: 'en', title }); await shot(page, `title-${title}-${w}`);
+    notes.push(['title', title, w, await page.evaluate(() => [document.querySelector('header h1').getBoundingClientRect().height, document.querySelector('header').offsetHeight, document.documentElement.scrollWidth - innerWidth])]);
+  }
+});
 test('dirt shoulder', async ({ page }) => {
-  await theme(page, 'light'); await page.goto(url('mock-en.html'));
+  await theme(page, 'light'); await page.goto(url('mock-en.html')); await page.setViewportSize({ width: 660, height: 260 });
   await page.evaluate(() => {
     const today = Object.values(window.__ART).find(s => s.includes('>Dirt shoulder<'));
     const fixed = today.replace(/(<text x="175") y="96"([^>]*)>Dirt shoulder</, '$1 y="91"$2><tspan x="175">Dirt</tspan><tspan x="175" dy="11">shoulder</tspan><');

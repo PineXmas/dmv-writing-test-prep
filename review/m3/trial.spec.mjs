@@ -14,6 +14,7 @@ var LANG='${lang}';
   var known=false,tab=null; try{ known=Object.keys(localStorage).some(function(k){return k.indexOf('vndmv.')===0}); if(!localStorage.getItem('vndmv.lang')) localStorage.setItem('vndmv.lang',known?'vi':LANG); }catch(e){}
   function arrived(){ try{tab=sessionStorage.getItem('vndmv.tab')}catch(e){} if(!tab||tab===LANG) return; if(location.hash==='#quiz') return history.back(); location.replace('../'+tab+'/'+location.hash); }
   var nav=performance.getEntriesByType('navigation')[0]; if(nav&&nav.type==='back_forward') arrived();
+  addEventListener('popstate',arrived);
   addEventListener('pageshow',function(e){ if(e.persisted) arrived(); });
   window.switchTo=function(l){ try{localStorage.setItem('vndmv.lang',l);sessionStorage.setItem('vndmv.tab',l)}catch(e){} location.replace('../'+l+'/'+location.hash); };
 })();</script>`;
@@ -58,7 +59,7 @@ const newWorker = page => expect.poll(() => page.evaluate(() => caches.keys()), 
 
 trial('main address', async ({ page, r }) => {
   await page.goto(base); await settle(page); r.newVisitor = [where(page), await page.locator('#picker').isVisible()];
-  await page.evaluate(() => localStorage.setItem('vndmv.theme', '')); await page.goto(base + '#bank'); await settle(page); r.usedBefore = [where(page), await page.locator('#v-bank').isVisible()];
+  await page.evaluate(() => localStorage.setItem('vndmv.theme', '')); await page.goto('about:blank'); await page.goto(base + '#bank'); await settle(page); r.usedBefore = [where(page), await page.locator('#v-bank').isVisible()];
   await page.evaluate(() => localStorage.setItem('vndmv.lang', 'en')); await page.goto(base); await settle(page); r.savedEnglish = where(page);
   await page.goto('about:blank'); await page.goto(base); await settle(page); await page.goBack(); await settle(page); r.backFromMain = page.url();
 });
