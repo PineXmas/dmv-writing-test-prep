@@ -47,14 +47,14 @@ A server error counts as a failed download. The screen shows only when a new ver
 
 ## Luyện thi
 - **Age-only questions (Pine's OK, Dec 23):** a question tagged for one age group (`age` in the bank) appears in that age's Thi thử only; every other test can show it.
-- **Làm 20 câu ngẫu nhiên:** 20 random questions from all 206, answer shown after each. No dialog.
+- **Làm 20 câu ngẫu nhiên:** 20 random questions from all 205, answer shown after each. No dialog.
 - **Làm 20 câu số cần nhớ:** 20 random from the 59 number questions, answer after each. No dialog.
 - **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
 - **Ôn câu yếu:** dialog. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
 - **Tự tạo đề:** topics (none = all), "Chỉ câu thường gặp", "Chỉ câu số cần nhớ", count (default 20, or Tất cả; capped at what fits), answers after each or at the end. The box opens on the defaults every time; its choices aren't saved (Pine, Dec 25). "Về mặc định" resets them while it is open.
 - **Starting anything while a test is unfinished** asks once, at the moment of the start ("… đã làm x/y câu. Bỏ bài đó …?"): on a press of the two "20 câu" buttons, and after Bắt đầu in the three boxes, which open without asking (Pine, Dec 25). "Quay lại" keeps the old test and returns to the page, and the box's choices are gone; "Bắt đầu bài mới" drops the old test and starts with the choices made. What a dropped test leaves in the stats follows the stats rule under Test page.
 - **Làm tiếp bài dang dở** shows only with an unfinished test, with its name and x/y answered.
-- **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line with a small ring, "Tiến độ" and "x/206 câu", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
+- **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line with a small ring, "Tiến độ" and "x/205 câu", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
 
 ## Test page
 - Name from the fixed list; "Câu x/y"; a signal strip (a lane bar over 40 questions) lights each answered question: green with a drawn white ✓ when right, red with a drawn white ✕ when wrong (so colour is never the only sign), warm white with no mark when answers are hidden; the current one is yellow.
@@ -75,7 +75,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 - All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Topics start folded; a search or filter opens the topics with matches (Pine's OK, Dec 23). Modes: Tự kiểm tra (answer hidden until a pick) and Xem đáp án (answer shown).
 - Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống tự vẽ).
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
-- Count bar: "206 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/206 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
+- Count bar: "205 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/205 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
 - Answering in Tự kiểm tra counts in the stats, like a test (Pine, Dec 21).
 
 ## Số cần nhớ

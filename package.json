@@ -10,7 +10,7 @@
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-bank.mjs",
     "test": "playwright test",
-    "check": "node scripts/build.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && playwright test"
+    "check": "node scripts/build.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs --partial && node scripts/validate-text.test.mjs --partial && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0"

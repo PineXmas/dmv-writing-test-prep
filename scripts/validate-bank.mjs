@@ -12,6 +12,8 @@ const errors = [];
 // Handbook text by printed page (CC BY-NC 4.0, DMV), used to check each reference quote.
 const HB = JSON.parse(readFileSync(join(root, 'data/handbook/vi-2025-pages.json'), 'utf8'));
 const hbNorm = s => s.normalize('NFC').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/-\s*\n\s*/g, '').replace(/\s+/g, ' ').trim();
+// "…" in a quote joins pieces of the same page, in order.
+const onPage = (text, quote) => { const t = hbNorm(text); let from = 0; return hbNorm(quote).split('…').every(x => { const i = t.indexOf(x.trim(), from); from = i + x.trim().length; return i >= 0; }); };
 const err = (id, msg) => errors.push(`${id}: ${msg}`);
 const pnorm = s => s.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
 // The words of an answer with every number taken out: "300 feet" and "1.000 feet" share it, "Ba giây" and "Mười giây" too.
@@ -70,8 +72,8 @@ for (const q of Q) {
   else if (!Number.isInteger(r.page) || !HB.pages[String(r.page)]) err(id, `ref.page ${r.page} is not a page of the handbook`);
   else {
     if (typeof r.quote !== 'string' || r.quote.trim().length < 8) err(id, 'ref needs a quote (8+ letters) from the cited page');
-    else if (!hbNorm(HB.pages[String(r.page)]).includes(hbNorm(r.quote))) {
-      const at = Object.keys(HB.pages).filter(p => hbNorm(HB.pages[p]).includes(hbNorm(r.quote)));
+    else if (!onPage(HB.pages[String(r.page)], r.quote)) {
+      const at = Object.keys(HB.pages).filter(p => onPage(HB.pages[p], r.quote));
       err(id, `ref quote is not on page ${r.page}` + (at.length ? ` (found on page ${at.join(', ')})` : ' (not found in the handbook)'));
     }
     const pn = +(/Phần (\d+)/.exec(r.part) || [])[1], starts = Object.entries(meta.handbook.partStarts || {}).map(([k, v]) => [+k, v]).sort((a, b) => a[1] - b[1]);

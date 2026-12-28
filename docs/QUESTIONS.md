@@ -1,12 +1,12 @@
 # Question bank
 
-`data/question-bank.json`: 206 questions in 14 topics, each with 3 choices, an explanation and a reference to the 2025 Vietnamese handbook (the current one as of Dec 16, 2026). The bank is done (Pine, Dec 20): no more Quizlet reading. `npm run validate` enforces the rules marked ✓.
+`data/question-bank.json`: 205 questions in 14 topics, each with 3 choices, an explanation and a reference to the 2025 Vietnamese handbook (the current one as of Dec 16, 2026). The bank is done (Pine, Dec 20): no more Quizlet reading. `npm run validate` enforces the rules marked ✓.
 
 ## Content rules (Pine)
 - **The handbook decides.** Every question has a part, section, printed page (PDF page minus 6) and a short quote that is on that page ✓. Claims that contradict the handbook or aren't in it are kept under `flags` (10 of them), shown in Cài đặt and never asked.
 - **Thường gặp** (`hot`, 54 questions) ✓: in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2 or more Quizlet sets shared by real test takers. Other practice sites don't count.
 - **Đề mẫu DMV** (`official`, 51) ✓: in one of the 4 current DMV Vietnamese sample tests (all 40 questions are in) or DL 5S.
-- **Số cần nhớ** (`fact`, 59) ✓: each row of the numbers table maps to the one question that asks it.
+- **Số cần nhớ** (`fact`, 58) ✓: each row of the numbers table maps to the one question that asks it.
 - **Wrong-answer pools** ✓: each number question has 4 to 7 wrong values in the right answer's exact wording with only the numbers changed. Câu hỏi keeps the fixed choices.
 - **Age** (`age`): #174 is asked only in the 18+ Thi thử, and #180, #181, #182 and #186 only in the under-18 one; other tests can show them.
 - **The right answer must not stand out** ✓: never more than 1.6 times (and 15+ letters) longer than every wrong one. The one exception is #198.
@@ -18,9 +18,10 @@
 | `id` | `q-891b64` | code only | Permanent. Stats and saved tests use it. Never change or reuse it |
 | `no` | `59` | people ("#59") | For talking about a question. Never reused ✓ |
 
-`meta.numbering` holds `lastNo` (highest number given) and `retiredNos` (numbers of removed questions). Numbers run 1 to 206 in topic order since 1.18.0, the only renumbering.
+`meta.numbering` holds `lastNo` (highest number given) and `retiredNos` (numbers of removed questions). Numbers run 1 to 206 in topic order since 1.18.0, the only renumbering; #76 is retired.
 
 - **Add:** a new `id` (`q-` plus 6 unused lowercase letters or digits) and `no` = `lastNo` + 1, then raise `lastNo`. It shows inside its topic group.
+- **Languages:** `node scripts/split-bank.mjs` writes `data/bank.json` (no text) and the Vietnamese text in `data/locales/vi/` from this file, which stays the source until the code split. English and Spanish texts are in `data/locales/en/` and `es/`; every change here needs the same change there. The page doesn't use them yet.
 - **Remove:** delete it and add its `no` to `retiredNos`.
 - **Edit:** change the text freely; keep `id` and `no`.
 

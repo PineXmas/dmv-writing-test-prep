@@ -21,6 +21,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 |---|---|---|
 | Bank check | `scripts/validate-bank.mjs` | ids and numbers, answers, refs (quote on the cited handbook page, part matches page), sources, pictures, duplicates, answer-length balance |
 | Proof of the bank check | `scripts/validate-bank.test.mjs` | feeds broken copies and expects each mistake to be caught |
+| Text check and its proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the texts in three languages: complete, quotes on the page, same numbers, placeholders, label lengths, no mixed languages. `--partial` allows questions not written yet |
 | Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |

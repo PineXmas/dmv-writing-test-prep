@@ -626,7 +626,7 @@
   "ref": {
    "page": 45,
    "section": "Xe cấp cứu",
-   "quote": "dừng xe cho đến k"
+   "quote": "phải và dừng xe cho đến khi (những) xe cấp cứu vượt qua"
   }
  },
  "q-fb5810": {
@@ -888,7 +888,7 @@
   "ref": {
    "page": 67,
    "section": "Quản lý tốc độ của bạn",
-   "quote": "kéo theo rơ moóc"
+   "quote": "Vận tốc là 55 dặm một giờ trên xa lộ hai làn không có dải phân cách và dành cho các phương tiện kéo theo rơ moóc"
   },
   "number": {
    "what": "Khi kéo rơ-moóc",
@@ -941,7 +941,7 @@
   "ref": {
    "page": 50,
    "section": "Khu vực có trẻ em",
-   "quote": "trong phạm vi 500 feet tính từ trường học"
+   "quote": "Giới hạn tốc độ là 25 dặm một giờ trong phạm vi 500 feet tính từ trường học"
   },
   "number": {
    "what": "Gần trường học khi có trẻ em (trong 500 feet)",
@@ -1046,7 +1046,7 @@
   "ref": {
    "page": 51,
    "section": "Gần đường ray xe lửa",
-   "quote": "trong vòng 100 feet nơi có đường xe lửa"
+   "quote": "Vận tốc giới hạn là 15 dặm một giờ trong vòng 100 feet nơi có đường xe lửa đi qua và bạn không thể nhìn thấy đường rày trong vòng 400 feet ở cả hai phía"
   },
   "number": {
    "what": "Đường ray khuất tầm nhìn (100 feet cuối)",
@@ -1201,7 +1201,7 @@
   "ref": {
    "page": 61,
    "section": "Bề mặt trơn trượt",
-   "quote": "nếu bạn không thể nhìn xa hơn 100 feet"
+   "quote": "Nếu bạn không thể nhìn xa hơn 100 feet, không an toàn nếu lái xe nhanh hơn 30 dặm/giờ"
   },
   "number": {
    "what": "Sương mù, mưa lớn, nhìn dưới 100 feet: không nhanh hơn",
@@ -1238,32 +1238,6 @@
    "1 giây",
    "2 giây",
    "4 giây",
-   "5 giây",
-   "6 giây",
-   "10 giây"
-  ]
- },
- "q-f91748": {
-  "q": "Khi theo sau xe mô tô, nên giữ khoảng cách:",
-  "choices": {
-   "a": "4 giây",
-   "b": "2 giây",
-   "c": "1 giây"
-  },
-  "explain": "Theo sau xe mô tô, giữ khoảng cách bốn giây.",
-  "ref": {
-   "page": 44,
-   "section": "Xe gắn máy",
-   "quote": "giữ khoảng cách theo sau là bốn giây"
-  },
-  "number": {
-   "what": "Khoảng cách khi theo sau xe mô tô",
-   "value": "4 giây"
-  },
-  "pool": [
-   "1 giây",
-   "2 giây",
-   "3 giây",
    "5 giây",
    "6 giây",
    "10 giây"
@@ -1904,7 +1878,7 @@
    "value": "3 feet"
   },
   "pool": [
-   "1 feet",
+   "1 foot",
    "2 feet",
    "4 feet",
    "5 feet",
@@ -1980,7 +1954,7 @@
   "ref": {
    "page": 28,
    "section": "Đỗ xe trái luật",
-   "quote": "cách trụ nước cứu hỏa"
+   "quote": "Cách trụ nước cứu hỏa hoặc lối xe ra vào của trạm cứu hỏa trong vòng 15 feet"
   },
   "number": {
    "what": "Không đỗ gần trụ nước cứu hỏa",
@@ -2040,7 +2014,7 @@
    "value": "3 feet"
   },
   "pool": [
-   "1 feet",
+   "1 foot",
    "2 feet",
    "5 feet",
    "10 feet",
@@ -2302,9 +2276,9 @@
   },
   "explain": "Đường trơn: lái chậm, tránh rẽ nhanh và phanh gấp.",
   "ref": {
-   "page": 61,
+   "page": 60,
    "section": "Bề mặt trơn trượt",
-   "quote": "đường trơn trượt"
+   "quote": "Tránh rẽ gấp và dừng nhanh"
   }
  },
  "q-f25160": {
@@ -2346,7 +2320,7 @@
   "ref": {
    "page": 60,
    "section": "Trượt bánh",
-   "quote": "từ từ rút chân khỏi b"
+   "quote": "Từ từ rút chân khỏi bàn đạp ga"
   }
  },
  "q-8d7af8": {
@@ -2591,7 +2565,7 @@
    "value": "3 feet"
   },
   "pool": [
-   "1 feet",
+   "1 foot",
    "2 feet",
    "4 feet",
    "5 feet",
@@ -2652,7 +2626,7 @@
   "ref": {
    "page": 52,
    "section": "Quy định khác",
-   "quote": "phạt tiền lên đến $1.000"
+   "quote": "có thể bị phạt tiền lên đến $1.000 phạt 6 tháng tù giam, hoặc cả hai"
   },
   "number": {
    "what": "Bỏ rơi thú vật trên đường",
@@ -2678,7 +2652,7 @@
   "ref": {
    "page": 17,
    "section": "Làn đường dành cho xe đạp",
-   "quote": "Lái xe trong làn đường dành cho xe đạp là bất hợp pháp trừ khi"
+   "quote": "Lái xe trong làn đường dành cho xe đạp là bất hợp pháp trừ khi bạn: … Đi qua ngã tư trong vòng 200 feet"
   },
   "number": {
    "what": "Được lái vào làn xe đạp để rẽ trong",
@@ -2868,7 +2842,7 @@
   "ref": {
    "page": 67,
    "section": "Trẻ em và động vật không người trông",
-   "quote": "trẻ em từ 6 tuổi trở xuống ở một mình"
+   "quote": "Để trẻ em từ 6 tuổi trở xuống ở một mình … dưới sự giám sát của một người từ 12 tuổi trở lên"
   },
   "number": {
    "what": "Trẻ 6 tuổi trở xuống trong xe cần người trông từ",
@@ -3054,7 +3028,7 @@
   "ref": {
    "page": 3,
    "section": "Đăng ký giấy phép lái xe",
-   "quote": "10 tiếng lái xe ban đêm"
+   "quote": "Thực hành lái xe ít nhất 50 giờ với một người tối thiểu 25 tuổi có bằng lái xe do California cấp. 10 tiếng lái xe ban đêm"
   },
   "number": {
    "what": "Giờ tập lái có người lớn (dưới 18 tuổi)",
@@ -3172,7 +3146,7 @@
   "ref": {
    "page": 54,
    "section": "Hệ thống điểm",
-   "quote": "4 điểm trong 12 tháng"
+   "quote": "4 điểm trong 12 tháng. • 6 điểm trong 24 tháng. • 8 điểm trong 36 tháng"
   },
   "number": {
    "what": "Điểm phạt bị coi là tài xế cẩu thả",
@@ -3311,7 +3285,7 @@
    "b": "Không bị gì, nếu sau đó chứng minh được là không say",
    "c": "Chỉ bị phạt $100, bằng lái vẫn giữ"
   },
-  "explain": "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm.",
+  "explain": "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm. Thời hạn 1 năm được ghi trong sổ tay lái xe DMV tiếng Anh, trang 72.",
   "ref": {
    "page": 74,
    "section": "Luật đồng ý ngầm",
@@ -3472,7 +3446,7 @@
   "ref": {
    "page": 76,
    "section": "Yêu cầu bảo hiểm",
-   "quote": "$30.000 cho một người"
+   "quote": "$30.000 cho một người … $60.000 nếu có nhiều hơn một người … $15.000"
   },
   "number": {
    "what": "Bảo hiểm tối thiểu",
@@ -3498,7 +3472,7 @@
   "ref": {
    "page": 78,
    "section": "Báo cáo va chạm",
-   "quote": "báo cáo cho dmv trong vòng 10 ngày"
+   "quote": "Vụ va chạm gây thiệt hại hơn $1.000 về tài sản"
   },
   "number": {
    "what": "Nộp SR-1 khi thiệt hại hơn",

@@ -69,7 +69,9 @@
   "imageNote": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
   "numbering": {
    "lastNo": 206,
-   "retiredNos": [],
+   "retiredNos": [
+    76
+   ],
    "rule": "id = hidden permanent key (stats and saved tests use it; never change or reuse). no = number shown to people (#59). Renumbered once on Dec 20, 2026 (1.18.0): 1-206 in topic order, no gaps. New questions get lastNo+1; removed questions put their no in retiredNos and it is never reused. See docs/QUESTIONS.md."
   }
  },
@@ -1314,7 +1316,7 @@
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Xe cấp cứu",
     "page": 45,
-    "quote": "dừng xe cho đến k"
+    "quote": "phải và dừng xe cho đến khi (những) xe cấp cứu vượt qua"
    },
    "sources": [
     "DUS",
@@ -1777,7 +1779,7 @@
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Quản lý tốc độ của bạn",
     "page": 67,
-    "quote": "kéo theo rơ moóc"
+    "quote": "Vận tốc là 55 dặm một giờ trên xa lộ hai làn không có dải phân cách và dành cho các phương tiện kéo theo rơ moóc"
    },
    "sources": [
     "WOW"
@@ -1855,7 +1857,7 @@
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Khu vực có trẻ em",
     "page": 50,
-    "quote": "trong phạm vi 500 feet tính từ trường học"
+    "quote": "Giới hạn tốc độ là 25 dặm một giờ trong phạm vi 500 feet tính từ trường học"
    },
    "sources": [
     "WOW",
@@ -2010,7 +2012,7 @@
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Gần đường ray xe lửa",
     "page": 51,
-    "quote": "trong vòng 100 feet nơi có đường xe lửa"
+    "quote": "Vận tốc giới hạn là 15 dặm một giờ trong vòng 100 feet nơi có đường xe lửa đi qua và bạn không thể nhìn thấy đường rày trong vòng 400 feet ở cả hai phía"
    },
    "sources": [
     "DMV1",
@@ -2252,7 +2254,7 @@
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
     "page": 61,
-    "quote": "nếu bạn không thể nhìn xa hơn 100 feet"
+    "quote": "Nếu bạn không thể nhìn xa hơn 100 feet, không an toàn nếu lái xe nhanh hơn 30 dặm/giờ"
    },
    "sources": [
     "HB"
@@ -2309,44 +2311,6 @@
     "1 giây",
     "2 giây",
     "4 giây",
-    "5 giây",
-    "6 giây",
-    "10 giây"
-   ]
-  },
-  {
-   "id": "q-f91748",
-   "no": 76,
-   "topic": "Quan sát & khoảng cách",
-   "q": "Khi theo sau xe mô tô, nên giữ khoảng cách:",
-   "options": [
-    "4 giây",
-    "2 giây",
-    "1 giây"
-   ],
-   "answer": 0,
-   "explain": "Theo sau xe mô tô, giữ khoảng cách bốn giây.",
-   "ref": {
-    "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
-    "section": "Xe gắn máy",
-    "page": 44,
-    "quote": "giữ khoảng cách theo sau là bốn giây"
-   },
-   "sources": [
-    "HB"
-   ],
-   "sourceCount": 0,
-   "official": false,
-   "hot": false,
-   "status": "ok",
-   "fact": {
-    "what": "Khoảng cách khi theo sau xe mô tô",
-    "value": "4 giây"
-   },
-   "pool": [
-    "1 giây",
-    "2 giây",
-    "3 giây",
     "5 giây",
     "6 giây",
     "10 giây"
@@ -3471,7 +3435,7 @@
     "value": "3 feet"
    },
    "pool": [
-    "1 feet",
+    "1 foot",
     "2 feet",
     "4 feet",
     "5 feet",
@@ -3609,7 +3573,7 @@
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Đỗ xe trái luật",
     "page": 28,
-    "quote": "cách trụ nước cứu hỏa"
+    "quote": "Cách trụ nước cứu hỏa hoặc lối xe ra vào của trạm cứu hỏa trong vòng 15 feet"
    },
    "sources": [
     "WOW",
@@ -3701,7 +3665,7 @@
     "value": "3 feet"
    },
    "pool": [
-    "1 feet",
+    "1 foot",
     "2 feet",
     "5 feet",
     "10 feet",
@@ -4147,8 +4111,8 @@
    "ref": {
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Bề mặt trơn trượt",
-    "page": 61,
-    "quote": "đường trơn trượt"
+    "page": 60,
+    "quote": "Tránh rẽ gấp và dừng nhanh"
    },
    "sources": [
     "D5S"
@@ -4227,7 +4191,7 @@
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Trượt bánh",
     "page": 60,
-    "quote": "từ từ rút chân khỏi b"
+    "quote": "Từ từ rút chân khỏi bàn đạp ga"
    },
    "sources": [
     "HB"
@@ -4684,7 +4648,7 @@
     "value": "3 feet"
    },
    "pool": [
-    "1 feet",
+    "1 foot",
     "2 feet",
     "4 feet",
     "5 feet",
@@ -4786,7 +4750,7 @@
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Quy định khác",
     "page": 52,
-    "quote": "phạt tiền lên đến $1.000"
+    "quote": "có thể bị phạt tiền lên đến $1.000 phạt 6 tháng tù giam, hoặc cả hai"
    },
    "sources": [
     "QZ"
@@ -4824,7 +4788,7 @@
     "part": "Phần 6 – Lưu thông trên đường",
     "section": "Làn đường dành cho xe đạp",
     "page": 17,
-    "quote": "Lái xe trong làn đường dành cho xe đạp là bất hợp pháp trừ khi"
+    "quote": "Lái xe trong làn đường dành cho xe đạp là bất hợp pháp trừ khi bạn: … Đi qua ngã tư trong vòng 200 feet"
    },
    "sources": [
     "QS1",
@@ -5147,7 +5111,7 @@
     "part": "Phần 8 – Lái xe an toàn",
     "section": "Trẻ em và động vật không người trông",
     "page": 67,
-    "quote": "trẻ em từ 6 tuổi trở xuống ở một mình"
+    "quote": "Để trẻ em từ 6 tuổi trở xuống ở một mình … dưới sự giám sát của một người từ 12 tuổi trở lên"
    },
    "sources": [
     "HB"
@@ -5457,7 +5421,7 @@
     "part": "Phần 2 – Giấy phép tập lái và bằng lái",
     "section": "Đăng ký giấy phép lái xe",
     "page": 3,
-    "quote": "10 tiếng lái xe ban đêm"
+    "quote": "Thực hành lái xe ít nhất 50 giờ với một người tối thiểu 25 tuổi có bằng lái xe do California cấp. 10 tiếng lái xe ban đêm"
    },
    "sources": [
     "HB"
@@ -5639,7 +5603,7 @@
     "part": "Phần 7 – Luật giao thông và quy tắc đi đường",
     "section": "Hệ thống điểm",
     "page": 54,
-    "quote": "4 điểm trong 12 tháng"
+    "quote": "4 điểm trong 12 tháng. • 6 điểm trong 24 tháng. • 8 điểm trong 36 tháng"
    },
    "sources": [
     "WOW"
@@ -5853,7 +5817,7 @@
     "Chỉ bị phạt $100, bằng lái vẫn giữ"
    ],
    "answer": 0,
-   "explain": "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm.",
+   "explain": "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm. Thời hạn 1 năm được ghi trong sổ tay lái xe DMV tiếng Anh, trang 72.",
    "ref": {
     "part": "Phần 9 – Rượu và ma túy",
     "section": "Luật đồng ý ngầm",
@@ -6113,7 +6077,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Yêu cầu bảo hiểm",
     "page": 76,
-    "quote": "$30.000 cho một người"
+    "quote": "$30.000 cho một người … $60.000 nếu có nhiều hơn một người … $15.000"
    },
    "sources": [
     "WOW"
@@ -6151,7 +6115,7 @@
     "part": "Phần 10 – Trách nhiệm tài chính, bảo hiểm và va chạm",
     "section": "Báo cáo va chạm",
     "page": 78,
-    "quote": "báo cáo cho dmv trong vòng 10 ngày"
+    "quote": "Vụ va chạm gây thiệt hại hơn $1.000 về tài sản"
    },
    "sources": [
     "DMV2",
@@ -6320,13 +6284,13 @@
    "status": "outdated",
    "source": "QZ",
    "claim": "Trẻ 5 tuổi nặng dưới 60 pound mới cần ghế trẻ em",
-   "note": "Quy định hiện nay: dưới 8 tuổi hoặc thấp hơn 4'9\" (Phần 8, tr. 67)."
+   "note": "Quy định hiện nay: dưới 8 tuổi hoặc thấp hơn 4'9\" (Phần 8, tr. 66)."
   },
   {
    "status": "conflict",
    "source": "WOW",
    "claim": "Luật Move Over: giảm 20 dặm/giờ dưới tốc độ giới hạn",
-   "note": "Sổ tay lái xe California chỉ nói: tránh sang làn khác hoặc chạy chậm lại; không có con số 20 dặm/giờ (Phần 7, tr. 50)."
+   "note": "Sổ tay lái xe California chỉ nói: tránh sang làn khác hoặc chạy chậm lại; không có con số 20 dặm/giờ (Phần 7, tr. 49)."
   },
   {
    "status": "conflict",
@@ -6338,7 +6302,7 @@
    "status": "conflict",
    "source": "WOW",
    "claim": "Sương mù dày: dùng đèn sương mù hoặc đèn gần",
-   "note": "Sổ tay lái xe: bật đèn cốt; không bao giờ lái chỉ với đèn đỗ xe hoặc đèn sương mù (Phần 8, tr. 65)."
+   "note": "Sổ tay lái xe: bật đèn cốt; không bao giờ lái chỉ với đèn đỗ xe hoặc đèn sương mù (Phần 8, tr. 64)."
   },
   {
    "status": "conflict",

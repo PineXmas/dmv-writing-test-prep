@@ -27,7 +27,9 @@
  },
  "numbering": {
   "lastNo": 206,
-  "retiredNos": [],
+  "retiredNos": [
+   76
+  ],
   "rule": "id = hidden permanent key (stats and saved tests use it; never change or reuse). no = number shown to people (#59). Renumbered once on Dec 20, 2026 (1.18.0): 1-206 in topic order, no gaps. New questions get lastNo+1; removed questions put their no in retiredNos and it is never reused. See docs/QUESTIONS.md."
  },
  "sourceUrls": {
@@ -1495,25 +1497,6 @@
    "sources": [
     "DUS",
     "WOW"
-   ],
-   "hot": false,
-   "official": false,
-   "status": "ok"
-  },
-  {
-   "id": "q-f91748",
-   "no": 76,
-   "topic": "scanning",
-   "choices": [
-    "a",
-    "b",
-    "c"
-   ],
-   "answer": "a",
-   "number": true,
-   "pool": 6,
-   "sources": [
-    "HB"
    ],
    "hot": false,
    "official": false,

@@ -20,7 +20,7 @@ Không cần đăng ký. Mở trên điện thoại hay máy tính đều làm �
 
 ## Trang này có gì
 
-- **206 câu hỏi, 14 chủ đề**, gồm đủ 40 câu trong 4 đề mẫu tiếng Việt của DMV. Câu nào cũng có giải thích, kèm số trang và trích dẫn từ Sổ tay hướng dẫn lái xe 2025.
+- **205 câu hỏi, 14 chủ đề**, gồm đủ 40 câu trong 4 đề mẫu tiếng Việt của DMV. Câu nào cũng có giải thích, kèm số trang và trích dẫn từ Sổ tay hướng dẫn lái xe 2025.
 - **Thi thử** theo độ tuổi: từ 18 tuổi làm 36 câu, đúng 30 câu là đạt; dưới 18 tuổi làm 46 câu, đúng 38 câu là đạt.
 - **Luyện nhanh 20 câu**, có đáp án ngay sau mỗi câu.
 - **Số cần nhớ:** 59 con số cần thuộc (tốc độ, khoảng cách, thời hạn, mức phạt), có bảng để học và đề riêng để luyện.
