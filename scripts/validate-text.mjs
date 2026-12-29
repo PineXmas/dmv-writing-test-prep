@@ -305,12 +305,13 @@ for (const l of LANGS) {
       if (l === 'es')
         for (const [a, b] of ['¿?', '¡!'])
           if (v.split(a).length !== v.split(b).length) err(k, `"${a}" and "${b}" don't match in "${v}"`);
-      if (!k.includes('section'))
-        for (const g of glossary)
-          for (const w of g.avoid?.[l] || [])
-            if (new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'iu').test(v))
-              err(k, `"${w}" is on the avoid list, use "${g[l]}": "${v}"`);
     }
+  for (const [k, v] of own)
+    if (!k.includes('section'))
+      for (const g of glossary)
+        for (const w of g.avoid?.[l] || [])
+          if (new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'iu').test(v))
+            err(k, `"${w}" is on the avoid list, use "${g[l]}": "${v}"`);
   if (l === 'es')
     for (const [p, t] of Object.entries(pages)) {
       const m = /[\p{L}]*f[bcdghjkmnpqvxz][\p{L}]*/iu.exec(t);

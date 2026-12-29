@@ -158,6 +158,14 @@ const cases = [
     'is on the avoid list',
   ],
   [
+    'a Vietnamese wording from the avoid list',
+    Q('vi'),
+    t => {
+      t[ID.q3].explain = 'Không được lái ban đêm (có một số ngoại lệ).';
+    },
+    'is on the avoid list',
+  ],
+  [
     'lost letters in the Spanish handbook',
     'handbook/es-2025-pages.json',
     h => {
