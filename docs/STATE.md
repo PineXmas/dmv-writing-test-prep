@@ -16,7 +16,6 @@ Milestone 2, the code split ([spec](specs/m2-code-split.md)), is live as 1.28.0.
 Small choices made without Pine's clear OK, one line each with why. Once settled they move to [archive/decisions-2026-12.md](archive/decisions-2026-12.md) (everything up to 1.27.1 is settled).
 - 1.27.2: when another tab saves stats, Câu hỏi refreshes its dots and counts but keeps the list's order and rows, so nobody loses their place. An open Ôn câu yếu box keeps its numbers too; the test it starts uses the latest stats.
 - 1.30.0: the English search hint is "Word or number", shorter than the Vietnamese one, so it isn't cut off on a phone.
-- 1.30.0: the picker's first row is the first language in the phone's own list that the app has; none = English.
 - 1.30.0: where the phone blocks saving, switching keeps the test, but Back right after a switch doesn't bring it back.
 - Known and left as is, a rare case: while "Bỏ bài đó?" is open in one tab, another tab swaps the unfinished test for a new one; "Bắt đầu bài mới" then drops that new one, because the check happens only once.
 

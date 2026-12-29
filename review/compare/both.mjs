@@ -10,6 +10,8 @@ export const OLD = page(BASE), NEW = page(process.env.CONTROL ? BASE : 'dist/vi'
 
 // Runs in the page: all that a person or a screen reader could notice, one line per element or text.
 // What 1.30.0 adds on purpose, left out on both sides: the globe with its list, and Ngôn ngữ in Cài đặt.
+// What it moves on purpose, moved on both sides: the dots in the folded Ghi chú, to the middle of their line.
+const MOVED = '.gprev .dot{margin:0!important}';
 const ADDED = ['go-lang', 'lang-list', 'lang-set'], ADDED_KEY = 'vndmv.lang';
 const read = ([ADDED, ADDED_KEY]) => {
   const out = [];
@@ -88,7 +90,7 @@ export async function openBoth(browser, urls, { scheme = 'light', seed = 2026122
     const context = await browser.newContext({ colorScheme: scheme }), errors = [];
     await context.clock.setFixedTime(new Date('2026-12-28T20:00:00Z'));
     await context.addInitScript(random, seed);
-    await context.addInitScript(ADDED => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = `${ADDED.map(id => '#' + id).join()}{display:none!important}#go-theme{margin-left:auto!important}`; document.head.append(s); }), ADDED);
+    await context.addInitScript(([ADDED, MOVED]) => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = `${ADDED.map(id => '#' + id).join()}{display:none!important}#go-theme{margin-left:auto!important}${MOVED}`; document.head.append(s); }), [ADDED, MOVED]);
     if (noteStays) await context.addInitScript(() => { const later = window.setTimeout; window.setTimeout = (f, ms, ...a) => later(f, ms === 4000 ? 1e9 : ms, ...a); }); // the 4 s note closes only on a tap
     const watch = p => { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); return p; };
     const page = watch(await context.newPage());

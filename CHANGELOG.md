@@ -8,6 +8,7 @@ The app in English beside Vietnamese, with the same questions, pages and rules (
 - Someone new chooses the language at the main address, with the phone's own already selected. People who already use the app stay in Vietnamese. A link to `/en/` or `/vi/` opens straight in that language.
 - The main address has its own title and picture on Google and in shared links: "California DMV Written Test Practice (Tiếng Việt)".
 - English texts that didn't fit: the title, "Dirt shoulder" in its picture, the question count in Progress, the text for search engines, the handbook note, the hint in the search box.
+- In the folded Ghi chú on Câu hỏi, all the symbols, the label and the arrow now share one middle line; the dots sat lower (Pine, Dec 29).
 - For developers: the browser tests run once per language, side by side.
 
 ## 1.29.0 — 2026-12-28

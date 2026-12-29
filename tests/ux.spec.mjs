@@ -95,6 +95,11 @@ test('7 Ghi chú folds to one line; its dots and icons sit by the arrow; a tap s
   await page.locator('#b-gfold summary').click();
   await expect(page.locator('#b-legend')).toContainText(ui('bank.scene'));
 });
+for (const colorScheme of ['light', 'dark']) test(`Ghi chú folded: its label, every dot and icon, and the arrow share one middle line (${colorScheme})`, async ({ page }) => {
+  await page.emulateMedia({ colorScheme }); await tab(page, 'bank').click();
+  const middles = await page.locator('#b-gfold summary > b, #b-gfold .gprev > *, #b-gfold .chev').evaluateAll(all => all.map(e => { const { top, bottom } = e.getBoundingClientRect(); return (top + bottom) / 2; }));
+  expect(middles).toHaveLength(8); expect(Math.max(...middles) - Math.min(...middles), `middles: ${middles}`).toBeLessThanOrEqual(0.5);
+});
 
 test('8 Cài đặt: the handbook note is short and plain', async ({ page }) => {
   await page.locator('#go-info2').click();

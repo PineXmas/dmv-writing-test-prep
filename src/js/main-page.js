@@ -44,10 +44,10 @@ const row = language => {
   return label;
 };
 const showPicker = () => {
-  // The phone's own language comes first, already chosen. A tap on another moves no rows (Pine, Dec 28).
+  // The order is always the same; the phone's own language is only chosen already (Pine, Dec 29).
   const mine = navigator.languages.map(l => l.split('-')[0]).find(l => all.includes(l)) || OTHER_LANGUAGE;
-  $('rows').append(...[mine, ...all.filter(l => l !== mine)].map(row));
-  $('rows').querySelector('input').checked = true;
+  $('rows').append(...all.map(row));
+  $('rows').querySelector(`[value="${mine}"]`).checked = true;
   choose(mine);
   $('choose').onsubmit = e => {
     e.preventDefault();

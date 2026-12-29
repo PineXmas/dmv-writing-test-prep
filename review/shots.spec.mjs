@@ -33,6 +33,7 @@ for (const scheme of ['light', 'dark']) test(`languages, ${scheme}`, async ({ pa
   await tab('nums'); await pic('L12-numbers-english'); await tab('home'); await page.locator('#go-info2').click(); await pic('L13-settings-english');
   await tab('bank'); await page.locator('#b-q').fill(`#${BANK.questions.find(q => q.img === 'park-no-curb').no}`); await page.locator('#b-list details summary').first().click(); await page.locator('#b-list figure.art').scrollIntoViewIfNeeded(); await pic('L14-dirt-shoulder');
   await page.goto(pageOf('vi') + '#about'); await pic('L15-settings');
+  for (const l of ['vi', 'en']) { await page.goto(`${pageOf(l)}#bank`); await page.evaluate(() => document.fonts.ready.then(() => 1)); await page.locator('#b-gfold').screenshot({ path: `review/out/${test.info().project.name}-L16-legend-${l}-${scheme}.png`, animations: 'disabled' }); }
 });
 
 test('tour', async ({ page }) => {

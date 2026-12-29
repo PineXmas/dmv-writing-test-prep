@@ -99,7 +99,7 @@ One new entry, `vndmv.lang`: `vi` or `en`. A single word like the theme, so no n
 | Switching on the result page | The same result in English; Làm đề khác works | tried |
 | The same, while another tab has a test going | As with a reload today: the result closes and Luyện thi opens | from the code |
 | A box is open (Dừng, Tự tạo đề) | The icon can't be tapped until it's closed, like sun/moon | from the code |
-| Phone in a third language | Both languages show, English first and selected | |
+| Phone in a third language | Both languages show, English selected (the order stays; Pine, Dec 29) | |
 | Saved language that isn't live (after going back a version) | Counts as none saved | |
 | iPhone home-screen icon | It keeps its own data, apart from Safari (as far as I know; no iPhone to try). Old icons stay in Vietnamese; a new one asks once more | not tried |
 | `/es` before Spanish is live | "Not found", as for any wrong address | |
@@ -132,7 +132,7 @@ Each step is its own commit on the branch, all tests green before the next.
 ## Checks that prove it's done
 Automatic, on GitHub, no AI.
 1. **Every browser test in both languages**, phone and desktop. They run side by side, so a release takes about as long as today. The `check` that the push check asks for turns green only when both are.
-2. **Vietnamese looks and works as in 1.28.2** in the first release: the comparison tool, picture by picture. In the second, only the icon and the setting are new.
+2. **Vietnamese looks and works as in 1.28.2** in the first release: the comparison tool, picture by picture. In the second, only the icon and the setting are new, and the dots in the folded Ghi chú sit in the middle of their line (Pine, Dec 29).
 3. **Update from the real 1.28.2** to 1.29.0, and from both to 1.30.0, with stats and a half-finished test: online, offline, slow; then back to the version before.
 4. **Switching**: in each kind of test, on every page, there and back, offline, two tabs, no storage, Back and Forward.
 5. **Main address**: new, old user, each saved language, old links with `#…`, no storage.
@@ -141,7 +141,7 @@ Automatic, on GitHub, no AI.
 
 ## Small choices
 Settled: Pine OK'd them on Dec 28, with 9 changed to Pine's form.
-1. The device's language comes first in the picker, already selected. Tapping another one doesn't move the rows. In the icon's list and the setting the order is always Tiếng Việt, English.
+1. The order is always Tiếng Việt, English: in the picker, the icon's list and the setting. In the picker the device's language is only selected already (Pine, Dec 29; before: it came first).
 2. Languages are written in their own name, with no flags: a flag is a country, not a language.
 3. The setting looks like Giao diện and sits above it in the same box (picture 4).
 4. A home-screen icon always opens the last chosen language. A new one is named in the language it's added from.

@@ -4,7 +4,7 @@ import { LANG, pageOf, wordsOf } from './lib/app.mjs';
 import { openSite } from './lib/site.mjs';
 import { LANGUAGES, liveLanguages } from '../scripts/lib/bank.mjs';
 
-const LOCALE = { vi: 'vi-VN', en: 'en-US', es: 'es-MX' }, HERE = wordsOf(LANG), THERE = wordsOf(LANG === 'en' ? 'vi' : 'en');
+const LOCALE = { vi: 'vi-VN', en: 'en-US', es: 'es-MX' }, ORDER = liveLanguages().map(l => LANGUAGES[l].name), HERE = wordsOf(LANG), THERE = wordsOf(LANG === 'en' ? 'vi' : 'en');
 let site, errors;
 test.beforeAll(async () => { site = await openSite(); });
 test.afterAll(() => site.close());
@@ -19,13 +19,12 @@ const set = (page, all) => page.evaluate(all => { localStorage.clear(); for (con
 const again = async (page, place = '') => { await page.goto('about:blank'); await page.goto(site.url + place); };
 const app = async (page, lang, place = '') => { await expect(page).toHaveURL(`${site.url}${lang}/${place}`); await expect(page.locator('html')).toHaveAttribute('lang', lang); await expect(page.locator('main')).toBeVisible(); };
 
-test('someone new: the phone\'s language is first and chosen; a tap on another chooses it and moves no rows; the button saves and opens it', async ({ page }) => {
+test('someone new: the languages always in the same order, the phone\'s own chosen; a tap on another chooses it and moves no rows; the button saves and opens it', async ({ page }) => {
   await page.goto(site.url); await expect(page.locator('#choose')).toBeVisible();
-  const order = [LANG, ...liveLanguages().filter(l => l !== LANG)].map(l => LANGUAGES[l].name);
-  expect(await names(page)).toEqual(order); await expect(chosen(page)).toHaveText(LANGUAGES[LANG].name); await reads(page, HERE);
+  expect(await names(page)).toEqual(ORDER); await expect(chosen(page)).toHaveText(LANGUAGES[LANG].name); await reads(page, HERE);
   for (const w of [HERE, THERE]) await expect(page.locator(`label[lang="${w.lang}"] small`)).toHaveText(w.ui('picker.about'));
   await page.locator(`label[lang="${THERE.lang}"]`).click();
-  expect(await names(page)).toEqual(order); await expect(chosen(page)).toHaveText(LANGUAGES[THERE.lang].name); await reads(page, THERE);
+  expect(await names(page)).toEqual(ORDER); await expect(chosen(page)).toHaveText(LANGUAGES[THERE.lang].name); await reads(page, THERE);
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]); // saved on the button, not before
   await page.locator('#go').click(); await app(page, THERE.lang); expect(await page.evaluate(() => localStorage.getItem('vndmv.lang'))).toBe(THERE.lang);
   await page.goBack(); await expect(page).toHaveURL('about:blank'); // the picker isn't behind the app
@@ -43,9 +42,9 @@ test('the picker fits every screen, can be used from the keyboard, and has room 
   await page.keyboard.press('Enter'); await app(page, THERE.lang);
 });
 
-test('a phone in a language the app doesn\'t have: all are offered, English first and chosen', async ({ browser }) => {
+test('a phone in a language the app doesn\'t have: all are offered in the same order, English chosen', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'zh-CN' }), page = watch(await context.newPage());
-  await page.goto(site.url); await expect(chosen(page)).toHaveText('English'); expect(await names(page)).toEqual(['English', ...liveLanguages().filter(l => l !== 'en').map(l => LANGUAGES[l].name)]);
+  await page.goto(site.url); await expect(chosen(page)).toHaveText('English'); expect(await names(page)).toEqual(ORDER);
   await context.close();
 });
 

@@ -138,7 +138,7 @@ a{color:var(--signtx)}
 .dot.g{background:var(--ok);border-color:var(--ok)}.dot.y{background:var(--warn);border-color:var(--warn)}.dot.r{background:var(--bad);border-color:var(--bad)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
-.legend .dot{margin:0}
+.legend .dot,.gprev .dot{margin:0}
 .dot.y{width:11px;height:10px;border:0;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.dot.r{border-radius:2px}
 .qmeta{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:.78rem;margin-left:6px;vertical-align:1px}
 .qmeta svg{width:15px;height:15px}
