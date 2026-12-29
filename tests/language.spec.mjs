@@ -63,7 +63,7 @@ test('the globe opens a list: names in their own language, always in the same or
   await expect(list.locator('button')).toHaveText(LANGS.map(l => LANGUAGES[l].name));
   await expect(list.locator('button:has(svg)')).toHaveText([LANGUAGES[LANG].name]); await expect(list.locator('[aria-pressed="true"]')).toHaveCount(1);
   for (const b of await list.locator('button').all()) { const r = await b.boundingBox(); expect(r.height).toBeGreaterThanOrEqual(44); expect(r.x + r.width).toBeLessThanOrEqual(page.viewportSize().width); }
-  await page.locator('#nums-intro').click(); await expect(list).toBeHidden();
+  await page.locator('#nums-intro').click({ position: { x: 5, y: 5 } }); await expect(list).toBeHidden();
   await globe.click(); await page.keyboard.press('Escape'); await expect(list).toBeHidden(); await expect(globe).toBeFocused();
   await globe.click(); await list.locator(`[data-lang="${LANG}"]`).click(); await expect(list).toBeHidden(); await isAt(page, HERE, '#nums'); // this language: nothing happens
   await tab(page, 'bank').click(); await globe.click(); await page.goBack(); await expect(page.locator('#v-nums')).toBeVisible(); await expect(list).toBeHidden();
@@ -166,14 +166,15 @@ test('offline: switching works, also in a test', async ({ page, context }) => {
   await context.setOffline(false);
 });
 
-test('offline before the phone has saved the other language: it stays, and a short note says why', async ({ page, context }) => {
-  await page.route('**/sw.js', r => r.abort()); await open(page); await page.locator('#go-rand').click(); await answer(page, HERE); const before = await testAt(page, HERE);
+test('offline before the phone has saved the other language: it stays, and a short note says why', async ({ browser }, info) => {
+  const context = await browser.newContext({ ...info.project.use, serviceWorkers: 'block' }), page = await context.newPage(); watch(page); // nothing is saved yet
+  await open(page); await page.locator('#go-rand').click(); await answer(page, HERE); const before = await testAt(page, HERE);
   await context.setOffline(true);
   await page.locator('#go-lang').click(); await page.locator(`#lang-list [data-lang="${THERE.lang}"]`).click();
   await expect(page.locator('#toast-t')).toHaveText(HERE.ui('nav.languageFailed', { name: LANGUAGES[THERE.lang].name }));
   await isAt(page, HERE, '#quiz'); expect(await testAt(page, HERE)).toEqual(before); expect(await saved(page, 'lang')).toEqual([LANG]);
   await context.setOffline(false); await switchTo(page, THERE); expect(await testAt(page, THERE)).toEqual(before);
-  errors = errors.filter(e => !/ERR_INTERNET_DISCONNECTED|ERR_FAILED/.test(e)); // the browser's own lines about it
+  errors = errors.filter(e => !/ERR_INTERNET_DISCONNECTED|ERR_FAILED/.test(e)); await context.close(); // the browser's own lines about it
 });
 
 for (const how of ['full', 'blocked']) test(`a phone that can save nothing (${how}): a switch keeps the test, its settings and the stats; a reload doesn't`, async ({ page }) => {

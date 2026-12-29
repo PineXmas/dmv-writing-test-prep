@@ -209,6 +209,12 @@ test('question bank: self-check hides answers, learn mode shows them', async ({ 
   await expect(again.locator('.opt.right')).toHaveCount(1);
 });
 
+test('Câu hỏi: the hint in the search box is never cut off', async ({ page }) => {
+  await tab(page, 'bank').click(); await page.evaluate(() => document.fonts.ready.then(() => true));
+  const [text, room] = await page.locator('#b-q').evaluate(e => { const s = getComputedStyle(e), c = document.createElement('canvas').getContext('2d'); c.font = s.font; return [c.measureText(e.placeholder).width, e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)]; });
+  expect(text).toBeLessThanOrEqual(room);
+});
+
 test('question bank filters and search', async ({ page }) => {
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();

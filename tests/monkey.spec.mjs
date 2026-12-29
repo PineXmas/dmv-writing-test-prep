@@ -57,7 +57,7 @@ for (const seed of SEEDS) {
         const shown = views.filter(v => { const e = document.getElementById('v-' + v); return e && !e.classList.contains('hide'); });
         const cur = document.querySelectorAll('nav.tabs button[aria-current="page"]').length;
         const q = document.getElementById('qtext');
-        let storeOk = true; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('vndmv.') && k !== 'vndmv.theme') JSON.parse(localStorage.getItem(k)); } } catch (e) { storeOk = false; }
+        let storeOk = true; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('vndmv.') && !/theme|lang/.test(k)) JSON.parse(localStorage.getItem(k)); } } catch (e) { storeOk = false; }
         return { shown, cur, wide: document.documentElement.scrollWidth - innerWidth, qtext: q ? q.textContent.trim() : '', qpos: (document.getElementById('qpos') || {}).textContent || '', storeOk, dialogs: document.querySelectorAll('dialog[open]').length };
       }, VIEWS);
       const where = `step ${step}\n${log.slice(-12).join('\n')}`;

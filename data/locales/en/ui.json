@@ -100,7 +100,7 @@
   "quote": "Quote:"
  },
  "bank": {
-  "search": "Search words or question number",
+  "search": "Word or number",
   "searchLabel": "Search questions",
   "filter": "Filter",
   "mode": "Mode",
