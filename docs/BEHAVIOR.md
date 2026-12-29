@@ -70,7 +70,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 Agreed for milestone 3 ([spec](specs/m3-english.md)). Vietnamese and English are live since 1.30.0.
 - **One page per language:** `/vi`, `/en`, later `/es`. The main address leads to the saved language, or to the picker.
 - **Picker:** only at the main address, on a first visit or with no saved data, always in the same order (Tiếng Việt, English), with the device's language already selected, or English when the app doesn't have it (Pine, Dec 29); "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). People who already use the app stay in Vietnamese and see no picker.
-- **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin.
+- **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin. One tap switches at once, with no confirm (Pine, Dec 29).
 - **A link to one language** (`/en`, `/vi`; Pine, Dec 28) opens in that language with no picker. For someone new it becomes their language; for others the saved language stays until they switch.
 - **The main address on Google, in shared links and in the title bar** while the picker shows (Pine, Dec 28): "California DMV Written Test Practice (Tiếng Việt)", with the app's main icon as the picture. No "English" in it; Español is added when it's live. `/vi` and `/en` keep their own titles and pictures. The English name says "Practice" everywhere, never "Prep".
 - **In the middle of a test,** switching keeps the test going. Stats and câu yếu carry over.
