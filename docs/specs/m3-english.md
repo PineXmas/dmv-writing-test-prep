@@ -1,10 +1,10 @@
 # Milestone 3: the English version
 
-**Status: written Dec 28, 2026. Questions 1 to 5 are answered; the others and Pine's OK are open. Nothing is built.**
+**Status: written Dec 28, 2026. Questions 1 to 6 are answered; the others and Pine's OK are open. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal
-People can use the whole app in English, with the same questions, pages and rules as in Vietnamese, and switch between the two at any moment without losing anything. Spanish can later be added the same way.
+People can use the whole app in English, with the same questions, pages and rules as in Vietnamese, and switch between the two at any moment without losing a test or stats. Spanish can later be added the same way.
 
 **Not in this milestone:** Spanish on screen, Android, the README and title review (after Spanish), search without accents (Spanish step), the merge block (its own step).
 
@@ -30,7 +30,7 @@ In this order. Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 | 3 | **English title** (picture 5): "DMV Written Test Practice" is too long beside two icons on a phone | **Answered: A**, a little smaller, on one line; two lines on narrow phones (Pine, Dec 28) | |
 | 4 | **Someone who uses Vietnamese opens a friend's `/en` link** | **Answered: A**, English opens, their own language stays Vietnamese until they switch themselves (Pine, Dec 28) | |
 | 5 | **Someone new opens an `/en` or `/vi` link**, from Google or a friend | **Answered: A**, straight into that language with no picker, and it becomes their language (Pine, Dec 28) | |
-| 6 | **Switching on Câu hỏi.** A plain switch works like a reload: the opened question closes and the filters clear | **A** keep the opened question, filters and sorting; only typed words clear, because they're in the other language. **B** like a reload | You wanted the icon to go back and forth, and reading one question in both languages is when people do that. Small extra work |
+| 6 | **Switching on Câu hỏi** | **Answered: B**, starts fresh, like a reload: the opened question closes, and search, filters and sorting clear (Pine, Dec 28: "B, start fresh") | |
 | 7 | **How the main address looks on Google and when shared.** Links people shared before all point there | **A** both languages: "Luyện thi viết DMV California · California DMV Written Test Practice", with a picture of the picker. **B** Vietnamese only, as today | It's now the door to both. `/vi` and `/en` each have their own title and picture |
 | 8 | **One release or two** | **A** two: first the new addresses and offline worker, Vietnamese only, nothing new on screen; then English. **B** all at once | The addresses and the worker are the only part that could lock someone out. Alone, they can be compared with today's app point by point |
 
@@ -39,7 +39,7 @@ In this order. Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 
 **Person who uses the app today.** Opens it as always, from the same link or home-screen icon, in Vietnamese. New for them: the language icon, and "Ngôn ngữ" above "Giao diện" in Cài đặt.
 
-**Switching** (icon or setting). The same page opens in the other language: same question, choice order and answers in a test; the same result; the same tab. It asks nothing. The choice is saved, so the main address and the home-screen icon open that language from then on.
+**Switching** (icon or setting). The same page opens in the other language: same question, choice order and answers in a test; the same result; the same tab. Câu hỏi starts fresh, like a reload. It asks nothing. The choice is saved, so the main address and the home-screen icon open that language from then on.
 
 **Back after switching** goes to the page before, in the language they're in now.
 
@@ -120,7 +120,7 @@ Each step is its own commit on the branch, all tests green before the next.
 | **2** | Worker: per page, slow screen in its own file, only its own copies | all offline tests on each page; update from 1.28.2 |
 | **3** | Addresses for Google and previews, manifest | tests |
 | | *With two releases: **1.29.0** goes live here, on Pine's word* | screens same as 1.28.2, picture by picture |
-| **4** | `language.js`, icon, setting, switching, Back, Câu hỏi keeps its place | new tests for every case above |
+| **4** | `language.js`, icon, setting, switching, Back | new tests for every case above |
 | **5** | Picker | tests |
 | **6** | English texts that don't fit | all tests in English |
 | **7** | Docs, full run, screenshots for Pine | Pine's word, then live as **1.30.0** |

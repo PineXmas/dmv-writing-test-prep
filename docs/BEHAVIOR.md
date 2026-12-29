@@ -70,6 +70,7 @@ Agreed for milestone 3 ([spec](specs/m3-english.md)); not in the app yet.
 - **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin.
 - **A link to one language** (`/en`, `/vi`; Pine, Dec 28) opens in that language with no picker. For someone new it becomes their language; for others the saved language stays until they switch.
 - **In the middle of a test,** switching keeps the test going. Stats and câu yếu carry over.
+- **On Câu hỏi,** switching starts fresh, like a reload: the opened question closes, and search, filters and sorting clear (Pine, Dec 28).
 - **Offline:** the phone saves every language, so switching works without internet.
 - **A language goes live only when complete.** A new question waits until all languages have it.
 
