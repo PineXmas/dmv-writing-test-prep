@@ -152,5 +152,8 @@ Settled: Pine OK'd them on Dec 28, with 9 changed to Pine's form.
 9. The main address's text under its title (Pine's form): "California DMV written test practice (Luyện thi viết bằng lái xe California)". A Spanish phrase joins the parentheses in milestone 4; Pine was shown "Práctica del examen escrito del DMV de California"; the app's Spanish says "teórico", so settle the word then.
 10. Its preview picture is the icon in the middle of a plain card, 1200 x 630, because chat apps cut a square one.
 
+11. The English search hint is plain "Search" (Pine, Dec 29).
+12. Where the phone blocks saving, Back right after a switch doesn't bring the test back (Pine, Dec 29: ok).
+
 ## Usage
 $15 to $30 for the build, based on milestone 2 (about $17) plus the worker and running everything in two languages. *This is a low-confidence hypothesis to explore, not a confirmed fact.* An independent code review like last time isn't in it (about $10 to $20 then). I report after steps 3 and 5.

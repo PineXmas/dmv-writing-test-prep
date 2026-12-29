@@ -141,3 +141,7 @@ Moved from STATE.md "Waiting on Pine" (1.7.0 to 1.24.1); all confirmed as they a
 - When a phone can't save in one tab and another tab does save, the other tab's save wins, so tries that only the first tab counted go.
 - Leaving an old result keeps the test's settings only when another tab has an unfinished test saved, not just its key.
 - The note "Bài thi đã được lưu…" also shows when the phone couldn't save. It's true until the page is closed.
+
+## Settled by Pine for 1.30.0 (Dec 29 2026)
+- The English search hint is plain "Search", as in other apps ("just make it familiar hints like everywhere else"). Vietnamese keeps its own.
+- Where the phone blocks saving, switching the language keeps the test, but Back right after a switch doesn't bring it back ("ok").
