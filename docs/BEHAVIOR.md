@@ -67,7 +67,7 @@ A server error counts as a failed download. The screen shows only when a new ver
 Agreed for milestone 3 ([spec](specs/m3-english.md)); not in the app yet.
 - **One page per language:** `/vi`, `/en`, later `/es`. The main address leads to the saved language, or to the picker.
 - **Picker:** on a first visit or with no saved data, with the device's language already selected; "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). People who already use the app stay in Vietnamese and see no picker.
-- **Switching:** an icon at the top right beside the sun/moon icon, and in Cài đặt & Thông tin.
+- **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin.
 - **In the middle of a test,** switching keeps the test going. Stats and câu yếu carry over.
 - **Offline:** the phone saves every language, so switching works without internet.
 - **A language goes live only when complete.** A new question waits until all languages have it.

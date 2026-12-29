@@ -1,6 +1,6 @@
 # Milestone 3: the English version
 
-**Status: written Dec 28, 2026. Questions 1 and 1b are answered; the others and Pine's OK are open. Nothing is built.**
+**Status: written Dec 28, 2026. Questions 1, 1b and 2 are answered; the others and Pine's OK are open. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -26,7 +26,7 @@ In this order. Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 |---|---|---|---|
 | 1 | **Picker** (picture 1) | **Answered: B**, choose, then Continue (Pine, Dec 28: "Do B, and change the check image by something more relevant") | |
 | 1b | **The image above "Chọn ngôn ngữ"**, in place of the check (picture 1b) | **Answered: speech bubbles**, "ă" and "A" (Pine, Dec 28: "Choose speech bubbles") | |
-| 2 | **Icon** (picture 2). Pine asked about flags that show the current language | **B** the globe with "VI" or "EN" beside it, opens a short list. **A** the globe alone, same list. **C** only "VI" or "EN", switches at once. Flags: not advised | B shows the current language, as Pine wants, and the list has room for Spanish. The English title still fits on one line beside it (question 3, A). C stops working with three languages. A flag is a country, not a language, and the Vietnamese one is a sensitive choice in California |
+| 2 | **Icon** (picture 2) | **Answered: A**, the globe alone, opens a short list with a ✓ at the current language (Pine, Dec 28: "A, globe only"). Flags were looked at and dropped | |
 | 3 | **English title** (picture 5): "DMV Written Test Practice" is too long beside two icons on a phone | **A** a little smaller, one line. **B** same size, two lines. **C** a shorter name, "DMV Test Practice" | Keeps the name and the height of the top |
 | 4 | **Someone who uses Vietnamese opens a friend's `/en` link** | **A** English opens, their own language stays Vietnamese until they switch. **B** English opens and becomes their language. **C** Vietnamese opens anyway | A link shows what it says, and one tap on it shouldn't change their settings |
 | 5 | **Someone new opens an `/en` or `/vi` link**, from Google or a friend. The rule says "picker on a first visit" | **A** straight into that language, no picker; it becomes their language. **B** the picker first | They already chose by the link. The picker is for the main address, which says nothing about the language |
