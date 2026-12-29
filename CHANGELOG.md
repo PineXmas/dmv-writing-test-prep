@@ -2,7 +2,7 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
-## 1.30.0 — not live yet
+## 1.30.0 — 2026-12-29
 The app in English beside Vietnamese, with the same questions, pages and rules (Pine, Dec 28; [spec](docs/specs/m3-english.md)).
 - A globe at the top right, beside the sun/moon icon, switches the language at any moment, also offline; so does Ngôn ngữ in Cài đặt. A test goes on at the same question with its answers, and stats and câu yếu carry over. Câu hỏi starts fresh.
 - Someone new chooses the language at the main address, with the phone's own already selected. People who already use the app stay in Vietnamese. A link to `/en/` or `/vi/` opens straight in that language.

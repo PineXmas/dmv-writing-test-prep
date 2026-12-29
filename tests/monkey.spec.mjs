@@ -47,8 +47,9 @@ for (const seed of SEEDS) {
           const type = await el.getAttribute('type');
           if (type === 'search' || type === 'text' || !type) await el.fill(pick(WORDS)); else await el.click({ timeout: 4000 });
         } else {
-          // Must be tappable: a covered or frozen control fails here, with the step log.
-          await el.click({ timeout: 4000 }).catch(e => { throw new Error(`could not tap ${desc} at step ${step}\n${log.slice(-12).join('\n')}\n${e.message}`); });
+          // Must be tappable: a covered or frozen control fails here, with the step log. The short
+          // note closes by itself, so its button may be gone by the time of the tap.
+          await el.click({ timeout: 4000 }).catch(async e => { if (desc.includes('#toast-x') && !(await el.isVisible())) return; throw new Error(`could not tap ${desc} at step ${step}\n${log.slice(-12).join('\n')}\n${e.message}`); });
         }
       }
 
