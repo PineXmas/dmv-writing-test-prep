@@ -331,41 +331,54 @@ test('nothing is wider than the screen', async ({ page }) => {
 
 test('offline files for the GitHub Pages copy are built and versioned', async () => {
   const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
-  const manifest = JSON.parse(readFileSync(resolve('dist/manifest.webmanifest'), 'utf8'));
-  expect(manifest.start_url).toBe('./');
+  const manifest = JSON.parse(readFileSync(resolve('dist', LANG, 'manifest.webmanifest'), 'utf8'));
+  expect([manifest.start_url, manifest.scope, manifest.lang, manifest.name]).toEqual(['../', '../', LANG, ui('app.name')]); // a home-screen icon opens the main address, so the last chosen language
+  expect(readFileSync(resolve('dist', LANG, 'slow.html'), 'utf8')).toContain(ui('offline.slow'));
+  expect(JSON.parse(readFileSync(resolve('dist/version.json'), 'utf8')).pages[LANG]).toBe(createHash('sha256').update(readFileSync(resolve('dist', LANG, 'index.html'))).digest('hex').slice(0, 16));
   expect(readFileSync(resolve('dist/sw.js'), 'utf8')).toContain(`vndmv-${version}`);
   expect(readFileSync(resolve('dist/icon.svg'), 'utf8')).toContain('<svg');
-  expect(readFileSync(resolve('dist/index.html'), 'utf8')).toContain(ui('nav.version', { v: version }));
+  expect(readFileSync(resolve('dist', LANG, 'index.html'), 'utf8')).toContain(ui('nav.version', { v: version }));
+});
+
+test('the main page leads to the app, at the same page, also from disk', async ({ page }) => {
+  await page.goto(PAGE.replace(`/${LANG}/index.html`, '/index.html#bank'));
+  await expect(page.locator('#v-bank')).toBeVisible();
+  expect(page.url()).toBe(PAGE + '#bank');
 });
 
 test.describe('served over http like GitHub Pages', () => {
-  let server, base, delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0, sent = 0, down = false, maxAge = 0; // down: the page answers 503; maxAge: browsers may keep files that many seconds, as GitHub Pages allows; pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway (after 0.5 s, or that many ms); slowFiles: everything but the page waits
+  // The test copy of the site (npm test makes it in .test-site/) holds every language, live or not.
+  let server, site, base, only = '', delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0, sent = 0, down = false, maxAge = 0; // only: the one language whose page is new or slow (every one when empty); down: the page answers 503; maxAge: browsers may keep files that many seconds, as GitHub Pages allows; pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway (after 0.5 s, or that many ms); slowFiles: everything but the page waits
+  const ALL = ['vi', 'en', 'es'], OTHER = LANG === 'en' ? 'vi' : 'en';
   test.beforeAll(async () => {
     const http = await import('node:http');
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+    const read = path => readFileSync(resolve('.test-site', '.' + path));
     server = http.createServer((req, res) => {
       if (maxAge) res.setHeader('cache-control', `max-age=${maxAge}`);
-      const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
-      const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
-      const marked = b => mark ? Buffer.from(b.toString().replace('</body>', mark + '</body>')) : b;
-      if (file.endsWith('version.json')) { // the build's version.json, but for the page this server sends now
-        const fp = createHash('sha256').update(marked(readFileSync(resolve('dist/index.html')))).digest('hex').slice(0, 16);
-        const send = () => { if (vmode === 'missing') { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': 'application/json' }); res.end(vmode === 'broken' ? '{not json' : JSON.stringify({ fp })); };
+      let path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
+      if (ALL.includes(path.slice(1))) { res.writeHead(301, { location: `/app${path}/` }); return res.end(); } // as GitHub Pages does
+      if (path.endsWith('/')) path += 'index.html';
+      const lang = ALL.find(l => path === `/${l}/index.html`), page = !!lang && (!only || lang === only); // a language page; the main page counts as a file
+      const marked = (b, l) => mark && (!only || l === only) ? Buffer.from(b.toString().replace('</body>', mark + '</body>')) : b;
+      if (path === '/version.json') { // the build's version.json, but for the pages this server sends now
+        const pages = Object.fromEntries(ALL.map(l => [l, createHash('sha256').update(marked(read(`/${l}/index.html`), l)).digest('hex').slice(0, 16)]));
+        const send = () => { if (vmode === 'missing') { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': 'application/json' }); res.end(vmode === 'broken' ? '{not json' : JSON.stringify({ pages })); };
         return delay ? setTimeout(send, delay) : send();
       }
-      try { let body = readFileSync(file); if (file.endsWith('index.html')) { hits++; if (vmode !== 'stale') body = marked(body); }
-        const head = () => res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream', 'content-length': body.length });
-        const page = file.endsWith('index.html');
+      try { let body = read(path); if (lang) { hits++; if (vmode !== 'stale') body = marked(body, lang); }
+        const type = types[path.slice(path.lastIndexOf('.'))] || 'application/octet-stream';
+        const head = () => res.writeHead(200, { 'content-type': type, 'content-length': body.length });
         if (page && down) { res.writeHead(503); return res.end('server error'); }
         if (page && (stall || cut)) { head(); res.write(body.subarray(0, body.length >> 1)); if (cut) return setTimeout(() => res.destroy(), cut === true ? 500 : cut); return setTimeout(() => res.end(body.subarray(body.length >> 1)), stall); }
         if (page && pageDelay) return setTimeout(() => { head(); res.end(body); }, pageDelay);
-        if (!page && slowFiles && !file.endsWith('sw.js') && !file.endsWith('version.json')) return setTimeout(() => { head(); res.end(body); }, slowFiles);
+        if (!page && slowFiles && path !== '/sw.js') return setTimeout(() => { head(); res.end(body); }, slowFiles);
         if (delay) return setTimeout(() => { head(); res.end(body); if (page) sent++; }, delay);
-        res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); }
-      catch { res.writeHead(404); res.end(); }
+        res.writeHead(200, { 'content-type': type }); res.end(body); }
+      catch { res.writeHead(404); res.end('no such file'); }
     });
     await new Promise(r => server.listen(0, 'localhost', r));
-    base = `http://localhost:${server.address().port}/app/`;
+    site = `http://localhost:${server.address().port}/app/`; base = `${site}${LANG}/`;
   });
   test.afterAll(() => server.close());
 
@@ -389,7 +402,7 @@ test.describe('served over http like GitHub Pages', () => {
     await page.reload();
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   };
-  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; stall = 0; cut = false; slowFiles = 0; pageDelay = 0; vmode = ''; down = false; maxAge = 0; } };
+  const slow = async (page, ms, run) => { delay = ms; mark = '<!--newer-copy-->'; try { await run(); } finally { delay = 0; mark = ''; stall = 0; cut = false; slowFiles = 0; pageDelay = 0; vmode = ''; down = false; maxAge = 0; only = ''; } };
   const newest = page => page.evaluate(() => document.documentElement.outerHTML.includes('newer-copy'));
 
   // The six rules (Pine, Dec 24): 1 same = saved at once; 2 new within 5 s = it opens; 3 new not finished at 5 s = the
@@ -512,7 +525,7 @@ test.describe('served over http like GitHub Pages', () => {
     await installed(page);
     await slow(page, 0, async () => {
       slowFiles = 20000;
-      const ms = await page.evaluate(async () => { const t = performance.now(); await Promise.all(['manifest.webmanifest', 'icon.svg'].map(f => fetch(f).then(r => r.text()))); return performance.now() - t; });
+      const ms = await page.evaluate(async () => { const t = performance.now(); await Promise.all(['manifest.webmanifest', '../icon.svg'].map(f => fetch(f).then(r => r.text()))); return performance.now() - t; });
       expect(ms).toBeLessThan(2000);
       await page.reload();
       await expect.poll(() => page.evaluate(() => document.fonts.check('16px "Be Vietnam Pro"') && document.fonts.status === 'loaded'), { timeout: 3000 }).toBe(true);
@@ -619,7 +632,7 @@ test('settings shows the release version from package.json', async ({ page }) =>
   await expect(page.locator('#go-info2')).toHaveText(ui('home.settings'));
   await page.locator('#go-info2').click();
   await expect(page.locator('#version')).toHaveText(ui('nav.version', { v: version }));
-  expect(readFileSync(resolve('dist/index.html'), 'utf8')).not.toContain('__VERSION__');
+  expect(readFileSync(resolve('dist', LANG, 'index.html'), 'utf8')).not.toContain('__VERSION__');
 });
 
 test('question numbers never show during a test', async ({ page }) => {
@@ -804,6 +817,69 @@ test('sun/moon icon follows the phone when the theme is "Theo máy", and only th
   }
   await page.evaluate(() => document.querySelector('[data-th=""]').click()); await icon('moon'); // back to "Theo máy"
   await phone('dark'); await icon('sun');
+
+  // One worker for all pages (milestone 3): each language by itself, and the main page always from the saved copy.
+  const start = page => page.locator('#go-rand');
+  const shows = async (page, lang) => { await expect(start(page)).toBeVisible(); expect(await page.locator('html').getAttribute('lang')).toBe(lang); };
+  test('offline: every language, the main address with its #page, and /en without the last slash', async ({ page, context }) => {
+    await installed(page);
+    await context.setOffline(true);
+    for (const l of ALL) for (const end of ['/', '', '/index.html', '/?fbclid=abc']) { await page.goto(`${site}${l}${end}`); await shows(page, l); expect(new URL(page.url()).pathname).toBe(`/app/${l}${end === '/index.html' ? end : '/'}`); }
+    await page.goto('about:blank'); await page.goto(`${site}#bank`);
+    await expect(page.locator('#v-bank')).toBeVisible(); expect(page.url()).toBe(`${site}vi/#bank`);
+    await context.setOffline(false);
+  });
+
+  test('a new version of one language: the other opens its saved page with no download, and is never handed the wrong page', async ({ page }) => {
+    await installed(page);
+    await slow(page, 0, async () => {
+      only = OTHER; hits = 0;
+      await page.reload(); await shows(page, LANG); expect(hits).toBe(0); expect(await newest(page)).toBe(false);
+      await page.goto(`${site}${OTHER}/`); await shows(page, OTHER); expect(hits).toBe(1); expect(await newest(page)).toBe(true);
+      await page.goto(base); await shows(page, LANG); expect(hits).toBe(1); expect(await newest(page)).toBe(false);
+    });
+  });
+
+  test('slow network in two languages: each slow screen is in its own language, and a choice counts only for its own page', async ({ page, context }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    const two = await context.newPage(); await two.goto(`${site}${OTHER}/`); await shows(two, OTHER);
+    await slow(page, 0, async () => {
+      pageDelay = 30000;
+      for (const p of [page, two]) p.reload().catch(() => {});
+      for (const p of [page, two]) await expect(p.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
+      expect([await page.locator('html').getAttribute('lang'), await two.locator('html').getAttribute('lang')]).toEqual([LANG, OTHER]);
+      await expect(page.locator('#sw-h')).toHaveText(ui('offline.slow'));
+      await page.locator('#sw-wait').click(); await two.locator('#sw-saved').click();
+      await shows(two, OTHER); expect(await newest(two)).toBe(false);
+      await page.waitForTimeout(1000); await expect(start(page)).toHaveCount(0); // still waiting for its own page
+    });
+    await two.close();
+  });
+
+  test('main address: opens at once from the saved copy, also on a slow network', async ({ page }) => {
+    test.setTimeout(60000);
+    await installed(page);
+    await slow(page, 0, async () => {
+      mark = ''; slowFiles = 20000; // the pages are the same, everything else crawls
+      const t = Date.now(); await page.goto(site); await shows(page, 'vi'); expect(Date.now() - t).toBeLessThan(4000);
+    });
+  });
+
+  test("the worker removes this app's older copies and no other site's", async ({ page }) => {
+    await page.goto(base); await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); for (const k of ['vndmv-1.28.2', 'another-site-1']) await caches.open(k); });
+    await page.goto('about:blank'); await page.goto(base);
+    const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
+    await expect.poll(() => page.evaluate(() => caches.keys().then(k => k.sort())), { timeout: 10000 }).toEqual(['another-site-1', `vndmv-${version}`]);
+  });
+
+  test('an address that is no page of the app shows what the site answers', async ({ page }) => {
+    await installed(page);
+    const answer = await page.goto(`${site}fr/`);
+    expect(answer.status()).toBe(404); await expect(page.locator('body')).toHaveText('no such file');
+    errors = errors.filter(e => !/404/.test(e)); // the browser's own line about it
+  });
 });
 
 // Pine (Dec 16): basic on-page SEO so search engines and link previews describe the page well.
@@ -831,7 +907,7 @@ test('search and link-preview basics are in place', async ({ page }) => {
   expect(png.readUInt32BE(16)).toBe(1200); expect(png.readUInt32BE(20)).toBe(630);
   expect(readFileSync(resolve('dist/robots.txt'), 'utf8')).toContain(`Sitemap: ${homepage}sitemap.xml`);
   expect(readFileSync(resolve('dist/sitemap.xml'), 'utf8')).toContain(`<loc>${homepage}</loc>`);
-  expect(readFileSync(resolve('dist/index.html'), 'utf8')).not.toMatch(/__SITE__|__COUNT__/);
+  for (const f of ['.', LANG]) expect(readFileSync(resolve('dist', f, 'index.html'), 'utf8')).not.toMatch(/__[A-Z]+__/);
 });
 
 test('every picture the README shows is published with the site', async () => {
@@ -845,7 +921,7 @@ test('the handbook is always named "Sổ tay hướng dẫn lái xe" or, where s
   // Pine's rule (Dec 17 2026): the DMV's own Vietnamese name, never a bare "sổ tay".
   test.skip(LANG !== 'vi', 'a rule for the Vietnamese name');
   const { readFileSync } = await import('node:fs');
-  const built = readFileSync('dist/index.html', 'utf8') + readFileSync('README.md', 'utf8');
+  const built = readFileSync(`dist/${LANG}/index.html`, 'utf8') + readFileSync('README.md', 'utf8');
   const bare = [...built.matchAll(/.{0,30}[Ss]ổ [Tt]ay(?! (hướng dẫn )?lái xe).{0,20}/g)].map(m => m[0]);
   expect(bare).toEqual([]);
 });
@@ -1038,7 +1114,7 @@ test('fonts are stored in the site: nothing loads from other sites, headings use
   expect(loaded).toContain('Overpass');
   expect(loaded).toContain('Be Vietnam Pro');
   const sw = readFileSync(resolve('dist/sw.js'), 'utf8');
-  for (const f of readdirSync(resolve('dist/fonts')).filter(f => f.endsWith('.woff2'))) expect(sw).toContain(`./fonts/${f}`);
+  for (const f of readdirSync(resolve('dist/fonts')).filter(f => f.endsWith('.woff2'))) expect(sw).toContain(`"fonts/${f}"`);
 });
 
 test('Về mặc định sits in the Tự tạo đề header, only when something changed', async ({ page }) => {

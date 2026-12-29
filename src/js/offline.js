@@ -1,5 +1,6 @@
 // Offline and "add to home screen": only on the GitHub Pages copy (and localhost, for the offline test). Other copies
-// (opened from disk or in a frame) skip it. The worker itself is src/static/sw.js.
+// (opened from disk or in a frame) skip it. The worker (src/static/sw.js) sits beside the language folders and
+// serves all of them.
 const isSite = location.protocol === 'https:' && /\.github\.io$/.test(location.hostname);
 
 export const startOffline = () => {
@@ -8,5 +9,5 @@ export const startOffline = () => {
   link.rel = 'manifest';
   link.href = 'manifest.webmanifest';
   document.head.append(link);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
 };

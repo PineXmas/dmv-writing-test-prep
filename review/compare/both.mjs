@@ -3,25 +3,21 @@ import { test as base, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { toNewest } from '../../src/js/save-formats.js';
-import { ui } from '../../tests/lib/app.mjs';
 import { BASE } from './base.mjs';
 
 const page = d => pathToFileURL(resolve(d, 'index.html')).href;
-export const OLD = page(BASE), NEW = page(process.env.CONTROL ? BASE : 'dist'); // CONTROL=1: 1.27.3 beside itself, to see what the browser alone does
-const TOPICS = ['signs', 'lanes', 'rightOfWay', 'speed', 'scanning', 'freeway', 'parking', 'lights', 'weather', 'sharing', 'safety', 'license', 'alcohol', 'insurance'].map(k => [k, ui(`topics.${k}`)]);
+export const OLD = page(BASE), NEW = page(process.env.CONTROL ? BASE : 'dist/vi'); // CONTROL=1: 1.28.2 beside itself, to see what the browser alone does
 
 // Runs in the page: all that a person or a screen reader could notice, one line per element or text.
-// data-t and data-topic hold a topic's name in 1.27.3; a key counts as that name.
-const read = topics => {
-  const names = Object.fromEntries(topics), out = [], attr = (n, v) => (n === 'data-t' || n === 'data-topic' ? names[v] ?? v : v);
+const read = () => {
+  const out = [];
   // The height of the header matters on the test page only; elsewhere it depends on when the browser says "resize".
   const testing = document.body.classList.contains('testing');
   // An empty class is no class: a late scroll event can leave one behind.
   const walk = (e, d) => {
     if (e.nodeType === 3) { if (e.data.trim()) out.push(' '.repeat(d) + JSON.stringify(e.data)); return; }
     if (e.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(e.tagName)) return; // files.mjs compares the styles
-    const a = [...e.attributes].filter(x => x.name !== 'class' || x.value).filter(x => testing || e !== document.documentElement || x.name !== 'style').map(x => `${x.name}=${JSON.stringify(attr(x.name, x.value))}`).sort().join(' ');
+    const a = [...e.attributes].filter(x => x.name !== 'class' || x.value).filter(x => testing || e !== document.documentElement || x.name !== 'style').map(x => `${x.name}=${JSON.stringify(x.value)}`).sort().join(' ');
     const live = /^(INPUT|SELECT)$/.test(e.tagName) ? ` value=${JSON.stringify(e.value)} checked=${!!e.checked}` : '';
     out.push(`${' '.repeat(d)}<${e.tagName.toLowerCase()} ${a}>${live}${e.disabled ? ' off' : ''}${e === document.activeElement ? ' focus' : ''}`);
     for (const c of e.childNodes) walk(c, d + 1);
@@ -31,11 +27,9 @@ const read = topics => {
   return { screen: out, place: { title: document.title, hash: location.hash, steps: history.length, y: Math.round(scrollY) }, saved };
 };
 
-const firstDiff = (a, b) => { let i = 0; while (a[i] === b[i]) i++; return `line ${i}\n  1.27.3: ${a.slice(Math.max(0, i - 2), i + 2).join('\n          ')}\n  new:    ${b.slice(Math.max(0, i - 2), i + 2).join('\n          ')}`; };
+const firstDiff = (a, b) => { let i = 0; while (a[i] === b[i]) i++; return `line ${i}\n  1.28.2: ${a.slice(Math.max(0, i - 2), i + 2).join('\n          ')}\n  new:    ${b.slice(Math.max(0, i - 2), i + 2).join('\n          ')}`; };
 
-// Saved data counts as the same when 1.27.3's, run through the conversion, equals the new one.
-const PARTS = { 'vndmv.stats.v2': 'stats', 'vndmv.quiz.v2': 'quiz', 'vndmv.setup.v1': 'setup', 'vndmv.result.v1': 'result' };
-const newest = (key, text) => { if (!PARTS[key] || text == null) return text; try { return toNewest(PARTS[key], JSON.parse(text)) ?? text; } catch { return text; } };
+const parsed = text => { try { return JSON.parse(text); } catch { return text; } };
 
 export class Both {
   constructor(sides) { this.sides = sides; }
@@ -46,15 +40,15 @@ export class Both {
     if (a.screen.join('\n') !== b.screen.join('\n')) return `the page differs at ${firstDiff(a.screen, b.screen)}`;
     if (JSON.stringify(a.place) !== JSON.stringify(b.place)) return `the place differs: ${JSON.stringify(a.place)} / ${JSON.stringify(b.place)}`;
     const keys = [...new Set([...Object.keys(a.saved), ...Object.keys(b.saved)])];
-    for (const k of keys) if (!isDeepStrictEqual(newest(k, a.saved[k]), newest(k, b.saved[k]))) return `the saved data differs in ${k}:\n  1.27.3: ${a.saved[k]}\n  new:    ${b.saved[k]}`;
-    const [x, y] = this.sides.map(s => s.errors.join()); if (x || y) return `script errors: 1.27.3 "${x}", new "${y}"`;
+    for (const k of keys) if (!isDeepStrictEqual(parsed(a.saved[k]), parsed(b.saved[k]))) return `the saved data differs in ${k}:\n  1.28.2: ${a.saved[k]}\n  new:    ${b.saved[k]}`;
+    const [x, y] = this.sides.map(s => s.errors.join()); if (x || y) return `script errors: 1.28.2 "${x}", new "${y}"`;
   }
   // A few tries, because a timer or a scroll event can reach one page a moment later.
   async retry(what, check) { let bad; for (let k = 0; k < 8; k++) { bad = await check(); if (!bad) return; await new Promise(r => setTimeout(r, 150)); } throw new Error(`${what}: ${bad}`); }
   // saved: false leaves the saved data out; scroll: false when Playwright itself scrolled to reach something, which can end a few pixels apart
   same(what, { scroll = true, saved = true } = {}) {
     return this.retry(what, async () => {
-      const got = await this.do(p => p.evaluate(read, TOPICS));
+      const got = await this.do(p => p.evaluate(read));
       if (!scroll) for (const s of got) { s.place.y = 0; s.screen = s.screen.map(l => l.startsWith(' <body') ? l.replace(/ ?\bscrolled\b/, '').replace('class=""', '') : l); }
       if (!saved) for (const s of got) s.saved = {};
       return this.compareState(got);
@@ -79,7 +73,7 @@ export class Both {
     await this.same(what);
     let pics;
     try { await this.retry(what, async () => { pics = await this.do(p => (opt.at ? p.locator(opt.at).first() : p).screenshot({ animations: 'disabled', ...(opt.at ? {} : { fullPage: !!opt.full }) })); return pics[0].equals(pics[1]) ? null : `the pixels differ: ${await this.where(pics)}`; }); }
-    catch (e) { for (const [i, n] of ['1.27.3', 'new'].entries()) await base.info().attach(`${what} ${n}.png`, { body: pics[i], contentType: 'image/png' }); throw e; }
+    catch (e) { for (const [i, n] of ['1.28.2', 'new'].entries()) await base.info().attach(`${what} ${n}.png`, { body: pics[i], contentType: 'image/png' }); throw e; }
   }
 }
 

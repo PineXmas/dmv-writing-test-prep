@@ -1,5 +1,5 @@
 // Saved data between versions (docs/BEHAVIOR.md, Save formats). tests/saves/ holds a sample of each older format;
-// review/compare/saves.spec.mjs proves that 1.27.3 really saves format 1 like this.
+// the comparison made for 1.28.0 proved that 1.27.3 really saves format 1 like this.
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

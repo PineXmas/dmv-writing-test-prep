@@ -2,10 +2,10 @@
   "name": {{json:app.name}},
   "short_name": {{json:app.short}},
   "lang": "{{lang}}",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "../",
+  "scope": "../",
   "display": "standalone",
   "background_color": "#e8ece7",
   "theme_color": "#0b6a3e",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "icons": [{ "src": "../icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }

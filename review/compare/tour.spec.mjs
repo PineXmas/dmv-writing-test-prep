@@ -118,15 +118,15 @@ for (const scheme of ['light', 'dark']) {
     for (const p of second) await p.close();
 
     const servers = [], urls = [];
-    for (const dir of [BASE, 'dist']) {
+    for (const [dir, at] of [[BASE, ''], ['dist', 'vi/']]) {
       const s = { slow: false }; servers.push(s);
       s.server = createServer((req, res) => {
-        const f = req.url.split('?')[0].replace(/^\/app\//, '') || 'index.html'; let body; try { body = readFileSync(resolve(dir, f)); } catch { res.writeHead(404); return res.end(); }
-        if (s.slow && f === 'version.json') body = '{"fp":"a-newer-one"}';
+        const f = req.url.split('?')[0].replace(/^\/app\//, '').replace(/(^|\/)$/, '$1index.html'); let body; try { body = readFileSync(resolve(dir, f)); } catch { res.writeHead(404); return res.end(); }
+        if (s.slow && f === 'version.json') body = '{"fp":"a-newer-one","pages":{"vi":"a-newer-one"}}';
         const send = () => { res.writeHead(200, { 'content-type': { html: 'text/html; charset=utf-8', js: 'text/javascript', svg: 'image/svg+xml' }[f.split('.').pop()] || 'application/octet-stream' }); res.end(body); };
-        if (s.slow && f === 'index.html') setTimeout(send, 20000); else send();
+        if (s.slow && f === `${at}index.html`) setTimeout(send, 20000); else send();
       });
-      await new Promise(r => s.server.listen(0, 'localhost', r)); urls.push(`http://localhost:${s.server.address().port}/app/`);
+      await new Promise(r => s.server.listen(0, 'localhost', r)); urls.push(`http://localhost:${s.server.address().port}/app/${at}`);
     }
     try {
       const w = await open({ scheme }, urls);
@@ -134,7 +134,7 @@ for (const scheme of ['light', 'dark']) {
       await w.same('served over http');
       for (const s of servers) s.slow = true;
       await w.do(p => { p.reload().catch(() => {}); return p.locator('#sw-slow').waitFor({ timeout: 15000 }); });
-      const [x, y] = await w.do(p => p.evaluate(() => document.documentElement.outerHTML.replace(/id="sw-n">\d/, 'id="sw-n">')));
+      const [x, y] = await w.do(p => p.evaluate(() => (document.head.innerHTML + document.body.innerHTML).replace(/id="sw-n">\d/, 'id="sw-n">').replaceAll('../fonts/', 'fonts/').replace(/\s+/g, '')));
       expect(y).toBe(x);
     } finally { for (const s of servers) { s.server.closeAllConnections(); s.server.close(); } }
   });

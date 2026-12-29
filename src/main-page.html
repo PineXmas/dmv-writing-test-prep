@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{head.title}}</title>
+<style>:root{color-scheme:light dark}</style>
+<script>
+// To the app, at the same page (#bank) and with the same address parts. From disk the address ends in index.html.
+location.replace('{{lang}}/' + location.pathname.split('/').pop() + location.search + location.hash);
+</script>
+</head>
+<body>
+<noscript><a href="{{lang}}/">{{app.title}}</a></noscript>
+</body>
+</html>

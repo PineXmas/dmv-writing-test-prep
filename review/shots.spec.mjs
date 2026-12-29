@@ -2,7 +2,7 @@
 // Run: npx playwright test -c review/playwright.config.mjs  -> review/out/*.png
 import { test } from '@playwright/test';
 import { resolve } from 'node:path';
-import { PAGE, BANK, byText, topicButton, ui } from '../tests/lib/app.mjs';
+import { PAGE, BANK, LANG, byText, topicButton, ui } from '../tests/lib/app.mjs';
 const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, fullPage: false, animations: 'disabled' });
 // Same random questions on every run, so two runs can be compared picture by picture (e.g. "a tidy-up changed nothing").
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => { let s = 20261221; Math.random = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; }); });
@@ -282,12 +282,12 @@ test.describe('slow connection screen', () => {
       const path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
       const file = resolve('dist', '.' + (path.endsWith('/') ? path + 'index.html' : path));
       let body; try { body = readFileSync(file); } catch { res.writeHead(404); return res.end(); }
-      if (delay && file.endsWith('version.json')) body = '{"fp":"a-newer-one"}'; // a new version is online, its page is slow
+      if (delay && file.endsWith('version.json')) body = JSON.stringify({ pages: { [LANG]: 'a-newer-one' } }); // a new version is online, its page is slow
       const send = () => { res.writeHead(200, { 'content-type': types[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' }); res.end(body); };
       if (delay && file.endsWith('index.html')) setTimeout(send, delay); else send();
     });
     await new Promise(r => server.listen(0, 'localhost', r));
-    base = `http://localhost:${server.address().port}/app/`;
+    base = `http://localhost:${server.address().port}/app/${LANG}/`;
   });
   test.afterAll(() => { server.closeAllConnections?.(); server.close(); });
   for (const scheme of ['light', 'dark']) test(`slow connection screen, ${scheme}`, async ({ page }) => {

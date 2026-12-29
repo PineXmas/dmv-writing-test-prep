@@ -1,19 +1,19 @@
-// The comparison's fixed side: version 1.27.3, built from its own commit into .compare/1.27.3/dist.
+// The comparison's fixed side: version 1.28.2, built from its own commit into .compare/1.28.2/dist.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const COMMIT = 'b7157334c8b2ec51584dc851ac371b37d8a3d07e'; // Release 1.27.3
-const dir = join(root, '.compare/1.27.3');
+const COMMIT = 'ac9d657d6ed75f4c2b998e5ef5d1b8e887d0f32d'; // Release 1.28.2
+const dir = join(root, '.compare/1.28.2');
 export const BASE = join(dir, 'dist'), RELEASED = join(dir, 'released'); // RELEASED keeps its own version number
 
 export function buildBase() {
   const git = (...a) => execFileSync('git', a, { cwd: root, maxBuffer: 1 << 28 });
   try { git('cat-file', '-e', `${COMMIT}^{commit}`); } catch { git('fetch', '-q', '--depth=1', 'origin', COMMIT); }
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-  execFileSync('tar', ['-x', '-C', dir], { input: git('archive', COMMIT, 'package.json', 'src', 'scripts', 'data/question-bank.json', 'docs/og.png') });
+  execFileSync('tar', ['-x', '-C', dir], { input: git('archive', COMMIT, 'package.json', 'src', 'scripts', 'data/bank.json', 'data/locales') });
   const build = () => execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: dir });
   build(); cpSync(BASE, RELEASED, { recursive: true });
   // The version number is the one difference we expect, so both sides get today's.

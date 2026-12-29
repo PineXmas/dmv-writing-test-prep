@@ -1,10 +1,6 @@
 // Puts texts into a page part: {{home.random}} is a label from ui.json, {{nav.version|v=1.2.3}} fills its {v},
 // {{json:app.name}} gives it as a JSON string. A name without a dot ({{lang}}) is a value from the build.
-const html = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-export const escapes = {
-  html,
-  js: s => html(s).replace(/[\\`]|\$(?=\{)/g, '\\$&'), // HTML inside a `template` of a script (sw.js)
-};
+const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 export function label(ui, key) {
   const s = key.split('.').reduce((o, k) => o?.[k], ui);
@@ -12,7 +8,7 @@ export function label(ui, key) {
   return s;
 }
 
-export function fill(source, { ui, values = {}, escape = escapes.html }) {
+export function fill(source, { ui, values = {} }) {
   const out = source.replace(/\{\{(json:)?([\w.-]+)(?:\|(\w+)=(.*?))?\}\}/g, (_, json, key, name, value) => {
     if (!key.includes('.')) {
       if (!(key in values)) throw new Error(`no value for {{${key}}}`);

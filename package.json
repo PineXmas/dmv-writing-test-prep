@@ -1,6 +1,6 @@
 {
   "name": "dmv-writing-test-prep",
-  "version": "1.28.2",
+  "version": "1.29.0",
   "private": true,
   "license": "MIT",
   "homepage": "https://pinexmas.github.io/dmv-writing-test-prep/",
@@ -8,12 +8,12 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "format": "prettier --write src/js scripts",
+    "format": "prettier --write src/js src/static/sw.js scripts",
     "validate": "node scripts/validate-bank.mjs && node scripts/validate-text.mjs",
     "pictures": "playwright test -c review/readme.config.mjs",
-    "test": "npm run pictures && playwright test",
+    "test": "npm run pictures && node scripts/build.mjs vi en es --copy && playwright test",
     "compare": "node review/compare/files.mjs && playwright test -c review/compare/playwright.config.mjs",
-    "check": "node scripts/build.mjs && node scripts/build.test.mjs && prettier --check src/js scripts && oxlint src/js && node scripts/check-code.mjs && node scripts/check-code.test.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs && node scripts/validate-text.test.mjs && node scripts/push-check.test.mjs && npm test"
+    "check": "node scripts/build.mjs && node scripts/build.test.mjs && prettier --check src/js src/static/sw.js scripts && oxlint src/js src/static/sw.js && node scripts/check-code.mjs && node scripts/check-code.test.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs && node scripts/validate-text.test.mjs && node scripts/push-check.test.mjs && npm test"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

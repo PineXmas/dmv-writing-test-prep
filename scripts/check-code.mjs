@@ -72,9 +72,7 @@ export function checkCode(files, ui) {
 
   for (const [file, text] of Object.entries(files)) {
     const js = file.endsWith('.js'),
-      code = js
-        ? transformSync(text.replace('/*FONTCSS*/', 'null'), { charset: 'utf8' }).code
-        : text.replace(/<!--[\s\S]*?-->/g, ''); // comments go
+      code = js ? transformSync(text, { charset: 'utf8' }).code : text.replace(/<!--[\s\S]*?-->/g, ''); // comments go
     // 1. No words in the code. The one exception: the topic names that old saves hold.
     if (file !== 'js/save-formats.js')
       for (const words of wordsIn(code, js)) bad.push(`${file}: words in the code, use a text of ui.json: ${words}`);

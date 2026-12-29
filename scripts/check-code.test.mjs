@@ -75,7 +75,7 @@ const cases = [
   [
     'an English word in the slow screen',
     ({ files }) => {
-      files['static/sw.js'] += '\nconst h = `<b>wait</b>`;';
+      files['static/slow.html'] += '<b>wait</b>';
     },
     'words in the code',
   ],

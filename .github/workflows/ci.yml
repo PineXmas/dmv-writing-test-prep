@@ -38,7 +38,7 @@ jobs:
         with:
           path: dist
 
-  # The page must look and work like 1.27.3 (until the code cleanup after 1.28.1 is done).
+  # The Vietnamese page must look and work like 1.28.2 (until milestone 3 is live).
   compare:
     runs-on: ubuntu-latest
     timeout-minutes: 25

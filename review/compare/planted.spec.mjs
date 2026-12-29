@@ -1,4 +1,4 @@
-// Proves that the comparison notices small mistakes: 1.27.3 against copies of itself with one thing changed.
+// Proves that the comparison notices small mistakes: 1.28.2 against copies of itself with one thing changed.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -16,9 +16,9 @@ const PLANTS = {
   'nothing changed': [[], null],
   'one accent in a label': [['<b>Làm 20 câu ngẫu nhiên</b>', '<b>Làm 20 câu ngẫu nhiền</b>'], 'home: the page differs'],
   'a slightly other green': [['--sign:light-dark(#00653a,', '--sign:light-dark(#00663a,'], 'home: the pixels differ'],
-  'one more random number': [['const shuffle = a => {', 'const shuffle = a => { Math.random();'], 'question 1: the page differs'],
-  'another field in the saved test': [['instant: quiz.instant, pass: quiz.pass || null', 'instant: quiz.instant, pass: quiz.pass || 0'], 'question 1: the saved data differs in vndmv.quiz.v2'],
-  'a counter that counts twice': [['x.s++; if (!ok) x.w++;', 'x.s += 2; if (!ok) x.w++;'], 'answered: the saved data differs in vndmv.stats.v2'],
+  'one more random number': [['a = a.slice();', 'a = a.slice(); Math.random();'], 'question 1: the page differs'],
+  'another field in the saved test': [['pass: quiz.pass || null', 'pass: quiz.pass || 0'], 'question 1: the saved data differs in vndmv.quiz.v2'],
+  'a counter that counts twice': [['x.s++;', 'x.s += 2;'], 'answered: the saved data differs in vndmv.stats.v2'],
   'a letter in one quote': [['sau khi đã dừng, bạn có thể đi tiếp', 'sau khi đã dừng, bạn có thể di tiếp'], 'Câu hỏi: the page differs'],
   'a line in one drawing': [['points="6,8 114,8 60,104"', 'points="6,8 114,8 60,103"'], 'Câu hỏi: the page differs'],
 };
