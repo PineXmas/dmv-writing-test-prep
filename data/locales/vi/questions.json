@@ -486,7 +486,7 @@
   "ref": {
    "page": 14,
    "section": "Vạch nhường đường",
-   "quote": "Vạch nhường đường là một đường hình tam giác màu trắng"
+   "quote": "Vạch nhường đường là một đường hình tam giác màu trắng liền mạch chỉ dẫn các phương tiện tới nơi phải nhường đường hoặc dừng lại."
   }
  },
  "q-7d48fc": {
@@ -514,7 +514,7 @@
   "ref": {
    "page": 39,
    "section": "Quy tắc quyền ưu tiên – Giao lộ",
-   "quote": "có biển báo dừng ở cả bốn góc"
+   "quote": "Nếu bạn đến gần biển báo dừng và có biển báo dừng ở cả bốn góc, hãy dừng lại trước và tiếp tục như trên."
   }
  },
  "q-502735": {
@@ -542,7 +542,7 @@
   "ref": {
    "page": 40,
    "section": "Bùng binh",
-   "quote": "đã ở trong bùng binh"
+   "quote": "Nhường đường cho tất cả các phương tiện đã ở trong bùng binh"
   }
  },
  "q-1438dc": {
@@ -636,7 +636,7 @@
    "b": "100 feet",
    "c": "500 feet"
   },
-  "explain": "Không chạy theo sau xe cứu hỏa, xe cấp cứu đang hú còi gần hơn 300 feet.",
+  "explain": "Không chạy theo sau xe cứu hỏa, xe cấp cứu đang hú còi hoặc chớp đèn gần hơn 300 feet.",
   "ref": {
    "page": 45,
    "section": "Xe cấp cứu",
@@ -679,9 +679,9 @@
   },
   "explain": "Chuyển sang làn xa xe đó nếu an toàn; nếu không được thì chạy chậm lại.",
   "ref": {
-   "page": 45,
+   "page": 49,
    "section": "Tránh sang một bên và chạy chậm lại",
-   "quote": "hãy vượt lên và giảm tốc độ"
+   "quote": "Người lái xe phải di chuyển qua và giảm tốc độ đối với các phương tiện khẩn cấp và công trình đường bộ."
   }
  },
  "q-c319cf": {
@@ -793,7 +793,7 @@
   "ref": {
    "page": 67,
    "section": "Tốc độ (Luật tốc độ căn bản)",
-   "quote": "luật tốc độ cơ bản"
+   "quote": "bạn không bao giờ được lái xe nhanh hơn vận tốc an toàn trong các điều kiện hiện thời"
   }
  },
  "q-8e6401": {
@@ -1678,7 +1678,7 @@
   "ref": {
    "page": 52,
    "section": "Gần đường ray xe lửa",
-   "quote": "không có đủ chỗ để băng qua hoàn toàn đường ray"
+   "quote": "Đợi và không bắt đầu đi tiếp nếu bạn không có đủ chỗ để băng qua hoàn toàn đường ray."
   }
  },
  "q-d1c919": {
@@ -1747,7 +1747,7 @@
   "ref": {
    "page": 19,
    "section": "Rẽ phải vào đường có làn đường dành riêng",
-   "quote": "Làn đường dành riêng cho rẽ phải không nhập vào làn đường khác"
+   "quote": "cho phép bạn rẽ phải mà không cần dừng lại. Bạn có thể rẽ ngay cả khi có đèn đỏ cho các phương tiện đi thẳng qua giao lộ."
   }
  },
  "q-09f5d5": {
@@ -1789,7 +1789,7 @@
   "ref": {
    "page": 28,
    "section": "Đỗ xe tại lề đường sơn màu",
-   "quote": "biển số xe đặc biệt"
+   "quote": "Bãi đậu xe dành cho người khuyết tật hoặc người lái xe cho người khuyết tật có bảng hiệu đặc biệt hoặc biển số xe đặc biệt."
   }
  },
  "q-e9ba28": {
@@ -1803,7 +1803,7 @@
   "ref": {
    "page": 28,
    "section": "Đỗ xe tại lề đường sơn màu",
-   "quote": "màu trắng: chỉ dừng"
+   "quote": "Màu trắng: Chỉ dừng xe trong một thời gian vừa đủ để cho người lên xuống hoặc bỏ thư."
   }
  },
  "q-5cd04b": {
@@ -1817,7 +1817,7 @@
   "ref": {
    "page": 28,
    "section": "Đỗ xe tại lề đường sơn màu",
-   "quote": "không dừng lại lâu hơn thời gian đã đăng"
+   "quote": "Màu vàng: Đón trả hành khách và bốc dỡ hàng hóa. Không dừng lại lâu hơn thời gian đã đăng."
   }
  },
  "q-ab603d": {
@@ -1940,7 +1940,7 @@
   "ref": {
    "page": 27,
    "section": "Đỗ xe trên dốc",
-   "quote": "về số đối với hộp số sàn"
+   "quote": "Hãy nhớ gài phanh đỗ và để xe ở trạng thái đỗ hoặc về số đối với hộp số sàn."
   }
  },
  "q-846216": {
@@ -2152,7 +2152,7 @@
   "ref": {
    "page": 11,
    "section": "Sử dụng đèn pha",
-   "quote": "cần gạt nước kính chắn gió do sương mù, trời mưa hoặc tuyết"
+   "quote": "Nếu bạn cần sử dụng cần gạt nước kính chắn gió do sương mù, trời mưa hoặc tuyết, bạn phải bật đèn pha chiếu sáng thấp."
   }
  },
  "q-fc9060": {
@@ -2208,7 +2208,7 @@
   "ref": {
    "page": 59,
    "section": "Bóng tối",
-   "quote": "đèn pha của xe bạn có thể chiếu tới"
+   "quote": "Hãy chắc chắn là bạn có thể dừng xe trong khoảng cách mà đèn pha của xe bạn có thể chiếu tới."
   }
  },
  "q-6305a0": {
@@ -2222,7 +2222,7 @@
   "ref": {
    "page": 11,
    "section": "Sử dụng còi xe",
-   "quote": "tránh va chạm"
+   "quote": "Sử dụng còi xe để cho những người lái xe khác biết bạn đang ở đó"
   }
  },
  "q-52fa68": {
@@ -2376,7 +2376,7 @@
   "ref": {
    "page": 63,
    "section": "Gió mạnh",
-   "quote": "khi lái xe trong gió lớn"
+   "quote": "Khi lái xe trong gió lớn: … Giảm vận tốc."
   }
  },
  "q-e8dbd6": {
@@ -2390,7 +2390,7 @@
   "ref": {
    "page": 63,
    "section": "Lũ lụt",
-   "quote": "hãy kiểm tra phanh"
+   "quote": "Tốt nhất là tìm một con đường khác. … hãy kiểm tra phanh của bạn"
   }
  },
  "q-fc2d4e": {
@@ -2404,7 +2404,7 @@
   "ref": {
    "page": 69,
    "section": "Xe hỏng trên xa lộ",
-   "quote": "kéo xe một cách an toàn vào lề"
+   "quote": "Kéo xe một cách an toàn vào lề đường bên phải. … Quay số 511"
   }
  },
  "q-f72e06": {
@@ -2418,7 +2418,7 @@
   "ref": {
    "page": 29,
    "section": "Các điểm dừng thi hành luật",
-   "quote": "hãy đỗ sát vào lề đường bên phải"
+   "quote": "Bật tín hiệu rẽ phải để xác nhận rằng bạn đã nhìn thấy cảnh sát. … Hãy đỗ sát vào lề đường bên phải"
   }
  },
  "q-e9b189": {
@@ -2432,7 +2432,7 @@
   "ref": {
    "page": 64,
    "section": "Sương mù hoặc khói dày",
-   "quote": "hãy cân nhắc việc tấp vào lề đường"
+   "quote": "hãy cân nhắc việc tấp vào lề đường. Kích hoạt đèn chớp khẩn cấp của bạn và đợi các điều kiện được cải thiện."
   }
  },
  "q-a5a990": {
@@ -2528,9 +2528,9 @@
   },
   "explain": "Xe tải cần quãng đường dài để dừng; đừng chen lên trước rồi giảm tốc hay dừng đột ngột.",
   "ref": {
-   "page": 43,
+   "page": 42,
    "section": "Phanh xe (xe tải)",
-   "quote": "gian hơn để dừng lại so với xe tải rỗng"
+   "quote": "Xe tải lớn cần một khoảng cách xa hơn để dừng xe so với một chiếc xe hơi"
   }
  },
  "q-889399": {
@@ -2544,7 +2544,7 @@
   "ref": {
    "page": 42,
    "section": "Điểm mù của xe tải – No Zone",
-   "quote": "nếu bạn không thể nhìn thấy gương bên của xe tải"
+   "quote": "Nếu bạn không thể nhìn thấy gương bên của xe tải, tài xế xe tải không thể nhìn thấy bạn."
   }
  },
  "q-75a5f8": {
@@ -2612,7 +2612,7 @@
   "ref": {
    "page": 52,
    "section": "Quy định khác",
-   "quote": "không vận chuyển động vật ở phía sau xe bán tải"
+   "quote": "Không vận chuyển động vật ở phía sau xe bán tải hoặc xe tải khác trừ khi động vật được bảo vệ thích hợp."
   }
  },
  "q-ce5e61": {
@@ -2630,7 +2630,7 @@
   },
   "number": {
    "what": "Bỏ rơi thú vật trên đường",
-   "value": "phạt đến $1.000, tù đến 6 tháng"
+   "value": "phạt đến $1.000, tù đến 6 tháng, hoặc cả hai"
   },
   "pool": [
    "Phạt đến $100, tù đến 1 tháng, hoặc cả hai",
@@ -2787,7 +2787,7 @@
   "ref": {
    "page": 66,
    "section": "Ghế an toàn cho trẻ em",
-   "quote": "trẻ em dưới 8 tuổi hoặc cao dưới 4 feet 9 inch"
+   "quote": "Trẻ em dưới 8 tuổi hoặc cao dưới 4 feet 9 inch: Đảm bảo an toàn trong hệ thống an toàn cho hành khách là trẻ em ở ghế sau."
   }
  },
  "q-3e0d3b": {
@@ -2801,7 +2801,7 @@
   "ref": {
    "page": 66,
    "section": "Ghế an toàn cho trẻ em",
-   "quote": "trẻ em dưới 2 tuổi, nặng dưới 40 pound"
+   "quote": "Trẻ em dưới 2 tuổi, nặng dưới 40 pound và cao dưới 3 feet 4 inch: Cố định trong hệ thống dây an toàn dành cho hành khách là trẻ em quay mặt về phía sau."
   }
  },
  "q-824736": {
@@ -2909,7 +2909,7 @@
   "ref": {
    "page": 9,
    "section": "Thính giác",
-   "quote": "nút bịt lỗ tai"
+   "quote": "Việc đeo tai nghe hoặc nút bịt lỗ tai (earplug) cả hai tai là hành vi bất hợp pháp."
   }
  },
  "q-d03169": {
@@ -2937,7 +2937,7 @@
   "ref": {
    "page": 53,
    "section": "Đua xe và lái xe bất cẩn",
-   "quote": "tham gia đua tốc độ gây thương tích cho người khác"
+   "quote": "Người nào bị kết tội lái xe ẩu hoặc tham gia đua tốc độ gây thương tích cho người khác sẽ bị phạt tù, phạt tiền hoặc cả hai."
   }
  },
  "q-5b67ea": {
@@ -3309,7 +3309,7 @@
    "b": "Dưới ghế trước, nếu nắp đã đóng lại",
    "c": "Trong hộc đựng đồ (glove box) trước ghế phụ"
   },
-  "explain": "Rượu đã mở phải để trong cốp; hộc đựng đồ (glove box) cũng không được.",
+  "explain": "Rượu đã mở phải để trong cốp hoặc chỗ không có người ngồi; hộc đựng đồ (glove box) cũng không được.",
   "ref": {
    "page": 72,
    "section": "Bình chứa đã mở",
@@ -3392,7 +3392,7 @@
   "ref": {
    "page": 72,
    "section": "Thuốc",
-   "quote": "thuốc bạn mua từ bác sĩ hoặc nhà thuốc"
+   "quote": "Luật không quy định sự khác biệt giữa thuốc bất hợp pháp và thuốc bạn mua từ bác sĩ hoặc nhà thuốc."
   }
  },
  "q-f6b94e": {
@@ -3406,7 +3406,7 @@
   "ref": {
    "page": 72,
    "section": "Cần sa",
-   "quote": "hút thuốc hoặc ăn sản phẩm cần sa"
+   "quote": "Việc uống rượu, hút thuốc hoặc ăn sản phẩm cần sa là bất hợp pháp khi bạn đang lái xe hoặc chở khách trên xe."
   }
  },
  "q-d2b1e7": {
@@ -3538,7 +3538,7 @@
   "ref": {
    "page": 77,
    "section": "Va chạm",
-   "quote": "để lại ghi chú với tên"
+   "quote": "hãy để lại ghi chú với tên, số điện thoại và địa chỉ của bạn. … Báo cáo vụ va chạm cho cơ quan pháp luật."
   }
  },
  "q-335511": {

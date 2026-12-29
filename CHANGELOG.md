@@ -7,6 +7,7 @@ Texts that read like notes from the makers are now written for the person using 
 - Pictures: "Hình tình huống chỉ để minh họa, không phải hình chính thức của DMV" and "Dựa theo mẫu chính thức" in place of "tự vẽ" and "vẽ lại". The filter is called "Hình tình huống".
 - Cài đặt & Thông tin: shorter texts about the handbook, the sources and the questions. The list of left-out claims moves to [QUESTIONS](docs/QUESTIONS.md#left-out-claims).
 - Vietnamese explanations without shortcuts such as "≥21" or "CA", and no "(#188)" in an explanation. Exceptions read "trường hợp ngoại lệ" (#180, #181).
+- 29 Vietnamese handbook quotes now show the right answer (such as #48, from p. 49, and #154), and three Vietnamese texts (#46, #160, #194) a detail that was missing.
 - Xóa thống kê is cancelled with "Hủy"; clearer hints in Ôn câu yếu, Tự tạo đề and Thi thử.
 - For developers: the text check refuses words of a work note; the comparison with 1.28.2 leaves CI.
 
