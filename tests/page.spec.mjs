@@ -634,14 +634,14 @@ test.describe('served over http like GitHub Pages', () => {
     await installed(page);
     const two = await context.newPage(); await two.goto(`${site}${OTHER}/`); await shows(two, OTHER);
     await slow(page, 0, async () => {
-      pageDelay = 30000;
+      pageDelay = 12000;
       for (const p of [page, two]) p.reload().catch(() => {});
       for (const p of [page, two]) await expect(p.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
       expect([await page.locator('html').getAttribute('lang'), await two.locator('html').getAttribute('lang')]).toEqual([LANG, OTHER]);
       await expect(page.locator('#sw-h')).toHaveText(ui('offline.slow'));
       await page.locator('#sw-wait').click(); await two.locator('#sw-saved').click();
       await shows(two, OTHER); expect(await newest(two)).toBe(false);
-      await page.waitForTimeout(1000); await expect(start(page)).toHaveCount(0); // still waiting for its own page
+      await expect(start(page)).toBeVisible({ timeout: 20000 }); await shows(page, LANG); expect(await newest(page)).toBe(true); // it waited for its own new page
     });
     await two.close();
   });
