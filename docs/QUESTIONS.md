@@ -11,7 +11,7 @@
 - **Wrong-answer pools** ✓: each number question has 4 to 7 wrong values in the right answer's exact wording with only the numbers changed. Câu hỏi keeps the fixed choices.
 - **Age** (`age`): #174 is asked only in the 18+ Thi thử, and #180, #181, #182 and #186 only in the under-18 one; other tests can show them.
 - **The right answer must not stand out** ✓: never more than 1.6 times (and 15+ letters) longer than every wrong one. The one exception is #198.
-- **Wording:** natural Vietnamese ([UI-UX](UI-UX.md#content-and-wording)). Missing an exit or turn = "lỡ (huốt)"; missing a step = "lỡ" or "quên". The first mention in a question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", then plain "DUI".
+- **Wording:** natural Vietnamese ([UI-UX](UI-UX.md#content-and-wording)). Missing an exit or turn = "lỡ (huốt)"; missing a step = "lỡ" or "quên". Exceptions in general = "(trừ trường hợp ngoại lệ)"; one that is named = "trừ khi ...". The first mention in a question is "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", then plain "DUI".
 
 ## Files
 | File in `data/` | Holds |

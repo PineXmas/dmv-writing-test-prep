@@ -34,6 +34,7 @@
   { "vi": "chế độ giữ tốc độ", "en": "cruise control", "es": "piloto automático (control de crucero)" },
   { "vi": "nồng độ cồn trong máu", "en": "blood alcohol concentration (BAC)", "es": "concentración de alcohol en la sangre (BAC)" },
   { "vi": "DUI (lái xe dưới ảnh hưởng của rượu bia, ma túy hoặc thuốc)", "en": "DUI (driving under the influence of alcohol or drugs)", "es": "DUI (manejar bajo los efectos del alcohol, drogas o medicamentos)" },
+  { "vi": "trường hợp ngoại lệ", "en": "exceptions", "es": "excepciones", "avoid": { "vi": ["một số ngoại lệ", "vài ngoại lệ", "trừ ngoại lệ"] } },
   { "vi": "bạn", "en": "you", "es": "usted", "avoid": { "es": ["tú", "tu", "tus", "debes", "puedes", "tienes", "estás", "quieres"] } }
  ]
 }
