@@ -2,6 +2,12 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.29.0 — 2026-12-28
+Nothing new on screen. The site gets the addresses and the offline part that English and Spanish need (Pine, Dec 28; [spec](docs/specs/m3-english.md)).
+- The app is now at `/vi/`. The main address leads there, also from old links and home-screen icons, and offline.
+- One offline worker serves every language, each with its own version check and slow-network screen. It removes only this app's older copies, no longer those of other sites under pinexmas.github.io.
+- For Google and shared links, `/vi/` names its own address and picture, and the sitemap lists it.
+
 ## 1.28.2 — 2026-12-28
 - With the theme on "Theo máy", the sun/moon icon changes at once when the phone turns dark or light while the page is open; before, only after a tap or a reload (Pine, Dec 28).
 - For developers: a code cleanup before English and Spanish, with nothing else visible ([CONTRIBUTING](CONTRIBUTING.md#how-the-code-is-cut)). One step per line, laid out by Prettier; repeated pieces written once; the short note, the theme and the offline start in their own files; the handbook link follows the language; the tests can run on the page of any language; the checks find words of any language in the code, and hold every text rule in all three languages; a table of names.

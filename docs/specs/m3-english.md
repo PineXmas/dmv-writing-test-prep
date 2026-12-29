@@ -1,6 +1,6 @@
 # Milestone 3: the English version
 
-**Status: written Dec 28, 2026. All 8 questions are answered. The small choices are settled. Open: Pine's OK on this spec. Nothing is built.**
+**Status: approved by Pine on Dec 28, 2026 ("Spec OK, start"). Being built.**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal

@@ -7,7 +7,8 @@ import { joinBank, readData } from '../../scripts/lib/bank.mjs';
 
 export const LANG = process.env.PAGE_LANG || 'vi';
 const data = readData(LANG), UI = data.ui;
-export const PAGE = pathToFileURL(resolve('dist', LANG, 'index.html')).href;
+export const pageOf = lang => pathToFileURL(resolve('dist', lang, 'index.html')).href;
+export const PAGE = pageOf(LANG);
 const joined = joinBank(data);
 // The questions as a person sees them: with the topic's name, not its key.
 export const BANK = { meta: joined, questions: joined.questions.map(q => ({ ...q, topic: UI.topics[q.topic] })) };

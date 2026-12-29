@@ -1,11 +1,12 @@
 // The official README screenshots: a few key screens at phone size, made the same way every time
 // (fixed random seed, empty storage, light theme). `npm run pictures` puts them into dist/, so they are published with the
-// site: dist/readme/*.png and dist/og.png (link preview). Every CI run makes them; a failure stops the release.
+// site: dist/readme/*.png and an og.png (link preview) for each address. Every CI run makes them; a failure stops the release.
+import { copyFileSync, readFileSync } from 'node:fs';
 import { test } from '@playwright/test';
-import { PAGE, byText } from '../tests/lib/app.mjs';
+import { PAGE, byText, pageOf } from '../tests/lib/app.mjs';
 const shot = (page, name) => page.screenshot({ path: `dist/readme/${name}.png` });
 
-test('readme screenshots', async ({ page, browser }) => {
+test('readme screenshots', async ({ page }) => {
   test.setTimeout(90000);
   await page.addInitScript(() => {
     let s = 20261216; Math.random = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
@@ -14,10 +15,6 @@ test('readme screenshots', async ({ page, browser }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto(PAGE);
   await shot(page, '1-home');
-  // link preview: top of the home screen, 1200x630 (600x315 at 2x so the text is big enough to read)
-  const wide = await browser.newPage({ viewport: { width: 600, height: 315 }, deviceScaleFactor: 2, colorScheme: 'light', reducedMotion: 'reduce' });
-  await wide.goto(PAGE); await wide.evaluate(() => document.fonts.ready);
-  await wide.screenshot({ path: 'dist/og.png' }); await wide.close();
   // Tùy chỉnh đề open with a couple of choices, so the options show
   await page.locator('#go-custom').click();
   await page.locator('#o-topics button').nth(3).click();
@@ -41,4 +38,14 @@ test('readme screenshots', async ({ page, browser }) => {
   await page.locator('nav.tabs button[data-v="home"]').click();
   if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
   await shot(page, '6-stats');
+});
+
+// Link previews: the top of each language's home screen, 1200x630 (600x315 at 2x so the text is big enough to read).
+// The main address shows the first language's.
+const { pages } = JSON.parse(readFileSync('dist/version.json', 'utf8'));
+for (const [i, lang] of Object.keys(pages).entries()) test(`link preview, ${lang}`, async ({ browser }) => {
+  const wide = await browser.newPage({ viewport: { width: 600, height: 315 }, deviceScaleFactor: 2, colorScheme: 'light', reducedMotion: 'reduce' });
+  await wide.goto(pageOf(lang)); await wide.evaluate(() => document.fonts.ready);
+  await wide.screenshot({ path: `dist/${lang}/og.png` }); await wide.close();
+  if (!i) copyFileSync(`dist/${lang}/og.png`, 'dist/og.png');
 });

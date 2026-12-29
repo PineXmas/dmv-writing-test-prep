@@ -38,7 +38,12 @@ const bundle = await build({
 });
 const script = bundle.outputFiles[0].text.trimEnd();
 
-const finish = (s, tokens) => s.replace(/__(VERSION|SITE|COUNT)__/g, (_, k) => tokens[k]);
+const tokens = { VERSION: version, SITE: site, COUNT: JSON.parse(read('data/bank.json')).questions.length };
+const finish = s => s.replace(/__(VERSION|SITE|COUNT)__/g, (_, k) => tokens[k]);
+// For search engines: the same page in the other languages, and the main page for any other language.
+const alternates = [...langs.map(l => [l, `${l}/`]), ['x-default', '']]
+  .map(([l, path]) => `<link rel="alternate" hreflang="${l}" href="${site}${path}">`)
+  .join('\n');
 const write = (file, text) => {
   const to = join(dist, file);
   mkdirSync(dirname(to), { recursive: true });
@@ -61,9 +66,8 @@ function buildLanguage(lang) {
   const text = readData(lang),
     { ui } = text,
     bank = joinBank(text);
-  const values = { lang, locale: LANGUAGES[lang].locale, style, fontStyle };
-  const filled = file =>
-    finish(fill(read(file), { ui, values }), { VERSION: version, SITE: site, COUNT: bank.questions.length });
+  const values = { lang, locale: LANGUAGES[lang].locale, alternates, style, fontStyle };
+  const filled = file => finish(fill(read(file), { ui, values }));
   const page = put('src/index.html', filled('src/index.html'), {
     '/*BANK*/': data(bank),
     '/*UI*/': data(ui),
@@ -77,11 +81,9 @@ rmSync(dist, { recursive: true, force: true }); // so a language that isn't live
 const pages = Object.fromEntries(langs.map(lang => [lang, buildLanguage(lang)]));
 
 /* The files that all languages share. The main page leads to a language. */
-const tokens = { VERSION: version, SITE: site };
-const mainPage = finish(
-  fill(read('src/main-page.html'), { ui: readData(langs[0]).ui, values: { lang: langs[0] } }),
-  tokens,
-);
+const [first] = langs;
+const mainValues = { lang: first, locale: LANGUAGES[first].locale, alternates };
+const mainPage = finish(fill(read('src/main-page.html'), { ui: readData(first).ui, values: mainValues }));
 write('index.html', mainPage);
 // The offline worker asks for this first on each open. "fp" is for the worker of 1.28.2 and older, which knows one page.
 write('version.json', JSON.stringify({ version, fp: fingerprint(mainPage), pages }) + '\n');
@@ -97,8 +99,11 @@ const saved = [
   ...fonts.filter(f => f.endsWith('.woff2')).map(f => `fonts/${f}`),
 ];
 const worker = { '[/*LANGUAGES*/]': data(langs), '[/*FILES*/]': data(saved) };
+const sitemap = {
+  '/*PAGES*/': ['', ...langs.map(l => `${l}/`)].map(p => `  <url><loc>${site}${p}</loc></url>`).join('\n'),
+};
 for (const f of readdirSync(join(root, 'src/static')).filter(f => !LANGUAGE_FILES.includes(f))) {
-  const text = finish(read(`src/static/${f}`), tokens);
-  write(f, f === 'sw.js' ? put(f, text, worker) : text);
+  const text = finish(read(`src/static/${f}`));
+  write(f, put(f, text, { 'sw.js': worker, 'sitemap.xml': sitemap }[f] || {}));
 }
 console.log(`built ${folder}/ v${version}: ${langs.join(', ')}`);

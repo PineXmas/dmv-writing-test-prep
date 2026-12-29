@@ -54,7 +54,9 @@ The key guards only the unfinished test. Stats have no lock and no pop-up; every
 - **Other open tabs** refresh their numbers at once, or when looked at again if the phone had frozen them. Nobody is moved: the page, the question and its shown answer, an open box, typed text, filters and scroll stay. In Câu hỏi the dots, "Bạn đã làm" lines and the "Hay sai" hint refresh; the list keeps its rows and order until the next filter, sort or visit.
 
 ## Loading (Pine, Dec 24)
-Each open or reload first asks the site for the tiny `version.json` (the page's fingerprint, made by the build, so any change counts). One 5-second clock runs from the open:
+Each language page is loaded by itself (Pine, Dec 28): own fingerprint, own download, own choice on the slow-network screen. The main address opens from the saved copy at once, with no check of its own, and is renewed with each release; `/vi` without the last slash goes on to `/vi/`. The phone saves all of them, so everything works offline.
+
+Each open or reload of a language page first asks the site for the tiny `version.json` (the pages' fingerprints, made by the build, so any change counts). One 5-second clock runs from the open:
 1. **Same version:** the saved page opens at once, with no page download.
 2. **New version, downloaded within 5 s:** it opens.
 3. **New version, not finished at 5 s:** a screen says "Mạng chậm, chưa tải được bản mới nhất." with "Dùng bản đã lưu (5)" (counts down; at 0, or on a tap, the saved page opens) and "Tiếp tục chờ" (waits for the new page already downloading). If it finishes during the countdown, it opens at once. A page that breaks off opens the saved page, also after "Tiếp tục chờ".
@@ -64,7 +66,7 @@ Each open or reload first asks the site for the tiny `version.json` (the page's 
 A server error counts as a failed download. The screen shows only when a new version is known for sure. The first visit has no saved page, so it just waits. A reload starts over.
 
 ## Languages (Pine, Dec 25 and 28)
-Agreed for milestone 3 ([spec](specs/m3-english.md)); not in the app yet.
+Agreed for milestone 3 ([spec](specs/m3-english.md)). In the app since 1.29.0: the language addresses and the offline part. The rest comes with English; until then the main address leads to `/vi`.
 - **One page per language:** `/vi`, `/en`, later `/es`. The main address leads to the saved language, or to the picker.
 - **Picker:** only at the main address, on a first visit or with no saved data, with the device's language already selected; "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). People who already use the app stay in Vietnamese and see no picker.
 - **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin.

@@ -895,18 +895,25 @@ test('search and link-preview basics are in place', async ({ page }) => {
   const desc = await meta('meta[name="description"]');
   expect(desc.length).toBeGreaterThan(80); expect(desc.length).toBeLessThanOrEqual(220);
   expect(desc).toBe(ui('head.description', { n: BANK.questions.length })); // count comes from the bank, never stale
-  expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(homepage);
-  expect(await meta('meta[property="og:url"]')).toBe(homepage);
-  expect(await meta('meta[property="og:image"]')).toBe(homepage + 'og.png');
+  const mine = `${homepage}${LANG}/`;
+  expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(mine);
+  expect(await meta('meta[property="og:url"]')).toBe(mine);
+  expect(await meta('meta[property="og:image"]')).toBe(mine + 'og.png');
   expect(await meta('meta[property="og:title"]')).toBeTruthy();
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  expect(ld['@type']).toBe('WebApplication'); expect(ld.inLanguage).toBe(LANG); expect(ld.url).toBe(homepage); expect(ld.isAccessibleForFree).toBe(true);
+  expect(ld['@type']).toBe('WebApplication'); expect(ld.inLanguage).toBe(LANG); expect(ld.url).toBe(mine); expect(ld.isAccessibleForFree).toBe(true);
   // files at the site root
-  const png = readFileSync(resolve('dist/og.png'));
-  expect(png.subarray(1, 4).toString()).toBe('PNG');
-  expect(png.readUInt32BE(16)).toBe(1200); expect(png.readUInt32BE(20)).toBe(630);
+  for (const f of ['og.png', `${LANG}/og.png`]) {
+    const png = readFileSync(resolve('dist', f));
+    expect(png.subarray(1, 4).toString()).toBe('PNG');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)], f).toEqual([1200, 630]);
+  }
   expect(readFileSync(resolve('dist/robots.txt'), 'utf8')).toContain(`Sitemap: ${homepage}sitemap.xml`);
-  expect(readFileSync(resolve('dist/sitemap.xml'), 'utf8')).toContain(`<loc>${homepage}</loc>`);
+  // the main address and every language: in the sitemap, and each page names them all as translations of one another
+  const langs = Object.keys(JSON.parse(readFileSync(resolve('dist/version.json'), 'utf8')).pages), html = f => readFileSync(resolve('dist', f, 'index.html'), 'utf8');
+  expect([...readFileSync(resolve('dist/sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).toEqual([homepage, ...langs.map(l => `${homepage}${l}/`)]);
+  for (const f of ['.', ...langs]) expect(Object.fromEntries([...html(f).matchAll(/<link rel="alternate" hreflang="(.*?)" href="(.*?)">/g)].map(m => [m[1], m[2]])), f).toEqual({ ...Object.fromEntries(langs.map(l => [l, `${homepage}${l}/`])), 'x-default': homepage });
+  expect(html('.')).toContain(`<link rel="canonical" href="${homepage}">`); expect(html('.')).toContain(`<meta property="og:image" content="${homepage}og.png">`);
   for (const f of ['.', LANG]) expect(readFileSync(resolve('dist', f, 'index.html'), 'utf8')).not.toMatch(/__[A-Z]+__/);
 });
 

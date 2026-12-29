@@ -16,7 +16,7 @@ const read = () => {
   // An empty class is no class: a late scroll event can leave one behind.
   const walk = (e, d) => {
     if (e.nodeType === 3) { if (e.data.trim()) out.push(' '.repeat(d) + JSON.stringify(e.data)); return; }
-    if (e.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(e.tagName)) return; // files.mjs compares the styles
+    if (e.nodeType !== 1 || /^(HEAD|SCRIPT|STYLE)$/.test(e.tagName)) return; // files.mjs compares these
     const a = [...e.attributes].filter(x => x.name !== 'class' || x.value).filter(x => testing || e !== document.documentElement || x.name !== 'style').map(x => `${x.name}=${JSON.stringify(x.value)}`).sort().join(' ');
     const live = /^(INPUT|SELECT)$/.test(e.tagName) ? ` value=${JSON.stringify(e.value)} checked=${!!e.checked}` : '';
     out.push(`${' '.repeat(d)}<${e.tagName.toLowerCase()} ${a}>${live}${e.disabled ? ' off' : ''}${e === document.activeElement ? ' focus' : ''}`);

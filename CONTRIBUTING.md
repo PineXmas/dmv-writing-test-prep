@@ -15,7 +15,7 @@ npx playwright install chromium
 
 | Command | What it does |
 |---|---|
-| `npm run build` | writes `dist/index.html`, which opens straight from disk |
+| `npm run build` | writes the site to `dist/`; the app is `dist/vi/index.html`, which opens straight from disk |
 | `npm run format` | lays out the code the standard way; run it before a commit |
 | `npm run validate` | checks the facts of the question bank, and the texts in every language, including that every quote is on the handbook page it cites |
 | `npm test` | takes the README pictures, then runs the browser tests on the built page, at phone and desktop size. For another language: `npm run build -- en`, then `PAGE_LANG=en npx playwright test` |
@@ -25,15 +25,15 @@ npx playwright install chromium
 
 | Path | What it holds |
 |---|---|
-| `src/index.html` | the page parts |
+| `src/index.html`, `src/main-page.html` | the app's page parts, the same for every language; the main address, which leads to a language |
 | `src/js/` | the program, in small files: [how it's cut](#how-the-code-is-cut) |
 | `src/style.css` | the styles |
-| `src/static/`, `src/fonts/` | the offline worker, manifest, icon, `robots.txt` and sitemap; the web fonts |
+| `src/static/`, `src/fonts/` | the offline worker and its slow-network screen, manifest, icon, `robots.txt` and sitemap; the web fonts |
 | `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish (the page uses Vietnamese only for now); see [QUESTIONS](docs/QUESTIONS.md#files) |
 | `data/handbook/` | the DMV handbook in the three languages, as PDFs and as text by page |
 | `scripts/` | the build and the checks of the question bank and the texts |
 | `tests/` | the browser tests |
-| `review/` | the scripts that take the screenshots, and the comparison with 1.27.3 |
+| `review/` | the scripts that take the screenshots, and the comparison with 1.28.2 |
 | `docs/` | how the site works, looks and is changed |
 
 `dist/` is built, so never edit it.

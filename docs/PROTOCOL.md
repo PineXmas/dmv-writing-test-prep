@@ -5,10 +5,10 @@ Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
 ## Make a change
 - Work on a `claude/...` branch.
 - Edit `src/index.html` (page parts), `src/style.css`, `src/js/`, or the questions and labels in `data/` ([QUESTIONS](QUESTIONS.md#files)).
-- `scripts/build.mjs` makes one page of it all. In `src/index.html`, `sw.js` and the manifest it fills labels, `{{home.random}}` or
-  `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions, all labels and the code from `src/js/` (packed into one script by esbuild) at `/*BANK*/`, `/*UI*/` and `/*SCRIPT*/`, `__VERSION__`, `__SITE__` (package.json `homepage`),
-  `__COUNT__` and `/*FONTS*/` (the font files the offline worker saves). It also writes `dist/version.json` with the page's
-  fingerprint, which the offline worker checks first on each open.
+- `scripts/build.mjs` makes a folder per live language (`dist/vi/`: the app as one page, its slow-network screen, its manifest) and beside them the files that all languages share: the main page, the offline worker, `version.json` with each page's
+  fingerprint, sitemap, icon and fonts. Which languages are live is set in `scripts/lib/bank.mjs`; `npm run build -- en` builds one that isn't.
+- In the pages it fills labels, `{{home.random}}` or `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions, all labels and the code from `src/js/` (packed into one script by esbuild) at `/*BANK*/`, `/*UI*/` and `/*SCRIPT*/`,
+  and everywhere `__VERSION__`, `__SITE__` (package.json `homepage`) and `__COUNT__`.
 - No words in the code: `t('test.position', { i, n })` asks for a label. A text with a "one" and an "other" form picks by `n`.
 - CSS: follow the [style standard](UI-UX.md#style-standard).
 - Size the task first: docs-only or tiny edits need no plan; anything that changes behaviour gets a short plan, and a
@@ -28,7 +28,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
 | Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words of any language in the code or the page, every text it asks for exists, every text is used |
 | Proof of the push check | `scripts/push-check.test.mjs` | real pushes to a throwaway repository: refused without a green check, let through with one |
-| Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
+| Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline (on a copy of the site with every language, `.test-site/`), SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |
@@ -39,7 +39,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
 
-**Comparison with 1.27.3** (`npm run compare`, until the code cleanup after 1.28.1 is done; 1.28.0 passed it, so it stands for 1.28.0 too): `review/compare/` builds 1.27.3 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel must match: all main screens, all questions, three random-tap runs, saves moved from 1.27.3 to the new version and back, and an update of a phone with its offline copy, there and back. It also proves that it catches planted mistakes.
+**Comparison with 1.28.2** (`npm run compare`, until milestone 3 is live): `review/compare/` builds 1.28.2 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel of the Vietnamese page must match: all main screens, all questions, three random-tap runs, saves moved from 1.28.2 to the new version and back, and an update of a phone with its offline copy, online, offline and slow, there and back. It also proves that it catches planted mistakes.
 
 `npm run check` runs all of the tests above. CI runs them on every push (free on a public repo). Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.
@@ -52,7 +52,7 @@ A Claude session uses the live site like a person and looks for what a script ca
 - Rough cost: $2 to $15 of usage per chunk (low-confidence, from the Dec 22-23 run, whose 25 findings are in [archive/ai-review-2026-12.md](archive/ai-review-2026-12.md)).
 
 ## Screenshots
-- README pictures (`readme/` on the site) and the link preview (`og.png`) are made by `review/readme-shots.spec.mjs` in
+- README pictures (`readme/` on the site) and the link previews (`og.png`, one per address) are made by `review/readme-shots.spec.mjs` in
   every `npm test` and published with the site, never stored in the repo. The README links to them there, so a new or renamed picture shows once the release is live.
 - Debug tour: `review/shots.spec.mjs` runs on pushes to `claude/**` and goes to the throwaway `review-shots` branch,
   deleted after 7 days by `review-shots-cleanup.yml`. Its random picks are seeded and animations frozen, so two runs can be
