@@ -1,12 +1,12 @@
 # Milestone 3: the English version
 
-**Status: written Dec 28, 2026. Questions 1 to 6 are answered; the others and Pine's OK are open. Nothing is built.**
+**Status: written Dec 28, 2026. Questions 1 to 7 are answered; the others and Pine's OK are open. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal
 People can use the whole app in English, with the same questions, pages and rules as in Vietnamese, and switch between the two at any moment without losing a test or stats. Spanish can later be added the same way.
 
-**Not in this milestone:** Spanish on screen, Android, the README and title review (after Spanish), search without accents (Spanish step), the merge block (its own step).
+**Not in this milestone:** Spanish on screen, Android, the README and title review (after Spanish), a real app icon (Pine: later), search without accents (Spanish step), the merge block (its own step).
 
 ## Decided (Pine)
 - One page per language: `/vi`, `/en`, later `/es`. The main address leads to the saved language, or to the picker.
@@ -31,7 +31,7 @@ In this order. Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 | 4 | **Someone who uses Vietnamese opens a friend's `/en` link** | **Answered: A**, English opens, their own language stays Vietnamese until they switch themselves (Pine, Dec 28) | |
 | 5 | **Someone new opens an `/en` or `/vi` link**, from Google or a friend | **Answered: A**, straight into that language with no picker, and it becomes their language (Pine, Dec 28) | |
 | 6 | **Switching on Câu hỏi** | **Answered: B**, starts fresh, like a reload: the opened question closes, and search, filters and sorting clear (Pine, Dec 28: "B, start fresh") | |
-| 7 | **How the main address looks on Google and when shared.** Links people shared before all point there | **A** both languages: "Luyện thi viết DMV California · California DMV Written Test Practice", with a picture of the picker. **B** Vietnamese only, as today | It's now the door to both. `/vi` and `/en` each have their own title and picture |
+| 7 | **How the main address looks on Google and when shared** | **Answered** (Pine, Dec 28). Title: "California DMV Written Test Prep (Tiếng Việt)", no "English" in it; Español joins the parentheses when Spanish is live. Picture: the app's main icon; today's green check is the placeholder until a real one is designed | |
 | 8 | **One release or two** | **A** two: first the new addresses and offline worker, Vietnamese only, nothing new on screen; then English. **B** all at once | The addresses and the worker are the only part that could lock someone out. Alone, they can be compared with today's app point by point |
 
 ## What changes for people
@@ -61,7 +61,7 @@ dist/
 ```
 The list of languages stays in one place (`scripts/lib/bank.mjs`) and gets each language's own name and whether it's live. Spanish is built and checked, but isn't published until it's live.
 
-**Google and link previews.** Each language page names its own address, title, text and picture. The pages point to each other as translations, and the main address is the one for "any other language". The sitemap lists all three. Google has to learn the `/vi` address, so the place in the results may move for a while; GitHub Pages can't send it a permanent redirect.
+**Google and link previews.** Each language page names its own address, title, text and picture, as today. The main address has the title and icon of question 7, also in the browser's title bar while the picker shows; they come in with the picker (step 5), and until then it keeps today's. The pages point to each other as translations, and the main address is the one for "any other language". The sitemap lists all three. Google has to learn the `/vi` address, so the place in the results may move for a while; GitHub Pages can't send it a permanent redirect.
 
 ## Build
 `npm run build` makes every live language, then the shared files. The Vietnamese page must come out as in 1.28.2, except for the lines that name its address, the path to the fonts and the new parts. `node scripts/build.mjs es` still builds one language alone, for its tests.
@@ -121,7 +121,7 @@ Each step is its own commit on the branch, all tests green before the next.
 | **3** | Addresses for Google and previews, manifest | tests |
 | | *With two releases: **1.29.0** goes live here, on Pine's word* | screens same as 1.28.2, picture by picture |
 | **4** | `language.js`, icon, setting, switching, Back | new tests for every case above |
-| **5** | Picker | tests |
+| **5** | Picker, with the main address's own title and icon picture | tests |
 | **6** | English texts that don't fit | all tests in English |
 | **7** | Docs, full run, screenshots for Pine | Pine's word, then live as **1.30.0** |
 
@@ -147,6 +147,9 @@ Mine, for Pine to check.
 6. The worker stops deleting other sites' copies (found in the code review; your call then).
 7. The README stays Vietnamese and keeps its link to the main address.
 8. New words: "Đổi ngôn ngữ" / "Change language" (icon), "Ngôn ngữ" / "Language" (setting), "Chọn ngôn ngữ" / "Choose your language", "Đổi lúc nào cũng được bằng biểu tượng này." / "Change it any time with this icon." (picker).
+
+9. The main address's text under its title, in both languages: "Luyện thi viết bằng lái xe California bằng tiếng Việt. Free practice for the California Class C written test, in Vietnamese and English."
+10. Its preview picture is the icon in the middle of a plain card, 1200 x 630, because chat apps cut a square one.
 
 ## Usage
 $15 to $30 for the build, based on milestone 2 (about $17) plus the worker and running everything in two languages. *This is a low-confidence hypothesis to explore, not a confirmed fact.* An independent code review like last time isn't in it (about $10 to $20 then). I report after steps 3 and 5.

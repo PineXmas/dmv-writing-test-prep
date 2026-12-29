@@ -69,6 +69,7 @@ Agreed for milestone 3 ([spec](specs/m3-english.md)); not in the app yet.
 - **Picker:** only at the main address, on a first visit or with no saved data, with the device's language already selected; "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). People who already use the app stay in Vietnamese and see no picker.
 - **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin.
 - **A link to one language** (`/en`, `/vi`; Pine, Dec 28) opens in that language with no picker. For someone new it becomes their language; for others the saved language stays until they switch.
+- **The main address on Google, in shared links and in the title bar** while the picker shows (Pine, Dec 28): "California DMV Written Test Prep (Tiếng Việt)", with the app's main icon as the picture. No "English" in it; Español is added when it's live. `/vi` and `/en` keep their own titles and pictures.
 - **In the middle of a test,** switching keeps the test going. Stats and câu yếu carry over.
 - **On Câu hỏi,** switching starts fresh, like a reload: the opened question closes, and search, filters and sorting clear (Pine, Dec 28).
 - **Offline:** the phone saves every language, so switching works without internet.

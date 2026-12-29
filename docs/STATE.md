@@ -10,6 +10,8 @@ Milestone 2, the code split ([spec](specs/m2-code-split.md)), is live as 1.28.0.
 
 **Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3; the page doesn't show English or Spanish yet). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
 
+**Later (Pine, Dec 28):** design a real app icon. Until then today's green check is the placeholder.
+
 ## Waiting on Pine
 Small choices made without Pine's clear OK, one line each with why. Once settled they move to [archive/decisions-2026-12.md](archive/decisions-2026-12.md) (everything up to 1.27.1 is settled).
 - 1.27.2: when another tab saves stats, Câu hỏi refreshes its dots and counts but keeps the list's order and rows, so nobody loses their place. An open Ôn câu yếu box keeps its numbers too; the test it starts uses the latest stats.
