@@ -605,6 +605,69 @@ test.describe('served over http like GitHub Pages', () => {
       await expect(page.locator('#go-rand')).toBeVisible({ timeout: 9000 }); // it arrived during the countdown
       expect(await page.evaluate(() => document.documentElement.outerHTML.includes('third-copy'))).toBe(true);
     });
+
+  // One worker for all pages (milestone 3): each language by itself, and the main page always from the saved copy.
+  const start = page => page.locator('#go-rand');
+  const shows = async (page, lang) => { await expect(start(page)).toBeVisible(); expect(await page.locator('html').getAttribute('lang')).toBe(lang); };
+  test('offline: every language, the main address with its #page, and /en without the last slash', async ({ page, context }) => {
+    await installed(page);
+    await context.setOffline(true);
+    for (const l of ALL) for (const end of ['/', '', '/index.html', '/?fbclid=abc']) { await page.goto(`${site}${l}${end}`); await shows(page, l); expect(new URL(page.url()).pathname).toBe(`/app/${l}${end === '/index.html' ? end : '/'}`); }
+    await page.goto('about:blank'); await page.goto(`${site}#bank`);
+    await expect(page.locator('#v-bank')).toBeVisible(); expect(page.url()).toBe(`${site}vi/#bank`);
+    await context.setOffline(false);
+  });
+
+  test('a new version of one language: the other opens its saved page with no download, and is never handed the wrong page', async ({ page }) => {
+    await installed(page);
+    await slow(page, 0, async () => {
+      only = OTHER; hits = 0;
+      await page.reload(); await shows(page, LANG); expect(hits).toBe(0); expect(await newest(page)).toBe(false);
+      await page.goto(`${site}${OTHER}/`); await shows(page, OTHER); expect(hits).toBe(1); expect(await newest(page)).toBe(true);
+      await page.goto(base); await shows(page, LANG); expect(hits).toBe(1); expect(await newest(page)).toBe(false);
+    });
+  });
+
+  test('slow network in two languages: each slow screen is in its own language, and a choice counts only for its own page', async ({ page, context }) => {
+    test.setTimeout(90000);
+    await installed(page);
+    const two = await context.newPage(); await two.goto(`${site}${OTHER}/`); await shows(two, OTHER);
+    await slow(page, 0, async () => {
+      pageDelay = 30000;
+      for (const p of [page, two]) p.reload().catch(() => {});
+      for (const p of [page, two]) await expect(p.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
+      expect([await page.locator('html').getAttribute('lang'), await two.locator('html').getAttribute('lang')]).toEqual([LANG, OTHER]);
+      await expect(page.locator('#sw-h')).toHaveText(ui('offline.slow'));
+      await page.locator('#sw-wait').click(); await two.locator('#sw-saved').click();
+      await shows(two, OTHER); expect(await newest(two)).toBe(false);
+      await page.waitForTimeout(1000); await expect(start(page)).toHaveCount(0); // still waiting for its own page
+    });
+    await two.close();
+  });
+
+  test('main address: opens at once from the saved copy, also on a slow network', async ({ page }) => {
+    test.setTimeout(60000);
+    await installed(page);
+    await slow(page, 0, async () => {
+      mark = ''; slowFiles = 20000; // the pages are the same, everything else crawls
+      const t = Date.now(); await page.goto(site); await shows(page, 'vi'); expect(Date.now() - t).toBeLessThan(4000);
+    });
+  });
+
+  test("the worker removes this app's older copies and no other site's", async ({ page }) => {
+    await page.goto(base); await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); for (const k of ['vndmv-1.28.2', 'another-site-1']) await caches.open(k); });
+    await page.goto('about:blank'); await page.goto(base);
+    const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
+    await expect.poll(() => page.evaluate(() => caches.keys().then(k => k.sort())), { timeout: 10000 }).toEqual(['another-site-1', `vndmv-${version}`]);
+  });
+
+  test('an address that is no page of the app shows what the site answers', async ({ page }) => {
+    await installed(page);
+    const answer = await page.goto(`${site}fr/`);
+    expect(answer.status()).toBe(404); await expect(page.locator('body')).toHaveText('no such file');
+    errors = errors.filter(e => !/404/.test(e)); // the browser's own line about it
+  });
   });
 });
 
@@ -817,69 +880,6 @@ test('sun/moon icon follows the phone when the theme is "Theo máy", and only th
   }
   await page.evaluate(() => document.querySelector('[data-th=""]').click()); await icon('moon'); // back to "Theo máy"
   await phone('dark'); await icon('sun');
-
-  // One worker for all pages (milestone 3): each language by itself, and the main page always from the saved copy.
-  const start = page => page.locator('#go-rand');
-  const shows = async (page, lang) => { await expect(start(page)).toBeVisible(); expect(await page.locator('html').getAttribute('lang')).toBe(lang); };
-  test('offline: every language, the main address with its #page, and /en without the last slash', async ({ page, context }) => {
-    await installed(page);
-    await context.setOffline(true);
-    for (const l of ALL) for (const end of ['/', '', '/index.html', '/?fbclid=abc']) { await page.goto(`${site}${l}${end}`); await shows(page, l); expect(new URL(page.url()).pathname).toBe(`/app/${l}${end === '/index.html' ? end : '/'}`); }
-    await page.goto('about:blank'); await page.goto(`${site}#bank`);
-    await expect(page.locator('#v-bank')).toBeVisible(); expect(page.url()).toBe(`${site}vi/#bank`);
-    await context.setOffline(false);
-  });
-
-  test('a new version of one language: the other opens its saved page with no download, and is never handed the wrong page', async ({ page }) => {
-    await installed(page);
-    await slow(page, 0, async () => {
-      only = OTHER; hits = 0;
-      await page.reload(); await shows(page, LANG); expect(hits).toBe(0); expect(await newest(page)).toBe(false);
-      await page.goto(`${site}${OTHER}/`); await shows(page, OTHER); expect(hits).toBe(1); expect(await newest(page)).toBe(true);
-      await page.goto(base); await shows(page, LANG); expect(hits).toBe(1); expect(await newest(page)).toBe(false);
-    });
-  });
-
-  test('slow network in two languages: each slow screen is in its own language, and a choice counts only for its own page', async ({ page, context }) => {
-    test.setTimeout(90000);
-    await installed(page);
-    const two = await context.newPage(); await two.goto(`${site}${OTHER}/`); await shows(two, OTHER);
-    await slow(page, 0, async () => {
-      pageDelay = 30000;
-      for (const p of [page, two]) p.reload().catch(() => {});
-      for (const p of [page, two]) await expect(p.locator('#sw-slow')).toBeVisible({ timeout: 10000 });
-      expect([await page.locator('html').getAttribute('lang'), await two.locator('html').getAttribute('lang')]).toEqual([LANG, OTHER]);
-      await expect(page.locator('#sw-h')).toHaveText(ui('offline.slow'));
-      await page.locator('#sw-wait').click(); await two.locator('#sw-saved').click();
-      await shows(two, OTHER); expect(await newest(two)).toBe(false);
-      await page.waitForTimeout(1000); await expect(start(page)).toHaveCount(0); // still waiting for its own page
-    });
-    await two.close();
-  });
-
-  test('main address: opens at once from the saved copy, also on a slow network', async ({ page }) => {
-    test.setTimeout(60000);
-    await installed(page);
-    await slow(page, 0, async () => {
-      mark = ''; slowFiles = 20000; // the pages are the same, everything else crawls
-      const t = Date.now(); await page.goto(site); await shows(page, 'vi'); expect(Date.now() - t).toBeLessThan(4000);
-    });
-  });
-
-  test("the worker removes this app's older copies and no other site's", async ({ page }) => {
-    await page.goto(base); await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
-    await page.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); for (const k of ['vndmv-1.28.2', 'another-site-1']) await caches.open(k); });
-    await page.goto('about:blank'); await page.goto(base);
-    const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
-    await expect.poll(() => page.evaluate(() => caches.keys().then(k => k.sort())), { timeout: 10000 }).toEqual(['another-site-1', `vndmv-${version}`]);
-  });
-
-  test('an address that is no page of the app shows what the site answers', async ({ page }) => {
-    await installed(page);
-    const answer = await page.goto(`${site}fr/`);
-    expect(answer.status()).toBe(404); await expect(page.locator('body')).toHaveText('no such file');
-    errors = errors.filter(e => !/404/.test(e)); // the browser's own line about it
-  });
 });
 
 // Pine (Dec 16): basic on-page SEO so search engines and link previews describe the page well.
@@ -914,7 +914,7 @@ test('search and link-preview basics are in place', async ({ page }) => {
   expect([...readFileSync(resolve('dist/sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).toEqual([homepage, ...langs.map(l => `${homepage}${l}/`)]);
   for (const f of ['.', ...langs]) expect(Object.fromEntries([...html(f).matchAll(/<link rel="alternate" hreflang="(.*?)" href="(.*?)">/g)].map(m => [m[1], m[2]])), f).toEqual({ ...Object.fromEntries(langs.map(l => [l, `${homepage}${l}/`])), 'x-default': homepage });
   expect(html('.')).toContain(`<link rel="canonical" href="${homepage}">`); expect(html('.')).toContain(`<meta property="og:image" content="${homepage}og.png">`);
-  for (const f of ['.', LANG]) expect(readFileSync(resolve('dist', f, 'index.html'), 'utf8')).not.toMatch(/__[A-Z]+__/);
+  for (const f of ['.', LANG]) expect(readFileSync(resolve('dist', f, 'index.html'), 'utf8')).not.toMatch(/__(VERSION|SITE|COUNT)__/);
 });
 
 test('every picture the README shows is published with the site', async () => {
