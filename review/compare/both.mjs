@@ -9,21 +9,23 @@ const page = d => pathToFileURL(resolve(d, 'index.html')).href;
 export const OLD = page(BASE), NEW = page(process.env.CONTROL ? BASE : 'dist/vi'); // CONTROL=1: 1.28.2 beside itself, to see what the browser alone does
 
 // Runs in the page: all that a person or a screen reader could notice, one line per element or text.
-const read = () => {
+// What 1.30.0 adds on purpose, left out on both sides: the globe with its list, and Ngôn ngữ in Cài đặt.
+const ADDED = ['go-lang', 'lang-list', 'lang-set'], ADDED_KEY = 'vndmv.lang';
+const read = ([ADDED, ADDED_KEY]) => {
   const out = [];
   // The height of the header matters on the test page only; elsewhere it depends on when the browser says "resize".
   const testing = document.body.classList.contains('testing');
   // An empty class is no class: a late scroll event can leave one behind.
   const walk = (e, d) => {
     if (e.nodeType === 3) { if (e.data.trim()) out.push(' '.repeat(d) + JSON.stringify(e.data)); return; }
-    if (e.nodeType !== 1 || /^(HEAD|SCRIPT|STYLE)$/.test(e.tagName)) return; // files.mjs compares these
+    if (e.nodeType !== 1 || /^(HEAD|SCRIPT|STYLE)$/.test(e.tagName) || ADDED.includes(e.id) || (e.tagName === 'symbol' && e.id === 'i-globe')) return; // files.mjs compares these
     const a = [...e.attributes].filter(x => x.name !== 'class' || x.value).filter(x => testing || e !== document.documentElement || x.name !== 'style').map(x => `${x.name}=${JSON.stringify(x.value)}`).sort().join(' ');
     const live = /^(INPUT|SELECT)$/.test(e.tagName) ? ` value=${JSON.stringify(e.value)} checked=${!!e.checked}` : '';
     out.push(`${' '.repeat(d)}<${e.tagName.toLowerCase()} ${a}>${live}${e.disabled ? ' off' : ''}${e === document.activeElement ? ' focus' : ''}`);
     for (const c of e.childNodes) walk(c, d + 1);
   };
   walk(document.documentElement, 0);
-  const saved = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); saved[k] = localStorage.getItem(k); }
+  const saved = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k !== ADDED_KEY) saved[k] = localStorage.getItem(k); }
   return { screen: out, place: { title: document.title, hash: location.hash, steps: history.length, y: Math.round(scrollY) }, saved };
 };
 
@@ -48,7 +50,7 @@ export class Both {
   // saved: false leaves the saved data out; scroll: false when Playwright itself scrolled to reach something, which can end a few pixels apart
   same(what, { scroll = true, saved = true } = {}) {
     return this.retry(what, async () => {
-      const got = await this.do(p => p.evaluate(read));
+      const got = await this.do(p => p.evaluate(read, [ADDED, ADDED_KEY]));
       if (!scroll) for (const s of got) { s.place.y = 0; s.screen = s.screen.map(l => l.startsWith(' <body') ? l.replace(/ ?\bscrolled\b/, '').replace('class=""', '') : l); }
       if (!saved) for (const s of got) s.saved = {};
       return this.compareState(got);
@@ -84,6 +86,7 @@ export async function openBoth(browser, urls, { scheme = 'light', seed = 2026122
     const context = await browser.newContext({ colorScheme: scheme }), errors = [];
     await context.clock.setFixedTime(new Date('2026-12-28T20:00:00Z'));
     await context.addInitScript(random, seed);
+    await context.addInitScript(ADDED => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = `${ADDED.map(id => '#' + id).join()}{display:none!important}#go-theme{margin-left:auto!important}`; document.head.append(s); }), ADDED);
     if (noteStays) await context.addInitScript(() => { const later = window.setTimeout; window.setTimeout = (f, ms, ...a) => later(f, ms === 4000 ? 1e9 : ms, ...a); }); // the 4 s note closes only on a tap
     const watch = p => { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); return p; };
     const page = watch(await context.newPage());

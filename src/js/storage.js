@@ -11,6 +11,19 @@ const onPhone = key => {
 };
 const keep = (key, text) => inMemory.set(key, { text, over: onPhone(key) });
 
+// Another language is another page, and memory ends with its page. So on a switch, what only this tab holds goes along in
+// the tab's name, and the next page takes it from there once.
+const MARK = 'vndmv:';
+export const handOver = () => {
+  if (inMemory.size) window.name = MARK + JSON.stringify([...inMemory]);
+};
+if (globalThis.window?.name.startsWith(MARK)) {
+  try {
+    for (const [key, piece] of JSON.parse(window.name.slice(MARK.length))) inMemory.set(key, piece);
+  } catch (e) {}
+  window.name = '';
+}
+
 export const write = (key, text) => {
   try {
     localStorage.setItem(key, text);
@@ -49,5 +62,13 @@ export const readJson = key => {
     return JSON.parse(readText(key) || 'null');
   } catch (e) {
     return undefined;
+  }
+};
+// The names of everything on the phone that starts like this.
+export const namesOnPhone = start => {
+  try {
+    return Object.keys(localStorage).filter(k => k.startsWith(start));
+  } catch (e) {
+    return [];
   }
 };

@@ -13,9 +13,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  # Everything `npm run check` does, the browser tests once per live language, side by side.
+  test:
+    name: test (${{ matrix.lang }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [vi, en]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,19 +30,29 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run check
+      - run: npm run static && npm run pictures && npx playwright test
+        env:
+          PAGE_LANG: ${{ matrix.lang }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.lang }}
           path: |
             playwright-report
             test-results
           retention-days: 7
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && matrix.lang == 'vi'
         with:
           path: dist
+
+  # The one result that the push check and the release ask for: green only when every language is.
+  check:
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = success
 
   # The Vietnamese page must look and work like 1.28.2 (until milestone 3 is live).
   compare:

@@ -14,26 +14,27 @@ Everything stays on the device (`localStorage`). Damaged data is ignored and nev
 | `vndmv.lock.v1` | which tab holds the unfinished test | when the test ends |
 | `vndmv.setup.v1` | the settings of the test started from Luyện thi | when its result page is left (not by its own buttons) |
 | `vndmv.result.v1` | the result on screen, so a reload or new visit shows it again; only the latest one | when the result page is left |
-| `vndmv.age.v1`, `vndmv.theme` | Thi thử age group, theme | never |
+| `vndmv.age.v1`, `vndmv.theme`, `vndmv.lang` | Thi thử age group, theme, language (`vi` or `en`) | never |
 
 ### Save formats
 Agreed with Pine, Dec 28.
-- Everything personal to a user is **one save by design**: stats, unfinished test, its settings, result, age group and theme. It has one format number, one table (below) and one conversion function per step.
+- Everything personal to a user is **one save by design**: stats, unfinished test, its settings, result, age group, theme and language. It has one format number, one table (below) and one conversion function per step.
 - Its parts stay in separate entries, because the test lock and the stats rule between tabs depend on that. Each part carries `format`, a number apart from the app version, and is converted on its own number: an old tab can still write one part in format 1 beside newer ones. No number means format 1. The `v1` and `v2` in the key names are older and stay as they are.
-- Age group and theme are single words, so they have no room for a number. The lock is not user data.
+- Age group, theme and language are single words, so they have no room for a number. The lock is not user data.
 - An older part is converted silently when it's opened, one step at a time (1 to 2, then 2 to 3). The rest of the app knows only the newest format. Reading never writes: the new form is stored the next time the app saves it, so a tab without the test's key still saves nothing.
 - Each step is one function in `src/js/save-formats.js`, never changed once released. A new form means a new number, a row here, one new function and one sample save in the tests.
 - A part with a newer number than the app knows is neither read, changed nor deleted. The app goes on as if it weren't there; a new test replaces a test, and stats count in memory only. It can't happen before a format 3. A note asking to reload is on hold (Pine, Dec 28).
 
-| Format | App versions | Stats | Unfinished test (`quiz`) | Settings (`setup`) | Result (`result`) | Age group, theme | To the next format |
+| Format | App versions | Stats | Unfinished test (`quiz`) | Settings (`setup`) | Result (`result`) | Age group, theme, language | To the next format |
 |---|---|---|---|---|---|---|---|
 | 1 | up to 1.27.3 | per question id: `s` tries, `w` wrong, `l` last right (1) or wrong (0), `k` right in a row, `t` time | `ids`, `alts`, `order`, `picks`, `i`, `instant`, `pass`, `kind`; `label` = name, `info` = settings line, both in Vietnamese | `kind`; `n` for câu yếu; `c` for Tự tạo đề: `topics` (Vietnamese names), `all`, `n`, `instant`, `common`, `nums` | as the unfinished test without `i` and `instant`, plus `early` (count before Dừng) | `adult` or `minor`; `light`, `dark` or empty | `from1to2`: topic names become keys (Tốc độ → `speed`), also those in `info`; `label` and `info` go; stats only get the number |
-| 2 | from 1.28.0 | the same, plus `format` beside the ids | `format`; no `label` or `info`; `topics` (keys) for Tự tạo đề | `format`; `c.topics` holds keys | `format`; same changes as the unfinished test | the same | newest |
+| 2 | from 1.28.0 | the same, plus `format` beside the ids | `format`; no `label` or `info`; `topics` (keys) for Tự tạo đề | `format`; `c.topics` holds keys | `format`; same changes as the unfinished test | the same; language from 1.30.0, `vi` or `en`; missing beside other data = Vietnamese | newest |
 
 ### When the phone can't save
 Agreed with Pine, Dec 28. Storage can be blocked from the start or fill up later. Only `src/js/storage.js` knows about it; everything else just saves, reads and removes, and works as usual for as long as the page stays open.
 - **Save:** to the phone. If that fails, the tab keeps that piece in memory. The next save of that piece that works goes to the phone, and the copy in memory goes.
 - **Read:** the piece in memory first, otherwise the phone. So an older copy still on the phone can't come back in "Làm tiếp bài dang dở". Removing a piece removes both.
+- **Switching the language** hands what is only in memory to the page in the other language, once.
 - **Reload or close:** what was only in memory is gone; the page opens with what the phone saved last, or with nothing.
 - **Another tab** can't see this tab's memory. If it saves the same piece to the phone, that save is the latest and wins: tries that only this tab counted go, and stats cleared there are cleared here. If it removes the piece, this tab keeps its own.
 - **Test lock:** a tab whose key can't be saved holds it in memory. Two such tabs each go on with their own test, and no note shows. Once another tab's new key is on the phone, the note shows as usual. A tab removes the key on the phone only if it's its own.
@@ -66,7 +67,7 @@ Each open or reload of a language page first asks the site for the tiny `version
 A server error counts as a failed download. The screen shows only when a new version is known for sure. The first visit has no saved page, so it just waits. A reload starts over.
 
 ## Languages (Pine, Dec 25 and 28)
-Agreed for milestone 3 ([spec](specs/m3-english.md)). In the app since 1.29.0: the language addresses and the offline part. The rest comes with English; until then the main address leads to `/vi`.
+Agreed for milestone 3 ([spec](specs/m3-english.md)). Vietnamese and English are live since 1.30.0.
 - **One page per language:** `/vi`, `/en`, later `/es`. The main address leads to the saved language, or to the picker.
 - **Picker:** only at the main address, on a first visit or with no saved data, with the device's language already selected; "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). People who already use the app stay in Vietnamese and see no picker.
 - **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin.
@@ -74,7 +75,9 @@ Agreed for milestone 3 ([spec](specs/m3-english.md)). In the app since 1.29.0: t
 - **The main address on Google, in shared links and in the title bar** while the picker shows (Pine, Dec 28): "California DMV Written Test Practice (Tiếng Việt)", with the app's main icon as the picture. No "English" in it; Español is added when it's live. `/vi` and `/en` keep their own titles and pictures. The English name says "Practice" everywhere, never "Prep".
 - **In the middle of a test,** switching keeps the test going. Stats and câu yếu carry over.
 - **On Câu hỏi,** switching starts fresh, like a reload: the opened question closes, and search, filters and sorting clear (Pine, Dec 28).
-- **Offline:** the phone saves every language, so switching works without internet.
+- **On the result page,** switching shows the same result; while another tab has a test going, it closes, as with a reload.
+- **Back and Forward** after a switch stay in the new language.
+- **Offline:** the phone saves every language, so switching works without internet. In the first minutes of a first visit it may not have the other one yet: then the page stays, with a short note.
 - **A language goes live only when complete.** A new question waits until all languages have it.
 
 ## Pages and tabs
@@ -125,7 +128,7 @@ Agreed for milestone 3 ([spec](specs/m3-english.md)). In the app since 1.29.0: t
 
 ## Cài đặt & Thông tin
 - Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
-- Theme (also the sun/moon icon; with "Theo máy" the icon follows the phone at once, Pine, Dec 28), sources and handbook links, version.
+- Language (also the globe), then theme (also the sun/moon icon; with "Theo máy" the icon follows the phone at once, Pine, Dec 28), sources and handbook links, version.
 
 ## Moving between pages (Pine, Dec 22)
 - **Back with a box open** closes the box and stays on the page. A box closed by its own button leaves no extra Back step.
@@ -136,7 +139,7 @@ Agreed for milestone 3 ([spec](specs/m3-english.md)). In the app since 1.29.0: t
 - **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them).
 
 ## Map of pages and moves
-Not drawn, because it works the same everywhere: a tab opens its own page, sun/moon only switches the theme, a reload stays on the page.
+Not drawn, because it works the same everywhere: a tab opens its own page, sun/moon only switches the theme, the globe only the language, a reload stays on the page.
 
 ```mermaid
 stateDiagram-v2

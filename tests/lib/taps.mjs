@@ -8,6 +8,7 @@ export const markTappable = () => {
     if (e.disabled || e.closest('[inert]')) return false;
     if (e.tagName === 'INPUT' && /^(checkbox|radio)$/.test(e.type)) return false;
     if (e.tagName === 'LABEL') { const c = e.control; if (!c || !/^(checkbox|radio)$/.test(c.type) || c.disabled) return false; }
+    if (e.dataset.lang) return false; // another language has other words: tests/language.spec.mjs
     if (e.tagName === 'A' && (e.target === '_blank' || /^https?:/.test(e.getAttribute('href')))) return false;
     // Same rule a person's eye uses: skip what's inside a closed section or otherwise not shown.
     const b = e.getBoundingClientRect();

@@ -9,7 +9,8 @@
   "description": "Práctica gratis en español para el examen teórico de la licencia de manejar Clase C de California: examen de prueba de 36 preguntas como el real y {n} preguntas verificadas con el Manual del automovilista, con explicaciones y estadísticas de lo que más falla. Sin registro.",
   "shareTitle": "Práctica del examen teórico del DMV de California en español",
   "shareImage": "Página principal del sitio de práctica del examen teórico del DMV en español",
-  "appDescription": "Exámenes de prueba y preguntas en español para el examen teórico Clase C de California, verificados con el Manual del automovilista de California."
+  "appDescription": "Exámenes de prueba y preguntas en español para el examen teórico Clase C de California, verificados con el Manual del automovilista de California.",
+  "anyLanguage": "Práctica del examen teórico del DMV de California"
  },
  "nav": {
   "label": "Menú principal",
@@ -19,6 +20,8 @@
   "back": "‹ Practicar",
   "themeLabel": "Cambiar entre claro y oscuro",
   "themeTip": "Claro / oscuro",
+  "language": "Cambiar idioma",
+  "languageFailed": "No se pudo cargar {name}. Inténtelo de nuevo cuando tenga conexión.",
   "edition": "Clase C, español. Manual del automovilista {year}",
   "version": "Versión {v}"
  },
@@ -175,6 +178,7 @@
   "intro": "{n} números del manual del automovilista. Cada uno tiene una pregunta para practicar."
  },
  "settings": {
+  "language": "Idioma",
   "look": "Apariencia",
   "auto": "Como el dispositivo",
   "light": "Claro",
@@ -274,6 +278,12 @@
   "slow": "La conexión está lenta. Todavía no carga la versión más reciente.",
   "wait": "Seguir esperando",
   "useSaved": "Usar la copia guardada ({n})"
+ },
+ "picker": {
+  "title": "Elija su idioma",
+  "about": "Práctica del examen teórico del DMV",
+  "go": "Continuar",
+  "later": "Cámbielo cuando quiera con este icono."
  },
  "topics": {
   "signs": "Semáforos y señales",

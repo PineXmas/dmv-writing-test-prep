@@ -1,23 +1,18 @@
 // Builds dist/: a folder with the app for each language, and beside them the files that all of them share.
-// Usage: node scripts/build.mjs [vi en …], every live language when none is named. --copy writes to .test-site/ instead.
+// Usage: node scripts/build.mjs [vi en …], every live language when none is named.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
 import { build } from 'esbuild';
 import { LANGUAGES, joinBank, liveLanguages, readData } from './lib/bank.mjs';
-import { fill } from './lib/fill.mjs';
+import { fill, label } from './lib/fill.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
-const { values: options, positionals } = parseArgs({
-  allowPositionals: true,
-  options: { copy: { type: 'boolean' } },
-});
-const langs = positionals.length ? positionals : liveLanguages();
-const folder = options.copy ? '.test-site' : 'dist',
-  dist = join(root, folder);
+const named = process.argv.slice(2),
+  langs = named.length ? named : liveLanguages();
+const dist = join(root, 'dist');
 const unknown = langs.find(l => !LANGUAGES[l]);
 if (unknown) throw new Error(`unknown language "${unknown}"`);
 
@@ -25,18 +20,21 @@ const { version, homepage: site } = JSON.parse(read('package.json'));
 const style = read('src/style.css').trimEnd();
 // The slow-network screen uses the same fonts as the app.
 const fontStyle = (style.match(/@font-face\{[^}]*\}/g) || []).join('');
-// All of src/js becomes one script inside the page: one file to fingerprint, save offline and open from disk. Not
-// shortened, so errors stay readable.
-const bundle = await build({
-  entryPoints: [join(root, 'src/js/main.js')],
-  bundle: true,
-  write: false,
-  format: 'iife',
-  target: 'esnext',
-  charset: 'utf8',
-  logLevel: 'warning',
-});
-const script = bundle.outputFiles[0].text.trimEnd();
+// A file of src/js and all it uses become one script inside the page: one file to fingerprint, save offline and open
+// from disk. Not shortened, so errors stay readable.
+const scriptOf = async file => {
+  const bundle = await build({
+    entryPoints: [join(root, 'src/js', file)],
+    bundle: true,
+    write: false,
+    format: 'iife',
+    target: 'esnext',
+    charset: 'utf8',
+    logLevel: 'warning',
+  });
+  return bundle.outputFiles[0].text.trimEnd();
+};
+const script = await scriptOf('main.js');
 
 const tokens = { VERSION: version, SITE: site, COUNT: JSON.parse(read('data/bank.json')).questions.length };
 const finish = s => s.replace(/__(VERSION|SITE|COUNT)__/g, (_, k) => tokens[k]);
@@ -66,7 +64,15 @@ function buildLanguage(lang) {
   const text = readData(lang),
     { ui } = text,
     bank = joinBank(text);
-  const values = { lang, locale: LANGUAGES[lang].locale, alternates, style, fontStyle };
+  // The list behind the globe and the setting hold the same buttons, always in this order (src/js/language.js).
+  const languages = langs
+    .map(
+      l =>
+        `<button type="button" data-lang="${l}" lang="${l}" aria-pressed="${l === lang}">${LANGUAGES[l].name}</button>`,
+    )
+    .join('');
+  const titleClass = label(ui, 'app.title').length > 20 ? ' class="long"' : ''; // a smaller size on phones
+  const values = { lang, locale: LANGUAGES[lang].locale, alternates, languages, titleClass, style, fontStyle };
   const filled = file => finish(fill(read(file), { ui, values }));
   const page = put('src/index.html', filled('src/index.html'), {
     '/*BANK*/': data(bank),
@@ -80,10 +86,34 @@ function buildLanguage(lang) {
 rmSync(dist, { recursive: true, force: true }); // so a language that isn't live never stays behind
 const pages = Object.fromEntries(langs.map(lang => [lang, buildLanguage(lang)]));
 
-/* The files that all languages share. The main page leads to a language. */
-const [first] = langs;
-const mainValues = { lang: first, locale: LANGUAGES[first].locale, alternates };
-const mainPage = finish(fill(read('src/main-page.html'), { ui: readData(first).ui, values: mainValues }));
+/* The files that all languages share. The main page leads to a language, or lets someone new choose one. */
+const uiOf = Object.fromEntries(langs.map(l => [l, readData(l).ui]));
+// It names itself in English, with the other languages behind it (Pine, Dec 28).
+const inEnglish = (english, others) => `${english} (${others.join(', ')})`;
+const others = langs.filter(l => l !== 'en'),
+  english = readData('en').ui;
+const mainValues = {
+  title: inEnglish(
+    label(english, 'app.name'),
+    others.map(l => LANGUAGES[l].name),
+  ),
+  description: inEnglish(
+    label(english, 'head.anyLanguage'),
+    others.map(l => label(uiOf[l], 'head.anyLanguage')),
+  ),
+  links: langs.map(l => `<a href="${l}/" lang="${l}">${LANGUAGES[l].name}</a>`).join(' '),
+  alternates,
+  style: style.replaceAll('url(../fonts/', 'url(fonts/'),
+};
+const picker = Object.fromEntries(langs.map(l => [l, { name: LANGUAGES[l].name, picker: uiOf[l].picker }]));
+const mainPage = put(
+  'src/main-page.html',
+  finish(fill(read('src/main-page.html'), { ui: english, values: mainValues })),
+  {
+    '/*PICKER*/': data(picker),
+    '/*SCRIPT*/': await scriptOf('main-page.js'),
+  },
+);
 write('index.html', mainPage);
 // The offline worker asks for this first on each open. "fp" is for the worker of 1.28.2 and older, which knows one page.
 write('version.json', JSON.stringify({ version, fp: fingerprint(mainPage), pages }) + '\n');
@@ -106,4 +136,4 @@ for (const f of readdirSync(join(root, 'src/static')).filter(f => !LANGUAGE_FILE
   const text = finish(read(`src/static/${f}`));
   write(f, put(f, text, { 'sw.js': worker, 'sitemap.xml': sitemap }[f] || {}));
 }
-console.log(`built ${folder}/ v${version}: ${langs.join(', ')}`);
+console.log(`built dist/ v${version}: ${langs.join(', ')}`);

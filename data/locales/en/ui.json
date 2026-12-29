@@ -6,10 +6,11 @@
  },
  "head": {
   "title": "California DMV written test practice in English, free mock tests",
-  "description": "Free practice in English for the California Class C written (knowledge) test: a 36-question mock test like the real one, {n} questions checked against the California Driver's Handbook, with explanations and stats on what you often miss. No sign-up.",
+  "description": "Free practice in English for the California Class C written test: a 36-question mock test like the real one and {n} questions checked against the California Driver's Handbook, with explanations and stats. No sign-up.",
   "shareTitle": "California DMV written test practice in English",
   "shareImage": "Main page of the DMV written test practice site in English",
-  "appDescription": "Mock tests and questions in English for the California Class C written test, checked against the California Driver's Handbook."
+  "appDescription": "Mock tests and questions in English for the California Class C written test, checked against the California Driver's Handbook.",
+  "anyLanguage": "California DMV written test practice"
  },
  "nav": {
   "label": "Main menu",
@@ -19,6 +20,8 @@
   "back": "‹ Practice",
   "themeLabel": "Switch between light and dark",
   "themeTip": "Light / dark",
+  "language": "Change language",
+  "languageFailed": "Couldn't load {name}. Try again when you're online.",
   "edition": "Class C, English. Driver's Handbook {year}",
   "version": "Version {v}"
  },
@@ -175,6 +178,7 @@
   "intro": "{n} numbers from the driver's handbook. Each one has a question to practice with."
  },
  "settings": {
+  "language": "Language",
   "look": "Appearance",
   "auto": "Same as device",
   "light": "Light",
@@ -183,7 +187,7 @@
  },
  "info": {
   "handbook": "The Driver's Handbook we check against",
-  "edition": "English edition {edition}, the newest PDF the DMV offers. Page numbers are the ones printed in the driver's handbook.",
+  "edition": "English edition {edition}, the newest the DMV offers. Page numbers are the ones printed in the driver's handbook.",
   "openHandbook": "Open the driver's handbook in English (PDF)",
   "realTest": "The real test",
   "format": "The DMV's passing score is 80%. Age 18 and over: {a} questions, {b} correct to pass. Under 18: {c} questions, {d} correct to pass. Each question has 3 choices, and you get up to 3 tries per application.",
@@ -274,6 +278,12 @@
   "slow": "Your connection is slow. The latest version hasn't loaded yet.",
   "wait": "Keep waiting",
   "useSaved": "Use the saved copy ({n})"
+ },
+ "picker": {
+  "title": "Choose your language",
+  "about": "California DMV written test practice",
+  "go": "Continue",
+  "later": "Change it any time with this icon."
  },
  "topics": {
   "signs": "Signals & signs",

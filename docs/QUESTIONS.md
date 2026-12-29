@@ -22,7 +22,7 @@
 | `locales/<lang>/handbook.json` | the handbook's name, edition, link and part titles |
 | `locales/glossary.json`, `limits.json` | agreed terms and words to avoid; the longest a label may be |
 
-`scripts/lib/bank.mjs` joins them into the questions the page shows. The page uses Vietnamese only for now. Every change to a question or label is made in all three languages ✓.
+`scripts/lib/bank.mjs` joins them into the questions the page shows. Vietnamese and English are live. Every change to a question or label is made in all three languages ✓.
 
 ## Ids and numbers
 | Field | Example | Who sees it | Rule |

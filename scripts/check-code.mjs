@@ -37,18 +37,19 @@ export function wordsIn(code, js) {
 
 // A file uses only its own layer and the ones before it (docs: CONTRIBUTING.md, How the code is cut).
 const LAYERS = [
-  ['config', 'text', 'questions', 'save-formats', 'storage', 'dom'],
+  ['config', 'text', 'questions', 'save-formats', 'storage', 'saved-language', 'dom'],
   ['stats', 'session', 'setups'],
-  ['art', 'question-view', 'nav', 'note', 'theme', 'offline'],
+  ['art', 'question-view', 'nav', 'note', 'theme', 'language', 'offline'],
   ['boxes/'],
   ['pages/'],
-  ['main'],
+  ['main', 'main-page'],
 ];
 const layerOf = file =>
   LAYERS.findIndex(l => l.some(x => (x.endsWith('/') ? file.startsWith(`js/${x}`) : file === `js/${x}.js`)));
 
-// files: { 'js/main.js': text, 'index.html': text, … } under src/. Returns the problems.
-export function checkCode(files, ui) {
+// files: { 'js/main.js': text, 'index.html': text, … } under src/. build: the code of the build, which uses texts too.
+// Returns the problems.
+export function checkCode(files, ui, build = '') {
   const bad = [],
     keys = new Set(),
     used = new Set();
@@ -95,6 +96,7 @@ export function checkCode(files, ui) {
         if (Object.hasOwn(ui, start.split('.')[0])) useAll(file, start);
     }
   }
+  for (const [, key] of build.matchAll(/\blabel\([^']*'([^']+)'/g)) use('build.mjs', key);
   // 3. Every text is used.
   for (const k of keys) if (!used.has(k)) bad.push(`ui.json: "${k}" is not used anywhere`);
   return bad;
@@ -105,12 +107,16 @@ export function readSources() {
     files = {};
   for (const f of readdirSync(src, { recursive: true }))
     if (/\.(js|html|webmanifest)$/.test(f)) files[f] = readFileSync(join(src, f), 'utf8');
-  return { files, ui: JSON.parse(readFileSync(join(src, '../data/locales/vi/ui.json'), 'utf8')) };
+  return {
+    files,
+    ui: JSON.parse(readFileSync(join(src, '../data/locales/vi/ui.json'), 'utf8')),
+    build: readFileSync(join(src, '../scripts/build.mjs'), 'utf8'),
+  };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { files, ui } = readSources(),
-    bad = checkCode(files, ui);
+  const { files, ui, build } = readSources(),
+    bad = checkCode(files, ui, build);
   if (bad.length) {
     console.error(`Code: ${bad.length} problem(s)\n` + bad.join('\n'));
     process.exit(1);

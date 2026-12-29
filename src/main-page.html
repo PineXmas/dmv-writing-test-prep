@@ -1,32 +1,67 @@
 <!DOCTYPE html>
-<html lang="{{lang}}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{{head.description|n=__COUNT__}}">
+<title>{{title}}</title>
+<!-- First, so that someone with a language leaves for it at once; the rest is the picker, for someone new. -->
+<script type="application/json" id="picker">/*PICKER*/</script>
+<script>
+/*SCRIPT*/
+</script>
+<meta name="description" content="{{description}}">
 <link rel="canonical" href="__SITE__">
 {{alternates}}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{{app.title}}">
-<meta property="og:locale" content="{{locale}}">
-<meta property="og:title" content="{{head.shareTitle}}">
-<meta property="og:description" content="{{head.description|n=__COUNT__}}">
+<meta property="og:site_name" content="{{title}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
 <meta property="og:url" content="__SITE__">
 <meta property="og:image" content="__SITE__og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{head.shareImage}}">
+<meta property="og:image:alt" content="{{title}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b6a3e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6a3e%22/%3E%3Cpath d=%22M9 17l5 5 9-11%22 stroke=%22white%22 stroke-width=%224%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
-<title>{{head.title}}</title>
-<style>:root{color-scheme:light dark}</style>
-<script>
-// To the app, at the same page (#bank) and with the same address parts. From disk the address ends in index.html.
-location.replace('{{lang}}/' + location.pathname.split('/').pop() + location.search + location.hash);
-</script>
+<style>
+{{style}}
+/* ---------- the picker ---------- */
+.picker{min-height:100vh;max-width:420px;margin:0 auto;padding:24px 14px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+body:has(.picker){padding:0}
+.picker[hidden]{display:none}
+.picker .bubbles{width:99px;height:72px;display:block;margin:0 auto 10px}
+.picker .bubbles text{font:800 27px var(--cond);text-anchor:middle}
+.picker h1{text-align:center;font-size:1.5rem;line-height:1.25;margin:0 0 14px}
+.picker h1 span{display:block;font:500 1rem/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
+.picker label{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:12px 16px 12px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.picker label b{display:block;font:700 1.25rem/1.2 var(--cond)}
+.picker label small{display:block;font-size:.88rem;color:var(--mute);margin-top:2px}
+.picker input{position:absolute;opacity:0;width:0;height:0}
+.picker label i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.picker label i .ico{width:16px;height:16px;color:#fff;visibility:hidden}
+.picker label:has(:checked){border:2px solid var(--sign);padding:11px 15px 11px 17px}
+.picker label:has(:checked) i{background:var(--sign);border-color:var(--sign)}
+.picker label:has(:checked) i .ico{visibility:visible}
+.picker label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.picker .btn{margin-top:6px}
+.picker .later{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--mute);font-size:.88rem;margin:14px 0 0}
+.picker .later .ico{width:24px;height:24px}
+.picker .later span span{display:block}
+</style>
 </head>
 <body>
-<noscript><a href="{{lang}}/">{{app.title}}</a></noscript>
+<noscript>{{links}}</noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3c3.6 3.4 3.6 14.6 0 18M12 3c-3.6 3.4-3.6 14.6 0 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+<form class="picker" id="choose" hidden>
+<svg class="bubbles" viewBox="0 0 104 76" aria-hidden="true"><path d="M10 3h42a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H26L14 54V43h-4a8 8 0 0 1-8-8V11a8 8 0 0 1 8-8z" fill="var(--sign)"/><path d="M52 23h42a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-4v11L78 63H52a8 8 0 0 1-8-8V31a8 8 0 0 1 8-8z" fill="var(--surface)" stroke="var(--signtx)" stroke-width="3"/><text x="24" y="33" fill="#fff" lang="vi">ă</text><text x="73" y="53" fill="var(--signtx)" lang="en">A</text></svg>
+<h1 id="title"></h1>
+<div id="rows" style="display:contents"></div>
+<button class="btn primary block" id="go"></button>
+<p class="later"><svg class="ico"><use href="#i-globe"/></svg><span id="later"></span></p>
+</form>
 </body>
 </html>

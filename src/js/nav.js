@@ -1,5 +1,7 @@
 // Changing page: tabs, the address, Back, the "‹ Luyện thi" button. The only file that touches the address and history.
+import { TAB_LANGUAGE } from './config.js';
 import { $, boxOpen, closeBoxes } from './dom.js';
+import { handOver } from './storage.js';
 
 /* Pages sign up here (main.js does it), so this file doesn't need to know them. A page may have:
    tab         the tab that is marked; none for a page of its own
@@ -26,7 +28,7 @@ const placeBack = () => {
   b.classList.toggle('pback', !!down);
   if (b.parentNode !== to) {
     if (down) to.prepend(b);
-    else to.insertBefore(b, $('go-theme'));
+    else to.insertBefore(b, $('go-lang'));
   }
 };
 wide.addEventListener && wide.addEventListener('change', placeBack);
@@ -62,6 +64,8 @@ const inAddress = () => {
   const v = location.hash.slice(1);
   return Object.keys(pages).includes(v) ? v : 'home';
 };
+// Back and Forward don't open it from here.
+const isSkipped = name => !!pages[name].backOpens && !pages[name].backOpens(cur);
 // The first page of a visit: the one in the address, or the one given, which then goes into the address.
 export const showFirst = name => {
   if (name) {
@@ -84,13 +88,53 @@ window.addEventListener('popstate', () => {
     return;
   }
   const v = inAddress();
-  // skip it: one step further back
-  if (pages[v].backOpens && !pages[v].backOpens(cur)) {
+  // one step further back
+  if (isSkipped(v)) {
     history.back();
     return;
   }
   show(v, true);
 });
+
+/* Each language is its own page, at /vi/ and /en/. The tab stays in the language it was switched to, also when Back or
+   Forward reach a page from before the switch (Pine, Dec 28). */
+export const LANGUAGE = document.documentElement.lang;
+const tab = {
+  get language() {
+    try {
+      return sessionStorage.getItem(TAB_LANGUAGE);
+    } catch (e) {
+      return null;
+    }
+  },
+  set language(l) {
+    try {
+      sessionStorage.setItem(TAB_LANGUAGE, l);
+    } catch (e) {}
+  },
+};
+// The same page in another language, in place of this one. From disk the address ends in index.html.
+export const openIn = (language, place = location.hash) => {
+  tab.language = language;
+  handOver();
+  location.replace(`../${language}/${location.pathname.split('/').pop()}${place}`);
+};
+const followTab = () => {
+  if (!tab.language || tab.language === LANGUAGE) return false;
+  openIn(tab.language, isSkipped(inAddress()) ? '' : location.hash);
+  return true;
+};
+// At the start of a page: true when it leaves for the tab's language. A page opened in any other way than Back or
+// Forward, such as from a link, stays in its own.
+export const leavesForTabLanguage = () => {
+  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return followTab();
+  if (tab.language) tab.language = LANGUAGE;
+  return false;
+};
+addEventListener('pageshow', e => {
+  if (e.persisted) followTab(); // the browser kept the whole page
+});
+
 $('h-back').onclick = () => show('home'); // on the test page it keeps the test, on the result page it ends the session
 $('go-info2').onclick = () => show('about');
 // a tab always opens its own page; an unfinished test comes back only through "Làm tiếp bài dang dở" (Pine, Dec 21)

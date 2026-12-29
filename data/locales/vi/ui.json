@@ -9,7 +9,8 @@
   "description": "Luyện thi viết (lý thuyết) bằng lái xe California hạng C bằng tiếng Việt, miễn phí: thi thử 36 câu như đề thật, {n} câu hỏi đối chiếu Sổ tay hướng dẫn lái xe, có giải thích và thống kê câu hay sai. Không cần đăng ký.",
   "shareTitle": "Luyện thi viết DMV California bằng tiếng Việt",
   "shareImage": "Trang chính của trang luyện thi viết DMV bằng tiếng Việt",
-  "appDescription": "Đề thi thử và câu hỏi thi viết bằng lái xe California hạng C bằng tiếng Việt, đối chiếu Sổ tay hướng dẫn lái xe California."
+  "appDescription": "Đề thi thử và câu hỏi thi viết bằng lái xe California hạng C bằng tiếng Việt, đối chiếu Sổ tay hướng dẫn lái xe California.",
+  "anyLanguage": "Luyện thi viết bằng lái xe California"
  },
  "nav": {
   "label": "Mục chính",
@@ -19,6 +20,8 @@
   "back": "‹ Luyện thi",
   "themeLabel": "Đổi giao diện sáng hoặc tối",
   "themeTip": "Sáng / tối",
+  "language": "Đổi ngôn ngữ",
+  "languageFailed": "Chưa tải được {name}. Thử lại khi có mạng.",
   "edition": "Hạng C, tiếng Việt. Sổ tay lái xe {year}",
   "version": "Phiên bản {v}"
  },
@@ -173,6 +176,7 @@
   "intro": "{n} con số trong sổ tay lái xe. Mỗi số có một câu hỏi để luyện."
  },
  "settings": {
+  "language": "Ngôn ngữ",
   "look": "Giao diện",
   "auto": "Theo máy",
   "light": "Sáng",
@@ -266,6 +270,12 @@
   "slow": "Mạng chậm, chưa tải được bản mới nhất.",
   "wait": "Tiếp tục chờ",
   "useSaved": "Dùng bản đã lưu ({n})"
+ },
+ "picker": {
+  "title": "Chọn ngôn ngữ",
+  "about": "Luyện thi viết DMV California",
+  "go": "Tiếp tục",
+  "later": "Đổi lúc nào cũng được bằng biểu tượng này."
  },
  "topics": {
   "signs": "Đèn & biển báo",

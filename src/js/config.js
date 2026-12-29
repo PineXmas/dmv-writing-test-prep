@@ -18,7 +18,14 @@ export const SAVED = {
   lock: 'vndmv.lock.v1',
   age: 'vndmv.age.v1',
   theme: 'vndmv.theme',
+  language: 'vndmv.lang',
 };
+// Everything the app saves starts like this.
+export const OURS = 'vndmv.';
+export const FIRST_LANGUAGE = 'vi'; // the only one before 1.30.0, so that of everyone with older data (Pine, Dec 25)
+export const OTHER_LANGUAGE = 'en'; // offered first on a phone in a language the app doesn't have
+// In sessionStorage: the language this tab was switched to.
+export const TAB_LANGUAGE = 'vndmv.tab';
 // Left by older versions and no longer used: removed at every start.
 export const DROPPED = [
   'vndmv.stats.v1',

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This is a free practice site for the California DMV written test, in Vietnamese: one static HTML page with no framework and no server, built by a small Node script and published on GitHub Pages.
+Thanks for helping. This is a free practice site for the California DMV written test, in Vietnamese and English: one static HTML page per language with no framework and no server, built by a small Node script and published on GitHub Pages.
 
 ## Setup
 
@@ -15,21 +15,21 @@ npx playwright install chromium
 
 | Command | What it does |
 |---|---|
-| `npm run build` | writes the site to `dist/`; the app is `dist/vi/index.html`, which opens straight from disk |
+| `npm run build` | writes the site to `dist/`; the app is `dist/vi/index.html` or `dist/en/index.html`, which open straight from disk |
 | `npm run format` | lays out the code the standard way; run it before a commit |
 | `npm run validate` | checks the facts of the question bank, and the texts in every language, including that every quote is on the handbook page it cites |
-| `npm test` | takes the README pictures, then runs the browser tests on the built page, at phone and desktop size. For another language: `npm run build -- en`, then `PAGE_LANG=en npx playwright test` |
+| `npm test` | takes the README pictures, then runs the browser tests on the page of every live language, at phone and desktop size. For one that isn't live: `npm run build -- vi en es`, then `PAGE_LANG=es npx playwright test` |
 | `npm run check` | all of the above, the code checks and the checks' own tests, same as CI |
 
 ## Project layout
 
 | Path | What it holds |
 |---|---|
-| `src/index.html`, `src/main-page.html` | the app's page parts, the same for every language; the main address, which leads to a language |
+| `src/index.html`, `src/main-page.html` | the app's page parts, the same for every language; the main address, which leads to a language or offers the picker |
 | `src/js/` | the program, in small files: [how it's cut](#how-the-code-is-cut) |
 | `src/style.css` | the styles |
 | `src/static/`, `src/fonts/` | the offline worker and its slow-network screen, manifest, icon, `robots.txt` and sitemap; the web fonts |
-| `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish (the page uses Vietnamese only for now); see [QUESTIONS](docs/QUESTIONS.md#files) |
+| `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish (Spanish isn't live yet); see [QUESTIONS](docs/QUESTIONS.md#files) |
 | `data/handbook/` | the DMV handbook in the three languages, as PDFs and as text by page |
 | `scripts/` | the build and the checks of the question bank and the texts |
 | `tests/` | the browser tests |
@@ -40,9 +40,9 @@ npx playwright install chromium
 
 ## How the code is cut
 
-`src/js/main.js` starts everything; the first line of each file says what it does. Three tools help, only while building: [esbuild](https://esbuild.github.io/) puts the files together into the one page, [oxlint](https://oxc.rs/docs/guide/usage/linter) finds names that don't exist and imports in circles, and [Prettier](https://prettier.io/) lays out the code, one step per line.
+`src/js/main.js` starts the app and `main-page.js` the main address; the first line of each file says what it does. Three tools help, only while building: [esbuild](https://esbuild.github.io/) puts the files together into the one page, [oxlint](https://oxc.rs/docs/guide/usage/linter) finds names that don't exist and imports in circles, and [Prettier](https://prettier.io/) lays out the code, one step per line.
 
-1. **One direction.** `config, text, questions, save-formats, storage, dom` ← `stats, session, setups` ← `art, question-view, nav, note, theme, offline` ← `boxes/` ← `pages/` ← `main`. A file uses its own group and the ones to its left.
+1. **One direction.** `config, text, questions, save-formats, storage, saved-language, dom` ← `stats, session, setups` ← `art, question-view, nav, note, theme, language, offline` ← `boxes/` ← `pages/` ← `main`, `main-page`. A file uses its own group and the ones to its left.
 2. **One owner.** Each piece of changing data (the test, its settings, the stats, the page shown) is changed only in its own file. Others call its functions.
 3. **Logic never touches the screen.** `stats`, `session` and `setups` don't know the page exists.
 4. **Pages sign up.** `main.js` hands each page to `nav.js`, with what to do on opening and leaving it.
@@ -72,6 +72,8 @@ The docs and comments use the names on the Vietnamese page. The code's names sta
 | Bài thi đang mở ở nhiều tab | the one-tab lock | `lock` | `boxes/confirm.js`, `session.js` |
 | Thường gặp | Common | `hot`; sort `freq` | `data/bank.json` |
 | Đề mẫu DMV | DMV sample | `official`; filter `dmv` | `data/bank.json` |
+| Chọn ngôn ngữ | Choose your language (the picker) | `picker` | `main-page.js` |
+| Ngôn ngữ; the globe | Language | `lang` | `language.js`, `nav.js` |
 | Tài liệu tham khảo | Reference | `ref` | `question-view.js` |
 
 ## Proposing a change

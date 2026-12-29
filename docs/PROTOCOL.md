@@ -6,7 +6,7 @@ Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
 - Work on a `claude/...` branch.
 - Edit `src/index.html` (page parts), `src/style.css`, `src/js/`, or the questions and labels in `data/` ([QUESTIONS](QUESTIONS.md#files)).
 - `scripts/build.mjs` makes a folder per live language (`dist/vi/`: the app as one page, its slow-network screen, its manifest) and beside them the files that all languages share: the main page, the offline worker, `version.json` with each page's
-  fingerprint, sitemap, icon and fonts. Which languages are live is set in `scripts/lib/bank.mjs`; `npm run build -- en` builds one that isn't.
+  fingerprint, sitemap, icon and fonts. Which languages are live is set in `scripts/lib/bank.mjs`; `npm run build -- vi en es` adds one that isn't.
 - In the pages it fills labels, `{{home.random}}` or `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions, all labels and the code from `src/js/` (packed into one script by esbuild) at `/*BANK*/`, `/*UI*/` and `/*SCRIPT*/`,
   and everywhere `__VERSION__`, `__SITE__` (package.json `homepage`) and `__COUNT__`.
 - No words in the code: `t('test.position', { i, n })` asks for a label. A text with a "one" and an "other" form picks by `n`.
@@ -28,8 +28,9 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
 | Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words of any language in the code or the page, every text it asks for exists, every text is used |
 | Proof of the push check | `scripts/push-check.test.mjs` | real pushes to a throwaway repository: refused without a green check, let through with one |
-| Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline (on a copy of the site with every language, `.test-site/`), SEO, UI/UX rules |
+| Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
+| Language tests | `tests/language.spec.mjs`, `tests/main-page.spec.mjs` | switching in every kind of test and on every page, there and back, offline, two tabs, a phone that can't save, Back and Forward; the picker and where the main address leads |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |
 | Saving, without a page | `tests/storage.spec.mjs` | `storage.js` alone: same as plain localStorage while the phone can save, full, blocked, two tabs |
@@ -39,9 +40,9 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
 
-**Comparison with 1.28.2** (`npm run compare`, until milestone 3 is live): `review/compare/` builds 1.28.2 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel of the Vietnamese page must match: all main screens, all questions, three random-tap runs, saves moved from 1.28.2 to the new version and back, and an update of a phone with its offline copy, online, offline and slow, there and back. It also proves that it catches planted mistakes.
+**Comparison with 1.28.2** (`npm run compare`, until milestone 3 is live): `review/compare/` builds 1.28.2 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel of the Vietnamese page must match, but for the globe and the language setting: all main screens, all questions, three random-tap runs, saves moved from 1.28.2 to the new version and back, and an update of a phone with its offline copy from 1.28.2 and 1.29.0, online, offline and slow, there and back. It also proves that it catches planted mistakes.
 
-`npm run check` runs all of the tests above. CI runs them on every push (free on a public repo). Playwright needs a browser, so a
+`npm run check` runs all of the tests above, the browser tests once per live language. CI runs the languages side by side on every push (free on a public repo), and its `check` is green only when all are. Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.
 
 ## AI user review (only on Pine's word)

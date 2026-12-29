@@ -4,6 +4,8 @@ import { t } from './text.js';
 export const ART = (() => {
   const oct = (cx, cy, r) => Array.from({ length: 8 }, (_, i) => { const a = (22.5 + 45 * i) * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); }).join(' ');
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  // Words too long for one line in a narrow spot: one word per line, around the same middle.
+  const stacked = (words, x) => (words.length < 11 ? words : words.split(' ').map((w, i) => `<tspan x="${x}" dy="${i ? 11 : -5}">${w}</tspan>`).join(' '));
   const word = k => esc(t(`art.words.${k}`)), alt = k => t(`art.alt.${k}`);
   const W = (vb, body, label) => `<svg viewBox="${vb}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
   const lamp = (cy, color, on, blink, arrow) => { const fill = on && !arrow ? color : '#3b3f3c'; let s = `<circle cx="30" cy="${cy}" r="14" fill="${fill}" ${on && blink && !arrow ? 'class="blink"' : ''}/>`; if (arrow) { const d = arrow === 'l' ? `M40 ${cy}H20M27 ${cy - 7}L20 ${cy}L27 ${cy + 7}` : `M20 ${cy}H40M33 ${cy - 7}L40 ${cy}L33 ${cy + 7}`; s += `<path d="${d}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" ${blink ? 'class="blink"' : ''}/>`; } return s; };
@@ -26,7 +28,7 @@ export const ART = (() => {
     const title = k => `<text x="100" y="15" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2321">${word(k)}</text>`;
     if (kind === 'down') return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect y="22" width="40" height="138" fill="${GRASS}"/>${walk(40)}${slopeArrow(20, false)}${pcar(89, 92, false)}${top}${title('downhillCurb')}`, label);
     if (kind === 'up') return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect x="160" y="22" width="40" height="138" fill="${GRASS}"/>${walk(136)}${slopeArrow(180, true)}${pcar(111, 92, true)}${top}${title('uphillCurb')}`, label);
-    return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect x="150" y="22" width="50" height="138" fill="${GRASS}"/><path d="M150 22V160" stroke="#f4f4f2" stroke-width="2" stroke-dasharray="10 8"/><text x="175" y="96" font-size="9" text-anchor="middle" fill="#1f2321">${word('dirtShoulder')}</text>${pcar(125, 92, true)}${top}${title('noCurb')}`, label);
+    return W('0 0 200 160', `<rect y="22" width="200" height="138" fill="${ROAD}"/><rect x="150" y="22" width="50" height="138" fill="${GRASS}"/><path d="M150 22V160" stroke="#f4f4f2" stroke-width="2" stroke-dasharray="10 8"/><text x="175" y="96" font-size="9" text-anchor="middle" fill="#1f2321">${stacked(word('dirtShoulder'), 175)}</text>${pcar(125, 92, true)}${top}${title('noCurb')}`, label);
   };
   const bus = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-26" y="-10" width="52" height="20" rx="3" fill="#f5b800" stroke="#111"/><circle cx="-23" cy="-7" r="3" fill="#e53935" class="blink"/><circle cx="-23" cy="7" r="3" fill="#e53935" class="blink"/><circle cx="23" cy="-7" r="3" fill="#e53935" class="blink"/><circle cx="23" cy="7" r="3" fill="#e53935" class="blink"/></g>`;
   return {

@@ -1,0 +1,73 @@
+// The main address: the picker for someone new, and straight to the app for everyone else (docs/BEHAVIOR.md, Languages).
+import { test, expect } from '@playwright/test';
+import { LANG, pageOf, wordsOf } from './lib/app.mjs';
+import { openSite } from './lib/site.mjs';
+import { LANGUAGES, liveLanguages } from '../scripts/lib/bank.mjs';
+
+const LOCALE = { vi: 'vi-VN', en: 'en-US', es: 'es-MX' }, HERE = wordsOf(LANG), THERE = wordsOf(LANG === 'en' ? 'vi' : 'en');
+let site, errors;
+test.beforeAll(async () => { site = await openSite(); });
+test.afterAll(() => site.close());
+test.use({ locale: LOCALE[LANG] });
+const watch = page => { page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); return page; };
+test.beforeEach(({ page }) => { errors = []; watch(page); });
+test.afterEach(() => { expect(errors, 'no script errors on the page').toEqual([]); });
+
+const names = page => page.locator('#rows b').allTextContents(), chosen = page => page.locator('label:has(:checked) b');
+const reads = async (page, { ui }) => { await expect(page.locator('#title')).toHaveText(new RegExp(`^${ui('picker.title')}`)); await expect(page.locator('#go')).toHaveText(ui('picker.go')); await expect(page.locator('#later')).toHaveText(new RegExp(`^${ui('picker.later').replace(/\./g, '\\.')}`)); };
+const set = (page, all) => page.evaluate(all => { localStorage.clear(); for (const [k, v] of Object.entries(all)) localStorage.setItem(k, v); }, all);
+const again = async (page, place = '') => { await page.goto('about:blank'); await page.goto(site.url + place); };
+const app = async (page, lang, place = '') => { await expect(page).toHaveURL(`${site.url}${lang}/${place}`); await expect(page.locator('html')).toHaveAttribute('lang', lang); await expect(page.locator('main')).toBeVisible(); };
+
+test('someone new: the phone\'s language is first and chosen; a tap on another chooses it and moves no rows; the button saves and opens it', async ({ page }) => {
+  await page.goto(site.url); await expect(page.locator('#choose')).toBeVisible();
+  const order = [LANG, ...liveLanguages().filter(l => l !== LANG)].map(l => LANGUAGES[l].name);
+  expect(await names(page)).toEqual(order); await expect(chosen(page)).toHaveText(LANGUAGES[LANG].name); await reads(page, HERE);
+  for (const w of [HERE, THERE]) await expect(page.locator(`label[lang="${w.lang}"] small`)).toHaveText(w.ui('picker.about'));
+  await page.locator(`label[lang="${THERE.lang}"]`).click();
+  expect(await names(page)).toEqual(order); await expect(chosen(page)).toHaveText(LANGUAGES[THERE.lang].name); await reads(page, THERE);
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]); // saved on the button, not before
+  await page.locator('#go').click(); await app(page, THERE.lang); expect(await page.evaluate(() => localStorage.getItem('vndmv.lang'))).toBe(THERE.lang);
+  await page.goBack(); await expect(page).toHaveURL('about:blank'); // the picker isn't behind the app
+  await again(page); await app(page, THERE.lang); // and doesn't come back
+});
+
+test('the picker fits every screen, can be used from the keyboard, and has room for a finger', async ({ page }) => {
+  await page.goto(site.url);
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 640 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const s of ['#rows label >> nth=0', '#rows label >> nth=1', '#go']) expect((await page.locator(s).boundingBox()).height).toBeGreaterThanOrEqual(44);
+  }
+  await page.keyboard.press('Tab'); await page.keyboard.press('ArrowDown'); await expect(chosen(page)).toHaveText(LANGUAGES[THERE.lang].name);
+  await page.keyboard.press('Enter'); await app(page, THERE.lang);
+});
+
+test('a phone in a language the app doesn\'t have: all are offered, English first and chosen', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'zh-CN' }), page = watch(await context.newPage());
+  await page.goto(site.url); await expect(chosen(page)).toHaveText('English'); expect(await names(page)).toEqual(['English', ...liveLanguages().filter(l => l !== 'en').map(l => LANGUAGES[l].name)]);
+  await context.close();
+});
+
+test('everyone else goes straight to the app: their language, or Vietnamese when they used it before it had languages; old links keep their page', async ({ page }) => {
+  await page.goto(`${site.url}${LANG}/`);
+  for (const l of liveLanguages()) { await set(page, { 'vndmv.lang': l }); await again(page); await app(page, l); }
+  for (const old of [{ 'vndmv.theme': '' }, { 'vndmv.stats.v2': '{}' }, { 'vndmv.stats.v1': '{}' }, { 'vndmv.theme': 'dark', 'vndmv.lang': 'xx' }]) { await set(page, old); await again(page); await app(page, 'vi'); }
+  await set(page, { 'vndmv.theme': '' }); await again(page, '#bank'); await app(page, 'vi', '#bank'); await expect(page.locator('#v-bank')).toBeVisible();
+  await set(page, { 'vndmv.lang': 'xx' }); await again(page); await expect(page.locator('#choose')).toBeVisible(); // a language that isn't live counts as none
+  await set(page, { 'another-site': '1' }); await again(page, '?fbclid=abc#nums'); await page.locator('#go').click(); await app(page, LANG, '?fbclid=abc#nums');
+});
+
+test('a phone that can save nothing: the picker each time, and the app opens in the chosen language', async ({ page }) => {
+  await page.addInitScript(() => { for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { get() { throw new Error('SecurityError'); } }); });
+  for (let i = 0; i < 2; i++) { await again(page); await page.locator(`label[lang="${THERE.lang}"]`).click(); await page.locator('#go').click(); await app(page, THERE.lang); }
+});
+
+test('offline, and from disk', async ({ page, context }) => {
+  await page.goto(`${site.url}${LANG}/`); await page.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await page.reload(); await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true); await again(page, '#nums'); await app(page, LANG, '#nums');
+  await set(page, {}); await again(page); await page.locator('#go').click(); await app(page, LANG); await context.setOffline(false);
+  await page.goto(pageOf(LANG).replace(`/${LANG}/index.html`, '/index.html#bank'));
+  if (await page.locator('#go').isVisible()) await page.locator('#go').click();
+  await expect(page).toHaveURL(pageOf(LANG) + '#bank'); await expect(page.locator('#v-bank')).toBeVisible();
+});

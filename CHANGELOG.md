@@ -2,6 +2,14 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.30.0 — not live yet
+The app in English beside Vietnamese, with the same questions, pages and rules (Pine, Dec 28; [spec](docs/specs/m3-english.md)).
+- A globe at the top right, beside the sun/moon icon, switches the language at any moment, also offline; so does Ngôn ngữ in Cài đặt. A test goes on at the same question with its answers, and stats and câu yếu carry over. Câu hỏi starts fresh.
+- Someone new chooses the language at the main address, with the phone's own already selected. People who already use the app stay in Vietnamese. A link to `/en/` or `/vi/` opens straight in that language.
+- The main address has its own title and picture on Google and in shared links: "California DMV Written Test Practice (Tiếng Việt)".
+- English texts that didn't fit: the title, "Dirt shoulder" in its picture, the question count in Progress, the search text, the handbook note.
+- For developers: the browser tests run once per language, side by side.
+
 ## 1.29.0 — 2026-12-28
 Nothing new on screen. The site gets the addresses and the offline part that English and Spanish need (Pine, Dec 28; [spec](docs/specs/m3-english.md)).
 - The app is now at `/vi/`. The main address leads there, also from old links and home-screen icons, and offline.

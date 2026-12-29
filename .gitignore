@@ -1,6 +1,5 @@
 node_modules/
 dist/
-.test-site/
 test-results/
 playwright-report/
 review/out/

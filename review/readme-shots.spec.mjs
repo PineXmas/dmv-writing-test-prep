@@ -1,7 +1,7 @@
 // The official README screenshots: a few key screens at phone size, made the same way every time
 // (fixed random seed, empty storage, light theme). `npm run pictures` puts them into dist/, so they are published with the
 // site: dist/readme/*.png and an og.png (link preview) for each address. Every CI run makes them; a failure stops the release.
-import { copyFileSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { test } from '@playwright/test';
 import { PAGE, byText, pageOf } from '../tests/lib/app.mjs';
 const shot = (page, name) => page.screenshot({ path: `dist/readme/${name}.png` });
@@ -41,11 +41,16 @@ test('readme screenshots', async ({ page }) => {
 });
 
 // Link previews: the top of each language's home screen, 1200x630 (600x315 at 2x so the text is big enough to read).
-// The main address shows the first language's.
+// The main address has the app's icon on a plain card, because chat apps cut a square one (Pine, Dec 28).
 const { pages } = JSON.parse(readFileSync('dist/version.json', 'utf8'));
-for (const [i, lang] of Object.keys(pages).entries()) test(`link preview, ${lang}`, async ({ browser }) => {
+for (const lang of Object.keys(pages)) test(`link preview, ${lang}`, async ({ browser }) => {
   const wide = await browser.newPage({ viewport: { width: 600, height: 315 }, deviceScaleFactor: 2, colorScheme: 'light', reducedMotion: 'reduce' });
   await wide.goto(pageOf(lang)); await wide.evaluate(() => document.fonts.ready);
   await wide.screenshot({ path: `dist/${lang}/og.png` }); await wide.close();
-  if (!i) copyFileSync(`dist/${lang}/og.png`, 'dist/og.png');
+});
+test('link preview, main address', async ({ browser }) => {
+  const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: 'light' });
+  await card.setContent(`<body style="margin:0;height:100vh;display:grid;place-items:center;background:#eef1ef"><img style="width:320px" src="data:image/svg+xml;base64,${readFileSync('dist/icon.svg').toString('base64')}">`);
+  await card.locator('img').evaluate(i => i.decode());
+  await card.screenshot({ path: 'dist/og.png' }); await card.close();
 });

@@ -1,8 +1,9 @@
 // Start-up, in order.
 import { DROPPED, SAVED } from './config.js';
 import { ART } from './art.js';
+import './language.js'; // before anything is saved: an empty phone is someone new
 import './theme.js';
-import { addPage, page, showFirst } from './nav.js';
+import { addPage, leavesForTabLanguage, page, showFirst } from './nav.js';
 import { startOffline } from './offline.js';
 import { homePage } from './pages/home.js';
 import { numbersPage } from './pages/numbers.js';
@@ -27,9 +28,11 @@ addPage('stats', statsPage);
 addPage('nums', numbersPage);
 addPage('about', settingsPage);
 
-refresh(); // the unfinished test
-showFirst(restoreResult() ? 'result' : ''); // a saved result wins over the address
-if (page() === testPage) take(); // a reload, a copied tab or a phone reopening the test page carries on the saved test
+if (!leavesForTabLanguage()) {
+  refresh(); // the unfinished test
+  showFirst(restoreResult() ? 'result' : ''); // a saved result wins over the address
+  if (page() === testPage) take(); // a reload, a copied tab or a phone reopening the test page carries on the saved test
+}
 
 // Another tab saved the stats: the numbers on screen change and nothing else (Pine, Dec 25). Another tab took the key
 // or changed the test: the test page says so, Luyện thi shows what's saved now.

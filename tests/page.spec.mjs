@@ -340,20 +340,13 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
   expect(readFileSync(resolve('dist', LANG, 'index.html'), 'utf8')).toContain(ui('nav.version', { v: version }));
 });
 
-test('the main page leads to the app, at the same page, also from disk', async ({ page }) => {
-  await page.goto(PAGE.replace(`/${LANG}/index.html`, '/index.html#bank'));
-  await expect(page.locator('#v-bank')).toBeVisible();
-  expect(page.url()).toBe(PAGE + '#bank');
-});
-
 test.describe('served over http like GitHub Pages', () => {
-  // The test copy of the site (npm test makes it in .test-site/) holds every language, live or not.
   let server, site, base, only = '', delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0, sent = 0, down = false, maxAge = 0; // only: the one language whose page is new or slow (every one when empty); down: the page answers 503; maxAge: browsers may keep files that many seconds, as GitHub Pages allows; pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway (after 0.5 s, or that many ms); slowFiles: everything but the page waits
-  const ALL = ['vi', 'en', 'es'], OTHER = LANG === 'en' ? 'vi' : 'en';
+  const ALL = Object.keys(JSON.parse(readFileSync(resolve('dist/version.json'), 'utf8')).pages), OTHER = LANG === 'en' ? 'vi' : 'en';
   test.beforeAll(async () => {
     const http = await import('node:http');
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
-    const read = path => readFileSync(resolve('.test-site', '.' + path));
+    const read = path => readFileSync(resolve('dist', '.' + path));
     server = http.createServer((req, res) => {
       if (maxAge) res.setHeader('cache-control', `max-age=${maxAge}`);
       let path = decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/^\/app\//, '/'));
@@ -565,7 +558,7 @@ test.describe('served over http like GitHub Pages', () => {
     await slow(page, 0, async () => {
       pageDelay = 12000;
       for (const p of [page, two]) p.reload().catch(() => {});
-      for (const p of [page, two]) await p.locator('#sw-wait').click({ timeout: 10000 });
+      for (const p of [page, two]) await p.locator('#sw-wait').click({ timeout: 25000 }); // a tap may count as done only once the new page is here
       for (const p of [page, two]) { await expect(p.locator('#go-rand')).toBeVisible({ timeout: 20000 }); expect(await newest(p)).toBe(true); }
     });
     await two.close();
@@ -615,7 +608,7 @@ test.describe('served over http like GitHub Pages', () => {
     await context.setOffline(true);
     for (const l of ALL) for (const end of ['/', '', '/index.html', '/?fbclid=abc']) { await page.goto(`${site}${l}${end}`); await shows(page, l); expect(new URL(page.url()).pathname).toBe(`/app/${l}${end === '/index.html' ? end : '/'}`); }
     await page.goto('about:blank'); await page.goto(`${site}#bank`);
-    await expect(page.locator('#v-bank')).toBeVisible(); expect(page.url()).toBe(`${site}vi/#bank`);
+    await expect(page.locator('#v-bank')).toBeVisible(); expect(page.url()).toBe(`${base}#bank`);
     await context.setOffline(false);
   });
 
@@ -651,7 +644,7 @@ test.describe('served over http like GitHub Pages', () => {
     await installed(page);
     await slow(page, 0, async () => {
       mark = ''; slowFiles = 20000; // the pages are the same, everything else crawls
-      const t = Date.now(); await page.goto(site); await shows(page, 'vi'); expect(Date.now() - t).toBeLessThan(4000);
+      const t = Date.now(); await page.goto(site); await shows(page, LANG); expect(Date.now() - t).toBeLessThan(4000);
     });
   });
 
@@ -914,6 +907,7 @@ test('search and link-preview basics are in place', async ({ page }) => {
   expect([...readFileSync(resolve('dist/sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).toEqual([homepage, ...langs.map(l => `${homepage}${l}/`)]);
   for (const f of ['.', ...langs]) expect(Object.fromEntries([...html(f).matchAll(/<link rel="alternate" hreflang="(.*?)" href="(.*?)">/g)].map(m => [m[1], m[2]])), f).toEqual({ ...Object.fromEntries(langs.map(l => [l, `${homepage}${l}/`])), 'x-default': homepage });
   expect(html('.')).toContain(`<link rel="canonical" href="${homepage}">`); expect(html('.')).toContain(`<meta property="og:image" content="${homepage}og.png">`);
+  if (langs.length === 2) { expect(html('.')).toContain('<title>California DMV Written Test Practice (Tiếng Việt)</title>'); expect(html('.')).toContain('<meta name="description" content="California DMV written test practice (Luyện thi viết bằng lái xe California)">'); } // Pine's words, Dec 28
   for (const f of ['.', LANG]) expect(readFileSync(resolve('dist', f, 'index.html'), 'utf8')).not.toMatch(/__(VERSION|SITE|COUNT)__/);
 });
 

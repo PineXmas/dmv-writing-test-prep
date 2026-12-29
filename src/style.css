@@ -235,12 +235,20 @@ dialog .ogrp{margin:12px 0}
 #v-home .split .choice{justify-content:center;min-height:60px}
 #custom-ask .ogrp .row{justify-content:flex-start}
 /* round 2 (Dec 20) */
-header .wrap{flex-wrap:wrap;display:flex;align-items:center;padding-right:0;position:static;gap:4px}
+header .wrap{display:flex;align-items:center;padding-right:0;position:relative;gap:4px} /* one line in every language: the title gives way, never the icons */
 header .brand{flex:0 1 auto}
-header .hico{min-width:48px;min-height:48px;padding:0}
+header .hico{flex:none;min-width:48px;min-height:48px;padding:0}
 header .hico .ico{width:26px;height:26px}
-#go-theme{margin-left:auto}
+#go-lang{margin-left:auto}
+/* the languages: the list behind the globe, and the setting */
+.lmenu{position:absolute;right:6px;top:100%;z-index:9;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 6px 20px rgb(0 0 0 / .2)}
+.lmenu[hidden]{display:none}
+.lmenu button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}
+.lmenu button[aria-pressed=true]{color:var(--signtx);font-weight:600}
+#go-lang[aria-expanded=true]{color:var(--signtx)}
+#lang-set{margin-bottom:16px}
 header h1{font-size:1.5rem}
+@media(max-width:759px){header h1.long{font-size:1.28rem}} /* one line beside the two icons (Pine, Dec 28); two on narrow phones */
 nav.tabs .wrap{grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto}
 nav.tabs button{font-size:.8rem}
 #v-home{display:flex;flex-direction:column;min-height:calc(100dvh - 160px)}
@@ -444,7 +452,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 /* 9 desktop: on the test and result pages "‹ Luyện thi" sits under the tab row, above the page */
 .pback{margin:4px 0 6px}
 .sring{width:30px;height:30px;flex:none;transform:rotate(-90deg)}.sring circle{fill:none;stroke:var(--line);stroke-width:5}.sring .f{stroke:var(--ok);stroke-linecap:round}
-#home-sum .snum{margin-left:auto;font-variant-numeric:tabular-nums}
+#home-sum .snum{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gfold{margin-top:12px}.gfold>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;cursor:pointer;font-size:.82rem}.gfold>summary::-webkit-details-marker{display:none}
 .gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold .chev{width:16px;height:16px;margin-left:8px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.gfold[open] .chev{transform:rotate(-90deg)}.gfold[open] .gprev{visibility:hidden}
 .gfold .gnote{margin-top:2px;grid-template-columns:1fr}

@@ -6,12 +6,13 @@ import { fileURLToPath } from 'node:url';
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '../../data');
 
-// Every language, with its code for link previews. A new one is a line here and a folder in data/locales/. One that
-// isn't live is checked like the others, but not published (Pine, Dec 25: only when complete).
+// Every language, with its own name, as people read it in any language, and its code for link previews. A new one is a
+// line here and a folder in data/locales/. One that isn't live is checked like the others, but not published (Pine,
+// Dec 25: only when complete).
 export const LANGUAGES = {
-  vi: { locale: 'vi_VN', live: true },
-  en: { locale: 'en_US', live: false },
-  es: { locale: 'es_US', live: false },
+  vi: { name: 'Tiếng Việt', locale: 'vi_VN', live: true },
+  en: { name: 'English', locale: 'en_US', live: true },
+  es: { name: 'Español', locale: 'es_US', live: false },
 };
 export const liveLanguages = () => Object.keys(LANGUAGES).filter(l => LANGUAGES[l].live);
 

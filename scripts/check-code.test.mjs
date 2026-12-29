@@ -101,6 +101,13 @@ const cases = [
     'no texts "art.wrods.…"',
   ],
   [
+    'a text the build asks for that does not exist',
+    s => {
+      s.build += "\nlabel(ui, 'head.gone');";
+    },
+    'there is no text "head.gone"',
+  ],
+  [
     'a text nothing uses',
     ({ ui }) => {
       ui.home.extra = 'x';
@@ -133,7 +140,7 @@ let failed = 0;
 for (const [name, breakIt, want] of cases) {
   const s = readSources();
   breakIt(s);
-  const got = checkCode(s.files, s.ui);
+  const got = checkCode(s.files, s.ui, s.build);
   if (got.length === 1 && got[0].includes(want)) console.log(`✓ code check catches: ${name}`);
   else {
     console.error(`✘ ${name}: expected only "${want}", got\n${got.join('\n')}`);
@@ -143,7 +150,7 @@ for (const [name, breakIt, want] of cases) {
 {
   const s = readSources();
   s.files['js/main.js'] += '\n// Đúng là một ghi chú\n';
-  if (checkCode(s.files, s.ui).length) {
+  if (checkCode(s.files, s.ui, s.build).length) {
     console.error('✘ a comment may hold Vietnamese');
     failed++;
   }
