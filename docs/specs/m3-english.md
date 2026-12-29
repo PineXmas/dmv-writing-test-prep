@@ -1,6 +1,6 @@
 # Milestone 3: the English version
 
-**Status: written Dec 28, 2026. All 8 questions are answered. Open: the English name (9), the small choices and Pine's OK. Nothing is built.**
+**Status: written Dec 28, 2026. All 8 questions are answered. Open: small choices 4, 8 and 10, and Pine's OK. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -28,14 +28,9 @@ Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 | 4 | Someone who uses Vietnamese opens an `/en` link | English opens; their own language stays Vietnamese until they switch themselves |
 | 5 | Someone new opens an `/en` or `/vi` link | Straight into that language, no picker; it becomes their language |
 | 6 | Switching on Câu hỏi | Starts fresh, like a reload: the opened question closes, and search, filters and sorting clear |
-| 7 | The main address on Google and when shared | Title "California DMV Written Test Prep (Tiếng Việt)"; Español joins the parentheses when it's live. Picture: the app's main icon, today's green check until a real one is designed |
+| 7 | The main address on Google and when shared | Title "California DMV Written Test Practice (Tiếng Việt)"; Español joins the parentheses when it's live. Picture: the app's main icon, today's green check until a real one is designed |
 | 8 | One release or two | Two: first the new addresses and the offline worker, Vietnamese only; then English |
-
-**Open, found while checking the answers against each other:**
-
-| # | Question | Choices, my pick first | Why |
-|---|---|---|---|
-| 9 | **The English name.** Question 7 says "Test **Prep**"; the English app says "DMV Written Test **Practice**" in its top bar, title and link preview | **A** "Prep" everywhere. **B** keep "Practice" inside the app | One name for one app. "DMV Written Test Prep" is shorter too: at the smaller size of question 3 it stays on one line on narrow phones as well (221 px wide, 242 px of room on a 360 px phone) |
+| 9 | The English name | "Practice" everywhere, never "Prep": "DMV Written Test Practice" in the app, as today |
 
 The rules among these are in [BEHAVIOR, Languages](../BEHAVIOR.md#languages-pine-dec-25-and-28).
 
@@ -145,7 +140,7 @@ Automatic, on GitHub, no AI.
 7. **Google and previews**: own title, address and picture per language, each within the length limits.
 
 ## Small choices
-Mine, for Pine to check.
+Mine. Pine saw them on Dec 28 and changed 9; 4, 8 and 10 were explained and wait for an answer; nothing was raised against the others.
 1. The device's language comes first in the picker, already selected. Tapping another one doesn't move the rows. In the icon's list and the setting the order is always Tiếng Việt, English.
 2. Languages are written in their own name, with no flags: a flag is a country, not a language.
 3. The setting looks like Giao diện and sits above it in the same box (picture 4).
@@ -154,7 +149,7 @@ Mine, for Pine to check.
 6. The worker stops deleting other sites' copies (found in the code review; your call then).
 7. The README stays Vietnamese and keeps its link to the main address.
 8. New words: "Đổi ngôn ngữ" / "Change language" (icon), "Ngôn ngữ" / "Language" (setting), "Chọn ngôn ngữ" / "Choose your language", "Đổi lúc nào cũng được bằng biểu tượng này." / "Change it any time with this icon." (picker); "Tiếp tục" / "Continue"; "Chưa tải được English. Thử lại khi có mạng." / "Couldn't load Tiếng Việt. Try again when you're online." (note).
-9. The main address's text under its title, in both languages: "Luyện thi viết bằng lái xe California bằng tiếng Việt. Free practice for the California Class C written test, in Vietnamese and English."
+9. The main address's text under its title (Pine's form): "California DMV written test practice (Luyện thi viết bằng lái xe California)". A Spanish phrase joins the parentheses in milestone 4; the wording used so far is "Práctica del examen teórico del DMV de California".
 10. Its preview picture is the icon in the middle of a plain card, 1200 x 630, because chat apps cut a square one.
 
 ## Usage
