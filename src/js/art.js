@@ -5,7 +5,10 @@ export const ART = (() => {
   const oct = (cx, cy, r) => Array.from({ length: 8 }, (_, i) => { const a = (22.5 + 45 * i) * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); }).join(' ');
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   // Words too long for one line in a narrow spot: one word per line, around the same middle.
-  const stacked = (words, x) => (words.length < 11 ? words : words.split(' ').map((w, i) => `<tspan x="${x}" dy="${i ? 11 : -5}">${w}</tspan>`).join(' '));
+  const stacked = (words, x) => {
+    const lines = words.length > 10 ? words.split(' ') : [words];
+    return lines.length > 1 ? lines.map((w, i) => `<tspan x="${x}" dy="${i ? 11 : -5}">${w}</tspan>`).join(' ') : words;
+  };
   const word = k => esc(t(`art.words.${k}`)), alt = k => t(`art.alt.${k}`);
   const W = (vb, body, label) => `<svg viewBox="${vb}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
   const lamp = (cy, color, on, blink, arrow) => { const fill = on && !arrow ? color : '#3b3f3c'; let s = `<circle cx="30" cy="${cy}" r="14" fill="${fill}" ${on && blink && !arrow ? 'class="blink"' : ''}/>`; if (arrow) { const d = arrow === 'l' ? `M40 ${cy}H20M27 ${cy - 7}L20 ${cy}L27 ${cy + 7}` : `M20 ${cy}H40M33 ${cy - 7}L40 ${cy}L33 ${cy + 7}`; s += `<path d="${d}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" ${blink ? 'class="blink"' : ''}/>`; } return s; };

@@ -13,7 +13,7 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: '
 // breaks. It waits for the older offline worker first, because the newer one would send the main address straight back.
 const BACK = `<!DOCTYPE html><title>DMV</title><script>
 const go = () => location.replace('../' + location.search + location.hash), sw = navigator.serviceWorker;
-if (sw && sw.controller) { sw.oncontrollerchange = go; sw.register('../sw.js').catch(go); } else go();
+if (sw && sw.controller) { sw.oncontrollerchange = go; sw.register('../sw.js').then(r => r.update()).then(r => { if (!r.installing && !r.waiting) go(); }).catch(go); } else go();
 </script>`;
 
 const test = base.extend({

@@ -73,8 +73,8 @@ export class Both {
   async shot(what, opt = {}) {
     await this.do(p => p.mouse.move(0, 0)); // a pointer left over a button lights it up on one side only, at the browser's own pace
     await this.same(what);
-    let pics;
-    try { await this.retry(what, async () => { pics = await this.do(p => (opt.at ? p.locator(opt.at).first() : p).screenshot({ animations: 'disabled', ...(opt.at ? {} : { fullPage: !!opt.full }) })); return pics[0].equals(pics[1]) ? null : `the pixels differ: ${await this.where(pics)}`; }); }
+    let pics; const ys = () => this.do(p => p.evaluate(() => Math.round(scrollY))), y0 = await ys();
+    try { await this.retry(what, async () => { pics = await this.do(p => (opt.at ? p.locator(opt.at).first() : p).screenshot({ animations: 'disabled', ...(opt.at ? {} : { fullPage: !!opt.full }) })); return pics[0].equals(pics[1]) ? null : `the pixels differ: ${await this.where(pics)}; scroll before the pictures ${y0}, after them ${await ys()}`; }); }
     catch (e) { for (const [i, n] of ['1.28.2', 'new'].entries()) await base.info().attach(`${what} ${n}.png`, { body: pics[i], contentType: 'image/png' }); throw e; }
   }
 }
