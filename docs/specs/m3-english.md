@@ -1,6 +1,6 @@
 # Milestone 3: the English version
 
-**Status: written Dec 28, 2026. Questions 1, 1b and 2 are answered; the others and Pine's OK are open. Nothing is built.**
+**Status: written Dec 28, 2026. Questions 1 to 3 are answered; the others and Pine's OK are open. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -27,7 +27,7 @@ In this order. Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 | 1 | **Picker** (picture 1) | **Answered: B**, choose, then Continue (Pine, Dec 28: "Do B, and change the check image by something more relevant") | |
 | 1b | **The image above "Chọn ngôn ngữ"**, in place of the check (picture 1b) | **Answered: speech bubbles**, "ă" and "A" (Pine, Dec 28: "Choose speech bubbles") | |
 | 2 | **Icon** (picture 2) | **Answered: A**, the globe alone, opens a short list with a ✓ at the current language (Pine, Dec 28: "A, globe only"). Flags were looked at and dropped | |
-| 3 | **English title** (picture 5): "DMV Written Test Practice" is too long beside two icons on a phone | **A** a little smaller, one line. **B** same size, two lines. **C** a shorter name, "DMV Test Practice" | Keeps the name and the height of the top |
+| 3 | **English title** (picture 5): "DMV Written Test Practice" is too long beside two icons on a phone | **Answered: A**, a little smaller, on one line; two lines on narrow phones (Pine, Dec 28) | |
 | 4 | **Someone who uses Vietnamese opens a friend's `/en` link** | **A** English opens, their own language stays Vietnamese until they switch. **B** English opens and becomes their language. **C** Vietnamese opens anyway | A link shows what it says, and one tap on it shouldn't change their settings |
 | 5 | **Someone new opens an `/en` or `/vi` link**, from Google or a friend. The rule says "picker on a first visit" | **A** straight into that language, no picker; it becomes their language. **B** the picker first | They already chose by the link. The picker is for the main address, which says nothing about the language |
 | 6 | **Switching on Câu hỏi.** A plain switch works like a reload: the opened question closes and the filters clear | **A** keep the opened question, filters and sorting; only typed words clear, because they're in the other language. **B** like a reload | You wanted the icon to go back and forth, and reading one question in both languages is when people do that. Small extra work |
@@ -105,7 +105,7 @@ One new entry, `vndmv.lang`: `vi` or `en`. A single word like the theme, so no n
 ## English texts that don't fit yet
 | Text | Fix |
 |---|---|
-| Title beside two icons (phone) | question 3; the icons never drop to a second line, in any language |
+| Title beside two icons (phone) | a little smaller (question 3); the icons never drop to a second line, in any language |
 | "Dirt shoulder" runs over the edge of its picture (picture 7) | long words go on two lines; Vietnamese doesn't change |
 | "1/205 questions" breaks in the Progress box (desktop) | stays on one line |
 | Search text, 248 letters, limit 220 | "Free practice in English for the California Class C written test: a 36-question mock test like the real one and 205 questions checked against the California Driver's Handbook, with explanations and stats. No sign-up." (216) |
