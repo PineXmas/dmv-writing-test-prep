@@ -605,6 +605,7 @@ test.describe('served over http like GitHub Pages', () => {
       await expect(page.locator('#go-rand')).toBeVisible({ timeout: 9000 }); // it arrived during the countdown
       expect(await page.evaluate(() => document.documentElement.outerHTML.includes('third-copy'))).toBe(true);
     });
+  });
 
   // One worker for all pages (milestone 3): each language by itself, and the main page always from the saved copy.
   const start = page => page.locator('#go-rand');
@@ -667,7 +668,6 @@ test.describe('served over http like GitHub Pages', () => {
     const answer = await page.goto(`${site}fr/`);
     expect(answer.status()).toBe(404); await expect(page.locator('body')).toHaveText('no such file');
     errors = errors.filter(e => !/404/.test(e)); // the browser's own line about it
-  });
   });
 });
 
