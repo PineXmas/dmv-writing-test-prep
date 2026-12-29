@@ -2,6 +2,14 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.30.1 — 2026-12-29
+Texts that read like notes from the makers are now written for the person using the app, in every language (Pine, Dec 29). No fact and no right answer changes.
+- Pictures: "Hình tình huống chỉ để minh họa, không phải hình chính thức của DMV" and "Dựa theo mẫu chính thức" in place of "tự vẽ" and "vẽ lại". The filter is called "Hình tình huống".
+- Cài đặt & Thông tin: shorter texts about the handbook, the sources and the questions. The list of left-out claims moves to [QUESTIONS](docs/QUESTIONS.md#left-out-claims).
+- Vietnamese explanations without shortcuts such as "≥21" or "CA", and no "(#188)" in an explanation.
+- Xóa thống kê is cancelled with "Hủy"; clearer hints in Ôn câu yếu, Tự tạo đề and Thi thử.
+- For developers: the text check refuses words of a work note; the comparison with 1.28.2 leaves CI.
+
 ## 1.30.0 — 2026-12-29
 The app in English beside Vietnamese, with the same questions, pages and rules (Pine, Dec 28; [spec](docs/specs/m3-english.md)).
 - A globe at the top right, beside the sun/moon icon, switches the language at any moment, also offline; so does Ngôn ngữ in Cài đặt. A test goes on at the same question with its answers, and stats and câu yếu carry over. Câu hỏi starts fresh.

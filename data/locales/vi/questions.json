@@ -911,7 +911,7 @@
    "b": "35 dặm/giờ",
    "c": "15 dặm/giờ"
   },
-  "explain": "Khu thương mại/dân cư: 25 dặm/giờ trừ khi có biển khác.",
+  "explain": "Khu thương mại hoặc dân cư: 25 dặm/giờ, trừ khi có biển khác.",
   "ref": {
    "page": 52,
    "section": "Khu thương mại hoặc khu dân cư",
@@ -1121,7 +1121,7 @@
    "b": "Một nửa tốc độ",
    "c": "Không cần giảm"
   },
-  "explain": "Đường ướt: giảm 5–10 dặm/giờ.",
+  "explain": "Đường ướt: giảm 5 đến 10 dặm/giờ.",
   "ref": {
    "page": 61,
    "section": "Bề mặt trơn trượt",
@@ -1357,7 +1357,7 @@
  "q-4b5795": {
   "q": "Khi đi qua khu vực công trường, bạn nên:",
   "choices": {
-   "a": "Thận trọng đi qua và không tò mò nhìn ngó",
+   "a": "Thận trọng đi qua, không để bị phân tâm",
    "b": "Chạy chậm lại để xem công nhân",
    "c": "Giảm khoảng cách với xe phía trước"
   },
@@ -1743,7 +1743,7 @@
    "b": "Rẽ mà không phải nhường người đi bộ",
    "c": "Đi thẳng qua giao lộ mà không cần dừng nếu đường trống"
   },
-  "explain": "Trừ khi làn đó có đèn hoặc biển riêng; luôn nhường người đi bộ.",
+  "explain": "Được rẽ phải mà không cần dừng, kể cả khi đèn đỏ, trừ khi làn đó có đèn hoặc biển riêng. Luôn nhường người đi bộ.",
   "ref": {
    "page": 19,
    "section": "Rẽ phải vào đường có làn đường dành riêng",
@@ -1785,7 +1785,7 @@
    "b": "Bất kỳ ai đang dừng ngắn để đón hoặc trả khách",
    "c": "Bất kỳ ai, miễn là chỉ đỗ dưới 15 phút"
   },
-  "explain": "Lề xanh dương: dành cho người khuyết tật có thẻ/biển số đặc biệt.",
+  "explain": "Lề xanh dương: dành cho người khuyết tật có thẻ hoặc biển số đặc biệt.",
   "ref": {
    "page": 28,
    "section": "Đỗ xe tại lề đường sơn màu",
@@ -1799,7 +1799,7 @@
    "b": "Đỗ xe thời gian hạn chế",
    "c": "Bốc dỡ hàng hóa bao lâu cũng được, không giới hạn thời gian"
   },
-  "explain": "Trắng: chỉ dừng vừa đủ đón/trả khách.",
+  "explain": "Trắng: chỉ dừng vừa đủ để đón hoặc trả khách.",
   "ref": {
    "page": 28,
    "section": "Đỗ xe tại lề đường sơn màu",
@@ -1936,7 +1936,7 @@
    "b": "Để xe ở số N (số không) để lúc nổ máy lại xe không bị giật tới trước",
    "c": "Để hai bánh trước thẳng, song song với lề đường để dễ lái ra khỏi chỗ đỗ"
   },
-  "explain": "Kéo phanh tay, rồi để xe ở số P (Parking - chế độ đậu xe) nếu là xe số tự động, hoặc để xe vào số nếu là xe số sàn. Sổ tay lái xe không ghi phải để số nào, chỉ cần không để số N.",
+  "explain": "Kéo phanh tay, rồi để xe ở số P (Parking - chế độ đậu xe) nếu là xe số tự động, hoặc để xe vào số nếu là xe số sàn, không để số N.",
   "ref": {
    "page": 27,
    "section": "Đỗ xe trên dốc",
@@ -2246,7 +2246,7 @@
    "b": "Rẽ phải",
    "c": "Giảm tốc hoặc dừng"
   },
-  "explain": "Tay trái duỗi thẳng: rẽ trái; giơ lên: rẽ phải; chỉ xuống: giảm tốc/dừng.",
+  "explain": "Tay trái duỗi thẳng: rẽ trái; giơ lên: rẽ phải; chỉ xuống: giảm tốc hoặc dừng.",
   "ref": {
    "page": 10,
    "section": "Báo hiệu",
@@ -2622,7 +2622,7 @@
    "b": "Chỉ bị nhắc nhở nếu là lần đầu",
    "c": "Phạt $50 và không bị tù"
   },
-  "explain": "Bỏ rơi động vật trên đường là tội có thể bị phạt đến $1.000 và/hoặc 6 tháng tù.",
+  "explain": "Bỏ rơi động vật trên đường là tội có thể bị phạt đến $1.000, tù đến 6 tháng, hoặc cả hai.",
   "ref": {
    "page": 52,
    "section": "Quy định khác",
@@ -2905,7 +2905,7 @@
    "b": "Đeo tai nghe ở một bên tai",
    "c": "Dùng chế độ giữ tốc độ (cruise control) trong khu dân cư"
   },
-  "explain": "Không được đeo tai nghe/nút tai bịt cả hai tai khi lái.",
+  "explain": "Không được đeo tai nghe hoặc nút bịt tai ở cả hai tai khi lái.",
   "ref": {
    "page": 9,
    "section": "Thính giác",
@@ -2947,14 +2947,14 @@
    "b": "Chỉ phạt tiền $100",
    "c": "Không bị gì nếu dừng lại sau đó"
   },
-  "explain": "Đây là tội nhẹ. Nếu làm người khác bị thương nặng, có thể bị tù tiểu bang đến 7 năm (#188).",
+  "explain": "Đây là tội nhẹ. Nếu làm người khác bị thương nặng, có thể bị tù tiểu bang đến 7 năm.",
   "ref": {
    "page": 53,
    "section": "Trốn tránh việc thi hành luật",
    "quote": "phạt tù trong một nhà tù quận từ 1 năm trở xuống"
   },
   "number": {
-   "what": "Chạy trốn cảnh sát, không ai bị thương",
+   "what": "Chạy trốn cảnh sát, không ai bị thương: tù đến",
    "value": "1 năm"
   },
   "pool": [
@@ -2972,7 +2972,7 @@
    "b": "Bất cứ lúc nào",
    "c": "Từ 7 giờ sáng đến 8 giờ tối"
   },
-  "explain": "12 tháng đầu: không lái từ 11 giờ tối đến 5 giờ sáng (trừ ngoại lệ).",
+  "explain": "Trong 12 tháng đầu, không được lái từ 11 giờ tối đến 5 giờ sáng (trừ trường hợp ngoại lệ).",
   "ref": {
    "page": 4,
    "section": "Những hạn chế và ngoại lệ đối với trẻ vị thành niên",
@@ -2998,7 +2998,7 @@
    "b": "18 tuổi",
    "c": "16 tuổi"
   },
-  "explain": "Không chở hành khách dưới 20 tuổi trừ khi có người từ 25 tuổi có bằng đi cùng (hoặc ngoại lệ).",
+  "explain": "Không chở hành khách dưới 20 tuổi, trừ khi có người từ 25 tuổi có bằng lái đi cùng hoặc thuộc trường hợp ngoại lệ.",
   "ref": {
    "page": 4,
    "section": "Những hạn chế và ngoại lệ đối với trẻ vị thành niên",
@@ -3024,7 +3024,7 @@
    "b": "20 giờ",
    "c": "100 giờ, trong đó 20 giờ ban đêm"
   },
-  "explain": "Ít nhất 50 giờ với người từ 25 tuổi có bằng CA, gồm 10 giờ ban đêm.",
+  "explain": "Ít nhất 50 giờ với người từ 25 tuổi có bằng lái California, gồm 10 giờ ban đêm.",
   "ref": {
    "page": 3,
    "section": "Đăng ký giấy phép lái xe",
@@ -3076,7 +3076,7 @@
    "b": "Bị phạt vi phạm giao thông",
    "c": "Sơn xe sang màu khác"
   },
-  "explain": "Bán/chuyển nhượng xe: báo DMV trong 5 ngày.",
+  "explain": "Khi bán hoặc chuyển nhượng xe, báo DMV trong 5 ngày.",
   "ref": {
    "page": 79,
    "section": "Đăng ký xe",
@@ -3142,7 +3142,7 @@
    "b": "2 điểm trong 12 tháng hoặc 3 điểm trong 24 tháng",
    "c": "10 điểm trong 5 năm, không tính các điểm đã cũ"
   },
-  "explain": "Ngưỡng điểm: 4/12 tháng, 6/24 tháng, 8/36 tháng.",
+  "explain": "Ngưỡng là 4 điểm trong 12 tháng, 6 điểm trong 24 tháng, hoặc 8 điểm trong 36 tháng.",
   "ref": {
    "page": 54,
    "section": "Hệ thống điểm",
@@ -3168,14 +3168,14 @@
    "b": "Phạt dưới $1.000",
    "c": "Học lớp kiềm chế nóng giận"
   },
-  "explain": "Theo đề mẫu DMV hiện hành, mức án có thể đến 7 năm tù tiểu bang.",
+  "explain": "Bỏ chạy khỏi cảnh sát và làm người khác bị thương nặng có thể bị tù tiểu bang đến 7 năm.",
   "ref": {
    "page": 53,
    "section": "Trốn tránh việc thi hành luật",
    "quote": "lên đến bảy năm"
   },
   "number": {
-   "what": "Chạy trốn cảnh sát, có người bị thương nặng",
+   "what": "Chạy trốn cảnh sát, có người bị thương nặng: tù đến",
    "value": "7 năm"
   },
   "pool": [
@@ -3285,7 +3285,7 @@
    "b": "Không bị gì, nếu sau đó chứng minh được là không say",
    "c": "Chỉ bị phạt $100, bằng lái vẫn giữ"
   },
-  "explain": "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm. Thời hạn 1 năm được ghi trong sổ tay lái xe DMV tiếng Anh, trang 72.",
+  "explain": "Từ chối thử: bị đình chỉ hoặc thu hồi bằng lái 1 năm (theo sổ tay lái xe DMV tiếng Anh, trang 72).",
   "ref": {
    "page": 74,
    "section": "Luật đồng ý ngầm",
@@ -3323,7 +3323,7 @@
    "b": "Chai còn nguyên nắp",
    "c": "Không bao giờ, trong mọi trường hợp"
   },
-  "explain": "Dưới 21 không được mang đồ uống có cồn trong xe trừ khi có người ≥21 tuổi đi cùng.",
+  "explain": "Dưới 21 tuổi không được mang đồ uống có cồn trong xe, trừ khi có người từ 21 tuổi trở lên đi cùng.",
   "ref": {
    "page": 75,
    "section": "Người lái dưới 21 tuổi",
@@ -3399,7 +3399,7 @@
   "q": "Hút hoặc ăn sản phẩm cần sa khi đang lái xe:",
   "choices": {
    "a": "Là phạm luật",
-   "b": "Hợp pháp vì cần sa hợp pháp ở CA",
+   "b": "Hợp pháp vì cần sa hợp pháp ở California",
    "c": "Được nếu chỉ dùng một lượng nhỏ"
   },
   "explain": "Cấm uống rượu, hút hoặc ăn cần sa khi đang lái.",
@@ -3442,7 +3442,7 @@
    "b": "$15.000 một người / $30.000 nhiều người / $5.000 tài sản",
    "c": "$50.000 một người / $100.000 nhiều người / $25.000 tài sản"
   },
-  "explain": "Từ 2025: tối thiểu 30.000/60.000/15.000. Nhiều bộ đề cũ còn ghi 15/30/5 — đã lỗi thời.",
+  "explain": "Từ 2025, mức tối thiểu là 30.000/60.000/15.000. Nhiều bộ đề cũ vẫn ghi 15/30/5, nay không còn đúng.",
   "ref": {
    "page": 76,
    "section": "Yêu cầu bảo hiểm",
@@ -3468,7 +3468,7 @@
    "b": "Xe của bạn không đạt kiểm tra khí thải (smog check)",
    "c": "Bạn đổi sang công ty bảo hiểm khác trong năm"
   },
-  "explain": "Báo DMV trong 10 ngày nếu thiệt hại trên $1.000 hoặc có người bị thương/chết.",
+  "explain": "Báo DMV trong 10 ngày nếu thiệt hại trên $1.000 hoặc có người bị thương hay tử vong.",
   "ref": {
    "page": 78,
    "section": "Báo cáo va chạm",

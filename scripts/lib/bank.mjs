@@ -59,14 +59,13 @@ function joinQuestion(q, t, { bank, handbook }) {
   };
 }
 
-// What the page gets beside the labels of ui.json. Topics, sources and removed claims are keys of ui.json.
+// What the page gets beside the labels of ui.json. Topics and sources are keys of ui.json.
 export function joinBank(data) {
   const { bank, text, handbook } = data;
   return {
     handbook: { edition: handbook.edition, url: handbook.url },
     testFormat: bank.testFormat,
     sourceUrls: { ...bank.sourceUrls, HB: handbook.url }, // the handbook in the reader's language
-    removed: bank.removed,
     questions: bank.questions.map(q => joinQuestion(q, text[q.id], data)),
   };
 }

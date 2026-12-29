@@ -105,8 +105,8 @@
   "quizMe": "Tự kiểm tra",
   "showAnswers": "Xem đáp án",
   "legend": "Ghi chú",
-  "legendSign": "Biển báo, vạch kẻ vẽ lại theo mẫu chuẩn",
-  "legendScene": "Hình tình huống tự vẽ, nên đối chiếu sổ tay lái xe.",
+  "legendSign": "Biển báo, vạch kẻ dựa theo mẫu chính thức",
+  "legendScene": "Hình tình huống chỉ để minh họa, không phải hình chính thức của DMV",
   "topic": "Chủ đề",
   "pickTopic": "Chọn chủ đề",
   "allTopics": "Tất cả",
@@ -122,8 +122,8 @@
   "withPicture": "Có hình",
   "common": "Thường gặp",
   "dmvSample": "Đề mẫu DMV",
-  "scene": "Hình tình huống tự vẽ",
-  "signPicture": "Hình biển báo vẽ lại theo mẫu chuẩn",
+  "scene": "Hình tình huống",
+  "signPicture": "Hình biển báo dựa theo mẫu chính thức",
   "needBoth": "\"Sai nhiều nhất\" và \"Hay sai\" dùng được sau khi bạn làm bài.",
   "needWrong": "Bạn chưa sai câu nào, nên \"Sai nhiều nhất\" và \"Hay sai\" chưa dùng được.",
   "reset": "Hiện toàn bộ câu hỏi",
@@ -155,10 +155,9 @@
   "sortNumber": "Theo số câu",
   "sortSeen": "Làm nhiều nhất",
   "sortStreak": "Đúng liên tiếp ít nhất",
-  "note": "Bấm vào một câu để xem trong ngân hàng câu hỏi. Thống kê chỉ lưu trên trình duyệt này.",
+  "note": "Bấm vào một câu để xem đầy đủ. Thống kê chỉ lưu trên trình duyệt này.",
   "clear": "Xóa thống kê",
   "clearYes": "Xóa hết",
-  "clearNo": "Thôi",
   "overview": "Tổng quan",
   "empty": "Chưa có dữ liệu trên máy này.",
   "boxSeen": "câu đã làm",
@@ -184,24 +183,16 @@
   "localOnly": "Cài đặt và thống kê chỉ lưu trên trình duyệt này."
  },
  "info": {
-  "handbook": "Sổ tay hướng dẫn lái xe dùng để đối chiếu",
-  "edition": "Bản tiếng Việt {edition}, bản mới nhất DMV đang có. Số trang trong mỗi câu là số in trên trang sổ tay lái xe.",
+  "handbook": "Sổ tay hướng dẫn lái xe California",
+  "edition": "Đáp án được đối chiếu với bản tiếng Việt {edition}, bản mới nhất hiện có. Số trang là số in trong sổ tay lái xe.",
   "openHandbook": "Mở sổ tay lái xe tiếng Việt (PDF)",
   "realTest": "Bài thi thật",
-  "format": "DMV ghi điểm đạt là 80%. Từ 18 tuổi: {a} câu, cần đúng {b}. Dưới 18 tuổi: {c} câu, cần đúng {d}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.",
+  "format": "Điểm đạt của DMV là 80%. Từ 18 tuổi: {a} câu, cần đúng {b}. Dưới 18 tuổi: {c} câu, cần đúng {d}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.",
   "sources": "Nguồn câu hỏi",
-  "counts": "{a} câu, {b} chủ đề. {c} câu thường gặp (có trong đề mẫu DMV, hoặc ở 2 bộ đề người thi chia sẻ trở lên), {d} câu có trong đề mẫu DMV, {e} câu có hình.",
-  "noLink": "(không có đường dẫn cố định)",
-  "removed": "Thông tin cũ hoặc sai đã loại ra",
-  "items": {
-   "other": "{n} mục"
-  },
-  "outdated": "Đã cũ",
-  "conflict": "Trái với sổ tay lái xe",
-  "notInHandbook": "Không có trong sổ tay lái xe",
-  "how": "Cách làm bộ câu hỏi",
-  "method": "Câu hỏi lấy từ đề mẫu DMV và các bộ đề cộng đồng, chỉ giữ câu có đáp án được sổ tay lái xe xác nhận. Câu từ nguồn cộng đồng được viết lại bằng lời mới.",
-  "pictures": "Hình biển báo, đèn, vạch kẻ và tình huống do trang này tự vẽ theo mẫu thật, không chép từ sổ tay lái xe.",
+  "counts": "{a} câu trong {b} chủ đề, trong đó {d} câu có trong đề mẫu DMV và {e} câu có hình. {c} câu được đánh dấu \"Thường gặp\" vì có trong đề mẫu DMV hoặc trong ít nhất 2 bộ đề do người thi chia sẻ.",
+  "how": "Về bộ câu hỏi",
+  "method": "Câu hỏi dựa trên sổ tay lái xe, đề mẫu DMV và các bộ đề cộng đồng. Đáp án đã được đối chiếu với sổ tay lái xe.",
+  "pictures": "Biển báo, đèn và vạch kẻ dựa theo mẫu chính thức; hình tình huống chỉ để minh họa. Tất cả đều không phải hình chính thức của DMV.",
   "unofficial": "Trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, sổ tay lái xe và DMV là chuẩn."
  },
  "lock": {
@@ -222,7 +213,7 @@
   "have": {
    "other": "Bạn có {n} câu yếu. Chọn số câu:"
   },
-  "none": "Chưa có câu yếu. Làm vài đề trước, trang sẽ đánh dấu câu bạn hay sai.",
+  "none": "Chưa có câu yếu. Hãy làm vài đề, các câu bạn hay sai sẽ hiện ở đây.",
   "countLabel": "Số câu",
   "countField": "Số câu:",
   "all": "Tất cả ({n})",
@@ -248,7 +239,7 @@
   "match": {
    "other": "Có {n} câu phù hợp."
   },
-  "noMatch": "Không có câu nào phù hợp. Chọn thêm chủ đề hoặc bỏ bớt dấu chọn (check box).",
+  "noMatch": "Không có câu nào phù hợp. Hãy chọn thêm chủ đề hoặc bỏ bớt lựa chọn.",
   "willHave": {
    "other": "Đề sẽ có {n} câu."
   },
@@ -263,7 +254,7 @@
   "age": "Độ tuổi",
   "adult": "Từ 18 tuổi trở lên",
   "minor": "Dưới 18 tuổi",
-  "format": "{n} câu, cần đúng {i}. Không hiện đáp án, chấm điểm khi nộp bài.",
+  "format": "{n} câu, cần đúng {i}. Đáp án hiện sau khi bạn nộp bài.",
   "start": "Bắt đầu thi"
  },
  "offline": {
@@ -311,12 +302,12 @@
  },
  "art": {
   "caption": {
-   "scene": "Hình tình huống tự vẽ, minh họa",
-   "sign": "Vẽ lại theo mẫu chuẩn"
+   "scene": "Hình chỉ để minh họa",
+   "sign": "Dựa theo mẫu chính thức"
   },
   "words": {
    "you": "Bạn",
-   "dirtShoulder": "lề đất",
+   "dirtShoulder": "Lề đất",
    "median": "Dải phân cách",
    "downhillCurb": "Xuống dốc, có lề đường",
    "uphillCurb": "Lên dốc, có lề đường",
@@ -362,48 +353,6 @@
    "park-down-curb": "Nhìn từ trên xuống: xe bạn đỗ xuống dốc, sát lề đường bên phải",
    "park-up-curb": "Nhìn từ trên xuống: xe bạn đỗ lên dốc, sát lề đường bên phải",
    "park-no-curb": "Nhìn từ trên xuống: xe bạn đỗ trên dốc, mép đường chỉ có lề đất"
-  }
- },
- "removed": {
-  "1": {
-   "claim": "Bảo hiểm tối thiểu 15/30/5",
-   "note": "Hiện nay là $30.000/$60.000/$15.000 (Phần 10, bản trực tuyến cập nhật 2026)."
-  },
-  "2": {
-   "claim": "Bỏ trốn cảnh sát gây thương tích nặng: tù 5 năm",
-   "note": "Đề mẫu DMV hiện hành ghi đến 7 năm tù tiểu bang."
-  },
-  "3": {
-   "claim": "Trẻ 5 tuổi nặng dưới 60 pound mới cần ghế trẻ em",
-   "note": "Quy định hiện nay: dưới 8 tuổi hoặc thấp hơn 4'9\" (Phần 8, tr. 66)."
-  },
-  "4": {
-   "claim": "Luật Move Over: giảm 20 dặm/giờ dưới tốc độ giới hạn",
-   "note": "Sổ tay lái xe California chỉ nói: tránh sang làn khác hoặc chạy chậm lại; không có con số 20 dặm/giờ (Phần 7, tr. 49)."
-  },
-  "5": {
-   "claim": "Bị bám đuôi: đạp nhẹ phanh để tăng khoảng cách",
-   "note": "Đề mẫu DMV 4: đổi làn để xe đó vượt; nhấn phanh báo hiệu là đáp án sai."
-  },
-  "6": {
-   "claim": "Sương mù dày: dùng đèn sương mù hoặc đèn gần",
-   "note": "Sổ tay lái xe: bật đèn cốt; không bao giờ lái chỉ với đèn đỗ xe hoặc đèn sương mù (Phần 8, tr. 64)."
-  },
-  "7": {
-   "claim": "Cùng đến giao lộ hai xe cùng rẽ trái đối diện…; tốc độ bãi đậu 15 mph",
-   "note": "Không tìm thấy trong sổ tay lái xe hiện hành."
-  },
-  "8": {
-   "claim": "Traffic school dùng 1 lần trong 18 tháng; ticket ảnh hưởng bảo hiểm 3 năm",
-   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
-  },
-  "9": {
-   "claim": "Giấy phép tạm có hiệu lực 60 ngày; mức phạt DUI $390–$1.000; phạt đỗ chỗ khuyết tật $250–$1.000",
-   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
-  },
-  "10": {
-   "claim": "Áo phao trên phà, đổ xăng, nước ngập 6 inch/2 feet",
-   "note": "Không có trong sổ tay lái xe; không đưa vào bộ đề."
   }
  }
 }

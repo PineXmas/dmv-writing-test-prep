@@ -116,7 +116,7 @@
 <div class="legend" id="s-legend" style="margin-bottom:4px"><span><i class="dot"></i>{{level.new}}</span><span><i class="dot g"></i>{{level.good}}</span><span><i class="dot y"></i>{{level.mixed}}</span><span><i class="dot r"></i>{{level.weak}}</span></div>
 <div id="s-body"></div>
 <p class="mute small">{{stats.note}}</p>
-<div class="row"><button class="btn quiet" id="s-reset">{{stats.clear}}</button><span id="s-confirm" class="hide"><button class="btn" id="s-yes" style="border-color:var(--bad);color:var(--bad)">{{stats.clearYes}}</button> <button class="btn quiet" id="s-no">{{stats.clearNo}}</button></span></div>
+<div class="row"><button class="btn quiet" id="s-reset">{{stats.clear}}</button><span id="s-confirm" class="hide"><button class="btn" id="s-yes" style="border-color:var(--bad);color:var(--bad)">{{stats.clearYes}}</button> <button class="btn quiet" id="s-no">{{common.cancel}}</button></span></div>
 </div></details>
 </section>
 
@@ -139,7 +139,6 @@
 </div>
 <div class="panel"><h2>{{info.realTest}}</h2><p class="small" id="a-fmt"></p></div>
 <div class="panel"><h2>{{info.sources}}</h2><p class="mute small" id="a-count"></p><div class="srcs" id="a-src"></div></div>
-<details class="panel ritem" style="padding:0"><summary><b>{{info.removed}}</b><span class="mute small" id="a-flagn"></span></summary><div class="body" id="a-flags"></div></details>
 <details class="panel ritem" style="padding:0"><summary><b>{{info.how}}</b></summary><div class="body"><p class="small" id="a-method"></p></div></details>
 <p class="mute small">{{info.unofficial}}</p>
 <p class="mute small" id="version">{{nav.version|v=__VERSION__}}</p>

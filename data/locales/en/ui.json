@@ -107,8 +107,8 @@
   "quizMe": "Quiz me",
   "showAnswers": "Show answers",
   "legend": "Legend",
-  "legendSign": "Sign or marking redrawn from the official design",
-  "legendScene": "Situation we drew ourselves; check it against the driver's handbook",
+  "legendSign": "Sign or marking based on the official design",
+  "legendScene": "Situation picture for illustration only, not an official DMV image",
   "topic": "Topic",
   "pickTopic": "Choose topics",
   "allTopics": "All",
@@ -124,8 +124,8 @@
   "withPicture": "With picture",
   "common": "Common",
   "dmvSample": "DMV sample",
-  "scene": "Situation we drew",
-  "signPicture": "Sign redrawn from the official design",
+  "scene": "Situation picture",
+  "signPicture": "Sign based on the official design",
   "needBoth": "\"Most missed\" and \"Often missed\" work once you've answered some questions.",
   "needWrong": "You haven't missed any questions, so \"Most missed\" and \"Often missed\" aren't available yet.",
   "reset": "Show all questions",
@@ -160,7 +160,6 @@
   "note": "Tap a question to see it in full. Stats are saved only in this browser.",
   "clear": "Clear stats",
   "clearYes": "Clear all",
-  "clearNo": "Never mind",
   "overview": "Overview",
   "empty": "No data on this device yet.",
   "boxSeen": "questions tried",
@@ -186,25 +185,16 @@
   "localOnly": "Settings and stats are saved only in this browser."
  },
  "info": {
-  "handbook": "The Driver's Handbook we check against",
-  "edition": "English edition {edition}, the newest the DMV offers. Page numbers are the ones printed in the driver's handbook.",
+  "handbook": "California Driver's Handbook",
+  "edition": "Answers are checked against the English edition, {edition}, the latest available. Page numbers are the ones printed in the driver's handbook.",
   "openHandbook": "Open the driver's handbook in English (PDF)",
   "realTest": "The real test",
   "format": "The DMV's passing score is 80%. Age 18 and over: {a} questions, {b} correct to pass. Under 18: {c} questions, {d} correct to pass. Each question has 3 choices, and you get up to 3 tries per application.",
-  "sources": "Where the questions come from",
-  "counts": "{a} questions in {b} topics. {c} are common (in a DMV sample test, or in 2 or more sets shared by test takers), {d} are in a DMV sample test, {e} have a picture.",
-  "noLink": "(no permanent link)",
-  "removed": "Outdated or wrong claims we left out",
-  "items": {
-   "one": "{n} item",
-   "other": "{n} items"
-  },
-  "outdated": "Outdated",
-  "conflict": "Contradicts the driver's handbook",
-  "notInHandbook": "Not in the driver's handbook",
-  "how": "How we made the questions",
-  "method": "The questions come from DMV sample tests and community question sets. We kept only those whose answer the driver's handbook confirms, and rewrote the community ones in our own words.",
-  "pictures": "We drew the signs, lights, markings and situations ourselves from the real designs; none are copied from the driver's handbook.",
+  "sources": "Question sources",
+  "counts": "{a} questions in {b} topics: {d} appear in a DMV sample test and {e} have a picture. {c} are marked \"Common\" because they appear in a DMV sample test or in at least 2 question sets shared by test takers.",
+  "how": "About the questions",
+  "method": "Questions are based on the driver's handbook, DMV sample tests and community question sets. Answers are checked against the driver's handbook.",
+  "pictures": "Signs, lights and markings are based on official designs; situation pictures are for illustration only. None of them are official DMV images.",
   "unofficial": "This is an unofficial practice site, not part of the California DMV. If anything differs, go by the driver's handbook and the DMV."
  },
  "lock": {
@@ -226,7 +216,7 @@
    "one": "You have {n} weak spot. How many questions?",
    "other": "You have {n} weak spots. How many questions?"
   },
-  "none": "No weak spots yet. Take a few tests first, and we'll mark the questions you often miss.",
+  "none": "No weak spots yet. Take a few tests, and the questions you often miss will show up here.",
   "countLabel": "Number of questions",
   "countField": "Questions:",
   "all": "All ({n})",
@@ -260,8 +250,8 @@
    "other": "The test will have {n} questions."
   },
   "tooFew": {
-   "one": "There aren't that many, so the test will have only {n} question.",
-   "other": "There aren't that many, so the test will have only {n} questions."
+   "one": "Not enough questions match, so the test will have only {n} question.",
+   "other": "Not enough questions match, so the test will have only {n} questions."
   },
   "random": "{i} picked at random from {n}."
  },
@@ -319,8 +309,8 @@
  },
  "art": {
   "caption": {
-   "scene": "Our own drawing, for illustration",
-   "sign": "Redrawn from the official design"
+   "scene": "For illustration only",
+   "sign": "Based on the official design"
   },
   "words": {
    "you": "You",
@@ -370,48 +360,6 @@
    "park-down-curb": "Seen from above: your vehicle is parked downhill, next to the curb on the right",
    "park-up-curb": "Seen from above: your vehicle is parked uphill, next to the curb on the right",
    "park-no-curb": "Seen from above: your vehicle is parked on a hill and the road has a dirt shoulder and no curb"
-  }
- },
- "removed": {
-  "1": {
-   "claim": "Minimum insurance is 15/30/5",
-   "note": "It is now $30,000/$60,000/$15,000 (Section 10, page 76)."
-  },
-  "2": {
-   "claim": "Fleeing from the police and causing a serious injury: 5 years in prison",
-   "note": "The current DMV sample test says up to 7 years in state prison."
-  },
-  "3": {
-   "claim": "Only a 5-year-old who weighs under 60 pounds needs a child seat",
-   "note": "The rule is now under 8 years old or less than 4'9\" tall (Section 8, page 66)."
-  },
-  "4": {
-   "claim": "Move Over law: slow down to 20 mph under the speed limit",
-   "note": "The driver's handbook only says to move over and slow down; it gives no 20 mph figure (Section 7, page 49)."
-  },
-  "5": {
-   "claim": "When tailgated, tap the brakes to get more space",
-   "note": "DMV sample test 4: change lanes so the driver can pass. Tapping the brakes is a wrong answer there."
-  },
-  "6": {
-   "claim": "In thick fog, use fog lights or low beams",
-   "note": "The driver's handbook: use low beams, and never drive with only parking or fog lights (Section 8, page 64)."
-  },
-  "7": {
-   "claim": "Two vehicles arrive together and both turn left from opposite sides…; 15 mph in parking lots",
-   "note": "Not found in the current driver's handbook."
-  },
-  "8": {
-   "claim": "Traffic school once every 18 months; a ticket affects insurance for 3 years",
-   "note": "Not in our questions: the driver's handbook doesn't cover the insurance part."
-  },
-  "9": {
-   "claim": "A temporary permit is valid for 60 days; DUI fine of $390–$1,000; disabled-parking fine of $250–$1,000",
-   "note": "Not in the driver's handbook, so not in our questions."
-  },
-  "10": {
-   "claim": "Life jackets on ferries, pumping gas, 6 inches or 2 feet of floodwater",
-   "note": "Not in the driver's handbook, so not in our questions."
   }
  }
 }

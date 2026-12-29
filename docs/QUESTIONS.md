@@ -3,7 +3,7 @@
 205 questions in 14 topics, each with 3 choices, an explanation and a reference to the 2025 handbook (the current one as of Dec 16, 2026; [the English one online](https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/) was last updated Sep 18, 2025). The bank is done (Pine, Dec 20): no more Quizlet reading. `npm run validate` enforces the rules marked ✓.
 
 ## Content rules (Pine)
-- **The handbook decides.** Every question has a part, section, printed page (PDF page minus 6) and a short quote that is on that page ✓. Claims that contradict the handbook or aren't in it are kept under `removed` (10 of them), shown in Cài đặt and never asked.
+- **The handbook decides.** Every question has a part, section, printed page (PDF page minus 6) and a short quote that is on that page ✓. Claims that contradict the handbook or aren't in it are never asked; the 10 found are [below](#left-out-claims).
 - **English first** (Pine, Dec 27): where the handbooks disagree, the English one is the reference, and Vietnamese and Spanish are adjusted to it. Decisions made before that stay.
 - **Thường gặp** (`hot`, 54 questions) ✓: in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2 or more Quizlet sets shared by real test takers. Other practice sites don't count.
 - **Đề mẫu DMV** (`official`, 51) ✓: in one of the 4 current DMV Vietnamese sample tests (all 40 questions are in) or DL 5S.
@@ -18,7 +18,7 @@
 |---|---|
 | `bank.json` | the facts, with no language: ids, numbers, topic key, choice letters, the right one, picture, sources, tags |
 | `locales/<vi, en, es>/questions.json` | each question's text by id: question, choices by letter, explanation, handbook page, section and quote, number and wrong values |
-| `locales/<lang>/ui.json` | every label of the app, topic names, sources, removed claims |
+| `locales/<lang>/ui.json` | every label of the app, topic names, sources |
 | `locales/<lang>/handbook.json` | the handbook's name, edition, link and part titles |
 | `locales/glossary.json`, `limits.json` | agreed terms and words to avoid; the longest a label may be |
 
@@ -45,5 +45,21 @@
 | WOW Law Group, dmvcalifornia.us, Wayground, Quizlet sets | what gets asked; some of their answers were outdated or wrong |
 
 Community questions were rewritten in our own words, never copied; DMV wording is reused lightly. `sources` lists every source with a similar question. If the survey is ever reopened: California sets only, any language, matched by the rule tested; the list of sets already seen is in project files.
+
+## Left-out claims
+From older or community sets, checked in 2026. Don't add them back. The app showed this list until 1.30.0.
+
+| Claim | Why it's out |
+|---|---|
+| Minimum insurance 15/30/5 | outdated: $30,000/$60,000/$15,000 (p. 76, #201) |
+| Fleeing the police with a serious injury: 5 years | outdated: up to 7 years (p. 53, #188) |
+| Child seat only for a 5-year-old under 60 pounds | outdated: under 8 years or under 4'9" (p. 66, #169) |
+| Move Over: 20 mph under the limit | the handbook gives no figure (p. 49, #48) |
+| Tailgated: tap the brakes | wrong in DMV sample test 4: change lanes (#80) |
+| Thick fog: fog lights or low beams | low beams, never only parking or fog lights (p. 64, #129) |
+| Two vehicles turning left from opposite sides; 15 mph in parking lots | not in the handbook |
+| Traffic school every 18 months; a ticket affects insurance for 3 years | the insurance part isn't in the handbook |
+| Temporary permit 60 days; DUI fine $390 to $1,000; disabled-parking fine $250 to $1,000 | not in the handbook |
+| Life jackets on ferries, pumping gas, 6 inches or 2 feet of floodwater | not in the handbook |
 
 **Test format:** the DMV states the 80% pass mark and 3 tries per application. The counts (18+: 36 questions, 30 to pass; under 18: 46, 38 to pass) come from a 2006 DMV report and several third-party sites, not from a current DMV page.

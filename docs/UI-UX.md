@@ -5,6 +5,7 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 ## Content and wording
 - **Natural Vietnamese**, on screens and in the question bank: write it the way a Vietnamese speaker would say it, never word by word from English ("nhường xe ngược chiều đang tới gần", not "đang đến gần đủ để gây nguy hiểm"). Short labels, plain words. In the bank, keep the handbook's meaning exactly and log each wording change for Pine (example: [archive/wording-review-1.6.0.md](archive/wording-review-1.6.0.md)).
 - **Essentials first, details on tap.** Show the answer or action; sources, explanations and options sit behind a tap.
+- **Written for the person using the app** (Pine, Dec 29): say what a thing is or does for them, never how it was made, who made it or why we chose it; that goes in these docs. No "we", "tự vẽ", "trang này" or "nosotros", no excuses, no work notes, no question numbers inside a text. Full words, not "/", "≥" or "CA". A picture that isn't official says so plainly. `validate-text.mjs` catches these words and marks; whether a line reads like a note is for a person.
 - **Labels say what you get** ("Tài liệu tham khảo", not a list of nouns), with no marketing words ("như thật", "tuyệt vời").
 - **The handbook's name** (Pine, Dec 17): "Sổ tay hướng dẫn lái xe" wherever there's room (headings, page title and description, README), "sổ tay lái xe" where space is tight. Never a bare "sổ tay".
 - **Choices look alike** in length and style; a wrong one is a believable mistake, not a joke.

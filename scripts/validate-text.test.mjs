@@ -238,20 +238,44 @@ const cases = [
     'two choices are the same',
   ],
   [
-    'a text that points to no question',
+    'a question number inside a text',
     Q('vi'),
     t => {
-      t[ID.q3].explain += ' (#999)';
+      t[ID.q3].explain += ' (#73)';
     },
-    'points to #999',
+    'a question number',
   ],
   [
-    'a text that points to its own question',
+    'the makers speaking in English',
+    UI('en'),
+    t => {
+      t.weak.none = "Take a test first, and we'll mark them.";
+    },
+    'speaks as the makers',
+  ],
+  [
+    'the makers speaking in Spanish',
+    UI('es'),
+    t => {
+      t.weak.none = 'Nuestra lista está vacía.';
+    },
+    'speaks as the makers',
+  ],
+  [
+    'the makers speaking in Vietnamese',
+    UI('vi'),
+    t => {
+      t.bank.scene = 'Hình tự vẽ';
+    },
+    'speaks as the makers',
+  ],
+  [
+    'a shortcut in Vietnamese',
     Q('vi'),
     t => {
-      t[ID.q3].explain += ' (#3)';
+      t[ID.q3].explain += ' Từ ≥21 tuổi.';
     },
-    'points to #3',
+    'a shortcut',
   ],
   [
     'a number that its question does not ask',

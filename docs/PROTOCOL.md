@@ -22,7 +22,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Check | File | What it covers |
 |---|---|---|
 | Facts of the bank and proof | `scripts/validate-bank.mjs`, `validate-bank.test.mjs` | what holds no language: ids and numbers, right choice, topics, sources and tags, pictures, pool sizes. The proof feeds broken copies and expects each mistake to be caught |
-| Texts and proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the same rules for the text of every language: complete, quote on the cited handbook page, same numbers, wrong values and answer length, duplicates, placeholders, label lengths, no mixed languages. `--partial` allows questions not written yet |
+| Texts and proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the same rules for the text of every language: complete, quote on the cited handbook page, same numbers, wrong values and answer length, duplicates, placeholders, label lengths, no mixed languages, no words of a work note. `--partial` allows questions not written yet |
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
 | Layout of the code | `prettier --check` (`.prettierrc.json`) | one step per line in `src/js` and `scripts`; `npm run format` fixes it. The drawings are left out |
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
@@ -40,7 +40,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
 
-**Comparison with 1.28.2** (`npm run compare`, until milestone 3 is live): `review/compare/` builds 1.28.2 from its commit and runs old and new side by side with the same clock and random numbers. Every element, word, saved value and pixel of the Vietnamese page must match, but for the globe and the language setting: all main screens, all questions, three random-tap runs, saves moved from 1.28.2 to the new version and back, and an update of a phone with its offline copy from 1.28.2 and 1.29.0, online, offline and slow, there and back. It also proves that it catches planted mistakes.
+**Comparison with 1.28.2** (`npm run compare`, by hand; it left CI after 1.30.0, because later versions change words on purpose): `review/compare/` builds 1.28.2 from its commit and runs old and new side by side with the same clock and random numbers. It says where the Vietnamese page differs in any element, word, saved value or pixel, but for the globe and the language setting: all main screens, all questions, three random-tap runs, saves moved from 1.28.2 to the new version and back, and an update of a phone with its offline copy from 1.28.2 and 1.29.0, online, offline and slow, there and back. It also proves that it catches planted mistakes.
 
 `npm run check` runs all of the tests above, the browser tests once per live language. CI runs the languages side by side on every push (free on a public repo), and its `check` is green only when all are. Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.

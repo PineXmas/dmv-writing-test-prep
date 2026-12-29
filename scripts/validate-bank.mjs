@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bank = JSON.parse(readFileSync(process.argv[2] || join(root, 'data/bank.json'), 'utf8'));
-const { questions: Q, partStarts, testFormat, numbering: NUM, sourceUrls, removed } = bank;
+const { questions: Q, partStarts, testFormat, numbering: NUM, sourceUrls } = bank;
 const errors = [];
 const err = (id, msg) => errors.push(`${id}: ${msg}`);
 
@@ -19,7 +19,6 @@ const isUrl = u => {
   }
 };
 for (const [k, u] of Object.entries(sourceUrls)) if (!isUrl(u)) err(`sourceUrls.${k}`, 'not an https URL');
-for (const f of removed) if (!f.key || !f.status) err('removed', 'a claim has no key or status');
 
 for (const age of ['adult', 'minor']) {
   const f = testFormat?.[age];
@@ -104,5 +103,5 @@ if (errors.length) {
 const count = f => Q.filter(f).length;
 console.log(
   `question bank OK: ${Q.length} questions, ${new Set(Q.map(q => q.topic)).size} topics, ` +
-    `${count(q => q.img)} with a picture, ${drawings.size} drawings, ${removed.length} removed claims`,
+    `${count(q => q.img)} with a picture, ${drawings.size} drawings`,
 );

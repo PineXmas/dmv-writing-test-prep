@@ -1936,7 +1936,7 @@
    "b": "Dejarlo en neutral (N) para que el vehículo no dé un tirón hacia adelante al arrancar otra vez",
    "c": "Dejar las llantas delanteras rectas, a lo largo del borde, para salir más fácil del espacio"
   },
-  "explain": "Ponga el freno de estacionamiento. Luego deje un automático en estacionamiento (P) y uno manual con un cambio puesto. El manual del automovilista no dice cuál; solo que no sea neutral.",
+  "explain": "Ponga el freno de estacionamiento. Luego deje un automático en estacionamiento (P) y uno manual con un cambio puesto, no en neutral.",
   "ref": {
    "page": 27,
    "section": "Estacionamiento en cuesta",
@@ -2947,7 +2947,7 @@
    "b": "Solo una multa de $100",
    "c": "Nada, si al final se detiene"
   },
-  "explain": "Es un delito menor. Si alguien resulta con lesiones graves, pueden ser hasta 7 años en una prisión estatal (#188).",
+  "explain": "Es un delito menor. Si alguien resulta con lesiones graves, pueden ser hasta 7 años en una prisión estatal.",
   "ref": {
    "page": 53,
    "section": "Evadir a un oficial de policía",
@@ -3442,7 +3442,7 @@
    "b": "$15,000 por una persona / $30,000 por más de una / $5,000 por daños a la propiedad",
    "c": "$50,000 por una persona / $100,000 por más de una / $25,000 por daños a la propiedad"
   },
-  "explain": "Desde 2025, el mínimo es 30,000/60,000/15,000. Muchos exámenes de práctica viejos todavía dicen 15/30/5, que ya no vale.",
+  "explain": "Desde 2025, el mínimo es 30,000/60,000/15,000. Muchos exámenes de práctica viejos todavía dicen 15/30/5, que ya no es correcto.",
   "ref": {
    "page": 76,
    "section": "Requisitos de seguro",

@@ -36,6 +36,15 @@ for (const scheme of ['light', 'dark']) test(`languages, ${scheme}`, async ({ pa
   for (const l of ['vi', 'en']) { await page.goto(`${pageOf(l)}#bank`); await page.evaluate(() => document.fonts.ready.then(() => 1)); await page.locator('#b-gfold').screenshot({ path: `review/out/${test.info().project.name}-L16-legend-${l}-${scheme}.png`, animations: 'disabled' }); }
 });
 
+// The texts changed in 1.30.1, W<nn>-<what>-<language>: whole settings page, open legend, a situation picture, two hints.
+for (const l of ['vi', 'en']) test(`wording ${l}`, async ({ page }) => {
+  const W = wordsOf(l), pic = n => page.screenshot({ path: `review/out/${test.info().project.name}-${n}-${l}.png`, fullPage: true, animations: 'disabled' });
+  await page.goto(`${pageOf(l)}#about`); await page.locator('#v-about details summary').click(); await page.evaluate(() => document.fonts.ready.then(() => 1)); await pic('W01-settings');
+  await page.locator('nav.tabs button[data-v="bank"]').click(); await page.locator('#b-gfold summary').click(); await page.locator('#b-ftoggle').click(); await shot(page, `W02-legend-${l}`);
+  await page.locator('#b-q').fill(`#${BANK.questions.find(q => q.imgKind === 'scene').no}`); await page.locator('#b-list details summary').first().click(); await page.locator('#b-list figure.art').scrollIntoViewIfNeeded(); await shot(page, `W03-picture-${l}`);
+  await page.locator('nav.tabs button[data-v="home"]').click(); await page.locator('#go-weak').click(); await page.getByText(W.ui('weak.none')).waitFor(); await shot(page, `W04-weak-none-${l}`);
+});
+
 test('tour', async ({ page }) => {
   test.setTimeout(150000);
   await page.emulateMedia({ colorScheme: 'light' });

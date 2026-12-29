@@ -113,7 +113,7 @@ Agreed for milestone 3 ([spec](specs/m3-english.md)). Vietnamese and English are
 
 ## Câu hỏi
 - All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Topics start folded; a search or filter opens the topics with matches (Pine's OK, Dec 23). Modes: Tự kiểm tra (answer hidden until a pick) and Xem đáp án (answer shown).
-- Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống tự vẽ).
+- Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống).
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
 - Count bar: "205 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/205 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
 - Answering in Tự kiểm tra counts in the stats, like a test (Pine, Dec 21).

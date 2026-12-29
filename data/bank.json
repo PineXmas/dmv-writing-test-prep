@@ -45,58 +45,6 @@
   "QS3": "https://quizlet.com/1167876318/",
   "QS4": "https://quizlet.com/1014693543/"
  },
- "removed": [
-  {
-   "key": "1",
-   "status": "outdated",
-   "source": "WOW"
-  },
-  {
-   "key": "2",
-   "status": "outdated",
-   "source": "QZ"
-  },
-  {
-   "key": "3",
-   "status": "outdated",
-   "source": "QZ"
-  },
-  {
-   "key": "4",
-   "status": "conflict",
-   "source": "WOW"
-  },
-  {
-   "key": "5",
-   "status": "conflict",
-   "source": "WOW"
-  },
-  {
-   "key": "6",
-   "status": "conflict",
-   "source": "WOW"
-  },
-  {
-   "key": "7",
-   "status": "conflict",
-   "source": "WOW"
-  },
-  {
-   "key": "8",
-   "status": "not_in_handbook",
-   "source": "WOW"
-  },
-  {
-   "key": "9",
-   "status": "not_in_handbook",
-   "source": "WOW"
-  },
-  {
-   "key": "10",
-   "status": "not_in_handbook",
-   "source": "WOW"
-  }
- ],
  "questions": [
   {
    "id": "q-891b64",

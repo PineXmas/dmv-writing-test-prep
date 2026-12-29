@@ -107,8 +107,8 @@
   "quizMe": "Ponerme a prueba",
   "showAnswers": "Ver respuestas",
   "legend": "Leyenda",
-  "legendSign": "Señal o marca en el pavimento dibujada según el modelo oficial",
-  "legendScene": "Situación dibujada por nosotros; compárela con el manual del automovilista.",
+  "legendSign": "Señal o marca en el pavimento basada en el modelo oficial",
+  "legendScene": "Imagen de situación solo ilustrativa, no es una imagen oficial del DMV",
   "topic": "Tema",
   "pickTopic": "Elegir temas",
   "allTopics": "Todos",
@@ -124,8 +124,8 @@
   "withPicture": "Con imagen",
   "common": "Frecuentes",
   "dmvSample": "Muestra del DMV",
-  "scene": "Situación dibujada",
-  "signPicture": "Señal dibujada según el modelo oficial",
+  "scene": "Imagen de situación",
+  "signPicture": "Señal basada en el modelo oficial",
   "needBoth": "\"Más falladas\" y \"Falla seguido\" funcionan después de contestar preguntas.",
   "needWrong": "No ha fallado ninguna pregunta, así que \"Más falladas\" y \"Falla seguido\" todavía no se pueden usar.",
   "reset": "Ver todas las preguntas",
@@ -160,7 +160,6 @@
   "note": "Toque una pregunta para verla completa. Las estadísticas se guardan solo en este navegador.",
   "clear": "Borrar estadísticas",
   "clearYes": "Borrar todo",
-  "clearNo": "Dejar así",
   "overview": "Resumen",
   "empty": "Todavía no hay datos en este dispositivo.",
   "boxSeen": "preguntas contestadas",
@@ -186,25 +185,16 @@
   "localOnly": "Los ajustes y las estadísticas se guardan solo en este navegador."
  },
  "info": {
-  "handbook": "El manual del automovilista que usamos",
-  "edition": "Edición en español {edition}, el PDF más reciente del DMV. Los números de página son los impresos en el manual del automovilista.",
+  "handbook": "Manual del automovilista de California",
+  "edition": "Las respuestas están verificadas con la edición en español, {edition}, la más reciente disponible. Los números de página son los impresos en el manual del automovilista.",
   "openHandbook": "Abrir el manual del automovilista en español (PDF)",
   "realTest": "El examen real",
   "format": "El DMV pide 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
-  "sources": "De dónde vienen las preguntas",
-  "counts": "{a} preguntas en {b} temas. {c} son frecuentes (están en un examen de muestra del DMV o en 2 o más series de preguntas compartidas por quienes tomaron el examen), {d} están en un examen de muestra del DMV y {e} tienen imagen.",
-  "noLink": "(sin enlace permanente)",
-  "removed": "Datos viejos o incorrectos que dejamos fuera",
-  "items": {
-   "one": "{n} dato",
-   "other": "{n} datos"
-  },
-  "outdated": "Desactualizado",
-  "conflict": "Contradice el manual del automovilista",
-  "notInHandbook": "No está en el manual del automovilista",
-  "how": "Cómo hicimos las preguntas",
-  "method": "Las preguntas vienen de exámenes de muestra del DMV y de series de preguntas de la comunidad. Solo dejamos las que el manual del automovilista confirma, y volvimos a redactar las de la comunidad con nuestras propias palabras.",
-  "pictures": "Dibujamos las señales, luces, demarcaciones y situaciones según los modelos reales; ninguna es copia del manual del automovilista.",
+  "sources": "Fuentes de las preguntas",
+  "counts": "{a} preguntas en {b} temas: {d} aparecen en un examen de muestra del DMV y {e} tienen imagen. {c} están marcadas como \"Frecuentes\" porque aparecen en un examen de muestra del DMV o en al menos 2 series de preguntas compartidas por quienes tomaron el examen.",
+  "how": "Sobre las preguntas",
+  "method": "Las preguntas se basan en el manual del automovilista, exámenes de muestra del DMV y series de preguntas de la comunidad. Las respuestas están verificadas con el manual del automovilista.",
+  "pictures": "Las señales, luces y marcas se basan en modelos oficiales; las imágenes de situación son solo ilustrativas. Ninguna es una imagen oficial del DMV.",
   "unofficial": "Este es un sitio de práctica no oficial y no pertenece al DMV de California. Si hay alguna diferencia, lo que cuenta es lo que digan el manual del automovilista y el DMV."
  },
  "lock": {
@@ -226,7 +216,7 @@
    "one": "Tiene {n} pregunta para repasar. ¿Cuántas quiere hacer?",
    "other": "Tiene {n} preguntas para repasar. ¿Cuántas quiere hacer?"
   },
-  "none": "Todavía no hay preguntas para repasar. Haga algunos exámenes primero y marcaremos las que falle seguido.",
+  "none": "Todavía no hay preguntas para repasar. Haga algunos exámenes y aquí aparecerán las que falle seguido.",
   "countLabel": "Cantidad de preguntas",
   "countField": "Preguntas:",
   "all": "Todas ({n})",
@@ -260,8 +250,8 @@
    "other": "El examen tendrá {n} preguntas."
   },
   "tooFew": {
-   "one": "No hay tantas, así que el examen tendrá solo {n} pregunta.",
-   "other": "No hay tantas, así que el examen tendrá solo {n} preguntas."
+   "one": "No hay suficientes preguntas, así que el examen tendrá solo {n} pregunta.",
+   "other": "No hay suficientes preguntas, así que el examen tendrá solo {n} preguntas."
   },
   "random": "{i} elegidas al azar de {n}."
  },
@@ -319,8 +309,8 @@
  },
  "art": {
   "caption": {
-   "scene": "Situación dibujada por nosotros, solo ilustrativa",
-   "sign": "Dibujado según el modelo oficial"
+   "scene": "Imagen solo ilustrativa",
+   "sign": "Basado en el modelo oficial"
   },
   "words": {
    "you": "Usted",
@@ -370,48 +360,6 @@
    "park-down-curb": "Vista desde arriba: su vehículo está estacionado cuesta abajo, junto al borde de acera derecho",
    "park-up-curb": "Vista desde arriba: su vehículo está estacionado cuesta arriba, junto al borde de acera derecho",
    "park-no-curb": "Vista desde arriba: su vehículo está estacionado en una cuesta y la orilla de la vía es de tierra"
-  }
- },
- "removed": {
-  "1": {
-   "claim": "El seguro mínimo es 15/30/5",
-   "note": "Ahora es $30,000/$60,000/$15,000 (Sección 10, página 76)."
-  },
-  "2": {
-   "claim": "Huir de la policía y causar una lesión grave: 5 años de cárcel",
-   "note": "El examen de muestra actual del DMV dice hasta 7 años en una prisión estatal."
-  },
-  "3": {
-   "claim": "Solo un niño de 5 años que pese menos de 60 libras necesita asiento infantil",
-   "note": "Ahora la regla es para niños menores de 8 años o que midan menos de 4'9\" (Sección 8, página 66)."
-  },
-  "4": {
-   "claim": "Ley de hacerse a un lado: ir 20 mph por debajo del límite",
-   "note": "El manual de California solo dice que se haga a un lado y reduzca la velocidad; no menciona 20 mph (Sección 7, página 49)."
-  },
-  "5": {
-   "claim": "Si lo siguen demasiado cerca, toque el freno para ganar distancia",
-   "note": "Examen de muestra 4 del DMV: cambie de carril para que lo rebasen. Tocar el freno es una respuesta incorrecta."
-  },
-  "6": {
-   "claim": "Con niebla densa, use las luces de niebla o las bajas",
-   "note": "El manual del automovilista: use las luces bajas y nunca maneje solo con las de estacionamiento o de niebla (Sección 8, página 64)."
-  },
-  "7": {
-   "claim": "Dos vehículos llegan a la vez y dan vuelta a la izquierda desde lados opuestos…; 15 mph en estacionamientos",
-   "note": "No aparece en el manual del automovilista actual."
-  },
-  "8": {
-   "claim": "Escuela de tráfico una vez cada 18 meses; una multa afecta el seguro por 3 años",
-   "note": "No está en las preguntas: el manual del automovilista no habla de la parte del seguro."
-  },
-  "9": {
-   "claim": "El permiso temporal vale 60 días; multa por DUI de $390 a $1,000; multa de $250 a $1,000 por usar un espacio para discapacitados",
-   "note": "No está en el manual del automovilista, así que no está en las preguntas."
-  },
-  "10": {
-   "claim": "Chalecos salvavidas en transbordadores, cargar gasolina, inundación de 6 pulgadas o 2 pies",
-   "note": "No está en el manual del automovilista, así que no está en las preguntas."
   }
  }
 }

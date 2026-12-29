@@ -34,6 +34,16 @@ const QUOTE_WITHOUT_NUMBER = { vi: [193] }; // only on Pine's word (Dec 25)
 const SHORT_QUOTE = { en: [16], es: [16] }; // the sign's own name: "Curve", "Curva"
 const LONG_ANSWER = [198]; // Pine, Dec 20: the right answer spells out DUI
 
+const NOTES = {
+  all: [[/#\d/, 'a question number, which a test does not show']],
+  en: [[/(?<![.\w])(we|we['’]\w+|our|ours|us|ourselves)\b/i, 'speaks as the makers of the app']],
+  es: [[/(?<!\p{L})(nosotros|nuestr[oa]s?)(?!\p{L})/iu, 'speaks as the makers of the app']],
+  vi: [
+    [/chúng tôi|tự vẽ|trang này/i, 'speaks as the makers of the app'],
+    [/[≥≤]|\bCA\b/, 'a shortcut, write it out'],
+  ],
+};
+
 // Every text of a nested object as [path, text].
 const texts = (o, path = '') =>
   Object.entries(o).flatMap(([k, v]) => {
@@ -175,14 +185,12 @@ for (const l of LANGS) {
   for (const [n, title] of Object.entries(hb.parts || {}))
     if (!P[bank.partStarts[n]]?.startsWith(plain(title.split(' – ')[0]) + '.'))
       err(`${l}/handbook.json`, `part ${n} does not start on page ${bank.partStarts[n]}`);
-  // Everything the facts name has its text: topics, sources and removed claims. Links are in handbook.json.
+  // Everything the facts name has its text: topics and sources. Links are in handbook.json.
   if (!/^https:\/\/./.test(hb.url || '')) err(`${l}/handbook.json`, 'the handbook has no https URL');
   for (const topic of new Set(Q.map(q => q.topic)))
     if (!ui.topics[topic]) err(`${l}/ui.json`, `topic "${topic}" has no name`);
   for (const s of new Set([...Q.flatMap(q => q.sources), ...Object.keys(bank.sourceUrls)]))
     if (!ui.sources[s]) err(`${l}/ui.json`, `source "${s}" has no name`);
-  for (const { key } of bank.removed)
-    if (!ui.removed[key]?.claim) err(`${l}/ui.json`, `removed claim ${key} has no text`);
   const seen = new Map(),
     seenNumber = new Map();
   for (const q of Q) {
@@ -268,8 +276,6 @@ for (const l of LANGS) {
       if (a > 1.6 * o && a - o > 15 && !LONG_ANSWER.includes(q.no))
         err(at, `the right answer is much longer (${a} vs ${o} letters)`);
     }
-    for (const m of [t.q, t.explain, ...C].join(' ').matchAll(/#(\d+)/g))
-      if (+m[1] === q.no || !Q.some(x => x.no === +m[1])) err(at, `points to #${m[1]}, which is not another question`);
   }
   // 8. Placeholders.
   const viUi = Object.fromEntries(texts(L.vi.ui)),
@@ -310,7 +316,12 @@ for (const l of LANGS) {
       const m = /[\p{L}]*f[bcdghjkmnpqvxz][\p{L}]*/iu.exec(t);
       if (m) err(`es handbook p. ${p}`, `lost letters in "${m[0]}"`);
     }
-  // 10. Short labels stay short. The limits are the longest text that fits today, with some room.
+  // 10. Tone: written for the person using the app (docs/UI-UX.md, Content and wording). A script finds only these marks of
+  // a work note. Names of sources and sections are quoted as they are.
+  for (const [k, v] of own)
+    if (!/ sources\.|section/.test(k))
+      for (const [mark, why] of NOTES[l].concat(NOTES.all)) if (mark.test(v)) err(k, `${why}: "${v}"`);
+  // 11. Short labels stay short. The limits are the longest text that fits today, with some room.
   for (const [k, max] of Object.entries(read('locales/limits.json')))
     for (const [p, v] of texts(ui))
       if (p === k || p.startsWith(k + '.'))

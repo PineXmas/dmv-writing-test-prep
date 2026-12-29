@@ -1936,7 +1936,7 @@
    "b": "Leave it in neutral (N) so the vehicle doesn't jerk forward when you start the engine again",
    "c": "Leave the front wheels straight, along the curb, so it's easier to drive out of the space"
   },
-  "explain": "Set the parking brake. Then leave an automatic in Park (P) and a manual in gear. The handbook doesn't say which gear, just not neutral.",
+  "explain": "Set the parking brake. Then leave an automatic in Park (P) and a manual in gear, not in neutral.",
   "ref": {
    "page": 27,
    "section": "Parking on a Hill",
@@ -2947,7 +2947,7 @@
    "b": "Only a $100 fine",
    "c": "Nothing, if you stop later"
   },
-  "explain": "This is a misdemeanor. If someone is seriously hurt, it can be up to 7 years in state prison (#188).",
+  "explain": "This is a misdemeanor. If someone is seriously hurt, it can be up to 7 years in state prison.",
   "ref": {
    "page": 53,
    "section": "Evading Law Enforcement",

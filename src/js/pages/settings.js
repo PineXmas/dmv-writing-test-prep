@@ -1,6 +1,6 @@
 // Cài đặt & Thông tin: about the app, its questions and sources. theme.js switches light and dark.
 import { $, el, link } from '../dom.js';
-import { FORMATS, HANDBOOK, Q, REMOVED, SOURCE_URLS, topics } from '../questions.js';
+import { FORMATS, HANDBOOK, Q, SOURCE_URLS, topics } from '../questions.js';
 import { keysOf, t } from '../text.js';
 
 const count = f => Q.filter(f).length;
@@ -28,21 +28,7 @@ for (const k of keysOf('sources')) {
   const name = t(`sources.${k}`),
     url = SOURCE_URLS[k],
     p = el('p', 'small');
-  p.append(
-    url ? link(name, url) : el('span', null, name),
-    el('span', 'mute', `  ${t('common.questions', { n })}` + (url ? '' : ` ${t('info.noLink')}`)),
-  );
+  p.append(url ? link(name, url) : el('span', null, name), el('span', 'mute', `  ${t('common.questions', { n })}`));
   $('a-src').append(p);
-}
-const WHY = { outdated: 'info.outdated', conflict: 'info.conflict', not_in_handbook: 'info.notInHandbook' };
-$('a-flagn').textContent = ` ${t('info.items', { n: REMOVED.length })}`;
-for (const f of REMOVED) {
-  const p = el('p', 'small');
-  p.append(
-    el('b', null, t(WHY[f.status]) + ': '),
-    document.createTextNode(t(`removed.${f.key}.claim`) + '. '),
-    el('span', 'mute', t(`removed.${f.key}.note`)),
-  );
-  $('a-flags').append(p);
 }
 export const settingsPage = {};
