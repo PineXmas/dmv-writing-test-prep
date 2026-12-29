@@ -1,6 +1,6 @@
 # Milestone 3: the English version
 
-**Status: written Dec 28, 2026. All 8 questions are answered. Open: small choices 4, 8 and 10, and Pine's OK. Nothing is built.**
+**Status: written Dec 28, 2026. All 8 questions are answered. The small choices are settled. Open: Pine's OK on this spec. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -140,7 +140,7 @@ Automatic, on GitHub, no AI.
 7. **Google and previews**: own title, address and picture per language, each within the length limits.
 
 ## Small choices
-Mine. Pine saw them on Dec 28 and changed 9; 4, 8 and 10 were explained and wait for an answer; nothing was raised against the others.
+Settled: Pine OK'd them on Dec 28, with 9 changed to Pine's form.
 1. The device's language comes first in the picker, already selected. Tapping another one doesn't move the rows. In the icon's list and the setting the order is always Tiếng Việt, English.
 2. Languages are written in their own name, with no flags: a flag is a country, not a language.
 3. The setting looks like Giao diện and sits above it in the same box (picture 4).
@@ -149,7 +149,7 @@ Mine. Pine saw them on Dec 28 and changed 9; 4, 8 and 10 were explained and wait
 6. The worker stops deleting other sites' copies (found in the code review; your call then).
 7. The README stays Vietnamese and keeps its link to the main address.
 8. New words: "Đổi ngôn ngữ" / "Change language" (icon), "Ngôn ngữ" / "Language" (setting), "Chọn ngôn ngữ" / "Choose your language", "Đổi lúc nào cũng được bằng biểu tượng này." / "Change it any time with this icon." (picker); "Tiếp tục" / "Continue"; "Chưa tải được English. Thử lại khi có mạng." / "Couldn't load Tiếng Việt. Try again when you're online." (note).
-9. The main address's text under its title (Pine's form): "California DMV written test practice (Luyện thi viết bằng lái xe California)". A Spanish phrase joins the parentheses in milestone 4; the wording used so far is "Práctica del examen teórico del DMV de California".
+9. The main address's text under its title (Pine's form): "California DMV written test practice (Luyện thi viết bằng lái xe California)". A Spanish phrase joins the parentheses in milestone 4; Pine was shown "Práctica del examen escrito del DMV de California"; the app's Spanish says "teórico", so settle the word then.
 10. Its preview picture is the icon in the middle of a plain card, 1200 x 630, because chat apps cut a square one.
 
 ## Usage
