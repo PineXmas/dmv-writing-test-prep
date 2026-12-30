@@ -43,7 +43,7 @@ test('the big pencil: both green start buttons have it, no more lines of text th
       expect(pencil.x, at).toBeGreaterThanOrEqual(text.right + 2); expect(await page.locator(id).evaluate(e => e.querySelectorAll('.ico').length), at).toBe(0);
       // The room for the text is what the play sign left it: 18 px on the left, 72 on the right.
       expect(await page.locator(id).evaluate(e => { const s = getComputedStyle(e); return e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); }), at).toBeCloseTo(button.width - 90, 0);
-      if (width >= 360) expect(await tooWide(page), at).toEqual([]);
+      expect(await tooWide(page), at).toEqual([]);
     }
   }
   await tab(page, 'home');

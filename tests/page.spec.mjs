@@ -322,7 +322,7 @@ test('custom test: topic and count update the start button', async ({ page }) =>
 });
 
 // Every page and every box, in the order a person meets them. The widths: this project's own, and a narrower phone.
-for (const width of [0, 360]) test(`nothing is wider than the screen: every page and box${width ? `, ${width} px` : ''}`, async ({ page }) => {
+for (const width of [0, 360, 320]) test(`nothing is wider than the screen: every page and box${width ? `, ${width} px` : ''}`, async ({ page }) => {
   test.setTimeout(90000);
   const { width: own, height } = page.viewportSize(), found = [], fits = async name => { const bad = await tooWide(page); if (bad.length) found.push(`${name}: ${bad.join('; ')}`); };
   test.skip(own > 760 && width > 0, 'only a phone is narrower');

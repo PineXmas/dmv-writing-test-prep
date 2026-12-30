@@ -61,6 +61,8 @@ for (const l of BUILT) for (const scheme of ['light', 'dark']) test(`home and st
     await page.locator('#go-stats').click(); await page.locator('#s-each').scrollIntoViewIfNeeded(); await page.evaluate(() => document.getElementById('s-each').scrollIntoView()); await pic('S03-stats-closed');
     for (const [g, n] of [['r', 'S04-stats-weak'], ['', 'S05-stats-new']]) { await page.locator(`.sgrp[data-level="${g}"] > summary`).click(); await page.evaluate(g => document.querySelector(`.sgrp[data-level="${g}"]`).scrollIntoView(), g); await pic(n); }
     await page.locator('.sgrp[data-level=""] .srow').nth(20).click(); await page.goBack(); await pic('S06-stats-back'); await tab('bank'); await pic('S07-questions');
+    await page.locator('#b-ftoggle').click(); await page.locator('#b-tdet summary').click(); await pic('S08-topics'); await tab('home');
+    for (const [id, n] of [['#go-adult', 'S09-exam-box'], ['#go-weak', 'S10-weak-box'], ['#go-custom', 'S11-custom-box']]) { await page.locator(id).click(); await pic(n); await page.keyboard.press('Escape'); }
   }
 });
 
