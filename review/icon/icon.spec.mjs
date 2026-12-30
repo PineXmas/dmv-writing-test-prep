@@ -2,7 +2,7 @@
 import { test } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { byText, pageOf } from '../../tests/lib/app.mjs';
-const { S, O, T } = JSON.parse(readFileSync('review/icon/signs.json', 'utf8')), W = { 1: 26, 2: 26, 3: 27, 4: 30 }, X = { 1: 1, 2: 1, 3: 0, 4: 0 };
+const { S, O, T } = JSON.parse(readFileSync('review/icon/signs.json', 'utf8')), W = { 1: 28, 2: 28, 3: 29, 4: 32 }, X = { 1: 1, 2: 1, 3: 0, 4: 0 };
 mkdirSync('review/out', { recursive: true });
 // colour: a list of buttons that get the colour sign n; line: which of the four places get the outline one
 const wear = (page, n, colour = [], line = []) => page.evaluate(({ svg, w, x, colour, line, O, T }) => {
