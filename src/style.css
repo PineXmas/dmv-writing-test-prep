@@ -238,7 +238,7 @@ body.testing .tname{display:block}
 dialog.ask.wide{max-width:min(94vw,440px);max-height:88vh;overflow:auto}
 dialog .dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 dialog .ogrp{margin:12px 0}
-#weak-seg{margin:4px 0 12px}
+#weak-seg{margin:4px 0 12px;flex-wrap:wrap}
 #weak-ask .row, #busy-ask .row, #custom-ask .row:last-child{justify-content:flex-end}
 /* Test-lock note: two equal buttons; stacked full width on a phone with the main one on top, side by side on wide screens (Pine, Dec 24) */
 #lock-ask .row{flex-direction:column-reverse;flex-wrap:nowrap;gap:10px}#lock-ask .row .btn{width:100%}
@@ -480,7 +480,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .pback{margin:4px 0 6px}
 .sring{width:30px;height:30px;flex:none;transform:rotate(-90deg)}.sring circle{fill:none;stroke:var(--line);stroke-width:5}.sring .f{stroke:var(--ok);stroke-linecap:round}
 #home-sum .snum{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:359.98px){.split .choice{padding:10px 8px}.split .choice b{gap:8px}.split .choice b .ico{width:20px;height:20px;padding:5px;border-radius:8px}#home-sum details>summary{gap:6px;font-size:.9rem}#v-bank .seg.grow button{flex:1 1 auto;padding:0 4px;font-size:.86rem}} /* Spanish on the smallest phones (Pine, Dec 30) */
+@media(max-width:359.98px){.split .choice{padding:10px 8px}.split .choice b{gap:8px}.split .choice b .ico{width:20px;height:20px;padding:5px;border-radius:8px}#home-sum details>summary{gap:6px;font-size:.9rem}#v-bank .seg.grow button{flex:1 1 auto;padding:0 4px;font-size:.86rem}#age-seg button{flex:1 1 auto;padding:0 8px}#o-topics:lang(es),#b-topics:lang(es){grid-template-columns:1fr 1fr}} /* Spanish on the smallest phones (Pine, Dec 30) */
 .gfold{margin-top:12px}.gfold>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;cursor:pointer;font-size:.82rem}.gfold>summary::-webkit-details-marker{display:none}
 .gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold .chev{width:16px;height:16px;margin-left:8px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.gfold[open] .chev{transform:rotate(-90deg)}.gfold[open] .gprev{visibility:hidden}
 .gfold .gnote{margin-top:2px;grid-template-columns:1fr}

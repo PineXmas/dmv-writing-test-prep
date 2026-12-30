@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.34.1 — 2026-12-30
+Spanish on the smallest phones, 320 px (Pine, Dec 30): the boxes "Examen de prueba", "Preguntas para repasar" and "Crear examen" and the topic list on Preguntas no longer run off the screen. A test now measures every page and box at this width in every language.
+
 ## 1.34.0 — 2026-12-30
 A more compact Luyện thi, and a question list in Thống kê that is easy to skim (Pine, Dec 30; [spec](docs/specs/luyen-thi-and-stats.md)). Saved data stays as it was.
 - Luyện thi: the four small buttons have the icon left of the text, so they take about 40% less height.
