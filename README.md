@@ -50,6 +50,9 @@ Práctica del examen escrito del DMV de California
 
 </td>
 </tr>
+</table>
+
+<table>
 <tr>
 <td width="9999">
 
@@ -77,6 +80,9 @@ Práctica del examen escrito del DMV de California
 
 </td>
 </tr>
+</table>
+
+<table>
 <tr>
 <td width="9999">
 
