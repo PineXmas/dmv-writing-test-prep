@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Everything `npm run check` does, the browser tests once per live language, side by side.
+  # Everything `npm run check` does, the browser tests once per language, side by side. scripts/build.test.mjs checks that no language is left out.
   test:
     name: test (${{ matrix.lang }})
     runs-on: ubuntu-latest
@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [vi, en]
+        lang: [vi, en, es]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

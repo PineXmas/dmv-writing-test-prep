@@ -1,14 +1,15 @@
-// The comparison's fixed side: version 1.28.2, built from its own commit into .compare/1.28.2/dist. And the releases that
-// people may still have on their phone, for the update test.
+// The comparison's fixed side: the release named in WAS, built from its own commit into .compare/<version>/dist. And the
+// releases that people may still have on their phone, for the update test. Before the next big change: name the last one here.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const COMMITS = { '1.28.2': 'ac9d657d6ed75f4c2b998e5ef5d1b8e887d0f32d', '1.29.0': 'c428fe2a3c3b0da08da23dca2fad72c0be956720' };
+const COMMITS = { '1.28.2': 'ac9d657d6ed75f4c2b998e5ef5d1b8e887d0f32d', '1.29.0': 'c428fe2a3c3b0da08da23dca2fad72c0be956720', '1.30.1': '7467b38256357d45709f3f9054bc7fb301305ca1' };
+export const WAS = '1.30.1';
 const folder = version => join(root, '.compare', version);
-export const BASE = join(folder('1.28.2'), 'dist');
+export const BASE = join(folder(WAS), 'dist');
 export const RELEASED = Object.fromEntries(Object.keys(COMMITS).map(v => [v, join(folder(v), 'released')])); // with their own version number
 
 export function buildBase() {

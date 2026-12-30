@@ -2,7 +2,7 @@
 // Run: npx playwright test -c review/playwright.config.mjs  -> review/out/*.png
 import { test } from '@playwright/test';
 import { resolve } from 'node:path';
-import { PAGE, BANK, LANG, byText, pageOf, topicButton, ui, wordsOf } from '../tests/lib/app.mjs';
+import { PAGE, BANK, BUILT, LANG, byText, pageOf, topicButton, ui, wordsOf } from '../tests/lib/app.mjs';
 const shot = (page, name) => page.screenshot({ path: `review/out/${test.info().project.name}-${name}.png`, fullPage: false, animations: 'disabled' });
 // Same random questions on every run, so two runs can be compared picture by picture (e.g. "a tidy-up changed nothing").
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => { let s = 20261221; Math.random = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; }); });
@@ -11,38 +11,36 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => { let s = 2
 const right = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click(); };
 const wrong = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${(q.answer + 1) % q.options.length}"]`).click(); };
 
-// The two languages (milestone 3), L<step>-<what>: the picker, the globe's list, a switch in a test, the setting, and the main English pages.
-const EN = wordsOf('en'), openLangs = async (page, l) => { await page.locator('#go-lang').click(); if (l) { await page.locator(`#lang-list [data-lang="${l}"]`).click(); await page.waitForFunction(l => document.documentElement.lang === l && document.getElementById('foot-ver'), l); } };
-for (const [name, locale, scheme] of [['L01-picker', 'vi-VN', 'light'], ['L02-picker-dark', 'vi-VN', 'dark'], ['L03-picker-phone-in-english', 'en-US', 'light']]) test(name, async ({ browser, viewport }, info) => {
+// The languages (milestones 3 and 4), L<step>-<what>: the picker, the globe's list, then a switch in a test and the main pages in each other language.
+const openLangs = async (page, l) => { await page.locator('#go-lang').click(); if (l) { await page.locator(`#lang-list [data-lang="${l}"]`).click(); await page.waitForFunction(l => document.documentElement.lang === l && document.getElementById('foot-ver'), l); } };
+const fonts = page => page.evaluate(() => document.fonts.ready.then(() => 1));
+for (const [name, locale, scheme] of [['L01-picker', 'vi-VN', 'light'], ['L02-picker-dark', 'es-MX', 'dark'], ['L03-picker-phone-in-spanish', 'es-MX', 'light']]) test(name, async ({ browser, viewport }, info) => {
   const context = await browser.newContext({ ...info.project.use, viewport, locale, colorScheme: scheme }), page = await context.newPage();
-  await page.goto(pageOf('vi').replace('/vi/', '/')); await page.locator('#go').waitFor(); await page.evaluate(() => document.fonts.ready.then(() => 1)); await shot(page, name);
-  if (name === 'L01-picker') { await page.locator('label[lang="en"]').click(); await shot(page, 'L01b-picker-other-chosen'); }
+  await page.goto(pageOf('vi').replace('/vi/', '/')); await page.locator('#go').waitFor(); await fonts(page); await shot(page, name);
   await context.close();
 });
-for (const scheme of ['light', 'dark']) test(`languages, ${scheme}`, async ({ page }) => {
-  test.setTimeout(90000);
-  await page.emulateMedia({ colorScheme: scheme }); const pic = n => shot(page, `${n}-${scheme}`);
-  await page.goto(pageOf('vi')); await openLangs(page); await pic('L04-list'); await page.keyboard.press('Escape');
-  await page.locator('#go-rand').click(); await right(page); await page.locator('#q-next').click(); await wrong(page); await openLangs(page); await pic('L05-test-list'); await page.keyboard.press('Escape');
-  await openLangs(page, 'en'); await page.evaluate(() => document.fonts.ready.then(() => 1)); await pic('L06-test-in-english');
-  const tab = v => page.locator(`nav.tabs button[data-v="${v}"]`).click();
-  await tab('home'); await page.locator('#toast-x').click(); await pic('L07-home-english');
-  await page.locator('#go-resume').click(); for (let i = 0; i < 6; i++) { await page.locator('#q-next').click(); const q = EN.byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${i % 3 ? q.answer : (q.answer + 1) % 3}"]`).click(); }
-  await page.locator('#q-quit').click(); await pic('L08-stop-english'); await page.locator('#quit-yes').click(); await pic('L09-result-english');
-  await tab('home'); await pic('L10-home-english-progress'); await tab('bank'); await page.locator('#b-list .tgt').first().click(); await page.locator('#b-list details summary').first().click(); await pic('L11-questions-english');
-  await tab('nums'); await pic('L12-numbers-english'); await tab('home'); await page.locator('#go-info2').click(); await pic('L13-settings-english');
-  await tab('bank'); await page.locator('#b-q').fill(`#${BANK.questions.find(q => q.img === 'park-no-curb').no}`); await page.locator('#b-list details summary').first().click(); await page.locator('#b-list figure.art').scrollIntoViewIfNeeded(); await pic('L14-dirt-shoulder');
-  await page.goto(pageOf('vi') + '#about'); await pic('L15-settings');
-  for (const l of ['vi', 'en']) { await page.goto(`${pageOf(l)}#bank`); await page.evaluate(() => document.fonts.ready.then(() => 1)); await page.locator('#b-gfold').screenshot({ path: `review/out/${test.info().project.name}-L16-legend-${l}-${scheme}.png`, animations: 'disabled' }); }
+for (const l of BUILT.filter(l => l !== 'vi')) for (const scheme of ['light', 'dark']) test(`languages, ${l}, ${scheme}`, async ({ page }) => {
+  test.setTimeout(90000); const { byText: there } = wordsOf(l);
+  await page.emulateMedia({ colorScheme: scheme }); const pic = n => shot(page, `${n}-${l}-${scheme}`), tab = v => page.locator(`nav.tabs button[data-v="${v}"]`).click();
+  await page.goto(pageOf(l)); await fonts(page); await pic('L04-home'); await openLangs(page); await pic('L05-list'); await page.keyboard.press('Escape');
+  await page.locator('#go-custom').click(); await pic('L06-custom'); await page.keyboard.press('Escape');
+  await page.goto(pageOf('vi')); await page.locator('#go-rand').click(); await right(page); await page.locator('#q-next').click(); await wrong(page); await openLangs(page, l); await fonts(page); await pic('L07-test');
+  await tab('home'); await page.locator('#toast-x').click(); await pic('L08-home-unfinished');
+  await page.locator('#go-resume').click(); for (let i = 0; i < 6; i++) { await page.locator('#q-next').click(); const q = there.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${i % 3 ? q.answer : (q.answer + 1) % 3}"]`).click(); }
+  await page.locator('#q-quit').click(); await pic('L09-stop'); await page.locator('#quit-yes').click(); await pic('L10-result');
+  await tab('home'); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await pic('L11-home-progress'); await page.locator('#go-stats').click(); await pic('L12-stats');
+  await tab('bank'); await page.locator('#b-list .tgt').first().click(); await page.locator('#b-list details summary').first().click(); await pic('L13-questions'); await page.locator('#b-ftoggle').click(); await page.locator('#b-tdet summary').click(); await pic('L14-questions-topics');
+  await tab('nums'); await pic('L15-numbers'); await tab('home'); await page.locator('#go-info2').click(); await pic('L16-settings');
+  await tab('bank'); await page.locator('#b-reset').click({ timeout: 1000 }).catch(() => {}); await page.locator('#b-q').fill(`#${BANK.questions.find(q => q.img === 'park-no-curb').no}`); await page.locator('#b-list details summary').first().click(); await page.locator('#b-list figure.art').scrollIntoViewIfNeeded(); await pic('L17-dirt-shoulder');
 });
-
-// The texts changed in 1.30.1, W<nn>-<what>-<language>: whole settings page, open legend, a situation picture, two hints.
-for (const l of ['vi', 'en']) test(`wording ${l}`, async ({ page }) => {
-  const W = wordsOf(l), pic = n => page.screenshot({ path: `review/out/${test.info().project.name}-${n}-${l}.png`, fullPage: true, animations: 'disabled' });
-  await page.goto(`${pageOf(l)}#about`); await page.locator('#v-about details summary').click(); await page.evaluate(() => document.fonts.ready.then(() => 1)); await pic('W01-settings');
+// Every language: its list, the whole settings page, the open legend, a situation picture, a search without marks.
+for (const l of BUILT) test(`wording ${l}`, async ({ page }) => {
+  const bare = { vi: 'bung binh', en: 'roundabout', es: 'senal' }[l];
+  await page.goto(pageOf(l)); await openLangs(page); await fonts(page); await shot(page, `W00-list-${l}`); await page.keyboard.press('Escape');
+  await page.goto(`${pageOf(l)}#about`); await page.locator('#v-about details summary').click(); await page.screenshot({ path: `review/out/${test.info().project.name}-W01-settings-${l}.png`, fullPage: true, animations: 'disabled' });
   await page.locator('nav.tabs button[data-v="bank"]').click(); await page.locator('#b-gfold summary').click(); await page.locator('#b-ftoggle').click(); await shot(page, `W02-legend-${l}`);
   await page.locator('#b-q').fill(`#${BANK.questions.find(q => q.imgKind === 'scene').no}`); await page.locator('#b-list details summary').first().click(); await page.locator('#b-list figure.art').scrollIntoViewIfNeeded(); await shot(page, `W03-picture-${l}`);
-  await page.locator('nav.tabs button[data-v="home"]').click(); await page.locator('#go-weak').click(); await page.getByText(W.ui('weak.none')).waitFor(); await shot(page, `W04-weak-none-${l}`);
+  await page.goto(`${pageOf(l)}#bank`); await page.reload(); await page.locator('#b-q').fill(bare); await shot(page, `W04-search-${l}`);
 });
 
 test('tour', async ({ page }) => {

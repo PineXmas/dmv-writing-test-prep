@@ -5,10 +5,10 @@ What is open and what waits on Pine. The live version is the one in `package.jso
 ## Open tasks
 Milestone 2, the code split ([spec](specs/m2-code-split.md)), is live as 1.28.0. What follows, in Pine's order (Dec 28):
 1. **The code cleanup** from the review of Dec 28 is live as 1.28.2.
-2. **The English version** (milestone 3, [spec](specs/m3-english.md)) is live: 1.29.0 (addresses and offline part), 1.30.0 (English). For Spanish (milestone 4): its handbook note, title and search hint must fit too, and the word for "examen teórico/escrito" is still to settle with Pine.
+2. **The Spanish version** (milestone 4, [spec](specs/m4-spanish.md)), after English went live with 1.30.0: 1.31.0 waits for Pine's look at the pictures and word to go live. Then the review of the README and titles for all three languages, as proposals for Pine (step 7).
 3. **The merge block** (step 8 of the spec), when Pine is home to turn it on. Its docs wait on the branch `claude/m2-code-split-vcl4je`. Until then the [push check](PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live) asks for the same.
 
-**Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3; the page doesn't show Spanish yet). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
+**Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
 
 **Later (Pine, Dec 28):** design a real app icon, before Android, because Google Play needs one too. Until then today's green check is the placeholder.
 

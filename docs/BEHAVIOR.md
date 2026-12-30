@@ -14,7 +14,7 @@ Everything stays on the device (`localStorage`). Damaged data is ignored and nev
 | `vndmv.lock.v1` | which tab holds the unfinished test | when the test ends |
 | `vndmv.setup.v1` | the settings of the test started from Luyện thi | when its result page is left (not by its own buttons) |
 | `vndmv.result.v1` | the result on screen, so a reload or new visit shows it again; only the latest one | when the result page is left |
-| `vndmv.age.v1`, `vndmv.theme`, `vndmv.lang` | Thi thử age group, theme, language (`vi` or `en`) | never |
+| `vndmv.age.v1`, `vndmv.theme`, `vndmv.lang` | Thi thử age group, theme, language (`vi`, `en` or `es`) | never |
 
 ### Save formats
 Agreed with Pine, Dec 28.
@@ -28,7 +28,7 @@ Agreed with Pine, Dec 28.
 | Format | App versions | Stats | Unfinished test (`quiz`) | Settings (`setup`) | Result (`result`) | Age group, theme, language | To the next format |
 |---|---|---|---|---|---|---|---|
 | 1 | up to 1.27.3 | per question id: `s` tries, `w` wrong, `l` last right (1) or wrong (0), `k` right in a row, `t` time | `ids`, `alts`, `order`, `picks`, `i`, `instant`, `pass`, `kind`; `label` = name, `info` = settings line, both in Vietnamese | `kind`; `n` for câu yếu; `c` for Tự tạo đề: `topics` (Vietnamese names), `all`, `n`, `instant`, `common`, `nums` | as the unfinished test without `i` and `instant`, plus `early` (count before Dừng) | `adult` or `minor`; `light`, `dark` or empty | `from1to2`: topic names become keys (Tốc độ → `speed`), also those in `info`; `label` and `info` go; stats only get the number |
-| 2 | from 1.28.0 | the same, plus `format` beside the ids | `format`; no `label` or `info`; `topics` (keys) for Tự tạo đề | `format`; `c.topics` holds keys | `format`; same changes as the unfinished test | the same; language from 1.30.0, `vi` or `en`; missing beside other data = Vietnamese | newest |
+| 2 | from 1.28.0 | the same, plus `format` beside the ids | `format`; no `label` or `info`; `topics` (keys) for Tự tạo đề | `format`; `c.topics` holds keys | `format`; same changes as the unfinished test | the same; language from 1.30.0, `vi` or `en`, and `es` from 1.31.0; missing beside other data = Vietnamese | newest |
 
 ### When the phone can't save
 Agreed with Pine, Dec 28. Storage can be blocked from the start or fill up later. Only `src/js/storage.js` knows about it; everything else just saves, reads and removes, and works as usual for as long as the page stays open.
@@ -67,17 +67,17 @@ Each open or reload of a language page first asks the site for the tiny `version
 A server error counts as a failed download. The screen shows only when a new version is known for sure. The first visit has no saved page, so it just waits. A reload starts over.
 
 ## Languages (Pine, Dec 25 and 28)
-Agreed for milestone 3 ([spec](specs/m3-english.md)). Vietnamese and English are live since 1.30.0.
-- **One page per language:** `/vi`, `/en`, later `/es`. The main address leads to the saved language, or to the picker.
-- **Picker:** only at the main address, on a first visit or with no saved data, always in the same order (Tiếng Việt, English), with the device's language already selected, or English when the app doesn't have it (Pine, Dec 29); "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). People who already use the app stay in Vietnamese and see no picker.
+Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m4-spanish.md)). English is live since 1.30.0, Spanish since 1.31.0. All rules are the same for every language.
+- **One page per language:** `/vi`, `/en`, `/es`. The main address leads to the saved language, or to the picker.
+- **Picker:** only at the main address, on a first visit or with no saved data, always in the same order (Tiếng Việt, English, Español: a new one goes last; Pine, Dec 29), with the device's language already selected, or English when the app doesn't have it (Pine, Dec 29); "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). People who already use the app stay in Vietnamese and see no picker.
 - **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin. One tap switches at once, with no confirm (Pine, Dec 29).
-- **A link to one language** (`/en`, `/vi`; Pine, Dec 28) opens in that language with no picker. For someone new it becomes their language; for others the saved language stays until they switch.
-- **The main address on Google, in shared links and in the title bar** while the picker shows (Pine, Dec 28): "California DMV Written Test Practice (Tiếng Việt)", with the app's main icon as the picture. No "English" in it; Español is added when it's live. `/vi` and `/en` keep their own titles and pictures. The English name says "Practice" everywhere, never "Prep".
+- **A link to one language** (`/en`, `/es`, `/vi`; Pine, Dec 28) opens in that language with no picker. For someone new it becomes their language; for others the saved language stays until they switch.
+- **The main address on Google, in shared links and in the title bar** while the picker shows (Pine, Dec 28): "California DMV Written Test Practice (Tiếng Việt, Español)", with the app's main icon as the picture. No "English" in it. `/vi`, `/en` and `/es` keep their own titles and pictures. The English name says "Practice" everywhere, never "Prep".
 - **In the middle of a test,** switching keeps the test going. Stats and câu yếu carry over.
 - **On Câu hỏi,** switching starts fresh, like a reload: the opened question closes, and search, filters and sorting clear (Pine, Dec 28).
 - **On the result page,** switching shows the same result; while another tab has a test going, it closes, as with a reload.
 - **Back and Forward** after a switch stay in the new language.
-- **Offline:** the phone saves every language, so switching works without internet. In the first minutes of a first visit it may not have the other one yet: then the page stays, with a short note.
+- **Offline:** the phone saves every language, so switching works without internet. In the first minutes of a first visit it may not have the others yet: then the page stays, with a short note.
 - **A language goes live only when complete.** A new question waits until all languages have it.
 
 ## Pages and tabs
@@ -113,7 +113,7 @@ Agreed for milestone 3 ([spec](specs/m3-english.md)). Vietnamese and English are
 
 ## Câu hỏi
 - All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Topics start folded; a search or filter opens the topics with matches (Pine's OK, Dec 23). Modes: Tự kiểm tra (answer hidden until a pick) and Xem đáp án (answer shown).
-- Search by text or by number ("59" or "#59"). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống).
+- Search by text or by number ("59" or "#59"). In every language, letters typed without marks also find those with them ("bung binh" finds "bùng binh", "senal" finds "señal"); a mark that is typed counts, so "đèn" finds only "đèn" (Pine, Dec 29). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Hay sai, Đề mẫu DMV, Hình tình huống).
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
 - Count bar: "205 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/205 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
 - Answering in Tự kiểm tra counts in the stats, like a test (Pine, Dec 21).

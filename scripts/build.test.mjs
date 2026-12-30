@@ -1,5 +1,7 @@
 // Proves that the build puts texts in safely and stops when one is missing (no browser, no AI).
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { liveLanguages } from './lib/bank.mjs';
 import { fill } from './lib/fill.mjs';
 
 const ui = { a: { odd: 'R&D <b> "x" `y` ${z \\', n: 'Câu {i}', empty: ' ' } };
@@ -16,4 +18,10 @@ stops('{{a.n}}', 'has the places i');
 stops('{{a.odd|i=5}}', 'fills i');
 stops('{{gone}}', 'no value for');
 stops('{{a.odd }}', 'not filled');
-console.log('✓ build: labels are escaped, and a missing one stops it');
+
+// No language goes live untested: the browser tests run once for every live one, on GitHub and with npm test.
+const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+assert.deepEqual(/^\s+lang: \[(.*)\]$/m.exec(read('.github/workflows/ci.yml'))[1].split(', '), liveLanguages());
+const others = [...JSON.parse(read('package.json')).scripts.test.matchAll(/PAGE_LANG=(\w+)/g)].map(m => m[1]);
+assert.deepEqual(['vi', ...others], liveLanguages());
+console.log('✓ build: labels are escaped, a missing one stops it, and every live language is tested');

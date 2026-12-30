@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { readFileSync, readdirSync } from 'node:fs';
-import { PAGE, BANK, FIND, LANG, byText, filtering, topicButton, ui, uiStart } from './lib/app.mjs';
+import { PAGE, BANK, BUILT, FIND, LANG, byText, filtering, tooWide, topicButton, ui, uiStart } from './lib/app.mjs';
 
 const ADULT = BANK.meta.testFormat.adult, MINOR = BANK.meta.testFormat.minor;
 const N = BANK.questions.length;
@@ -253,7 +253,6 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await openStats(page);
   await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
   await expect(page.locator('#s-topics .tbar').first()).toBeVisible();
-  { const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); expect(sw, 'Thống kê fits the screen').toBeLessThanOrEqual(iw); }
   await page.reload();
   await openStats(page);
   await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
@@ -321,18 +320,31 @@ test('custom test: topic and count update the start button', async ({ page }) =>
   await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: Math.min(100, inTopic) }));
 });
 
-test('nothing is wider than the screen', async ({ page }) => {
-  for (const v of ['home', 'bank', 'nums']) {
-    await tab(page, v).click();
-    const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
-    expect(sw, `${v} fits the screen`).toBeLessThanOrEqual(iw);
-  }
-  await openSettings(page);
-  { const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); expect(sw, 'Nguồn fits the screen').toBeLessThanOrEqual(iw); }
-  await tab(page, 'home').click();
-  await page.locator('#go-adult').click(); await page.locator('#exam-yes').click();
-  const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
-  expect(sw).toBeLessThanOrEqual(iw);
+// Every page and every box, in the order a person meets them. The widths: this project's own, and a narrower phone.
+for (const width of [0, 360]) test(`nothing is wider than the screen: every page and box${width ? `, ${width} px` : ''}`, async ({ page }) => {
+  test.setTimeout(90000);
+  const { width: own, height } = page.viewportSize(), found = [], fits = async name => { const bad = await tooWide(page); if (bad.length) found.push(`${name}: ${bad.join('; ')}`); };
+  test.skip(own > 760 && width > 0, 'only a phone is narrower');
+  if (width) await page.setViewportSize({ width, height });
+  const tap = s => page.locator(s).click(), box = async (open, name) => { await tap(open); await fits(name); await page.keyboard.press('Escape'); };
+  await fits('Luyện thi, first visit');
+  await box('#go-lang', 'languages'); await box('#go-weak', 'Ôn câu yếu, none'); await box('#go-adult', 'Thi thử');
+  await tap('#go-custom'); await fits('Tự tạo đề'); await tap('#o-topics button >> nth=7'); await fits('Tự tạo đề, a topic'); await tap('#custom-yes');
+  await answer(page); await fits('test'); await box('#q-set', 'settings of the test'); await box('#q-info', 'tags');
+  await tap('#qfb details.more > summary'); await fits('Tài liệu tham khảo');
+  await next(page); await answer(page, { correct: false }); await tap('#q-quit'); await fits('Dừng'); await tap('#quit-no');
+  await tab(page, 'home').click(); await fits('the saved note'); await tap('#toast-x'); await fits('Luyện thi, unfinished test');
+  await tap('#go-rand'); await fits('Bỏ bài đó?'); await tap('#busy-no');
+  await tap('#go-resume'); await tap('#q-quit'); await tap('#quit-yes'); await tap('.rgrp.good > summary'); for (const s of await page.locator('.ritem:visible > summary').all()) await s.click(); await fits('result');
+  await tab(page, 'home').click(); await tap('#go-weak'); await fits('Ôn câu yếu'); await tap('#weak-seg button:last-child'); await fits('Ôn câu yếu, own number'); await page.keyboard.press('Escape');
+  await openStats(page); await tap('#v-stats details summary'); await page.locator('#s-filter').selectOption('all'); await fits('Thống kê'); await tap('#s-reset'); await fits('Xóa thống kê');
+  await tab(page, 'bank').click(); await tap('#b-gfold summary'); await tap('#b-ftoggle'); await fits('Câu hỏi, filters'); await tap('#b-tdet summary'); await fits('Câu hỏi, topics');
+  for (const n of [2, 4, 7]) await tap(`#b-topics button >> nth=${n}`); await tap('#b-tdet summary'); await fits('Câu hỏi, filtered'); await tap('#b-reset');
+  await tap('#b-openall'); await tap('#m-learn'); await page.evaluate(() => document.querySelectorAll('#b-list details.ritem').forEach(d => { d.open = true; })); await expect(page.locator('#b-list .options')).toHaveCount(N); await fits('all questions open');
+  await tab(page, 'nums').click(); await fits('Số cần nhớ');
+  await openSettings(page); await tap('#v-about details > summary'); await fits('Cài đặt & Thông tin');
+  await tab(page, 'home').click(); await tap('#go-adult'); await tap('#exam-yes'); await fits('Thi thử, 36 questions');
+  expect(found).toEqual([]);
 });
 
 test('offline files for the GitHub Pages copy are built and versioned', async () => {
@@ -348,7 +360,7 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
 
 test.describe('served over http like GitHub Pages', () => {
   let server, site, base, only = '', delay = 0, mark = '', stall = 0, cut = false, slowFiles = 0, pageDelay = 0, vmode = '', hits = 0, sent = 0, down = false, maxAge = 0; // only: the one language whose page is new or slow (every one when empty); down: the page answers 503; maxAge: browsers may keep files that many seconds, as GitHub Pages allows; pageDelay: only the page waits; vmode: missing / broken / stale (version.json new, page still old); hits: page downloads; stall: headers at once, rest of the page later; cut: the page breaks off halfway (after 0.5 s, or that many ms); slowFiles: everything but the page waits
-  const ALL = Object.keys(JSON.parse(readFileSync(resolve('dist/version.json'), 'utf8')).pages), OTHER = LANG === 'en' ? 'vi' : 'en';
+  const ALL = BUILT, OTHER = LANG === 'en' ? 'vi' : 'en';
   test.beforeAll(async () => {
     const http = await import('node:http');
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -909,12 +921,26 @@ test('search and link-preview basics are in place', async ({ page }) => {
   }
   expect(readFileSync(resolve('dist/robots.txt'), 'utf8')).toContain(`Sitemap: ${homepage}sitemap.xml`);
   // the main address and every language: in the sitemap, and each page names them all as translations of one another
-  const langs = Object.keys(JSON.parse(readFileSync(resolve('dist/version.json'), 'utf8')).pages), html = f => readFileSync(resolve('dist', f, 'index.html'), 'utf8');
+  const langs = BUILT, html = f => readFileSync(resolve('dist', f, 'index.html'), 'utf8');
   expect([...readFileSync(resolve('dist/sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).toEqual([homepage, ...langs.map(l => `${homepage}${l}/`)]);
   for (const f of ['.', ...langs]) expect(Object.fromEntries([...html(f).matchAll(/<link rel="alternate" hreflang="(.*?)" href="(.*?)">/g)].map(m => [m[1], m[2]])), f).toEqual({ ...Object.fromEntries(langs.map(l => [l, `${homepage}${l}/`])), 'x-default': homepage });
   expect(html('.')).toContain(`<link rel="canonical" href="${homepage}">`); expect(html('.')).toContain(`<meta property="og:image" content="${homepage}og.png">`);
-  if (langs.length === 2) { expect(html('.')).toContain('<title>California DMV Written Test Practice (Tiếng Việt)</title>'); expect(html('.')).toContain('<meta name="description" content="California DMV written test practice (Luyện thi viết bằng lái xe California)">'); } // Pine's words, Dec 28
+  // Pine's words, Dec 28: the English name, with the other languages behind it. Within Google's limits for both.
+  const [names, texts] = langs.includes('es') ? ['Tiếng Việt, Español', 'Luyện thi viết bằng lái xe California, Práctica del examen escrito del DMV de California'] : ['Tiếng Việt', 'Luyện thi viết bằng lái xe California'];
+  for (const [text, max, tag] of [[`California DMV Written Test Practice (${names})`, 70, t => `<title>${t}</title>`], [`California DMV written test practice (${texts})`, 220, t => `<meta name="description" content="${t}">`]]) { expect(html('.')).toContain(tag(text)); expect(text.length).toBeLessThanOrEqual(max); }
   for (const f of ['.', LANG]) expect(readFileSync(resolve('dist', f, 'index.html'), 'utf8')).not.toMatch(/__(VERSION|SITE|COUNT)__/);
+});
+
+test('search: letters without marks also find those with them; a mark that is typed counts', async ({ page }) => {
+  await tab(page, 'bank').click();
+  const search = page.locator('#b-q'), count = n => expect(page.locator('#b-count')).toHaveText(filtering(n));
+  const texts = BANK.questions.map(q => [q.q, ...q.options].join(' ').toLowerCase()), bare = s => s.replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  for (const [typed, word] of Object.entries(FIND.bare)) {
+    const some = texts.filter(s => s.includes(word)).length, all = texts.filter(s => bare(s).includes(typed.toLowerCase())).length;
+    expect(some).toBeGreaterThan(0); expect(all).toBeGreaterThanOrEqual(some);
+    await search.fill(typed); await count(all);
+    for (const w of [word, word.toUpperCase(), word.normalize('NFD'), ` ${word} `]) { await search.fill('zzzz'); await search.fill(w); await count(some); } // capitals, and letters and marks sent apart, as some keyboards do
+  }
 });
 
 test('every picture the README shows is published with the site', async () => {

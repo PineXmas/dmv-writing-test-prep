@@ -1,5 +1,5 @@
 // The main address: it leads to the person's own language at once, and lets someone new choose one (docs/BEHAVIOR.md,
-// Languages). A small program of its own: the app is at /vi/ and /en/.
+// Languages). A small program of its own: the app is at /vi/, /en/ and /es/.
 import { OTHER_LANGUAGE, SAVED } from './config.js';
 import { $, el, icon } from './dom.js';
 import { savedLanguage } from './saved-language.js';

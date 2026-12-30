@@ -9,11 +9,12 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 - **Labels say what you get** ("Tài liệu tham khảo", not a list of nouns), with no marketing words ("như thật", "tuyệt vời").
 - **The handbook's name** (Pine, Dec 17): "Sổ tay hướng dẫn lái xe" wherever there's room (headings, page title and description, README), "sổ tay lái xe" where space is tight. Never a bare "sổ tay".
 - **Choices look alike** in length and style; a wrong one is a believable mistake, not a joke.
+- **Spanish** (Pine, Dec 25 to 29): always "usted", in the words Spanish speakers know from common apps ("Configuración", "Ocultar respuestas", "Terminar"). The wording is ours to choose; Pine comments on visuals and behavior only. "Written test" is "examen escrito", as on the DMV's Spanish sample tests; the handbook's quotes keep their "examen teórico". The agreed words are in `data/locales/glossary.json`, and the text check guards them.
 - **Fixed test names**, so they stay short: "20 câu ngẫu nhiên", "20 câu số cần nhớ", "Thi thử", "Ôn X câu yếu", "Đề tự chọn", "Làm câu sai".
 
 ## Layout (phone first, about 390 px wide)
 - **No cramped tables on phones.** Long text goes in card rows: number and full text on top, a small stats line below (list text keeps at least 55% of the screen width).
-- **No sideways scrolling** at any width.
+- **No sideways scrolling** at any width. The test measures every page and box, in every language, against the phone's real width: the page's own width grows with what is too wide.
 - **Tap size:** 48px main buttons, 44px other buttons and rows, 36 to 40px chips, never under 36px.
 - **One main action per screen**, visually strongest; secondary actions quieter.
 - **A question never looks like one of its choices:** bold question, choices in their own boxes under a small caption ("Chọn một đáp án" / "Các lựa chọn").
@@ -47,8 +48,8 @@ Use these; don't invent a size or colour for one screen. All live in `src/style.
 
 ## Pages
 Desktop starts at 760 px.
-- **Header:** title with "Hạng C, …" right under it; the globe and the sun/moon icon alone at the top right. They stay on the title's line in every language; a long title is a little smaller on phones (Pine, Dec 28).
-- **Languages** are written in their own name (Tiếng Việt, English), always in the same order, with no flags: a flag is a country, not a language (Pine, Dec 28). In the picker the phone's own language is already chosen, in its usual place (Pine, Dec 29).
+- **Header:** title with "Hạng C, …" right under it; the globe and the sun/moon icon alone at the top right. They stay on the title's line in every language; a long title is a little smaller on phones (Pine, Dec 28). The title takes one line, so Spanish uses the short "Práctica del examen DMV" there and its full name on Google, in the picker and under the home-screen icon (Pine, Dec 29).
+- **Languages** are written in their own name (Tiếng Việt, English, Español), always in the same order, with no flags: a flag is a country, not a language (Pine, Dec 28). In the picker the phone's own language is already chosen, in its usual place (Pine, Dec 29).
 - **Tabs:** Luyện thi, Câu hỏi, Số cần nhớ. A bottom bar on phones, one underlined row on desktop.
 - **Luyện thi:** "Làm tiếp bài dang dở" (when there is one; slow yellow glow, off with reduced motion), "Làm 20 câu ngẫu nhiên" as the main button, then a 2x2 grid: Làm 20 câu số cần nhớ, Thi thử, Ôn câu yếu, Tự tạo đề. No subtitles; details live in each dialog. Then Tiến độ (a right column on desktop) and the line "Cài đặt & Thông tin · Phiên bản x.y.z". New settings go on that page.
 - **Test page:** the top stays put while the rest scrolls: "‹ Luyện thi" (under the tab row on desktop), the test name with Dừng, "Câu x/y", then the progress marks. Up to 40 questions: a dark signal strip, dark in light mode too, one lamp per question, 2 rows at most, no legend; the current lamp is bigger and yellow. Over 40: the lane bar, with the current question in white. A question's tags sit behind the tag icon at its bottom right, never inside the green box. "Câu tiếp theo" floats at the bottom.

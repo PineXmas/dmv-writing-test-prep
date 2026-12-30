@@ -1,5 +1,6 @@
-// Saves made by 1.28.2 opened in the new build, and the other way round (going back to 1.28.2).
+// Saves made by the earlier release opened in the new build, and the other way round (going back to it).
 import { byText, topicButton, ui } from '../../tests/lib/app.mjs';
+import { WAS } from './base.mjs';
 import { test, OLD } from './both.mjs';
 
 const answer = async (p, ok) => { const q = byText.get(await p.locator('#qtext').textContent()); await p.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
@@ -19,11 +20,11 @@ const START = {
 const all = p => p.evaluate(() => JSON.stringify(localStorage));
 const load = async (p, url, saves) => { await p.evaluate(s => { localStorage.clear(); for (const [k, v] of Object.entries(JSON.parse(s))) localStorage.setItem(k, v); }, saves); await p.goto('about:blank'); await p.goto(url); };
 
-for (const [kind, start] of Object.entries(START)) test(`a test, its settings and its result (${kind}) move from 1.28.2 to the new version, and back`, async ({ open }) => {
+for (const [kind, start] of Object.entries(START)) test(`a test, its settings and its result (${kind}) move from ${WAS} to the new version, and back`, async ({ open }) => {
   const [first] = (await open({}, [OLD])).sides, b = await open(), [old, now] = b.sides;
   const moved = async from => { const saves = await all(from.page); await b.do((p, s) => load(p, s.url, saves)); };
   await start(first.page); await three(first.page);
-  // the save of 1.28.2 opened by both: the same page, question, order, picks and name
+  // the save of the earlier release opened by both: the same page, question, order, picks and name
   await moved(first); await b.same('Luyện thi');
   await b.do(p => p.locator('#go-resume').click()); await b.shot('the test goes on');
   if (kind.startsWith('custom')) { await b.do(p => p.locator('#q-set').click()); await b.same('its settings'); await b.do(p => p.keyboard.press('Escape')); }
@@ -32,9 +33,9 @@ for (const [kind, start] of Object.entries(START)) test(`a test, its settings an
   await moved(old); await b.shot('the result after the update');
   await b.do(p => p.locator('#r-again').click()); await b.same('Làm đề khác'); await b.do(three);
 
-  // back: 1.28.2 opens what the new version saved
-  await moved(now); await b.do(p => p.locator('#go-resume').click()); await b.same('the new test in 1.28.2');
+  // back: the earlier release opens what the new version saved
+  await moved(now); await b.do(p => p.locator('#go-resume').click()); await b.same(`the new test in ${WAS}`);
   await b.do(three); await b.do(quit);
-  await moved(now); await b.same('the new result in 1.28.2');
+  await moved(now); await b.same(`the new result in ${WAS}`);
   await b.do(p => p.locator('#r-again').click()); await b.same('and Làm đề khác there');
 });

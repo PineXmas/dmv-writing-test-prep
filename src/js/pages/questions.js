@@ -85,6 +85,12 @@ const drawControls = () => {
   document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', String(only[b.dataset.f])));
 };
 
+// Search in every language (Pine, Dec 29): letters typed without marks also find those with them ("senal" finds "señal",
+// "bung binh" finds "bùng binh"); a mark that is typed counts ("đèn" finds only "đèn").
+const withoutMarks = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+const textOf = q => `${q.q} ${q.options.join(' ')}`.toLowerCase();
+const holds = (q, term) => (term === withoutMarks(term) ? withoutMarks(textOf(q)) : textOf(q)).includes(term);
+
 const found = term => {
   const no = term.match(/^#?(\d{1,3})$/),
     fits = Object.keys(only)
@@ -94,7 +100,7 @@ const found = term => {
     q =>
       (!picked.size || picked.has(q.topic)) &&
       fits.every(f => f(q)) &&
-      (!term || (no ? q.no === +no[1] : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))),
+      (!term || (no ? q.no === +no[1] : holds(q, term))),
   ).sort((a, b) => a.no - b.no);
   if (sort === 'hard') list.sort((a, b) => (rate(b.id) ?? -1) - (rate(a.id) ?? -1) || st(b.id).w - st(a.id).w);
   if (sort === 'unseen') list.sort((a, b) => st(a.id).s - st(b.id).s);
@@ -148,7 +154,7 @@ const topicGroup = (topic, list, open) => {
 };
 const draw = () => {
   drawControls();
-  const term = $('b-q').value.trim().toLowerCase(),
+  const term = $('b-q').value.normalize('NFC').trim().toLowerCase(),
     list = found(term),
     chips = Object.values(only).filter(Boolean).length;
   const n = chips + (picked.size ? 1 : 0) + (sort !== 'id' ? 1 : 0);

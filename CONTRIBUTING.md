@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This is a free practice site for the California DMV written test, in Vietnamese and English: one static HTML page per language with no framework and no server, built by a small Node script and published on GitHub Pages.
+Thanks for helping. This is a free practice site for the California DMV written test, in Vietnamese, English and Spanish: one static HTML page per language with no framework and no server, built by a small Node script and published on GitHub Pages.
 
 ## Setup
 
@@ -15,10 +15,10 @@ npx playwright install chromium
 
 | Command | What it does |
 |---|---|
-| `npm run build` | writes the site to `dist/`; the app is `dist/vi/index.html` or `dist/en/index.html`, which open straight from disk |
+| `npm run build` | writes the site to `dist/`; the app is `index.html` in `dist/vi/`, `dist/en/` or `dist/es/`, which opens straight from disk |
 | `npm run format` | lays out the code the standard way; run it before a commit |
 | `npm run validate` | checks the facts of the question bank, and the texts in every language, including that every quote is on the handbook page it cites |
-| `npm test` | takes the README pictures, then runs the browser tests on the page of every live language, at phone and desktop size. For one that isn't live: `npm run build -- vi en es`, then `PAGE_LANG=es npx playwright test` |
+| `npm test` | takes the README pictures, then runs the browser tests on the page of every live language, at phone and desktop size. For one language: `PAGE_LANG=es npx playwright test`; one that isn't live needs `npm run build -- vi en es …` first |
 | `npm run check` | all of the above, the code checks and the checks' own tests, same as CI |
 
 ## Project layout
@@ -29,11 +29,11 @@ npx playwright install chromium
 | `src/js/` | the program, in small files: [how it's cut](#how-the-code-is-cut) |
 | `src/style.css` | the styles |
 | `src/static/`, `src/fonts/` | the offline worker and its slow-network screen, manifest, icon, `robots.txt` and sitemap; the web fonts |
-| `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish (Spanish isn't live yet); see [QUESTIONS](docs/QUESTIONS.md#files) |
+| `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish; see [QUESTIONS](docs/QUESTIONS.md#files) |
 | `data/handbook/` | the DMV handbook in the three languages, as PDFs and as text by page |
 | `scripts/` | the build and the checks of the question bank and the texts |
 | `tests/` | the browser tests |
-| `review/` | the scripts that take the screenshots, and the comparison with 1.28.2 |
+| `review/` | the scripts that take the screenshots, and the comparison with an earlier release |
 | `docs/` | how the site works, looks and is changed |
 
 `dist/` is built, so never edit it.

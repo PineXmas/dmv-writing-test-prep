@@ -123,7 +123,7 @@ a{color:var(--signtx)}
 .btools .sbox{flex:1;min-width:0}
 .btools #b-ftoggle{padding:0 12px}
 .seg button{white-space:nowrap}
-.seg.grow{flex:1;display:flex}.seg.grow button{flex:1}
+.seg.grow{flex:1;display:flex}.seg.grow button{flex:1}.seg.grow:not(.sm) button{padding:0 8px}
 .tsep:first-child{margin-top:8px}
 .nrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 2px;border-top:1px solid var(--line)}
 .tsep + .nrow{border-top:0}
