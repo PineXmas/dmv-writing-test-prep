@@ -1,10 +1,10 @@
 // The main address: the picker for someone new, and straight to the app for everyone else (docs/BEHAVIOR.md, Languages).
 import { test, expect } from '@playwright/test';
-import { LANG, pageOf, wordsOf } from './lib/app.mjs';
+import { BUILT, LANG, pageOf, tooWide, wordsOf } from './lib/app.mjs';
 import { openSite } from './lib/site.mjs';
-import { LANGUAGES, liveLanguages } from '../scripts/lib/bank.mjs';
+import { LANGUAGES } from '../scripts/lib/bank.mjs';
 
-const LOCALE = { vi: 'vi-VN', en: 'en-US', es: 'es-MX' }, ORDER = liveLanguages().map(l => LANGUAGES[l].name), HERE = wordsOf(LANG), THERE = wordsOf(LANG === 'en' ? 'vi' : 'en');
+const LOCALE = { vi: 'vi-VN', en: 'en-US', es: 'es-MX' }, ORDER = BUILT.map(l => LANGUAGES[l].name), HERE = wordsOf(LANG), THERE = wordsOf(LANG === 'en' ? 'vi' : 'en');
 let site, errors;
 test.beforeAll(async () => { site = await openSite(); });
 test.afterAll(() => site.close());
@@ -22,7 +22,7 @@ const app = async (page, lang, place = '') => { await expect(page).toHaveURL(`${
 test('someone new: the languages always in the same order, the phone\'s own chosen; a tap on another chooses it and moves no rows; the button saves and opens it', async ({ page }) => {
   await page.goto(site.url); await expect(page.locator('#choose')).toBeVisible();
   expect(await names(page)).toEqual(ORDER); await expect(chosen(page)).toHaveText(LANGUAGES[LANG].name); await reads(page, HERE);
-  for (const w of [HERE, THERE]) await expect(page.locator(`label[lang="${w.lang}"] small`)).toHaveText(w.ui('picker.about'));
+  for (const w of BUILT.map(wordsOf)) await expect(page.locator(`label[lang="${w.lang}"] small`)).toHaveText(w.ui('picker.about'));
   await page.locator(`label[lang="${THERE.lang}"]`).click();
   expect(await names(page)).toEqual(ORDER); await expect(chosen(page)).toHaveText(LANGUAGES[THERE.lang].name); await reads(page, THERE);
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]); // saved on the button, not before
@@ -35,11 +35,13 @@ test('the picker fits every screen, can be used from the keyboard, and has room 
   await page.goto(site.url);
   for (const width of [320, 390, 1280]) {
     await page.setViewportSize({ width, height: 640 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    for (const s of ['#rows label >> nth=0', '#rows label >> nth=1', '#go']) expect((await page.locator(s).boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect(await tooWide(page)).toEqual([]);
+    for (const b of await page.locator('#rows label, #go').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
   }
-  await page.keyboard.press('Tab'); await page.keyboard.press('ArrowDown'); await expect(chosen(page)).toHaveText(LANGUAGES[THERE.lang].name);
-  await page.keyboard.press('Enter'); await app(page, THERE.lang);
+  await page.setViewportSize({ width: 320, height: 568 }); const go = await page.locator('#go').boundingBox(); expect(go.y + go.height, 'the button is on the first screen of a small phone').toBeLessThanOrEqual(568);
+  await page.keyboard.press('Tab'); // the arrow goes down the list, and from the last one to the first
+  for (let i = 1; i <= BUILT.length + 1; i++) { await page.keyboard.press('ArrowDown'); await expect(chosen(page)).toHaveText(ORDER[(BUILT.indexOf(LANG) + i) % BUILT.length]); }
+  await page.keyboard.press('Enter'); await app(page, BUILT[(BUILT.indexOf(LANG) + 1) % BUILT.length]);
 });
 
 test('a phone in a language the app doesn\'t have: all are offered in the same order, English chosen', async ({ browser }) => {
@@ -50,7 +52,7 @@ test('a phone in a language the app doesn\'t have: all are offered in the same o
 
 test('everyone else goes straight to the app: their language, or Vietnamese when they used it before it had languages; old links keep their page', async ({ page }) => {
   await page.goto(`${site.url}${LANG}/`);
-  for (const l of liveLanguages()) { await set(page, { 'vndmv.lang': l }); await again(page); await app(page, l); }
+  for (const l of BUILT) { await set(page, { 'vndmv.lang': l }); await again(page); await app(page, l); }
   for (const old of [{ 'vndmv.theme': '' }, { 'vndmv.stats.v2': '{}' }, { 'vndmv.stats.v1': '{}' }, { 'vndmv.theme': 'dark', 'vndmv.lang': 'xx' }]) { await set(page, old); await again(page); await app(page, 'vi'); }
   await set(page, { 'vndmv.theme': '' }); await again(page, '#bank'); await app(page, 'vi', '#bank'); await expect(page.locator('#v-bank')).toBeVisible();
   await set(page, { 'vndmv.lang': 'xx' }); await again(page); await expect(page.locator('#choose')).toBeVisible(); // a language that isn't live counts as none

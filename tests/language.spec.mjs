@@ -1,10 +1,10 @@
-// Switching the language: docs/BEHAVIOR.md, Languages. From the language of this run to the other live one and back.
+// Switching the language: docs/BEHAVIOR.md, Languages. From the language of this run to another one and back, and through all.
 import { test, expect } from '@playwright/test';
-import { LANG, topicButton, wordsOf } from './lib/app.mjs';
+import { BUILT, LANG, tooWide, topicButton, wordsOf } from './lib/app.mjs';
 import { openSite } from './lib/site.mjs';
-import { LANGUAGES, liveLanguages } from '../scripts/lib/bank.mjs';
+import { LANGUAGES } from '../scripts/lib/bank.mjs';
 
-const HERE = wordsOf(LANG), THERE = wordsOf(LANG === 'en' ? 'vi' : 'en'), LANGS = [...new Set([...liveLanguages(), LANG])];
+const HERE = wordsOf(LANG), THERE = wordsOf(LANG === 'en' ? 'vi' : 'en');
 const KEY = { stats: 'vndmv.stats.v2', quiz: 'vndmv.quiz.v2', result: 'vndmv.result.v1', lang: 'vndmv.lang' };
 
 let site, errors;
@@ -55,12 +55,18 @@ for (const [kind, start] of Object.entries(START)) test(`in a test (${kind}): th
   await expect(page.locator('#r-head .big')).toHaveText('3'); // right: 1, 3 and 5
 });
 
+test('in a test: through every language in a row, and round again; the same question, choices and answers each time', async ({ page }) => {
+  await open(page); await page.locator('#go-adult').click(); await page.locator('#exam-yes').click(); await answer(page, HERE); await next(page); await answer(page, HERE, false);
+  const before = await testAt(page, HERE), save = await saved(page, 'quiz'), from = BUILT.indexOf(LANG), all = BUILT.map((_, i) => wordsOf(BUILT[(from + i + 1) % BUILT.length]));
+  for (const words of [...all, ...all.slice().reverse(), HERE]) { if (await page.locator('html').getAttribute('lang') !== words.lang) await switchTo(page, words); expect(await testAt(page, words)).toEqual(before); expect(await saved(page, 'quiz', 'lang')).toEqual([...save, words.lang]); }
+});
+
 test('the globe opens a list: names in their own language, always in the same order, a ✓ at this one; it closes on a tap elsewhere, Esc or Back', async ({ page }) => {
   await open(page); await open(page, HERE, '#nums');
   const list = page.locator('#lang-list'), globe = page.locator('#go-lang');
   await expect(list).toBeHidden(); await expect(globe).toHaveAttribute('aria-label', HERE.ui('nav.language'));
   await globe.click(); await expect(list).toBeVisible(); await expect(globe).toHaveAttribute('aria-expanded', 'true');
-  await expect(list.locator('button')).toHaveText(LANGS.map(l => LANGUAGES[l].name));
+  await expect(list.locator('button')).toHaveText(BUILT.map(l => LANGUAGES[l].name));
   await expect(list.locator('button:has(svg)')).toHaveText([LANGUAGES[LANG].name]); await expect(list.locator('[aria-pressed="true"]')).toHaveCount(1);
   for (const b of await list.locator('button').all()) { const r = await b.boundingBox(); expect(r.height).toBeGreaterThanOrEqual(44); expect(r.x + r.width).toBeLessThanOrEqual(page.viewportSize().width); }
   await page.locator('#nums-intro').click({ position: { x: 5, y: 5 } }); await expect(list).toBeHidden();
@@ -79,16 +85,16 @@ test('the globe and the sun/moon icon stay on one line beside the title, on ever
   // the title is on one line, and on a narrow phone it may take two, but the icons stay beside it
   await tab(page, 'home').click();
   const lines = () => page.locator('header h1').evaluate(h => Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)));
-  if (LANG !== 'es') expect(await lines()).toBe(1);
+  expect(await lines()).toBe(1);
   await page.setViewportSize({ width: 320, height: 640 }); expect(await lines()).toBeLessThanOrEqual(2);
   const [h, g] = await Promise.all(['header h1', '#go-lang'].map(q => page.locator(q).boundingBox())); expect(g.x).toBeGreaterThanOrEqual(h.x + h.width - 1); expect(g.y).toBeLessThan(h.y + h.height);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await tooWide(page)).toEqual([]);
 });
 
 test('Ngôn ngữ in Cài đặt: above Giao diện in the same box, and it switches in place', async ({ page }) => {
   await open(page); await page.locator('#go-info2').click();
   const set = page.locator('#lang-set');
-  await expect(set.locator('h2')).toHaveText(HERE.ui('settings.language')); await expect(set.locator('button')).toHaveText(LANGS.map(l => LANGUAGES[l].name));
+  await expect(set.locator('h2')).toHaveText(HERE.ui('settings.language')); await expect(set.locator('button')).toHaveText(BUILT.map(l => LANGUAGES[l].name));
   await expect(set.locator('[aria-pressed="true"]')).toHaveText(LANGUAGES[LANG].name);
   await expect(page.locator('#v-about .panel').first().locator('h2')).toHaveText([HERE.ui('settings.language'), HERE.ui('settings.look')]);
   await set.locator(`[data-lang="${THERE.lang}"]`).click();
