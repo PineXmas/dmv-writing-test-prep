@@ -2,7 +2,7 @@
 
 **In a new clone, run `git config core.hooksPath .githooks` first.** It switches on the check that stops untested code from going to `main` ([PROTOCOL](docs/PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live)). Claude Code does it by itself when it starts in this folder.
 
-Free Vietnamese practice site for the California DMV written test (Class C). One static page built from
+Free practice site for the California DMV written test (Class C) in Vietnamese, English and Spanish. One static page per language, built from
 `src/` + `data/`, deployed to https://pinexmas.github.io/dmv-writing-test-prep/ by GitHub Actions.
 Owner: Pine. Works for any developer or AI agent; nothing here needs a special tool.
 
