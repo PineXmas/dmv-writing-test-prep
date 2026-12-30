@@ -70,8 +70,8 @@
   "current": "Examen en curso"
  },
  "names": {
-  "random": "20 preguntas al azar",
-  "numbers": "20 preguntas de números clave",
+  "random": "20 aleatorias",
+  "numbers": "20 de números clave",
   "custom": "Examen personalizado",
   "exam": "Examen de prueba",
   "wrong": "Repaso de errores",
