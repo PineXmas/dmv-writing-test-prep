@@ -156,17 +156,17 @@ test('D signal strip: one lamp per question on tests of 40 or fewer, lit by its 
   await answer(page, true); await page.locator('#q-next').click();
   await answer(page, false); await page.locator('#q-next').click();
   await expect(page.locator('#qdots i')).toHaveCount(20);
-  const strip = await page.locator('#qdots').evaluate(e => ({ bg: getComputedStyle(e).backgroundColor, h: e.getBoundingClientRect().height, road: (() => { const d = document.createElement('div'); d.style.background = 'var(--road)'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; })() }));
-  expect(strip.bg).toBe(strip.road); expect(strip.h).toBeLessThanOrEqual(22); // one dark row
+  const strip = await page.locator('#qdots').evaluate(e => ({ bg: getComputedStyle(e).backgroundImage, h: e.getBoundingClientRect().height }));
+  expect(strip.bg).toContain('rgb(23, 29, 27)'); expect(strip.bg).toContain('rgb(242, 169, 0)'); expect(strip.h).toBeLessThanOrEqual(22); // one dark row
   const [a, b, c, d] = [await lamp(0), await lamp(1), await lamp(2), await lamp(3)];
-  expect(a.cls).toBe('ok'); expect(a.bg).toContain('rgb(47, 211, 109)'); expect(a.glow).toContain('rgb(47, 211, 109)');
-  expect(b.cls).toBe('no'); expect(b.bg).toContain('rgb(255, 59, 59)');
-  expect(c.cls).toBe('cur'); expect(c.bg).toContain('rgb(246, 195, 0)');
+  expect(a.cls).toBe('ok'); expect(a.bg).toContain('rgb(35, 176, 102)'); expect(a.glow).toBe('none'); // the app icon's colours, and only the current lamp glows (Pine, Dec 30)
+  expect(b.cls).toBe('no'); expect(b.bg).toContain('rgb(217, 38, 31)'); expect(b.glow).toBe('none');
+  expect(c.cls).toBe('cur'); expect(c.bg).toContain('rgb(240, 164, 0)'); expect(c.glow).toContain('rgba(255, 200, 40');
   expect(d.cls).toBe(''); expect(d.bg).toBe('none');
   // colour-blind support (S1, Pine Dec 22): a drawn ✓ or ✕ set into each lit lamp, never a text symbol
   expect(a.bg).toMatch(/^url\("data:image\/svg\+xml/); expect(b.bg).toMatch(/^url\("data:image\/svg\+xml/); expect(a.bg).not.toBe(b.bg);
   for (const m of [a.bg, b.bg]) { expect(m).toMatch(/stroke\W+white/); expect(m).not.toMatch(/0a3d1e|4a0a0a/i); } // white marks (Pine, Dec 22)
-  expect(c.bg).not.toContain('url('); expect(await page.locator('#qdots').textContent()).toBe('');
+  expect(await page.locator('#qdots').textContent()).toBe('');
 });
 
 test('D signal strip: Thi thử keeps answers hidden, so answered lamps are warm white, in 2 rows at most', async ({ page }) => {

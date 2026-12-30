@@ -2,6 +2,14 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.33.0 — 2026-12-30
+The app has its real icon, and a few of its drawings show up inside (Pine, Dec 30; [spec](docs/specs/icon-in-app.md)). Questions, answers and saved data stay as they were.
+- The icon: a DMV pencil and a traffic light on a road through green hills. The browser tab shows the traffic light alone. iPhones get an icon of their own for the home screen.
+- Luyện thi: a big pencil on the green button, pale hills and a road in the free space on phones, sliders on "Tự tạo đề". The green button on Số cần nhớ has the pencil too.
+- Tests of up to 40 questions: the lamps have the icon's colours and a thin yellow edge, with less glow.
+- The result has a small traffic light: green for Đạt, red for Chưa đạt.
+- The icon stands beside the title on screens 460 px or wider, and on top of the page where someone new chooses a language.
+
 ## 1.32.2 — 2026-12-30
 The README on GitHub in Vietnamese, English and Spanish on one page (Pine, Dec 29 and 30). Nothing changes in the app.
 - At the top: a start button and a picture for each language. Below, a closed box per language with what the site offers, three screens and the note that it isn't the DMV's.

@@ -19,7 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": {{json:app.name}}, "url": "__SITE__{{lang}}/", "inLanguage": "{{lang}}", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": {{json:head.appDescription}}}</script>
 <meta name="theme-color" content="#0b6a3e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6a3e%22/%3E%3Cpath d=%22M9 17l5 5 9-11%22 stroke=%22white%22 stroke-width=%224%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" href="../tab-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>{{head.title}}</title>
 <style>
 {{style}}
@@ -42,11 +43,15 @@
 <symbol id="i-unfold" viewBox="0 0 24 24"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></symbol><symbol id="i-fold" viewBox="0 0 24 24"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.600"/><circle cx="10" cy="17" r="2.600"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<!-- Drawings from the app icon, in their own colours (docs/UI-UX.md, Visual cues says where they may stand). The light shows the lamp that --go or --stop turns on. -->
+<symbol id="d-pencil" viewBox="-38 -38 76 76"><defs><linearGradient id="py" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe47d"/><stop offset="1" stop-color="#f2a900"/></linearGradient><linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset="1" stop-color="#f3c788"/></linearGradient></defs><g transform="rotate(40) translate(-12 -36)"><path d="M3 3h18v46L12 69 3 49z" fill="#232a27" stroke="#232a27" stroke-width="5.500" stroke-linejoin="round"/><path d="M3 3h18v7H3z" fill="#ff7a63"/><path d="M3 12h18v36H3z" fill="url(#py)"/><path d="M3 50h18L12 69z" fill="url(#pw)"/><path d="M8.300 61.200h7.400L12 69z" fill="#5b4a36"/><path d="M7 16v18" stroke="#fff" stroke-opacity=".85" stroke-width="2.600" stroke-linecap="round"/></g></symbol>
+<symbol id="d-light" viewBox="0 0 40 68"><defs><linearGradient id="ly" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe06a"/><stop offset="1" stop-color="#f2a900"/></linearGradient><linearGradient id="lr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7a63"/><stop offset="1" stop-color="#d9261f"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#23b066"/><stop offset="1" stop-color="#087f42"/></linearGradient></defs><g fill="url(#ly)" stroke="#232a27" stroke-width="1.600" stroke-linejoin="round"><path d="M31 8h6.200q1.400 0 .8 1.600l-2.600 6.800q-.5 1-1.800 1H31zM9 8H2.800q-1.400 0-.8 1.600l2.600 6.800q.5 1 1.800 1H9z"/><path d="M31 28h6.200q1.400 0 .8 1.600l-2.600 6.800q-.5 1-1.800 1H31zM9 28H2.800q-1.400 0-.8 1.600l2.600 6.800q.5 1 1.800 1H9z"/><path d="M31 48h6.200q1.400 0 .8 1.600l-2.600 6.800q-.5 1-1.800 1H31zM9 48H2.800q-1.400 0-.8 1.600l2.600 6.800q.5 1 1.800 1H9z"/></g><rect x="5" y="1" width="30" height="66" rx="9" fill="#232a27"/><rect x="6.800" y="2.800" width="26.400" height="62.400" rx="7.400" fill="url(#ly)"/><rect x="9" y="5" width="22" height="58" rx="5.400" fill="#232a27"/><circle cx="20" cy="15" r="7.600" fill="#5a2f2b"/><circle cx="20" cy="34" r="7.600" fill="#5c4a1c"/><circle cx="20" cy="53" r="7.600" fill="#1f4d36"/><g fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><g style="opacity:var(--stop)"><circle cx="20" cy="15" r="8.600" fill="url(#lr)" stroke="none"/><path d="M17.100 12.100l5.800 5.800M22.900 12.100l-5.800 5.800"/></g><g style="opacity:var(--go)"><circle cx="20" cy="53" r="8.600" fill="url(#lg)" stroke="none"/><path d="M16 53.500l2.900 2.800 5.100-5.900"/></g></g></symbol>
 </svg>
-<header><div class="wrap"><div class="brand"><h1{{titleClass}}>{{app.title}}</h1><span class="subtitle" id="subtitle">{{nav.subtitle}}</span></div><button type="button" class="linkbtn hback" id="h-back">{{nav.back}}</button><button class="btn quiet hico" id="go-lang" aria-expanded="false" aria-controls="lang-list" aria-label="{{nav.language}}: {{language}}"><span class="names" aria-hidden="true" title="{{nav.language}}">{{names}}</span></button><button class="btn quiet hico" id="go-theme" aria-label="{{nav.themeLabel}}" title="{{nav.themeTip}}"><svg class="ico"><use href="#i-moon"/></svg></button><div class="lmenu" id="lang-list" role="group" aria-label="{{nav.language}}" hidden>{{languages}}</div></div></header>
+<header><div class="wrap"><img class="appicon" src="../tab-icon.svg" width="40" height="40" alt=""><div class="brand"><h1{{titleClass}}>{{app.title}}</h1><span class="subtitle" id="subtitle">{{nav.subtitle}}</span></div><button type="button" class="linkbtn hback" id="h-back">{{nav.back}}</button><button class="btn quiet hico" id="go-lang" aria-expanded="false" aria-controls="lang-list" aria-label="{{nav.language}}: {{language}}"><span class="names" aria-hidden="true" title="{{nav.language}}">{{names}}</span></button><button class="btn quiet hico" id="go-theme" aria-label="{{nav.themeLabel}}" title="{{nav.themeTip}}"><svg class="ico"><use href="#i-moon"/></svg></button><div class="lmenu" id="lang-list" role="group" aria-label="{{nav.language}}" hidden>{{languages}}</div></div></header>
 <nav class="tabs" aria-label="{{nav.label}}"><div class="wrap">
 <button data-v="home" aria-current="page"><svg class="ico"><use href="#i-play"/></svg>{{nav.home}}</button>
 <button data-v="bank"><svg class="ico"><use href="#i-book"/></svg>{{nav.bank}}</button>
@@ -56,13 +61,14 @@
 
 <section id="v-home">
 <button class="resume hide" id="go-resume"><span class="rtxt"><b>{{home.resume}}</b><small id="resume-n"></small></span><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
-<button class="start" id="go-rand"><div><b>{{home.random}}</b></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
+<button class="start" id="go-rand"><div><b>{{home.random}}</b></div><svg class="pencil" aria-hidden="true"><use href="#d-pencil" y="50%" width="100" height="100" transform="translate(0 -57)"/></svg></button>
 <div class="split">
 <button class="choice" id="go-numsP"><b><svg class="ico"><use href="#i-123"/></svg>{{home.numbers}}</b></button>
 <button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>{{home.exam}}</b></button>
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>{{home.weak}}</b></button>
-<button class="choice" id="go-custom"><b><svg class="ico"><use href="#i-pen"/></svg>{{home.custom}}</b></button>
+<button class="choice" id="go-custom"><b><svg class="ico"><use href="#i-sliders"/></svg>{{home.custom}}</b></button>
 </div>
+<div class="hills" aria-hidden="true"><svg viewBox="0 0 356 120" preserveAspectRatio="xMidYMax slice"><path class="far" d="M0 120V54C60 32 112 42 162 60C216 78 264 38 356 22V120Z"/><path class="near" d="M0 120V70C52 56 112 60 172 71C240 82 292 56 356 50V120Z"/><path class="field" d="M0 76H356V120H0Z"/><path class="road" d="M160 76h36l70 44H90z"/><path class="edge" d="M162.500 76h2L99 120h-6zM191.500 76h2L263 120h-6z"/><path class="lane" d="M177.200 79h1.600l.5 6h-2.600zM176.400 89h3.200l.8 9h-4.800zM175.200 102h5.600l1 10h-7.600z"/></svg></div>
 <div class="panel" id="home-sum"></div>
 <p class="footset"><button class="linkbtn" id="go-info2"><svg class="ico"><use href="#i-gear"/></svg>{{home.settings}}</button><span>·</span><span id="foot-ver">{{nav.version|v=__VERSION__}}</span></p>
 </section>
@@ -122,7 +128,7 @@
 
 <section id="v-nums" class="hide">
 <div class="panel"><h2>{{nav.numbers}}</h2><p class="mute small" id="nums-intro"></p>
-<button class="start" id="go-nums"><div><b>{{home.numbers}}</b></div><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button></div>
+<button class="start" id="go-nums"><div><b>{{home.numbers}}</b></div><svg class="pencil" aria-hidden="true"><use href="#d-pencil" y="50%" width="100" height="100" transform="translate(0 -57)"/></svg></button></div>
 <div class="panel" id="nums-list"></div>
 </section>
 

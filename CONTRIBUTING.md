@@ -28,7 +28,7 @@ npx playwright install chromium
 | `src/index.html`, `src/main-page.html` | the app's page parts, the same for every language; the main address, which leads to a language or offers the picker |
 | `src/js/` | the program, in small files: [how it's cut](#how-the-code-is-cut) |
 | `src/style.css` | the styles |
-| `src/static/`, `src/fonts/` | the offline worker and its slow-network screen, manifest, icon, `robots.txt` and sitemap; the web fonts |
+| `src/static/`, `src/fonts/` | the offline worker and its slow-network screen, manifest, the app icon (`app-icon.svg`) and its small form (`tab-icon.svg`), `robots.txt` and sitemap; the web fonts |
 | `data/bank.json`, `data/locales/` | the questions without text, and all text in Vietnamese, English and Spanish; see [QUESTIONS](docs/QUESTIONS.md#files) |
 | `data/handbook/` | the DMV handbook in the three languages, as PDFs and as text by page |
 | `scripts/` | the build and the checks of the question bank and the texts |

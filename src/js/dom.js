@@ -16,6 +16,12 @@ export const icon = (name, cls) => {
   s.append(svg('use', { href: '#i-' + name }));
   return s;
 };
+// A drawing from the app icon, by its name in src/index.html.
+export const drawing = name => {
+  const s = svg('svg', { class: name, 'aria-hidden': 'true' });
+  s.append(svg('use', { href: '#d-' + name }));
+  return s;
+};
 export const link = (txt, href) => {
   const a = el('a', null, txt);
   a.href = href;

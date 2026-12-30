@@ -127,10 +127,20 @@ write('.nojekyll', '');
 const fonts = readdirSync(join(root, 'src/fonts'));
 mkdirSync(join(dist, 'fonts'), { recursive: true });
 for (const f of fonts) copyFileSync(join(root, 'src/fonts', f), join(dist, 'fonts', f));
+// Android cuts a home-screen icon to a shape of its own, and only a circle of 40% of the width is sure to stay. So there the
+// same drawing gets a wider frame, in which all of it is inside that circle.
+write(
+  'app-icon-android.svg',
+  put('src/static/app-icon.svg', read('src/static/app-icon.svg'), {
+    'viewBox="18 18 72 72"': 'viewBox="5.500 5.500 97 97"',
+  }),
+);
 const saved = [
   '',
   ...langs.flatMap(l => [`${l}/`, ...LANGUAGE_FILES.map(f => `${l}/${f}`)]),
-  'icon.svg',
+  'tab-icon.svg',
+  'app-icon.svg',
+  'app-icon-android.svg',
   ...fonts.filter(f => f.endsWith('.woff2')).map(f => `fonts/${f}`),
 ];
 const worker = { '[/*LANGUAGES*/]': data(langs), '[/*FILES*/]': data(saved) };

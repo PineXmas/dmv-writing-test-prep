@@ -1,7 +1,7 @@
 // The result page, kept on a reload or a new visit until it is left (Pine, Dec 22).
 import { askThen, runSetup, startTest } from '../boxes/confirm.js';
 import { openWeak } from '../boxes/weak.js';
-import { $, el, icon, svg } from '../dom.js';
+import { $, drawing, el, icon, svg } from '../dom.js';
 import { show } from '../nav.js';
 import { hideNote } from '../note.js';
 import { artFor, refFor } from '../question-view.js';
@@ -58,7 +58,7 @@ const draw = () => {
   const ring = svg('svg', { viewBox: '0 0 100 100', class: 'ring ' + cls });
   ring.innerHTML = `<circle cx="50" cy="50" r="40" class="trk"/><circle cx="50" cy="50" r="40" class="val" stroke-dasharray="${(C * good.length) / n} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="47" text-anchor="middle" class="big">${good.length}</text><text x="50" y="66" text-anchor="middle" class="sm">/ ${n}</text>`;
   const res = el('div', 'rres ' + cls);
-  res.append(icon(passed ? 'check' : 'x'), el('span', null, t(passed ? 'result.pass' : 'result.fail')));
+  res.append(drawing('light'), el('span', null, t(passed ? 'result.pass' : 'result.fail')));
   const side = el('div', 'rside');
   side.append(el('div', 'rname', nameOf(quiz)), el('div', 'rneed', t('result.need', { i: need, n })));
   if (quiz.early) side.append(el('div', 'rneed', t('result.stoppedAfter', { i: n, n: quiz.early })));

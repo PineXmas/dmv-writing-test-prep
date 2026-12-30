@@ -46,11 +46,14 @@ async function screensOf(browser, lang) {
   return shots;
 }
 
-test('readme icon', async ({ browser }) => {
+// The icon as pictures, for places that take no SVG: the README, and an iPhone's home screen, which rounds the corners itself.
+test('icon pictures', async ({ browser }) => {
   const page = await browser.newPage({ deviceScaleFactor: 2 });
-  await page.setContent(`<img style="width:96px;border-radius:21px" src="${data('svg+xml', readFileSync('dist/icon.svg'))}">`);
+  await page.setContent(`<img style="width:96px;border-radius:21px" src="${data('svg+xml', readFileSync('dist/app-icon.svg'))}">`);
   await page.locator('img').evaluate(i => i.decode());
-  await page.locator('img').screenshot({ path: 'dist/readme/icon.png', omitBackground: true }); await page.close();
+  await page.locator('img').screenshot({ path: 'dist/readme/icon.png', omitBackground: true });
+  await page.locator('img').evaluate(i => { i.style = 'display:block;width:90px'; });
+  await page.locator('img').screenshot({ path: 'dist/apple-touch-icon.png' }); await page.close(); // 180 px: 90 at 2x
 });
 
 // Link previews: the top of each language's home screen, 1200x630 (600x315 at 2x so the text is big enough to read).
@@ -62,7 +65,7 @@ for (const lang of LANGS) test(`link preview, ${lang}`, async ({ browser }) => {
 });
 test('link preview, main address', async ({ browser }) => {
   const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: 'light' });
-  await card.setContent(`<body style="margin:0;height:100vh;display:grid;place-items:center;background:#eef1ef"><img style="width:320px" src="${data('svg+xml', readFileSync('dist/icon.svg'))}">`);
+  await card.setContent(`<body style="margin:0;height:100vh;display:grid;place-items:center;background:#eef1ef"><img style="width:320px;border-radius:70px" src="${data('svg+xml', readFileSync('dist/app-icon.svg'))}">`);
   await card.locator('img').evaluate(i => i.decode());
   await card.screenshot({ path: 'dist/og.png' }); await card.close();
 });

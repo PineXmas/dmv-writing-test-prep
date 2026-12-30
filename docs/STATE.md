@@ -7,11 +7,10 @@ Milestone 2, the code split ([spec](specs/m2-code-split.md)), is live as 1.28.0.
 1. **The code cleanup** from the review of Dec 28 is live as 1.28.2.
 2. **The Spanish version** (milestone 4, [spec](specs/m4-spanish.md)) is done: the app with 1.31.0, the README in all three languages with 1.32.2. Names and titles stay.
 3. **The language button** ([spec](specs/language-button.md)) is live with 1.32.0, the small line under the title with the state in it with 1.32.1.
-4. **The merge block** (step 8 of the spec), when Pine is home to turn it on. Its docs wait on the branch `claude/m2-code-split-vcl4je`. Until then the [push check](PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live) asks for the same.
+4. **The app icon and its touches in the app** ([spec](specs/icon-in-app.md)) are 1.33.0. The icon with the year 2026 waits for Google Play; its drawing is in the project files.
+5. **The merge block** (step 8 of the spec), when Pine is home to turn it on. Its docs wait on the branch `claude/m2-code-split-vcl4je`. Until then the [push check](PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live) asks for the same.
 
 **Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
-
-**Later (Pine, Dec 28):** design a real app icon, before Android, because Google Play needs one too. Until then today's green check is the placeholder.
 
 ## Waiting on Pine
 Small choices made without Pine's clear OK, one line each with why. Once settled they move to [archive/decisions-2026-12.md](archive/decisions-2026-12.md) (everything up to 1.27.1 is settled).

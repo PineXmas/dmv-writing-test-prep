@@ -6,7 +6,7 @@ Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
 - Work on a `claude/...` branch.
 - Edit `src/index.html` (page parts), `src/style.css`, `src/js/`, or the questions and labels in `data/` ([QUESTIONS](QUESTIONS.md#files)).
 - `scripts/build.mjs` makes a folder per live language (`dist/vi/`: the app as one page, its slow-network screen, its manifest) and beside them the files that all languages share: the main page, the offline worker, `version.json` with each page's
-  fingerprint, sitemap, icon and fonts. Which languages are live is set in `scripts/lib/bank.mjs`; `npm run build -- vi en es …` adds one that isn't.
+  fingerprint, sitemap, icons and fonts. Which languages are live is set in `scripts/lib/bank.mjs`; `npm run build -- vi en es …` adds one that isn't.
 - In the pages it fills labels, `{{home.random}}` or `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions, all labels and the code from `src/js/` (packed into one script by esbuild) at `/*BANK*/`, `/*UI*/` and `/*SCRIPT*/`,
   and everywhere `__VERSION__`, `__SITE__` (package.json `homepage`) and `__COUNT__`.
 - No words in the code: `t('test.position', { i, n })` asks for a label. A text with a "one" and an "other" form picks by `n`.
@@ -32,6 +32,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Language tests | `tests/language.spec.mjs`, `tests/main-page.spec.mjs` | switching in every kind of test and on every page, there and back, offline, two tabs, a phone that can't save, Back and Forward; the picker and where the main address leads |
 | Language button | `tests/language-button.spec.mjs` | its place at six phone widths and on a computer, the rolling names with a test clock, when they stop or wait, what a screen reader hears |
+| App icon | `tests/icon.spec.mjs` | the icon beside the title, the big pencil, the hills and the traffic light at many sizes; no text loses its room; every icon file is there and safe from Android's cut |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |
 | Saving, without a page | `tests/storage.spec.mjs` | `storage.js` alone: same as plain localStorage while the phone can save, full, blocked, two tabs |
@@ -54,7 +55,7 @@ A Claude session uses the live site like a person and looks for what a script ca
 - Rough cost: $2 to $15 of usage per chunk (low-confidence, from the Dec 22-23 run, whose 25 findings are in [archive/ai-review-2026-12.md](archive/ai-review-2026-12.md)).
 
 ## Screenshots
-- README pictures (`readme/` on the site) and the link previews (`og.png`, one per address) are made by `review/readme-shots.spec.mjs` in
+- README pictures (`readme/` on the site), the link previews (`og.png`, one per address) and the iPhone's `apple-touch-icon.png` are made by `review/readme-shots.spec.mjs` in
   every `npm test` and published with the site, never stored in the repo. The README links to them there, so a new or renamed picture shows once the release is live.
 - Debug tour: `review/shots.spec.mjs` runs on pushes to `claude/**` and goes to the throwaway `review-shots` branch,
   deleted after 7 days by `review-shots-cleanup.yml`. Its random picks are seeded, animations frozen and the names in the language button still, so two runs can be

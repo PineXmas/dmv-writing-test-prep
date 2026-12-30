@@ -355,7 +355,6 @@ test('offline files for the GitHub Pages copy are built and versioned', async ()
   expect(readFileSync(resolve('dist', LANG, 'slow.html'), 'utf8')).toContain(ui('offline.slow'));
   expect(JSON.parse(readFileSync(resolve('dist/version.json'), 'utf8')).pages[LANG]).toBe(createHash('sha256').update(readFileSync(resolve('dist', LANG, 'index.html'))).digest('hex').slice(0, 16));
   expect(readFileSync(resolve('dist/sw.js'), 'utf8')).toContain(`vndmv-${version}`);
-  expect(readFileSync(resolve('dist/icon.svg'), 'utf8')).toContain('<svg');
   expect(readFileSync(resolve('dist', LANG, 'index.html'), 'utf8')).toContain(ui('nav.version', { v: version }));
 });
 
@@ -537,7 +536,7 @@ test.describe('served over http like GitHub Pages', () => {
     await installed(page);
     await slow(page, 0, async () => {
       slowFiles = 20000;
-      const ms = await page.evaluate(async () => { const t = performance.now(); await Promise.all(['manifest.webmanifest', '../icon.svg'].map(f => fetch(f).then(r => r.text()))); return performance.now() - t; });
+      const ms = await page.evaluate(async () => { const t = performance.now(); await Promise.all(['manifest.webmanifest', '../tab-icon.svg', '../app-icon.svg'].map(f => fetch(f).then(r => r.text()))); return performance.now() - t; });
       expect(ms).toBeLessThan(2000);
       await page.reload();
       await expect.poll(() => page.evaluate(() => document.fonts.check('16px "Be Vietnam Pro"') && document.fonts.status === 'loaded'), { timeout: 3000 }).toBe(true);

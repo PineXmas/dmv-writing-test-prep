@@ -7,5 +7,8 @@
   "display": "standalone",
   "background_color": "#e8ece7",
   "theme_color": "#0b6a3e",
-  "icons": [{ "src": "../icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "icons": [
+    { "src": "../app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "../app-icon-android.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
 }
