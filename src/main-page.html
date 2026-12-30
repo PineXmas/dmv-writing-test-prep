@@ -32,6 +32,7 @@
 body:has(.picker){padding:0}
 .picker[hidden]{display:none}
 .picker .bigicon{display:block;margin:0 auto 12px;border-radius:24px}
+@media(max-height:619.98px){.picker .bigicon{width:70px;height:70px;border-radius:16px;margin-bottom:10px}} /* the button stays on the first screen of a small phone */
 .picker h1{text-align:center;font-size:1.5rem;line-height:1.25;margin:0 0 14px}
 .picker h1 span{display:block;font:500 1rem/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
 .picker label{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:12px 16px 12px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}

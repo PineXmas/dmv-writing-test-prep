@@ -40,7 +40,7 @@ test('the big pencil: both green start buttons have it, no more lines of text th
     for (const [v, id] of [['home', '#go-rand'], ['nums', '#go-nums']]) {
       await tab(page, v); const at = `${id}, ${width} px`, text = await words(page, `${id} b`), button = await page.locator(id).boundingBox(), pencil = await page.locator(`${id} .pencil use`).boundingBox();
       if (v === 'home' && width !== 375) expect(text.lines, at).toBe(LINES[width] || 1);
-      expect(pencil.x, at).toBeGreaterThanOrEqual(text.right); expect(await page.locator(id).evaluate(e => e.querySelectorAll('.ico').length), at).toBe(0);
+      expect(pencil.x, at).toBeGreaterThanOrEqual(text.right + 2); expect(await page.locator(id).evaluate(e => e.querySelectorAll('.ico').length), at).toBe(0);
       // The room for the text is what the play sign left it: 18 px on the left, 72 on the right.
       expect(await page.locator(id).evaluate(e => { const s = getComputedStyle(e); return e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); }), at).toBeCloseTo(button.width - 90, 0);
       if (width >= 360) expect(await tooWide(page), at).toEqual([]);

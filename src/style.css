@@ -36,7 +36,7 @@ h2{font:700 1.08rem/1.25 var(--cond);margin:0 0 4px}
 .start{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:var(--sign);color:#fff;cursor:pointer;text-align:left;border-radius:12px;padding:18px 72px 16px 18px;min-height:96px;position:relative;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;align-items:center}
 .start b{font:700 1.35rem/1.1 var(--cond);display:block;margin-bottom:4px}
 /* the big pencil: cut off by the button's right corner, and it stays clear of the text (the 72px on the right) */
-.start .pencil{position:absolute;right:0;top:0;width:85px;height:100%;border-radius:0 12px 12px 0}
+.start .pencil{position:absolute;right:0;top:0;width:77px;height:100%;border-radius:0 12px 12px 0}
 .chev{transition:transform .15s}
 .field{display:flex;align-items:center;gap:10px;min-height:44px}
 .field input[type=checkbox]{width:20px;height:20px;accent-color:var(--sign)}
