@@ -91,7 +91,8 @@ test('pictures', async ({ browser }) => {
   await put(page, { look: 'dark', lang: 'es', device: 'en', width: '320' }); await page.waitForTimeout(300); await page.screenshot({ path: 'review/out/dark-es-320.png', fullPage: true });
   await put(page, { look: 'light', lang: 'en', device: 'es', width: '412' }); await page.waitForTimeout(300); await page.screenshot({ path: 'review/out/light-en-412.png', fullPage: true });
   await put(page, { screen: 'test', lang: 'vi', width: '360' }); await page.locator('#A').screenshot({ path: 'review/out/test-screen.png' });
-  const p = await browser.newContext({ viewport: { width: 384, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), m = await p.newPage(); await open(m, false); await m.screenshot({ path: 'review/out/phone-page.png', fullPage: true });
+  const p = await browser.newContext({ viewport: { width: 384, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), m = await p.newPage(); await open(m, false); await m.screenshot({ path: 'review/out/phone-page.png' });
+  for (const id of ['B', 'D']) { await m.locator('#' + id).scrollIntoViewIfNeeded(); await m.evaluate(id => document.getElementById(id).scrollIntoView(), id); await m.waitForTimeout(id === 'B' ? 1300 : 200); await m.screenshot({ path: `review/out/phone-page-${id}.png` }); }
   // A in mid-slide, enlarged
   await put(page, { screen: 'home' }); const t = page.locator('#A .phone header'); await page.waitForTimeout(1720); await t.screenshot({ path: 'review/out/A-mid-slide.png' });
 });
