@@ -38,7 +38,7 @@ test('its place: under 400 px a line of its own under the title, everywhere else
     const m = await measure(page), at = `${what}, ${width} px: ${JSON.stringify(m)}`;
     for (const b of [m.go, m.theme]) { expect(b.width, at).toBeGreaterThanOrEqual(44); expect(b.height, at).toBeGreaterThanOrEqual(44); }
     expect(m.covered, at).toEqual([]); expect(m.go.right <= m.theme.left + 1 || m.go.top >= m.theme.bottom - 1, `tap areas apart, ${at}`).toBe(true);
-    expect(m.theme.right, at).toBeLessThanOrEqual(width); if (width >= 360) expect(await tooWide(page), at).toEqual([]); // 360 is the narrowest phone that every page is made for (page.spec.mjs)
+    expect(m.theme.right, at).toBeLessThanOrEqual(width); expect(await tooWide(page), at).toEqual([]);
     if (m.title) { expect(m.title.lines, at).toBe(1); expect(m.small.lines, at).toBe(1); expect(m.small.top, at).toBeGreaterThanOrEqual(m.title.bottom - 1); }
     if (third) {
       expect(m.face.top, at).toBeGreaterThanOrEqual(m.small.bottom + 4); expect(Math.abs(m.face.left - m.title.left), at).toBeLessThan(1);
