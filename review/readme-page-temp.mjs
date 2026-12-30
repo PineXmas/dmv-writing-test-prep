@@ -3,9 +3,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 const { homepage } = JSON.parse(readFileSync('package.json', 'utf8')), browser = await chromium.launch();
 const url = `https://github.com/${process.env.GITHUB_REPOSITORY}/blob/${process.env.GITHUB_SHA}/README.md`;
-for (const v of ['A', 'B', 'C']) for (const [shot, width, colorScheme, open] of [['phone', 390, 'light'], ['phone-open', 390, 'light', 1], ['phone-dark', 390, 'dark'], ['computer', 1280, 'light'], ['phone-dark-open', 390, 'dark', 1], ['computer-open', 1280, 'light', 1], ['computer-dark', 1280, 'dark', 1]]) {
+for (const [name, width, colorScheme, open] of [['phone', 390, 'light'], ['phone-open', 390, 'light', 1], ['phone-dark', 390, 'dark'], ['computer', 1280, 'light'], ['phone-dark-open', 390, 'dark', 1], ['computer-open', 1280, 'light', 1], ['computer-dark', 1280, 'dark', 1]]) {
   const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: width < 600 ? 2 : 1, colorScheme, bypassCSP: true });
-  const name = `${v}-${shot}`; await page.goto(url.replace('README', `README-${v}`)); const readme = page.locator('article.markdown-body').first(); await readme.waitFor();
+  await page.goto(url); const readme = page.locator('article.markdown-body').first(); await readme.waitFor();
   for (const img of await readme.locator('img').all()) {
     const src = await img.evaluate(i => i.dataset.canonicalSrc || i.getAttribute('src')), file = src.startsWith(homepage) && `dist/${src.slice(homepage.length)}`;
     if (file && existsSync(file)) await img.evaluate((i, data) => { i.src = data; return i.decode(); }, `data:image/png;base64,${readFileSync(file).toString('base64')}`);

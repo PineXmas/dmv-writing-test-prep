@@ -10,8 +10,8 @@ const page = d => pathToFileURL(resolve(d, 'index.html')).href;
 export const OLD = page(`${BASE}/${LANG}`), NEW = page(`${process.env.CONTROL ? BASE : 'dist'}/${LANG}`); // CONTROL=1: the earlier release beside itself, to see what the browser alone does
 
 // Runs in the page: all that a person or a screen reader could notice, one line per element or text.
-// What changes on purpose, left out on both sides: the two lists of languages, which get Español.
-const CHANGED = ['lang-list', 'lang-set'];
+// What changes on purpose, left out on both sides: the globe, now the language button, and the small line under the title.
+const CHANGED = ['go-lang', 'edition', 'i-globe'];
 const read = CHANGED => {
   const out = [];
   // The height of the header matters on the test page only; elsewhere it depends on when the browser says "resize".
@@ -89,7 +89,7 @@ export async function openBoth(browser, urls, { scheme = 'light', seed = 2026122
     const context = await browser.newContext({ colorScheme: scheme }), errors = [];
     await context.clock.setFixedTime(new Date('2026-12-28T20:00:00Z'));
     await context.addInitScript(random, seed);
-    await context.addInitScript(CHANGED => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = `${CHANGED.map(id => '#' + id).join()}{display:none!important}`; document.head.append(s); }), CHANGED);
+    await context.addInitScript(CHANGED => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = `${CHANGED.map(id => '#' + id).join()}{visibility:hidden!important}`; document.head.append(s); }), CHANGED);
     if (noteStays) await context.addInitScript(() => { const later = window.setTimeout; window.setTimeout = (f, ms, ...a) => later(f, ms === 4000 ? 1e9 : ms, ...a); }); // the 4 s note closes only on a tap
     const watch = p => { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); return p; };
     const page = watch(await context.newPage());

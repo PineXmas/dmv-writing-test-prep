@@ -22,7 +22,7 @@
   "themeTip": "Light / dark",
   "language": "Change language",
   "languageFailed": "Couldn't load {name}. Try again when you're online.",
-  "edition": "Class C, English. Driver's Handbook {year}",
+  "edition": "Class C. Driver's Handbook {year}",
   "version": "Version {v}"
  },
  "common": {
@@ -272,8 +272,7 @@
  "picker": {
   "title": "Choose your language",
   "about": "California DMV written test practice",
-  "go": "Continue",
-  "later": "Change it any time with this icon."
+  "go": "Continue"
  },
  "topics": {
   "signs": "Signals & signs",

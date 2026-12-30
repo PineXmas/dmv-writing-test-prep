@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);--mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);--sign:light-dark(#00653a,#0f7a49);--signtx:light-dark(#00653a,#3fb57a);--warn:#f6c300;--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
+:root{color-scheme:light dark;--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);--mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);--sign:light-dark(#00653a,#0f7a49);--signtx:light-dark(#00653a,#3fb57a);--warn:#f6c300;--lang:light-dark(#b0dec1,#22583e);--langtx:light-dark(#00653a,#8fe0b4);--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:84px;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.005em}
@@ -239,16 +239,24 @@ header .wrap{display:flex;align-items:center;padding-right:0;position:relative;g
 header .brand{flex:0 1 auto}
 header .hico{flex:none;min-width:48px;min-height:48px;padding:0}
 header .hico .ico{width:26px;height:26px}
-#go-lang{margin-left:auto}
-/* the languages: the list behind the globe, and the setting */
+#go-lang{margin-left:auto;border:0}
+/* The language button: one name at a time on a pale green fill (language-button.js moves them). It is as wide as the longest name, so nothing beside it moves. */
+.names{display:grid;overflow:hidden;padding:0 8.5px;border-radius:7px;background:var(--lang);color:var(--langtx);font-size:.76rem;font-weight:600;line-height:23px;white-space:nowrap}
+.names>*{grid-area:1/1;text-align:center}
+.names>:not(.on){visibility:hidden}
+/* the languages: the list the button opens, and the setting */
 .lmenu{position:absolute;right:6px;top:100%;z-index:9;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 6px 20px rgb(0 0 0 / .2)}
 .lmenu[hidden]{display:none}
 .lmenu button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}
 .lmenu button[aria-pressed=true]{color:var(--signtx);font-weight:600}
-#go-lang[aria-expanded=true]{color:var(--signtx)}
+/* Narrow phones: the button has a line of its own, on every page with the title (Pine, Dec 29). Its tap area, 44px high, reaches a little over the line above and below. */
+@media(max-width:399.98px){body:not(.testing,.onresult) header .wrap{display:grid;grid-template-columns:1fr auto;gap:0}
+body:not(.testing,.onresult) #go-theme{grid-area:1/2;align-self:start;margin-top:-10px}
+body:not(.testing,.onresult) #go-lang{grid-area:2/1;justify-self:start;margin:-4px 0 -9px;position:relative}
+body:not(.testing,.onresult) .lmenu{right:auto;left:14px;top:calc(100% + 4px)}}
 #lang-set{margin-bottom:16px}
 header h1{font-size:1.5rem}
-@media(max-width:759px){header h1.long{font-size:1.28rem}} /* one line beside the two icons (Pine, Dec 28); two on narrow phones */
+@media(max-width:759px){header h1.long{font-size:1.28rem}} /* one line beside the two buttons (Pine, Dec 28) */
 nav.tabs .wrap{grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto}
 nav.tabs button{font-size:.8rem}
 #v-home{display:flex;flex-direction:column;min-height:calc(100dvh - 160px)}
@@ -353,6 +361,7 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 #v-quiz .qhead + .sign{margin-top:14px}
 /* less space under the footer line */
 #v-home{min-height:calc(100dvh - 128px)}
+@media(max-width:399.98px){#v-home{min-height:calc(100dvh - 156px)}} /* the header is up to 28px higher there */
 .footset{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.8rem;color:var(--mute);margin:8px 0 0}
 /* Tự tạo đề (Pine, Dec 20) */
 .ocount, .ocount.small{color:var(--ink);font-weight:500}

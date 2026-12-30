@@ -22,9 +22,12 @@ Práctica del examen escrito del DMV de California
 
 <p align="center"><img width="660" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/languages.png" alt="The app on three phones: a test result in Vietnamese, the main page in English, and a question with its explanation in Spanish"></p>
 
+<table>
+<tr>
+<td width="9999">
+
 <details>
-<summary><b>Tiếng Việt</b></summary>
-<br>
+<summary><h2>Tiếng Việt</h2></summary>
 
 **Ôn thi lý thuyết bằng lái xe California hạng C, miễn phí.** Không cần đăng ký. Mở trên điện thoại hay máy tính đều làm được ngay.
 
@@ -39,21 +42,19 @@ Práctica del examen escrito del DMV de California
 - **Dùng được khi không có mạng** sau lần mở đầu tiên. Có giao diện sáng và tối.
 - **Riêng tư:** không quảng cáo, không tài khoản. Bài làm và thống kê chỉ lưu trên máy của bạn.
 
-<table>
-<tr>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-home.png" alt="Trang chính với các kiểu đề"><br><sub><b>Chọn kiểu đề</b></sub></td>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-test.png" alt="Một câu hỏi vừa trả lời, có đáp án và giải thích"><br><sub><b>Làm bài, xem giải thích</b></sub></td>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-result.png" alt="Kết quả bài thi và các câu sai"><br><sub><b>Xem kết quả, làm lại câu sai</b></sub></td>
-</tr>
-</table>
+<p align="center"><img width="660" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi.png" alt="Ba màn hình: trang chính với các kiểu đề, một câu hỏi vừa trả lời có đáp án và giải thích, kết quả bài thi với các câu sai"><br><sub><b>Chọn kiểu đề · Làm bài, xem giải thích · Xem kết quả, làm lại câu sai</b></sub></p>
 
 > **Lưu ý:** Đây là trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, hãy theo sổ tay lái xe và DMV.
 
 </details>
 
+</td>
+</tr>
+<tr>
+<td width="9999">
+
 <details>
-<summary><b>English</b></summary>
-<br>
+<summary><h2>English</h2></summary>
 
 **Free practice for the California Class C written test.** No sign-up. Works right away on a phone or a computer.
 
@@ -68,21 +69,19 @@ Práctica del examen escrito del DMV de California
 - **Works offline** after the first visit. Has a light and a dark look.
 - **Private:** no ads and no account. Your tests and stats stay on your device.
 
-<table>
-<tr>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-home.png" alt="Main page with the kinds of tests"><br><sub><b>Choose a test</b></sub></td>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-test.png" alt="A question just answered, with the right answer and why"><br><sub><b>Answer and read why</b></sub></td>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-result.png" alt="A test result with the missed questions"><br><sub><b>See your result, redo missed questions</b></sub></td>
-</tr>
-</table>
+<p align="center"><img width="660" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en.png" alt="Three screens: the main page with the kinds of tests, a question just answered with the reason, and a test result with the missed questions"><br><sub><b>Choose a test · Answer and read why · See your result, redo missed questions</b></sub></p>
 
 > **Note:** This is an unofficial practice site, not part of the California DMV. If anything differs, go by the driver's handbook and the DMV.
 
 </details>
 
+</td>
+</tr>
+<tr>
+<td width="9999">
+
 <details>
-<summary><b>Español</b></summary>
-<br>
+<summary><h2>Español</h2></summary>
 
 **Práctica gratis para el examen escrito Clase C de California.** Sin registro. Funciona de inmediato en el teléfono o la computadora.
 
@@ -97,17 +96,15 @@ Práctica del examen escrito del DMV de California
 - **Funciona sin internet** después de la primera visita. Tiene apariencia clara y oscura.
 - **Privado:** sin anuncios y sin cuenta. Sus exámenes y estadísticas se quedan en su dispositivo.
 
-<table>
-<tr>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-home.png" alt="Página principal con los tipos de examen"><br><sub><b>Elija un examen</b></sub></td>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-test.png" alt="Una pregunta recién contestada, con la respuesta y la explicación"><br><sub><b>Conteste y lea por qué</b></sub></td>
-<td align="center" valign="top" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-result.png" alt="El resultado de un examen y las preguntas incorrectas"><br><sub><b>Vea su resultado y repase los errores</b></sub></td>
-</tr>
-</table>
+<p align="center"><img width="660" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es.png" alt="Tres pantallas: la página principal con los tipos de examen, una pregunta recién contestada con su explicación y el resultado de un examen con las preguntas incorrectas"><br><sub><b>Elija un examen · Conteste y lea por qué · Vea su resultado y repase los errores</b></sub></p>
 
 > **Nota:** Este es un sitio de práctica no oficial y no pertenece al DMV de California. Si hay alguna diferencia, lo que cuenta es lo que digan el manual del automovilista y el DMV.
 
 </details>
+
+</td>
+</tr>
+</table>
 
 This is an unofficial practice site, not part of the California DMV.
 

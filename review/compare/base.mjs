@@ -6,8 +6,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const COMMITS = { '1.28.2': 'ac9d657d6ed75f4c2b998e5ef5d1b8e887d0f32d', '1.29.0': 'c428fe2a3c3b0da08da23dca2fad72c0be956720', '1.30.1': '7467b38256357d45709f3f9054bc7fb301305ca1' };
-export const WAS = '1.30.1';
+const COMMITS = { '1.28.2': 'ac9d657d6ed75f4c2b998e5ef5d1b8e887d0f32d', '1.29.0': 'c428fe2a3c3b0da08da23dca2fad72c0be956720', '1.30.1': '7467b38256357d45709f3f9054bc7fb301305ca1', '1.31.0': '06f0b34f67a843b442d73d5580f007b30d9ab426' };
+export const WAS = '1.31.0';
 const folder = version => join(root, '.compare', version);
 export const BASE = join(folder(WAS), 'dist');
 export const RELEASED = Object.fromEntries(Object.keys(COMMITS).map(v => [v, join(folder(v), 'released')])); // with their own version number

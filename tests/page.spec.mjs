@@ -948,7 +948,7 @@ test('every picture the README shows is published with the site or in the repo',
   const readme = readFileSync(resolve('README.md'), 'utf8'), { homepage } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
   const pictures = [...readme.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1]), badges = pictures.filter(src => src.startsWith('https://img.shields.io/'));
   const ours = pictures.filter(src => !badges.includes(src));
-  expect(badges.length).toBe(4); expect(ours.length).toBe(2 + 4 * BUILT.length); // icon and phones, then a button and three screens per language
+  expect(badges.length).toBe(4); expect(ours.length).toBe(2 + 2 * BUILT.length); // icon and phones, then a button and a picture per language
   for (const src of ours) {
     if (!src.startsWith('https:')) { expect(readFileSync(resolve(src), 'utf8'), src).toContain('<svg'); continue; }
     expect(src.startsWith(`${homepage}readme/`), src).toBe(true); expect(readFileSync(resolve('dist', src.slice(homepage.length))).length, src).toBeGreaterThan(1000);
@@ -960,11 +960,11 @@ test('the README has a start button and one closed part per language, with the r
   const parts = readme.split('<details>').slice(1).map(s => s.split('</details>')[0]);
   expect(parts.length).toBe(BUILT.length); // <details open> would be one part less
   const part = parts[BUILT.indexOf(LANG)], name = LANGUAGES[LANG].name, all = (re, s) => [...s.matchAll(re)].map(m => m[1]);
-  expect(part).toContain(`<summary><b>${name}</b></summary>`);
+  expect(part).toContain(`<summary><h2>${name}</h2></summary>`);
   expect(readme.replace(/alt="[^"]*"/g, '').split(name).length - 1, `${name} once on the page`).toBe(1);
   const [button] = all(new RegExp(`<a href="${homepage}${LANG}/">(.*?)</a>`, 'g'), readme), [words] = all(/alt="([^"]+)"/g, button);
   expect(readFileSync(resolve(all(/src="([^"]+)"/g, button)[0]), 'utf8')).toContain(`>${words}</text>`);
-  expect(all(/readme\/(\w+-\w+)\.png/g, part)).toEqual(['home', 'test', 'result'].map(s => `${LANG}-${s}`));
+  expect(all(/readme\/(\w+)\.png/g, part)).toEqual([LANG]);
   const topics = new Set(BANK.questions.map(q => q.topic)).size, samples = BANK.questions.flatMap(q => q.sources).filter(s => /^DMV\d$/.test(s)).length; // the 4 sample tests share some questions
   const numbers = all(/^- (.*)$/gm, part).slice(0, 4).map(line => [...new Set(line.match(/\d+/g).map(Number))].filter(n => n !== 4).sort((a, b) => a - b)); // "4 đề mẫu" is a word in the others
   expect(numbers).toEqual([

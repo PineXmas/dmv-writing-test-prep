@@ -1,4 +1,4 @@
-// Changing the language: the globe's list, and Ngôn ngữ in Cài đặt. Each language is a page of its own
+// Changing the language: the list the language button opens, and Ngôn ngữ in Cài đặt. Each language is a page of its own
 // (docs/BEHAVIOR.md, Languages).
 import { SAVED } from './config.js';
 import { $, icon } from './dom.js';

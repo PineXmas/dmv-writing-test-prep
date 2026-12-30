@@ -2,6 +2,7 @@
 import { DROPPED, SAVED } from './config.js';
 import { ART } from './art.js';
 import './language.js'; // before anything is saved: an empty phone is someone new
+import './language-button.js';
 import './theme.js';
 import { addPage, leavesForTabLanguage, page, showFirst } from './nav.js';
 import { startOffline } from './offline.js';

@@ -119,6 +119,15 @@ export const openIn = (language, place = location.hash) => {
   handOver();
   location.replace(`../${language}/${location.pathname.split('/').pop()}${place}`);
 };
+// 'navigate', 'reload' or 'back_forward'
+const openedBy = () => performance.getEntriesByType('navigation')[0]?.type;
+// True on the page that a switch has just opened: the page before it was the app in another language. A reload of it is
+// a new opening.
+export const justSwitched = () => {
+  if (openedBy() !== 'navigate' || !document.referrer) return false;
+  const [here, before] = [location.href, document.referrer].map(address => new URL('.', address));
+  return before.href !== here.href && new URL('..', before).href === new URL('..', here).href;
+};
 const followTab = () => {
   if (!tab.language || tab.language === LANGUAGE) return false;
   openIn(tab.language, isSkipped(inAddress()) ? '' : location.hash);
@@ -127,7 +136,7 @@ const followTab = () => {
 // At the start of a page: true when it leaves for the tab's language. A page opened in any other way than Back or
 // Forward, such as from a link, stays in its own.
 export const leavesForTabLanguage = () => {
-  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return followTab();
+  if (openedBy() === 'back_forward') return followTab();
   if (tab.language) tab.language = LANGUAGE;
   return false;
 };

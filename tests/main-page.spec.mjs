@@ -14,7 +14,7 @@ test.beforeEach(({ page }) => { errors = []; watch(page); });
 test.afterEach(() => { expect(errors, 'no script errors on the page').toEqual([]); });
 
 const names = page => page.locator('#rows b').allTextContents(), chosen = page => page.locator('label:has(:checked) b');
-const reads = async (page, { ui }) => { await expect(page.locator('#title')).toHaveText(new RegExp(`^${ui('picker.title')}`)); await expect(page.locator('#go')).toHaveText(ui('picker.go')); await expect(page.locator('#later')).toHaveText(new RegExp(`^${ui('picker.later').replace(/\./g, '\\.')}`)); };
+const reads = async (page, { ui }) => { await expect(page.locator('#title')).toHaveText(new RegExp(`^${ui('picker.title')}`)); await expect(page.locator('#go')).toHaveText(ui('picker.go')); };
 const set = (page, all) => page.evaluate(all => { localStorage.clear(); for (const [k, v] of Object.entries(all)) localStorage.setItem(k, v); }, all);
 const again = async (page, place = '') => { await page.goto('about:blank'); await page.goto(site.url + place); };
 const app = async (page, lang, place = '') => { await expect(page).toHaveURL(`${site.url}${lang}/${place}`); await expect(page.locator('html')).toHaveAttribute('lang', lang); await expect(page.locator('main')).toBeVisible(); };
@@ -29,6 +29,12 @@ test('someone new: the languages always in the same order, the phone\'s own chos
   await page.locator('#go').click(); await app(page, THERE.lang); expect(await page.evaluate(() => localStorage.getItem('vndmv.lang'))).toBe(THERE.lang);
   await page.goBack(); await expect(page).toHaveURL('about:blank'); // the picker isn't behind the app
   await again(page); await app(page, THERE.lang); // and doesn't come back
+});
+
+test('the picker holds the title, the languages and the button, and nothing else: no hint, no globe, no language button', async ({ page }) => {
+  await page.goto(site.url); const words = await page.locator('#choose').innerText(), others = BUILT.filter(l => l !== LANG).map(l => wordsOf(l).ui('picker.title'));
+  expect(words.split('\n').map(s => s.trim()).filter(Boolean).slice(-(2 * BUILT.length + 1))).toEqual([...BUILT.flatMap(l => [LANGUAGES[l].name, wordsOf(l).ui('picker.about')]), HERE.ui('picker.go')]);
+  await expect(page.locator('#title')).toHaveText([HERE.ui('picker.title'), ...others].join('')); await expect(page.locator('#go-lang, #lang-list, #i-globe')).toHaveCount(0);
 });
 
 test('the picker fits every screen, can be used from the keyboard, and has room for a finger', async ({ page }) => {

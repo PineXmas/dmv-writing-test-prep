@@ -22,7 +22,7 @@
   "themeTip": "Sáng / tối",
   "language": "Đổi ngôn ngữ",
   "languageFailed": "Chưa tải được {name}. Thử lại khi có mạng.",
-  "edition": "Hạng C, tiếng Việt. Sổ tay lái xe {year}",
+  "edition": "Hạng C. Sổ tay lái xe {year}",
   "version": "Phiên bản {v}"
  },
  "common": {
@@ -265,8 +265,7 @@
  "picker": {
   "title": "Chọn ngôn ngữ",
   "about": "Luyện thi viết DMV California",
-  "go": "Tiếp tục",
-  "later": "Đổi lúc nào cũng được bằng biểu tượng này."
+  "go": "Tiếp tục"
  },
  "topics": {
   "signs": "Đèn & biển báo",

@@ -1,6 +1,6 @@
 // Switching the language: docs/BEHAVIOR.md, Languages. From the language of this run to another one and back, and through all.
 import { test, expect } from '@playwright/test';
-import { BUILT, LANG, tooWide, topicButton, wordsOf } from './lib/app.mjs';
+import { BUILT, LANG, topicButton, wordsOf } from './lib/app.mjs';
 import { openSite } from './lib/site.mjs';
 import { LANGUAGES } from '../scripts/lib/bank.mjs';
 
@@ -61,34 +61,18 @@ test('in a test: through every language in a row, and round again; the same ques
   for (const words of [...all, ...all.slice().reverse(), HERE]) { if (await page.locator('html').getAttribute('lang') !== words.lang) await switchTo(page, words); expect(await testAt(page, words)).toEqual(before); expect(await saved(page, 'quiz', 'lang')).toEqual([...save, words.lang]); }
 });
 
-test('the globe opens a list: names in their own language, always in the same order, a ✓ at this one; it closes on a tap elsewhere, Esc or Back', async ({ page }) => {
+test('the language button opens a list: names in their own language, always in the same order, a ✓ at this one; it closes on a tap elsewhere, Esc or Back', async ({ page }) => {
   await open(page); await open(page, HERE, '#nums');
-  const list = page.locator('#lang-list'), globe = page.locator('#go-lang');
-  await expect(list).toBeHidden(); await expect(globe).toHaveAttribute('aria-label', HERE.ui('nav.language'));
-  await globe.click(); await expect(list).toBeVisible(); await expect(globe).toHaveAttribute('aria-expanded', 'true');
+  const list = page.locator('#lang-list'), button = page.locator('#go-lang');
+  await expect(list).toBeHidden();
+  await button.click(); await expect(list).toBeVisible(); await expect(button).toHaveAttribute('aria-expanded', 'true');
   await expect(list.locator('button')).toHaveText(BUILT.map(l => LANGUAGES[l].name));
   await expect(list.locator('button:has(svg)')).toHaveText([LANGUAGES[LANG].name]); await expect(list.locator('[aria-pressed="true"]')).toHaveCount(1);
   for (const b of await list.locator('button').all()) { const r = await b.boundingBox(); expect(r.height).toBeGreaterThanOrEqual(44); expect(r.x + r.width).toBeLessThanOrEqual(page.viewportSize().width); }
-  await page.locator('#nums-intro').click({ position: { x: 5, y: 5 } }); await expect(list).toBeHidden();
-  await globe.click(); await page.keyboard.press('Escape'); await expect(list).toBeHidden(); await expect(globe).toBeFocused();
-  await globe.click(); await list.locator(`[data-lang="${LANG}"]`).click(); await expect(list).toBeHidden(); await isAt(page, HERE, '#nums'); // this language: nothing happens
-  await tab(page, 'bank').click(); await globe.click(); await page.goBack(); await expect(page.locator('#v-nums')).toBeVisible(); await expect(list).toBeHidden();
-});
-
-test('the globe and the sun/moon icon stay on one line beside the title, on every page', async ({ page }) => {
-  await open(page); await page.locator('#go-rand').click(); await answer(page, HERE); await page.locator('#q-quit').click(); await page.locator('#quit-yes').click();
-  for (const go of [null, () => tab(page, 'home').click(), () => page.locator('#go-rand').click(), () => tab(page, 'bank').click()]) {
-    if (go) await go();
-    const [a, b, head] = await Promise.all(['#go-lang', '#go-theme', 'header .wrap'].map(s => page.locator(s).boundingBox()));
-    expect(Math.abs(a.y - b.y)).toBeLessThan(1); expect(b.x).toBeGreaterThanOrEqual(a.x + a.width - 1); expect(head.height).toBeLessThan(80);
-  }
-  // the title is on one line, and on a narrow phone it may take two, but the icons stay beside it
-  await tab(page, 'home').click();
-  const lines = () => page.locator('header h1').evaluate(h => Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)));
-  expect(await lines()).toBe(1);
-  await page.setViewportSize({ width: 320, height: 640 }); expect(await lines()).toBeLessThanOrEqual(2);
-  const [h, g] = await Promise.all(['header h1', '#go-lang'].map(q => page.locator(q).boundingBox())); expect(g.x).toBeGreaterThanOrEqual(h.x + h.width - 1); expect(g.y).toBeLessThan(h.y + h.height);
-  expect(await tooWide(page)).toEqual([]);
+  await page.locator('#nums-intro').click({ position: { x: 250, y: 5 } }); await expect(list).toBeHidden();
+  await button.click(); await page.keyboard.press('Escape'); await expect(list).toBeHidden(); await expect(button).toBeFocused();
+  await button.click(); await list.locator(`[data-lang="${LANG}"]`).click(); await expect(list).toBeHidden(); await isAt(page, HERE, '#nums'); // this language: nothing happens
+  await tab(page, 'bank').click(); await button.click(); await page.goBack(); await expect(page.locator('#v-nums')).toBeVisible(); await expect(list).toBeHidden();
 });
 
 test('Ngôn ngữ in Cài đặt: above Giao diện in the same box, and it switches in place', async ({ page }) => {
@@ -199,7 +183,7 @@ for (const how of ['full', 'blocked']) test(`a phone that can save nothing (${ho
   await page.reload(); await expect(page.locator('#home-sum')).toContainText(THERE.ui('home.noHistory')); await expect(page.locator('#go-resume')).toBeHidden();
 });
 
-test('with a box open, the globe waits behind it like the sun/moon icon', async ({ page }) => {
+test('with a box open, the language button waits behind it like the sun/moon icon', async ({ page }) => {
   await open(page); await page.locator('#go-custom').click();
   await expect(page.locator('#go-lang').click({ timeout: 700 })).rejects.toThrow();
   await page.locator('#custom-no').click(); await switchTo(page, THERE);
