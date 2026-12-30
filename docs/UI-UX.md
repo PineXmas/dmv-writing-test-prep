@@ -48,7 +48,9 @@ Use these; don't invent a size or colour for one screen. All live in `src/style.
 
 ## Pages
 Desktop starts at 760 px.
-- **Header:** title with "Hạng C, …" right under it; the globe and the sun/moon icon alone at the top right. They stay on the title's line in every language; a long title is a little smaller on phones (Pine, Dec 28). The title takes one line, so Spanish uses the short "Práctica del examen DMV" there and its full name on Google, in the picker and under the home-screen icon (Pine, Dec 29).
+- **Header:** title with the small line "Hạng C. Sổ tay lái xe 2025" right under it, and at the top right the language button, then the sun/moon icon. Under 400 px the language button takes a third line, under the small line, on every page with the title (Pine, Dec 29). A long title is a little smaller on phones (Pine, Dec 28).
+- **Language button** (Pine, Dec 29): the language's own name on a pale green fill (`--lang`, text `--langtx`), with no globe and no arrow, the same everywhere. As wide as the longest name, so nothing moves beside it.
+- **Title:** it takes one line, so Spanish uses the short "Práctica del examen DMV" there and its full name on Google, in the picker and under the home-screen icon (Pine, Dec 29).
 - **Languages** are written in their own name (Tiếng Việt, English, Español), always in the same order, with no flags: a flag is a country, not a language (Pine, Dec 28). In the picker the phone's own language is already chosen, in its usual place (Pine, Dec 29).
 - **Tabs:** Luyện thi, Câu hỏi, Số cần nhớ. A bottom bar on phones, one underlined row on desktop.
 - **Luyện thi:** "Làm tiếp bài dang dở" (when there is one; slow yellow glow, off with reduced motion), "Làm 20 câu ngẫu nhiên" as the main button, then a 2x2 grid: Làm 20 câu số cần nhớ, Thi thử, Ôn câu yếu, Tự tạo đề. No subtitles; details live in each dialog. Then Tiến độ (a right column on desktop) and the line "Cài đặt & Thông tin · Phiên bản x.y.z". New settings go on that page.

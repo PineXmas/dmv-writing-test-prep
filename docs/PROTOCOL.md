@@ -31,6 +31,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
 | Language tests | `tests/language.spec.mjs`, `tests/main-page.spec.mjs` | switching in every kind of test and on every page, there and back, offline, two tabs, a phone that can't save, Back and Forward; the picker and where the main address leads |
+| Language button | `tests/language-button.spec.mjs` | its place at six phone widths and on a computer, the rolling names with a test clock, when they stop or wait, what a screen reader hears |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |
 | Saving, without a page | `tests/storage.spec.mjs` | `storage.js` alone: same as plain localStorage while the phone can save, full, blocked, two tabs |
@@ -40,7 +41,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
 
-**Comparison with an earlier release** (`npm run compare`, by hand, for one language with `PAGE_LANG`; not in CI, because later versions change things on purpose): `review/compare/` builds the release named in its `base.mjs` (now 1.30.1) from its commit and runs old and new side by side with the same clock and random numbers. It says where the page differs in any element, word, saved value or pixel, but for the lists of languages: all main screens, all questions, three random-tap runs, saves moved to the new version and back, and an update of a phone with its offline copy from 1.28.2, 1.29.0 and 1.30.1, online, offline and slow, there and back. It also proves that it catches planted mistakes.
+**Comparison with an earlier release** (`npm run compare`, by hand, for one language with `PAGE_LANG`; not in CI, because later versions change things on purpose): `review/compare/` builds the release named in its `base.mjs` (now 1.31.0) from its commit and runs old and new side by side with the same clock and random numbers. It says where the page differs in any element, word, saved value or pixel, but for the language button and the small line under the title: all main screens, all questions, three random-tap runs, saves moved to the new version and back, and an update of a phone with its offline copy from 1.28.2, 1.29.0, 1.30.1 and 1.31.0, online, offline and slow, there and back. It also proves that it catches planted mistakes.
 
 `npm run check` runs all of the tests above, the browser tests once per live language. CI runs the languages side by side on every push (free on a public repo), and its `check` is green only when all are. Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.
@@ -56,7 +57,7 @@ A Claude session uses the live site like a person and looks for what a script ca
 - README pictures (`readme/` on the site) and the link previews (`og.png`, one per address) are made by `review/readme-shots.spec.mjs` in
   every `npm test` and published with the site, never stored in the repo. The README links to them there, so a new or renamed picture shows once the release is live.
 - Debug tour: `review/shots.spec.mjs` runs on pushes to `claude/**` and goes to the throwaway `review-shots` branch,
-  deleted after 7 days by `review-shots-cleanup.yml`. Its random picks are seeded and animations frozen, so two runs can be
+  deleted after 7 days by `review-shots-cleanup.yml`. Its random picks are seeded, animations frozen and the names in the language button still, so two runs can be
   compared picture by picture to prove a tidy-up changed nothing. Mockups: [UI-UX](UI-UX.md#making-mockups).
 
 ## Taking a language back

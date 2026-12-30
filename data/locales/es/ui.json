@@ -22,7 +22,7 @@
   "themeTip": "Claro / oscuro",
   "language": "Cambiar idioma",
   "languageFailed": "No se pudo cargar {name}. Inténtelo de nuevo cuando tenga conexión.",
-  "edition": "Clase C, español. Manual del DMV {year}",
+  "edition": "Clase C. Manual del DMV {year}",
   "version": "Versión {v}"
  },
  "common": {
@@ -272,8 +272,7 @@
  "picker": {
   "title": "Elija su idioma",
   "about": "Práctica del examen escrito del DMV",
-  "go": "Continuar",
-  "later": "Cámbielo cuando quiera con este icono."
+  "go": "Continuar"
  },
  "topics": {
   "signs": "Semáforos y señales",

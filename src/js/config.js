@@ -7,6 +7,7 @@ export const WEAK_COUNTS = [10, 20, 50];
 export const WEAK_OWN = 15; // "Tự chọn" starts at this count
 export const DOTS_UP_TO = 40; // longer tests show a bar
 export const NOTE_MS = 4000; // how long the short note stays
+export const ROLL_MS = { first: 1500, stands: 6000, takes: 900 }; // the names in the language button (Pine, Dec 29)
 
 // Names in localStorage. The v1 and v2 are older than the format number (docs/BEHAVIOR.md, Save formats) and stay as
 // they are.

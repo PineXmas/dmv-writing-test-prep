@@ -69,8 +69,13 @@ A server error counts as a failed download. The screen shows only when a new ver
 ## Languages (Pine, Dec 25 and 28)
 Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m4-spanish.md)). English is live since 1.30.0, Spanish since 1.31.0. All rules are the same for every language.
 - **One page per language:** `/vi`, `/en`, `/es`. The main address leads to the saved language, or to the picker.
-- **Picker:** only at the main address, on a first visit or with no saved data, always in the same order (Tiếng Việt, English, Español: a new one goes last; Pine, Dec 29), with the device's language already selected, or English when the app doesn't have it (Pine, Dec 29); "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). People who already use the app stay in Vietnamese and see no picker.
-- **Switching:** a globe at the top right beside the sun/moon icon opens a list of the languages (Pine, Dec 28), and in Cài đặt & Thông tin. One tap switches at once, with no confirm (Pine, Dec 29).
+- **Picker:** only at the main address, on a first visit or with no saved data, always in the same order (Tiếng Việt, English, Español: a new one goes last; Pine, Dec 29), with the device's language already selected, or English when the app doesn't have it (Pine, Dec 29); "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). No hint about switching later: the language button shows it (Pine, Dec 29). People who already use the app stay in Vietnamese and see no picker.
+- **Switching:** the language button at the top opens a list of the languages, and Cài đặt & Thông tin has the same choice. One tap switches at once, with no confirm (Pine, Dec 29).
+- **The language button** (Pine, Dec 29; [spec](specs/language-button.md)) shows the page's language, and the names of all languages roll through it, so someone who can't read the page finds theirs. It does the same everywhere it is, the test and result pages included; the picker doesn't have it.
+  - Each time the app is opened, the first change comes after 1.5 s; then each name stands 6 s and rolls away in 0.9 s, without end. Changing pages doesn't start it again.
+  - A tap opens the list and stops the names on the page's language, until the app is opened again or reloaded. After a switch they stand still too.
+  - With the app in the background or the button scrolled away they wait; back in view, the name stands its 6 s and they go on.
+  - With "reduce motion" on in the phone, nothing rolls. A screen reader hears only "Đổi ngôn ngữ: Tiếng Việt".
 - **A link to one language** (`/en`, `/es`, `/vi`; Pine, Dec 28) opens in that language with no picker. For someone new it becomes their language; for others the saved language stays until they switch.
 - **The main address on Google, in shared links and in the title bar** while the picker shows (Pine, Dec 28): "California DMV Written Test Practice (Tiếng Việt, Español)", with the app's main icon as the picture. No "English" in it. `/vi`, `/en` and `/es` keep their own titles and pictures. The English name says "Practice" everywhere, never "Prep".
 - **In the middle of a test,** switching keeps the test going. Stats and câu yếu carry over.
@@ -128,7 +133,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 
 ## Cài đặt & Thông tin
 - Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
-- Language (also the globe), then theme (also the sun/moon icon; with "Theo máy" the icon follows the phone at once, Pine, Dec 28), sources and handbook links, version.
+- Language (also the language button), then theme (also the sun/moon icon; with "Theo máy" the icon follows the phone at once, Pine, Dec 28), sources and handbook links, version.
 
 ## Moving between pages (Pine, Dec 22)
 - **Back with a box open** closes the box and stays on the page. A box closed by its own button leaves no extra Back step.
@@ -139,7 +144,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 - **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them).
 
 ## Map of pages and moves
-Not drawn, because it works the same everywhere: a tab opens its own page, sun/moon only switches the theme, the globe only the language, a reload stays on the page.
+Not drawn, because it works the same everywhere: a tab opens its own page, sun/moon only switches the theme, the language button only the language, a reload stays on the page.
 
 ```mermaid
 stateDiagram-v2

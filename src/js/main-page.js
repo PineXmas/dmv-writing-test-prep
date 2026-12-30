@@ -14,19 +14,18 @@ const say = (language, key) => key.split('.').reduce((o, k) => o[k], LANGUAGES[l
 const goTo = language =>
   location.replace(`${language}/${location.pathname.split('/').pop()}${location.search}${location.hash}`);
 
-// One line per language, the chosen one first.
-const lines = (chosen, key) =>
-  [chosen, ...all.filter(l => l !== chosen)].map(l => {
-    const line = el('span', null, say(l, key));
-    line.lang = l;
-    return line;
-  });
 const choose = language => {
   document.documentElement.lang = language;
-  const [title, ...others] = lines(language, 'picker.title');
-  $('title').replaceChildren(...title.childNodes, ...others);
+  // The title in the chosen language, and under it a line in each of the others.
+  const others = all
+    .filter(l => l !== language)
+    .map(l => {
+      const line = el('span', null, say(l, 'picker.title'));
+      line.lang = l;
+      return line;
+    });
+  $('title').replaceChildren(say(language, 'picker.title'), ...others);
   $('go').textContent = say(language, 'picker.go');
-  $('later').replaceChildren(...lines(language, 'picker.later'));
 };
 const row = language => {
   const label = el('label'),

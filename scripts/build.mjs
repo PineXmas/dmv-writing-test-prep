@@ -64,7 +64,11 @@ function buildLanguage(lang) {
   const text = readData(lang),
     { ui } = text,
     bank = joinBank(text);
-  // The list behind the globe and the setting hold the same buttons, always in this order (src/js/language.js).
+  // The language button holds every name and shows this language's; its list and the setting hold the same buttons.
+  // Always in this order (src/js/language-button.js, src/js/language.js).
+  const names = langs
+    .map(l => `<span lang="${l}"${l === lang ? ' class="on"' : ''}>${LANGUAGES[l].name}</span>`)
+    .join('');
   const languages = langs
     .map(
       l =>
@@ -72,7 +76,8 @@ function buildLanguage(lang) {
     )
     .join('');
   const titleClass = label(ui, 'app.title').length > 20 ? ' class="long"' : ''; // a smaller size on phones
-  const values = { lang, locale: LANGUAGES[lang].locale, alternates, languages, titleClass, style, fontStyle };
+  const { name: language, locale } = LANGUAGES[lang];
+  const values = { lang, language, locale, alternates, names, languages, titleClass, style, fontStyle };
   const filled = file => finish(fill(read(file), { ui, values }));
   const page = put('src/index.html', filled('src/index.html'), {
     '/*BANK*/': data(bank),

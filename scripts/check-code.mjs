@@ -39,7 +39,7 @@ export function wordsIn(code, js) {
 const LAYERS = [
   ['config', 'text', 'questions', 'save-formats', 'storage', 'saved-language', 'dom'],
   ['stats', 'session', 'setups'],
-  ['art', 'question-view', 'nav', 'note', 'theme', 'language', 'offline'],
+  ['art', 'question-view', 'nav', 'note', 'theme', 'language', 'language-button', 'offline'],
   ['boxes/'],
   ['pages/'],
   ['main', 'main-page'],

@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => { let s = 2
 const right = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click(); };
 const wrong = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${(q.answer + 1) % q.options.length}"]`).click(); };
 
-// The languages (milestones 3 and 4), L<step>-<what>: the picker, the globe's list, then a switch in a test and the main pages in each other language.
+// The languages (milestones 3 and 4), L<step>-<what>: the picker, the language button's list, then a switch in a test and the main pages in each other language.
 const openLangs = async (page, l) => { await page.locator('#go-lang').click(); if (l) { await page.locator(`#lang-list [data-lang="${l}"]`).click(); await page.waitForFunction(l => document.documentElement.lang === l && document.getElementById('foot-ver'), l); } };
 const fonts = page => page.evaluate(() => document.fonts.ready.then(() => 1));
 for (const [name, locale, scheme] of [['L01-picker', 'vi-VN', 'light'], ['L02-picker-dark', 'es-MX', 'dark'], ['L03-picker-phone-in-spanish', 'es-MX', 'light']]) test(name, async ({ browser, viewport }, info) => {
@@ -32,6 +32,15 @@ for (const l of BUILT.filter(l => l !== 'vi')) for (const scheme of ['light', 'd
   await tab('bank'); await page.locator('#b-list .tgt').first().click(); await page.locator('#b-list details summary').first().click(); await pic('L13-questions'); await page.locator('#b-ftoggle').click(); await page.locator('#b-tdet summary').click(); await pic('L14-questions-topics');
   await tab('nums'); await pic('L15-numbers'); await tab('home'); await page.locator('#go-info2').click(); await pic('L16-settings');
   await tab('bank'); await page.locator('#b-reset').click({ timeout: 1000 }).catch(() => {}); await page.locator('#b-q').fill(`#${BANK.questions.find(q => q.img === 'park-no-curb').no}`); await page.locator('#b-list details summary').first().click(); await page.locator('#b-list figure.art').scrollIntoViewIfNeeded(); await pic('L17-dirt-shoulder');
+});
+// The language button (Dec 29), G<nn>-<what>-<width>: a line of its own on narrow phones, beside the sun/moon everywhere else.
+for (const scheme of ['light', 'dark']) test(`language button, ${scheme}`, async ({ page }, info) => {
+  await page.emulateMedia({ colorScheme: scheme }); const { height } = page.viewportSize(), tab = v => page.locator(`nav.tabs button[data-v="${v}"]`).click();
+  for (const width of info.project.name === 'phone' ? [384, 412] : [1280]) for (const l of BUILT) {
+    await page.setViewportSize({ width, height }); await page.goto(pageOf(l)); await fonts(page); const pic = n => shot(page, `${n}-${width}-${l}-${scheme}`);
+    await pic('G01-home'); await openLangs(page); await pic('G02-list'); await page.keyboard.press('Escape');
+    await tab('bank'); await pic('G03-questions'); await tab('home'); await page.locator('#go-rand').click(); await pic('G04-test'); await page.locator('#q-quit').click(); await page.locator('#quit-yes').click();
+  }
 });
 // Every language: its list, the whole settings page, the open legend, a situation picture, a search without marks.
 for (const l of BUILT) test(`wording ${l}`, async ({ page }) => {
