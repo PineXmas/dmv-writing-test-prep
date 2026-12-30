@@ -3084,7 +3084,7 @@
   }
  },
  "q-aa6484": {
-  "q": "¿Cuántas veces puede tomar el examen teórico antes de tener que presentar otra solicitud?",
+  "q": "¿Cuántas veces puede tomar el examen escrito antes de tener que presentar otra solicitud?",
   "choices": {
    "a": "3 veces",
    "b": "1 vez",
@@ -3097,7 +3097,7 @@
    "quote": "Se le permite tomar el examen tres veces antes de volver a solicitar."
   },
   "number": {
-   "what": "Intentos del examen teórico por solicitud",
+   "what": "Intentos del examen escrito por solicitud",
    "value": "3 veces"
   },
   "pool": [
@@ -3110,7 +3110,7 @@
   ]
  },
  "q-85863f": {
-  "q": "Un menor de 18 años no aprueba el examen teórico. ¿Cuánto debe esperar para volver a tomarlo?",
+  "q": "Un menor de 18 años no aprueba el examen escrito. ¿Cuánto debe esperar para volver a tomarlo?",
   "choices": {
    "a": "7 días (sin contar el día en que no aprobó)",
    "b": "Hasta el día siguiente",
@@ -3123,7 +3123,7 @@
    "quote": "Los menores deben esperar siete días para volver a"
   },
   "number": {
-   "what": "Menor de 18, no aprobó el examen teórico: esperar",
+   "what": "Menor de 18, no aprobó el examen escrito: esperar",
    "value": "7 días"
   },
   "pool": [

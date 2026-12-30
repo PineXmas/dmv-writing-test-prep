@@ -85,6 +85,11 @@ const drawControls = () => {
   document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', String(only[b.dataset.f])));
 };
 
+// Letters without marks find those with them ("senal" finds "señal"); marks that are typed count.
+const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+const textOf = new Map(Q.map(q => [q, (q.q + ' ' + q.options.join(' ')).toLowerCase()])),
+  plainOf = new Map(Q.map(q => [q, plain(textOf.get(q))]));
+const holds = (q, term) => (term === plain(term) ? plainOf : textOf).get(q).includes(term);
 const found = term => {
   const no = term.match(/^#?(\d{1,3})$/),
     fits = Object.keys(only)
@@ -94,7 +99,7 @@ const found = term => {
     q =>
       (!picked.size || picked.has(q.topic)) &&
       fits.every(f => f(q)) &&
-      (!term || (no ? q.no === +no[1] : (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(term))),
+      (!term || (no ? q.no === +no[1] : holds(q, term))),
   ).sort((a, b) => a.no - b.no);
   if (sort === 'hard') list.sort((a, b) => (rate(b.id) ?? -1) - (rate(a.id) ?? -1) || st(b.id).w - st(a.id).w);
   if (sort === 'unseen') list.sort((a, b) => st(a.id).s - st(b.id).s);

@@ -1,16 +1,16 @@
 {
  "app": {
-  "title": "Práctica del examen teórico del DMV",
-  "name": "Práctica del examen teórico del DMV de California",
+  "title": "Práctica del examen DMV",
+  "name": "Práctica del examen escrito del DMV de California",
   "short": "Examen DMV"
  },
  "head": {
-  "title": "Práctica del examen teórico del DMV de California en español, exámenes gratis",
-  "description": "Práctica gratis en español para el examen teórico de la licencia de manejar Clase C de California: examen de prueba de 36 preguntas como el real y {n} preguntas verificadas con el Manual del automovilista, con explicaciones y estadísticas de lo que más falla. Sin registro.",
-  "shareTitle": "Práctica del examen teórico del DMV de California en español",
-  "shareImage": "Página principal del sitio de práctica del examen teórico del DMV en español",
-  "appDescription": "Exámenes de prueba y preguntas en español para el examen teórico Clase C de California, verificados con el Manual del automovilista de California.",
-  "anyLanguage": "Práctica del examen teórico del DMV de California"
+  "title": "Práctica del examen escrito del DMV de California en español, gratis",
+  "description": "Práctica gratis en español para el examen escrito Clase C de California: un examen de prueba de 36 preguntas como el real y {n} preguntas verificadas con el Manual del automovilista, con explicaciones. Sin registro.",
+  "shareTitle": "Práctica del examen escrito del DMV de California en español",
+  "shareImage": "Página principal del sitio de práctica del examen escrito del DMV en español",
+  "appDescription": "Exámenes de prueba y preguntas en español para el examen escrito Clase C de California, verificados con el Manual del automovilista de California.",
+  "anyLanguage": "Práctica del examen escrito del DMV de California"
  },
  "nav": {
   "label": "Menú principal",
@@ -22,7 +22,7 @@
   "themeTip": "Claro / oscuro",
   "language": "Cambiar idioma",
   "languageFailed": "No se pudo cargar {name}. Inténtelo de nuevo cuando tenga conexión.",
-  "edition": "Clase C, español. Manual del automovilista {year}",
+  "edition": "Clase C, español. Manual del DMV {year}",
   "version": "Versión {v}"
  },
  "common": {
@@ -39,13 +39,13 @@
   "ofQuestions": "{i}/{n} preguntas"
  },
  "home": {
-  "resume": "Continuar el examen pendiente",
+  "resume": "Continuar examen",
   "random": "Hacer 20 preguntas al azar",
   "numbers": "Hacer 20 preguntas de números clave",
   "exam": "Examen de prueba",
   "weak": "Preguntas para repasar",
   "custom": "Crear examen",
-  "settings": "Ajustes e información",
+  "settings": "Configuración e información",
   "progress": "Progreso",
   "noHistory": "Todavía no hay historial. Haga un examen para empezar.",
   "stats": "Estadísticas ›",
@@ -55,17 +55,17 @@
  },
  "test": {
   "saved": "Su examen está guardado. Vaya a Practicar para continuar.",
-  "seeSettings": "Ver los ajustes de este examen",
-  "settings": "Ajustes del examen",
+  "seeSettings": "Ver la configuración de este examen",
+  "settings": "Configuración del examen",
   "seeTopic": "Ver el tema y la fuente de esta pregunta",
   "position": "Pregunta {i}/{n}",
   "next": "Siguiente pregunta",
   "submit": "Entregar",
-  "stop": "Parar",
-  "stopAsk": "¿Parar el examen?",
+  "stop": "Terminar",
+  "stopAsk": "¿Terminar el examen?",
   "stopSome": "Ha contestado {i} de {n} preguntas. Solo se calificarán esas.",
   "stopNone": "Todavía no ha contestado ninguna pregunta, así que este examen se descartará.",
-  "stopScore": "Parar y calificar",
+  "stopScore": "Terminar y calificar",
   "keepGoing": "Continuar",
   "current": "Examen en curso"
  },
@@ -74,7 +74,7 @@
   "numbers": "20 preguntas de números clave",
   "custom": "Examen personalizado",
   "exam": "Examen de prueba",
-  "wrong": "Preguntas falladas",
+  "wrong": "Repaso de errores",
   "weak": {
    "one": "Repaso de {n} pregunta",
    "other": "Repaso de {n} preguntas"
@@ -84,12 +84,12 @@
   "pass": "Aprobado",
   "fail": "No aprobado",
   "need": "Necesita {i} de {n} correctas",
-  "stoppedAfter": "Paró después de {i} de {n} preguntas.",
+  "stoppedAfter": "Terminó después de {i} de {n} preguntas.",
   "another": "Hacer otro examen",
-  "redoWrong": "Repetir las falladas",
+  "redoWrong": "Repasar errores",
   "yourAnswer": "Usted eligió: {text}",
   "rightAnswer": "Respuesta: {text}",
-  "wrongGroup": "Falladas",
+  "wrongGroup": "Incorrectas",
   "rightGroup": "Correctas"
  },
  "reference": {
@@ -100,11 +100,11 @@
   "quote": "El manual dice:"
  },
  "bank": {
-  "search": "Buscar texto o número",
+  "search": "Buscar",
   "searchLabel": "Buscar preguntas",
   "filter": "Filtrar",
   "mode": "Modo",
-  "quizMe": "Ponerme a prueba",
+  "quizMe": "Ocultar respuestas",
   "showAnswers": "Ver respuestas",
   "legend": "Leyenda",
   "legendSign": "Señal o marca en el pavimento basada en el modelo oficial",
@@ -117,7 +117,7 @@
   "picked": "· elegidos: {n}",
   "sort": "Ordenar por",
   "sortNumber": "Número de pregunta",
-  "sortWrong": "Más falladas",
+  "sortWrong": "Más errores",
   "sortNew": "Sin contestar primero",
   "sortCommon": "Frecuentes primero",
   "kind": "Tipo de pregunta",
@@ -126,34 +126,34 @@
   "dmvSample": "Muestra del DMV",
   "scene": "Imagen de situación",
   "signPicture": "Señal basada en el modelo oficial",
-  "needBoth": "\"Más falladas\" y \"Falla seguido\" funcionan después de contestar preguntas.",
-  "needWrong": "No ha fallado ninguna pregunta, así que \"Más falladas\" y \"Falla seguido\" todavía no se pueden usar.",
+  "needBoth": "\"Más errores\" y \"Muchos errores\" funcionan después de contestar preguntas.",
+  "needWrong": "Todavía no tiene errores, así que \"Más errores\" y \"Muchos errores\" no se pueden usar.",
   "reset": "Ver todas las preguntas",
   "openAllLabel": "Abrir todos los temas",
   "openAll": "Abrir todos",
   "closeAllLabel": "Cerrar todos los temas",
   "closeAll": "Cerrar todos",
   "filtering": "Filtrado:",
-  "noWeak": "No hay preguntas que falle seguido. ¡Muy bien!",
+  "noWeak": "No hay preguntas con muchos errores. ¡Muy bien!",
   "noMatch": "Ninguna pregunta coincide. Quite un filtro para ver más.",
   "choices": "Opciones",
   "chooseOne": "Elija una respuesta",
-  "history": "Veces contestada: {n}. Veces fallada: {i}."
+  "history": "Veces contestada: {n}. Errores: {i}."
  },
  "level": {
   "new": "Sin contestar",
-  "good": "Falla poco",
-  "mixed": "Falla a veces",
-  "weak": "Falla seguido"
+  "good": "Pocos errores",
+  "mixed": "Algunos errores",
+  "weak": "Muchos errores"
  },
  "stats": {
   "each": "Ver cada pregunta",
   "filter": "Filtrar",
   "seen": "Contestadas",
-  "missed": "Falladas alguna vez",
+  "missed": "Con errores",
   "all": "Todas",
   "sort": "Ordenar",
-  "sortWrong": "Más falladas",
+  "sortWrong": "Más errores",
   "sortNumber": "Por número de pregunta",
   "sortSeen": "Más contestadas",
   "sortStreak": "Menos correctas seguidas",
@@ -165,12 +165,12 @@
   "boxSeen": "preguntas contestadas",
   "boxAnswers": "respuestas dadas",
   "boxCorrect": "correctas",
-  "boxWeak": "por repasar",
-  "weakTopics": "Temas en los que falla seguido",
+  "boxWeak": "para repasar",
+  "weakTopics": "Temas con más errores",
   "later": "Aparecerá después de hacer un examen.",
   "none": "Todavía no hay preguntas.",
-  "lineRight": "Contestada {n} · Fallada {i} ({p}%) · Última vez correcta",
-  "lineWrong": "Contestada {n} · Fallada {i} ({p}%) · Última vez fallada",
+  "lineRight": "Contestada: {n} · Errores: {i} ({p}%) · Última vez: correcta",
+  "lineWrong": "Contestada: {n} · Errores: {i} ({p}%) · Última vez: incorrecta",
   "streak": "· {n} correctas seguidas"
  },
  "numbers": {
@@ -179,14 +179,14 @@
  "settings": {
   "language": "Idioma",
   "look": "Apariencia",
-  "auto": "Como el dispositivo",
+  "auto": "Automático",
   "light": "Claro",
   "dark": "Oscuro",
-  "localOnly": "Los ajustes y las estadísticas se guardan solo en este navegador."
+  "localOnly": "La configuración y las estadísticas se guardan solo en este navegador."
  },
  "info": {
   "handbook": "Manual del automovilista de California",
-  "edition": "Las respuestas están verificadas con la edición en español, {edition}, la más reciente disponible. Los números de página son los impresos en el manual del automovilista.",
+  "edition": "Respuestas verificadas con la edición en español más reciente, {edition}. Los números de página son los del manual impreso.",
   "openHandbook": "Abrir el manual del automovilista en español (PDF)",
   "realTest": "El examen real",
   "format": "El DMV pide 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
@@ -201,7 +201,7 @@
   "title": "Este examen está abierto en varias pestañas",
   "text": "Hágalo en una sola pestaña a la vez.",
   "home": "Ir a Practicar",
-  "here": "Continuar en esta pestaña"
+  "here": "Continuar aquí"
  },
  "busy": {
   "title": "Tiene un examen sin terminar",
@@ -216,7 +216,7 @@
    "one": "Tiene {n} pregunta para repasar. ¿Cuántas quiere hacer?",
    "other": "Tiene {n} preguntas para repasar. ¿Cuántas quiere hacer?"
   },
-  "none": "Todavía no hay preguntas para repasar. Haga algunos exámenes y aquí aparecerán las que falle seguido.",
+  "none": "Todavía no hay preguntas para repasar. Haga algunos exámenes y aquí aparecerán las preguntas con más errores.",
   "countLabel": "Cantidad de preguntas",
   "countField": "Preguntas:",
   "all": "Todas ({n})",
@@ -265,13 +265,13 @@
   "start": "Empezar el examen"
  },
  "offline": {
-  "slow": "La conexión está lenta. Todavía no carga la versión más reciente.",
+  "slow": "Conexión lenta. Aún no se pudo cargar la versión más reciente.",
   "wait": "Seguir esperando",
   "useSaved": "Usar la copia guardada ({n})"
  },
  "picker": {
   "title": "Elija su idioma",
-  "about": "Práctica del examen teórico del DMV",
+  "about": "Práctica del examen escrito del DMV",
   "go": "Continuar",
   "later": "Cámbielo cuando quiera con este icono."
  },
@@ -282,7 +282,7 @@
   "speed": "Velocidad",
   "scanning": "Observación y distancia",
   "freeway": "Autopistas, rebases y vueltas",
-  "parking": "Estacionamiento",
+  "parking": "Estacionar",
   "lights": "Luces y claxon",
   "weather": "Mal tiempo y emergencias",
   "sharing": "Compartir la vía",
@@ -297,7 +297,7 @@
   "DMV3": "Examen de muestra 3 del DMV, en vietnamita (en línea)",
   "DMV4": "Examen de muestra 4 del DMV, en vietnamita (en línea)",
   "D5S": "DMV DL 5S VI (folleto de 2014, en vietnamita)",
-  "QZ": "Quizlet: serie completa del examen teórico de California (en vietnamita, hacia 2020)",
+  "QZ": "Quizlet: serie completa del examen escrito de California (en vietnamita, hacia 2020)",
   "WOW": "WOW Law Group: 150 preguntas + 14 exámenes (en vietnamita, mayo de 2026)",
   "DUS": "dmvcalifornia.us: examen 1 en vietnamita",
   "WG": "Wayground: “CA DMV practice questions” (en inglés)",
