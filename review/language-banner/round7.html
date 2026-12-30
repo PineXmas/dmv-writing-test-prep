@@ -36,7 +36,8 @@ h1{font:800 1.6rem/1.15 "Overpass",system-ui,sans-serif;margin:0 0 6px}
 .check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.92rem}
 .check input{width:20px;height:20px;accent-color:var(--sign)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:26px 24px;padding:22px 0 30px;border-bottom:1px solid var(--line)}
-.card{min-width:0}
+.card{min-width:0}.group>h2{font-size:1.35rem;margin:24px 0 0}.card h2{font-size:1rem}.group .cards{padding-top:14px}#side{gap:14px 24px}#side h2{margin:0 0 5px}#side .frame{border-radius:12px}
+@media(max-width:480px){.pace{display:flex}.pace button{flex:1;padding:0 4px}}
 h2{font:800 1.15rem/1.2 "Overpass",system-ui,sans-serif;margin:0 0 8px}
 .frame{display:block;border:1px solid var(--line);border-radius:14px;box-sizing:content-box}
 .full .frame{border-radius:18px;overflow:hidden}.full .wide .frame{border-radius:10px}
@@ -62,18 +63,20 @@ dt{font-weight:600;font-size:.92rem}dd{margin:0;font-size:.92rem}
 <p class="lead">Tap a language button to try it.</p>
 <div class="controls">
 <fieldset><legend>App's language</legend><div class="seg" data-set="lang"><button data-v="vi" lang="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="es" lang="es">Español</button></div></fieldset>
-<fieldset><legend>After one round</legend><div class="seg" data-set="after"><button data-v="go">Keep going</button><button data-v="rest">Rest</button></div></fieldset>
-<button class="again" id="again">Play again</button>
+<fieldset><legend>Each name stands still</legend><div class="seg pace" data-set="pace"><button data-v="2">2 s</button><button data-v="4">4 s</button><button data-v="6">6 s</button><button data-v="8">8 s</button><button data-v="10">10 s</button><button data-v="15">15 s</button></div></fieldset>
+<button class="again" id="again">Start again</button>
 <details class="more" id="more"><summary>More options</summary><div>
+<fieldset><legend>One roll takes</legend><div class="seg" data-set="roll"><button data-v="0.5">0.5 s</button><button data-v="0.9">0.9 s</button><button data-v="1.5">1.5 s</button></div></fieldset>
 <fieldset><legend>Colors</legend><div class="seg" data-set="look"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></fieldset>
 <label class="check"><input type="checkbox" id="still">Reduced motion</label>
 </div></details>
 </div>
-<div class="cards" id="cards"></div>
+<section class="group"><h2>Side by side</h2><div class="cards" id="side"></div></section>
+<section class="group"><h2 id="pace-name"></h2><div class="cards" id="cards"></div></section>
 <section class="full" id="full"><h2 id="full-name"></h2>
 <div class="tools"><fieldset><legend>Phone width</legend><div class="seg" data-set="width"><button data-v="320">320</button><button data-v="360">360</button><button data-v="384">384</button><button data-v="412">412</button></div></fieldset><fieldset><legend>Screen</legend><div class="seg" data-set="screen"><button data-v="home">Home</button><button data-v="test">Test</button><button data-v="first">First visit</button></div></fieldset></div>
 <div class="devices"><figure><figcaption>Phone</figcaption><div class="frame" id="phone"></div></figure><figure class="wide"><figcaption>Computer</figcaption><div class="frame" id="desk"></div></figure></div>
-<dl><div><dt>Place</dt><dd>Under 400 px: a third line, under the small line. From 400 px and on a computer: the end of the small line.</dd></div><div><dt>Movement</dt><dd>A new name every 4 seconds. A tap on the button stops it. With reduced motion, the current language stands still.</dd></div><div><dt>Test</dt><dd>The same button sits beside the sun/moon. Nothing moves.</dd></div><div><dt>First visit</dt><dd>The last line shows this button in place of the globe.</dd></div><div><dt>Settings</dt><dd>No change. Language has its own setting there.</dd></div></dl>
+<dl><div><dt>Place</dt><dd>Under 400 px: a third line, under the small line. From 400 px and on a computer: the end of the small line.</dd></div><div><dt>Tap</dt><dd>It stops the names and opens the list. They stay still until the app opens again.</dd></div><div><dt>Out of sight</dt><dd>The names wait while the page is scrolled away or in the background.</dd></div><div><dt>Reduced motion</dt><dd>The current language stands still.</dd></div><div><dt>Test</dt><dd>The same button sits beside the sun/moon. Nothing moves.</dd></div><div><dt>First visit</dt><dd>The last line shows this button in place of the globe.</dd></div><div><dt>Settings</dt><dd>No change. Language has its own setting there.</dd></div></dl>
 </section>
 </div>
 <script type="application/json" id="data">{"vi":{"app":"Luyện thi viết DMV","nav":{"label":"Mục chính","home":"Luyện thi","bank":"Câu hỏi","numbers":"Số cần nhớ","back":"‹ Luyện thi","themeLabel":"Đổi giao diện sáng hoặc tối","themeTip":"Sáng / tối","language":"Đổi ngôn ngữ","languageFailed":"Chưa tải được {name}. Thử lại khi có mạng.","edition":"Hạng C, tiếng Việt. Sổ tay lái xe {year}","version":"Phiên bản {v}"},"home":{"resume":"Làm tiếp bài dang dở","random":"Làm 20 câu ngẫu nhiên","numbers":"Làm 20 câu số cần nhớ","exam":"Thi thử","weak":"Ôn câu yếu","custom":"Tự tạo đề","settings":"Cài đặt & Thông tin","progress":"Tiến độ","noHistory":"Chưa có lịch sử. Làm một đề để bắt đầu.","stats":"Thống kê ›","answered":"câu đã làm","correct":"trả lời đúng","weakCount":"câu yếu"},"test":{"saved":"Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.","seeSettings":"Xem cài đặt của đề","settings":"Cài đặt của đề","seeTopic":"Xem chủ đề và nguồn của câu này","position":"Câu {i}/{n}","next":"Câu tiếp theo","submit":"Nộp bài","stop":"Dừng","stopAsk":"Dừng bài thi?","stopSome":"Bạn đã trả lời {i}/{n} câu. Chỉ những câu đã trả lời được chấm điểm.","stopNone":"Bạn chưa trả lời câu nào, nên bài này sẽ bị bỏ.","stopScore":"Dừng và chấm điểm","keepGoing":"Làm tiếp","current":"Bài đang làm"},"random":"20 câu ngẫu nhiên","picker":{"title":"Chọn ngôn ngữ","about":"Luyện thi viết DMV California","go":"Tiếp tục","later":"Đổi lúc nào cũng được bằng biểu tượng này."},"q":"Đèn đỏ nhấp nháy ở giao lộ có nghĩa là gì?","choices":["Dừng hẳn, sau đó đi tiếp khi thấy an toàn","Giảm tốc độ và đi tiếp thận trọng, không cần dừng","Dừng lại và chờ đến khi đèn chuyển xanh"]},"en":{"app":"DMV Written Test Practice","nav":{"label":"Main menu","home":"Practice","bank":"Questions","numbers":"Key numbers","back":"‹ Practice","themeLabel":"Switch between light and dark","themeTip":"Light / dark","language":"Change language","languageFailed":"Couldn't load {name}. Try again when you're online.","edition":"Class C, English. Driver's Handbook {year}","version":"Version {v}"},"home":{"resume":"Continue your test","random":"Try 20 random questions","numbers":"Try 20 key-number questions","exam":"Mock test","weak":"Weak spots","custom":"Custom test","settings":"Settings & Info","progress":"Progress","noHistory":"No history yet. Take a test to get started.","stats":"Stats ›","answered":"answered","correct":"correct","weakCount":"weak spots"},"test":{"saved":"Your test is saved. Go to Practice to continue.","seeSettings":"See this test's settings","settings":"Test settings","seeTopic":"See this question's topic and source","position":"Question {i}/{n}","next":"Next question","submit":"Submit","stop":"Stop","stopAsk":"Stop this test?","stopSome":"You've answered {i} of {n} questions. Only those will be scored.","stopNone":"You haven't answered anything yet, so this test will be discarded.","stopScore":"Stop and see score","keepGoing":"Keep going","current":"Test in progress"},"random":"20 random questions","picker":{"title":"Choose your language","about":"California DMV written test practice","go":"Continue","later":"Change it any time with this icon."},"q":"What does a flashing red light at an intersection mean?","choices":["Come to a full stop, then go when it's safe","Slow down and keep going with care; no need to stop","Stop and wait until the light turns green"]},"es":{"app":"Práctica del examen DMV","nav":{"label":"Menú principal","home":"Practicar","bank":"Preguntas","numbers":"Números clave","back":"‹ Practicar","themeLabel":"Cambiar entre claro y oscuro","themeTip":"Claro / oscuro","language":"Cambiar idioma","languageFailed":"No se pudo cargar {name}. Inténtelo de nuevo cuando tenga conexión.","edition":"Clase C, español. Manual del DMV {year}","version":"Versión {v}"},"home":{"resume":"Continuar examen","random":"Hacer 20 preguntas al azar","numbers":"Hacer 20 preguntas de números clave","exam":"Examen de prueba","weak":"Preguntas para repasar","custom":"Crear examen","settings":"Configuración e información","progress":"Progreso","noHistory":"Todavía no hay historial. Haga un examen para empezar.","stats":"Estadísticas ›","answered":"contestadas","correct":"correctas","weakCount":"para repasar"},"test":{"saved":"Su examen está guardado. Vaya a Practicar para continuar.","seeSettings":"Ver la configuración de este examen","settings":"Configuración del examen","seeTopic":"Ver el tema y la fuente de esta pregunta","position":"Pregunta {i}/{n}","next":"Siguiente pregunta","submit":"Entregar","stop":"Terminar","stopAsk":"¿Terminar el examen?","stopSome":"Ha contestado {i} de {n} preguntas. Solo se calificarán esas.","stopNone":"Todavía no ha contestado ninguna pregunta, así que este examen se descartará.","stopScore":"Terminar y calificar","keepGoing":"Continuar","current":"Examen en curso"},"random":"20 aleatorias","picker":{"title":"Elija su idioma","about":"Práctica del examen escrito del DMV","go":"Continuar","later":"Cámbielo cuando quiera con este icono."},"q":"¿Qué significa una luz roja intermitente en una intersección?","choices":["Haga alto total y siga cuando sea seguro","Reduzca la velocidad y siga con cuidado, sin necesidad de parar","Pare y espere a que la luz cambie a verde"]}}</script>
@@ -1178,6 +1181,7 @@ header .hico{border:0}
 .T .edition .hico.lb{align-items:center;margin:-7px 0 -10px;align-self:auto}
 .T .face.in{margin:0}
 .T header{padding-bottom:4px}
+.strip main{display:none}.strip .body{padding-bottom:8px}
 .glance main{padding-top:16px}.glance .body{padding-bottom:14px}.glance .start{min-height:76px;align-items:center}.glance .start b{margin:0;font-size:1.32rem}
 header .hico.lb{min-width:44px;margin-left:auto}
 .face{position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:1}
@@ -1211,14 +1215,14 @@ const HEIGHT = { 320: 568, 360: 640, 375: 667, 384: 690, 412: 732 }, DESK = { wi
 const THIRD = 400; // narrower than this, the button has a line of its own
 const CARDS = { 320: '320 px, the narrowest phones', 360: '360 px, many Android phones', 384: '384 px, such as the Galaxy S22 Ultra', 412: '412 px, wider phones' };
 const root = document.documentElement, system = q => matchMedia(q).matches;
-const state = { lang: 'vi', look: root.dataset.theme || (system('(prefers-color-scheme: dark)') ? 'dark' : 'light'), screen: 'home', width: '360', still: system('(prefers-reduced-motion: reduce)'), pace: '4', change: 'roll', after: 'go' };
+const state = { lang: 'vi', look: root.dataset.theme || (system('(prefers-color-scheme: dark)') ? 'dark' : 'light'), screen: 'home', width: '360', still: system('(prefers-reduced-motion: reduce)'), pace: '6', roll: '0.9' };
 const css = id => document.getElementById(id).textContent;
 const SYMBOLS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3c3.6 3.4 3.6 14.6 0 18M12 3c-3.6 3.4-3.6 14.6 0 18"/></symbol><symbol id="i-123" viewBox="0 0 24 24"><path d="M3 8.5l2-1.5v10M8.5 9a2 2 0 1 1 3.4 1.4L8.5 17h4M15.5 7h4l-2.4 3.4a2.6 2.6 0 1 1-1.9 4.7"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M19 19v2H6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol></svg>`;
 const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const pressed = l => `lang="${l}" data-lang="${l}" aria-pressed="${l === state.lang}"`;
 const faceOf = () => `<span class="face in e2" aria-hidden="true"><span class="slot">${LANGS.map(l => `<span lang="${l}">${NAME[l]}</span>`).join('')}</span></span>`;
 
-const app = ({ wide, glance, width = state.width }) => {
+const app = ({ wide, glance, strip, width = state.width }) => {
   const w = W[state.lang], screen = glance ? 'home' : state.screen, test = screen === 'test', inLine = !test, small = !inLine ? '' : wide ? ' S W' : +width < THIRD ? ' S T' : ' S', [level, book] = w.nav.edition.replace('{year}', '2025').replace(/, [^.]+\./, '.').split('. ');
   if (screen === 'first') {
     const order = [state.lang, ...LANGS.filter(l => l !== state.lang)], lines = k => order.map((l, i) => i || k === 'later' ? `<span lang="${l}">${W[l].picker[k]}</span>` : W[l].picker[k]).join('');
@@ -1227,28 +1231,25 @@ const app = ({ wide, glance, width = state.width }) => {
   const go = `<button class="btn quiet hico lb" id="go-lang" aria-expanded="false" aria-label="${w.nav.language}: ${NAME[state.lang]}">${faceOf()}</button>`;
   const line = `<span>${level}. ${book}</span>${inLine ? go : ''}`;
   const head = `<header><div class="wrap"><div class="brand"><h1${w.app.length > 20 ? ' class="long"' : ''}>${w.app}</h1><span class="edition">${line}</span></div><button class="linkbtn hback">${w.nav.back}</button>${inLine ? '' : go}<button class="btn quiet hico${state.look === 'dark' ? ' sun' : ''}" id="go-theme" aria-label="${w.nav.themeLabel}">${ico(state.look === 'dark' ? 'sun' : 'moon')}</button><div class="lmenu" id="lang-list" role="group" aria-label="${w.nav.language}" hidden>${LANGS.map(l => `<button ${pressed(l)}><span>${NAME[l]}</span>${l === state.lang ? ico('check') : ''}</button>`).join('')}</div></div></header>`;
-  if (glance) return `${SYMBOLS}<div class="shell glance${small}" lang="${state.lang}"><div class="body">${head}<main class="wrap"><button class="start"><div><b>${w.home.random}</b></div><span class="go">${ico('play')}</span></button></main></div></div>`;
+  if (glance) return `${SYMBOLS}<div class="shell glance${strip ? ' strip' : ''}${small}" lang="${state.lang}"><div class="body">${head}<main class="wrap"><button class="start"><div><b>${w.home.random}</b></div><span class="go">${ico('play')}</span></button></main></div></div>`;
   const tabs = `<nav class="tabs" aria-label="${w.nav.label}"><div class="wrap">${[['home', 'play'], ['bank', 'book'], ['numbers', '123']].map(([k, i]) => `<button${k === 'home' && !test ? ' aria-current="page"' : ''}>${ico(i)}${w.nav[k]}</button>`).join('')}</div></nav>`;
   const home = `<section id="v-home"><button class="start"><div><b>${w.home.random}</b></div><span class="go">${ico('play')}</span></button><div class="split">${[['numbers', '123'], ['exam', 'flag'], ['weak', 'target'], ['custom', 'pen']].map(([k, i]) => `<button class="choice"><b>${ico(i)}${w.home[k]}</b></button>`).join('')}</div><div class="panel" id="home-sum"><div class="sumhead"><h2>${w.home.progress}</h2></div><p class="mute small">${w.home.noHistory}</p></div><p class="footset"><button class="linkbtn">${ico('gear')}${w.home.settings}</button></p></section>`;
   const quiz = `<section id="v-quiz"><div class="qhead"><div class="qtop"><div class="qtl"><b class="tname">${w.random}</b></div><b id="qpos">${w.test.position.replace('{i}', 1).replace('{n}', 20)}</b><button class="btn stop" id="q-quit">${ico('x')}${w.test.stop}</button></div><div class="dots" id="qdots" aria-hidden="true"><i class="cur"></i>${'<i></i>'.repeat(19)}</div></div><div class="sign"><div><p class="qtext">${w.q}</p></div><button class="qinfo" aria-label="${w.test.seeTopic}">${ico('tag')}</button></div><div class="options">${w.choices.map((c, i) => `<button class="opt"><span class="k">${'ABC'[i]}</span><span class="t">${c}</span></button>`).join('')}</div></section><div class="nextbar"><button class="btn primary block" disabled>${w.test.next}</button></div>`;
   return `${SYMBOLS}<div class="shell page${small}" lang="${state.lang}"><div class="body${test ? ' testing' : ''}">${head}${wide ? tabs : ''}<main class="wrap">${test ? quiz : home}</main></div>${wide ? '' : tabs}</div>`;
 };
 
-// One text at a time: it stands, then gives way to the next. After one round it rests on the current language, or goes on.
-const TIME = 900, WAYS = {
-  slide: [[{ transform: 'translateX(100%)' }, { transform: 'none' }], [{ transform: 'none' }, { transform: 'translateX(-100%)' }]],
-  roll: [[{ transform: 'translateY(100%)' }, { transform: 'none' }], [{ transform: 'none' }, { transform: 'translateY(-100%)' }]],
-  fade: [[{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], [{ opacity: 1 }, { opacity: 0, offset: .6 }, { opacity: 0 }]],
-};
+// One text at a time: it stands, then the next rolls up into its place, without end. It waits while out of sight.
+const COME = [{ transform: 'translateY(100%)' }, { transform: 'none' }], GO = [{ transform: 'none' }, { transform: 'translateY(-100%)' }];
 class Slot {
-  constructor(box) { this.names = [...box.children]; this.home = this.i = LANGS.indexOf(state.lang); this.names[this.i].classList.add('on'); }
-  play() { this.stop(); if (state.still) return; this.left = state.after === 'go' ? Infinity : this.names.length; this.wait(1500); }
-  wait(ms) { this.timer = setTimeout(() => { this.to((this.i + 1) % this.names.length); if (--this.left > 0) this.wait(state.pace * 1000 + TIME); }, ms); }
+  constructor(box, pace) { this.pace = pace; this.names = [...box.children]; this.home = this.i = LANGS.indexOf(state.lang); this.names[this.i].classList.add('on'); }
+  play(first) { this.stop(); if (!state.still) this.wait(first ? 1500 : this.stand); }
+  get stand() { return (this.pace || state.pace) * 1000; }
+  wait(ms) { this.timer = setTimeout(() => { this.to((this.i + 1) % this.names.length); this.wait(this.stand + state.roll * 1000); }, ms); }
   to(next) {
     if (next === this.i) return;
-    const from = this.names[this.i], into = this.names[next], how = { duration: TIME, easing: 'ease-in-out' }, [come, go] = WAYS[state.change];
-    this.i = next; into.classList.add('on'); into.animate(come, how);
-    from.animate(go, how).onfinish = () => { if (this.names[this.i] !== from) from.classList.remove('on'); };
+    const from = this.names[this.i], into = this.names[next], how = { duration: state.roll * 1000, easing: 'ease-in-out' };
+    this.i = next; into.classList.add('on'); into.animate(COME, how);
+    from.animate(GO, how).onfinish = () => { if (this.names[this.i] !== from) from.classList.remove('on'); };
   }
   stop() { clearTimeout(this.timer); }
   rest() { this.stop(); this.to(this.home); }
@@ -1262,10 +1263,10 @@ const draw = m => {
   m.host.style.cssText = `width:${w}px;--vh:${h}px${m.glance ? '' : `;height:${h}px`}`;
   m.view.innerHTML = app(m);
   const $ = s => m.view.querySelector(s), list = $('#lang-list');
-  m.slot = new Slot($('.slot'));
+  m.slot = new Slot($('.slot'), m.pace);
   m.calm = !m.glance && state.screen !== 'home';
-  if (m.seen && !m.calm) m.slot.play();
-  m.open = open => { if (!list) return; list.hidden = !open; $('#go-lang').setAttribute('aria-expanded', open); m.host.style.zIndex = open ? 9 : ''; if (open) { m.slot.rest(); if (m.view.querySelector('.S')) { const T = !!m.view.querySelector('.T'); const b = $('#go-lang'), z = parseFloat(m.host.style.zoom) || 1, wrap = $('header .wrap').getBoundingClientRect(), r = b.getBoundingClientRect(); list.style.cssText = `right:auto;top:${(r.top - wrap.top) / z + (T ? 36 : 26)}px;left:${Math.min((r.left - wrap.left) / z - (T ? 0 : 8), wrap.width / z - 190 - 14)}px`; } } };
+  if (m.seen && !m.stopped && !m.calm) m.slot.play(true);
+  m.open = open => { if (!list) return; list.hidden = !open; $('#go-lang').setAttribute('aria-expanded', open); m.host.style.zIndex = open ? 9 : ''; if (open) { m.stopped = true; m.slot.rest(); if (m.view.querySelector('.S')) { const T = !!m.view.querySelector('.T'); const b = $('#go-lang'), z = parseFloat(m.host.style.zoom) || 1, wrap = $('header .wrap').getBoundingClientRect(), r = b.getBoundingClientRect(); list.style.cssText = `right:auto;top:${(r.top - wrap.top) / z + (T ? 36 : 26)}px;left:${Math.min((r.left - wrap.left) / z - (T ? 0 : 8), wrap.width / z - 190 - 14)}px`; } } };
   if (!list) {
     m.view.querySelectorAll('input').forEach(i => { i.onchange = () => set('lang', i.value); });
     $('form').onsubmit = e => { e.preventDefault(); set('screen', 'home'); };
@@ -1273,29 +1274,30 @@ const draw = m => {
   }
   $('#go-lang').onclick = () => m.open(list.hidden);
   $('#go-theme').onclick = () => set('look', state.look === 'dark' ? 'light' : 'dark');
-  m.view.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => { m.open(false); set('lang', b.dataset.lang); }; });
+  m.view.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => { m.open(false); m.stopped = true; set('lang', b.dataset.lang); }; });
   const start = !m.glance && $('.start'); if (start) start.onclick = () => set('screen', 'test');
   m.view.querySelectorAll('.hback, #q-quit').forEach(b => { b.onclick = () => set('screen', 'home'); });
 };
 const fit = () => {
   for (const m of mocks) { const w = m.wide ? DESK.width : +(m.width || state.width), room = m.wide || m.glance ? m.host.parentElement.clientWidth : m.host.parentElement.parentElement.clientWidth; m.host.style.zoom = Math.min(1, (room - 2) / w).toFixed(4); }
-  for (const m of mocks.filter(m => m.glance)) { const h = m.view.querySelector('h1'), n = Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight)); const e = m.view.querySelector('.edition'), top = Math.round(m.view.querySelector('.start').offsetTop - 16); m.note.textContent = `Title on ${n === 1 ? 'one line' : 'two lines'} · ${top} px high`; }
+  for (const m of mocks.filter(m => m.note)) { const h = m.view.querySelector('h1'), n = Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight)); const e = m.view.querySelector('.edition'), top = Math.round(m.view.querySelector('.start').offsetTop - 16); m.note.textContent = `Title on ${n === 1 ? 'one line' : 'two lines'} · ${top} px high`; }
 };
 const mark = () => {
   root.dataset.look = state.look;
   document.querySelectorAll('.seg[data-set]').forEach(s => s.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state[s.dataset.set])));
   document.getElementById('still').checked = state.still;
   document.getElementById('full-name').textContent = `Full page: ${state.width} px`;
+  document.getElementById('pace-name').textContent = `${state.pace} s on each phone width`;
   document.querySelector('.wide').hidden = state.screen !== 'home'; // the other two screens are the same there
 };
-const set = (key, value) => { state[key] = value; mark(); mocks.filter(m => !m.glance || !['width', 'screen'].includes(key)).forEach(draw); fit(); };
+const set = (key, value) => { state[key] = value; mark(); mocks.filter(m => !(m.glance && ['width', 'screen'].includes(key)) && !(m.pace && key === 'pace')).forEach(draw); fit(); };
 
 const sheets = Object.fromEntries(['phone', 'desk'].map(k => { const s = new CSSStyleSheet(); s.replaceSync(css('css-' + k) + css('css-new')); return [k, s]; }));
 const mock = (host, more) => {
   const view = host.attachShadow({ mode: 'open' }), m = { host, view, ...more };
   view.adoptedStyleSheets = [sheets[m.wide ? 'desk' : 'phone']]; mocks.push(m);
-  // It plays when it comes into view, so none is missed further down.
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !m.seen && !m.calm) m.slot?.play(); m.seen = e.isIntersecting; }, { threshold: m.glance ? .6 : .2 }).observe(host);
+  // It moves only in view.
+  new IntersectionObserver(([e]) => { const was = m.seen; m.seen = e.isIntersecting; if (m.seen === was || !m.slot || m.calm || m.stopped) return; if (m.seen) { m.slot.play(!m.begun); m.begun = true; } else m.slot.stop(); }, { threshold: m.glance ? .6 : .2 }).observe(host);
   return m;
 };
 for (const [width, name] of Object.entries(CARDS)) {
@@ -1306,9 +1308,14 @@ for (const [width, name] of Object.entries(CARDS)) {
   c.querySelector('.link').onclick = () => { set('width', width); document.getElementById('full').scrollIntoView({ behavior: state.still ? 'auto' : 'smooth' }); };
 }
 mock(document.getElementById('phone'), {}); mock(document.getElementById('desk'), { wide: true });
-document.querySelectorAll('.seg[data-set] button').forEach(b => { b.onclick = () => set(b.closest('.seg').dataset.set, b.dataset.v); });
+for (const pace of [4, 6, 8, 10]) {
+  const c = document.createElement('article'); c.className = 'card'; c.id = 's' + pace; c.innerHTML = `<h2>${pace} s</h2><div class="frame"></div>`;
+  document.getElementById('side').append(c); mock(c.querySelector('.frame'), { width: '384', glance: true, strip: true, pace });
+}
+document.addEventListener('visibilitychange', () => mocks.forEach(m => { if (!m.seen || m.calm || m.stopped) return; if (document.hidden) m.slot.stop(); else m.slot.play(); }));
+document.querySelectorAll('.seg[data-set] button').forEach(b => { b.onclick = () => { mocks.forEach(m => { m.stopped = false; }); set(b.closest('.seg').dataset.set, b.dataset.v); }; });
 document.getElementById('still').onchange = e => set('still', e.target.checked);
-document.getElementById('again').onclick = () => mocks.filter(m => !m.calm).forEach(m => { m.slot.to(m.slot.home); m.slot.play(); });
+document.getElementById('again').onclick = () => { mocks.forEach(m => { m.stopped = false; draw(m); }); fit(); };
 document.addEventListener('click', e => { const p = e.composedPath(); mocks.forEach(m => { const l = m.view.querySelector('#lang-list'); if (l && !l.hidden && !p.includes(l) && !p.includes(m.view.querySelector('#go-lang'))) m.open(false); }); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') mocks.forEach(m => m.open(false)); });
 document.getElementById('more').open = innerWidth >= 760;
