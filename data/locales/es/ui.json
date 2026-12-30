@@ -1,6 +1,6 @@
 {
  "app": {
-  "title": "Práctica del examen escrito del DMV",
+  "title": "Práctica del examen DMV",
   "name": "Práctica del examen escrito del DMV de California",
   "short": "Examen DMV"
  },
@@ -22,7 +22,7 @@
   "themeTip": "Claro / oscuro",
   "language": "Cambiar idioma",
   "languageFailed": "No se pudo cargar {name}. Inténtelo de nuevo cuando tenga conexión.",
-  "edition": "Clase C, español. Manual del automovilista {year}",
+  "edition": "Clase C, español. Manual del DMV {year}",
   "version": "Versión {v}"
  },
  "common": {
@@ -186,7 +186,7 @@
  },
  "info": {
   "handbook": "Manual del automovilista de California",
-  "edition": "Respuestas verificadas con la edición más reciente en español, {edition}. Las páginas son las impresas en el manual del automovilista.",
+  "edition": "Respuestas verificadas con la edición en español más reciente, {edition}. Los números de página son los del manual impreso.",
   "openHandbook": "Abrir el manual del automovilista en español (PDF)",
   "realTest": "El examen real",
   "format": "El DMV pide 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
@@ -282,7 +282,7 @@
   "speed": "Velocidad",
   "scanning": "Observación y distancia",
   "freeway": "Autopistas, rebases y vueltas",
-  "parking": "Estacionamiento",
+  "parking": "Estacionar",
   "lights": "Luces y claxon",
   "weather": "Mal tiempo y emergencias",
   "sharing": "Compartir la vía",

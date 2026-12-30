@@ -9,7 +9,7 @@ const ready = page => page.evaluate(() => document.fonts.ready.then(() => 1));
 const out = (name, o) => { mkdirSync('review/out', { recursive: true }); writeFileSync(`review/out/${name}.json`, JSON.stringify(o, null, 1)); };
 
 // Every visible label: where it is, its text, its lines, and whether it leaves its box.
-const labels = page => page.evaluate(() => {
+const labels = page => page.evaluate(W => {
   const skip = '#qtext, #qopts, .opt, .ritem .body, .ritem summary > div, #nums-list, .quote, script, style, svg';
   const place = e => { const p = []; for (let n = e; n && n !== document.body; n = n.parentElement) { if (n.id) { p.unshift('#' + n.id); break; } p.unshift(`${n.tagName.toLowerCase()}:${[...n.parentElement.children].indexOf(n)}`); } return p.join('>'); };
   const all = {};
@@ -21,10 +21,10 @@ const labels = page => page.evaluate(() => {
     const lines = []; for (const b of boxes) if (!lines.some(y => Math.abs(y - (b.top + b.bottom) / 2) < 9)) lines.push((b.top + b.bottom) / 2);
     const box = (e.closest('button, .seg, .choice, td, header, dialog') || e).getBoundingClientRect();
     const right = Math.max(...boxes.map(b => b.right)), left = Math.min(...boxes.map(b => b.left));
-    all[place(e)] = { text: e.textContent.trim().slice(0, 90), lines: lines.length, over: right > box.right + 1 || left < box.left - 1 || right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' };
+    all[place(e)] = { text: e.textContent.trim().slice(0, 90), lines: lines.length, over: right > box.right + 1 || left < box.left - 1 || right > W + 1 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' };
   }
-  return { all, wide: document.documentElement.scrollWidth - innerWidth };
-});
+  return { all, wide: document.documentElement.scrollWidth - W };
+}, page.viewportSize().width);
 // The same walk in each language.
 const walk = async (page, l, see) => {
   const { byText, ui } = W[l], tab = v => page.locator(`nav.tabs button[data-v="${v}"]`).click();
@@ -62,7 +62,7 @@ for (const width of [390, 360]) test(`walk ${width}`, async ({ browser }, info) 
   }
   const found = [];
   for (const [step, by] of Object.entries(seen)) {
-    if (by.es.wide > 0) found.push({ step, sideways: by.es.wide });
+    for (const l of ['vi', 'en', 'es']) if (by[l].wide > 0) found.push({ step, l, sideways: by[l].wide });
     for (const [at, e] of Object.entries(by.es.all)) {
       const v = by.vi.all[at], n = by.en.all[at], most = Math.max(v?.lines || 0, n?.lines || 0);
       if (e.over || (most && e.lines > most)) found.push({ step, at, text: e.text, es: e.lines, vi: v?.lines, en: n?.lines, over: e.over, overVi: v?.over, overEn: n?.over });
@@ -78,7 +78,7 @@ test('titles', async ({ page }, info) => {
   for (const width of info.project.name === 'desktop' ? [1280] : [412, 390, 375, 360, 320]) for (const text of TITLES) {
     await page.setViewportSize({ width, height: 844 });
     all.push(await page.evaluate(([width, text]) => { const h = document.querySelector('header h1'); h.textContent = text; h.className = text.length > 20 ? 'long' : ''; const r = document.createRange(); r.selectNodeContents(h); return { width, text, room: Math.round(h.parentElement.getBoundingClientRect().width), lines: Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)), wide: Math.round(r.getBoundingClientRect().width), head: Math.round(document.querySelector('header').getBoundingClientRect().height) }; }, [width, text]));
-    if ([390, 1280].includes(width) && [0, 2].includes(TITLES.indexOf(text))) await page.screenshot({ path: `review/out/${info.project.name}-title-${TITLES.indexOf(text)}.png` });
+    if ([390, 1280].includes(width) && [0, 3].includes(TITLES.indexOf(text))) await page.screenshot({ path: `review/out/${info.project.name}-title-${TITLES.indexOf(text)}.png` });
   }
   out(`${info.project.name}-titles`, all);
 });
