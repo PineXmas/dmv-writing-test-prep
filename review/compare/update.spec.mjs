@@ -3,8 +3,8 @@
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LANG, byText, ui } from '../../tests/lib/app.mjs';
-import { RELEASED } from './base.mjs';
+import { BANK, LANG, ui } from '../../tests/lib/app.mjs';
+import { RELEASED, WAS } from './base.mjs';
 import { test as base, expect } from './both.mjs';
 
 const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
@@ -33,9 +33,13 @@ const test = base.extend({
     server.closeAllConnections(); server.close();
   },
 });
-const answer = async (p, ok) => { const q = byText.get(await p.locator('#qtext').textContent()); await p.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
+const byId = new Map(BANK.questions.map(q => [q.id, q])); // by id, because an older release may word a question differently
+const answer = async (p, ok) => { const q = byId.get(await p.evaluate(() => { const { ids, i } = JSON.parse(localStorage.getItem('vndmv.quiz.v2')); return ids[i]; })); await p.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
 const saved = p => p.evaluate(() => ({ quiz: JSON.parse(localStorage.getItem('vndmv.quiz.v2')), stats: JSON.parse(localStorage.getItem('vndmv.stats.v2')) }));
-const onScreen = p => p.evaluate(() => ['#tname', '#qpos', '#qtext', '#qopts', '#qfb', '#qdots'].map(s => document.querySelector(s).innerHTML));
+// The test page: every word beside the release the comparison is about, and without the words that later ones changed for older ones.
+const onScreen = (p, old) => p.evaluate(words => words
+  ? ['#tname', '#qpos', '#qtext', '#qopts', '#qfb', '#qdots'].map(s => document.querySelector(s).innerHTML)
+  : ['#tname', '#qpos', '#qdots'].map(s => document.querySelector(s).innerHTML).concat([...document.querySelectorAll('#qopts .opt, #qfb .v')].map(e => `${e.dataset.oi} ${e.className} ${e.disabled}`)), old === WAS);
 const isVersion = (p, v) => expect(p.locator('#version')).toHaveText(ui('nav.version', { v }), { timeout: 15000 });
 const copyOf = (p, v) => expect.poll(() => p.evaluate(() => caches.keys()).catch(() => []), { timeout: 15000 }).toEqual([`vndmv-${v}`]); // the offline copy kept on the phone
 // The older version with its offline copy, at question 4 of a test, which is answered.
@@ -53,10 +57,10 @@ for (const OLD of HAD) {
   test(`${OLD} to the new version, offline, and back to ${OLD}`, async ({ page, site }) => {
     expect(version).not.toBe(OLD);
     await halfway(page, site, OLD);
-    const screen = await onScreen(page), before = await saved(page);
+    const screen = await onScreen(page, OLD), before = await saved(page);
 
     site.dir = 'dist'; await page.reload(); await isVersion(page, version); expect(page.url()).toBe(`${site.url}${LANG}/#quiz`); await copyOf(page, version);
-    expect(await onScreen(page)).toEqual(screen); expect(await saved(page)).toEqual(before); // reading never writes
+    expect(await onScreen(page, OLD)).toEqual(screen); expect(await saved(page)).toEqual(before); // reading never writes
     await page.locator('#q-next').click(); await answer(page, true);
     const after = await saved(page);
     expect(after.quiz.picks.slice(0, 4)).toEqual(before.quiz.picks.slice(0, 4)); expect(Object.keys(after.stats).length).toBe(6); // 5 questions and the format
@@ -65,9 +69,9 @@ for (const OLD of HAD) {
     await page.goto('about:blank'); await page.goto(site.url); await isVersion(page, version); expect(page.url()).toBe(`${site.url}${LANG}/`); site.down = false; // the main address too
     await page.locator('#go-resume').click();
 
-    const last = await onScreen(page);
+    const last = await onScreen(page, OLD);
     site.dir = RELEASED[OLD]; await page.reload().catch(() => {}); await isVersion(page, OLD); await copyOf(page, OLD);
-    expect(await onScreen(page)).toEqual(last);
+    expect(await onScreen(page, OLD)).toEqual(last);
     await page.locator('#q-next').click(); await answer(page, false);
     const back = await saved(page); expect(Object.keys(back.stats).length).toBe(7); expect(back.quiz.picks.slice(0, 5)).toEqual(after.quiz.picks.slice(0, 5));
 
@@ -79,21 +83,21 @@ for (const OLD of HAD) {
 
   test(`the update while offline: ${OLD} opens as before, and the new version at the next visit online`, async ({ page, site }) => {
     await halfway(page, site, OLD);
-    const screen = await onScreen(page);
-    site.dir = 'dist'; site.down = true; await page.reload(); await isVersion(page, OLD); expect(await onScreen(page)).toEqual(screen);
-    site.down = false; await page.reload(); await isVersion(page, version); expect(await onScreen(page)).toEqual(screen);
+    const screen = await onScreen(page, OLD);
+    site.dir = 'dist'; site.down = true; await page.reload(); await isVersion(page, OLD); expect(await onScreen(page, OLD)).toEqual(screen);
+    site.down = false; await page.reload(); await isVersion(page, version); expect(await onScreen(page, OLD)).toEqual(screen);
     expect(site.errors).toEqual([]);
   });
 
   test(`the update on a slow network: the slow screen of ${OLD}, then the app`, async ({ page, site }) => {
     test.setTimeout(120_000);
     await halfway(page, site, OLD);
-    const screen = await onScreen(page);
+    const screen = await onScreen(page, OLD);
     site.dir = 'dist'; site.slow = 7000; page.reload().catch(() => {});
     await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 12000 });
     // The small main page comes first, then the app: "Tiếp tục chờ" on every slow screen until it opens.
     await expect.poll(async () => { if (await page.locator('#sw-wait').isVisible().catch(() => false)) await page.locator('#sw-wait').click().catch(() => {}); return page.locator('#version').textContent({ timeout: 500 }).catch(() => ''); }, { timeout: 40000 }).toBe(ui('nav.version', { v: version }));
-    expect(page.url()).toBe(`${site.url}${LANG}/#quiz`); expect(await onScreen(page)).toEqual(screen);
+    expect(page.url()).toBe(`${site.url}${LANG}/#quiz`); expect(await onScreen(page, OLD)).toEqual(screen);
     expect(site.errors).toEqual([]);
   });
 }

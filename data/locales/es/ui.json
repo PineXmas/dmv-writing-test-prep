@@ -108,7 +108,7 @@
   "showAnswers": "Ver respuestas",
   "legend": "Leyenda",
   "legendSign": "Señal o marca en el pavimento basada en el modelo oficial",
-  "legendScene": "Imagen de situación solo ilustrativa, no es una imagen oficial del DMV",
+  "legendScene": "Imagen de una situación, solo ilustrativa; no es una imagen oficial del DMV",
   "topic": "Tema",
   "pickTopic": "Elegir temas",
   "allTopics": "Todos",
@@ -124,7 +124,7 @@
   "withPicture": "Con imagen",
   "common": "Frecuentes",
   "dmvSample": "Muestra del DMV",
-  "scene": "Imagen de situación",
+  "scene": "Imagen de una situación",
   "signPicture": "Señal basada en el modelo oficial",
   "needBoth": "\"Más errores\" y \"Muchos errores\" funcionan después de contestar preguntas.",
   "needWrong": "Todavía no tiene errores, así que \"Más errores\" y \"Muchos errores\" no se pueden usar.",
@@ -169,8 +169,8 @@
   "weakTopics": "Temas con más errores",
   "later": "Aparecerá después de hacer un examen.",
   "none": "Todavía no hay preguntas.",
-  "lineRight": "Contestada: {n} · Errores: {i} ({p}%) · Última vez: correcta",
-  "lineWrong": "Contestada: {n} · Errores: {i} ({p}%) · Última vez: incorrecta",
+  "lineRight": "Respuestas: {n} · Errores: {i} ({p}%) · Última vez: correcta",
+  "lineWrong": "Respuestas: {n} · Errores: {i} ({p}%) · Última vez: incorrecta",
   "streak": "· {n} correctas seguidas"
  },
  "numbers": {
@@ -194,7 +194,7 @@
   "counts": "{a} preguntas en {b} temas: {d} aparecen en un examen de muestra del DMV y {e} tienen imagen. {c} están marcadas como \"Frecuentes\" porque aparecen en un examen de muestra del DMV o en al menos 2 series de preguntas compartidas por quienes tomaron el examen.",
   "how": "Sobre las preguntas",
   "method": "Las preguntas se basan en el manual del automovilista, exámenes de muestra del DMV y series de preguntas de la comunidad. Las respuestas están verificadas con el manual del automovilista.",
-  "pictures": "Las señales, luces y marcas se basan en modelos oficiales; las imágenes de situación son solo ilustrativas. Ninguna es una imagen oficial del DMV.",
+  "pictures": "Las señales, luces y marcas se basan en modelos oficiales; las imágenes de situaciones son solo ilustrativas. Ninguna es una imagen oficial del DMV.",
   "unofficial": "Este es un sitio de práctica no oficial y no pertenece al DMV de California. Si hay alguna diferencia, lo que cuenta es lo que digan el manual del automovilista y el DMV."
  },
  "lock": {
@@ -310,7 +310,7 @@
  "art": {
   "caption": {
    "scene": "Imagen solo ilustrativa",
-   "sign": "Basado en el modelo oficial"
+   "sign": "Basada en el modelo oficial"
   },
   "words": {
    "you": "Usted",

@@ -122,5 +122,10 @@ Automatic, on GitHub, no AI but the one reading in step 5.
 4. The questions about the test itself (tries, waiting time) say "examen escrito" too; the handbook's quotes keep "teórico".
 5. The seven fixes in the table above, "Estacionar" to "Continuar aquí".
 
+## Built differently
+- On a phone 360 px wide, "Ocultar respuestas" was cut off by a few pixels; its two buttons have less empty space at their sides now, and look the same in Vietnamese and English.
+- "Clima y emergencias" is the topic's name, so it takes two lines.
+- The AI reader read the 76 Spanish texts new or changed since the check of Dec 27 and flagged 8. Seven are changed (one wrong gender, "Basada en el modelo oficial"; one unclear explanation, #118; five only more natural). "Terminar y calificar" stays as approved: it is Moodle's word.
+
 ## Usage
 $6 to $15 for steps 1 to 6, and $3 to $8 for step 7: milestone 3 used about $21 to $30, and most of its parts are reused. *This is a low-confidence hypothesis to explore, not a confirmed fact.* I report after step 4.

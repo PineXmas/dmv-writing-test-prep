@@ -1936,7 +1936,7 @@
    "b": "Dejarlo en neutral (N) para que el vehículo no dé un tirón hacia adelante al arrancar otra vez",
    "c": "Dejar las llantas delanteras rectas, a lo largo del borde, para salir más fácil del espacio"
   },
-  "explain": "Ponga el freno de estacionamiento. Luego deje un automático en estacionamiento (P) y uno manual con un cambio puesto, no en neutral.",
+  "explain": "Ponga el freno de estacionamiento. Luego deje la transmisión automática en estacionamiento (P) o la manual con un cambio puesto, no en neutral.",
   "ref": {
    "page": 27,
    "section": "Estacionamiento en cuesta",

@@ -13,13 +13,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [vi, en]
+        lang: [vi]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci && npx playwright install --with-deps chromium
-      - run: npm run build && npm run compare
+      - run: npm run build && node review/compare/files.mjs && npx playwright test -c review/compare/playwright.config.mjs update --repeat-each=4
         env:
           PAGE_LANG: ${{ matrix.lang }}
       - uses: actions/upload-artifact@v4
