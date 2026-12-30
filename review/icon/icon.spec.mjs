@@ -12,7 +12,7 @@ for (const look of ['light', 'dark']) test(`pencil ${look}`, async ({ page }) =>
   for (const v of V) { await wear(page, v); await page.screenshot({ path: `review/out/P-first-${look}-${v || 'today'}.png`, animations: 'disabled' }); }
   await wear(page); await page.locator('#go-rand').click(); const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click();
   await page.locator('nav.tabs button[data-v="home"]').click(); await page.locator('#toast-x').click();
-  for (const v of V) { await wear(page, v); await page.screenshot({ path: `review/out/P-resume-${look}-${v || 'today'}.png`, animations: 'disabled' }); }
+  for (const v of [...V, 'A2', 'C2']) { await wear(page, v); await page.screenshot({ path: `review/out/P-resume-${look}-${v || 'today'}.png`, animations: 'disabled' }); }
 });
 for (const lang of ['vi', 'en', 'es']) test(`room ${lang}`, async ({ page }) => {
   const out = []; await page.goto(pageOf(lang)); await fonts(page); await lay(page);
