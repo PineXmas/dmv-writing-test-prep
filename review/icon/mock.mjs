@@ -23,8 +23,8 @@ const light = ok => {
 };
 // The icon's hills and road.
 const hills = `<svg class="hills" viewBox="0 0 356 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<path class="h1" d="M0 120V62Q58 22 120 58T236 46T356 34V120Z"/><path class="h2" d="M0 120V80Q62 54 126 76T250 70T356 62V120Z"/><rect class="h3" y="84" width="356" height="36"/>
-<path class="rd" d="M162 84h32l58 36H104z"/><path class="ed" d="M164.500 84h1.800L112 120h-5zM189.700 84h1.800L249 120h-5z"/><path class="ye" d="M177.300 87h1.400l.4 6h-2.200zM176.700 97h2.600l.7 9h-4zM175.700 111h4.600l.8 9h-6.200z"/></svg>`;
+<path class="h1" d="M0 120V54C60 32 112 42 162 60C216 78 264 38 356 22V120Z"/><path class="h2" d="M0 120V70C52 56 112 60 172 71C240 82 292 56 356 50V120Z"/><rect class="h3" y="76" width="356" height="44"/>
+<path class="rd" d="M160 76h36l70 44H90z"/><path class="ed" d="M162.500 76h2L99 120h-6zM191.500 76h2L263 120h-6z"/><path class="ye" d="M177.200 79h1.600l.5 6h-2.600zM176.400 89h3.200l.8 9h-4.800zM175.200 102h5.600l1 10h-7.600z"/></svg>`;
 // A plain pencil in the colours of the icon's.
 const pencil = `<svg class="pencil" viewBox="0 0 64 64" aria-hidden="true"><defs>${G('py', ['#ffe47d', '#f2a900'])}${G('pw', ['#fff0d2', '#f3c788'])}</defs><g transform="rotate(38 32 32)" stroke-linejoin="round"><path d="M23 5h18v36L32 59 23 41z" fill="#232a27" stroke="#232a27" stroke-width="6"/><path d="M23 5h18v7H23z" fill="#ff7a63"/><path d="M23 14h18v26H23z" fill="url(#py)"/><path d="M23 42h18L32 59z" fill="url(#pw)"/><path d="M28.300 52h7.400L32 59z" fill="#5b4a36"/><path d="M27 18v13" stroke="#fff" stroke-opacity=".85" stroke-width="2.600" stroke-linecap="round"/></g></svg>`;
 
@@ -32,14 +32,15 @@ export const CSS = `
 .appicon,.hills,.pencil,.tlight,.bigicon{display:none}
 /* 1 title */
 .t-title .appicon{display:block;width:40px;height:40px;border-radius:10px;flex:none;margin-right:6px}
-@media(max-width:399.98px){.t-title body:not(.testing,.onresult) header .wrap{grid-template-columns:auto 1fr auto!important}
+@media(max-width:374.98px){.t-title .appicon{display:none}}
+@media(min-width:375px) and (max-width:479.98px){.t-title body:not(.testing,.onresult) header .wrap{display:grid;grid-template-columns:auto 1fr auto!important;gap:0}
 .t-title body:not(.testing,.onresult) header .appicon{grid-area:1/1;align-self:center;margin-right:10px}.t-title body:not(.testing,.onresult) header .brand{grid-area:1/2}
-.t-title body:not(.testing,.onresult) #go-theme{grid-area:1/3!important}.t-title body:not(.testing,.onresult) #go-lang{grid-area:2/2!important}}
+.t-title body:not(.testing,.onresult) #go-theme{grid-area:1/3!important;align-self:start;margin-top:-10px}.t-title body:not(.testing,.onresult) #go-lang{grid-area:2/2!important;justify-self:start;margin:-4px 0 -9px;position:relative}.t-title #v-home{min-height:calc(100dvh - 156px)}}
 .t-title body.testing .appicon,.t-title body.onresult .appicon{display:none}
 /* 2 picker */
 .t-picker .bigicon{display:block;width:104px;height:104px;border-radius:24px;margin:0 auto 12px}.t-picker .picker .bubbles{display:none}
 /* 3 signal strip */
-.t-strip #qdots:not(.bar){padding:3px 7px;border:2px solid transparent;background:linear-gradient(160deg,#3d4844,#171d1b) padding-box,linear-gradient(160deg,#ffe06a,#f2a900) border-box;box-shadow:0 0 0 1.5px #232a27}
+.t-strip #qdots:not(.bar){padding:3.5px 7.5px;border:1.5px solid transparent;background:linear-gradient(160deg,#3d4844,#171d1b) padding-box,linear-gradient(160deg,#ffe06a,#f2a900) border-box;box-shadow:0 0 0 1.5px #232a27}
 .t-strip #qdots:not(.bar) i.ok{background:${lamp(check, GREEN)};box-shadow:none}
 .t-strip #qdots:not(.bar) i.no{background:${lamp(cross, RED)};box-shadow:none}
 .t-strip #qdots:not(.bar) i.cur{background:${lamp(shine, YELLOW)};box-shadow:0 0 6px rgb(255 200 40 / .75)}

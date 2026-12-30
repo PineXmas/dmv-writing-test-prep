@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { BANK, byText, pageOf, tooWide, ui } from '../../tests/lib/app.mjs';
 import { lay, wear } from './mock.mjs';
 mkdirSync('review/out', { recursive: true });
-const SET = ['title', 'picker', 'strip', 'hills', 'result', 'pencil', 'lane'];
+const SET = ['title', 'picker', 'strip', 'hills', 'result'];
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => { let s = 20261221; Math.random = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; }); });
 const fonts = page => page.evaluate(() => document.fonts.ready.then(() => 1));
 const answer = async (page, ok) => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${ok ? q.answer : (q.answer + 1) % q.options.length}"]`).click(); };
@@ -38,8 +38,8 @@ for (const look of ['light', 'dark']) {
 }
 for (const lang of ['vi', 'en', 'es']) test(`room ${lang}`, async ({ page }, info) => {
   const out = [], phone = info.project.name === 'phone'; await page.goto(pageOf(lang)); await fonts(page); await lay(page);
-  for (const width of phone ? [320, 360, 375, 384, 390, 399, 400, 412, 430] : [760, 1280]) { await page.setViewportSize({ width, height: 800 });
+  for (const width of phone ? [320, 360, 375, 384, 399, 400, 412, 430, 479, 480, 520] : [760, 1280]) { await page.setViewportSize({ width, height: 800 });
     for (const t of [[], ['title']]) { await wear(page, ...t); const m = await page.evaluate(() => { const lines = s => { const r = document.createRange(); r.selectNodeContents(document.querySelector(s)); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size; }; return { title: lines('header h1'), sub: lines('#subtitle'), header: +document.querySelector('header').getBoundingClientRect().height.toFixed(1) }; });
-      out.push(JSON.stringify({ lang, width, t: t[0] || 'today', ...m, wide: await tooWide(page) })); if (t[0] && [320, 360, 412, 1280].includes(width)) await page.screenshot({ path: `review/out/${info.project.name}-room-${width}-${lang}.png`, clip: { x: 0, y: 0, width, height: 200 } }); } }
+      out.push(JSON.stringify({ lang, width, t: t[0] || 'today', ...m, wide: await tooWide(page) })); if (t[0] && [375, 412, 480, 1280].includes(width)) await page.screenshot({ path: `review/out/${info.project.name}-room-${width}-${lang}.png`, clip: { x: 0, y: 0, width, height: 200 } }); } }
   writeFileSync(`review/out/room-${info.project.name}-${lang}.txt`, out.join('\n'));
 });
