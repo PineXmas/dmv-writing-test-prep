@@ -22,7 +22,7 @@
   "themeTip": "Claro / oscuro",
   "language": "Cambiar idioma",
   "languageFailed": "No se pudo cargar {name}. Inténtelo de nuevo cuando tenga conexión.",
-  "edition": "Clase C. Manual del DMV {year}",
+  "subtitle": "Licencia Clase C, estado de California",
   "version": "Versión {v}"
  },
  "common": {

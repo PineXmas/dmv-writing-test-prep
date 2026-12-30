@@ -22,7 +22,7 @@
   "themeTip": "Sáng / tối",
   "language": "Đổi ngôn ngữ",
   "languageFailed": "Chưa tải được {name}. Thử lại khi có mạng.",
-  "edition": "Hạng C. Sổ tay lái xe {year}",
+  "subtitle": "Bằng lái hạng C, bang California",
   "version": "Phiên bản {v}"
  },
  "common": {

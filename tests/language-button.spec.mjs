@@ -29,7 +29,7 @@ const measure = page => page.evaluate(() => {
   const go = document.getElementById('go-lang'), g = go.getBoundingClientRect(), shown = !!document.querySelector('header h1').checkVisibility();
   // What answers a tap at the four corners and the edges of the button's tap area.
   const covered = [[5, 5], [g.width - 5, 5], [5, g.height - 5], [g.width - 5, g.height - 5], [g.width / 2, 2], [g.width / 2, g.height - 2]].filter(([x, y]) => !go.contains(document.elementFromPoint(g.left + x, g.top + y)));
-  return { face: box('#go-lang .names'), go: box('#go-lang'), theme: box('#go-theme'), header: box('header'), covered, ...(shown && { title: { ...box('header h1'), lines: lines('header h1'), words: words('header h1') }, small: { ...box('#edition'), lines: lines('#edition') } }) };
+  return { face: box('#go-lang .names'), go: box('#go-lang'), theme: box('#go-theme'), header: box('header'), covered, ...(shown && { title: { ...box('header h1'), lines: lines('header h1'), words: words('header h1') }, small: { ...box('#subtitle'), lines: lines('#subtitle') } }) };
 });
 const WIDTHS = { phone: [320, 360, 384, 399, 400, 412], desktop: [760, 1280] };
 test('its place: under 400 px a line of its own under the title, everywhere else left of the sun/moon', async ({ page }, info) => {
@@ -69,6 +69,11 @@ test('Luyện thi with room to spare: the settings line stays above the tab bar,
   for (const width of [360, 384, 412]) { await page.setViewportSize({ width, height: 844 }); const [line, bar] = await Promise.all(['.footset', 'nav.tabs'].map(s => page.locator(s).boundingBox())); expect(line.y + line.height, `${width} px`).toBeLessThanOrEqual(bar.y); }
 });
 
+test('the small line: the license, then the state after a comma, and no handbook year to keep up to date', async ({ page }) => {
+  await page.goto(PAGE); const line = page.locator('#subtitle');
+  await expect(line).toHaveText(ui('nav.subtitle')); await expect(line).toHaveText(/ C\b[^,]*, [^,]*\bCalifornia$/); await expect(line).not.toHaveText(/\d/);
+});
+
 test('very large text: the title takes more lines, and both buttons stay whole', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(PAGE); await page.addStyleTag({ content: 'html{font-size:26px}' });
   for (const width of page.viewportSize().width > 760 ? [760] : [320, 412]) { await page.setViewportSize({ width, height: 844 }); const m = await measure(page); expect(m.covered).toEqual([]); expect(m.theme.right).toBeLessThanOrEqual(width); expect(m.go.right <= m.theme.left + 1 || m.go.top >= m.theme.bottom - 1).toBe(true); }
@@ -77,7 +82,7 @@ test('very large text: the title takes more lines, and both buttons stay whole',
 test('its look: every language\'s own name, this page\'s one showing; clear in light and dark; the small line no longer names the language', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(PAGE);
   await expect(button(page).locator('.names > *')).toHaveText(NAMES); await shows(page, name(0)); await expect(button(page).locator('svg')).toHaveCount(0); await expect(page.locator('#i-globe')).toHaveCount(0);
-  await expect(page.locator('#edition')).not.toContainText(new RegExp(NAMES.join('|'), 'i'));
+  await expect(page.locator('#subtitle')).not.toContainText(new RegExp(NAMES.join('|'), 'i'));
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme });
     expect(await button(page).locator('.names').evaluate(e => {

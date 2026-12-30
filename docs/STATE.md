@@ -5,8 +5,8 @@ What is open and what waits on Pine. The live version is the one in `package.jso
 ## Open tasks
 Milestone 2, the code split ([spec](specs/m2-code-split.md)), is live as 1.28.0. What follows, in Pine's order (Dec 28):
 1. **The code cleanup** from the review of Dec 28 is live as 1.28.2.
-2. **The Spanish version** (milestone 4, [spec](specs/m4-spanish.md)), is live with 1.31.0. Left of it: the README in all three languages on one page (step 7, layout approved Dec 29; names and titles stay). It goes out as 1.32.1 on Pine's word.
-3. **The language button** ([spec](specs/language-button.md)) is released as 1.32.0.
+2. **The Spanish version** (milestone 4, [spec](specs/m4-spanish.md)) is done: the app with 1.31.0, the README in all three languages with 1.32.2. Names and titles stay.
+3. **The language button** ([spec](specs/language-button.md)) is live with 1.32.0, the small line under the title with the state in it with 1.32.1.
 4. **The merge block** (step 8 of the spec), when Pine is home to turn it on. Its docs wait on the branch `claude/m2-code-split-vcl4je`. Until then the [push check](PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live) asks for the same.
 
 **Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).

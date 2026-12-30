@@ -22,7 +22,7 @@
   "themeTip": "Light / dark",
   "language": "Change language",
   "languageFailed": "Couldn't load {name}. Try again when you're online.",
-  "edition": "Class C. Driver's Handbook {year}",
+  "subtitle": "Class C license, State of California",
   "version": "Version {v}"
  },
  "common": {
