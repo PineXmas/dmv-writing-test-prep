@@ -1151,14 +1151,14 @@ button.resume{border-color:var(--warn)}
 .glance .body{padding:0 0 4px;border-radius:13px}
 .body.first{padding:0}
 button{-webkit-tap-highlight-color:transparent}
-header .hico{min-width:44px;border:0}
+header .hico{border:0}
 /* Narrow phones: the language, and under it the sun/moon. Each tap area is 44 high; the two faces sit close together inside them. */
 .stack header{padding:0;position:relative;z-index:1}
 .stack header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:44px auto;align-items:start;gap:0 6px;padding-right:14px}
 .stack .brand{grid-row:1 / 3;padding:16px 0 6px}
 .stack h1.long{font-size:1.24rem}
 .stack header .hico.lb{align-items:flex-end;padding:0 0 1px;height:44px}
-.stack header #go-theme{grid-column:2;height:44px;margin-bottom:-8px;align-items:flex-start;padding-top:1px}
+.stack header #go-theme{grid-column:2;height:44px;margin-bottom:-8px;align-items:flex-start;padding-top:4px}
 .stack .lmenu{top:46px}
 /* The button: a tap area as tall as the sun/moon's, with the face in its middle. */
 header .hico.lb{min-width:44px;margin-left:auto}
@@ -1191,7 +1191,7 @@ const TEXT = { name: { vi: 'Tiếng Việt', en: 'English', es: 'Español' }, co
 const HEIGHT = { 320: 568, 360: 640, 375: 667, 384: 690, 412: 732 }, DESK = { width: innerWidth < 760 ? 748 : 880, height: 330 };
 const WIDTHS = ['320', '360', '384', '412'], STACK = 400; // narrower than this, the two buttons stack
 const root = document.documentElement, system = q => matchMedia(q).matches;
-const state = { lang: 'vi', look: root.dataset.theme || (system('(prefers-color-scheme: dark)') ? 'dark' : 'light'), screen: 'home', width: '360', still: system('(prefers-reduced-motion: reduce)'), pace: '4', change: 'roll', after: 'rest', side: 'center' };
+const state = { lang: 'vi', look: root.dataset.theme || (system('(prefers-color-scheme: dark)') ? 'dark' : 'light'), screen: 'home', width: '360', still: system('(prefers-reduced-motion: reduce)'), pace: '4', change: 'roll', after: 'rest' };
 const css = id => document.getElementById(id).textContent;
 const SYMBOLS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3c3.6 3.4 3.6 14.6 0 18M12 3c-3.6 3.4-3.6 14.6 0 18"/></symbol><symbol id="i-123" viewBox="0 0 24 24"><path d="M3 8.5l2-1.5v10M8.5 9a2 2 0 1 1 3.4 1.4L8.5 17h4M15.5 7h4l-2.4 3.4a2.6 2.6 0 1 1-1.9 4.7"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M19 19v2H6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol></svg>`;
 const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -1199,7 +1199,7 @@ const pressed = l => `lang="${l}" data-lang="${l}" aria-pressed="${l === state.l
 const face = () => `<span class="face name outline" aria-hidden="true"><span class="slot">${LANGS.map(l => `<span lang="${l}">${NAME[l]}</span>`).join('')}</span></span>`;
 
 const app = ({ wide, glance, width }) => {
-  const w = W[state.lang], screen = glance ? 'home' : state.screen, test = screen === 'test', small = !wide && +(width || state.width) < STACK && (!test || state.testStack) ? ` stack ${state.side}` : '';
+  const w = W[state.lang], screen = glance ? 'home' : state.screen, test = screen === 'test', small = !wide && +(width || state.width) < STACK && (!test || state.testStack) ? ' stack' : '';
   if (screen === 'first') {
     const order = [state.lang, ...LANGS.filter(l => l !== state.lang)], lines = k => order.map((l, i) => i || k === 'later' ? `<span lang="${l}">${W[l].picker[k]}</span>` : W[l].picker[k]).join('');
     return `${SYMBOLS}<div class="shell page" lang="${state.lang}"><div class="body first"><form class="picker"><svg class="bubbles" viewBox="0 0 104 76" aria-hidden="true"><path d="M10 3h42a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H26L14 54V43h-4a8 8 0 0 1-8-8V11a8 8 0 0 1 8-8z" fill="var(--sign)"/><path d="M52 23h42a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-4v11L78 63H52a8 8 0 0 1-8-8V31a8 8 0 0 1 8-8z" fill="var(--surface)" stroke="var(--signtx)" stroke-width="3"/><text x="24" y="33" fill="#fff" lang="vi">ă</text><text x="73" y="53" fill="var(--signtx)" lang="en">A</text></svg><h1>${lines('title')}</h1>${LANGS.map(l => `<label lang="${l}"><input type="radio" name="language" value="${l}"${l === state.lang ? ' checked' : ''}><span><b>${NAME[l]}</b><small>${W[l].picker.about}</small></span><i>${ico('check')}</i></label>`).join('')}<button class="btn primary block">${w.picker.go}</button><p class="later">${face()}<span>${lines('later')}</span></p></form></div></div>`;

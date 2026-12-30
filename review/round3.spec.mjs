@@ -3,6 +3,7 @@ import { expect, test as base } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pageOf } from '../tests/lib/app.mjs';
+base.describe.configure({ mode: 'parallel' });
 const FILE = 'file://' + resolve('review/language-banner/round3.html');
 mkdirSync('review/out', { recursive: true });
 const save = (name, o) => writeFileSync(`review/out/${name}.json`, JSON.stringify(o, null, 1)), rows = a => a.map(x => JSON.stringify(x));
@@ -18,7 +19,7 @@ const measure = page => page.evaluate(() => mocks.filter(m => m.host.checkVisibi
   if (q('.picker')) return out;
   const h1 = q('header h1'), lines = e => e.checkVisibility() ? Math.round(box(e).height / parseFloat(getComputedStyle(e).lineHeight)) : 0;
   const go = box(q('#go-lang')), th = box(q('#go-theme')), face = box(q('.face')), moon = box(q('#go-theme svg')), stack = !!q('.stack'), left = h1.checkVisibility() ? tw(h1) : box(q('.hback')), ed = h1.checkVisibility() ? tw(q('.edition')) : left;
-  if (go.height < 44 || th.height < 44 || go.width < 44 || th.width < 44) bad.push(`tap ${go.width}x${go.height} ${th.width}x${th.height}`);
+  if (go.height < 44 || th.height < 44 || go.width < 44 || th.width < 48) bad.push(`tap ${go.width}x${go.height} ${th.width}x${th.height}`);
   if (stack ? go.bottom > th.top + .5 : go.right > th.left + .5) bad.push('tap areas overlap');
   if (!stack && Math.abs(mid(face) - mid(moon)) > 1) bad.push('middle'); if (th.right > F.right + .5) bad.push('moon leaves');
   if (Math.max(left.right, ed.right) > face.left - 2) bad.push('title touches');
@@ -39,7 +40,7 @@ test('widths', async browser => {
   const page = await open(browser), all = {};
   for (const lang of ['vi', 'en', 'es']) { await put(page, { lang }); all[lang] = await page.evaluate(() => {
     const m = mocks[0], shell = () => m.view.querySelector('.shell'), one = () => { const h = m.view.querySelector('h1'), e = m.view.querySelector('.edition'), n = x => Math.round(x.offsetHeight / parseFloat(getComputedStyle(x).lineHeight)); return n(h) === 1 && n(e) === 1; }, from = (cls, size) => { shell().className = 'shell glance' + cls; m.view.querySelector('h1').style.fontSize = size || ''; for (let w = 300; w < 480; w++) { m.host.style.width = w + 'px'; if (one()) return w; } };
-    m.host.style.zoom = 1; return { stack: from(' stack center'), stackSizeOfToday: from(' stack center', m.view.querySelector('h1').classList.contains('long') ? '1.28rem' : '1.5rem'), row: from('') };
+    m.host.style.zoom = 1; return { stack: from(' stack'), stackSizeOfToday: from(' stack', m.view.querySelector('h1').classList.contains('long') ? '1.28rem' : '1.5rem'), row: from('') };
   }); }
   save('widths', all);
 });
@@ -59,8 +60,8 @@ test('moves', async browser => {
 test('pictures', async browser => {
   const page = await open(browser, { deviceScaleFactor: 2 });
   await put(page, { still: true });
-  for (const side of ['center', 'end']) for (const lang of ['vi', 'en', 'es']) { await put(page, { side, lang }); if (side === 'center' || lang === 'vi') await page.locator('#cards').screenshot({ path: `review/out/cards-${lang}-${side}.png` }); }
-  await put(page, { side: 'center', lang: 'es', look: 'dark' }); await page.locator('#cards').screenshot({ path: 'review/out/cards-es-dark.png' });
+  for (const lang of ['vi', 'en', 'es']) { await put(page, { lang }); await page.locator('#cards').screenshot({ path: `review/out/cards-${lang}.png` }); }
+  await put(page, { lang: 'es', look: 'dark' }); await page.locator('#cards').screenshot({ path: 'review/out/cards-es-dark.png' });
   await put(page, { lang: 'vi', look: 'light' }); for (const screen of ['home', 'test', 'first']) { await put(page, { screen }); await page.locator('#full').screenshot({ path: `review/out/full-${screen}.png` }); }
   await put(page, { screen: 'test', testStack: true }); await page.locator('#phone').screenshot({ path: 'review/out/test-stacked.png' });
   const z = await open(browser, { deviceScaleFactor: 4 }); await put(z, { still: true }); for (const w of ['360', '412']) { const b = await z.locator(`#w${w} header`).boundingBox(); await z.screenshot({ path: `review/out/zoom-${w}.png`, clip: { x: b.x + b.width - 150, y: b.y, width: 150, height: b.height + 8 }, fullPage: true }); }
