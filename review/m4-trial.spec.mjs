@@ -42,7 +42,7 @@ const walk = async (page, l, see) => {
   await tab('home'); await see('11-home-note'); await page.locator('#toast-x').click(); await see('12-home-resume');
   await page.locator('#go-numsP').click(); await see('13-busy'); await page.locator('#busy-no').click();
   await page.locator('#go-resume').click(); await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); await see('14-result');
-  await tab('home'); if (await page.locator('#home-sum summary').isVisible()) await page.locator('#home-sum summary').click(); await see('15-home-progress');
+  await tab('home'); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await see('15-home-progress');
   await page.locator('#go-weak').click(); await see('16-weak'); await page.keyboard.press('Escape');
   await page.locator('#go-stats').click(); await see('17-stats'); await page.evaluate(() => scrollTo(0, 700)); await see('18-stats-list');
   await tab('bank'); await see('19-questions'); await page.locator('#b-gfold summary').click(); await page.locator('#b-ftoggle').click(); await see('20-questions-filters');
@@ -72,7 +72,7 @@ for (const width of [390, 360]) test(`walk ${width}`, async ({ browser }, info) 
 });
 
 // The title: which words fit on one line beside the two icons, at 390, 360 and 320.
-const TITLES = ['Práctica del examen escrito del DMV', 'Práctica del examen teórico del DMV', 'Práctica del examen del DMV', 'Práctica del examen DMV', 'Práctica: examen escrito del DMV', 'Examen escrito del DMV', 'Práctica para el DMV', 'DMV Written Test Practice'];
+const TITLES = ['Práctica del examen escrito del DMV', 'Práctica del examen teórico del DMV', 'Práctica del examen del DMV', 'Práctica del examen DMV', 'Práctica: examen del DMV', 'Examen escrito del DMV', 'Práctica para el DMV', 'DMV Written Test Practice'];
 test('titles', async ({ page }, info) => {
   await page.goto(pageOf('es')); await ready(page); const all = [];
   for (const width of info.project.name === 'desktop' ? [1280] : [412, 390, 375, 360, 320]) for (const text of TITLES) {
