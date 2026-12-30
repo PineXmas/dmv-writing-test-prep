@@ -61,13 +61,14 @@ test('no stats: only the untried group, closed, also right after clearing', asyn
   await expect(page.locator('.sgrp')).toHaveCount(1); await expect(group(page, '')).not.toHaveAttribute('open');
 });
 
-test('Back from a question returns to it, with its group open; after it moved, to the top of the list', async ({ page }) => {
+test('Back from a question returns to the same place, with its group open, also after the question moved to another group', async ({ page }) => {
   await open(page, MIXED); await group(page, '').locator('> summary').click(); const far = rows(page, '').nth(80), no = +(await far.getAttribute('data-no'));
   await far.click(); await expect(page.locator('#v-bank')).toBeVisible(); expect(await page.evaluate(() => scrollY)).toBe(0);
   await page.goBack(); await expect(page.locator('#v-stats')).toBeVisible(); await expect(group(page, '')).toHaveAttribute('open', ''); await expect(page.locator(`.srow[data-no="${no}"]`)).toBeInViewport();
   // answered there: it is in another group now
+  const after = await rows(page, '').nth(81).getAttribute('data-no'), y = await page.evaluate(() => scrollY); expect(y).toBeGreaterThan(1000);
   await page.locator(`.srow[data-no="${no}"]`).click(); await page.locator(`#b-list .opt[data-oi="${Q.find(q => q.no === no).answer}"]`).click();
-  await page.goBack(); await expect(group(page, 'g').locator(`.srow[data-no="${no}"]`)).toHaveCount(1); await expect(page.locator('#s-each h2')).toBeInViewport();
+  await page.goBack(); await expect(group(page, 'g').locator(`.srow[data-no="${no}"]`)).toHaveCount(1); await expect(page.locator(`.srow[data-no="${after}"]`)).toBeInViewport();
   // left and opened again the usual way: at the top, the groups as they were
   await page.locator('nav.tabs button[data-v="home"]').click(); await toStats(page); expect(await page.evaluate(() => scrollY)).toBe(0); await expect(group(page, '')).toHaveAttribute('open', '');
   await page.reload(); await expect(page.locator('.sgrp[open]')).toHaveCount(0);

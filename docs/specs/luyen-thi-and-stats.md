@@ -23,7 +23,7 @@ Luyện thi takes less height, and the question list in Thống kê is easy to s
 | A group with no question | Not shown |
 | Answered only once | Just "Sai 1/1 lần" or "Sai 0/1 lần": "Lần cuối" would say the same thing |
 | Old saved data without the last answer | "Lần cuối" is left out (today it says "đúng") |
-| Back from a question | Its group is still open, at the same question. If the question has moved to another group, the page shows the top of the list |
+| Back from a question | Its group is still open, at the same place. That also holds when the answer moved the question to another group (changed while building: the top of the list would be far from the next question) |
 | Leaving Thống kê another way and coming back | Groups stay as left; a reload closes them all |
 | Another tab changes the stats | Counts, groups and scores refresh; open groups stay open and the page doesn't jump. A question may move to another group |
 
@@ -56,7 +56,7 @@ Then pictures for Pine, and live only on Pine's word. No AI review.
 4. **"Đúng liên tiếp"** leaves the list. Pick: yes.
 5. **Groups closed** when the page opens. Pick: yes.
 6. **Empty groups** are hidden, not shown with 0. Pick: yes.
-7. **Back from a question** returns to that question. Today it jumps to the top of the page. Pick: yes, as most apps do.
+7. **Back from a question** returns to that place in the list. Pick: yes, as most apps do.
 8. **"Sai nhiều nhất" on Câu hỏi** keeps its own order, by share. Pick: leave it.
 
 **The Spanish fix (Pine: yes):** two spots on the smallest phones (320 px). The two answer buttons on Preguntas were cut off, and Practicar was 2 px too wide because of the Progreso line.

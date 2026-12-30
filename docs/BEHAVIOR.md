@@ -143,7 +143,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 - **The result page stays** on a reload and on a new visit, until it is left.
 - **Leaving the result page ends the test:** any tab or "‹ Luyện thi" clears its settings. Its own buttons (Làm lại câu sai, Làm đề khác) keep them, however many times.
 - **A started test keeps its settings**, also after a reload, until it ends (its result page is left, or a new test is confirmed over it).
-- **Back from a question opened in Thống kê** returns to that question in its open group; when it has moved to another group, to the top of the list (Pine, Dec 30).
+- **Back from a question opened in Thống kê** returns to the same place in the list, with its group open, also when the answer moved the question to another group (Pine, Dec 30).
 - **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them).
 
 ## Map of pages and moves

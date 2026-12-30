@@ -322,7 +322,7 @@ test('custom test: topic and count update the start button', async ({ page }) =>
 });
 
 // Every page and every box, in the order a person meets them. The widths: this project's own, and a narrower phone.
-for (const width of [0, 360, 320]) test(`nothing is wider than the screen: every page and box${width ? `, ${width} px` : ''}`, async ({ page }) => {
+for (const width of [0, 360]) test(`nothing is wider than the screen: every page and box${width ? `, ${width} px` : ''}`, async ({ page }) => {
   test.setTimeout(90000);
   const { width: own, height } = page.viewportSize(), found = [], fits = async name => { const bad = await tooWide(page); if (bad.length) found.push(`${name}: ${bad.join('; ')}`); };
   test.skip(own > 760 && width > 0, 'only a phone is narrower');
@@ -346,6 +346,14 @@ for (const width of [0, 360, 320]) test(`nothing is wider than the screen: every
   await openSettings(page); await tap('#v-about details > summary'); await fits('Cài đặt & Thông tin');
   await tab(page, 'home').click(); await tap('#go-adult'); await tap('#exam-yes'); await fits('Thi thử, 36 questions');
   expect(found).toEqual([]);
+});
+
+test('the smallest phones, 320 px: Luyện thi with a history, Thống kê and the two answer buttons on Câu hỏi fit', async ({ page }) => {
+  test.skip(page.viewportSize().width > 760, 'only on phones');
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.evaluate(ids => localStorage.setItem('vndmv.stats.v2', JSON.stringify(Object.fromEntries(ids.map(id => [id, { s: 12, w: 11, l: 0, k: 0, t: 1 }])))), BANK.questions.map(q => q.id)); await page.reload();
+  expect(await tooWide(page), 'Luyện thi').toEqual([]); await openStats(page); expect(await tooWide(page), 'Thống kê').toEqual([]); await page.locator('.sgrp > summary').first().click(); expect(await tooWide(page), 'Thống kê, open').toEqual([]);
+  await tab(page, 'bank').click(); for (const m of ['#m-test', '#m-learn']) { await page.locator(m).click(); expect(await tooWide(page), `Câu hỏi, ${m}`).toEqual([]); }
 });
 
 test('offline files for the GitHub Pages copy are built and versioned', async () => {

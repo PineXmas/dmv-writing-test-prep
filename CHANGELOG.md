@@ -6,7 +6,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 A more compact Luyện thi, and a question list in Thống kê that is easy to skim (Pine, Dec 30; [spec](docs/specs/luyen-thi-and-stats.md)). Saved data stays as it was.
 - Luyện thi: the four small buttons have the icon left of the text, so they take about 40% less height.
 - Thống kê, "Xem từng câu": four groups, Hay sai, Sai đôi khi, Ít sai and Chưa làm, each with its count, in place of the sort and filter menus. The questions missed most come first, with the score at the right edge.
-- Back from a question opened there returns to that question.
+- Back from a question opened there returns to the same place in the list.
 - Spanish on the smallest phones (320 px): the two answer buttons on Preguntas are no longer cut off, and Practicar no longer runs off the screen.
 - The old, unused icon file is gone.
 

@@ -56,7 +56,7 @@ const GROUPS = [
   ['', 'level.new'],
 ];
 const mostMissed = (a, b) => st(b.id).w - st(a.id).w || rate(b.id) - rate(a.id) || a.no - b.no;
-let left = null; // the question opened from here: { q, level }
+let leftAt = 0; // how far the page was scrolled when a question was opened from here
 // Nothing after a single try: the score says it.
 const lastTime = x => (x.s < 2 || x.l == null ? '' : t(x.l ? 'stats.lastRight' : 'stats.lastWrong'));
 const row = q => {
@@ -72,7 +72,7 @@ const row = q => {
     b.append(line);
   }
   b.onclick = () => {
-    left = { q, level: level(q.id) };
+    leftAt = window.scrollY;
     openQuestion(q);
   };
   return b;
@@ -111,14 +111,11 @@ $('s-yes').onclick = () => {
   draw();
 };
 
-// Back from a question that was opened here: that question again, or the top of the list when it is in
-// another group now.
+// Back from a question that was opened here: the page is where the person left it (Pine, Dec 30).
 const comeBack = from => {
-  const was = left;
-  left = null;
-  if (from !== 'bank' || !was) return null;
-  const moved = level(was.q.id) !== was.level;
-  return moved ? $('s-each').firstChild : $('s-body').querySelector(`.srow[data-no="${was.q.no}"]`);
+  const y = from === 'bank' ? leftAt : 0;
+  leftAt = 0;
+  return y;
 };
 export const statsPage = {
   tab: 'home',
