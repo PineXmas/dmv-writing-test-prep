@@ -9,7 +9,7 @@ The new app icon goes live, and a few of its drawings show up in the app, so bot
 | Where | What changes |
 |---|---|
 | Title | The small icon (traffic light), 40 px, left of the title and its small line, only on screens 460 px or wider. Narrower, so on phones held upright, the header stays exactly as today |
-| Language page | The icon without the year, 104 px, takes the place of the speech bubbles |
+| Language page | The icon without the year, 104 px (70 on phones under 620 px high), takes the place of the speech bubbles |
 | Lamps in tests of 40 questions or fewer | The icon's red, green and yellow, a thin yellow edge, no glow except on the current one. Same size |
 | Luyện thi, phones | Pale hills and a road above Tiến độ, only where 64 px or more is free. Never on computers |
 | Result | A small traffic light in place of ✓ or ✕: green lamp with ✓ for Đạt, red lamp with ✕ for Chưa đạt. The words stay; the box grows about 10 px |
