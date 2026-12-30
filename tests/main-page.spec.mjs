@@ -38,9 +38,8 @@ test('the picker fits every screen, can be used from the keyboard, and has room 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const s of ['#rows label >> nth=0', '#rows label >> nth=1', '#go']) expect((await page.locator(s).boundingBox()).height).toBeGreaterThanOrEqual(44);
   }
-  const live = liveLanguages(), below = live[(live.indexOf(LANG) + 1) % live.length];
-  await page.keyboard.press('Tab'); await page.keyboard.press('ArrowDown'); await expect(chosen(page)).toHaveText(LANGUAGES[below].name);
-  await page.keyboard.press('Enter'); await app(page, below);
+  await page.keyboard.press('Tab'); await page.keyboard.press('ArrowDown'); await expect(chosen(page)).toHaveText(LANGUAGES[THERE.lang].name);
+  await page.keyboard.press('Enter'); await app(page, THERE.lang);
 });
 
 test('a phone in a language the app doesn\'t have: all are offered in the same order, English chosen', async ({ browser }) => {

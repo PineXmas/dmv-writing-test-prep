@@ -1,6 +1,6 @@
 # Milestone 4: the Spanish version
 
-**Status: draft of Dec 29, 2026. Waits for Pine's answers and OK; nothing is built.**
+**Status: draft of Dec 29, 2026. Question 1 is answered; 2 to 4 and Pine's OK are open. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), 3 English live (done), **4 Spanish live**, 5 Android.
 
 ## Goal
@@ -12,6 +12,7 @@ Everything that works in Vietnamese and English works in Spanish too, beside the
 All rules of the [English version](m3-english.md) hold for Spanish as they are: own address, picker, globe and setting, switching in a test, links, offline ([BEHAVIOR, Languages](../BEHAVIOR.md#languages-pine-dec-25-and-28)). Also:
 - "Español" and a Spanish phrase join the parentheses at the main address (Dec 28).
 - Always "usted", natural wording, no native reader for now (Dec 25 and 27). The search hint is what common apps use (Dec 29).
+- **All Spanish wording is ours to choose** (Dec 29): common terms that Spanish speakers know from common apps. Pine comments on visuals and behavior only, so no Spanish wording goes to Pine as a question.
 - After all three are live: a review of the README and titles. The repo name stays (Dec 28).
 
 ## Questions for Pine
@@ -19,10 +20,10 @@ Pictures: project files, `vietnamese-dmv/review/m4-spanish/`.
 
 | # | Question | My pick | The other choice |
 |---|---|---|---|
-| 1 | "Written test" in Spanish | **"Examen escrito"** (written test), like "Written Test" and "thi viết". The DMV's own Spanish sample tests are titled so, and a large practice site too | "Examen teórico" (theory test), as today: the word in the DMV's Spanish handbook and its June 2026 press release |
+| 1 | "Written test" in Spanish | **Answered (Pine, Dec 29): "examen escrito"** (written test), as the DMV titles its Spanish sample tests | "Examen teórico" (theory test), the handbook's word; its quotes keep it |
 | 2 | Title at the top of the app on a phone (picture 1) | **"Práctica del examen DMV"** (DMV test practice): one line, as you chose for English | The full "Práctica del examen escrito del DMV" (DMV written test practice): two lines. Google, the picker and the home-screen icon's full name use a full name either way |
 | 3 | Search without accent marks | **In every language:** "senal" finds "señal", "bung binh" finds "bùng binh". A mark that is typed counts, so "đèn" finds only "đèn". Google and YouTube work this way too, as far as I know | Spanish only; Vietnamese stays as it is |
-| 4 | An AI reader for the 43 Spanish texts written or changed since the wording check of Dec 27 | **Yes, once:** text only, no browser, about $1 (a guess) | No; the automatic text checks only |
+| 4 | An AI reader for the 74 Spanish texts written or changed since the wording check of Dec 27 | **Yes, once:** text only, no browser, about $1 (a guess) | No; the automatic text checks only |
 
 For question 3, today "senal" finds 0 questions and would find 34; "bung binh" 0 and 3. A short word finds more than one meaning: "den" would find 59 (đèn, đến, đen).
 
@@ -41,17 +42,37 @@ I switched Spanish on in a trial and ran every browser test in it: 434 passed an
 | Search hint | Cut off | "Buscar" (Search) |
 | Page title for Google, 77 letters, limit 70 | Too long | "Práctica del examen escrito del DMV de California en español, gratis" (California DMV written test practice in Spanish, free), 68 |
 | Text for Google, 273 letters, limit 220 | Too long | The English one in Spanish, without the stats: "Práctica gratis en español para el examen escrito Clase C de California: un examen de prueba de 36 preguntas como el real y 205 preguntas verificadas con el Manual del automovilista, con explicaciones. Sin registro." (215) |
-| Handbook note in Ajustes e información, limit 140 | Too long; "PDF" is already gone since 1.30.1 | "Respuestas verificadas con la edición en español más reciente, © DMV 2025. Los números de página son los del manual impreso." (Answers checked against the latest Spanish edition. Page numbers are those of the printed handbook.) |
+| Handbook note on the settings page, limit 140 | Too long; "PDF" is already gone since 1.30.1 | "Respuestas verificadas con la edición en español más reciente, © DMV 2025. Los números de página son los del manual impreso." (Answers checked against the latest Spanish edition. Page numbers are those of the printed handbook.) |
 | Note about a test open in several tabs, on a computer | Its two buttons had different widths | "Continuar aquí" (Continue here) in place of "Continuar en esta pestaña" (Continue in this tab): both 206 px |
 
-The main address becomes "California DMV Written Test Practice (Tiếng Việt, Español)", with the text "California DMV written test practice (Luyện thi viết bằng lái xe California, Práctica del examen escrito del DMV de California)". With "teórico" in question 1, only that word changes; the lengths stay the same.
+The main address becomes "California DMV Written Test Practice (Tiếng Việt, Español)", with the text "California DMV written test practice (Luyện thi viết bằng lái xe California, Práctica del examen escrito del DMV de California)".
+
+## Labels in the words of common apps
+From reading every Spanish label (Pine's standard of Dec 29). The words marked * are the ones that the company named uses in its own Spanish pages; the others are my judgment. All of them were in the trial.
+
+| Where | Now | New |
+|---|---|---|
+| Settings page and its texts | Ajustes (settings, as in Spain) | **Configuración** (settings, as on phones in Latin America: Apple*, Google*) |
+| Theme that follows the phone | Como el dispositivo (like the device) | **Automático** (automatic; Apple*) |
+| Unfinished test, on the home page | Continuar el examen pendiente | **Continuar examen** (continue test) |
+| End a test early | Parar, "¿Parar el examen?", Parar y calificar (stop) | **Terminar**, "¿Terminar el examen?", Terminar y calificar (finish, finish and grade; Moodle*) |
+| Questions, answers hidden | Ponerme a prueba (put me to the test) | **Ocultar respuestas** (hide answers), beside "Ver respuestas" (see answers) |
+| Result: wrong ones | Falladas (missed) | **Incorrectas** (incorrect), beside "Correctas" |
+| Result: do the wrong ones again | Repetir las falladas; test name "Preguntas falladas" | **Repasar errores** (review mistakes); "Repaso de errores". Duolingo calls its review of mistakes "Errores"* |
+| Question levels | Falla poco, Falla a veces, Falla seguido (you miss it often) | **Pocos errores, Algunos errores, Muchos errores** (few, some, many mistakes) |
+| Sorting and stats | Más falladas, Falladas alguna vez, Temas en los que falla seguido | **Más errores, Con errores, Temas con más errores** (most mistakes, with mistakes, topics with the most mistakes) |
+| Lines of history | "Contestada 5 · Fallada 2 (40%) · Última vez fallada" | "Contestada: 5 · Errores: 2 (40%) · Última vez: incorrecta" |
+| Test names at the top of a test | 20 preguntas al azar; 20 preguntas de números clave | **20 aleatorias** (20 random); **20 de números clave** (20 on key numbers), so they fit beside "Terminar" |
+| Slow-network screen | "La conexión está lenta. Todavía no carga…" | "Conexión lenta. Aún no se pudo cargar la versión más reciente." (Slow connection. The latest version couldn't be loaded yet.) |
+
+The hints that repeat these words change with them. "Examen de prueba" (mock test), "Crear examen", "Filtrar", "Restablecer", "Listo", "Borrar" and the rest already read like common apps and stay.
 
 Other labels take one more line than in English, inside their box. The pictures with Spanish words fit. The handbook link and all quotes are the Spanish 2025 edition's.
 
 ## Files and data
 Most is ready since milestone 3; no new part and no new saved data (`vndmv.lang` can also be `es`).
 - `scripts/lib/bank.mjs`: Spanish is live. The build then makes `/es/`, the picker, the lists, the sitemap and the Google lines by itself.
-- `data/locales/es/`: the texts above.
+- `data/locales/es/`: the texts above; `glossary.json` gets the agreed app words, so the text check guards them.
 - `src/js/pages/questions.js`: search without marks (question 3), one small function for all languages.
 - `.github/workflows/ci.yml` and `npm test`: Spanish beside the other two.
 - Tests: see below.
@@ -75,7 +96,7 @@ Each step is its own commit on the branch, all tests green before the next.
 | Step | What | Proof |
 |---|---|---|
 | **1** | Tests first: the gap below, Spanish in the automatic run | the new screen-width test fails on "Estacionamiento" |
-| **2** | Spanish texts, and the AI reader if you say yes to question 4 | text checks, every browser test in Spanish |
+| **2** | Spanish texts (both tables), and the AI reader if you say yes to question 4 | text checks, every browser test in Spanish |
 | **3** | Search without marks | new tests, in each language |
 | **4** | Spanish switched on; main address; docs | all tests in three languages; an update from the real 1.30.1 |
 | **5** | Pictures for Pine | Pine's word, then live as **1.31.0** |
@@ -97,7 +118,7 @@ Automatic, on GitHub, no AI.
 1. The order is Tiếng Việt, English, Español everywhere: the new one last.
 2. The picker's title and its last line show in all three languages, as they do in two today (picture 2). The speech bubbles stay "ă" and "A".
 3. One release for Spanish, because the parts under it are live already.
-4. The questions about the test itself (tries, waiting time) use the same word as question 1; the handbook's quotes keep "teórico".
+4. The questions about the test itself (tries, waiting time) say "examen escrito" too; the handbook's quotes keep "teórico".
 5. The seven fixes in the table above, "Estacionar" to "Continuar aquí".
 
 ## Usage
