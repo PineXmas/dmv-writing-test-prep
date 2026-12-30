@@ -8,7 +8,7 @@ Luyện thi takes less height, and the question list in Thống kê is easy to s
 ## 1. Luyện thi (Pine picked A)
 - In the four small buttons the icon stands left of the text, in today's size. The block goes from 225 to 131 px high on a 384 px phone. Same change on a computer.
 - The green button with its pencil, "Làm tiếp bài dang dở", Tiến độ and the hills stay.
-- Known and accepted with A: "Làm 20 câu số cần nhớ" takes 2 lines at 384 px and 3 at 360. The Spanish label takes 4 at 384 px and 5 at 360 and 320. Nothing is cut off, and the block is still shorter than today.
+- Known and accepted with A: "Làm 20 câu số cần nhớ" takes 2 lines at 384 px and 3 at 360. The Spanish label takes 4 at 384 px and 5 at 360 and 320. Nothing is cut off, and the block is still shorter than today. Under 360 px the icon is a little smaller (30 px instead of 38), so the longest Spanish words fit.
 
 ## 2. Thống kê, "Xem từng câu" (Pine picked E with E3's row)
 - One box with four groups: Hay sai, Sai đôi khi, Ít sai, Chưa làm. Each heading has its shape and color, its name, its count and an arrow, and the whole heading is the button. The headings are the legend, so the separate legend line goes.
