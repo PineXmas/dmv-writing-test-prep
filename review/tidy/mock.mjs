@@ -4,11 +4,7 @@ export const HOME = {
   // Pine's idea: today's tile, the icon moved to the left of the text
   A: `.split .choice{min-height:64px;padding:10px 12px;justify-content:center}.split .choice b{flex-direction:row;align-items:center;gap:10px}.split .choice b .ico{flex:none}`,
   // same, icon box smaller, so the text gets more room
-  B: `.split .choice{min-height:60px;padding:10px 12px;justify-content:center}.split .choice b{flex-direction:row;align-items:center;gap:9px;line-height:1.2}.split .choice b .ico{flex:none;width:20px;height:20px;padding:5px;border-radius:8px}`,
-  // bare icon, no green square
-  C: `.split .choice{min-height:60px;padding:10px 12px;justify-content:center}.split .choice b{flex-direction:row;align-items:center;gap:10px}.split .choice b .ico{flex:none;width:24px;height:24px;padding:0;background:none}`,
-  // one column
-  D: `.split{grid-template-columns:1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}.split .choice{min-height:52px;padding:7px 14px;justify-content:center;border:0;border-radius:0}.split .choice+.choice{border-top:1px solid var(--line)}.split .choice b{flex-direction:row;align-items:center;gap:12px}.split .choice b .ico{flex:none;width:22px;height:22px;padding:6px}.split .choice::after{display:block}`,
+  B: `.split .choice{min-height:60px;padding:10px 8px 10px 10px;justify-content:center}.split .choice b{flex-direction:row;align-items:center;gap:8px}.split .choice b .ico{flex:none;width:20px;height:20px;padding:5px;border-radius:8px}`,
 };
 const LIST = `
 #v-stats details.panel.ritem{margin:0 0 12px;border-radius:14px}
@@ -44,6 +40,7 @@ const LIST = `
 .mk .gb .one:first-child{border-top:0}
 .mk .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
 .mk .hd h2{flex:1 0 auto}
+#v-stats .mk #s-reset{padding-left:0}
 .mk .hd select{max-width:100%;font-size:.88rem;min-height:40px}
 `;
 export const wearHome = (page, v) => page.evaluate(css => { let s = document.getElementById('mock'); if (!s) document.head.append((s = Object.assign(document.createElement('style'), { id: 'mock' }))); s.textContent = css; }, HOME[v]);
@@ -61,21 +58,21 @@ export const wearStats = (page, v, rows, W, open = ['r']) => page.evaluate(([v, 
   const chips = () => { const c = el('div', 'fchips'); W.filters.forEach((f, i) => { const b = el('button', null, f); b.setAttribute('aria-pressed', String(!i)); c.append(b); }); return c; };
   const sortRow = () => { const r = el('label', 'sortrow', W.sort); r.append(sort()); return r; };
   const legend = document.getElementById('s-legend'); legend.removeAttribute('style');
-  const line = (x, { shape, two = true, chev } = {}) => {
+  const line = (x, { shape, two = false, chev } = {}) => {
     const b = el('button', 'one'), tx = el('span', 'tx'), mt = el('span', 'mt');
     tx.append(el('span', two ? 'two' : '', x.q)); mt.append(el('span', null, '#' + x.no));
-    if (x.s) mt.append('·', el('b', null, W.wrong.replace('{i}', x.w).replace('{n}', x.s)), '·', el('span', null, last(x)));
+    if (x.s) mt.append('·', el('b', null, W.wrong.replace('{i}', x.w).replace('{n}', x.s))); if (x.s > 1) mt.append('·', el('span', null, last(x)));
     tx.append(mt); if (shape) b.append(dot(x.lv)); b.append(tx); if (chev) b.append(ico('chev', 'chev')); return b;
   };
   const wrap = el('div', 'mk');
-  if (v === 'A') wrap.append(chips(), sortRow(), legend, ...tried.map(x => line(x, { shape: true, two: false })));
-  if (v === 'B') {
+  if (v === 'C') wrap.append(chips(), sortRow(), legend, ...tried.map(x => line(x, { shape: true, two: false })));
+  if (v === 'D') {
     const cards = el('div', 'cards');
-    for (const x of tried) { const b = el('button', 'one'), tx = el('span', 'tx'), mt = el('span', 'mt'), sc = el('span', 'score'), n = el('b'); tx.append(el('span', 'two', x.q)); mt.append(el('span', null, '#' + x.no), '·', el('span', null, last(x))); tx.append(mt); n.append(dot(x.lv), `${x.w}/${x.s}`); sc.append(n, W.times); b.append(tx, sc); cards.append(b); }
+    for (const x of tried) { const b = el('button', 'one'), tx = el('span', 'tx'), mt = el('span', 'mt'), sc = el('span', 'score'), n = el('b'); tx.append(el('span', '', x.q)); mt.append(el('span', null, '#' + x.no), '·', el('span', null, last(x))); tx.append(mt); n.append(dot(x.lv), `${x.w}/${x.s}`); sc.append(n, W.times); b.append(tx, sc); cards.append(b); }
     wrap.append(chips(), sortRow(), legend, cards);
   }
-  if (v === 'C') {
-    const p = el('div', 'panel mk'), hd = el('div', 'hd'); hd.append(el('h2', null, sum.querySelector('b').textContent), sort()); p.append(hd);
+  if (v === 'E') {
+    const p = el('div', 'panel mk'), hd = el('div', 'hd'); hd.append(el('h2', null, sum.querySelector('b').textContent)); if (open.length) hd.append(sort()); p.append(hd);
     for (const [k, name] of [['r', W.weak], ['y', W.mixed], ['g', W.good], ['', W.new]]) {
       const list = (k ? tried : rows).filter(x => x.lv === k); if (!list.length) continue;
       const on = open.includes(k), h = el('button', 'ghead' + (on ? ' on' : '')); h.append(dot(k), el('b', null, name), el('span', 'cnt', String(list.length)), ico('chev', 'chev')); p.append(h);

@@ -14,21 +14,25 @@ const data = lang => {
   return { S, rows, W: { ...X[lang], filters: ['seen', 'missed', 'all'].map(k => ui('stats.' + k)), sort: ui('stats.sort'), weak: ui('level.weak'), mixed: ui('level.mixed'), good: ui('level.good'), new: ui('level.new') } };
 };
 const save = (page, S) => page.addInitScript(S => localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)), S);
-for (const lang of ['vi', 'en', 'es']) for (const look of lang === 'vi' ? ['light', 'dark'] : ['light']) test(`${lang} ${look}`, async ({ page }, info) => {
-  test.setTimeout(240000); const phone = info.project.name === 'phone', d = data(lang), out = [], P = info.project.name; await page.emulateMedia({ colorScheme: look }); await save(page, d.S);
-  await page.goto(pageOf(lang)); await fonts(page);
-  for (const w of phone ? (look === 'dark' ? [384] : [384, 360, 320]) : [1280]) { await page.setViewportSize({ width: w, height: phone ? 800 : 800 });
-    for (const v of Object.keys(HOME)) { await wearHome(page, v); await page.waitForTimeout(80); await page.screenshot({ path: `review/out/${P}-H-${lang}-${look}-${w}-${v}.png`, animations: 'disabled' });
-      out.push(JSON.stringify({ home: v, lang, w, ...(await page.evaluate(() => { const L = e => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].filter(x => x.height > 10 && x.height < 26).map(x => Math.round(x.top))).size; }; return { grid: Math.round(document.querySelector('.split').getBoundingClientRect().height), lines: [...document.querySelectorAll('.split .choice b')].map(b => L(b.lastChild)), start: Math.round(document.getElementById('go-rand').getBoundingClientRect().height) }; })), wide: await tooWide(page) })); } }
-  await wearHome(page, 'today');
-  for (const w of phone ? (look === 'dark' ? [384] : [384, 320]) : [1280]) for (const v of ['today', 'A', 'B', 'C', 'C0', 'folded']) {
-    await page.setViewportSize({ width: w, height: 800 }); await page.goto(pageOf(lang)); await page.reload(); await fonts(page); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
+const LINES = () => { const L = e => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].filter(x => x.height > 10 && x.height < 26).map(x => Math.round(x.top))).size; }; return { grid: Math.round(document.querySelector('.split').getBoundingClientRect().height), lines: [...document.querySelectorAll('.split .choice b')].map(b => L(b.lastChild)), page: document.documentElement.scrollHeight }; };
+const JOBS = [['phone', 'vi', 'light', 384], ['phone', 'vi', 'dark', 384], ['phone', 'vi', 'light', 360], ['phone', 'vi', 'light', 320], ['phone', 'en', 'light', 384], ['phone', 'en', 'light', 360], ['phone', 'es', 'light', 384], ['phone', 'es', 'light', 360], ['phone', 'es', 'light', 320], ['desktop', 'vi', 'light', 1280]];
+for (const [P, lang, look, w] of JOBS) for (const part of ['H', 'S']) test(`${P} ${lang} ${look} ${w} ${part}`, async ({ page }, info) => {
+  test.skip(info.project.name !== P); test.setTimeout(120000); const phone = P === 'phone', d = data(lang), out = [], height = phone ? 720 : 800, name = `${P}-${part}-${lang}-${look}-${w}`;
+  await page.emulateMedia({ colorScheme: look }); await save(page, d.S); await page.setViewportSize({ width: w, height }); await page.goto(pageOf(lang)); await fonts(page);
+  if (part === 'H') {
+    for (const st of ['plain', 'resume', 'open']) {
+      if (st === 'resume') { await page.locator('#go-rand').click(); for (let i = 0; i < 7; i++) { await page.locator('#qopts .opt').first().click(); await page.locator('#q-next').click(); } await page.locator('nav.tabs button[data-v="home"]').click(); await page.locator('#toast-x').click({ timeout: 1500 }).catch(() => {}); }
+      if (st === 'open' && phone) await page.locator('#home-sum summary').click();
+      for (const v of Object.keys(HOME)) { await wearHome(page, v); await page.waitForTimeout(80); await page.screenshot({ path: `review/out/${name}-${st}-${v}.png`, animations: 'disabled' }); out.push(JSON.stringify({ home: v, st, lang, w, ...(await page.evaluate(LINES)), wide: (await tooWide(page)).length })); }
+    }
+  } else for (const v of lang === 'vi' && w === 384 && look === 'light' ? ['today', 'C', 'D', 'E', 'E0', 'folded'] : w === 360 ? ['E'] : ['today', 'E', 'E0']) {
+    await page.goto(pageOf(lang)); await page.reload(); await fonts(page); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
     if (v !== 'folded') await page.locator('#v-stats details.panel > summary').click();
-    if (!['today', 'folded'].includes(v)) await wearStats(page, v[0], d.rows, d.W, v === 'C0' ? [] : ['r']);
-    await page.waitForTimeout(80); const wide = await tooWide(page), H = await page.evaluate(() => document.documentElement.scrollHeight), top = await page.evaluate(() => { const e = [...document.querySelectorAll('#v-stats > .panel')].at(-1); return Math.round(e.getBoundingClientRect().top + scrollY); });
-    out.push(JSON.stringify({ stats: v, lang, w, pageHeight: H, top, wide })); await page.addStyleTag({ content: 'nav.tabs{position:absolute!important;visibility:hidden}' });
-    const y = phone ? Math.max(0, top - 60) : 0; await page.screenshot({ path: `review/out/${P}-S-${lang}-${look}-${w}-${v}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(H - y, phone ? 1000 : 1400) }, animations: 'disabled' });
-    if (v === 'folded' && phone) await page.screenshot({ path: `review/out/${P}-S-${lang}-${look}-${w}-page.png`, fullPage: true, animations: 'disabled' });
+    if (!['today', 'folded'].includes(v)) await wearStats(page, v[0], d.rows, d.W, v === 'E0' ? [] : ['r']);
+    await page.waitForTimeout(80); const wide = await tooWide(page), top = await page.evaluate(() => { const e = [...document.querySelectorAll('#v-stats > .panel')].at(-1); return Math.round(e.getBoundingClientRect().top + scrollY); });
+    if (phone) await page.addStyleTag({ content: 'nav.tabs{position:absolute!important;visibility:hidden}' });
+    const H = await page.evaluate(() => document.documentElement.scrollHeight); out.push(JSON.stringify({ stats: v, lang, w, pageHeight: H, top, wide }));
+    const y = phone ? Math.max(0, top - 24) : 0; await page.screenshot({ path: `review/out/${name}-${v}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(H - y, phone ? 1000 : 1400) }, animations: 'disabled' });
   }
-  writeFileSync(`review/out/room-${P}-${lang}-${look}.txt`, out.join('\n') + '\n' + JSON.stringify({ levels: ['r', 'y', 'g', ''].map(k => d.rows.filter(x => x.lv === k).length) }));
+  writeFileSync(`review/out/room-${name}.txt`, out.join('\n') + '\n');
 });
