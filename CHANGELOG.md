@@ -2,6 +2,9 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.32.1 — 2026-12-30
+The small line under the title names the state: "Bằng lái hạng C, bang California", "Class C license, State of California", "Licencia Clase C, estado de California" (Pine, Dec 30). The handbook and its year leave it; they stay in Cài đặt & Thông tin and in every answer's reference.
+
 ## 1.32.0 — 2026-12-30
 A green language button takes the globe's place, for people who can't read the page (Pine, Dec 29; [spec](docs/specs/language-button.md)).
 - It shows the language's name, and the names of all languages roll through it: Tiếng Việt, English, Español. A tap stops them and opens the same list as before. They stand still with "reduce motion" on.

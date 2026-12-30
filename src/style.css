@@ -7,7 +7,7 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 14px}
 header{padding:12px 0 6px}
 h1{margin:0;font:800 1.45rem/1.05 var(--cond);letter-spacing:0}
-.edition{color:var(--mute);font-size:.8rem}
+.subtitle{color:var(--mute);font-size:.8rem}
 /* bottom tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5}
 nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -215,7 +215,7 @@ nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;le
 #exam-ask .row{justify-content:flex-end}
 /* redesign mockup (Dec 19): grouped title, two icons top right, test page */
 header .brand{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
-header .brand .edition{font-size:.78rem;line-height:1.2}
+header .brand .subtitle{font-size:.78rem;line-height:1.2}
 header .hico[aria-current=page]{color:var(--signtx)}
 .tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
 body.testing header .brand{display:none}

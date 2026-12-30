@@ -4,7 +4,6 @@ import { FORMATS, HANDBOOK, Q, SOURCE_URLS, topics } from '../questions.js';
 import { keysOf, t } from '../text.js';
 
 const count = f => Q.filter(f).length;
-$('edition').textContent = t('nav.edition', { year: HANDBOOK.year });
 $('a-hb').textContent = t('info.edition', { edition: HANDBOOK.edition });
 $('hb-link').href = HANDBOOK.url;
 $('a-fmt').textContent = t('info.format', {
