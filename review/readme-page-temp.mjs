@@ -13,7 +13,7 @@ for (const [name, width, colorScheme, open] of [['phone', 390, 'light'], ['phone
   }
   if (open) await readme.locator('details').evaluateAll(all => all.forEach(d => { d.open = true; }));
   await page.waitForTimeout(1500);
-  await readme.evaluate(r => { r.style.padding = '24px'; for (const e of document.querySelectorAll('*')) if (!r.contains(e) && /sticky|fixed/.test(getComputedStyle(e).position)) e.style.visibility = 'hidden'; });
+  await readme.evaluate(r => { r.style.padding = innerWidth < 600 ? '16px 0' : '24px'; for (const e of document.querySelectorAll('*')) if (!r.contains(e) && /sticky|fixed/.test(getComputedStyle(e).position)) e.style.visibility = 'hidden'; });
   console.log(name, 'too wide:', await readme.evaluate(r => [...r.querySelectorAll('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => `${e.tagName} ${e.scrollWidth}/${e.clientWidth}`)));
   await readme.screenshot({ path: `review/out/github-${name}.png` }); await page.close();
 }
