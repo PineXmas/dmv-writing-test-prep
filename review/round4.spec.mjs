@@ -47,7 +47,7 @@ const watch = async (page, i, ms) => { const t0 = Date.now(), log = []; while (D
 test('moves', async browser => {
   const page = await open(browser, { viewport: { width: 1280, height: 1000 } }), log = await watch(page, 0, 14500); expect(log.at(-1).name).toBe('Tiếng Việt'); expect(log.filter(x => x.run).at(-1).t).toBeLessThan(13500); expect(new Set(log.filter(x => !x.run).map(x => x.name)).size).toBe(3);
   await put(page, { still: true });
-  for (const n of ['N1', 'N2', 'N3']) { const i = +n[1] - 1;
+  for (const n of ['N1', 'N2', 'N3']) { const i = +n[1] - 1; await page.locator('#' + n).evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(200);
     // each button answers all over its area, up to the edges
     for (const sel of ['#go-lang', '#go-theme']) { const r = await page.locator(`#${n} ${sel}`).boundingBox(); for (const [x, y] of [[5, 5], [5, r.height - 5], [r.width - 5, 5], [r.width / 2, r.height - 2]]) expect(await page.evaluate(([i, x, y, sel]) => !!mocks[i].view.elementFromPoint(x, y)?.closest(sel), [i, r.x + x, r.y + y, sel]), `${n} ${sel} ${x} ${y}`).toBe(true); }
     await page.locator(`#${n} #go-lang`).click(); await expect(page.locator(`#${n} #lang-list`)).toBeVisible(); await page.locator(`#${n}`).screenshot({ path: `review/out/list-${n}.png` }); await page.keyboard.press('Escape');
