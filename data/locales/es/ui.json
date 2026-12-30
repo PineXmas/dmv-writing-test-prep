@@ -1,16 +1,16 @@
 {
  "app": {
-  "title": "Práctica del examen DMV",
-  "name": "Práctica del examen escrito del DMV de California",
+  "title": "Práctica del examen teórico del DMV",
+  "name": "Práctica del examen teórico del DMV de California",
   "short": "Examen DMV"
  },
  "head": {
-  "title": "Práctica del examen escrito del DMV de California en español, gratis",
-  "description": "Práctica gratis en español para el examen escrito Clase C de California: un examen de prueba de 36 preguntas como el real y {n} preguntas verificadas con el Manual del automovilista, con explicaciones. Sin registro.",
-  "shareTitle": "Práctica del examen escrito del DMV de California en español",
-  "shareImage": "Página principal del sitio de práctica del examen escrito del DMV en español",
-  "appDescription": "Exámenes de prueba y preguntas en español para el examen escrito Clase C de California, verificados con el Manual del automovilista de California.",
-  "anyLanguage": "Práctica del examen escrito del DMV de California"
+  "title": "Práctica del examen teórico del DMV de California en español, exámenes gratis",
+  "description": "Práctica gratis en español para el examen teórico de la licencia de manejar Clase C de California: examen de prueba de 36 preguntas como el real y {n} preguntas verificadas con el Manual del automovilista, con explicaciones y estadísticas de lo que más falla. Sin registro.",
+  "shareTitle": "Práctica del examen teórico del DMV de California en español",
+  "shareImage": "Página principal del sitio de práctica del examen teórico del DMV en español",
+  "appDescription": "Exámenes de prueba y preguntas en español para el examen teórico Clase C de California, verificados con el Manual del automovilista de California.",
+  "anyLanguage": "Práctica del examen teórico del DMV de California"
  },
  "nav": {
   "label": "Menú principal",
@@ -22,7 +22,7 @@
   "themeTip": "Claro / oscuro",
   "language": "Cambiar idioma",
   "languageFailed": "No se pudo cargar {name}. Inténtelo de nuevo cuando tenga conexión.",
-  "edition": "Clase C, español. Manual del DMV {year}",
+  "edition": "Clase C, español. Manual del automovilista {year}",
   "version": "Versión {v}"
  },
  "common": {
@@ -100,7 +100,7 @@
   "quote": "El manual dice:"
  },
  "bank": {
-  "search": "Buscar",
+  "search": "Buscar texto o número",
   "searchLabel": "Buscar preguntas",
   "filter": "Filtrar",
   "mode": "Modo",
@@ -186,7 +186,7 @@
  },
  "info": {
   "handbook": "Manual del automovilista de California",
-  "edition": "Respuestas verificadas con la edición en español más reciente, {edition}. Los números de página son los del manual impreso.",
+  "edition": "Las respuestas están verificadas con la edición en español, {edition}, la más reciente disponible. Los números de página son los impresos en el manual del automovilista.",
   "openHandbook": "Abrir el manual del automovilista en español (PDF)",
   "realTest": "El examen real",
   "format": "El DMV pide 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
@@ -201,7 +201,7 @@
   "title": "Este examen está abierto en varias pestañas",
   "text": "Hágalo en una sola pestaña a la vez.",
   "home": "Ir a Practicar",
-  "here": "Continuar aquí"
+  "here": "Continuar en esta pestaña"
  },
  "busy": {
   "title": "Tiene un examen sin terminar",
@@ -271,7 +271,7 @@
  },
  "picker": {
   "title": "Elija su idioma",
-  "about": "Práctica del examen escrito del DMV",
+  "about": "Práctica del examen teórico del DMV",
   "go": "Continuar",
   "later": "Cámbielo cuando quiera con este icono."
  },
@@ -282,7 +282,7 @@
   "speed": "Velocidad",
   "scanning": "Observación y distancia",
   "freeway": "Autopistas, rebases y vueltas",
-  "parking": "Estacionar",
+  "parking": "Estacionamiento",
   "lights": "Luces y claxon",
   "weather": "Mal tiempo y emergencias",
   "sharing": "Compartir la vía",
@@ -297,7 +297,7 @@
   "DMV3": "Examen de muestra 3 del DMV, en vietnamita (en línea)",
   "DMV4": "Examen de muestra 4 del DMV, en vietnamita (en línea)",
   "D5S": "DMV DL 5S VI (folleto de 2014, en vietnamita)",
-  "QZ": "Quizlet: serie completa del examen escrito de California (en vietnamita, hacia 2020)",
+  "QZ": "Quizlet: serie completa del examen teórico de California (en vietnamita, hacia 2020)",
   "WOW": "WOW Law Group: 150 preguntas + 14 exámenes (en vietnamita, mayo de 2026)",
   "DUS": "dmvcalifornia.us: examen 1 en vietnamita",
   "WG": "Wayground: “CA DMV practice questions” (en inglés)",
