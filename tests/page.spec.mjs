@@ -960,7 +960,7 @@ test('the README has a start button and one closed part per language, with the r
   const parts = readme.split('<details>').slice(1).map(s => s.split('</details>')[0]);
   expect(parts.length).toBe(BUILT.length); // <details open> would be one part less
   const part = parts[BUILT.indexOf(LANG)], name = LANGUAGES[LANG].name, all = (re, s) => [...s.matchAll(re)].map(m => m[1]);
-  expect(part).toContain(`<summary><h3>${name}</h3></summary>`);
+  expect(part).toContain(`<summary><b>${name}</b></summary>`);
   expect(readme.replace(/alt="[^"]*"/g, '').split(name).length - 1, `${name} once on the page`).toBe(1);
   const [button] = all(new RegExp(`<a href="${homepage}${LANG}/">(.*?)</a>`, 'g'), readme), [words] = all(/alt="([^"]+)"/g, button);
   expect(readFileSync(resolve(all(/src="([^"]+)"/g, button)[0]), 'utf8')).toContain(`>${words}</text>`);

@@ -23,7 +23,7 @@ Práctica del examen escrito del DMV de California
 <p align="center"><img width="660" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/languages.png" alt="The app on three phones: a test result in Vietnamese, the main page in English, and a question with its explanation in Spanish"></p>
 
 <details>
-<summary><h3>Tiếng Việt</h3></summary>
+<summary><b>Tiếng Việt</b></summary>
 
 **Ôn thi lý thuyết bằng lái xe California hạng C, miễn phí.** Không cần đăng ký. Mở trên điện thoại hay máy tính đều làm được ngay.
 
@@ -40,9 +40,9 @@ Práctica del examen escrito del DMV de California
 
 <table>
 <tr>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-home.png" alt="Trang chính với các kiểu đề"><br><b>Chọn kiểu đề</b></td>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-test.png" alt="Một câu hỏi vừa trả lời, có đáp án và giải thích"><br><b>Làm bài, xem giải thích</b></td>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-result.png" alt="Kết quả bài thi và các câu sai"><br><b>Xem kết quả, làm lại câu sai</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-home.png" alt="Trang chính với các kiểu đề"><br><b>Chọn kiểu đề</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-test.png" alt="Một câu hỏi vừa trả lời, có đáp án và giải thích"><br><b>Làm bài, xem giải thích</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/vi-result.png" alt="Kết quả bài thi và các câu sai"><br><b>Xem kết quả, làm lại câu sai</b></td>
 </tr>
 </table>
 
@@ -51,7 +51,7 @@ Práctica del examen escrito del DMV de California
 </details>
 
 <details>
-<summary><h3>English</h3></summary>
+<summary><b>English</b></summary>
 
 **Free practice for the California Class C written test.** No sign-up. Works right away on a phone or a computer.
 
@@ -68,9 +68,9 @@ Práctica del examen escrito del DMV de California
 
 <table>
 <tr>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-home.png" alt="Main page with the kinds of tests"><br><b>Choose a test</b></td>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-test.png" alt="A question just answered, with the right answer and why"><br><b>Answer and read why</b></td>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-result.png" alt="A test result with the missed questions"><br><b>See your result, redo missed questions</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-home.png" alt="Main page with the kinds of tests"><br><b>Choose a test</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-test.png" alt="A question just answered, with the right answer and why"><br><b>Answer and read why</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/en-result.png" alt="A test result with the missed questions"><br><b>See your result, redo missed questions</b></td>
 </tr>
 </table>
 
@@ -79,7 +79,7 @@ Práctica del examen escrito del DMV de California
 </details>
 
 <details>
-<summary><h3>Español</h3></summary>
+<summary><b>Español</b></summary>
 
 **Práctica gratis para el examen escrito Clase C de California.** Sin registro. Funciona de inmediato en el teléfono o la computadora.
 
@@ -96,9 +96,9 @@ Práctica del examen escrito del DMV de California
 
 <table>
 <tr>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-home.png" alt="Página principal con los tipos de examen"><br><b>Elija un examen</b></td>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-test.png" alt="Una pregunta recién contestada, con la respuesta y la explicación"><br><b>Conteste y lea la explicación</b></td>
-<td align="center"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-result.png" alt="El resultado de un examen y las preguntas incorrectas"><br><b>Vea su resultado y repase los errores</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-home.png" alt="Página principal con los tipos de examen"><br><b>Elija un examen</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-test.png" alt="Una pregunta recién contestada, con la respuesta y la explicación"><br><b>Conteste y lea la explicación</b></td>
+<td align="center" width="33%"><img width="220" src="https://pinexmas.github.io/dmv-writing-test-prep/readme/es-result.png" alt="El resultado de un examen y las preguntas incorrectas"><br><b>Vea su resultado y repase los errores</b></td>
 </tr>
 </table>
 
