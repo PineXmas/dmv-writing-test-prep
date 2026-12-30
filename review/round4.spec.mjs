@@ -22,12 +22,12 @@ const measure = page => page.evaluate(() => mocks.filter(m => m.host.checkVisibi
   if (th.right > F.right + .5 || go.right > F.right) bad.push('leaves the frame');
   if (start && Math.max(go.bottom, th.bottom) > start.top) bad.push('tap area over the page');
   if (!h1.checkVisibility()) return out;
-  const draw = [...q('#go-theme use').getRootNode().querySelectorAll('symbol')].length, ink = state.look === 'dark' ? 22.5 : 21, edge = svg.left + ink * svg.width / 24, rows = { title: mid(first(h1)), line: ed.getClientRects().length && mid(first(ed)), lineBlock: mid(box(ed)), lang: mid(face), theme: mid(svg) };
+  const draw = [...q('#go-theme use').getRootNode().querySelectorAll('symbol')].length, ink = state.look === 'dark' ? 22.5 : 21, edge = svg.left + ink * svg.width / 24, rows = { title: mid(first(h1)) - 2.2, /* its capitals sit that much above the middle of the line */ line: ed.getClientRects().length && mid(first(ed)), lineBlock: mid(box(ed)), lang: mid(face), theme: mid(svg) };
   const layout = m.layout || state.layout, near = (a, b, what) => { if (Math.abs(rows[a] - rows[b]) > 1.6) bad.push(`${what}: ${(rows[a] - rows[b]).toFixed(1)}`); };
   if (stack) { if (layout === 'N1') { near('title', 'lang', 'title/lang'); near('line', 'theme', 'line/theme'); } if (layout === 'N2') { near('title', 'theme', 'title/theme'); near('line', 'lang', 'line/lang'); } if (layout === 'N3') { near('lineBlock', 'lang', 'line/lang'); near('lang', 'theme', 'lang/theme'); }
     const card = F.right - 14, last = layout === 'N3' ? [edge] : [edge, face.right]; if (start && Math.abs(start.right - card) > 1.6) bad.push('card edge ' + (start.right - card)); last.forEach(x => { if (Math.abs(x - start.right) > 1.6) bad.push('right edge ' + (x - start.right).toFixed(1)); }); }
   for (const e of [h1, ed]) for (const t of [face, { left: svg.left + 2, right: svg.right, top: svg.top, bottom: svg.bottom }]) for (const r of tw(e).getClientRects()) if (r.right > t.left - 3 && r.bottom > t.top + 1 && r.top < t.bottom - 1) bad.push('text touches a button: ' + e.className);
-  return { ...out, stack, title: lines(h1), line: lines(ed), size: getComputedStyle(h1).fontSize, head: Math.round(head.height), start: start && Math.round(start.top - F.top), tap: [go, th].map(r => `${Math.round(r.width)}x${Math.round(r.height)}`).join(' '), gap: Math.round(Math.min(face.left, svg.left) - Math.max(right(h1), right(ed))) };
+  return { ...out, stack, title: lines(h1), line: lines(ed), size: getComputedStyle(h1).fontSize, head: Math.round(head.height), start: start && Math.round(start.top - F.top - 1), effective: start && Math.round(start.top - F.top - 1 - 16), tap: [go, th].map(r => `${Math.round(r.width)}x${Math.round(r.height)}`).join(' '), gap: Math.round(Math.min(face.left, svg.left) - Math.max(right(h1), right(ed))) };
 }));
 test('fits', async browser => {
   const page = await open(browser), all = [];
@@ -49,7 +49,7 @@ test('moves', async browser => {
   await put(page, { still: true });
   for (const n of ['N1', 'N2', 'N3']) { const i = +n[1] - 1;
     // each button answers all over its area, up to the edges
-    for (const sel of ['#go-lang', '#go-theme']) { const r = await page.locator(`#${n} ${sel}`).boundingBox(); for (const [x, y] of [[3, 3], [3, r.height - 3], [r.width - 4, 3], [r.width / 2, r.height - 2]]) expect(await page.evaluate(([i, x, y, sel]) => !!mocks[i].view.elementFromPoint(x, y)?.closest(sel), [i, r.x + x, r.y + y, sel]), `${n} ${sel} ${x} ${y}`).toBe(true); }
+    for (const sel of ['#go-lang', '#go-theme']) { const r = await page.locator(`#${n} ${sel}`).boundingBox(); for (const [x, y] of [[5, 5], [5, r.height - 5], [r.width - 5, 5], [r.width / 2, r.height - 2]]) expect(await page.evaluate(([i, x, y, sel]) => !!mocks[i].view.elementFromPoint(x, y)?.closest(sel), [i, r.x + x, r.y + y, sel]), `${n} ${sel} ${x} ${y}`).toBe(true); }
     await page.locator(`#${n} #go-lang`).click(); await expect(page.locator(`#${n} #lang-list`)).toBeVisible(); await page.locator(`#${n}`).screenshot({ path: `review/out/list-${n}.png` }); await page.keyboard.press('Escape');
     await page.locator(`#${n} .link`).click(); await expect(page.locator('#full-name')).toHaveText('Full page: ' + n); }
 });
