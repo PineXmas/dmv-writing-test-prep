@@ -1294,7 +1294,7 @@ const draw = m => {
 };
 const fit = () => {
   for (const m of mocks) { const w = m.wide ? DESK.width : +state.width, room = m.wide || m.glance ? m.host.parentElement.clientWidth : m.host.parentElement.parentElement.clientWidth; m.host.style.zoom = Math.min(1, (room - 2) / w).toFixed(4); }
-  for (const m of mocks.filter(m => m.glance)) { const h = m.view.querySelector('h1'), n = Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight)); const e = m.view.querySelector('.edition'), top = Math.round(m.view.querySelector('.start').offsetTop + m.view.querySelector('main').offsetTop - 16); m.note.textContent = `Title on ${n === 1 ? 'one line' : 'two lines'} · ${top} px high`; }
+  for (const m of mocks.filter(m => m.glance)) { const h = m.view.querySelector('h1'), n = Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight)); const e = m.view.querySelector('.edition'), top = Math.round(m.view.querySelector('.start').offsetTop - 16); m.note.textContent = `Title on ${n === 1 ? 'one line' : 'two lines'} · ${top} px high`; }
 };
 const mark = () => {
   root.dataset.look = state.look;
