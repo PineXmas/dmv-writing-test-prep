@@ -23,7 +23,7 @@ export const CSS = `
 .p-E #go-rand>div{position:relative;padding-bottom:9px;margin-bottom:-3px}.p-E #go-rand>div::after{content:"";position:absolute;left:0;right:4px;bottom:-3px;height:5px;background:${line} left/100% 100% no-repeat}
 .p-E #go-rand>div::before{content:"";position:absolute;right:-23px;bottom:-6px;width:32px;height:32px;background:${steep} center/contain no-repeat;z-index:1}
 /* another picture on Tu tao de, so there is one pencil */
-.slid #go-custom use{display:none}.slid #go-custom .ico{background:none;position:relative}.slid #go-custom b::before{content:"";position:absolute;left:20px;top:20px;width:26px;height:26px;background:currentColor;color:var(--signtx);-webkit-mask:${sliders} center/contain;mask:${sliders} center/contain}
+.slid #go-custom use{display:none}.slid #go-custom b{position:relative}.slid #go-custom b::before{content:"";position:absolute;left:6px;top:6px;width:26px;height:26px;background:currentColor;color:var(--signtx);-webkit-mask:${sliders} center/contain;mask:${sliders} center/contain}
 /* the title icon beside two lines, the language button staying on the right */
 .ticon{display:none}.p-T .ticon{display:block;width:40px;height:40px;flex:none;margin-right:6px}
 `;
