@@ -57,7 +57,8 @@ const GROUPS = [
 ];
 const mostMissed = (a, b) => st(b.id).w - st(a.id).w || rate(b.id) - rate(a.id) || a.no - b.no;
 let left = null; // the question opened from here: { q, level }
-const lastTime = x => (x.s < 2 || x.l == null ? '' : t(x.l ? 'stats.lastRight' : 'stats.lastWrong')); // one try: the score says it
+// Nothing after a single try: the score says it.
+const lastTime = x => (x.s < 2 || x.l == null ? '' : t(x.l ? 'stats.lastRight' : 'stats.lastWrong'));
 const row = q => {
   const x = st(q.id),
     b = el('button', 'srow'),
@@ -110,12 +111,14 @@ $('s-yes').onclick = () => {
   draw();
 };
 
-// Back from a question that was opened here: that question again, or the top of the list when it is in another group now.
+// Back from a question that was opened here: that question again, or the top of the list when it is in
+// another group now.
 const comeBack = from => {
   const was = left;
   left = null;
   if (from !== 'bank' || !was) return null;
-  return level(was.q.id) === was.level ? $('s-body').querySelector(`.srow[data-no="${was.q.no}"]`) : $('s-each').firstChild;
+  const moved = level(was.q.id) !== was.level;
+  return moved ? $('s-each').firstChild : $('s-body').querySelector(`.srow[data-no="${was.q.no}"]`);
 };
 export const statsPage = {
   tab: 'home',
