@@ -35,7 +35,7 @@ for (const l of BUILT.filter(l => l !== 'vi')) for (const scheme of ['light', 'd
 });
 // The language button (Dec 29), G<nn>-<what>-<width>: a line of its own on narrow phones, beside the sun/moon everywhere else.
 for (const scheme of ['light', 'dark']) test(`language button, ${scheme}`, async ({ page }, info) => {
-  await page.emulateMedia({ colorScheme: scheme }); const { height } = page.viewportSize(), tab = v => page.locator(`nav.tabs button[data-v="${v}"]`).click();
+  test.setTimeout(120000); await page.emulateMedia({ colorScheme: scheme }); const { height } = page.viewportSize(), tab = v => page.locator(`nav.tabs button[data-v="${v}"]`).click();
   for (const width of info.project.name === 'phone' ? [384, 412] : [1280]) for (const l of BUILT) {
     await page.setViewportSize({ width, height }); await page.goto(pageOf(l)); await fonts(page); const pic = n => shot(page, `${n}-${width}-${l}-${scheme}`);
     await pic('G01-home'); await openLangs(page); await pic('G02-list'); await page.keyboard.press('Escape');

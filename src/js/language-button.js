@@ -17,7 +17,7 @@ let shown = own,
   inView = false,
   wait = ROLL_MS.first,
   timer = 0;
-const staysHome = () => stopped || lessMotion.matches || names.length < 2;
+const staysHome = () => names.length === 1 || stopped || lessMotion.matches;
 const waits = () => !inView || document.hidden;
 
 const rollTo = next => {
