@@ -35,7 +35,7 @@ const measure = page => page.evaluate(() => mocks.filter(f => f.figure.checkVisi
 
 test('fits', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 }); await open(page); const all = [];
-  for (const look of ['light', 'dark']) for (const screen of ['home', 'test']) for (const width of ['320', '360', '412']) for (const lang of ['vi', 'en', 'es']) for (const device of lang === 'vi' ? ['en', 'es'] : [lang === 'en' ? 'es' : 'vi']) {
+  for (const look of ['light', 'dark']) for (const screen of ['home', 'test']) for (const width of ['320', '360', '375', '384', '412']) for (const lang of ['vi', 'en', 'es']) for (const device of lang === 'vi' ? ['en', 'es'] : [lang === 'en' ? 'es' : 'vi']) {
     await put(page, { look, screen, width, lang, device });
     for (const m of await measure(page)) if (look === 'light' || m.bad.length) all.push({ look, screen, width, lang, device, ...m });
   }
@@ -58,7 +58,7 @@ test('app today', async ({ page }) => {
 });
 test('page itself', async ({ page }) => {
   const all = [];
-  for (const width of [320, 360, 384, 412, 760, 1000, 1280]) { await page.setViewportSize({ width, height: 800 }); await open(page); for (const w of ['320', '360', '412']) { await put(page, { width: w }); all.push(await page.evaluate(([width, w]) => ({ width, w, over: document.documentElement.scrollWidth - width, zoom: mocks.slice(0, 2).map(f => f.host.style.zoom) }), [width, w])); } }
+  for (const width of [320, 360, 384, 412, 760, 1000, 1280]) { await page.setViewportSize({ width, height: 800 }); await open(page); for (const w of ['320', '360', '384', '412']) { await put(page, { width: w }); all.push(await page.evaluate(([width, w]) => ({ width, w, over: document.documentElement.scrollWidth - width, zoom: mocks.slice(0, 2).map(f => f.host.style.zoom) }), [width, w])); } }
   save('page', all.map(x => JSON.stringify(x))); expect(all.filter(x => x.over > 0)).toEqual([]);
 });
 const on = (page, i) => page.evaluate(i => { const s = mocks[i].view.querySelector('.slot'); return { name: [...s.children].filter(x => x.classList.contains('on')).map(x => x.textContent), running: s.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length }; }, i);

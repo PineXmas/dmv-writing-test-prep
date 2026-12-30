@@ -62,8 +62,8 @@ dt{font-weight:600;font-size:.92rem}dd{margin:0;font-size:.92rem}
 <details class="more" id="more"><summary>More options</summary><div>
 <fieldset><legend>Colors</legend><div class="seg" data-set="look"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></fieldset>
 <fieldset><legend>Screen</legend><div class="seg" data-set="screen"><button data-v="home">Home</button><button data-v="test">Test</button></div></fieldset>
-<fieldset><legend>Phone width</legend><div class="seg" data-set="width"><button data-v="320">320</button><button data-v="360">360</button><button data-v="412">412</button></div></fieldset>
-<label class="check"><input type="checkbox" id="still">Reduced motion (as set on the phone)</label>
+<fieldset><legend>Phone width</legend><div class="seg" data-set="width"><button data-v="320">320</button><button data-v="360">360</button><button data-v="384">384</button><button data-v="412">412</button></div></fieldset>
+<label class="check"><input type="checkbox" id="still">Reduced motion</label>
 </div></details>
 </div>
 <div id="ideas"></div>
@@ -1102,15 +1102,15 @@ button{-webkit-tap-highlight-color:transparent}
 .slot>span{grid-area:1/1;text-align:center;visibility:hidden}
 .slot>span.on{visibility:visible}
 /* A: beside the globe */
-header .hico.a{display:inline-flex;gap:8px;min-width:0;padding:0 11px 0 0}
-.a .slot{font-size:.8rem;line-height:1.25;font-weight:600;color:var(--signtx);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 0}
-.a .slot>span{padding:0 10px}
+header .hico.a{display:inline-flex;gap:6px;min-width:0;padding:0 10px 0 0}
+.a .slot{font-size:.76rem;line-height:1.25;font-weight:600;color:var(--signtx);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 0}
+.a .slot>span{padding:0 8px}
 /* B: under the globe. The moon keeps its line with the globe. */
-.idea-b header .hico{min-width:44px;align-self:center}
-.idea-b header .hico.b{flex-direction:column;gap:1px;min-width:0;padding:0 1px;min-height:48px}
+.idea-b header .hico{min-width:44px;border:0}
+.idea-b header .hico.b{flex-direction:column;gap:1px;min-width:0;padding:0;border:0;min-height:44px}
 .idea-b header #go-theme .ico{margin-bottom:16px}
 .b .slot{font-size:.74rem;line-height:15px;font-weight:600;color:var(--signtx)}
-.idea-b header .wrap{gap:0;padding-right:4px}.idea-b header .brand{margin-right:4px}
+.idea-b header .wrap{gap:0}
 /* C: the names in a row */
 .langs{display:flex;align-items:center;margin:0 0 -8px -8px}
 .langs button{border:0;background:none;min-height:44px;padding:0 8px;font-size:.92rem;color:var(--signtx);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
@@ -1126,13 +1126,13 @@ header .langs{margin:0 0 0 auto}header .langs~#go-lang{margin-left:0}
 </script>
 <script>
 const W = JSON.parse(document.getElementById('data').textContent), LANGS = ['vi', 'en', 'es'], NAME = { vi: 'Tiếng Việt', en: 'English', es: 'Español' };
-const HEIGHT = { 320: 568, 360: 640, 412: 732 }, DESK = { width: 880, height: 330 };
+const HEIGHT = { 320: 568, 360: 640, 375: 667, 384: 690, 412: 732 }, DESK = { width: innerWidth < 760 ? 748 : 880, height: 330 };
 const OFFER = { vi: 'Tiếp tục bằng tiếng Việt?', en: 'Continue in English?', es: '¿Continuar en español?' }, CLOSE = { vi: 'Đóng', en: 'Close', es: 'Cerrar' };
 const IDEAS = {
   a: { name: 'A. Moving banner', text: 'The language names slide through a small fixed box beside the globe, one after another.', facts: {
-    'On a phone': 'The box takes the title’s room, so the title and the line under it wrap.', Movement: 'Keeps going until someone taps it.', Shows: 'On every page except the test.' } },
+    'On a phone': 'The box takes the title’s room: the title and the line under it wrap.', Movement: 'Keeps going until someone taps it. With reduced motion set on the phone, the current language stands still.', Shows: 'On every page except the test.' } },
   b: { name: 'B. Moving name under the globe', text: 'The same movement, in the globe’s own space.', facts: {
-    'On a phone': 'The title keeps its room.', Movement: 'Each name slides by once when the app opens, in under 5 seconds. The current language then stays.', Shows: 'On every page except the test.' } },
+    'On a phone': 'The title stays as it is today.', Movement: 'Each name slides by once when the app opens, in under 5 seconds. The current language then stays. With reduced motion, nothing moves.', Shows: 'On every page except the test. It moves only when the app opens.' } },
   c: { name: 'C. All names in a row', text: 'All languages are visible all the time, and one tap switches.', facts: {
     'On a phone': 'A row of its own under the title. The rest moves down.', Movement: 'None.', Shows: 'On the home page. On a computer, beside the globe.' } },
   d: { name: 'D. Offer in the phone’s language', text: 'A bar asks, in the phone’s own language, whether to switch. It shows only when that language differs from the page.', facts: {
