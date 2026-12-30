@@ -12,7 +12,7 @@ const DATA = join(dirname(fileURLToPath(import.meta.url)), '../../data');
 export const LANGUAGES = {
   vi: { name: 'Tiếng Việt', locale: 'vi_VN', live: true },
   en: { name: 'English', locale: 'en_US', live: true },
-  es: { name: 'Español', locale: 'es_US', live: false },
+  es: { name: 'Español', locale: 'es_US', live: true },
 };
 export const liveLanguages = () => Object.keys(LANGUAGES).filter(l => LANGUAGES[l].live);
 
