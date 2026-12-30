@@ -1162,15 +1162,16 @@ header .hico{border:0}
 .S header #go-theme{grid-area:theme;height:44px;min-width:48px;margin:-12px -12px -10px 0;justify-self:end;justify-content:flex-end;padding:0 9px 0 0;z-index:1}
 .S header #go-theme.sun{padding-right:10.5px}
 .S .edition #go-lang{margin-left:0}
-.S header .wrap:has(h1.long) #go-theme{padding-bottom:4px}
+.S:not(.W) header .wrap:has(h1.long) #go-theme{padding-bottom:4px}
 .S .edition .hico.lb{height:44px;min-height:44px;min-width:48px;align-self:flex-start;margin:0 0 -18px;padding:0;align-items:flex-start;border:0;font-weight:600}
 .S .edition .hico.lb{z-index:2;border-radius:0}
 .face.in{color:var(--signtx);padding:0 7px;gap:4px;border-radius:999px}
 .S .face.in{margin-top:2px}
 .in .slot{font-size:.76rem;line-height:22px;font-weight:600}
 .in .down{width:8px;height:8px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.in.e1{border:1.5px solid currentColor}.in.e1 .slot{line-height:20px}.S .in.e1{margin-top:1.5px}
-.in.e2{background:color-mix(in srgb,var(--signtx) 14%,transparent);border-radius:7px}
+.in{border:1.5px solid transparent}.in .slot{line-height:20px}.S .face.in{margin-top:1.5px}
+.in.e1{border-color:currentColor}
+.in.e2{background:#c9ead5;border-radius:7px}:host([data-theme=dark]) .in.e2{background:color-mix(in srgb,var(--signtx) 22%,transparent)}
 .testing .in .slot{line-height:26px}
 .glance main{padding-top:16px}.glance .body{padding-bottom:14px}.glance .start{min-height:76px;align-items:center}.glance .start b{margin:0;font-size:1.32rem}
 header .hico.lb{min-width:44px;margin-left:auto}
@@ -1215,7 +1216,7 @@ const DOWN = '<svg class="down" viewBox="0 0 8 8"><path d="M1 2.5l3 3 3-3"/></sv
 const faceOf = layout => `<span class="face in ${layout.toLowerCase()}" aria-hidden="true"><span class="slot">${LANGS.map(l => `<span lang="${l}">${NAME[l]}</span>`).join('')}</span>${DOWN}</span>`;
 
 const app = ({ wide, glance, layout = state.layout }) => {
-  const w = W[state.lang], screen = glance ? 'home' : state.screen, test = screen === 'test', inLine = !test, small = inLine ? ' S' : '', [level, book] = w.nav.edition.replace('{year}', '2025').replace(/, [^.]+\./, '.').split('. ');
+  const w = W[state.lang], screen = glance ? 'home' : state.screen, test = screen === 'test', inLine = !test, small = inLine ? wide ? ' S W' : ' S' : '', [level, book] = w.nav.edition.replace('{year}', '2025').replace(/, [^.]+\./, '.').split('. ');
   if (screen === 'first') {
     const order = [state.lang, ...LANGS.filter(l => l !== state.lang)], lines = k => order.map((l, i) => i || k === 'later' ? `<span lang="${l}">${W[l].picker[k]}</span>` : W[l].picker[k]).join('');
     return `${SYMBOLS}<div class="shell page" lang="${state.lang}"><div class="body first"><form class="picker"><svg class="bubbles" viewBox="0 0 104 76" aria-hidden="true"><path d="M10 3h42a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H26L14 54V43h-4a8 8 0 0 1-8-8V11a8 8 0 0 1 8-8z" fill="var(--sign)"/><path d="M52 23h42a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-4v11L78 63H52a8 8 0 0 1-8-8V31a8 8 0 0 1 8-8z" fill="var(--surface)" stroke="var(--signtx)" stroke-width="3"/><text x="24" y="33" fill="#fff" lang="vi">ă</text><text x="73" y="53" fill="var(--signtx)" lang="en">A</text></svg><h1>${lines('title')}</h1>${LANGS.map(l => `<label lang="${l}"><input type="radio" name="language" value="${l}"${l === state.lang ? ' checked' : ''}><span><b>${NAME[l]}</b><small>${W[l].picker.about}</small></span><i>${ico('check')}</i></label>`).join('')}<button class="btn primary block">${w.picker.go}</button><p class="later">${faceOf(layout)}<span>${lines('later')}</span></p></form></div></div>`;
