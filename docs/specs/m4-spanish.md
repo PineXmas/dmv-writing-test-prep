@@ -1,6 +1,6 @@
 # Milestone 4: the Spanish version
 
-**Status: draft of Dec 29, 2026. Question 1 is answered; 2 to 4 and Pine's OK are open. Nothing is built.**
+**Status: draft of Dec 29, 2026. The four questions are answered; Pine's OK is open. Nothing is built.**
 The five milestones: 1 text (done), 2 code split (done), 3 English live (done), **4 Spanish live**, 5 Android.
 
 ## Goal
@@ -15,17 +15,17 @@ All rules of the [English version](m3-english.md) hold for Spanish as they are: 
 - **All Spanish wording is ours to choose** (Dec 29): common terms that Spanish speakers know from common apps. Pine comments on visuals and behavior only, so no Spanish wording goes to Pine as a question.
 - After all three are live: a review of the README and titles. The repo name stays (Dec 28).
 
-## Questions for Pine
+## Pine's answers (Dec 29)
 Pictures: project files, `vietnamese-dmv/review/m4-spanish/`.
 
-| # | Question | My pick | The other choice |
-|---|---|---|---|
-| 1 | "Written test" in Spanish | **Answered (Pine, Dec 29): "examen escrito"** (written test), as the DMV titles its Spanish sample tests | "Examen teórico" (theory test), the handbook's word; its quotes keep it |
-| 2 | Title at the top of the app on a phone (picture 1) | **"Práctica del examen DMV"** (DMV test practice): one line, as you chose for English | The full "Práctica del examen escrito del DMV" (DMV written test practice): two lines. Google, the picker and the home-screen icon's full name use a full name either way |
-| 3 | Search without accent marks | **In every language:** "senal" finds "señal", "bung binh" finds "bùng binh". A mark that is typed counts, so "đèn" finds only "đèn". Google and YouTube work this way too, as far as I know | Spanish only; Vietnamese stays as it is |
-| 4 | An AI reader for the 74 Spanish texts written or changed since the wording check of Dec 27 | **Yes, once:** text only, no browser, about $1 (a guess) | No; the automatic text checks only |
+| # | Question | Answer |
+|---|---|---|
+| 1 | "Written test" in Spanish | "Examen escrito" (written test), as the DMV titles its Spanish sample tests. The handbook's quotes keep its own "examen teórico" (theory test) |
+| 2 | Title at the top of the app on a phone (picture 1) | One line: "Práctica del examen DMV" (DMV test practice). Google, the picker and the home-screen icon's full name use a full name |
+| 3 | Search without accent marks | In every language: "senal" finds "señal", "bung binh" finds "bùng binh". A mark that is typed counts, so "đèn" finds only "đèn" |
+| 4 | An AI reader for the Spanish texts written or changed since the wording check of Dec 27 (74 so far) | Yes, once, and only when all Spanish wording is final. Text only, no browser, about $1 (a guess) |
 
-For question 3, today "senal" finds 0 questions and would find 34; "bung binh" 0 and 3. A short word finds more than one meaning: "den" would find 59 (đèn, đến, đen).
+For answer 3: today "senal" finds 0 questions and would find 34; "bung binh" 0 and 3. A short word finds more than one meaning: "den" would find 59 (đèn, đến, đen).
 
 ## What changes for people
 - **New person, main address:** three languages in the picker (picture 2). A phone in Spanish has Español selected.
@@ -73,7 +73,7 @@ Other labels take one more line than in English, inside their box. The pictures 
 Most is ready since milestone 3; no new part and no new saved data (`vndmv.lang` can also be `es`).
 - `scripts/lib/bank.mjs`: Spanish is live. The build then makes `/es/`, the picker, the lists, the sitemap and the Google lines by itself.
 - `data/locales/es/`: the texts above; `glossary.json` gets the agreed app words, so the text check guards them.
-- `src/js/pages/questions.js`: search without marks (question 3), one small function for all languages.
+- `src/js/pages/questions.js`: search without marks (answer 3), one small function for all languages.
 - `.github/workflows/ci.yml` and `npm test`: Spanish beside the other two.
 - Tests: see below.
 
@@ -96,16 +96,17 @@ Each step is its own commit on the branch, all tests green before the next.
 | Step | What | Proof |
 |---|---|---|
 | **1** | Tests first: the gap below, Spanish in the automatic run | the new screen-width test fails on "Estacionamiento" |
-| **2** | Spanish texts (both tables), and the AI reader if you say yes to question 4 | text checks, every browser test in Spanish |
+| **2** | Spanish texts (both tables), so the wording is final. If it's easy, "Mal tiempo y emergencias" no longer leaves "y" alone on a line in the topic list (picture 4) | text checks, every browser test in Spanish |
 | **3** | Search without marks | new tests, in each language |
 | **4** | Spanish switched on; main address; docs | all tests in three languages; an update from the real 1.30.1 |
-| **5** | Pictures for Pine | Pine's word, then live as **1.31.0** |
-| **6** | **README and title review**, when Spanish is live: I bring proposals with your choices, such as whether the README stays Vietnamese only | Pine's OK, then its own small release |
+| **5** | The AI reader, once, over all new and changed Spanish texts together. Its fixes go in with a log, and it isn't repeated without Pine's yes | the text checks and all tests again |
+| **6** | Pictures for Pine | Pine's word, then live as **1.31.0** |
+| **7** | **README and title review**, when Spanish is live: I bring proposals with your choices, such as whether the README stays Vietnamese only | Pine's OK, then its own small release |
 
 **If something is wrong after a release:** I undo it as a new version. `/es/` stays as a small page that leads to the main address. One thing needs care: today's code would send someone with Spanish saved to Vietnamese, so that version shows them the picker.
 
 ## Checks that prove it's done
-Automatic, on GitHub, no AI.
+Automatic, on GitHub, no AI but the one reading in step 5.
 1. **Every browser test in all three languages**, side by side: a release still takes about 8 to 10 minutes.
 2. **No screen wider than the phone.** Today's tests missed the topic list, because they compare with a width that grows with the page. They will compare with the phone's real width, on every screen and in every open box.
 3. **Vietnamese and English stay as they are:** their texts don't change, and pictures before and after differ only in the language list, the picker and search results.
@@ -122,4 +123,4 @@ Automatic, on GitHub, no AI.
 5. The seven fixes in the table above, "Estacionar" to "Continuar aquí".
 
 ## Usage
-$6 to $15 for steps 1 to 5, and $3 to $8 for step 6: milestone 3 used about $21 to $30, and most of its parts are reused. *This is a low-confidence hypothesis to explore, not a confirmed fact.* I report after step 4.
+$6 to $15 for steps 1 to 6, and $3 to $8 for step 7: milestone 3 used about $21 to $30, and most of its parts are reused. *This is a low-confidence hypothesis to explore, not a confirmed fact.* I report after step 4.
