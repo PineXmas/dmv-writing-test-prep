@@ -3,35 +3,34 @@ import { test as base, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { BASE } from './base.mjs';
+import { LANG } from '../../tests/lib/app.mjs';
+import { BASE, WAS } from './base.mjs';
 
 const page = d => pathToFileURL(resolve(d, 'index.html')).href;
-export const OLD = page(BASE), NEW = page(process.env.CONTROL ? BASE : 'dist/vi'); // CONTROL=1: 1.28.2 beside itself, to see what the browser alone does
+export const OLD = page(`${BASE}/${LANG}`), NEW = page(`${process.env.CONTROL ? BASE : 'dist'}/${LANG}`); // CONTROL=1: the earlier release beside itself, to see what the browser alone does
 
 // Runs in the page: all that a person or a screen reader could notice, one line per element or text.
-// What 1.30.0 adds on purpose, left out on both sides: the globe with its list, and Ngôn ngữ in Cài đặt.
-// What it moves on purpose, moved on both sides: the dots in the folded Ghi chú, to the middle of their line.
-const MOVED = '.gprev .dot{margin:0!important}';
-const ADDED = ['go-lang', 'lang-list', 'lang-set'], ADDED_KEY = 'vndmv.lang';
-const read = ([ADDED, ADDED_KEY]) => {
+// What changes on purpose, left out on both sides: the two lists of languages, which get Español.
+const CHANGED = ['lang-list', 'lang-set'];
+const read = CHANGED => {
   const out = [];
   // The height of the header matters on the test page only; elsewhere it depends on when the browser says "resize".
   const testing = document.body.classList.contains('testing');
   // An empty class is no class: a late scroll event can leave one behind.
   const walk = (e, d) => {
     if (e.nodeType === 3) { if (e.data.trim()) out.push(' '.repeat(d) + JSON.stringify(e.data)); return; }
-    if (e.nodeType !== 1 || /^(HEAD|SCRIPT|STYLE)$/.test(e.tagName) || ADDED.includes(e.id) || (e.tagName === 'symbol' && e.id === 'i-globe')) return; // files.mjs compares these
+    if (e.nodeType !== 1 || /^(HEAD|SCRIPT|STYLE)$/.test(e.tagName) || CHANGED.includes(e.id)) return; // files.mjs compares these
     const a = [...e.attributes].filter(x => x.name !== 'class' || x.value).filter(x => testing || e !== document.documentElement || x.name !== 'style').map(x => `${x.name}=${JSON.stringify(x.value)}`).sort().join(' ');
     const live = /^(INPUT|SELECT)$/.test(e.tagName) ? ` value=${JSON.stringify(e.value)} checked=${!!e.checked}` : '';
     out.push(`${' '.repeat(d)}<${e.tagName.toLowerCase()} ${a}>${live}${e.disabled ? ' off' : ''}${e === document.activeElement ? ' focus' : ''}`);
     for (const c of e.childNodes) walk(c, d + 1);
   };
   walk(document.documentElement, 0);
-  const saved = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k !== ADDED_KEY) saved[k] = localStorage.getItem(k); }
+  const saved = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); saved[k] = localStorage.getItem(k); }
   return { screen: out, place: { title: document.title, hash: location.hash, steps: history.length, y: Math.round(scrollY) }, saved };
 };
 
-const firstDiff = (a, b) => { let i = 0; while (a[i] === b[i]) i++; return `line ${i}\n  1.28.2: ${a.slice(Math.max(0, i - 2), i + 2).join('\n          ')}\n  new:    ${b.slice(Math.max(0, i - 2), i + 2).join('\n          ')}`; };
+const firstDiff = (a, b) => { let i = 0; while (a[i] === b[i]) i++; return `line ${i}\n  ${WAS}: ${a.slice(Math.max(0, i - 2), i + 2).join('\n          ')}\n  new:    ${b.slice(Math.max(0, i - 2), i + 2).join('\n          ')}`; };
 
 const parsed = text => { try { return JSON.parse(text); } catch { return text; } };
 
@@ -44,15 +43,15 @@ export class Both {
     if (a.screen.join('\n') !== b.screen.join('\n')) return `the page differs at ${firstDiff(a.screen, b.screen)}`;
     if (JSON.stringify(a.place) !== JSON.stringify(b.place)) return `the place differs: ${JSON.stringify(a.place)} / ${JSON.stringify(b.place)}`;
     const keys = [...new Set([...Object.keys(a.saved), ...Object.keys(b.saved)])];
-    for (const k of keys) if (!isDeepStrictEqual(parsed(a.saved[k]), parsed(b.saved[k]))) return `the saved data differs in ${k}:\n  1.28.2: ${a.saved[k]}\n  new:    ${b.saved[k]}`;
-    const [x, y] = this.sides.map(s => s.errors.join()); if (x || y) return `script errors: 1.28.2 "${x}", new "${y}"`;
+    for (const k of keys) if (!isDeepStrictEqual(parsed(a.saved[k]), parsed(b.saved[k]))) return `the saved data differs in ${k}:\n  ${WAS}: ${a.saved[k]}\n  new:    ${b.saved[k]}`;
+    const [x, y] = this.sides.map(s => s.errors.join()); if (x || y) return `script errors: ${WAS} "${x}", new "${y}"`;
   }
   // A few tries, because a timer or a scroll event can reach one page a moment later.
   async retry(what, check) { let bad; for (let k = 0; k < 8; k++) { bad = await check(); if (!bad) return; await new Promise(r => setTimeout(r, 150)); } throw new Error(`${what}: ${bad}`); }
   // saved: false leaves the saved data out; scroll: false when Playwright itself scrolled to reach something, which can end a few pixels apart
   same(what, { scroll = true, saved = true } = {}) {
     return this.retry(what, async () => {
-      const got = await this.do(p => p.evaluate(read, [ADDED, ADDED_KEY]));
+      const got = await this.do(p => p.evaluate(read, CHANGED));
       if (!scroll) for (const s of got) { s.place.y = 0; s.screen = s.screen.map(l => l.startsWith(' <body') ? l.replace(/ ?\bscrolled\b/, '').replace('class=""', '') : l); }
       if (!saved) for (const s of got) s.saved = {};
       return this.compareState(got);
@@ -79,7 +78,7 @@ export class Both {
     if (opt.full) await this.do(p => p.evaluate(() => scrollTo(0, 0)));
     let pics;
     try { await this.retry(what, async () => { pics = await this.do(p => (opt.at ? p.locator(opt.at).first() : p).screenshot({ animations: 'disabled', ...(opt.at ? {} : { fullPage: !!opt.full }) })); return pics[0].equals(pics[1]) ? null : `the pixels differ: ${await this.where(pics)}`; }); }
-    catch (e) { for (const [i, n] of ['1.28.2', 'new'].entries()) await base.info().attach(`${what} ${n}.png`, { body: pics[i], contentType: 'image/png' }); throw e; }
+    catch (e) { for (const [i, n] of [WAS, 'new'].entries()) await base.info().attach(`${what} ${n}.png`, { body: pics[i], contentType: 'image/png' }); throw e; }
   }
 }
 
@@ -90,7 +89,7 @@ export async function openBoth(browser, urls, { scheme = 'light', seed = 2026122
     const context = await browser.newContext({ colorScheme: scheme }), errors = [];
     await context.clock.setFixedTime(new Date('2026-12-28T20:00:00Z'));
     await context.addInitScript(random, seed);
-    await context.addInitScript(([ADDED, MOVED]) => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = `${ADDED.map(id => '#' + id).join()}{display:none!important}#go-theme{margin-left:auto!important}${MOVED}`; document.head.append(s); }), [ADDED, MOVED]);
+    await context.addInitScript(CHANGED => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = `${CHANGED.map(id => '#' + id).join()}{display:none!important}`; document.head.append(s); }), CHANGED);
     if (noteStays) await context.addInitScript(() => { const later = window.setTimeout; window.setTimeout = (f, ms, ...a) => later(f, ms === 4000 ? 1e9 : ms, ...a); }); // the 4 s note closes only on a tap
     const watch = p => { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); return p; };
     const page = watch(await context.newPage());

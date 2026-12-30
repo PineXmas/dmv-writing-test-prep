@@ -6,7 +6,7 @@ Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
 - Work on a `claude/...` branch.
 - Edit `src/index.html` (page parts), `src/style.css`, `src/js/`, or the questions and labels in `data/` ([QUESTIONS](QUESTIONS.md#files)).
 - `scripts/build.mjs` makes a folder per live language (`dist/vi/`: the app as one page, its slow-network screen, its manifest) and beside them the files that all languages share: the main page, the offline worker, `version.json` with each page's
-  fingerprint, sitemap, icon and fonts. Which languages are live is set in `scripts/lib/bank.mjs`; `npm run build -- vi en es` adds one that isn't.
+  fingerprint, sitemap, icon and fonts. Which languages are live is set in `scripts/lib/bank.mjs`; `npm run build -- vi en es …` adds one that isn't.
 - In the pages it fills labels, `{{home.random}}` or `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions, all labels and the code from `src/js/` (packed into one script by esbuild) at `/*BANK*/`, `/*UI*/` and `/*SCRIPT*/`,
   and everywhere `__VERSION__`, `__SITE__` (package.json `homepage`) and `__COUNT__`.
 - No words in the code: `t('test.position', { i, n })` asks for a label. A text with a "one" and an "other" form picks by `n`.
@@ -40,7 +40,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 Words, questions and other shared parts of the browser tests are in `tests/lib/`; a test never repeats a label, it asks for its key (`ui('test.next')`).
 
-**Comparison with 1.28.2** (`npm run compare`, by hand; it left CI after 1.30.0, because later versions change words on purpose): `review/compare/` builds 1.28.2 from its commit and runs old and new side by side with the same clock and random numbers. It says where the Vietnamese page differs in any element, word, saved value or pixel, but for the globe and the language setting: all main screens, all questions, three random-tap runs, saves moved from 1.28.2 to the new version and back, and an update of a phone with its offline copy from 1.28.2 and 1.29.0, online, offline and slow, there and back. It also proves that it catches planted mistakes.
+**Comparison with an earlier release** (`npm run compare`, by hand, for one language with `PAGE_LANG`; not in CI, because later versions change things on purpose): `review/compare/` builds the release named in its `base.mjs` (now 1.30.1) from its commit and runs old and new side by side with the same clock and random numbers. It says where the page differs in any element, word, saved value or pixel, but for the lists of languages: all main screens, all questions, three random-tap runs, saves moved to the new version and back, and an update of a phone with its offline copy from 1.28.2, 1.29.0 and 1.30.1, online, offline and slow, there and back. It also proves that it catches planted mistakes.
 
 `npm run check` runs all of the tests above, the browser tests once per live language. CI runs the languages side by side on every push (free on a public repo), and its `check` is green only when all are. Playwright needs a browser, so a
 cloud session without one relies on CI. Every bug found by hand becomes a test before it's fixed.
@@ -58,6 +58,9 @@ A Claude session uses the live site like a person and looks for what a script ca
 - Debug tour: `review/shots.spec.mjs` runs on pushes to `claude/**` and goes to the throwaway `review-shots` branch,
   deleted after 7 days by `review-shots-cleanup.yml`. Its random picks are seeded and animations frozen, so two runs can be
   compared picture by picture to prove a tidy-up changed nothing. Mockups: [UI-UX](UI-UX.md#making-mockups).
+
+## Taking a language back
+As a new version, with the language off in `scripts/lib/bank.mjs`. Its address stays as a small page that leads to the main address (`BACK` in `review/compare/update.spec.mjs`), and people who had it saved must get the picker: today's `saved-language.js` would send them to Vietnamese.
 
 ## Release (only on Pine's word: a push to `main` goes live)
 1. Bump `version` in `package.json` (the only place) and add a `CHANGELOG.md` entry. Update [STATE](STATE.md) if something now waits on Pine or stopped waiting.

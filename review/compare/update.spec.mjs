@@ -3,7 +3,7 @@
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { byText, ui } from '../../tests/lib/app.mjs';
+import { LANG, byText, ui } from '../../tests/lib/app.mjs';
 import { RELEASED } from './base.mjs';
 import { test as base, expect } from './both.mjs';
 
@@ -22,8 +22,8 @@ const test = base.extend({
     const site = { dir: '', down: false, slow: 0, errors: [] }, server = createServer((req, res) => {
       if (site.down) return req.socket.destroy();
       let f = req.url.split('?')[0].replace(/^\/app\//, ''), body;
-            if (!f || f.endsWith('/')) f += 'index.html';
-      try { body = /^(vi|en)\/index/.test(f) && !existsSync(resolve(site.dir, f)) ? BACK : readFileSync(resolve(site.dir, f)); } catch { res.writeHead(404); return res.end(); }
+      if (!f || f.endsWith('/')) f += 'index.html';
+      try { body = /^[a-z]{2}\/index/.test(f) && !existsSync(resolve(site.dir, f)) ? BACK : readFileSync(resolve(site.dir, f)); } catch { res.writeHead(404); return res.end(); }
       setTimeout(() => { res.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); res.end(body); }, f.endsWith('index.html') ? site.slow : 0);
     });
     await new Promise(r => server.listen(0, 'localhost', r));
@@ -41,27 +41,28 @@ const copyOf = (p, v) => expect.poll(() => p.evaluate(() => caches.keys()).catch
 // The older version with its offline copy, at question 4 of a test, which is answered.
 const halfway = async (page, site, OLD) => {
   site.dir = RELEASED[OLD];
-  await page.goto(site.url); await isVersion(page, OLD); await copyOf(page, OLD);
+  await page.goto(existsSync(resolve(site.dir, LANG)) ? `${site.url}${LANG}/` : site.url); await isVersion(page, OLD); await copyOf(page, OLD);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await page.locator('#go-rand').click();
   for (const ok of [true, false, true]) { await answer(page, ok); await page.locator('#q-next').click(); }
   await answer(page, false);
 };
 
-for (const OLD of Object.keys(RELEASED)) {
+const HAD = Object.keys(RELEASED).filter(v => existsSync(resolve(RELEASED[v], LANG)) || LANG === 'vi'); // the releases that had this language
+for (const OLD of HAD) {
   test(`${OLD} to the new version, offline, and back to ${OLD}`, async ({ page, site }) => {
     expect(version).not.toBe(OLD);
     await halfway(page, site, OLD);
     const screen = await onScreen(page), before = await saved(page);
 
-    site.dir = 'dist'; await page.reload(); await isVersion(page, version); expect(page.url()).toBe(`${site.url}vi/#quiz`); await copyOf(page, version);
+    site.dir = 'dist'; await page.reload(); await isVersion(page, version); expect(page.url()).toBe(`${site.url}${LANG}/#quiz`); await copyOf(page, version);
     expect(await onScreen(page)).toEqual(screen); expect(await saved(page)).toEqual(before); // reading never writes
     await page.locator('#q-next').click(); await answer(page, true);
     const after = await saved(page);
     expect(after.quiz.picks.slice(0, 4)).toEqual(before.quiz.picks.slice(0, 4)); expect(Object.keys(after.stats).length).toBe(6); // 5 questions and the format
 
     site.down = true; await page.reload(); await isVersion(page, version); expect((await saved(page)).quiz.i).toBe(4); await expect(page.locator('#v-quiz')).toBeVisible();
-    await page.goto('about:blank'); await page.goto(site.url); await isVersion(page, version); expect(page.url()).toBe(`${site.url}vi/`); site.down = false; // the main address too
+    await page.goto('about:blank'); await page.goto(site.url); await isVersion(page, version); expect(page.url()).toBe(`${site.url}${LANG}/`); site.down = false; // the main address too
     await page.locator('#go-resume').click();
 
     const last = await onScreen(page);
@@ -92,19 +93,21 @@ for (const OLD of Object.keys(RELEASED)) {
     await expect(page.locator('#sw-slow')).toBeVisible({ timeout: 12000 });
     // The small main page comes first, then the app: "Tiếp tục chờ" on every slow screen until it opens.
     await expect.poll(async () => { if (await page.locator('#sw-wait').isVisible().catch(() => false)) await page.locator('#sw-wait').click().catch(() => {}); return page.locator('#version').textContent({ timeout: 500 }).catch(() => ''); }, { timeout: 40000 }).toBe(ui('nav.version', { v: version }));
-    expect(page.url()).toBe(`${site.url}vi/#quiz`); expect(await onScreen(page)).toEqual(screen);
+    expect(page.url()).toBe(`${site.url}${LANG}/#quiz`); expect(await onScreen(page)).toEqual(screen);
     expect(site.errors).toEqual([]);
   });
 }
 
-test('back from English to a version without it: the test goes on in Vietnamese', async ({ page, site }) => {
-  await halfway(page, site, '1.29.0');
+// The newest language of each of these releases isn't in the one before it.
+for (const [OLD, lang] of [['1.29.0', 'en'], ['1.30.1', 'es']]) test(`back from /${lang}/ to ${OLD}, which doesn't have it: the test goes on in Vietnamese`, async ({ page, site }) => {
+  test.skip(LANG !== 'vi');
+  await halfway(page, site, OLD);
   site.dir = 'dist'; await page.reload(); await isVersion(page, version); await copyOf(page, version);
   const before = await saved(page);
-  await page.locator('#go-lang').click(); await page.locator('#lang-list [data-lang="en"]').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en'); await expect(page.locator('#v-quiz')).toBeVisible();
-  site.dir = RELEASED['1.29.0']; await page.reload().catch(() => {}); await isVersion(page, '1.29.0');
+  await page.locator('#go-lang').click(); await page.locator(`#lang-list [data-lang="${lang}"]`).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', lang); await expect(page.locator('#v-quiz')).toBeVisible();
+  site.dir = RELEASED[OLD]; await page.reload().catch(() => {}); await isVersion(page, OLD);
   expect(page.url()).toBe(`${site.url}vi/#quiz`); expect(await saved(page)).toEqual(before);
-  await page.goto('about:blank'); await page.goto(`${site.url}en/`).catch(() => {}); await isVersion(page, '1.29.0'); expect(page.url()).toBe(`${site.url}vi/`); // an English link still leads somewhere
+  await page.goto('about:blank'); await page.goto(`${site.url}${lang}/`).catch(() => {}); await isVersion(page, OLD); expect(page.url()).toBe(`${site.url}vi/`); // a link to it still leads somewhere
   expect(site.errors).toEqual([]);
 });

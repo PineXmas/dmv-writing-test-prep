@@ -2,6 +2,14 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.31.0 — 2026-12-30
+The app in Spanish beside Vietnamese and English, with the same questions, pages and rules (Pine, Dec 29; [spec](docs/specs/m4-spanish.md)).
+- Español joins the globe's list, Ngôn ngữ in Cài đặt and the picker, and has its own address, `/es/`. People who already use the app stay in their language.
+- Search on Câu hỏi finds words with marks when they are typed without, in every language: "bung binh" finds "bùng binh", "senal" finds "señal". A mark that is typed counts, so "đèn" finds only "đèn".
+- Spanish texts: "examen escrito" for the written test, labels in the words of common apps, and shorter ones where they didn't fit.
+- The main address is called "California DMV Written Test Practice (Tiếng Việt, Español)".
+- For developers: a test measures every page and box in every language against the phone's real width; no language can go live without its own test run; `npm run compare` compares with 1.30.1.
+
 ## 1.30.1 — 2026-12-29
 Texts that read like notes from the makers are now written for the person using the app, in every language (Pine, Dec 29). No fact and no right answer changes.
 - Pictures: "Hình tình huống chỉ để minh họa, không phải hình chính thức của DMV" and "Dựa theo mẫu chính thức" in place of "tự vẽ" and "vẽ lại". The filter is called "Hình tình huống".

@@ -30,10 +30,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run static
-      - run: npm run build -- vi en es
-        if: matrix.lang == 'es' # until Spanish is live
-      - run: npm run pictures && npx playwright test
+      - run: npm run static && npm run pictures && npx playwright test
         env:
           PAGE_LANG: ${{ matrix.lang }}
       - uses: actions/upload-artifact@v4

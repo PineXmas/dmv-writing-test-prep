@@ -1,11 +1,12 @@
-// Proves that the comparison notices small mistakes: 1.28.2 against copies of itself with one thing changed.
+// Proves that the comparison notices small mistakes: the earlier release against copies of itself with one thing changed.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { LANG } from '../../tests/lib/app.mjs';
 import { BASE } from './base.mjs';
 import { test, expect, OLD } from './both.mjs';
 
-const html = readFileSync(join(BASE, 'index.html'), 'utf8');
+const html = readFileSync(join(BASE, LANG, 'index.html'), 'utf8');
 const look = async b => {
   await b.shot('home'); await b.do(p => p.locator('#go-rand').click()); await b.shot('question 1');
   await b.do(p => p.locator('#qopts .opt').first().click()); await b.shot('answered');
@@ -23,8 +24,8 @@ const PLANTS = {
   'a line in one drawing': [['points="6,8 114,8 60,104"', 'points="6,8 114,8 60,103"'], 'Câu hỏi: the page differs'],
 };
 for (const [name, [plant, want]] of Object.entries(PLANTS)) test(`catches: ${name}`, async ({ open }, info) => {
-  test.skip(info.project.name !== 'phone');
+  test.skip(info.project.name !== 'phone' || LANG !== 'vi');
   if (plant.length) expect(html.split(plant[0]).length, 'the planted place exists once').toBe(2);
-  const file = join(BASE, `planted-${info.workerIndex}.html`); writeFileSync(file, plant.length ? html.replace(plant[0], () => plant[1]) : html);
+  const file = join(BASE, LANG, `planted-${info.workerIndex}.html`); writeFileSync(file, plant.length ? html.replace(plant[0], () => plant[1]) : html);
   try { const b = await open({}, [OLD, pathToFileURL(file).href]); if (want) await expect(look(b)).rejects.toThrow(want); else await look(b); } finally { rmSync(file); }
 });

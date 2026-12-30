@@ -1,10 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// The new build next to 1.28.2, step by step, in the same browser with the same clock and random numbers.
+// The new build next to the earlier release (WAS in base.mjs), step by step, in the same browser with the same clock and random numbers.
 export default defineConfig({
   testDir: '.', fullyParallel: true, retries: 0, reporter: 'list', outputDir: '../../test-results/compare', timeout: 420_000,
   // Chrome may redraw only the changed part of an old picture, and then edges come out a shade off, differently each time,
-  // also with 1.28.2 beside itself (CONTROL=1). With these it always draws whole pictures, so every pixel can be compared.
+  // also with one version beside itself (CONTROL=1). With these it always draws whole pictures, so every pixel can be compared.
   use: { launchOptions: { args: ['--disable-partial-raster', '--num-raster-threads=1', '--disable-composited-antialiasing'] } },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } },

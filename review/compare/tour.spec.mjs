@@ -2,7 +2,7 @@
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { FIND, byText, topicButton, ui } from '../../tests/lib/app.mjs';
+import { FIND, LANG, byText, topicButton, ui } from '../../tests/lib/app.mjs';
 import { BASE } from './base.mjs';
 import { test, expect } from './both.mjs';
 
@@ -118,11 +118,11 @@ for (const scheme of ['light', 'dark']) {
     for (const p of second) await p.close();
 
     const servers = [], urls = [];
-    for (const [dir, at] of [[BASE, ''], ['dist', 'vi/']]) {
+    for (const [dir, at] of [[BASE, `${LANG}/`], ['dist', `${LANG}/`]]) {
       const s = { slow: false }; servers.push(s);
       s.server = createServer((req, res) => {
         const f = req.url.split('?')[0].replace(/^\/app\//, '').replace(/(^|\/)$/, '$1index.html'); let body; try { body = readFileSync(resolve(dir, f)); } catch { res.writeHead(404); return res.end(); }
-        if (s.slow && f === 'version.json') body = '{"fp":"a-newer-one","pages":{"vi":"a-newer-one"}}';
+        if (s.slow && f === 'version.json') body = JSON.stringify({ fp: 'a-newer-one', pages: { [LANG]: 'a-newer-one' } });
         const send = () => { res.writeHead(200, { 'content-type': { html: 'text/html; charset=utf-8', js: 'text/javascript', svg: 'image/svg+xml' }[f.split('.').pop()] || 'application/octet-stream' }); res.end(body); };
         if (s.slow && f === `${at}index.html`) setTimeout(send, 20000); else send();
       });

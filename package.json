@@ -1,6 +1,6 @@
 {
   "name": "dmv-writing-test-prep",
-  "version": "1.30.1",
+  "version": "1.31.0",
   "private": true,
   "license": "MIT",
   "homepage": "https://pinexmas.github.io/dmv-writing-test-prep/",
@@ -11,7 +11,7 @@
     "format": "prettier --write src/js src/static/sw.js scripts",
     "validate": "node scripts/validate-bank.mjs && node scripts/validate-text.mjs",
     "pictures": "playwright test -c review/readme.config.mjs",
-    "test": "npm run pictures && playwright test && PAGE_LANG=en playwright test",
+    "test": "npm run pictures && playwright test && PAGE_LANG=en playwright test && PAGE_LANG=es playwright test",
     "compare": "node review/compare/files.mjs && playwright test -c review/compare/playwright.config.mjs",
     "static": "node scripts/build.mjs && node scripts/build.test.mjs && prettier --check src/js src/static/sw.js scripts && oxlint src/js src/static/sw.js && node scripts/check-code.mjs && node scripts/check-code.test.mjs && node scripts/validate-bank.mjs && node scripts/validate-bank.test.mjs && node scripts/validate-text.mjs && node scripts/validate-text.test.mjs && node scripts/push-check.test.mjs",
     "check": "npm run static && npm test"
