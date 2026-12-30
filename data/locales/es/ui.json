@@ -186,7 +186,7 @@
  },
  "info": {
   "handbook": "Manual del automovilista de California",
-  "edition": "Las respuestas están verificadas con la edición en español, {edition}, la más reciente. Las páginas citadas son las impresas en el manual del automovilista.",
+  "edition": "Respuestas verificadas con la edición más reciente en español, {edition}. Las páginas son las impresas en el manual del automovilista.",
   "openHandbook": "Abrir el manual del automovilista en español (PDF)",
   "realTest": "El examen real",
   "format": "El DMV pide 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
