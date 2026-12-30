@@ -2,6 +2,14 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.34.0 — 2026-12-30
+A more compact Luyện thi, and a question list in Thống kê that is easy to skim (Pine, Dec 30; [spec](docs/specs/luyen-thi-and-stats.md)). Saved data stays as it was.
+- Luyện thi: the four small buttons have the icon left of the text, so they take about 40% less height.
+- Thống kê, "Xem từng câu": four groups, Hay sai, Sai đôi khi, Ít sai and Chưa làm, each with its count, in place of the sort and filter menus. The questions missed most come first, with the score at the right edge.
+- Back from a question opened there returns to that question.
+- Spanish on the smallest phones (320 px): the two answer buttons on Preguntas are no longer cut off, and Practicar no longer runs off the screen.
+- The old, unused icon file is gone.
+
 ## 1.33.0 — 2026-12-30
 The app has its real icon, and a few of its drawings show up inside (Pine, Dec 30; [spec](docs/specs/icon-in-app.md)). Questions, answers and saved data stay as they were.
 - The icon: a DMV pencil and a traffic light on a road through green hills. The browser tab shows the traffic light alone. iPhones get an icon of their own for the home screen.

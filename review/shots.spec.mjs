@@ -51,6 +51,18 @@ for (const l of BUILT) test(`wording ${l}`, async ({ page }) => {
   await page.locator('#b-q').fill(`#${BANK.questions.find(q => q.imgKind === 'scene').no}`); await page.locator('#b-list details summary').first().click(); await page.locator('#b-list figure.art').scrollIntoViewIfNeeded(); await shot(page, `W03-picture-${l}`);
   await page.goto(`${pageOf(l)}#bank`); await page.reload(); await page.locator('#b-q').fill(bare); await shot(page, `W04-search-${l}`);
 });
+// Luyện thi and the groups in Thống kê (Dec 30), S<nn>-<what>-<width>.
+for (const l of BUILT) for (const scheme of ['light', 'dark']) test(`home and stats, ${l}, ${scheme}`, async ({ page }, info) => {
+  test.setTimeout(90000); await page.emulateMedia({ colorScheme: scheme });
+  await page.addInitScript(ids => { const S = {}; ids.forEach((id, i) => { if (i % 5 < 3) { const s = 1 + i * 7 % 8, w = i % 7 ? (i % 11 ? 0 : 1) : Math.ceil(s * .6); S[id] = { s, w, l: i % 3 && w < s ? 1 : 0, k: 1, t: 1 }; } }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, BANK.questions.map(q => q.id));
+  for (const width of info.project.name === 'phone' ? [384, 320] : [1280]) {
+    await page.setViewportSize({ width, height: info.project.name === 'phone' ? 720 : 800 }); await page.goto(pageOf(l)); await page.reload(); await fonts(page); const pic = n => shot(page, `${n}-${width}-${l}-${scheme}`), tab = v => page.locator(`nav.tabs button[data-v="${v}"]`).click();
+    await pic('S01-home'); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await pic('S02-home-progress');
+    await page.locator('#go-stats').click(); await page.locator('#s-each').scrollIntoViewIfNeeded(); await page.evaluate(() => document.getElementById('s-each').scrollIntoView()); await pic('S03-stats-closed');
+    for (const [g, n] of [['r', 'S04-stats-weak'], ['', 'S05-stats-new']]) { await page.locator(`.sgrp[data-level="${g}"] > summary`).click(); await page.evaluate(g => document.querySelector(`.sgrp[data-level="${g}"]`).scrollIntoView(), g); await pic(n); }
+    await page.locator('.sgrp[data-level=""] .srow').nth(20).click(); await page.goBack(); await pic('S06-stats-back'); await tab('bank'); await pic('S07-questions');
+  }
+});
 
 test('tour', async ({ page }) => {
   test.setTimeout(150000);

@@ -257,18 +257,18 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await page.reload();
   await openStats(page);
   await expect(page.locator('#s-sum .stats3 b').first()).toHaveText(`20/${N}`);
-  await page.locator('#v-stats details summary').click();
-  await page.locator('#s-filter').selectOption('wrong');
-  await expect(page.locator('#s-body .srow')).toHaveCount(1);
-  const wid = await page.locator('#s-body .srow').first().getAttribute('data-no');
-  await expect(page.locator('#s-body .srow .sline').first()).toHaveText(ui('stats.lineWrong', { n: 1, i: 1, p: 100 }));
-  await page.locator('#s-body .srow').first().click();
+  await page.locator('.sgrp[data-level="r"] > summary').click();
+  const missed = page.locator('.sgrp[data-level="r"] .srow');
+  await expect(missed).toHaveCount(1);
+  const wid = await missed.getAttribute('data-no');
+  await expect(missed.locator('.sline')).toHaveText(ui('stats.score', { n: 1, i: 1 }));
+  await missed.click();
   await expect(page.locator('#v-bank')).toBeVisible();
   await expect(page.locator('#b-count')).toHaveText(filtering(1));
   await expect(page.locator('#b-list details').first()).toHaveAttribute('open', '');
   await expect(page.locator('#b-list details .qid').first()).toHaveText('#' + wid);
   await openStats(page);
-  await expect(page.locator('#s-reset')).toBeVisible(); // the per-question list stays open
+  await expect(missed).toBeVisible(); // the group stays open
   await page.locator('#s-reset').click();
   await page.locator('#s-yes').click();
   await expect(page.locator('#s-sum')).toContainText(ui('stats.empty'));
@@ -322,7 +322,7 @@ test('custom test: topic and count update the start button', async ({ page }) =>
 });
 
 // Every page and every box, in the order a person meets them. The widths: this project's own, and a narrower phone.
-for (const width of [0, 360]) test(`nothing is wider than the screen: every page and box${width ? `, ${width} px` : ''}`, async ({ page }) => {
+for (const width of [0, 360, 320]) test(`nothing is wider than the screen: every page and box${width ? `, ${width} px` : ''}`, async ({ page }) => {
   test.setTimeout(90000);
   const { width: own, height } = page.viewportSize(), found = [], fits = async name => { const bad = await tooWide(page); if (bad.length) found.push(`${name}: ${bad.join('; ')}`); };
   test.skip(own > 760 && width > 0, 'only a phone is narrower');
@@ -338,7 +338,7 @@ for (const width of [0, 360]) test(`nothing is wider than the screen: every page
   await tap('#go-rand'); await fits('Bỏ bài đó?'); await tap('#busy-no');
   await tap('#go-resume'); await tap('#q-quit'); await tap('#quit-yes'); await tap('.rgrp.good > summary'); for (const s of await page.locator('.ritem:visible > summary').all()) await s.click(); await fits('result');
   await tab(page, 'home').click(); await tap('#go-weak'); await fits('Ôn câu yếu'); await tap('#weak-seg button:last-child'); await fits('Ôn câu yếu, own number'); await page.keyboard.press('Escape');
-  await openStats(page); await tap('#v-stats details summary'); await page.locator('#s-filter').selectOption('all'); await fits('Thống kê'); await tap('#s-reset'); await fits('Xóa thống kê');
+  await openStats(page); for (const g of await page.locator('.sgrp > summary').all()) await g.click(); await fits('Thống kê'); await tap('#s-reset'); await fits('Xóa thống kê');
   await tab(page, 'bank').click(); await tap('#b-gfold summary'); await tap('#b-ftoggle'); await fits('Câu hỏi, filters'); await tap('#b-tdet summary'); await fits('Câu hỏi, topics');
   for (const n of [2, 4, 7]) await tap(`#b-topics button >> nth=${n}`); await tap('#b-tdet summary'); await fits('Câu hỏi, filtered'); await tap('#b-reset');
   await tap('#b-openall'); await tap('#m-learn'); await page.evaluate(() => document.querySelectorAll('#b-list details.ritem').forEach(d => { d.open = true; })); await expect(page.locator('#b-list .options')).toHaveCount(N); await fits('all questions open');
@@ -739,7 +739,7 @@ test('long question text stays readable on every list (no word-per-line squeeze)
   };
   await check('#r-list .ritem > summary > div');
   await openStats(page);
-  await page.locator('#v-stats details summary').click();
+  for (const g of await page.locator('.sgrp > summary').all()) await g.click();
   await check('#s-body .srow .qt');
   await tab(page, 'bank').click(); await page.locator('#b-openall').click(); // topics start folded (review item 13)
   await check('#b-list .ritem > summary > div');

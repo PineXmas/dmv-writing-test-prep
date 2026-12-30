@@ -129,14 +129,12 @@ test('one meaning of "câu yếu": the red/orange dots, the same count on every 
 test('question dots: red, orange, green and none follow the level rule', async ({ page }) => {
   await seed(page, [[Q[0].id, 3, 2, 1, 1], [Q[1].id, 4, 1, 1, 3], [Q[2].id, 10, 1, 1, 9], [Q[3].id, 1, 1, 0, 0]]);
   if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
-  await page.locator('#v-stats details summary').click();
-  await page.locator('#s-filter').selectOption('all');
-  const dot = no => page.locator(`#s-body .srow[data-no="${no}"] i.dot`);
-  await expect(dot(Q[0].no)).toHaveClass(/\br\b/);
-  await expect(dot(Q[1].no)).toHaveClass(/\by\b/);
-  await expect(dot(Q[2].no)).toHaveClass(/\bg\b/);
-  await expect(dot(Q[3].no)).toHaveClass(/\br\b/);
-  await expect(dot(Q[5].no)).toHaveClass(/^dot$/);
+  const group = async no => page.locator('.sgrp', { has: page.locator(`.srow[data-no="${no}"]`) }).getAttribute('data-level');
+  expect(await Promise.all([0, 1, 2, 3, 5].map(i => group(Q[i].no)))).toEqual(['r', 'y', 'g', 'r', '']);
+  for (const l of ['r', 'y', 'g', '']) await expect(page.locator(`.sgrp[data-level="${l}"] > summary .dot`)).toHaveClass(l ? new RegExp(`\\b${l}\\b`) : /^dot ?$/);
+  await tab(page, 'bank').click(); await page.locator('#b-openall').click();
+  const dot = no => page.locator('#b-list details.ritem', { has: page.locator('.qid', { hasText: new RegExp(`^#${no}$`) }) }).locator('> summary > i');
+  for (const [i, l] of [[0, 'dot r'], [1, 'dot y'], [2, 'dot g'], [3, 'dot r'], [5, 'dot']]) await expect(dot(Q[i].no)).toHaveClass(l);
 });
 
 test('Ôn câu yếu: default count is 20, else 10, else Tất cả', async ({ page }) => {

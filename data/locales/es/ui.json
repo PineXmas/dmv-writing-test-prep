@@ -148,15 +148,9 @@
  },
  "stats": {
   "each": "Ver cada pregunta",
-  "filter": "Filtrar",
-  "seen": "Contestadas",
-  "missed": "Con errores",
-  "all": "Todas",
-  "sort": "Ordenar",
-  "sortWrong": "Más errores",
-  "sortNumber": "Por número de pregunta",
-  "sortSeen": "Más contestadas",
-  "sortStreak": "Menos correctas seguidas",
+  "score": "Errores: {i} de {n}",
+  "lastRight": "Última vez: bien",
+  "lastWrong": "Última vez: mal",
   "note": "Toque una pregunta para verla completa. Las estadísticas se guardan solo en este navegador.",
   "clear": "Borrar estadísticas",
   "clearYes": "Borrar todo",
@@ -167,11 +161,7 @@
   "boxCorrect": "correctas",
   "boxWeak": "para repasar",
   "weakTopics": "Temas con más errores",
-  "later": "Aparecerá después de hacer un examen.",
-  "none": "Todavía no hay preguntas.",
-  "lineRight": "Respuestas: {n} · Errores: {i} ({p}%) · Última vez: correcta",
-  "lineWrong": "Respuestas: {n} · Errores: {i} ({p}%) · Última vez: incorrecta",
-  "streak": "· {n} correctas seguidas"
+  "later": "Aparecerá después de hacer un examen."
  },
  "numbers": {
   "intro": "{n} números del manual del automovilista. Cada uno tiene una pregunta para practicar."

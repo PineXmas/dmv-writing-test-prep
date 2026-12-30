@@ -102,9 +102,8 @@ for (const scheme of ['light', 'dark']) {
     await b.do(seed(mixed)); await b.do(tab('bank')); await b.do(tap('#b-ftoggle'));
     await b.do(tap('[data-f="weak"]')); await b.shot('Hay sai'); await b.do(tap('[data-f="weak"]')); await b.do(choose('#b-sort', 'hard')); await b.shot('Sai nhiều nhất', { full: true });
     await b.do(tab('home')); await b.do(unfoldStats); await b.shot('Tiến độ open'); await b.do(tap('#go-stats')); await b.shot('Thống kê', { full: true });
-    await b.do(tap('#v-stats details summary')); await b.shot('Xem từng câu', { full: true });
-    for (const f of ['wrong', 'all', 'seen']) for (const s of ['id', 'seen', 'streak', 'rate']) { await b.do(choose('#s-filter', f)); await b.do(choose('#s-sort', s)); await b.same(`Thống kê ${f} ${s}`); }
-    await b.do(p => p.locator('#s-body .srow').nth(4).click()); await b.shot('from Thống kê to a question');
+    await b.do(p => p.locator('#v-stats details summary').first().click()); await b.shot('Xem từng câu', { full: true }); // one list with menus up to 1.33.0, groups since
+    await b.do(p => p.locator('#s-body .srow:visible').first().click()); await b.shot('from Thống kê to a question');
     await b.do(p => p.goBack()); await b.do(tap('#s-reset')); await b.shot('Xóa thống kê?'); await b.do(tap('#s-yes')); await b.shot('Thống kê, empty', { full: true });
   });
 

@@ -146,15 +146,9 @@
  },
  "stats": {
   "each": "Xem từng câu",
-  "filter": "Lọc",
-  "seen": "Câu đã làm",
-  "missed": "Câu từng sai",
-  "all": "Tất cả",
-  "sort": "Sắp xếp",
-  "sortWrong": "Sai nhiều nhất",
-  "sortNumber": "Theo số câu",
-  "sortSeen": "Làm nhiều nhất",
-  "sortStreak": "Đúng liên tiếp ít nhất",
+  "score": "Sai {i}/{n} lần",
+  "lastRight": "Lần cuối đúng",
+  "lastWrong": "Lần cuối sai",
   "note": "Bấm vào một câu để xem đầy đủ. Thống kê chỉ lưu trên trình duyệt này.",
   "clear": "Xóa thống kê",
   "clearYes": "Xóa hết",
@@ -165,11 +159,7 @@
   "boxCorrect": "trả lời đúng",
   "boxWeak": "câu đang yếu",
   "weakTopics": "Chủ đề hay sai",
-  "later": "Sẽ hiện sau khi bạn làm bài.",
-  "none": "Chưa có câu nào.",
-  "lineRight": "Làm {n} · Sai {i} ({p}%) · Lần cuối đúng",
-  "lineWrong": "Làm {n} · Sai {i} ({p}%) · Lần cuối sai",
-  "streak": "· Đúng liên tiếp {n}"
+  "later": "Sẽ hiện sau khi bạn làm bài."
  },
  "numbers": {
   "intro": "{n} con số trong sổ tay lái xe. Mỗi số có một câu hỏi để luyện."

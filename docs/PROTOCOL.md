@@ -34,6 +34,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Language button | `tests/language-button.spec.mjs` | its place at six phone widths and on a computer, the rolling names with a test clock, when they stop or wait, what a screen reader hears |
 | App icon | `tests/icon.spec.mjs` | the icon beside the title, the big pencil, the hills and the traffic light at many sizes; no text loses its room; every icon file is there and safe from Android's cut |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
+| Thống kê | `tests/stats.spec.mjs` | the groups in "Xem từng câu": order, rows, unusual cases, Back, keyboard |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |
 | Saving, without a page | `tests/storage.spec.mjs` | `storage.js` alone: same as plain localStorage while the phone can save, full, blocked, two tabs |
 | Real-life cases | `tests/real.spec.mjs` | damaged or old saved data, storage that can't save, two open tabs (test lock, stats), double taps, Esc, long history, under 18 |

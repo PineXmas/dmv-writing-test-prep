@@ -148,15 +148,9 @@
  },
  "stats": {
   "each": "See each question",
-  "filter": "Filter",
-  "seen": "Answered",
-  "missed": "Ever missed",
-  "all": "All",
-  "sort": "Sort",
-  "sortWrong": "Most missed",
-  "sortNumber": "By question number",
-  "sortSeen": "Most answered",
-  "sortStreak": "Shortest correct streak",
+  "score": "Missed {i} of {n}",
+  "lastRight": "Last time correct",
+  "lastWrong": "Last time missed",
   "note": "Tap a question to see it in full. Stats are saved only in this browser.",
   "clear": "Clear stats",
   "clearYes": "Clear all",
@@ -167,11 +161,7 @@
   "boxCorrect": "correct",
   "boxWeak": "weak spots now",
   "weakTopics": "Topics you often miss",
-  "later": "Shows up after you take a test.",
-  "none": "No questions yet.",
-  "lineRight": "Answered {n} · Missed {i} ({p}%) · Last time correct",
-  "lineWrong": "Answered {n} · Missed {i} ({p}%) · Last time missed",
-  "streak": "· {n} correct in a row"
+  "later": "Shows up after you take a test."
  },
  "numbers": {
   "intro": "{n} numbers from the driver's handbook. Each one has a question to practice with."

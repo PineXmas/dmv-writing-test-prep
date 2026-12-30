@@ -106,8 +106,6 @@ test('a long history (every question tried many times) keeps every page working'
   await page.goto(PAGE);
   await expect(page.locator('#home-sum .stats3 b').first()).toHaveText(`${N}/${N}`);
   if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click();
-  await page.locator('#v-stats details summary').click();
-  await page.locator('#s-filter').selectOption('all');
   await expect(page.locator('#s-body .srow')).toHaveCount(N);
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();
@@ -227,7 +225,7 @@ const openRow = async (p, n) => { await tab(p, 'bank').click(); await p.locator(
 const bankPick = (p, n, ok) => row(p, n).locator(`.opt[data-oi="${ok ? no(n).answer : (no(n).answer + 1) % 3}"]`).click();
 const bankAnswer = async (p, n, ok = true) => { await openRow(p, n); await bankPick(p, n, ok); };
 const openStats = async p => { if (!(await p.locator('#go-stats').isVisible())) await p.locator('#home-sum summary').click(); await p.locator('#go-stats').click(); };
-const clearStats = async p => { await tab(p, 'home').click(); await openStats(p); await p.locator('#v-stats details summary').click(); await p.locator('#s-reset').click(); await p.locator('#s-yes').click(); };
+const clearStats = async p => { await tab(p, 'home').click(); await openStats(p); await p.locator('#s-reset').click(); await p.locator('#s-yes').click(); };
 
 test('stats, Pine\'s #55 case: answered in a test in tab A, then in Câu hỏi in tab B: both tries count and the test keeps its own pick', async ({ page, context }) => {
   await page.goto(PAGE); await plantTest(page, [55, 60, 61], true);
@@ -293,19 +291,19 @@ test('stats: Luyện thi and Thống kê in another tab refresh their numbers an
   await expect(page.locator('#custom-ask')).toBeVisible(); await expect(page.locator('#n')).toHaveValue('7');
   await page.locator('#custom-no').click();
   await expect(page.locator('#go-stats')).toBeVisible(); // Tiến độ stays unfolded
-  // Thống kê, with the list open, sorted and filtered, "Xóa thống kê" asking, scrolled down
-  await page.locator('#go-stats').click(); await page.locator('#v-stats details summary').click();
-  await page.locator('#s-filter').selectOption('all'); await page.locator('#s-sort').selectOption('id');
+  // Thống kê, with one group open, "Xóa thống kê" asking, scrolled down
+  await page.locator('#go-stats').click(); const group = l => page.locator(`.sgrp[data-level="${l}"]`), has = (l, n) => group(l).locator(`.srow[data-no="${n}"]`);
+  await group('').locator('> summary').click(); await expect(has('', 61)).toBeVisible();
   await page.locator('#s-reset').click();
   const y = await page.evaluate(() => { scrollTo(0, 600); return scrollY; }); expect(y).toBeGreaterThan(0);
   await bankAnswer(b, 61, true);
   await expect(page.locator('#s-sum .stats3 b')).toHaveText([`3/${N}`, '3', '67%', '1']);
-  await expect(page.locator('.srow[data-no="61"]')).toContainText(ui('stats.lineRight', { n: 1, i: 0, p: 0 }));
-  await expect(page.locator('#s-filter')).toHaveValue('all'); await expect(page.locator('#s-sort')).toHaveValue('id');
+  await expect(has('g', 61)).toContainText(ui('stats.score', { n: 1, i: 0 })); await expect(has('', 61)).toHaveCount(0); // it moved to the group it belongs to now
+  await expect(group('')).toHaveAttribute('open', ''); for (const l of ['r', 'g']) await expect(group(l)).not.toHaveAttribute('open'); await expect(group('').locator('> summary .mute')).toHaveText(String(N - 3));
   await expect(page.locator('#s-yes')).toBeVisible();
   expect(await page.evaluate(() => scrollY)).toBe(y);
   await clearStats(b);
-  await expect(page.locator('#s-sum')).toContainText(ui('stats.empty'));
+  await expect(page.locator('#s-sum')).toContainText(ui('stats.empty')); await expect(page.locator('.sgrp')).toHaveCount(1); await expect(group('')).toHaveAttribute('open', '');
 });
 
 test('stats: Câu hỏi in another tab refreshes its dots and counts; the shown answer, search, filters and scroll stay', async ({ page, context }) => {

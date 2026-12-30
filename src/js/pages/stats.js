@@ -1,9 +1,8 @@
 // Thống kê: overview, weak topics, and every question with its tries.
-import { $, el, numberBoxes, redrawInPlace } from '../dom.js';
+import { $, el, icon, numberBoxes, redrawInPlace } from '../dom.js';
 import { show } from '../nav.js';
-import { dotOf } from '../question-view.js';
 import { Q, topicName, topics } from '../questions.js';
-import { clearStats, rate, st, summary, weakList } from '../stats.js';
+import { clearStats, level, rate, st, summary, weakList } from '../stats.js';
 import { t } from '../text.js';
 import { openQuestion } from './questions.js';
 
@@ -48,37 +47,54 @@ const drawTopics = () => {
     box.append(row);
   }
 };
-const share = q => rate(q.id) ?? -1;
-const SORTS = {
-  rate: (a, b) => share(b) - share(a) || st(b.id).w - st(a.id).w || a.no - b.no,
-  id: (a, b) => a.no - b.no,
-  seen: (a, b) => st(b.id).s - st(a.id).s || a.no - b.no,
-  streak: (a, b) =>
-    (st(a.id).s ? 0 : 1) - (st(b.id).s ? 0 : 1) || st(a.id).k - st(b.id).k || share(b) - share(a) || a.no - b.no,
-};
-const FILTERS = { all: () => true, seen: q => st(q.id).s, wrong: q => st(q.id).w };
+// Every question in four groups by level (Pine, Dec 30). In a group the most missed come first: times wrong, then the
+// share of wrong answers, then the number.
+const GROUPS = [
+  ['r', 'level.weak'],
+  ['y', 'level.mixed'],
+  ['g', 'level.good'],
+  ['', 'level.new'],
+];
+const mostMissed = (a, b) => st(b.id).w - st(a.id).w || rate(b.id) - rate(a.id) || a.no - b.no;
+let left = null; // the question opened from here: { q, level }
+const lastTime = x => (x.s < 2 || x.l == null ? '' : t(x.l ? 'stats.lastRight' : 'stats.lastWrong')); // one try: the score says it
 const row = q => {
   const x = st(q.id),
     b = el('button', 'srow'),
-    txt = el('span', 'qt');
+    text = el('span', 'qt');
   b.dataset.no = q.no;
-  const line = !x.s
-    ? t('level.new')
-    : t(x.l === 0 ? 'stats.lineWrong' : 'stats.lineRight', { n: x.s, i: x.w, p: Math.round(100 * rate(q.id)) }) +
-      (x.k > 1 ? ` ${t('stats.streak', { n: x.k })}` : '');
-  txt.append(document.createTextNode(q.q), el('span', 'sline', line));
-  b.append(el('span', 'qid', '#' + q.no), dotOf(el('i'), q), txt);
-  b.onclick = () => openQuestion(q);
+  text.append(el('span', 'qid', '#' + q.no), q.q);
+  b.append(text);
+  if (x.s) {
+    const line = el('span', 'sline');
+    line.append(el('span', null, lastTime(x)), el('b', null, t('stats.score', { n: x.s, i: x.w })));
+    b.append(line);
+  }
+  b.onclick = () => {
+    left = { q, level: level(q.id) };
+    openQuestion(q);
+  };
   return b;
+};
+const groupOf = l => $('s-body').querySelector(`details[data-level="${l}"]`);
+const group = ([l, name]) => {
+  const list = Q.filter(q => level(q.id) === l).sort(mostMissed);
+  if (!list.length) return [];
+  const d = el('details', 'sgrp'),
+    head = el('summary'),
+    rows = el('div', 'srows');
+  d.dataset.level = l;
+  d.open = !!groupOf(l)?.open; // as the person left it
+  head.append(el('i', 'dot ' + l), el('b', null, t(name)), el('span', 'mute', list.length), icon('chev', 'chev'));
+  rows.append(...list.map(row));
+  d.append(head, rows);
+  return [d];
 };
 const draw = () => {
   drawOverview();
   drawTopics();
-  const list = Q.filter(FILTERS[$('s-filter').value]).sort(SORTS[$('s-sort').value]);
-  $('s-body').replaceChildren(...(list.length ? list.map(row) : [el('p', 'mute small', t('stats.none'))]));
+  $('s-body').replaceChildren(...GROUPS.flatMap(group));
 };
-$('s-sort').oninput = draw;
-$('s-filter').oninput = draw;
 $('stats-back').onclick = () => show('home');
 
 const askClear = on => {
@@ -90,11 +106,27 @@ $('s-no').onclick = () => askClear(false);
 $('s-yes').onclick = () => {
   clearStats();
   askClear(false);
+  $('s-body').replaceChildren(); // the groups start closed again
   draw();
 };
 
+// Back from a question that was opened here: that question again, or the top of the list when it is in another group now.
+const comeBack = from => {
+  const was = left;
+  left = null;
+  if (from !== 'bank' || !was) return null;
+  return level(was.q.id) === was.level ? $('s-body').querySelector(`.srow[data-no="${was.q.no}"]`) : $('s-each').firstChild;
+};
 export const statsPage = {
   tab: 'home',
   open: draw,
-  statsChanged: () => redrawInPlace(draw, a => (a.dataset.no ? `.srow[data-no="${a.dataset.no}"]` : '')),
+  startAt: comeBack,
+  statsChanged: () =>
+    redrawInPlace(draw, a =>
+      a.dataset.no
+        ? `.srow[data-no="${a.dataset.no}"]`
+        : a.matches('.sgrp > summary')
+          ? `.sgrp[data-level="${a.parentNode.dataset.level}"] > summary`
+          : '',
+    ),
 };

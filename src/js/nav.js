@@ -7,6 +7,7 @@ import { handOver } from './storage.js';
    tab         the tab that is marked; none for a page of its own
    canOpen()   false sends the person to Luyện thi
    open(from)  draws it
+   startAt(from)   the part of the page to start at, or nothing for the top
    leave(to)   called when another page opens
    backOpens(from)   false: Back and Forward skip it
    statsChanged(), testChanged()   another tab saved something
@@ -59,6 +60,7 @@ export const show = (name, fromAddress) => {
     } catch (e) {}
   }
   window.scrollTo(0, 0);
+  page().startAt?.(from)?.scrollIntoView({ block: 'center' });
 };
 const inAddress = () => {
   const v = location.hash.slice(1);

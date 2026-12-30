@@ -8,7 +8,8 @@ Milestone 2, the code split ([spec](specs/m2-code-split.md)), is live as 1.28.0.
 2. **The Spanish version** (milestone 4, [spec](specs/m4-spanish.md)) is done: the app with 1.31.0, the README in all three languages with 1.32.2. Names and titles stay.
 3. **The language button** ([spec](specs/language-button.md)) is live with 1.32.0, the small line under the title with the state in it with 1.32.1.
 4. **The app icon and its touches in the app** ([spec](specs/icon-in-app.md)) are 1.33.0. The icon with the year 2026 waits for Google Play; its drawing is in the project files.
-5. **The merge block** (step 8 of the spec), when Pine is home to turn it on. Its docs wait on the branch `claude/m2-code-split-vcl4je`. Until then the [push check](PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live) asks for the same.
+5. **The compact Luyện thi buttons and the groups in Thống kê** ([spec](specs/luyen-thi-and-stats.md)) are 1.34.0.
+6. **The merge block** (step 8 of the spec), when Pine is home to turn it on. Its docs wait on the branch `claude/m2-code-split-vcl4je`. Until then the [push check](PROTOCOL.md#release-only-on-pines-word-a-push-to-main-goes-live) asks for the same.
 
 **Planned (Pine, Dec 25):** English and Spanish, then Android, in five milestones. Scope: everything that exists in Vietnamese, the same for English and for Spanish speakers. Milestone 1, the text, is done (released with 1.27.3). Milestone 1's spec: [specs/m1-text.md](specs/m1-text.md).
 
@@ -16,7 +17,6 @@ Milestone 2, the code split ([spec](specs/m2-code-split.md)), is live as 1.28.0.
 Small choices made without Pine's clear OK, one line each with why. Once settled they move to [archive/decisions-2026-12.md](archive/decisions-2026-12.md) (everything up to 1.27.1 is settled).
 - 1.27.2: when another tab saves stats, Câu hỏi refreshes its dots and counts but keeps the list's order and rows, so nobody loses their place. An open Ôn câu yếu box keeps its numbers too; the test it starts uses the latest stats.
 - Known and left as is, a rare case: while "Bỏ bài đó?" is open in one tab, another tab swaps the unfinished test for a new one; "Bắt đầu bài mới" then drops that new one, because the check happens only once.
-- Known since 1.31.0 and left as is: on Preguntas in Spanish, the two answer buttons are cut on phones 320 px wide. The pages are made for 360 px and up.
 
 ## Outside the repo
 Project files `vietnamese-dmv/` hold the mockups, screenshots, the old-to-new number list of 1.18.0 and the list of Quizlet sets already read. Old `claude/...` branches other than the current one are never merged; deleting them is Pine's.

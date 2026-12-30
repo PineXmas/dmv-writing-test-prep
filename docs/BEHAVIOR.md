@@ -129,7 +129,9 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 
 ## Thống kê (from Tiến độ)
 - Tổng quan (2x2 on a phone, one row on desktop): câu đã làm, lượt trả lời, % trả lời đúng (the same measure as Tiến độ), câu đang yếu (red and orange). Topics never tried are not listed. Chủ đề hay sai: topics by % wrong.
-- Per-question list with sort and filter; a row opens that question in Câu hỏi. "Xóa thống kê" asks inline, then clears all stats.
+- **Xem từng câu** (Pine, Dec 30): every question in four groups by level (Hay sai, Sai đôi khi, Ít sai, Chưa làm), closed at first; empty groups are not shown. In a group: most times wrong first, then the higher share wrong, then the number; Chưa làm by number. No sort, no filter.
+- A row shows the number, the question, "Lần cuối đúng" or "Lần cuối sai" (from the second try on) and "Sai x/y lần". It opens that question in Câu hỏi. Groups stay as left during a visit.
+- "Xóa thống kê" asks inline, then clears all stats; the groups start closed again.
 
 ## Cài đặt & Thông tin
 - Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
@@ -141,6 +143,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 - **The result page stays** on a reload and on a new visit, until it is left.
 - **Leaving the result page ends the test:** any tab or "‹ Luyện thi" clears its settings. Its own buttons (Làm lại câu sai, Làm đề khác) keep them, however many times.
 - **A started test keeps its settings**, also after a reload, until it ends (its result page is left, or a new test is confirmed over it).
+- **Back from a question opened in Thống kê** returns to that question in its open group; when it has moved to another group, to the top of the list (Pine, Dec 30).
 - **Kept as is:** Câu hỏi search and filters stay while switching tabs (a reload or a Thống kê row clears them).
 
 ## Map of pages and moves

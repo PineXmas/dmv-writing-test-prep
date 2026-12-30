@@ -114,15 +114,10 @@
 <button class="btn quiet" id="stats-back" style="margin-bottom:8px">{{nav.back}}</button>
 <div class="panel" id="s-sum"></div>
 <div class="panel" id="s-topics"></div>
-<details class="panel ritem" style="padding:0"><summary><b>{{stats.each}}</b></summary><div class="body">
-<div class="row" style="justify-content:flex-end;margin-bottom:8px">
-<select id="s-filter" aria-label="{{stats.filter}}"><option value="seen">{{stats.seen}}</option><option value="wrong">{{stats.missed}}</option><option value="all">{{stats.all}}</option></select>
-<select id="s-sort" aria-label="{{stats.sort}}"><option value="rate">{{stats.sortWrong}}</option><option value="id">{{stats.sortNumber}}</option><option value="seen">{{stats.sortSeen}}</option><option value="streak">{{stats.sortStreak}}</option></select></div>
-<div class="legend" id="s-legend" style="margin-bottom:4px"><span><i class="dot"></i>{{level.new}}</span><span><i class="dot g"></i>{{level.good}}</span><span><i class="dot y"></i>{{level.mixed}}</span><span><i class="dot r"></i>{{level.weak}}</span></div>
+<div class="panel" id="s-each"><h2>{{stats.each}}</h2>
 <div id="s-body"></div>
 <p class="mute small">{{stats.note}}</p>
-<div class="row"><button class="btn quiet" id="s-reset">{{stats.clear}}</button><span id="s-confirm" class="hide"><button class="btn" id="s-yes" style="border-color:var(--bad);color:var(--bad)">{{stats.clearYes}}</button> <button class="btn quiet" id="s-no">{{common.cancel}}</button></span></div>
-</div></details>
+<div class="row"><button class="btn quiet" id="s-reset">{{stats.clear}}</button><span id="s-confirm" class="hide"><button class="btn" id="s-yes" style="border-color:var(--bad);color:var(--bad)">{{stats.clearYes}}</button> <button class="btn quiet" id="s-no">{{common.cancel}}</button></span></div></div>
 </section>
 
 

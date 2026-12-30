@@ -1,6 +1,6 @@
 // The 10 UX review items Pine asked to build (Dec 22). Layout facts a script can measure.
 import { test, expect } from '@playwright/test';
-import { PAGE, BANK, byText, filtering, topicButton, ui } from './lib/app.mjs';
+import { LANG, PAGE, BANK, byText, filtering, topicButton, ui } from './lib/app.mjs';
 
 const Q = BANK.questions, N = Q.length;
 
@@ -21,6 +21,20 @@ async function answer(page, correct = true) {
   return q;
 }
 const seed = async page => { await page.addInitScript(ids => { const S = {}; ids.slice(0, 30).forEach(id => S[id] = { s: 2, w: 1, l: 1, k: 1, t: 1 }); localStorage.setItem('vndmv.stats.v2', JSON.stringify(S)); }, Q.map(q => q.id)); await page.reload(); };
+
+test('Luyện thi: the four small buttons have the icon left of the text, nothing cut off, and are shorter than in 1.33.0', async ({ page }) => {
+  await page.evaluate(() => document.fonts.ready.then(() => 1));
+  const WAS = { vi: 225, en: 225, es: 264 }[LANG]; // px at 384, with the icon above the text
+  for (const width of phone() ? [320, 360, 384, 412] : [760, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const b of await page.locator('.split .choice').all()) {
+      const { icon, text, button } = await b.evaluate(e => { const r = document.createRange(), at = x => { const { left, right, top, bottom } = x.getBoundingClientRect(); return { left, right, top, bottom }; }; r.selectNodeContents(e.querySelector('b').lastChild); return { icon: at(e.querySelector('.ico')), text: at(r), button: at(e) }; }), name = `${await b.textContent()}, ${width} px`;
+      expect(icon.right, name).toBeLessThan(text.left); expect(Math.abs(icon.top + icon.bottom - text.top - text.bottom) / 2, name).toBeLessThan(3);
+      expect(text.right, name).toBeLessThanOrEqual(button.right - 8); expect(text.top, name).toBeGreaterThanOrEqual(button.top + 4); expect(text.bottom, name).toBeLessThanOrEqual(button.bottom - 4); expect(button.bottom - button.top, name).toBeGreaterThanOrEqual(44);
+    }
+    if (width === 384) expect((await box(page.locator('.split'))).height).toBeLessThan(WAS * .7);
+  }
+});
 
 test('1 Luyện thi: the 4 test types are a 2x2 grid; Tiến độ folds to one line on phones, open on desktop', async ({ page }) => {
   await seed(page);

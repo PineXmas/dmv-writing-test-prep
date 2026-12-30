@@ -148,9 +148,17 @@ a{color:var(--signtx)}
 .tgt[aria-expanded="true"] .chev{transform:rotate(90deg)}
 #b-list .ritem>summary>div{font-weight:600}
 .optcap{margin:12px 0 6px;font-size:.85rem;color:var(--mute);font-weight:600;text-transform:none}
-.srow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer;color:inherit}
-.srow .qt{flex:1;min-width:0}
-.srow .sline{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
+.sgrp{border-top:1px solid var(--line)}
+.sgrp>summary{display:flex;align-items:center;gap:10px;min-height:50px;list-style:none;cursor:pointer}.sgrp>summary::-webkit-details-marker{display:none}
+.sgrp>summary .dot{margin:0;transform:scale(1.25)}.sgrp>summary b{flex:1}.sgrp>summary .mute{font-size:1rem;font-variant-numeric:tabular-nums}
+.sgrp>summary .chev{flex:none;width:20px;height:20px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.sgrp[open]>summary .chev{transform:rotate(-90deg)}
+.srows{background:var(--soft);border-radius:12px;padding:0 12px;margin:0 0 10px}
+.srow{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 0;cursor:pointer;color:inherit;line-height:1.4}
+.srow+.srow{border-top:1px solid var(--line)}
+.srow .qt{display:block}.srow .qid{font-size:.85rem;margin-right:7px}
+.srow .sline{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.82rem;margin-top:3px}
+.srow .sline b{flex:none;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#s-each h2{margin-bottom:12px}#s-reset{padding-left:0}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600;cursor:pointer;white-space:nowrap}
@@ -444,10 +452,10 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 /* ---------- UX review items, Dec 22 (Pine: build all 10) ---------- */
 /* 1 Luyện thi: the 4 test types as a 2x2 grid of tiles; Tiến độ folds to one line on phones */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;border:0;border-radius:0;overflow:visible;margin-top:12px}
-.split .choice{border:1px solid var(--line);border-radius:12px;min-height:96px;padding:14px;justify-content:space-between;align-items:flex-start}
+.split .choice{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .split .choice::after{display:none}
-.split .choice b{flex-direction:column;align-items:flex-start;gap:10px;font-size:1.02rem}
-.split .choice b .ico{width:26px;height:26px;padding:6px;border-radius:10px;background:var(--okbg);box-sizing:content-box}
+.split .choice b{font-size:1.02rem}
+.split .choice b .ico{flex:none;width:26px;height:26px;padding:6px;border-radius:10px;background:var(--okbg);box-sizing:content-box}
 #home-sum details>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font:700 1rem var(--cond)}
 #home-sum details>summary::-webkit-details-marker{display:none}
 #home-sum details>summary .chev{transition:transform .2s;transform:rotate(90deg);flex:none}
@@ -472,6 +480,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .pback{margin:4px 0 6px}
 .sring{width:30px;height:30px;flex:none;transform:rotate(-90deg)}.sring circle{fill:none;stroke:var(--line);stroke-width:5}.sring .f{stroke:var(--ok);stroke-linecap:round}
 #home-sum .snum{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:359.98px){#home-sum details>summary{gap:6px}#v-bank .seg.grow button{flex:1 1 auto;padding:0 4px}} /* Spanish on the smallest phones (Pine, Dec 30) */
 .gfold{margin-top:12px}.gfold>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;cursor:pointer;font-size:.82rem}.gfold>summary::-webkit-details-marker{display:none}
 .gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold .chev{width:16px;height:16px;margin-left:8px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.gfold[open] .chev{transform:rotate(-90deg)}.gfold[open] .gprev{visibility:hidden}
 .gfold .gnote{margin-top:2px;grid-template-columns:1fr}
@@ -479,7 +488,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 #b-cbar.on{background:var(--surface);border-color:var(--line);padding:8px 8px 6px}#b-cbar.on #b-reset{width:100%;margin:0 0 6px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--okbg);border:2px solid var(--ok);color:var(--ok)}#b-cbar #b-reset .ico{width:18px;height:18px}#b-cbar.on #b-count{color:var(--ok);font-weight:800;padding-left:6px}
 /* "Chọn" sits flat on the Chủ đề title line (Pine picked M4b, Dec 22); the whole topic box still opens the list */
 .fgrp:has(#b-tdet){position:relative}#b-tdet summary.tpick .tedit{position:absolute;top:-12px;right:-6px;border:0;background:none;padding:0 6px;min-height:44px;margin:0;font-size:.92rem}#b-tdet summary.tpick{padding:10px 12px}
-@media(prefers-reduced-motion:reduce){.gfold .chev{transition:none}}
+@media(prefers-reduced-motion:reduce){.gfold .chev,.sgrp>summary .chev{transition:none}}
 
 /* ===== Theme A "Biển xa lộ" (Pine's pick, Dec 22): freeway guide-sign green, reflective yellow, asphalt ===== */
 :root{--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#ffffff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--mute:light-dark(#5b6a63,#9aaba3);--line:light-dark(#d5ddd8,#2c3833);--soft:light-dark(#f3f6f4,#212b27);--road:light-dark(#2e3532,#0b0e0d);--stripe:light-dark(#ffffff,#e8e8e8)}
