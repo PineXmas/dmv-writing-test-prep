@@ -11,7 +11,7 @@ export const OLD = page(`${BASE}/${LANG}`), NEW = page(`${process.env.CONTROL ? 
 
 // Runs in the page: all that a person or a screen reader could notice, one line per element or text.
 // What changes on purpose, left out on both sides: the globe, now the language button, and the small line under the title.
-const CHANGED = ['go-lang', 'edition'];
+const CHANGED = ['go-lang', 'edition', 'i-globe'];
 const read = CHANGED => {
   const out = [];
   // The height of the header matters on the test page only; elsewhere it depends on when the browser says "resize".

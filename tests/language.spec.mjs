@@ -69,7 +69,7 @@ test('the language button opens a list: names in their own language, always in t
   await expect(list.locator('button')).toHaveText(BUILT.map(l => LANGUAGES[l].name));
   await expect(list.locator('button:has(svg)')).toHaveText([LANGUAGES[LANG].name]); await expect(list.locator('[aria-pressed="true"]')).toHaveCount(1);
   for (const b of await list.locator('button').all()) { const r = await b.boundingBox(); expect(r.height).toBeGreaterThanOrEqual(44); expect(r.x + r.width).toBeLessThanOrEqual(page.viewportSize().width); }
-  await page.locator('#nums-intro').click({ position: { x: 5, y: 5 } }); await expect(list).toBeHidden();
+  await page.locator('#nums-intro').click({ position: { x: 250, y: 5 } }); await expect(list).toBeHidden();
   await button.click(); await page.keyboard.press('Escape'); await expect(list).toBeHidden(); await expect(button).toBeFocused();
   await button.click(); await list.locator(`[data-lang="${LANG}"]`).click(); await expect(list).toBeHidden(); await isAt(page, HERE, '#nums'); // this language: nothing happens
   await tab(page, 'bank').click(); await button.click(); await page.goBack(); await expect(page.locator('#v-nums')).toBeVisible(); await expect(list).toBeHidden();

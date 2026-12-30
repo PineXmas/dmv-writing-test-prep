@@ -361,6 +361,7 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 #v-quiz .qhead + .sign{margin-top:14px}
 /* less space under the footer line */
 #v-home{min-height:calc(100dvh - 128px)}
+@media(max-width:399.98px){#v-home{min-height:calc(100dvh - 156px)}} /* the header is up to 28px higher there */
 .footset{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.8rem;color:var(--mute);margin:8px 0 0}
 /* Tự tạo đề (Pine, Dec 20) */
 .ocount, .ocount.small{color:var(--ink);font-weight:500}

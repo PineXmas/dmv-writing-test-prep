@@ -64,6 +64,11 @@ test('its place: under 400 px a line of its own under the title, everywhere else
   }
 });
 
+test('Luyện thi with room to spare: the settings line stays above the tab bar, also with the button on its own line', async ({ page }) => {
+  test.skip(page.viewportSize().width > 760); await page.goto(PAGE); await page.evaluate(() => document.fonts.ready.then(() => 1));
+  for (const width of [360, 384, 412]) { await page.setViewportSize({ width, height: 844 }); const [line, bar] = await Promise.all(['.footset', 'nav.tabs'].map(s => page.locator(s).boundingBox())); expect(line.y + line.height, `${width} px`).toBeLessThanOrEqual(bar.y); }
+});
+
 test('very large text: the title takes more lines, and both buttons stay whole', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(PAGE); await page.addStyleTag({ content: 'html{font-size:26px}' });
   for (const width of page.viewportSize().width > 760 ? [760] : [320, 412]) { await page.setViewportSize({ width, height: 844 }); const m = await measure(page); expect(m.covered).toEqual([]); expect(m.theme.right).toBeLessThanOrEqual(width); expect(m.go.right <= m.theme.left + 1 || m.go.top >= m.theme.bottom - 1).toBe(true); }
@@ -96,7 +101,7 @@ test('it rolls: the first change after 1.5 s, then each name stands 6 s; in the 
 });
 
 test('it rolls on every page, and changing pages doesn\'t start it again', async ({ page }) => {
-  await openAt(page); let i = 0;
+  await openAt(page); await toResult(page); let i = 0; // a result, so that Thống kê can be opened
   for (const go of [...Object.values(TITLED), tab('home'), ...Object.values(OTHERS)]) { await go(page); await seen(page); await isNext(page, ++i, i > 1 ? STANDS : FIRST); }
   await tab('bank')(page); await seen(page); await page.clock.runFor(STANDS - 2000); await tab('nums')(page); await seen(page); await isNext(page, ++i, 2000);
 });
@@ -105,7 +110,7 @@ test('while a name rolls, nothing else moves: on a test and with the title', asy
   const rest = () => page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => !e.closest('.names > *, svg')).map(e => { const { x, y, width, height } = e.getBoundingClientRect(); return `${e.tagName}#${e.id} ${[x, y, width, height].map(n => n.toFixed(2))}`; }));
   await openAt(page); await page.evaluate(() => document.fonts.ready.then(() => 1));
   for (const [i, go] of [tab('home'), OTHERS.quiz].entries()) {
-    await go(page); await seen(page); const before = await rest();
+    await go(page); await seen(page); await page.clock.runFor(100); const before = await rest(); // 100 ms: the test page places its top part in the next frame
     await page.clock.runFor(i ? STANDS : FIRST); await button(page).evaluate(b => b.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = 400; }));
     await expect(button(page).locator('.on')).toHaveCount(2); expect(await rest()).toEqual(before); expect(await tooWide(page)).toEqual([]);
     await button(page).evaluate(b => b.getAnimations({ subtree: true }).forEach(a => a.finish())); await shows(page, name(i + 1)); expect(await rest()).toEqual(before);
