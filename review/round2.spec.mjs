@@ -58,8 +58,10 @@ test('pictures', async browser => {
   await put(page, { lang: 'en', width: '384' }); await page.locator('#cards').screenshot({ path: 'review/out/cards-en-384.png' });
   await put(page, { lang: 'es', width: '320', look: 'dark' }); await page.locator('#cards').screenshot({ path: 'review/out/cards-es-320-dark.png' });
   await put(page, { lang: 'vi', width: '360', look: 'light' });
-  for (const screen of ['home', 'test', 'first']) { await put(page, { screen }); await page.locator('#full').screenshot({ path: `review/out/full-${screen}.png` }); }
+  for (const screen of ['home', 'test', 'first', 'name']) { await put(page, screen === 'name' ? { screen: 'first', pick: 'B5' } : { screen }); await page.locator('#full').screenshot({ path: `review/out/full-${screen}.png` }); }
+  await put(page, { pick: 'B7', screen: 'home', pace: '2' });
+  for (const change of ['slide', 'fade', 'roll']) { await put(page, { change }); await page.locator('#B7').scrollIntoViewIfNeeded(); await page.locator('#again').evaluate(b => b.click()); await page.waitForTimeout(1500); for (const n of [1, 2, 3]) { await page.waitForTimeout(110); await page.screenshot({ path: `review/out/mid-${change}-${n}.png`, clip: await page.locator('#B7 header').boundingBox() }); } }
   const z = await open(browser, { deviceScaleFactor: 4 }); await put(z, { pace: '6' });
   for (let i = 1; i < 9; i++) { const b = await z.locator(`#B${i} header`).boundingBox(); await z.screenshot({ path: `review/out/zoom-B${i}.png`, clip: { x: b.x + 215, y: b.y + (i > 6 ? 0 : 0), width: 146, height: 64 }, fullPage: true }); }
-  const p = await open(browser, { viewport: { width: 384, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await p.screenshot({ path: 'review/out/phone-top.png' }); await put(p, { width: '384' }); await p.locator('#B3').evaluate(e => e.scrollIntoView()); await p.screenshot({ path: 'review/out/phone-cards.png' });
+  const p = await open(browser, { viewport: { width: 384, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await p.screenshot({ path: 'review/out/phone-top.png' }); await put(p, { width: '384' }); await p.locator('#B5').evaluate(e => e.scrollIntoView()); await p.screenshot({ path: 'review/out/phone-cards.png' });
 });
