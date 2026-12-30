@@ -44,6 +44,8 @@
 | DMV DL 5S VI (2014) | 16 questions, all still right by the 2025 handbook |
 | WOW Law Group, dmvcalifornia.us, Wayground, Quizlet sets | what gets asked; some of their answers were outdated or wrong |
 
+**When the DMV publishes a new edition:** check every question against it, then change `data/handbook/`, each `handbook.json` and the year in the README's three languages. The README's tag says "latest edition", so until that is done, put the year there instead.
+
 Community questions were rewritten in our own words, never copied; DMV wording is reused lightly. `sources` lists every source with a similar question. If the survey is ever reopened: California sets only, any language, matched by the rule tested; the list of sets already seen is in project files.
 
 ## Left-out claims

@@ -10,7 +10,7 @@ Práctica del examen escrito del DMV de California
 <p align="center">
 <a href="https://github.com/PineXmas/dmv-writing-test-prep/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/PineXmas/dmv-writing-test-prep/ci.yml?branch=main&label=tests" alt="Tests"></a>
 <a href="CHANGELOG.md"><img src="https://img.shields.io/github/package-json/v/PineXmas/dmv-writing-test-prep?label=version&color=0a66b5" alt="Version"></a>
-<a href="https://www.dmv.ca.gov/portal/file/california-driver-handbook-pdf"><img src="https://img.shields.io/badge/handbook-2025-0a66b5" alt="DMV handbook 2025"></a>
+<a href="https://www.dmv.ca.gov/portal/file/california-driver-handbook-pdf"><img src="https://img.shields.io/badge/handbook-latest_edition-0a66b5" alt="DMV handbook, latest edition"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0a66b5" alt="MIT license"></a>
 </p>
 
