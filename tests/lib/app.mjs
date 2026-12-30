@@ -29,11 +29,11 @@ export const { ui, BANK, byText } = wordsOf(LANG);
 export const uiStart = key => { const s = ui(key, new Proxy({}, { has: () => true, get: () => '\0' })); return s.split(/[\0.]/)[0].trim(); };
 export const filtering = (i, n = BANK.questions.length) => `${ui('bank.filtering')} ${ui('common.ofQuestions', { i, n })}`;
 
-// Words to search for, found in some questions.
+// Words to search for, found in some questions. bare: the same word without its marks and with them.
 const WORDS = {
-  vi: { rare: 'bùng binh', common: 'đèn', short: 'xe', two: 'xe buýt', other: 'dốc' },
-  en: { rare: 'roundabout', common: 'light', short: 'vehicle', two: 'school bus', other: 'hill' },
-  es: { rare: 'glorieta', common: 'luces', short: 'vehículo', two: 'autobús', other: 'cuesta' },
+  vi: { rare: 'bùng binh', common: 'đèn', short: 'xe', two: 'xe buýt', other: 'dốc', bare: { 'bung binh': 'bùng binh', den: 'đèn', 'XE DAP': 'xe đạp' } },
+  en: { rare: 'roundabout', common: 'light', short: 'vehicle', two: 'school bus', other: 'hill', bare: { Roundabout: 'roundabout' } },
+  es: { rare: 'glorieta', common: 'luces', short: 'vehículo', two: 'autobús', other: 'cuesta', bare: { senal: 'señal', VEHICULO: 'vehículo', choque: 'choque' } },
 }[LANG];
 export const FIND = { ...WORDS, taps: [WORDS.common, WORDS.two, '59', '#12', 'zzz', WORDS.rare, ' ', WORDS.other] };
 export const topicButton = (page, box, name) => page.locator(`${box} button`).filter({ hasText: new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) });

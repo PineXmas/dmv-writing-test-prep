@@ -931,6 +931,18 @@ test('search and link-preview basics are in place', async ({ page }) => {
   for (const f of ['.', LANG]) expect(readFileSync(resolve('dist', f, 'index.html'), 'utf8')).not.toMatch(/__(VERSION|SITE|COUNT)__/);
 });
 
+test('search: letters without marks also find those with them; a mark that is typed counts', async ({ page }) => {
+  await tab(page, 'bank').click();
+  const search = page.locator('#b-q'), count = n => expect(page.locator('#b-count')).toHaveText(filtering(n));
+  const texts = BANK.questions.map(q => [q.q, ...q.options].join(' ').toLowerCase()), bare = s => s.replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  for (const [typed, word] of Object.entries(FIND.bare)) {
+    const some = texts.filter(s => s.includes(word)).length, all = texts.filter(s => bare(s).includes(typed.toLowerCase())).length;
+    expect(some).toBeGreaterThan(0); expect(all).toBeGreaterThanOrEqual(some);
+    await search.fill(typed); await count(all);
+    for (const w of [word, word.toUpperCase(), word.normalize('NFD'), ` ${word} `]) { await search.fill('zzzz'); await search.fill(w); await count(some); } // capitals, and letters and marks sent apart, as some keyboards do
+  }
+});
+
 test('every picture the README shows is published with the site', async () => {
   const readme = readFileSync(resolve('README.md'), 'utf8'), pictures = [...readme.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1]);
   const { homepage } = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
