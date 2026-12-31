@@ -17,6 +17,7 @@ export const CSS = {
   // round 2: the solid green "Hiện toàn bộ câu hỏi"
   G: `#b-cbar.on #b-reset{background:var(--sign);border:1px solid var(--sign);color:#fff;font-weight:600}`,
   // round 2, found by measuring: 48 px for every button but the header's two, 24 px above every pair, the picker's chosen language
+  C: `.fchips button{padding:0 9px}`,
   R: `#q-quit,#stats-back,#s-reset,#home-sum .btn{min-height:48px!important}#home-sum .btn{min-width:64px}.rbtns{margin-top:24px}#s-each>.row{margin-top:24px}`,
   O: `.rbtns{margin-top:16px}`,
   K: `:root{${PICK}}.picker label:has(:checked){background:var(--pick)}`,
