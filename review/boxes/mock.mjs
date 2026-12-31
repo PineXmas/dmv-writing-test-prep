@@ -16,6 +16,11 @@ export const CSS = {
   S: `#custom-ask>.row{position:sticky;bottom:-18px;margin:16px -18px -18px!important;padding:14px 18px 18px;background:var(--surface);border-top:1px solid var(--line);z-index:2}`,
   // round 2: the solid green "Hiện toàn bộ câu hỏi"
   G: `#b-cbar.on #b-reset{background:var(--sign);border:1px solid var(--sign);color:#fff;font-weight:600}`,
+  // round 2, found by measuring: 48 px for every button but the header's two, 24 px above every pair, the picker's chosen language
+  R: `#q-quit,#stats-back,#s-reset,#home-sum .btn{min-height:48px!important}#home-sum .btn{min-width:64px}.rbtns{margin-top:24px}#s-each>.row{margin-top:24px}`,
+  O: `.rbtns{margin-top:16px}`,
+  K: `:root{${PICK}}.picker label:has(:checked){background:var(--pick)}`,
+  W: `.box{width:min(100%,440px)!important}h1{margin-bottom:24px!important}.row{flex-direction:row!important;flex-wrap:wrap-reverse;gap:8px!important}button{flex:1 1 calc(50% - 4.1px)!important;width:auto!important;min-width:fit-content;padding:10px 8px!important;white-space:nowrap}`,
   // option: a thin line above the action buttons
   L: `dialog.ask>.row,dialog.ask#lock-ask>.row{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}`,
   // option: a paler chosen choice
@@ -41,6 +46,7 @@ export const oneIcon = (page, X) => page.evaluate(X => {
   document.querySelectorAll('.qmeta use, figcaption use').forEach(u => u.setAttribute('href', '#i-img'));
   const prev = document.querySelector('#b-gfold .gprev'), leg = document.querySelector('#b-legend'); prev.lastElementChild.remove(); leg.lastElementChild.remove(); leg.lastElementChild.lastChild.textContent = X.pic;
 }, X);
+export const chip5 = (page, X) => page.evaluate(X => { const s = document.querySelector('#b-filters [data-f="scene"]'); s.dataset.f = 'nums'; s.textContent = X.nums; }, X);
 export const both = (page, count) => page.evaluate(count => { document.querySelector('[data-f="nums"]').setAttribute('aria-pressed', 'true'); document.getElementById('b-fn').textContent = ' (2)'; const m = document.querySelector('#b-count .fmark'); m.lastChild.textContent = count; }, count);
 // the filter in Tự tạo đề, in place of the two checkboxes; on: the chosen chips
 export const filter = (page, on, x) => page.evaluate(([on, x]) => {
