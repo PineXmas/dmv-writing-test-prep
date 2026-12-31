@@ -42,7 +42,7 @@ npx playwright install chromium
 
 `src/js/main.js` starts the app and `main-page.js` the main address; the first line of each file says what it does. Three tools help, only while building: [esbuild](https://esbuild.github.io/) puts the files together into the one page, [oxlint](https://oxc.rs/docs/guide/usage/linter) finds names that don't exist and imports in circles, and [Prettier](https://prettier.io/) lays out the code, one step per line.
 
-1. **One direction.** `config, text, questions, save-formats, storage, saved-language, dom` ← `stats, session, setups` ← `art, question-view, nav, note, theme, language, language-button, offline` ← `boxes/` ← `pages/` ← `main`, `main-page`. A file uses its own group and the ones to its left.
+1. **One direction.** `config, text, questions, save-formats, storage, saved-language, dom` ← `stats, kinds, session, setups` ← `art, question-view, nav, note, theme, language, language-button, offline` ← `boxes/` ← `pages/` ← `main`, `main-page`. A file uses its own group and the ones to its left.
 2. **One owner.** Each piece of changing data (the test, its settings, the stats, the page shown) is changed only in its own file. Others call its functions.
 3. **Logic never touches the screen.** `stats`, `session` and `setups` don't know the page exists.
 4. **Pages sign up.** `main.js` hands each page to `nav.js`, with what to do on opening and leaving it.
@@ -74,6 +74,7 @@ The docs and comments use the names on the Vietnamese page. The code's names sta
 | Đề mẫu DMV | DMV sample | `official`; filter `dmv` | `data/bank.json` |
 | Chọn ngôn ngữ | Choose your language (the picker) | `picker` | `main-page.js` |
 | Ngôn ngữ; the language button | Language | `lang` | `language.js`, `language-button.js`, `nav.js` |
+| Loại câu hỏi | Question type | `KINDS`: `img`, `common`, `nums`, `weak`, `dmv`, `situation` | `kinds.js` |
 | Tài liệu tham khảo | Reference | `ref` | `question-view.js` |
 
 ## Proposing a change

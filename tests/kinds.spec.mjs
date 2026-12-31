@@ -54,6 +54,12 @@ for (const keys of [...KEYS.map(k => [k]), ['common', 'nums']]) test(`Tự tạo
   const { c } = await saved(page, 'setup'); expect(KEYS.filter(k => c[k])).toEqual(KEYS.filter(k => keys.includes(k)));
 });
 
+test('a chosen kind is bolder but no wider: the others stay in place, on Câu hỏi and in Tự tạo đề', async ({ page }) => {
+  await seed(page, STATS); const places = box => page.locator(`#${box}-kinds button`).evaluateAll(b => b.map(x => { const r = x.getBoundingClientRect(), p = x.parentElement.getBoundingClientRect(); return [r.left - p.left, r.top - p.top, r.width].map(v => Math.round(v * 10) / 10).join(' '); }));
+  const same = async box => { const before = await places(box); for (const k of KEYS) { await chip(page, box, k).click(); expect(await places(box), k).toEqual(before); } };
+  await page.locator('#go-custom').click(); await same('o'); await page.locator('#custom-no').click(); await bank(page); await same('b');
+});
+
 test('nothing fits: the box says so and Bắt đầu is gray; Về mặc định turns the kinds off too', async ({ page }) => {
   await page.locator('#go-custom').click(); await chip(page, 'o', 'img').click(); await chip(page, 'o', 'nums').click();
   await expect(page.locator('#o-tcount')).toHaveText(ui('custom.noMatch')); await expect(page.locator('#custom-yes')).toBeDisabled(); await expect(page.locator('#custom-yes')).toHaveText(ui('common.start'));
