@@ -30,7 +30,7 @@ export const TEXT = {
   es: { nums: 'Con números clave', gray: '"Muchos errores" funciona después de contestar preguntas.', none: 'Ninguna pregunta coincide. Agregue un tema o quite una opción.' },
 };
 export const twoRows = page => page.evaluate(() => { const s = document.querySelector('#weak-seg'), b = [...s.children]; for (const part of [b.slice(0, 3), b.slice(3)]) { const g = document.createElement('span'); g.append(...part); s.append(g); } });
-export const chip = (page, text) => page.evaluate(text => { const b = document.querySelector('#b-filters [data-f="scene"]').cloneNode(); b.dataset.f = 'nums'; b.textContent = text; document.querySelector('#b-filters [data-f="hot"]').after(b); }, text);
+export const chip = (page, text) => page.evaluate(text => { const b = document.querySelector('#b-filters [data-f="scene"]').cloneNode(); b.dataset.f = 'nums'; b.textContent = text; document.querySelector('#b-filters [data-f="scene"]').replaceWith(b); }, text);
 export const both = (page, count) => page.evaluate(count => { document.querySelector('[data-f="nums"]').setAttribute('aria-pressed', 'true'); document.getElementById('b-fn').textContent = ' (2)'; const m = document.querySelector('#b-count .fmark'); m.lastChild.textContent = count; }, count);
 // the filter in Tự tạo đề, in place of the two checkboxes; on: the chosen chips
 export const filter = (page, on, x) => page.evaluate(([on, x]) => {
