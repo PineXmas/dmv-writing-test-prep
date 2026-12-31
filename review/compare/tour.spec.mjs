@@ -58,7 +58,7 @@ for (const scheme of ['light', 'dark']) {
     await b.do(tap('#go-weak')); await b.shot('no câu yếu'); await b.do(tap('#weak-no'));
     await b.do(tap('#go-custom')); await b.shot('defaults');
     await b.do(p => topicButton(p, '#o-topics', ui('topics.insurance')).click()); await b.shot('a small topic');
-    await b.do(p => p.locator('label:has(#common)').click()); await b.do(p => p.locator('label:has(#o-nums)').click()); await b.shot('nothing or little fits');
+    await b.do(tap('#o-kinds [data-f="common"]')); await b.do(tap('#o-kinds [data-f="nums"]')); await b.shot('nothing or little fits');
     await b.do(tap('#o-reset')); await b.same('defaults again');
     await b.do(p => topicButton(p, '#o-topics', ui('topics.speed')).click()); await b.do(p => topicButton(p, '#o-topics', ui('topics.freeway')).click());
     await b.do(fill('#n', '150')); await b.shot('too few'); await b.do(tap('#o-nseg [data-n="all"]')); await b.do(tap('#o-inst-n')); await b.shot('all, answers at the end');
@@ -84,9 +84,9 @@ for (const scheme of ['light', 'dark']) {
     await b.do(p => p.locator('#b-list .tgt').nth(3).click()); await b.shot('one topic open', { full: true });
     await b.do(tap('#b-tdet summary')); await b.shot('topics to pick'); for (const k of [2, 5, 6, 9]) await b.do(p => p.locator('#b-topics button').nth(k).click()); await b.same('four topics');
     await b.do(tap('#b-tdet summary')); await b.shot('four topics picked');
-    for (const f of ['img', 'hot', 'dmv', 'scene']) { await b.do(tap(`[data-f="${f}"]`)); await b.same(`filter ${f}`); } await b.shot('filters on');
+    for (const f of ['img', 'common', 'nums', 'dmv', 'situation']) { await b.do(tap(`#b-kinds [data-f="${f}"]`)); await b.same(`filter ${f}`); } await b.shot('filters on');
     await b.do(tap('#b-reset')); await b.same('filters cleared');
-    for (const f of ['img', 'hot', 'dmv', 'scene']) { await b.do(tap(`[data-f="${f}"]`)); await b.same(`only ${f}`); await b.do(tap(`[data-f="${f}"]`)); }
+    for (const f of ['img', 'common', 'nums', 'dmv', 'situation']) { await b.do(tap(`#b-kinds [data-f="${f}"]`)); await b.same(`only ${f}`); await b.do(tap(`#b-kinds [data-f="${f}"]`)); }
     for (const s of ['unseen', 'freq', 'id']) { await b.do(choose('#b-sort', s)); await b.same(`sort ${s}`); } await b.do(choose('#b-sort', 'freq')); await b.shot('sorted'); await b.do(choose('#b-sort', 'id'));
     for (const w of [FIND.rare, FIND.common, '#59', 'zzzz']) { await b.do(fill('#b-q', w)); await b.shot(`search ${w}`); } await b.do(fill('#b-q', '#59'));
     await b.do(p => p.locator('#b-list details summary').first().click()); await b.shot('an open question');
@@ -100,7 +100,7 @@ for (const scheme of ['light', 'dark']) {
     await b.do(seed({ [ids[0]]: { s: 1, w: 0, l: 1, k: 1, t: 1 } })); await b.do(tab('bank')); await b.do(tap('#b-ftoggle')); await b.shot('filters, never wrong');
     const mixed = {}; ids.forEach((id, i) => { if (i % 3) mixed[id] = { s: 1 + i % 9, w: i % 5 > 2 ? Math.min(1 + i % 9, i % 4) : 0, l: i % 2, k: i % 4, t: 1 }; });
     await b.do(seed(mixed)); await b.do(tab('bank')); await b.do(tap('#b-ftoggle'));
-    await b.do(tap('[data-f="weak"]')); await b.shot('Hay sai'); await b.do(tap('[data-f="weak"]')); await b.do(choose('#b-sort', 'hard')); await b.shot('Sai nhiều nhất', { full: true });
+    await b.do(tap('#b-kinds [data-f="weak"]')); await b.shot('Hay sai'); await b.do(tap('#b-kinds [data-f="weak"]')); await b.do(choose('#b-sort', 'hard')); await b.shot('Sai nhiều nhất', { full: true });
     await b.do(tab('home')); await b.do(unfoldStats); await b.shot('Tiến độ open'); await b.do(tap('#go-stats')); await b.shot('Thống kê', { full: true });
     await b.do(p => p.locator('#v-stats details summary').first().click()); await b.shot('Xem từng câu', { full: true }); // one list with menus up to 1.33.0, groups since
     await b.do(p => p.locator('#s-body .srow:visible').first().click()); await b.shot('from Thống kê to a question');

@@ -107,8 +107,7 @@
   "quizMe": "Ocultar respuestas",
   "showAnswers": "Ver respuestas",
   "legend": "Leyenda",
-  "legendSign": "Señal o marca en el pavimento basada en el modelo oficial",
-  "legendScene": "Imagen de una situación, solo ilustrativa; no es una imagen oficial del DMV",
+  "legendPicture": "Pregunta con imagen",
   "topic": "Tema",
   "pickTopic": "Elegir temas",
   "allTopics": "Todos",
@@ -124,8 +123,8 @@
   "withPicture": "Con imagen",
   "common": "Frecuentes",
   "dmvSample": "Muestra del DMV",
-  "scene": "Imagen de una situación",
-  "signPicture": "Señal basada en el modelo oficial",
+  "withNumber": "Con números clave",
+  "situation": "Situaciones de manejo",
   "needBoth": "\"Más errores\" y \"Muchos errores\" funcionan después de contestar preguntas.",
   "needWrong": "Todavía no tiene errores, así que \"Más errores\" y \"Muchos errores\" no se pueden usar.",
   "reset": "Ver todas las preguntas",
@@ -217,8 +216,8 @@
   "reset": "Restablecer",
   "topics": "Elija los temas",
   "allTopics": "Todos",
-  "commonOnly": "Solo preguntas frecuentes",
-  "numbersOnly": "Solo preguntas de números clave",
+  "needAnswer": "\"Muchos errores\" funciona después de contestar preguntas.",
+  "needWrong": "Todavía no tiene errores, así que \"Muchos errores\" no se puede usar.",
   "count": "Elija cuántas preguntas",
   "allQuestions": "Todas",
   "or": "o",
@@ -226,15 +225,12 @@
   "answers": "Elija cuándo ver las respuestas",
   "afterEach": "Después de cada una",
   "atEnd": "Al terminar",
-  "startCount": {
-   "one": "Empezar ({n} pregunta)",
-   "other": "Empezar ({n} preguntas)"
-  },
+  "startCount": "Empezar ({n})",
   "match": {
    "one": "{n} pregunta coincide.",
    "other": "{n} preguntas coinciden."
   },
-  "noMatch": "Ninguna pregunta coincide. Agregue un tema o desmarque una casilla.",
+  "noMatch": "Ninguna pregunta coincide. Agregue un tema o quite una opción.",
   "willHave": {
    "one": "El examen tendrá {n} pregunta.",
    "other": "El examen tendrá {n} preguntas."

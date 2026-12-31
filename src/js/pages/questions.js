@@ -1,24 +1,24 @@
 // Câu hỏi: every question, with search, filters, sorting, and "Thử trả lời" or "Xem đáp án".
 import { $, el, icon, pressOnly } from '../dom.js';
+import { nothingMissed, questionsFor } from '../kinds.js';
 import { show } from '../nav.js';
-import { artFor, chipsFor, dotOf, markOpts, optBtn, topicPicker, verdict } from '../question-view.js';
+import { artFor, chipsFor, dotOf, kindPicker, markOpts, optBtn, topicPicker, verdict } from '../question-view.js';
 import { Q, right, shuffle, topicName, topics } from '../questions.js';
-import { isWeak, rate, record, st, summary } from '../stats.js';
+import { rate, record, st, summary } from '../stats.js';
 import { t } from '../text.js';
 
 let learn = false; // "Xem đáp án"
 let sort = 'id';
-const only = { img: false, hot: false, weak: false, dmv: false, scene: false }; // the filter chips
-const FITS = {
-  img: q => q.img,
-  hot: q => q.hot,
-  weak: isWeak,
-  dmv: q => q.official,
-  scene: q => q.imgKind === 'scene',
-};
 const topicFilter = topicPicker($('b-topics'), () => draw());
-const picked = topicFilter.picked;
-const folded = new Set(topics); // topics start folded (review item 13); a search or filter opens them
+const kindFilter = kindPicker($('b-kinds'), () => draw());
+const picked = topicFilter.picked,
+  kinds = kindFilter.picked;
+// The folded topics. All of them at the start (review item 13). Each new search or filter opens every topic with a match
+// (Pine, Dec 23), and what the person folds then holds until the next one; without any, the topics are as before it.
+const foldedAll = new Set(topics),
+  foldedFound = new Set();
+let folded = foldedAll; // the one in use
+let lastFilter = '';
 let rows = []; // the questions listed now: { q, dot, body }
 
 const drawTried = (p, q) => {
@@ -54,10 +54,6 @@ const drawBody = (q, body) => {
   body.append(p);
 };
 
-const noWrong = () => {
-  const s = summary();
-  return !s.seen || !s.w;
-};
 const drawPickWord = () => {
   $('b-tdet').querySelector('.tedit').lastChild.textContent = t($('b-tdet').open ? 'bank.done' : 'bank.pick');
 };
@@ -72,17 +68,13 @@ const drawControls = () => {
   drawPickWord();
   // "Sai nhiều nhất" and "Hay sai" need practice history: greyed, with one hint, only while there is none.
   // Also greyed, with its own hint, when there is history but no wrong answer yet (Pine, Dec 21).
-  const off = noWrong();
+  const off = nothingMissed();
   $('b-nohist').classList.toggle('hide', !off);
   $('b-nohist').textContent = t(!summary().seen ? 'bank.needBoth' : 'bank.needWrong');
-  if (off) {
-    if (sort === 'hard') sort = 'id';
-    only.weak = false;
-  }
+  if (off && sort === 'hard') sort = 'id';
   $('b-sort').querySelector('[value="hard"]').disabled = off;
-  document.querySelector('[data-f="weak"]').disabled = off;
   $('b-sort').value = sort;
-  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', String(only[b.dataset.f])));
+  kindFilter.refresh();
 };
 
 // Search in every language (Pine, Dec 29): letters typed without marks also find those with them ("senal" finds "señal",
@@ -92,16 +84,10 @@ const textOf = q => `${q.q} ${q.options.join(' ')}`.toLowerCase();
 const holds = (q, term) => (term === withoutMarks(term) ? withoutMarks(textOf(q)) : textOf(q)).includes(term);
 
 const found = term => {
-  const no = term.match(/^#?(\d{1,3})$/),
-    fits = Object.keys(only)
-      .filter(k => only[k])
-      .map(k => FITS[k]);
-  const list = Q.filter(
-    q =>
-      (!picked.size || picked.has(q.topic)) &&
-      fits.every(f => f(q)) &&
-      (!term || (no ? q.no === +no[1] : holds(q, term))),
-  ).sort((a, b) => a.no - b.no);
+  const no = term.match(/^#?(\d{1,3})$/);
+  const list = questionsFor([...picked], [...kinds])
+    .filter(q => !term || (no ? q.no === +no[1] : holds(q, term)))
+    .sort((a, b) => a.no - b.no);
   if (sort === 'hard') list.sort((a, b) => (rate(b.id) ?? -1) - (rate(a.id) ?? -1) || st(b.id).w - st(a.id).w);
   if (sort === 'unseen') list.sort((a, b) => st(a.id).s - st(b.id).s);
   if (sort === 'freq') list.sort((a, b) => b.hot - a.hot || b.official - a.official || b.sourceCount - a.sourceCount);
@@ -114,12 +100,11 @@ const questionRow = q => {
     txt = el('div', null, q.q),
     body = el('div', 'body');
   if (q.img) {
-    // only the icon: the Ghi chú legend says what each icon means
-    const scene = q.imgKind === 'scene',
-      m = el('span', 'qmeta');
-    m.title = t(scene ? 'bank.scene' : 'bank.signPicture');
+    // only the icon: the Ghi chú legend says what it means
+    const m = el('span', 'qmeta');
+    m.title = t('bank.withPicture');
     m.setAttribute('aria-label', m.title);
-    m.append(icon(scene ? 'pen' : 'img'));
+    m.append(icon('img'));
     txt.append(m);
   }
   line.append(el('span', 'qid', '#' + q.no), dot, txt);
@@ -155,13 +140,12 @@ const topicGroup = (topic, list, open) => {
 const draw = () => {
   drawControls();
   const term = $('b-q').value.normalize('NFC').trim().toLowerCase(),
-    list = found(term),
-    chips = Object.values(only).filter(Boolean).length;
-  const n = chips + (picked.size ? 1 : 0) + (sort !== 'id' ? 1 : 0);
+    list = found(term);
+  const n = kinds.size + (picked.size ? 1 : 0) + (sort !== 'id' ? 1 : 0);
   $('b-fn').textContent = n ? ` (${n})` : '';
   // One count bar (Pine, Dec 21): plain with no filter; tinted, with the reset button, while filtering.
   // A sort alone hides nothing, so it keeps the plain bar.
-  const filtered = !!(term || picked.size || chips),
+  const filtered = !!(term || picked.size || kinds.size),
     count = el('span', 'fmark');
   count.append(
     icon('filter'),
@@ -171,12 +155,16 @@ const draw = () => {
   $('b-count').replaceChildren(filtered ? count : t('common.questions', { n: list.length }));
   $('b-cbar').classList.toggle('on', filtered);
   $('b-reset').hidden = !filtered;
+  const filter = filtered ? JSON.stringify([term, [...picked], [...kinds]]) : '';
+  if (filter !== lastFilter) foldedFound.clear();
+  lastFilter = filter;
+  folded = filtered ? foldedFound : foldedAll;
   // Theo số câu keeps the topic groups (each opens and closes); every other sort is one plain list (Pine, Dec 21).
   const grouped = sort === 'id' && list.length > 1;
   $('b-fold').classList.toggle('hide', !grouped);
+  const nothing = kinds.has('weak') && !term && n === 1 ? 'bank.noWeak' : 'bank.noMatch';
   rows = [];
-  if (!list.length)
-    $('b-list').replaceChildren(el('p', 'mute', t(only.weak && !term && n === 1 ? 'bank.noWeak' : 'bank.noMatch')));
+  if (!list.length) $('b-list').replaceChildren(el('p', 'mute', t(nothing)));
   else if (!grouped) $('b-list').replaceChildren(...list.map(questionRow));
   else
     $('b-list').replaceChildren(
@@ -186,7 +174,7 @@ const draw = () => {
           topicGroup(
             k,
             list.filter(q => q.topic === k),
-            !!term || n > 0 || !folded.has(k),
+            !folded.has(k),
           ),
         ),
     );
@@ -200,7 +188,7 @@ const redrawStats = () => {
     if (p) drawTried(p, r.q);
   }
   // a filter in use stays on, even with its history cleared
-  if (!(noWrong() && (sort === 'hard' || only.weak))) drawControls();
+  if (!(nothingMissed() && (sort === 'hard' || kinds.has('weak')))) drawControls();
 };
 
 const setLearn = on => {
@@ -214,12 +202,6 @@ $('b-ftoggle').onclick = () => {
   const shut = $('b-filters').classList.toggle('hide');
   $('b-ftoggle').setAttribute('aria-expanded', String(!shut));
 };
-document.querySelectorAll('[data-f]').forEach(b => {
-  b.onclick = () => {
-    only[b.dataset.f] = !only[b.dataset.f];
-    draw();
-  };
-});
 $('b-q').addEventListener('input', draw);
 $('b-tdet').addEventListener('toggle', drawPickWord);
 $('b-sort').addEventListener('change', () => {
@@ -234,12 +216,12 @@ $('b-closeall').onclick = () => {
   topics.forEach(k => folded.add(k));
   draw();
 };
-// One tap clears search, topics, sort and every filter chip (Pine's wording for the button).
+// One tap clears search, topics, sort and every kind (Pine's wording for the button).
 const reset = () => {
   $('b-q').value = '';
-  topicFilter.clear();
+  topicFilter.set();
+  kindFilter.set();
   sort = 'id';
-  for (const k in only) only[k] = false;
 };
 $('b-reset').onclick = () => {
   reset();

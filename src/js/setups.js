@@ -1,5 +1,6 @@
 // The kinds of test: which questions, name and pass mark, and the settings the test at hand was started with.
 import { QUICK, SAVED } from './config.js';
+import { KINDS, questionsFor } from './kinds.js';
 import { FORMATS, NUMS, Q, shuffle } from './questions.js';
 import { FORMAT, toNewest } from './save-formats.js';
 import { weakList } from './stats.js';
@@ -31,9 +32,8 @@ export const clearSetup = () => {
   remove(SAVED.setup);
 };
 
-const fits = c =>
-  Q.filter(q => (!c.topics.length || c.topics.includes(q.topic)) && (!c.common || q.hot) && (!c.nums || q.fact));
-export const countFitting = c => fits(c).length;
+// The settings of Tự tạo đề hold each kind under its own name; one that is missing is off.
+export const kindsIn = c => KINDS.map(k => k.key).filter(key => c[key]);
 
 // The questions and options of a new test, or null for a kind the app doesn't know.
 export const makeTest = s => {
@@ -50,7 +50,7 @@ export const makeTest = s => {
     };
   }
   if (s.kind === 'custom') {
-    const p = fits(s.c),
+    const p = questionsFor(s.c.topics, kindsIn(s.c)),
       n = s.c.all ? p.length : Math.min(s.c.n, p.length);
     return { questions: shuffle(p).slice(0, n), options: { ...options, instant: s.c.instant, topics: s.c.topics } };
   }

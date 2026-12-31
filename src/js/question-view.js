@@ -1,6 +1,8 @@
-// What several pages show of a question: picture, tags, dot, choices, reference; and the buttons to pick topics.
+// What several pages show of a question: picture, tags, dot, choices, reference; and the buttons to pick topics
+// and kinds.
 import { ART } from './art.js';
 import { el, icon, link } from './dom.js';
+import { KINDS, nothingMissed } from './kinds.js';
 import { HANDBOOK, right, topicName, topics } from './questions.js';
 import { level } from './stats.js';
 import { t } from './text.js';
@@ -13,7 +15,7 @@ export const artFor = q => {
   d.style.margin = '10px 0 0';
   d.innerHTML = ART[q.img];
   const c = el('figcaption');
-  c.append(icon(scene ? 'pen' : 'img'), document.createTextNode(t(scene ? 'art.caption.scene' : 'art.caption.sign')));
+  c.append(icon('img'), document.createTextNode(t(scene ? 'art.caption.scene' : 'art.caption.sign')));
   d.append(c);
   return d;
 };
@@ -49,8 +51,9 @@ export const topicPicker = (box, onPick) => {
       b.setAttribute('aria-pressed', String(on));
     }
   };
-  const clear = () => {
+  const set = (keys = []) => {
     picked.clear();
+    keys.forEach(k => picked.add(k));
     mark();
   };
   box.addEventListener('click', e => {
@@ -63,7 +66,41 @@ export const topicPicker = (box, onPick) => {
     onPick();
   });
   mark();
-  return { picked, clear };
+  return { picked, set };
+};
+
+// Picking kinds ("Loại câu hỏi"), the same on Câu hỏi and in Tự tạo đề: any number can be on, and none on means all.
+// "Hay sai" is gray, and off, while nothing was missed: refresh looks again.
+export const kindPicker = (box, onPick) => {
+  const picked = new Set();
+  const buttons = KINDS.map(({ key, name }) => {
+    const b = el('button', null, t(name));
+    b.type = 'button';
+    b.dataset.f = key;
+    b.onclick = () => {
+      if (!picked.delete(key)) picked.add(key);
+      mark();
+      onPick();
+    };
+    return b;
+  });
+  const mark = () => {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(picked.has(b.dataset.f)));
+  };
+  const refresh = () => {
+    const off = nothingMissed();
+    if (off) picked.delete('weak');
+    buttons.find(b => b.dataset.f === 'weak').disabled = off;
+    mark();
+  };
+  const set = (keys = []) => {
+    picked.clear();
+    keys.forEach(k => picked.add(k));
+    refresh();
+  };
+  box.append(...buttons);
+  refresh();
+  return { picked, set, refresh };
 };
 
 // Pine's three lines (Dec 22): Mở <link> / part, page / Trích dẫn.

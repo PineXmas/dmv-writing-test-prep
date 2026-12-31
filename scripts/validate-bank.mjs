@@ -82,6 +82,10 @@ for (const q of Q) {
     err(id, `a Số cần nhớ question needs a pool of 4 to 7 wrong values, not ${q.pool}`);
   if (!q.number && q.pool != null) err(id, 'pool on a question that is not in Số cần nhớ');
 
+  // Xử lý tình huống (Pine, Dec 31): what fits is for a person to say (docs/QUESTIONS.md).
+  if (q.situation != null && q.situation !== true) err(id, 'situation must be true or left out');
+  if (q.situation && q.number) err(id, 'situation on a Số cần nhớ question');
+
   if (q.img != null) {
     if (!drawings.has(q.img)) err(id, `image "${q.img}" is not drawn by the page`);
     if (!['sign', 'scene'].includes(q.imgKind)) err(id, 'imgKind must be sign or scene');
@@ -103,5 +107,6 @@ if (errors.length) {
 const count = f => Q.filter(f).length;
 console.log(
   `question bank OK: ${Q.length} questions, ${new Set(Q.map(q => q.topic)).size} topics, ` +
-    `${count(q => q.img)} with a picture, ${drawings.size} drawings`,
+    `${count(q => q.img)} with a picture, ${drawings.size} drawings, ` +
+    `${count(q => q.situation)} road situations`,
 );

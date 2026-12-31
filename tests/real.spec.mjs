@@ -308,7 +308,7 @@ test('stats: Luyện thi and Thống kê in another tab refresh their numbers an
 
 test('stats: Câu hỏi in another tab refreshes its dots and counts; the shown answer, search, filters and scroll stay', async ({ page, context }) => {
   await page.goto(PAGE); await tab(page, 'bank').click();
-  await page.locator('#b-ftoggle').click(); await expect(page.locator('[data-f="weak"]')).toBeDisabled();
+  await page.locator('#b-ftoggle').click(); await expect(page.locator('#b-kinds [data-f="weak"]')).toBeDisabled();
   await page.locator('#b-q').fill(FIND.short);
   const [n1, n2] = (await page.locator('#b-list .qid').allTextContents()).slice(0, 2).map(t => +t.slice(1));
   await row(page, n1).locator('summary').first().click(); await bankPick(page, n1, false);
@@ -322,7 +322,7 @@ test('stats: Câu hỏi in another tab refreshes its dots and counts; the shown 
   await expect(row(page, n1).locator('.verdict')).toBeVisible(); await expect(row(page, n1).locator('.opt.wrong')).toHaveCount(1);
   await expect(page.locator('#b-q')).toHaveValue(FIND.short); await expect(page.locator('#b-filters')).toBeVisible();
   await expect(page.locator('#b-count')).toHaveText(count);
-  await expect(page.locator('[data-f="weak"]')).toBeEnabled(); // there is a wrong answer now
+  await expect(page.locator('#b-kinds [data-f="weak"]')).toBeEnabled(); // there is a wrong answer now
   expect(await page.evaluate(() => scrollY)).toBe(y);
   await clearStats(b);
   await expect(row(page, n1)).not.toContainText(uiStart('bank.history'));

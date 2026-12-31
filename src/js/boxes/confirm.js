@@ -42,19 +42,19 @@ $('busy-yes').onclick = () => {
 export const startTest = (questions, options) => {
   if (start(questions, options)) show('quiz');
 };
-// noWeakLeft: what to do when "câu yếu" has no question any more.
-export const runSetup = (setup, noWeakLeft) => {
+// noneLeft: what to do when no question fits any more, for a test of questions often missed.
+export const runSetup = (setup, noneLeft) => {
   const test = makeTest(setup);
   if (!test) return show('home');
-  if (setup.kind === 'weak' && !test.questions.length) return noWeakLeft();
+  if (!test.questions.length) return noneLeft();
   startTest(test.questions, test.options);
 };
 // The one place a Luyện thi choice starts, so the one place it asks about an unfinished test: after Bắt đầu, with the
 // chosen settings kept in setup (Pine, Dec 25).
-export const startSetup = (setup, noWeakLeft) =>
+export const startSetup = (setup, noneLeft) =>
   askThen(() => {
     keepSetup(setup);
-    runSetup(setup, noWeakLeft);
+    runSetup(setup, noneLeft);
   });
 
 /* Bài thi đang mở ở nhiều tab. True = stop: this tab lost the test to another tab. */

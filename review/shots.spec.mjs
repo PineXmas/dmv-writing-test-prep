@@ -218,7 +218,7 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   await page.locator('#b-topics button').first().click();
   await page.locator('#b-topics button').nth(1).click();
   await page.locator('#b-tdet summary').click();
-  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-kinds [data-f="img"]').click();
   await page.locator('#b-ftoggle').click();
   await shot(page, 'B04-filtered-bar-A');
   // the closest one-row layout: a short reset label instead of "Hiện toàn bộ câu hỏi"
@@ -227,7 +227,7 @@ test('Câu hỏi redesign and the saved-test note', async ({ page }) => {
   await page.reload();
   await page.locator('nav.tabs button[data-v="bank"]').click();
   await page.locator('#b-ftoggle').click();
-  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-kinds [data-f="img"]').click();
   await page.locator('#b-ftoggle').click();
   await page.locator('#go-theme').click();
   await shot(page, 'B04c-filtered-dark');

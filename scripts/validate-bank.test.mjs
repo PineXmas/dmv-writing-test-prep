@@ -56,6 +56,20 @@ const cases = [
     'must be adult or minor',
   ],
   [
+    'situation mark that is not true',
+    b => {
+      b.questions.find(q => !q.number).situation = 'yes';
+    },
+    'situation must be true',
+  ],
+  [
+    'situation mark on a Số cần nhớ question',
+    b => {
+      b.questions.find(q => q.number).situation = true;
+    },
+    'situation on a Số cần nhớ question',
+  ],
+  [
     'unknown picture',
     b => {
       b.questions.find(q => q.img).img = 'no-such-picture';

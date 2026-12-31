@@ -2,7 +2,17 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
-## 1.34.1 — 2026-12-30
+## 1.35.0 — 2026-12-31
+Neater boxes, and one "Loại câu hỏi" filter for Câu hỏi and Tự tạo đề (Pine, Dec 31; [spec](docs/specs/boxes-and-filter.md)). Saved data stays as it was.
+- Layout rules for every box and page, checked by a test in every language: two action buttons have the same width, or stack with the green one on top; more space above them; everything ends at the same edge.
+- A chosen option is pale green with a green edge; solid green is only for the action. "Hiện toàn bộ câu hỏi" is solid green.
+- Tự tạo đề: the "Loại câu hỏi" buttons of Câu hỏi take the place of the two checkboxes. Hủy and Bắt đầu stay in view while the box scrolls.
+- Two new kinds in both places: "Có số cần nhớ" (58 questions) and "Xử lý tình huống" (56), which replaces "Hình tình huống".
+- One picture icon for every picture.
+- The result page has "Làm đề khác" on the right, where every box has its main button.
+- Fixed: "Thu gọn tất cả" on Câu hỏi did nothing while a search or filter was on.
+
+## 1.34.1 — 2026-12-31
 Spanish on the smallest phones, 320 px (Pine, Dec 30): the boxes "Examen de prueba", "Preguntas para repasar" and "Crear examen" and the topic list on Preguntas no longer run off the screen. A test now measures every page and box at this width in every language.
 
 ## 1.34.0 — 2026-12-30

@@ -75,7 +75,7 @@
 
 <section id="v-quiz" class="hide">
 <div class="qhead" id="qhead"><div class="qtop"><div class="qtl"><b class="tname" id="tname"></b><button type="button" class="qset hide" id="q-set" aria-expanded="false" aria-controls="q-setinfo" aria-label="{{test.seeSettings}}"><svg class="ico"><use href="#i-info"/></svg></button><div class="qpop hide" id="q-setinfo" role="dialog" aria-label="{{test.settings}}"></div></div><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>{{test.stop}}</button></div>
-<dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">{{test.stopAsk}}</h3><p id="quit-p"></p><div class="row"><button class="btn" id="quit-no">{{test.keepGoing}}</button><button class="btn primary" id="quit-yes">{{test.stopScore}}</button></div></dialog>
+<dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">{{test.stopAsk}}</h3><p id="quit-p"></p><div class="pair"><button class="btn" id="quit-no">{{test.keepGoing}}</button><button class="btn primary" id="quit-yes">{{test.stopScore}}</button></div></dialog>
 <div class="dots" id="qdots" aria-hidden="true"></div></div>
 <div class="sign"><div><p class="qtext" id="qtext"></p></div><button class="qinfo" id="q-info" aria-label="{{test.seeTopic}}" aria-expanded="false"><svg class="ico"><use href="#i-tag"/></svg></button></div>
 <div class="chips qchips hide" id="qchips"></div>
@@ -87,7 +87,7 @@
 
 <section id="v-result" class="hide">
 <div class="panel"><div id="r-head"></div>
-<div class="rbtns"><button class="btn primary" id="r-again">{{result.another}}</button><button class="btn" id="r-wrong">{{result.redoWrong}}</button></div></div>
+<div class="pair"><button class="btn" id="r-wrong">{{result.redoWrong}}</button><button class="btn primary" id="r-again">{{result.another}}</button></div></div>
 <div class="rlist" id="r-list"></div>
 </section>
 
@@ -98,15 +98,15 @@
 <button class="btn" id="b-ftoggle" aria-expanded="false"><svg class="ico"><use href="#i-filter"/></svg>{{bank.filter}}<span id="b-fn"></span></button>
 </div>
 <div class="seg grow" role="group" aria-label="{{bank.mode}}" style="margin-top:10px"><button id="m-test" aria-pressed="true">{{bank.quizMe}}</button><button id="m-learn" aria-pressed="false">{{bank.showAnswers}}</button></div>
-<details class="gfold" id="b-gfold"><summary><b class="gsum">{{bank.legend}}</b><span class="gprev" aria-hidden="true"><i class="dot"></i><i class="dot g"></i><i class="dot y"></i><i class="dot r"></i><svg class="ico"><use href="#i-img"/></svg><svg class="ico"><use href="#i-pen"/></svg></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="legend gnote" id="b-legend"><div class="grow1"><span><i class="dot"></i>{{level.new}}</span><span><i class="dot g"></i>{{level.good}}</span><span><i class="dot y"></i>{{level.mixed}}</span><span><i class="dot r"></i>{{level.weak}}</span></div><span><svg class="ico"><use href="#i-img"/></svg>{{bank.legendSign}}</span><span><svg class="ico"><use href="#i-pen"/></svg>{{bank.legendScene}}</span></div></details>
+<details class="gfold" id="b-gfold"><summary><b class="gsum">{{bank.legend}}</b><span class="gprev" aria-hidden="true"><i class="dot"></i><i class="dot g"></i><i class="dot y"></i><i class="dot r"></i><svg class="ico"><use href="#i-img"/></svg></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="legend gnote" id="b-legend"><div class="grow1"><span><i class="dot"></i>{{level.new}}</span><span><i class="dot g"></i>{{level.good}}</span><span><i class="dot y"></i>{{level.mixed}}</span><span><i class="dot r"></i>{{level.weak}}</span></div><span><svg class="ico"><use href="#i-img"/></svg>{{bank.legendPicture}}</span></div></details>
 <div id="b-filters" class="hide">
 <div class="fgrp"><p class="olab" id="b-tlab">{{bank.topic}}<span class="mute small" id="b-tn"></span></p><details id="b-tdet"><summary class="tpick" aria-label="{{bank.pickTopic}}"><span class="tsel" id="b-tsum"><span class="tch">{{bank.allTopics}}</span></span><span class="tedit"><svg class="ico"><use href="#i-pen"/></svg>{{bank.pick}}</span></summary><div class="tchips" id="b-topics" role="group" aria-labelledby="b-tlab"><button type="button" data-t="" aria-pressed="true">{{bank.allTopics}}</button></div></details></div>
 <div class="fgrp"><label class="olab" for="b-sort">{{bank.sort}}</label><select id="b-sort" class="fsel"><option value="id">{{bank.sortNumber}}</option><option value="hard">{{bank.sortWrong}}</option><option value="unseen">{{bank.sortNew}}</option><option value="freq">{{bank.sortCommon}}</option></select></div>
-<div class="fgrp"><p class="olab" id="b-klab">{{bank.kind}}</p><div class="fchips" role="group" aria-labelledby="b-klab"><button data-f="img" aria-pressed="false">{{bank.withPicture}}</button><button data-f="hot" aria-pressed="false">{{bank.common}}</button><button data-f="weak" aria-pressed="false">{{level.weak}}</button><button data-f="dmv" aria-pressed="false">{{bank.dmvSample}}</button><button data-f="scene" aria-pressed="false">{{bank.scene}}</button></div></div>
+<div class="fgrp"><p class="olab" id="b-klab">{{bank.kind}}</p><div class="fchips" id="b-kinds" role="group" aria-labelledby="b-klab"></div></div>
 <p class="mute small hide" id="b-nohist"></p>
 </div>
 </div>
-<div class="cbar" id="b-cbar"><span id="b-count" aria-live="polite"></span><div class="bfold" id="b-fold"><button type="button" class="fbtn" id="b-openall" aria-label="{{bank.openAllLabel}}" title="{{bank.openAll}}"><svg class="ico"><use href="#i-unfold"/></svg></button><button type="button" class="fbtn" id="b-closeall" aria-label="{{bank.closeAllLabel}}" title="{{bank.closeAll}}"><svg class="ico"><use href="#i-fold"/></svg></button></div><button type="button" class="btn" id="b-reset" hidden><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>{{bank.reset}}</button></div>
+<div class="cbar" id="b-cbar"><span id="b-count" aria-live="polite"></span><div class="bfold" id="b-fold"><button type="button" class="fbtn" id="b-openall" aria-label="{{bank.openAllLabel}}" title="{{bank.openAll}}"><svg class="ico"><use href="#i-unfold"/></svg></button><button type="button" class="fbtn" id="b-closeall" aria-label="{{bank.closeAllLabel}}" title="{{bank.closeAll}}"><svg class="ico"><use href="#i-fold"/></svg></button></div><button type="button" class="btn primary" id="b-reset" hidden><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>{{bank.reset}}</button></div>
 <div class="rlist" id="b-list"></div>
 </section>
 
@@ -117,7 +117,7 @@
 <div class="panel" id="s-each"><h2>{{stats.each}}</h2>
 <div id="s-body"></div>
 <p class="mute small">{{stats.note}}</p>
-<div class="row"><button class="btn quiet" id="s-reset">{{stats.clear}}</button><span id="s-confirm" class="hide"><button class="btn" id="s-yes" style="border-color:var(--bad);color:var(--bad)">{{stats.clearYes}}</button> <button class="btn quiet" id="s-no">{{common.cancel}}</button></span></div></div>
+<button class="btn quiet" id="s-reset">{{stats.clear}}</button><div class="pair hide" id="s-confirm"><button class="btn" id="s-yes" style="border-color:var(--bad);color:var(--bad)">{{stats.clearYes}}</button><button class="btn" id="s-no">{{common.cancel}}</button></div></div>
 </section>
 
 
@@ -143,17 +143,17 @@
 <p class="mute small">{{info.unofficial}}</p>
 <p class="mute small" id="version">{{nav.version|v=__VERSION__}}</p>
 </section>
-<dialog class="ask" id="lock-ask" aria-labelledby="lock-h"><h3 id="lock-h">{{lock.title}}</h3><p>{{lock.text}}</p><div class="row"><button class="btn" id="lock-home">{{lock.home}}</button><button class="btn primary" id="lock-here">{{lock.here}}</button></div></dialog>
-<dialog class="ask" id="busy-ask" aria-labelledby="busy-h"><h3 id="busy-h">{{busy.title}}</h3><p id="busy-p">{{busy.text}}</p><div class="row"><button class="btn" id="busy-no">{{busy.back}}</button><button class="btn primary" id="busy-yes">{{busy.start}}</button></div></dialog>
-<dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">{{weak.title}}</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="{{weak.countLabel}}"></div><label class="field hide" id="weak-own">{{weak.countField}} <input type="number" id="weak-n" min="1" inputmode="numeric"></label><div class="row"><button class="btn" id="weak-no">{{common.cancel}}</button><button class="btn primary" id="weak-yes">{{common.start}}</button></div></dialog>
+<dialog class="ask" id="lock-ask" aria-labelledby="lock-h"><h3 id="lock-h">{{lock.title}}</h3><p>{{lock.text}}</p><div class="pair"><button class="btn" id="lock-home">{{lock.home}}</button><button class="btn primary" id="lock-here">{{lock.here}}</button></div></dialog>
+<dialog class="ask" id="busy-ask" aria-labelledby="busy-h"><h3 id="busy-h">{{busy.title}}</h3><p id="busy-p">{{busy.text}}</p><div class="pair"><button class="btn" id="busy-no">{{busy.back}}</button><button class="btn primary" id="busy-yes">{{busy.start}}</button></div></dialog>
+<dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">{{weak.title}}</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="{{weak.countLabel}}"></div><label class="field hide" id="weak-own">{{weak.countField}} <input type="number" id="weak-n" min="1" inputmode="numeric"></label><div class="pair"><button class="btn" id="weak-no">{{common.cancel}}</button><button class="btn primary" id="weak-yes">{{common.start}}</button></div></dialog>
 <dialog class="ask wide" id="custom-ask" aria-labelledby="custom-h"><div class="dhead"><h3 id="custom-h">{{custom.title}}</h3><button type="button" class="oreset hide" id="o-reset"><svg class="ico"><use href="#i-reset"/></svg>{{custom.reset}}</button></div>
-<div class="ogrp"><p class="olab" id="o-tlab">{{custom.topics}}</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">{{custom.allTopics}}</button></div>
-<label class="field"><input type="checkbox" id="common"> {{custom.commonOnly}}</label><label class="field"><input type="checkbox" id="o-nums"> {{custom.numbersOnly}}</label><p class="small ocount" id="o-tcount" aria-live="polite"></p></div>
+<div class="ogrp"><p class="olab" id="o-tlab">{{custom.topics}}</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">{{custom.allTopics}}</button></div></div>
+<div class="ogrp"><p class="olab" id="o-klab">{{bank.kind}}</p><div class="fchips" id="o-kinds" role="group" aria-labelledby="o-klab"></div><p class="mute small hide" id="o-nohist"></p><p class="small ocount" id="o-tcount" aria-live="polite"></p></div>
 <div class="ogrp"><p class="olab" id="o-nlab">{{custom.count}}</p><div class="row"><div class="seg sm" id="o-nseg" role="group" aria-labelledby="o-nlab"><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="true">20</button><button type="button" data-n="36" aria-pressed="false">36</button><button type="button" data-n="all" aria-pressed="false">{{custom.allQuestions}}</button></div><label class="nbox">{{custom.or}} <input type="number" id="n" value="20" min="1" inputmode="numeric" aria-label="{{custom.ownCount}}"></label></div>
 <p class="small ocount" id="o-count" aria-live="polite"></p></div>
 <div class="ogrp"><p class="olab" id="o-ilab">{{custom.answers}}</p><div class="seg sm" role="group" aria-labelledby="o-ilab"><button type="button" id="o-inst-y" aria-pressed="true">{{custom.afterEach}}</button><button type="button" id="o-inst-n" aria-pressed="false">{{custom.atEnd}}</button></div></div>
-<div class="row"><button class="btn" id="custom-no">{{common.cancel}}</button><button class="btn primary" id="custom-yes">{{common.start}}</button></div></dialog>
-<dialog class="ask" id="exam-ask" aria-labelledby="exam-h"><h3 id="exam-h">{{exam.title}}</h3><p>{{exam.text}}</p><div class="seg sm grow" id="age-seg" role="group" aria-label="{{exam.age}}"><button type="button" data-age="adult" aria-pressed="true">{{exam.adult}}</button><button type="button" data-age="minor" aria-pressed="false">{{exam.minor}}</button></div><p class="small mute" id="exam-fmt"></p><div class="row"><button class="btn" id="exam-no">{{common.cancel}}</button><button class="btn primary" id="exam-yes">{{exam.start}}</button></div></dialog>
+<div class="pair"><button class="btn" id="custom-no">{{common.cancel}}</button><button class="btn primary" id="custom-yes">{{common.start}}</button></div></dialog>
+<dialog class="ask" id="exam-ask" aria-labelledby="exam-h"><h3 id="exam-h">{{exam.title}}</h3><p>{{exam.text}}</p><div class="seg sm grow" id="age-seg" role="group" aria-label="{{exam.age}}"><button type="button" data-age="adult" aria-pressed="true">{{exam.adult}}</button><button type="button" data-age="minor" aria-pressed="false">{{exam.minor}}</button></div><p class="small mute" id="exam-fmt"></p><div class="pair"><button class="btn" id="exam-no">{{common.cancel}}</button><button class="btn primary" id="exam-yes">{{exam.start}}</button></div></dialog>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-t"></span><button type="button" id="toast-x" aria-label="{{common.closeToast}}"><svg class="ico"><use href="#i-x"/></svg></button></div>
 

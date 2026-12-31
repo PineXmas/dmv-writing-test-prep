@@ -14,7 +14,7 @@ import { t } from '../text.js';
 $('go-rand').onclick = () => startSetup({ kind: 'rand' });
 $('go-numsP').onclick = () => startSetup({ kind: 'nums' });
 $('go-weak').onclick = openWeak;
-$('go-custom').onclick = openCustom;
+$('go-custom').onclick = () => openCustom();
 $('go-adult').onclick = openExam;
 $('go-resume').onclick = resume;
 

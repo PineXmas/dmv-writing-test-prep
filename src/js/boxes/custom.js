@@ -2,29 +2,32 @@
 // Dec 25).
 import { QUICK } from '../config.js';
 import { $, openBox, pressOnly } from '../dom.js';
-import { topicPicker } from '../question-view.js';
+import { KINDS, nothingMissed, questionsFor } from '../kinds.js';
+import { kindPicker, topicPicker } from '../question-view.js';
 import { Q } from '../questions.js';
-import { countFitting } from '../setups.js';
+import { kindsIn } from '../setups.js';
+import { summary } from '../stats.js';
 import { t } from '../text.js';
 import { startSetup } from './confirm.js';
 
 $('n').max = Q.length;
+const DEFAULTS = { topics: [], all: false, n: QUICK, instant: true };
 const topics = topicPicker($('o-topics'), () => draw());
-const picked = { all: false, instant: true }; // the other choices are read from their boxes
+const kinds = kindPicker($('o-kinds'), () => draw());
+const picked = { all: false, instant: true }; // the number is read from its field
 const typed = () => Math.max(1, Math.min(parseInt($('n').value, 10) || QUICK, Q.length));
 const chosen = () => ({
   topics: [...topics.picked],
   all: picked.all,
   n: typed(),
   instant: picked.instant,
-  common: $('common').checked,
-  nums: $('o-nums').checked,
+  ...Object.fromEntries(KINDS.map(({ key }) => [key, kinds.picked.has(key)])),
 });
 
 // The main button says what it will start; the line under "Số câu" says how many match and what the test will take.
 const draw = () => {
   const c = chosen(),
-    have = countFitting(c),
+    have = questionsFor(c.topics, kindsIn(c)).length,
     tooFew = !c.all && c.n > have,
     n = c.all ? have : Math.min(c.n, have);
   $('custom-yes').textContent = have ? t('custom.startCount', { n }) : t('common.start');
@@ -46,7 +49,7 @@ const draw = () => {
       b.disabled = v !== 'all' && +v > have;
       b.setAttribute('aria-pressed', String(takesAll ? v === 'all' : +v === c.n));
     });
-  const isDefault = !c.all && c.n === QUICK && !c.topics.length && !c.common && !c.nums && c.instant;
+  const isDefault = !c.all && c.n === QUICK && !c.topics.length && !kinds.picked.size && c.instant;
   $('o-reset').classList.toggle('hide', isDefault);
 };
 const setInstant = on => {
@@ -54,13 +57,12 @@ const setInstant = on => {
   pressOnly($('o-inst-y').parentNode, $(on ? 'o-inst-y' : 'o-inst-n'));
   draw();
 };
-const reset = () => {
-  topics.clear();
-  picked.all = false;
-  $('n').value = String(QUICK);
-  $('common').checked = false;
-  $('o-nums').checked = false;
-  setInstant(true);
+const set = c => {
+  topics.set(c.topics);
+  kinds.set(kindsIn(c));
+  picked.all = c.all;
+  $('n').value = String(c.n);
+  setInstant(c.instant);
 };
 
 $('o-nseg').addEventListener('click', e => {
@@ -74,18 +76,20 @@ $('n').addEventListener('input', () => {
   picked.all = false;
   draw();
 });
-$('common').addEventListener('input', draw);
-$('o-nums').addEventListener('input', draw);
 $('o-inst-y').onclick = () => setInstant(true);
 $('o-inst-n').onclick = () => setInstant(false);
-$('o-reset').onclick = reset;
+$('o-reset').onclick = () => set(DEFAULTS);
 
-export const openCustom = () => {
-  reset();
+// With settings: those of a test that has no question left (Làm đề khác).
+export const openCustom = (settings = DEFAULTS) => {
+  $('o-nohist').classList.toggle('hide', !nothingMissed());
+  $('o-nohist').textContent = t(summary().seen ? 'custom.needWrong' : 'custom.needAnswer');
+  set(settings);
   openBox($('custom-ask'));
 };
 $('custom-no').onclick = () => $('custom-ask').close();
 $('custom-yes').onclick = () => {
   $('custom-ask').close();
-  startSetup({ kind: 'custom', c: chosen() });
+  const c = chosen();
+  startSetup({ kind: 'custom', c }, () => openCustom(c));
 };

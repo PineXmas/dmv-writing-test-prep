@@ -107,8 +107,7 @@
   "quizMe": "Quiz me",
   "showAnswers": "Show answers",
   "legend": "Legend",
-  "legendSign": "Sign or marking based on the official design",
-  "legendScene": "Situation picture for illustration only, not an official DMV image",
+  "legendPicture": "Question with a picture",
   "topic": "Topic",
   "pickTopic": "Choose topics",
   "allTopics": "All",
@@ -124,8 +123,8 @@
   "withPicture": "With picture",
   "common": "Common",
   "dmvSample": "DMV sample",
-  "scene": "Situation picture",
-  "signPicture": "Sign based on the official design",
+  "withNumber": "With key number",
+  "situation": "Road situations",
   "needBoth": "\"Most missed\" and \"Often missed\" work once you've answered some questions.",
   "needWrong": "You haven't missed any questions, so \"Most missed\" and \"Often missed\" aren't available yet.",
   "reset": "Show all questions",
@@ -217,8 +216,8 @@
   "reset": "Reset",
   "topics": "Choose topics",
   "allTopics": "All",
-  "commonOnly": "Common questions only",
-  "numbersOnly": "Key-number questions only",
+  "needAnswer": "\"Often missed\" works once you've answered some questions.",
+  "needWrong": "You haven't missed any questions, so \"Often missed\" isn't available yet.",
   "count": "Choose how many",
   "allQuestions": "All",
   "or": "or",
@@ -226,15 +225,12 @@
   "answers": "Choose when to see answers",
   "afterEach": "After each question",
   "atEnd": "At the end",
-  "startCount": {
-   "one": "Start ({n} question)",
-   "other": "Start ({n} questions)"
-  },
+  "startCount": "Start ({n})",
   "match": {
    "one": "{n} question matches.",
    "other": "{n} questions match."
   },
-  "noMatch": "No questions match. Add a topic or uncheck a box.",
+  "noMatch": "No questions match. Add a topic or remove a choice.",
   "willHave": {
    "one": "The test will have {n} question.",
    "other": "The test will have {n} questions."

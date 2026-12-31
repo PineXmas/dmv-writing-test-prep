@@ -122,7 +122,7 @@ test('one meaning of "câu yếu": the red/orange dots, the same count on every 
   await expect(page.locator('#s-sum .stats3 div').nth(3).locator('b')).toHaveText(String(WEAK));
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();
-  await page.locator('[data-f="weak"]').click();
+  await page.locator('#b-kinds [data-f="weak"]').click();
   await expect(page.locator('#b-count')).toHaveText(filtering(WEAK));
 });
 
@@ -286,13 +286,13 @@ test('Tự tạo đề opens on its defaults every time: after Hủy, after a st
   const T = [...new Set(Q.map(q => q.topic))];
   const change = async () => {
     await topicButton(page, '#o-topics', T[0]).click();
-    await page.locator('label:has(#common)').click(); await page.locator('label:has(#o-nums)').click();
+    for (const k of ['common', 'nums']) await page.locator(`#o-kinds [data-f="${k}"]`).click();
     await page.locator('#n').fill('7'); await page.locator('#o-inst-n').click();
   };
   const openOnDefaults = async () => {
     await page.locator('#go-custom').click();
     await expect(page.locator('#o-topics button[aria-pressed="true"]')).toHaveText([ui('custom.allTopics')]);
-    await expect(page.locator('#common')).not.toBeChecked(); await expect(page.locator('#o-nums')).not.toBeChecked();
+    await expect(page.locator('#o-kinds button')).toHaveCount(6); await expect(page.locator('#o-kinds button[aria-pressed="true"]')).toHaveCount(0);
     await expect(page.locator('#n')).toHaveValue('20');
     await expect(page.locator('#o-nseg button[aria-pressed="true"]')).toHaveText(['20']);
     await expect(page.locator('#o-inst-y')).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('#o-inst-n')).toHaveAttribute('aria-pressed', 'false');

@@ -1,5 +1,6 @@
 // The result page, kept on a reload or a new visit until it is left (Pine, Dec 22).
 import { askThen, runSetup, startTest } from '../boxes/confirm.js';
+import { openCustom } from '../boxes/custom.js';
 import { openWeak } from '../boxes/weak.js';
 import { $, drawing, el, icon, svg } from '../dom.js';
 import { show } from '../nav.js';
@@ -80,7 +81,9 @@ $('r-wrong').onclick = e => {
 };
 $('r-again').onclick = e => {
   if (e.detail > 1) return;
-  if (setup) askThen(() => runSetup(setup, openWeak));
+  // nothing left to ask: the box with the same settings, to change them there
+  const change = () => (setup.kind === 'weak' ? openWeak() : openCustom(setup.c));
+  if (setup) askThen(() => runSetup(setup, change));
   else show('home');
 };
 

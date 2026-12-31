@@ -54,6 +54,7 @@ function joinQuestion(q, t, { bank, handbook }) {
     hot: q.hot,
     status: q.status,
     ...(q.img && { img: q.img, imgKind: q.imgKind }),
+    ...(q.situation && { situation: true }),
     ...(q.age && { age: q.age }),
     ...(q.number && { fact: t.number, pool: t.pool }),
   };

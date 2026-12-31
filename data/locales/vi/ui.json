@@ -105,8 +105,7 @@
   "quizMe": "Tự kiểm tra",
   "showAnswers": "Xem đáp án",
   "legend": "Ghi chú",
-  "legendSign": "Biển báo, vạch kẻ dựa theo mẫu chính thức",
-  "legendScene": "Hình tình huống chỉ để minh họa, không phải hình chính thức của DMV",
+  "legendPicture": "Câu hỏi có hình",
   "topic": "Chủ đề",
   "pickTopic": "Chọn chủ đề",
   "allTopics": "Tất cả",
@@ -122,8 +121,8 @@
   "withPicture": "Có hình",
   "common": "Thường gặp",
   "dmvSample": "Đề mẫu DMV",
-  "scene": "Hình tình huống",
-  "signPicture": "Hình biển báo dựa theo mẫu chính thức",
+  "withNumber": "Có số cần nhớ",
+  "situation": "Xử lý tình huống",
   "needBoth": "\"Sai nhiều nhất\" và \"Hay sai\" dùng được sau khi bạn làm bài.",
   "needWrong": "Bạn chưa sai câu nào, nên \"Sai nhiều nhất\" và \"Hay sai\" chưa dùng được.",
   "reset": "Hiện toàn bộ câu hỏi",
@@ -214,8 +213,8 @@
   "reset": "Về mặc định",
   "topics": "Chọn chủ đề",
   "allTopics": "Tất cả",
-  "commonOnly": "Chỉ câu thường gặp",
-  "numbersOnly": "Chỉ câu số cần nhớ",
+  "needAnswer": "\"Hay sai\" dùng được sau khi bạn làm bài.",
+  "needWrong": "Bạn chưa sai câu nào, nên \"Hay sai\" chưa dùng được.",
   "count": "Chọn số câu",
   "allQuestions": "Tất cả",
   "or": "hoặc",
@@ -223,9 +222,7 @@
   "answers": "Chọn cách hiện đáp án",
   "afterEach": "Sau mỗi câu",
   "atEnd": "Khi làm xong",
-  "startCount": {
-   "other": "Bắt đầu ({n} câu)"
-  },
+  "startCount": "Bắt đầu ({n})",
   "match": {
    "other": "Có {n} câu phù hợp."
   },

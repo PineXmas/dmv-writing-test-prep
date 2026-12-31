@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);--mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);--sign:light-dark(#00653a,#0f7a49);--signtx:light-dark(#00653a,#3fb57a);--warn:#f6c300;--lang:light-dark(#b0dec1,#22583e);--langtx:light-dark(#00653a,#8fe0b4);--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
+:root{color-scheme:light dark;--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);--mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);--sign:light-dark(#00653a,#0f7a49);--signtx:light-dark(#00653a,#3fb57a);--warn:#f6c300;--lang:light-dark(#b0dec1,#22583e);--langtx:light-dark(#00653a,#8fe0b4);--pick:light-dark(#dcefe3,#1c3f2e);--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:84px;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.005em}
@@ -20,8 +20,12 @@ main{padding-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;text-align:left}
 .btn.primary{background:var(--sign);border-color:var(--sign);color:#fff}
 .btn.block{width:100%}
-dialog.ask{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;padding:18px;max-width:min(92vw,380px)}dialog.ask::backdrop{background:rgb(0 0 0 / .45)}dialog.ask h3{margin:0 0 6px;font-size:1.1rem}dialog.ask p{margin:0 0 16px}dialog.ask .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.btn.quiet{background:none;border-color:transparent;color:var(--mute);font-weight:500;min-height:44px}
+dialog.ask{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;padding:18px;width:min(94vw,440px);max-width:none}dialog.ask::backdrop{background:rgb(0 0 0 / .45)}dialog.ask h3{margin:0 0 6px;font-size:1.1rem}dialog.ask p{margin:0 0 12px}
+/* Two action buttons (docs/UI-UX.md, Layout): one width, filling the row, the green one on the right. When a label doesn't fit its half on one line, both take the whole width, the green one on top. The words decide, never the language. */
+.pair{display:flex;flex-wrap:wrap-reverse;gap:8px;margin-top:24px}
+.pair .btn{flex:1 1 calc(50% - 4.1px);min-width:fit-content;padding:10px 8px;white-space:nowrap}
+@media(max-width:359.98px){.pair .btn{padding:10px 6px;font-size:.92rem}}
+.btn.quiet{background:none;border-color:transparent;color:var(--mute);font-weight:500}
 .btn:disabled{opacity:.45;cursor:default}
 .panel{background:var(--surface);border-radius:14px;padding:16px;margin:0 0 12px;border:1px solid var(--line)}
 h2{font:700 1.08rem/1.25 var(--cond);margin:0 0 4px}
@@ -39,7 +43,6 @@ h2{font:700 1.08rem/1.25 var(--cond);margin:0 0 4px}
 .start .pencil{position:absolute;right:0;top:0;width:77px;height:100%;border-radius:0 12px 12px 0}
 .chev{transition:transform .15s}
 .field{display:flex;align-items:center;gap:10px;min-height:44px}
-.field input[type=checkbox]{width:20px;height:20px;accent-color:var(--sign)}
 select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
 .stats3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px 18px}
 .stats3 div b{font:700 1.4rem/1 var(--cond);display:block}
@@ -107,14 +110,16 @@ a{color:var(--signtx)}
 /* bank */
 .seg{display:inline-flex;border:1px solid var(--line);overflow:hidden;background:var(--surface);border-radius:8px}
 .seg button{border:0;background:none;min-height:44px;padding:0 14px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--sign);color:#fff;font-weight:600}
+/* Chosen, everywhere: pale green with a green edge. Solid green is for the action. */
+.seg button[aria-pressed=true]{background:var(--pick);color:var(--langtx);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--sign);border-radius:7px}
 .seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
 .seg.sm .ico{width:18px;height:18px}
 .ogrp{margin:14px 0 0}
 .olab{margin:0 0 8px;font-weight:600;font-size:.92rem;font:700 .95rem var(--cond)}
 .tchips{display:flex;flex-wrap:wrap;gap:8px}
 .tchips button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
-.tchips button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff;font-weight:600}
+.tchips button[aria-pressed=true],.fchips button[aria-pressed=true]{background:var(--pick);border-color:var(--sign);color:var(--langtx);box-shadow:inset 0 0 0 .5px var(--sign)}
+.tchips button[aria-pressed=true]{font-weight:600}
 .sbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;min-height:46px}
 .sbox .ico{width:18px;height:18px;color:var(--mute);flex:none}
 .sbox input{border:0;outline:0;background:none;flex:1;min-width:0;min-height:44px;padding:0;font:inherit}
@@ -132,8 +137,8 @@ a{color:var(--signtx)}
 .nrow .nv{flex:0 1 45%;text-align:right;font-size:1.05rem}
 .tsep .mute{font-size:.82rem;font-weight:400;font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .fchips{display:flex;gap:6px;flex-wrap:wrap}
-.fchips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.88rem}
-.fchips button[aria-pressed=true]{border-color:var(--sign);color:var(--signtx);font-weight:700}
+.fchips button{min-height:36px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.88rem}
+.fchips button[aria-pressed=true]{-webkit-text-stroke:.45px currentColor} /* bolder, but no wider: the other buttons stay in place */
 .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;border:1.5px solid var(--mute)}
 .dot.g{background:var(--ok);border-color:var(--ok)}.dot.y{background:var(--warn);border-color:var(--warn)}.dot.r{background:var(--bad);border-color:var(--bad)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
@@ -158,7 +163,7 @@ a{color:var(--signtx)}
 .srow .qt{display:block}.srow .qid{font-size:.85rem;margin-right:7px}
 .srow .sline{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.82rem;margin-top:3px}
 .srow .sline b{flex:none;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-#s-each h2{margin-bottom:12px}#s-reset{padding-left:0}
+#s-each h2{margin-bottom:12px}#s-reset{display:flex;padding-left:0;margin-top:24px}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600;cursor:pointer;white-space:nowrap}
@@ -218,9 +223,6 @@ nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;le
 .oreset{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--signtx);font:600 .84rem/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .oreset .ico{width:16px;height:16px}
 .oreset:hover{background:var(--soft)}
-/* Thi thử check before starting */
-#exam-ask .seg{margin:4px 0 12px}
-#exam-ask .row{justify-content:flex-end}
 /* redesign mockup (Dec 19): grouped title, two icons top right, test page */
 header .brand{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
 /* The app icon only where the title and its small line keep one line each beside it and the language button, in every language (Pine, Dec 30) */
@@ -231,20 +233,24 @@ header .hico[aria-current=page]{color:var(--signtx)}
 .tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
 body.testing header .brand{display:none}
 body.testing .tname{display:block}
-.btn.stop{border:2px solid var(--bad);color:var(--bad);font-weight:700;min-height:44px;padding:0 14px}
+.btn.stop{border:2px solid var(--bad);color:var(--bad);font-weight:700;padding:0 14px}
 .btn.stop .ico{width:16px;height:16px}
 #v-home .start{min-height:76px;align-items:center}
 #v-home .start b{margin:0}
-dialog.ask.wide{max-width:min(94vw,440px);max-height:88vh;overflow:auto}
+dialog.ask.wide{max-height:88vh;overflow:auto;scroll-padding-bottom:96px}
 dialog .dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 dialog .ogrp{margin:12px 0}
-#weak-seg{margin:4px 0 12px}
-#weak-ask .row, #busy-ask .row, #custom-ask .row:last-child{justify-content:flex-end}
-/* Test-lock note: two equal buttons; stacked full width on a phone with the main one on top, side by side on wide screens (Pine, Dec 24) */
-#lock-ask .row{flex-direction:column-reverse;flex-wrap:nowrap;gap:10px}#lock-ask .row .btn{width:100%}
-@media(min-width:760px){dialog.ask#lock-ask{width:460px;max-width:92vw}#lock-ask .row{flex-direction:row}#lock-ask .row .btn{flex:1 1 0;width:auto;white-space:nowrap}}
+/* Choices in a box: one row from edge to edge. Two groups in a row (Ôn câu yếu) break between them when it is too narrow. */
+dialog.ask p.olab{margin:0 0 8px}dialog.ask .seg + p,#custom-ask .ocount,#o-nohist{margin:8px 0 0}
+dialog.ask .seg{display:flex}dialog.ask .seg button{flex:1 1 auto;justify-content:center;padding:0 6px}
+dialog.ask #age-seg button{flex:1 1 0;padding:0 4px}
+#weak-seg{flex-wrap:wrap;gap:1px;background:var(--line)}#weak-seg>span{display:flex;flex:1 1 auto;gap:1px}
+dialog.ask #weak-seg button{flex:1 1 0;padding:0 10px}#weak-seg button:not([aria-pressed=true]){background:var(--surface)}
+#weak-seg button:disabled{color:color-mix(in srgb,var(--ink) 40%,transparent);cursor:not-allowed}
+/* The box taller than the screen: its action buttons stay in view. -18px is the box's own padding. */
+#custom-ask>.pair{position:sticky;bottom:-18px;margin:16px -18px -18px;padding:14px 18px 18px;background:var(--surface);border-top:1px solid var(--line);z-index:2}
 #v-home .split .choice{justify-content:center;min-height:60px}
-#custom-ask .ogrp .row{justify-content:flex-start}
+#custom-ask .ogrp .row{gap:8px}#custom-ask .ogrp .row .seg{flex:1 1 auto}
 /* round 2 (Dec 20) */
 header .wrap{display:flex;align-items:center;padding-right:0;position:relative;gap:4px} /* one line in every language: the title gives way, never the icons */
 header .brand{flex:0 1 auto}
@@ -265,7 +271,7 @@ header .hico .ico{width:26px;height:26px}
 body:not(.testing,.onresult) #go-theme{grid-area:1/2;align-self:start;margin-top:-10px}
 body:not(.testing,.onresult) #go-lang{grid-area:2/1;justify-self:start;margin:-4px 0 -9px;position:relative}
 body:not(.testing,.onresult) .lmenu{right:auto;left:14px;top:calc(100% + 4px)}}
-#lang-set{margin-bottom:16px}
+#lang-set{margin-bottom:16px}#v-about .seg{display:flex}#v-about .seg button{flex:1 1 auto;padding:0 6px}
 header h1{font-size:1.5rem}
 @media(max-width:759px){header h1.long{font-size:1.28rem}} /* one line beside the two buttons (Pine, Dec 28) */
 nav.tabs .wrap{grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto}
@@ -295,12 +301,8 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 .nextbar .btn{max-width:640px;margin:0 auto;display:flex;justify-content:center;width:100%}
 @media(min-width:760px){.nextbar{position:sticky;bottom:0;padding:12px 0}}
 .rtop + p{margin:6px 0 0}
-.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.rbtns .btn{width:100%;justify-content:center}
 .ritem .qid{color:var(--mute);font-weight:700;font-size:.85rem}
-#weak-seg button{flex:1 1 auto;padding:0 8px}
-#weak-seg button:disabled{opacity:.35;cursor:not-allowed}
-#weak-own{margin:-4px 0 12px}
+#weak-own{margin-top:8px}
 #weak-own input{width:90px}
 #o-topics{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px}
 #o-topics button{width:100%;text-align:left;border-radius:10px;min-height:48px;padding:6px 8px;line-height:1.2;font-size:.88rem}
@@ -313,7 +315,7 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 .sign .qtext{padding-right:0;padding-bottom:22px}
 .sumhead{display:flex;align-items:center;justify-content:space-between}
 #home-sum h2{margin-bottom:12px;margin:0;font-size:.95rem}
-#home-sum #go-stats{margin-top:8px;padding-left:0;margin:0;padding:0 4px;min-height:36px;font-size:.88rem;color:var(--signtx)}
+#home-sum #go-stats{margin-top:8px;padding-left:0;margin:0;padding:0 4px;font-size:.88rem;color:var(--signtx)}
 #home-sum p{margin:4px 0 0}
 #home-sum .stats3{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 #s-sum .stats3{grid-template-columns:repeat(2,1fr)}@media(min-width:760px){#s-sum .stats3{grid-template-columns:repeat(4,1fr)}}
@@ -389,7 +391,6 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 #custom-ask .ocount::before{content:"→";position:absolute;left:0;top:0;font-weight:700}
 #o-topics button:first-child{grid-column:auto;font-weight:700}
 #o-nseg button:disabled{opacity:.35;cursor:not-allowed}
-.ocount{margin:8px 0 0;color:var(--mute)}
 /* Cài đặt & Thông tin is a page of its own, so it carries its own title. */
 .ptitle{font:800 1.3rem/1.2 var(--cond);margin:4px 2px 12px}
 /* Desktop: tabs as one underlined row lined up with the page (Pine picked option A, Dec 21). Phone keeps the bottom bar. */
@@ -446,7 +447,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .cbar.on{background:color-mix(in srgb,var(--sign) 10%,var(--surface));border-color:color-mix(in srgb,var(--sign) 35%,transparent)}
 .cbar.on #b-count{color:var(--ok);font-weight:700}
 .cbar .fbtn{border-color:transparent;background:transparent}.cbar .fbtn:hover{border-color:var(--line)}
-.cbar #b-reset{flex-basis:100%;margin:0 8px 2px 0;min-height:44px;background:var(--surface);border-color:var(--ok);color:var(--ok);font-size:.92rem}.cbar #b-reset[hidden]{display:none}
+.cbar #b-reset{order:-1;width:100%;margin:0 0 6px;font-size:.92rem}.cbar #b-reset[hidden]{display:none}
 .cbar:not(:has(.bfold:not(.hide))){padding-right:14px}
 
 /* ---------- UX review items, Dec 22 (Pine: build all 10) ---------- */
@@ -465,7 +466,6 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 @media(min-width:760px){#v-home:not(.hide){display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto auto auto 1fr;column-gap:16px;align-items:start}
 #v-home>*{grid-column:1}#v-home>#home-sum{grid-column:2;grid-row:1 / span 4;margin-top:0}#v-home>.footset{grid-column:1 / -1}}
 /* 2 Câu hỏi count bar: "Hiện toàn bộ câu hỏi" on its own top row while filtering; count + fold icons below */
-.cbar{flex-wrap:wrap}.cbar #b-reset{order:-1;width:100%;margin:0 0 8px;font-weight:700;border-color:var(--sign);color:var(--signtx)}
 .cbar .fmark{display:inline-flex;align-items:center;gap:6px}.cbar .fmark .ico{width:18px;height:18px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* 3 Đề tự chọn (i): topics as pills */
@@ -480,12 +480,12 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .pback{margin:4px 0 6px}
 .sring{width:30px;height:30px;flex:none;transform:rotate(-90deg)}.sring circle{fill:none;stroke:var(--line);stroke-width:5}.sring .f{stroke:var(--ok);stroke-linecap:round}
 #home-sum .snum{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:359.98px){.split .choice{padding:10px 8px}.split .choice b{gap:8px}.split .choice b .ico{width:20px;height:20px;padding:5px;border-radius:8px}#home-sum details>summary{gap:6px;font-size:.9rem}#v-bank .seg.grow button{flex:1 1 auto;padding:0 4px;font-size:.86rem}#age-seg:lang(es) button{flex:1 1 auto;padding:0 8px}#o-topics:lang(es),#b-topics:lang(es){grid-template-columns:1fr 1fr}#weak-seg:lang(es){flex-wrap:wrap}#weak-seg:lang(es) button{justify-content:center}} /* Spanish on the smallest phones (Pine, Dec 30) */
+@media(max-width:359.98px){.split .choice{padding:10px 8px}.split .choice b{gap:8px}.split .choice b .ico{width:20px;height:20px;padding:5px;border-radius:8px}#home-sum details>summary{gap:6px;font-size:.9rem}#v-bank .seg.grow button{flex:1 1 auto;padding:0 4px;font-size:.86rem}#o-topics:lang(es),#b-topics:lang(es){grid-template-columns:1fr 1fr}} /* Spanish on the smallest phones (Pine, Dec 30) */
 .gfold{margin-top:12px}.gfold>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;cursor:pointer;font-size:.82rem}.gfold>summary::-webkit-details-marker{display:none}
 .gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold .chev{width:16px;height:16px;margin-left:8px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.gfold[open] .chev{transform:rotate(-90deg)}.gfold[open] .gprev{visibility:hidden}
 .gfold .gnote{margin-top:2px;grid-template-columns:1fr}
-/* Count bar while filtering: one white box; a full-width pale green button with a thick green border, then the count (Pine picked M2d3, Dec 22) */
-#b-cbar.on{background:var(--surface);border-color:var(--line);padding:8px 8px 6px}#b-cbar.on #b-reset{width:100%;margin:0 0 6px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--okbg);border:2px solid var(--ok);color:var(--ok)}#b-cbar #b-reset .ico{width:18px;height:18px}#b-cbar.on #b-count{color:var(--ok);font-weight:800;padding-left:6px}
+/* Count bar while filtering: one white box (Pine, Dec 22) with a full-width button in solid green, the one action there (Pine, Dec 31), then the count */
+#b-cbar.on{background:var(--surface);border-color:var(--line);padding:8px 8px 6px}#b-cbar #b-reset .ico{width:18px;height:18px}#b-cbar.on #b-count{color:var(--ok);font-weight:800;padding-left:6px}
 /* "Chọn" sits flat on the Chủ đề title line (Pine picked M4b, Dec 22); the whole topic box still opens the list */
 .fgrp:has(#b-tdet){position:relative}#b-tdet summary.tpick .tedit{position:absolute;top:-12px;right:-6px;border:0;background:none;padding:0 6px;min-height:44px;margin:0;font-size:.92rem}#b-tdet summary.tpick{padding:10px 12px}
 @media(prefers-reduced-motion:reduce){.gfold .chev,.sgrp>summary .chev{transition:none}}

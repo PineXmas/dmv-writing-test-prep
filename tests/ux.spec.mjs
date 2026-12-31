@@ -55,15 +55,15 @@ test('2 Câu hỏi count bar: the reset button shows only while filtering, on it
   await expect(page.locator('#b-reset')).toBeHidden();
   await expect(page.locator('#b-count')).toHaveText(ui('common.questions', { n: N }));
   await page.locator('#b-ftoggle').click();
-  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-kinds [data-f="img"]').click();
   const n = Q.filter(q => q.img).length;
   await expect(page.locator('#b-count')).toHaveText(filtering(n)); // "Đang lọc" is read out, the eye sees the filter icon
   await expect(page.locator('#b-count .fmark svg')).toHaveCount(1);
   const r = await box(page.locator('#b-reset')), c = await box(page.locator('#b-count'));
   expect(r.y + r.height).toBeLessThanOrEqual(c.y + 1);
-  // Pine picked M2d3: full width, pale green, thick green border, reset icon; the bar itself stays white (one box)
-  const st = await page.locator('#b-reset').evaluate(b => { const s = getComputedStyle(b), bar = getComputedStyle(b.parentElement); return { bw: s.borderTopWidth, bc: s.borderTopColor, bg: s.backgroundColor, barbg: bar.backgroundColor, ico: !!b.querySelector('svg'), full: b.getBoundingClientRect().width / b.parentElement.clientWidth }; });
-  expect(st).toMatchObject({ bw: '2px', ico: true }); expect(st.full).toBeGreaterThan(0.9); expect(st.bg).not.toBe(st.barbg);
+  // Full width in solid green, the one action here (Pine, Dec 31), with its reset icon; the bar itself stays white (one box)
+  const st = await page.locator('#b-reset').evaluate(b => { const s = getComputedStyle(b), bar = getComputedStyle(b.parentElement); return { bg: s.backgroundColor, barbg: bar.backgroundColor, ico: !!b.querySelector('svg'), full: b.getBoundingClientRect().width / b.parentElement.clientWidth }; });
+  expect(st.ico).toBe(true); expect(st.bg).toBe(await page.locator('.start').first().evaluate(b => getComputedStyle(b).backgroundColor)); expect(st.full).toBeGreaterThan(0.9); expect(st.bg).not.toBe(st.barbg);
   expect(st.barbg).toBe(await page.evaluate(() => { const d = document.createElement('div'); d.style.background = 'var(--surface)'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; })); // white box, no tint
 });
 
@@ -107,7 +107,7 @@ test('7 Ghi chú folds to one line; its dots and icons sit by the arrow; a tap s
   expect(c.x - (p.x + p.width)).toBeGreaterThanOrEqual(6); expect(c.x - (p.x + p.width)).toBeLessThan(30); // close to the arrow, still apart
   expect(s.height).toBeGreaterThanOrEqual(44);
   await page.locator('#b-gfold summary').click();
-  await expect(page.locator('#b-legend')).toContainText(ui('bank.scene'));
+  await expect(page.locator('#b-legend')).toContainText(ui('bank.legendPicture'));
 });
 for (const colorScheme of ['light', 'dark']) test(`Ghi chú folded: its label, every dot and icon, and the arrow share one middle line (${colorScheme})`, async ({ page }) => {
   await page.emulateMedia({ colorScheme }); await tab(page, 'bank').click();
@@ -155,7 +155,7 @@ test('4 "Chọn" sits flat on the Chủ đề title line, and the chips get the 
 test('2b the count-bar button text is easy to read, light and dark', async ({ page }) => {
   for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme }); await page.goto(PAGE);
-    await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click(); await page.locator('[data-f="img"]').click(); await page.locator('#b-ftoggle').click();
+    await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click(); await page.locator('#b-kinds [data-f="img"]').click(); await page.locator('#b-ftoggle').click();
     const ratio = await page.locator('#b-reset').evaluate(b => {
       const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, bl] = rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
       const s = getComputedStyle(b), a = lum(s.color), z = lum(s.backgroundColor); return (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05);

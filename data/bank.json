@@ -121,7 +121,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-0c0982",
@@ -199,7 +200,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-9ac56b",
@@ -371,7 +373,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-ba16d1",
@@ -388,7 +391,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-b498fc",
@@ -597,7 +601,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-53942e",
@@ -651,7 +656,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-275ebe",
@@ -722,7 +728,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-d49050",
@@ -741,7 +748,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-502735",
@@ -760,7 +768,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-3d466a",
@@ -779,7 +788,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-1438dc",
@@ -799,7 +809,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-a5f563",
@@ -817,7 +828,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-184be6",
@@ -834,7 +846,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-d529a8",
@@ -851,7 +864,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-e2464b",
@@ -872,7 +886,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "official_only"
+   "status": "official_only",
+   "situation": true
   },
   {
    "id": "q-db69db",
@@ -890,7 +905,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-fb5810",
@@ -926,7 +942,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-6d650e",
@@ -943,7 +960,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-c319cf",
@@ -961,7 +979,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-326a64",
@@ -980,7 +999,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-509797",
@@ -999,7 +1019,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-d3876b",
@@ -1016,7 +1037,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-970175",
@@ -1033,7 +1055,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-936e46",
@@ -1069,7 +1092,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-6c982a",
@@ -1501,7 +1525,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-63888d",
@@ -1519,7 +1544,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-790f38",
@@ -1587,7 +1613,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-1e21d4",
@@ -1623,7 +1650,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-630c97",
@@ -1659,7 +1687,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-26ddb2",
@@ -1747,7 +1776,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-56e7df",
@@ -1878,7 +1908,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "section_only"
+   "status": "section_only",
+   "situation": true
   },
   {
    "id": "q-810b8d",
@@ -1895,7 +1926,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-072910",
@@ -1914,7 +1946,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-d1c919",
@@ -1950,7 +1983,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-b9ab48",
@@ -2426,7 +2460,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-7622b9",
@@ -2444,7 +2479,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-a5c29e",
@@ -2461,7 +2497,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-6305a0",
@@ -2547,7 +2584,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-f25160",
@@ -2582,7 +2620,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-24e715",
@@ -2599,7 +2638,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-8d7af8",
@@ -2616,7 +2656,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-edc6a5",
@@ -2633,7 +2674,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-506735",
@@ -2650,7 +2692,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-708f8f",
@@ -2667,7 +2710,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-e8dbd6",
@@ -2684,7 +2728,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-fc2d4e",
@@ -2701,7 +2746,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-f72e06",
@@ -2718,7 +2764,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-e9b189",
@@ -2735,7 +2782,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-a5a990",
@@ -2752,7 +2800,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-e27eb0",
@@ -2769,7 +2818,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-b8f9fd",
@@ -2786,7 +2836,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-5be2ba",
@@ -2803,7 +2854,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-a14529",
@@ -2820,7 +2872,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-6e196f",
@@ -3015,7 +3068,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-5c2163",
@@ -3191,7 +3245,8 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-640a89",
@@ -3789,7 +3844,8 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok"
+   "status": "ok",
+   "situation": true
   },
   {
    "id": "q-335511",

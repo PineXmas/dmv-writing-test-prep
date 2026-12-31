@@ -87,6 +87,15 @@ test('parts in two formats side by side: each is read by its own number', async 
   expect((await saved(page, 'quiz')).topics).toEqual(['speed']);
 });
 
+// As 1.34.1 saved it, with both checkboxes of Tự tạo đề on ("Chỉ câu thường gặp", "Chỉ câu số cần nhớ") and no other kind.
+test('a result and settings from 1.34: Làm đề khác still takes only common number questions', async ({ page }) => {
+  const both = BANK.questions.filter(q => q.hot && q.fact), old = OLD.results.custom.result;
+  await plant(page, { result: { ids: old.ids, picks: old.picks, order: old.order, alts: old.alts, instant: true, kind: 'custom', topics: [], format: 2 }, setup: { format: 2, kind: 'custom', c: { topics: [], all: true, n: 20, instant: true, common: true, nums: true } } });
+  await page.locator('#r-again').click();
+  await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: both.length }));
+  expect((await saved(page, 'quiz')).ids.sort()).toEqual(both.map(q => q.id).sort());
+});
+
 test('a newer format is left alone: not shown, changed or deleted; a new test replaces the test, stats count in memory only', async ({ page }) => {
   const newer = { stats: { format: 3, rows: { x: 1 } }, quiz: { format: 3, questions: ['?'] }, setup: { format: 3, what: 'ever' }, result: { format: 3, score: 1 } };
   await plant(page, newer);

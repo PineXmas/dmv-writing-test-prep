@@ -219,12 +219,12 @@ test('Câu hỏi: the hint in the search box is never cut off', async ({ page })
 test('question bank filters and search', async ({ page }) => {
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();
-  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-kinds [data-f="img"]').click();
   await expect(page.locator('#b-count')).toHaveText(filtering(BANK.questions.filter(q => q.img).length));
-  await page.locator('[data-f="img"]').click();
-  await page.locator('[data-f="scene"]').click();
-  await expect(page.locator('#b-count')).toHaveText(filtering(BANK.questions.filter(q => q.imgKind === 'scene').length));
-  await page.locator('[data-f="scene"]').click();
+  await page.locator('#b-kinds [data-f="img"]').click();
+  await page.locator('#b-kinds [data-f="situation"]').click();
+  await expect(page.locator('#b-count')).toHaveText(filtering(BANK.questions.filter(q => q.situation).length));
+  await page.locator('#b-kinds [data-f="situation"]').click();
   await page.locator('#b-q').fill(FIND.rare);
   const n = BANK.questions.filter(q => (q.q + ' ' + q.options.join(' ')).toLowerCase().includes(FIND.rare)).length;
   await expect(page.locator('#b-count')).toHaveText(filtering(n));
@@ -235,7 +235,7 @@ test('question bank filters and search', async ({ page }) => {
 test('every question with a picture draws it', async ({ page }) => {
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();
-  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-kinds [data-f="img"]').click();
   const items = page.locator('#b-list details');
   const count = await items.count();
   expect(count).toBe(BANK.questions.filter(q => q.img).length);
@@ -1005,13 +1005,13 @@ test('"Hiện toàn bộ câu hỏi" shows only while the list is narrowed, and 
   await expect(page.locator('#b-cbar')).toHaveClass(/\bon\b/); // ...tinted, with the reset button, while filtering
   await expect(page.locator('#b-count')).toContainText(ui('bank.filtering'));
   await page.locator('#b-ftoggle').click();
-  await page.locator('[data-f="img"]').click();
+  await page.locator('#b-kinds [data-f="img"]').click();
   await page.locator('#b-sort').selectOption('freq');
   await reset.click();
   await expect(reset).toBeHidden();
   await expect(page.locator('#b-q')).toHaveValue('');
   await expect(page.locator('#b-sort')).toHaveValue('id');
-  await expect(page.locator('[data-f="img"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#b-kinds [data-f="img"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#b-count')).toHaveText(ui('common.questions', { n: N }));
   await page.locator('#b-tdet summary').click();
   await page.locator('#b-topics button').nth(1).click();
@@ -1082,7 +1082,7 @@ test('Câu hỏi: Sai nhiều nhất and Hay sai are greyed with a fitting hint 
   await tab(page, 'bank').click();
   await page.locator('#b-ftoggle').click();
   await expect(page.locator('#b-sort option[value="hard"]')).toBeDisabled();
-  await expect(page.locator('[data-f="weak"]')).toBeDisabled();
+  await expect(page.locator('#b-kinds [data-f="weak"]')).toBeDisabled();
   await expect(page.locator('#b-nohist')).toBeVisible();
   await page.evaluate(id => localStorage.setItem('vndmv.stats.v2', JSON.stringify({ [id]: { s: 1, w: 0, l: 1, k: 1, t: 1 } })), BANK.questions[0].id);
   await page.reload(); await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click();
@@ -1093,7 +1093,7 @@ test('Câu hỏi: Sai nhiều nhất and Hay sai are greyed with a fitting hint 
   await page.reload(); await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click();
   await expect(page.locator('#b-sort option[value="hard"]')).toBeEnabled();
   await expect(page.locator('#b-nohist')).toBeHidden();
-  await page.locator('[data-f="weak"]').click();
+  await page.locator('#b-kinds [data-f="weak"]').click();
   await expect(page.locator('#b-count')).toHaveText(filtering(1));
 });
 
@@ -1136,7 +1136,7 @@ test('Tự tạo đề: default is 20 random from all topics; topics, count and 
   await expect(page.locator('#o-reset')).toBeHidden();
   // nothing matches: start is off
   await topicButton(page, '#o-topics', T[0]).click();
-  await page.locator('label:has(#common)').click();
+  await page.locator('#o-kinds [data-f="common"]').click();
   if (!hot.some(q => q.topic === T[0])) { await expect(page.locator('#custom-yes')).toBeDisabled(); }
 });
 

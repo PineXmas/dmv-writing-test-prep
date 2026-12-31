@@ -21,21 +21,26 @@ export const openWeak = () => {
   const all = { n: have, label: t('weak.all', { n: have }), ok: have > 0 },
     typed = { label: t('weak.own'), ok: have > 0 };
   let picked = counts.filter(c => c.ok && c.n <= QUICK).pop() || all;
-  seg.replaceChildren(
-    ...[...counts, all, typed].map(c => {
-      const b = el('button', null, c.label);
-      b.type = 'button';
-      b.disabled = !c.ok;
-      b.setAttribute('aria-pressed', String(c === picked));
-      b.onclick = () => {
-        picked = c;
-        pressOnly(seg, b);
-        $('weak-own').classList.toggle('hide', c !== typed);
-        if (c === typed) own.focus();
-      };
-      return b;
-    }),
-  );
+  const button = c => {
+    const b = el('button', null, c.label);
+    b.type = 'button';
+    b.disabled = !c.ok;
+    b.setAttribute('aria-pressed', String(c === picked));
+    b.onclick = () => {
+      picked = c;
+      pressOnly(seg, b);
+      $('weak-own').classList.toggle('hide', c !== typed);
+      if (c === typed) own.focus();
+    };
+    return b;
+  };
+  // Two groups: a row that is too narrow breaks between them, so no choice is left alone.
+  const group = choices => {
+    const g = el('span');
+    g.append(...choices.map(button));
+    return g;
+  };
+  seg.replaceChildren(group(counts), group([all, typed]));
   $('weak-yes').onclick = () => {
     const n = picked === typed ? Math.max(1, Math.min(have, Math.round(+own.value || 0))) : picked.n;
     $('weak-ask').close();
