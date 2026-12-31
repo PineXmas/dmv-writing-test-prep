@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
-  testDir: '.', testMatch: 'boxes/*.spec.mjs', fullyParallel: true, workers: 4, reporter: 'list',
+  testDir: '.', testMatch: 'shots.spec.mjs', reporter: 'list',
   use: { contextOptions: { reducedMotion: 'reduce' } }, // so the language button always shows this page's language
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } },
