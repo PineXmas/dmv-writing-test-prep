@@ -93,7 +93,7 @@ test('the layout check finds each kind of mistake', async ({ page }) => {
   await page.goto(PAGE); await page.evaluate(() => document.fonts.ready.then(() => 1)); await page.locator('#go-custom').click();
   const MISTAKES = {
     'unequal widths': ['.pair .btn{flex:0 0 auto}', /wide, beside|doesn't fill/], 'the main button on the left': ['.pair{flex-direction:row-reverse}', /isn't on the right/], 'the main button below': ['.pair{flex-direction:column}', /isn't on top/],
-    'stacked for no reason': ['.pair{flex-direction:column-reverse}', /though both labels fit/], 'low buttons': ['.pair .btn{min-height:40px;padding:2px}', / x 40/], 'a choice alone': ['#o-nseg{flex-wrap:wrap;width:200px}#o-nseg button{min-width:60px}', /leaves a choice alone/],
+    'stacked for no reason': ['.pair{flex-direction:column-reverse}', /though both labels fit/], 'low buttons': ['.pair .btn{min-height:40px;padding:2px}', / x 40/], 'a choice alone': ['#o-nseg{flex-wrap:wrap!important;max-width:200px}#o-nseg button{min-width:60px}', /leaves a choice alone/],
     'a choice in the action\'s green': [':is(.seg, .tchips) [aria-pressed="true"]{background:var(--sign)!important}', /solid green but no action/], 'something that looks chosen': ['#o-kinds button{background:var(--pick)}', /looks chosen/], 'another left edge': ['#o-kinds{margin-left:6px}', /starts at/], 'a row that ends early': ['#o-topics{width:80%}', /ends at/],
     'buttons off the screen': ['#custom-ask{max-height:none;top:0;margin-top:0}#custom-ask>.pair{position:static;margin-top:900px}', /off the screen/],
   };

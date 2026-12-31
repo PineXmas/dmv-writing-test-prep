@@ -1,6 +1,6 @@
 # "Xử lý tình huống": which questions
 
-**Waits for Pine's look. 56 of 205 with my picks: 53 clear ones and 3 borderline ones.** Read one by one on Dec 31, 2026, in Vietnamese.
+**Seen by Pine on Dec 31, 2026, before saying to build. 56 of 205 with my picks: 53 clear ones and 3 borderline ones.** Read one by one on Dec 31, 2026, in Vietnamese.
 
 **The test, in one sentence:** something is happening on the road or with your car right now, and the question asks what you do next or who goes first.
 

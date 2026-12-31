@@ -112,7 +112,7 @@ test('7 Ghi chú folds to one line; its dots and icons sit by the arrow; a tap s
 for (const colorScheme of ['light', 'dark']) test(`Ghi chú folded: its label, every dot and icon, and the arrow share one middle line (${colorScheme})`, async ({ page }) => {
   await page.emulateMedia({ colorScheme }); await tab(page, 'bank').click();
   const middles = await page.locator('#b-gfold summary > b, #b-gfold .gprev > *, #b-gfold .chev').evaluateAll(all => all.map(e => { const { top, bottom } = e.getBoundingClientRect(); return (top + bottom) / 2; }));
-  expect(middles).toHaveLength(8); expect(Math.max(...middles) - Math.min(...middles), `middles: ${middles}`).toBeLessThanOrEqual(0.5);
+  expect(middles).toHaveLength(7); expect(Math.max(...middles) - Math.min(...middles), `middles: ${middles}`).toBeLessThanOrEqual(0.5);
 });
 
 test('8 Cài đặt: the handbook note is short and plain', async ({ page }) => {
@@ -262,7 +262,7 @@ test('scrolled test page: the test name keeps room above it for stacked accents'
   expect(gap.room).toBeGreaterThanOrEqual(0.2 * gap.fs);
 });
 
-test('test-lock note: its two buttons are the same size; stacked with the green one on top on a phone, side by side on a wide screen (Pine, Dec 24)', async ({ page, context }) => {
+test('test-lock note: its two buttons are the same size; the green one on the right, or on top where a label doesn\'t fit beside the other (Pine, Dec 24 and 31)', async ({ page, context }) => {
   await page.goto(PAGE);
   await page.locator('#go-rand').click();
   const b = await context.newPage(); await b.goto(PAGE); await b.locator('#go-resume').click();
@@ -270,7 +270,7 @@ test('test-lock note: its two buttons are the same size; stacked with the green 
   const [here, home] = await Promise.all(['#lock-here', '#lock-home'].map(s => page.locator(s).boundingBox()));
   expect(Math.abs(here.width - home.width)).toBeLessThanOrEqual(1);
   expect(Math.abs(here.height - home.height)).toBeLessThanOrEqual(1);
-  if (page.viewportSize().width < 760) { expect(here.y).toBeLessThan(home.y); expect(Math.abs(here.x - home.x)).toBeLessThanOrEqual(1); }
-  else { expect(Math.abs(here.y - home.y)).toBeLessThanOrEqual(1); expect(home.x).toBeLessThan(here.x); }
+  if (Math.abs(here.y - home.y) > 1) { expect(page.viewportSize().width).toBeLessThan(760); expect(here.y).toBeLessThan(home.y); expect(Math.abs(here.x - home.x)).toBeLessThanOrEqual(1); }
+  else expect(home.x).toBeLessThan(here.x);
   await b.close();
 });

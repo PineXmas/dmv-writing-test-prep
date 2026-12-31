@@ -8,6 +8,7 @@
 - **Thường gặp** (`hot`, 54 questions) ✓: in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2 or more Quizlet sets shared by real test takers. Other practice sites don't count.
 - **Đề mẫu DMV** (`official`, 51) ✓: in one of the 4 current DMV Vietnamese sample tests (all 40 questions are in) or DL 5S.
 - **Số cần nhớ** (`number`, 58) ✓: each row of the numbers table maps to the one question that asks it.
+- **Xử lý tình huống** (`situation`, 56) (Pine, Dec 31): something is happening on the road or with your car right now, and the question asks what you do next or who goes first. Never on a Số cần nhớ question ✓. The list, with the borderline ones: [specs/xu-ly-tinh-huong.md](specs/xu-ly-tinh-huong.md).
 - **Wrong-answer pools** ✓: each number question has 4 to 7 wrong values in the right answer's exact wording with only the numbers changed. Câu hỏi keeps the fixed choices.
 - **Age** (`age`): #174 is asked only in the 18+ Thi thử, and #180, #181, #182 and #186 only in the under-18 one; other tests can show them.
 - **The right answer must not stand out** ✓: never more than 1.6 times (and 15+ letters) longer than every wrong one. The one exception is #198.

@@ -33,6 +33,8 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Language tests | `tests/language.spec.mjs`, `tests/main-page.spec.mjs` | switching in every kind of test and on every page, there and back, offline, two tabs, a phone that can't save, Back and Forward; the picker and where the main address leads |
 | Language button | `tests/language-button.spec.mjs` | its place at six phone widths and on a computer, the rolling names with a test clock, when they stop or wait, what a screen reader hears |
 | App icon | `tests/icon.spec.mjs` | the icon beside the title, the big pencil, the hills and the traffic light at many sizes; no text loses its room; every icon file is there and safe from Android's cut |
+| Layout rules | `tests/layout.spec.mjs` | [UI-UX, Layout](UI-UX.md#layout-phone-first-about-390-px-wide) measured on every page and box at 320 to 1280 px, light and dark: button pairs, space, edges, colours of a choice and an action; and that it finds each kind of mistake |
+| Loại câu hỏi | `tests/kinds.spec.mjs` | every kind and every two kinds find the same questions on Câu hỏi and in Tự tạo đề; folding topics while filtering; the one picture icon |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | Thống kê | `tests/stats.spec.mjs` | the groups in "Xem từng câu": order, rows, unusual cases, Back, keyboard |
 | UX decisions | `tests/ux.spec.mjs` | the screens Pine decided (count bar, Ghi chú, signal strip and marks, contrast, test-name room) |

@@ -1,13 +1,13 @@
 # Neater boxes, and one shared "Loại câu hỏi" filter
 
-**Status: rules agreed by Pine on Dec 31, 2026. The build waits for Pine's yes; going live needs another one. One release, 1.35.0, on top of 1.34.1 (live).**
+**Status: approved by Pine on Dec 31, 2026 ("Yes, build 1.35.0"). Going live needs its own yes. One release, 1.35.0, on top of 1.34.1.**
 
 Pictures: project files, `vietnamese-dmv/review/boxes-and-filter/`, listed in its `FLOW.md`; what changed after Pine's answers is in `round2/`.
 
 ## Goal
 Every box looks tidy in all three languages, by rules that also hold for future screens. Tự tạo đề and Câu hỏi share one filter, so its code and texts exist once.
 
-## 1. Layout rules (proposed text for UI-UX, section Layout)
+## 1. Layout rules (now in [UI-UX](../UI-UX.md))
 - **Two action buttons are a pair.** Each is at least 48 px high and 64 px wide. Side by side they have the same width and fill the row, the main one on the right. If either label doesn't fit its half on one line, both take the full width, stacked, the main one on top. The width of the text decides, never the language.
 - **Space shows what belongs together.** 8 px inside a group; 24 px above the action buttons. A box with several groups has a thin line between them.
 - **Same edges.** In a box, everything starts at the same left edge, and buttons, rows of choices and lines end at the same right edge.
@@ -41,7 +41,7 @@ A script can measure all of them, so they become one automatic test on every pag
 - The start button in Tự tạo đề says "Bắt đầu (20)" instead of "Bắt đầu (20 câu)". So the pair stays side by side in every language, also at 320 px. The line under Chọn số câu still says "20 trong 205 câu".
 - Ôn câu yếu: 10, 20, 50 stand together, and Tất cả, Tự chọn stand together. One row where it fits, else two.
 - **Found by measuring** 30 screens and states in three languages at five widths, light and dark, outside the boxes:
-  - Result page: 24 px above its two buttons. In English and Spanish on phones, and in Vietnamese up to 360 px, a label takes two lines today, so the buttons stack. The main one stays on the left when they stand side by side.
+  - Result page: 24 px above its two buttons. In English and Spanish on phones, and in Vietnamese up to 360 px, a label takes two lines today, so the buttons stack. The green "Làm đề khác" moves to the right of "Làm lại câu sai" (on top when stacked), like the green button of every box (Pine, Dec 31).
   - "Xóa hết" and "Hủy" in Thống kê: same width, 24 px above.
   - The slow-network screen: 24 px above. On a computer its two buttons are unequal in English and run past the edge in Spanish today, so they stack there. It has its own small stylesheet, so the rule is written there once more.
   - Language page: the chosen language gets the pale green too (today only a green edge and a ✓).
@@ -52,7 +52,7 @@ A script can measure all of them, so they become one automatic test on every pag
 
 ## 3. The shared filter
 - Tự tạo đề loses its two checkboxes and gets "Loại câu hỏi", the same chips as Câu hỏi. Both get two new ones: "Có số cần nhớ" (58 questions) and "Xử lý tình huống" (56), which takes the place of "Hình tình huống".
-- **"Xử lý tình huống"** (Pine: from the picture to the situation) finds questions where something is happening on the road or with your car right now, and you say what you do next or who goes first. The list, with the borderline ones: `xu-ly-tinh-huong.md` beside this file.
+- **"Xử lý tình huống"** (Pine: from the picture to the situation) finds questions where something is happening on the road or with your car right now, and you say what you do next or who goes first. The list, with the borderline ones: [xu-ly-tinh-huong.md](xu-ly-tinh-huong.md).
 - **One picture icon.** The list, Ghi chú and the line under a picture all use the picture icon; the pencil stays only on "Chọn". "Hình chỉ để minh họa" and "Dựa theo mẫu chính thức" stay under the pictures. Ghi chú says just "Câu hỏi có hình".
 - Order in both: Có hình, Thường gặp, Có số cần nhớ, Hay sai, Đề mẫu DMV, Xử lý tình huống. So they take two rows on a usual phone in Vietnamese; with "Có số cần nhớ" at the end they would take three.
 - No chip chosen means all questions. Several chips narrow the list, together with the topics: Thường gặp + Có số cần nhớ gives 10 questions.
@@ -114,9 +114,10 @@ Automatic, in all three languages:
 Then pictures for Pine, and live only on Pine's word. No AI review.
 
 ## 6. Agreed by Pine (Dec 31)
-Equal widths that fill the row, stacking when a label doesn't fit its half, at least 48 x 64 px; pale green for a chosen option, with no other use that could confuse; solid green "Hiện toàn bộ câu hỏi"; "Xử lý tình huống" in place of "Hình tình huống", with the list shown before it goes live; one picture icon; the folding bug fixed.
+Equal widths that fill the row, stacking when a label doesn't fit its half, at least 48 x 64 px; pale green for a chosen option, with no other use that could confuse; solid green "Hiện toàn bộ câu hỏi"; "Xử lý tình huống" in place of "Hình tình huống", with the list shown before it goes live; one picture icon; the folding bug fixed; "Làm đề khác" on the right on the result page.
 
-## 7. Small choices, not confirmed by Pine
+## 7. Small choices: Claude's picks, seen by Pine
+Pine had this list when saying to build, and named none of them. Each is built as picked.
 1. **The list of 56 questions** for "Xử lý tình huống", with 3 borderline ones in and 16 out. Pick: as listed.
 2. **Order of the chips**, with "Có số cần nhớ" third. Pick: yes, it saves a row.
 3. **Buttons under 48 px** outside the boxes grow to 48; the two in the header stay 44. Pick: yes.

@@ -254,7 +254,7 @@ dialog.ask #weak-seg button{flex:1 1 0;padding:0 10px}#weak-seg button:not([aria
 /* round 2 (Dec 20) */
 header .wrap{display:flex;align-items:center;padding-right:0;position:relative;gap:4px} /* one line in every language: the title gives way, never the icons */
 header .brand{flex:0 1 auto}
-header .hico{flex:none;min-width:48px;min-height:48px;padding:0}
+header .hico{flex:none;min-width:48px;min-height:44px;padding:0}
 header .hico .ico{width:26px;height:26px}
 #go-lang{margin-left:auto;border:0}
 /* The language button: one name at a time on a pale green fill (language-button.js moves them). It is as wide as the longest name, so nothing beside it moves. */

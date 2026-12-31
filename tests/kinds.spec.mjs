@@ -70,7 +70,7 @@ test('"Hay sai" in Tự tạo đề is gray, with the fitting hint, until there 
 
 test('Làm đề khác with "Hay sai" when none is left: Tự tạo đề opens with the same choices and says nothing fits', async ({ page }) => {
   const q = Q.find(x => x.topic === T[1]);
-  await seed(page, { [q.id]: { s: 4, w: 1, l: 1, k: 1, t: 1 } }); // one more right answer takes it out of câu yếu
+  await seed(page, { [q.id]: { s: 5, w: 1, l: 1, k: 1, t: 1 } }); // one more right answer takes it out of câu yếu
   await page.locator('#go-custom').click(); await chip(page, 'o', 'weak').click(); await topicButton(page, '#o-topics', T[1]).click(); await page.locator('#n').fill('7'); await page.locator('#custom-yes').click();
   await expect(page.locator('#qtext')).toHaveText(q.q); await page.locator(`#qopts .opt[data-oi="${byText.get(q.q).answer}"]`).click(); await page.locator('#q-next').click();
   await page.locator('#r-again').click(); await expect(page.locator('#custom-ask')).toBeVisible();

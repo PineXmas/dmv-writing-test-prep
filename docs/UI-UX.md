@@ -15,7 +15,13 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 ## Layout (phone first, about 390 px wide)
 - **No cramped tables on phones.** Long text goes in card rows: number and full text on top, a small stats line below (list text keeps at least 55% of the screen width).
 - **No sideways scrolling** at any width. The test measures every page and box, in every language, against the phone's real width: the page's own width grows with what is too wide.
-- **Tap size:** 48px main buttons, 44px other buttons and rows, 36 to 40px chips, never under 36px.
+- **Two action buttons are a pair** (`.pair`; Pine, Dec 31), in every box and on every page. Each is at least 48px high and 64px wide. Side by side they have the same width and fill the row, the green one on the right. If a label doesn't fit its half on one line, both take the full width, stacked, the green one on top. The words decide, never the language.
+- **Space shows what belongs together** (Pine, Dec 31): 8px inside a group, 24px above the action buttons. A box with several groups has a thin line between them.
+- **Same edges in a box:** everything starts at the same left edge; buttons and rows of choices end at the same right edge. All boxes have one width.
+- **No choice left alone:** a joined row that doesn't fit breaks into balanced rows (3 + 2, never 4 + 1). Loose pills wrap as they come.
+- **Solid green is the action; pale green with a green edge is chosen** (Pine, Dec 31). Nothing else looks like either. Kept: the question's road sign (white inner edge, not a button), the right answer (always with a ✓), an answer picked while answers are hidden (blue).
+- **In a box taller than the screen the action buttons stay in view**, under a thin line. Choosing something never changes their size or order.
+- **Tap size:** 48px action buttons (the two in the header have 44px of room), 44px other buttons and rows, 36 to 40px chips, never under 36px.
 - **One main action per screen**, visually strongest; secondary actions quieter.
 - **A question never looks like one of its choices:** bold question, choices in their own boxes under a small caption ("Chọn một đáp án" / "Các lựa chọn").
 - **Groups look like groups:** a bold topic heading with its questions in a bordered section under it. Long grouped lists fold: the whole heading is the button and shows an arrow and the count.
@@ -27,7 +33,7 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 
 ## Visual cues
 - **Few icons:** only for main actions, sections and often-used controls. Drawings from the app icon stand only in these places (Pine, Dec 30): title, language page, lamps, Luyện thi, green start buttons, result. Never in the question or its answers. A new place needs Pine's pick.
-- **Legends are visible:** a colour or symbol code is explained on the same screen. The one exception is "Ghi chú" on Câu hỏi, folded to a line that previews its dots and icons (Pine, Dec 22).
+- **Legends are visible:** a colour or symbol code is explained on the same screen. The one exception is "Ghi chú" on Câu hỏi, folded to a line that previews its dots and icon (Pine, Dec 22). Every picture has the same picture icon; the pencil means "choose" (Pine, Dec 31).
 - **Colour is never the only sign** (Pine, Dec 22). Signal-strip lamps carry a drawn white ✓ or ✕ set into the lamp. Question levels have shapes: ring chưa làm, circle ít sai, triangle sai đôi khi, square hay sai. The lane bar over 40 questions stays colour only (Pine).
 - **Dark mode** must look right everywhere; it is asphalt grey, not black.
 
@@ -37,8 +43,8 @@ Use these; don't invent a size or colour for one screen. All live in `src/style.
 - **Colours** are variables with a light and a dark value, never fixed colours: `--bg` page, `--surface` cards, `--soft` quiet fills, `--line` borders, `--ink` text, `--mute` secondary text, `--sign` sign green (main action, question box, lit tab), `--signtx` green text, links and icons (at least 4.5:1), `--ok`/`--okbg` right, `--bad`/`--badbg` wrong, `--warn` yellow, `--road`/`--stripe` asphalt and lane line, `--focus` keyboard ring.
 - **Type:** Overpass (`--cond`) for headings, test names and big numbers; Be Vietnam Pro for the rest. Body 1rem, secondary .88rem, small notes .8rem, nothing under .74rem. Fonts are stored in `src/fonts/`; nothing loads from another site.
 - **Corners:** 12px cards, choices and rows; 10px buttons; 14px dialogs; 999px pills; 50% round icon buttons.
-- **Spacing:** steps of 4px (4, 6, 8, 10, 12, 14): 8px between items in a group, 12 to 14px inside cards.
-- **Pieces:** `.btn`, `.btn.primary` (green, one per screen), `.btn.quiet`; `.opt` answer choice; `.fchips`/`.tchips` pills (same size, chosen = green, "Tất cả" in bold); `dialog.ask` boxes (main button on the right); `.toast` (dark, bottom centre, × to close). A line that gives a result starts with a green "→", not bold.
+- **Spacing:** steps of 4px (4, 6, 8, 10, 12, 14): 8px between items in a group, 12 to 14px inside cards, 24px above action buttons.
+- **Pieces:** `.btn`, `.btn.primary` (green, one per screen), `.btn.quiet`; `.opt` answer choice; `.fchips`/`.tchips` pills ("Tất cả" in bold; a chosen kind gets bolder but no wider, so the others stay in place); chosen = `--pick` with a `--sign` edge everywhere; `.pair` action buttons; `dialog.ask` boxes; `.toast` (dark, bottom centre, × to close). A line that gives a result starts with a green "→", not bold.
 - **One rule per selector.** Add to the existing rule. A second one is allowed only in a screen-size or state block, or for the 16 base-plus-override pairs kept on purpose (`nav.tabs`, `.opt`, `.seg button`, `.qtop`, …), because merging them changed the desktop layout.
 
 ## Pictures
@@ -56,9 +62,9 @@ Desktop starts at 760 px.
 - **Luyện thi:** "Làm tiếp bài dang dở" (when there is one; slow yellow glow, off with reduced motion), "Làm 20 câu ngẫu nhiên" as the main button, then a 2x2 grid with the icon left of the text (Pine, Dec 30): Làm 20 câu số cần nhớ, Thi thử, Ôn câu yếu, Tự tạo đề. No subtitles; details live in each dialog. The main button has the big pencil in its right corner instead of a play sign, and so has the green button on Số cần nhớ. On phones, pale hills and a road stand above Tiến độ when 64 px is free (Pine, Dec 30). Then Tiến độ (a right column on desktop) and the line "Cài đặt & Thông tin · Phiên bản x.y.z". New settings go on that page.
 - **Test page:** the top stays put while the rest scrolls: "‹ Luyện thi" (under the tab row on desktop), the test name with Dừng, "Câu x/y", then the progress marks. Up to 40 questions: a dark signal strip with a thin yellow edge, dark in light mode too, its lamps in the app icon's colours, one per question, 2 rows at most, no legend; the current lamp is bigger and yellow. Over 40: the lane bar, with the current question in white. A question's tags sit behind the tag icon at its bottom right, never inside the green box. "Câu tiếp theo" floats at the bottom.
 - **"Đề tự chọn"** has an (i) that shows only the chosen topics, as pills.
-- **Result:** name, "Cần đúng X/Y câu" and a big Đạt or Chưa đạt beside a small traffic light with its green or red lamp on, on the left, the score ring on the right; "Làm lại câu sai" and "Làm đề khác" side by side.
+- **Result:** name, "Cần đúng X/Y câu" and a big Đạt or Chưa đạt beside a small traffic light with its green or red lamp on, on the left, the score ring on the right; "Làm lại câu sai" and "Làm đề khác" as a pair, the green "Làm đề khác" on the right (Pine, Dec 31).
 - **Thống kê, "Xem từng câu"** (Pine, Dec 30): the group headings, with shape, name and count, are the legend. A row has the gray number in front of the full question; on the small line under it, the last time on the left and the score in bold at the right edge.
-- **Câu hỏi:** search, Lọc and "Ghi chú" on top. Filter groups with titles: Chủ đề (chosen topics as chips, up to 3 rows then scroll, a flat green "✎ Chọn" on the title line), Sắp xếp theo, Loại câu hỏi. Under it one count bar with the expand-all and collapse-all icons; while filtering, a full-width "↺ Hiện toàn bộ câu hỏi" (pale green, thick green border) above the count in bold green.
+- **Câu hỏi:** search, Lọc and "Ghi chú" on top. Filter groups with titles: Chủ đề (chosen topics as chips, up to 3 rows then scroll, a flat green "✎ Chọn" on the title line), Sắp xếp theo, Loại câu hỏi. Under it one count bar with the expand-all and collapse-all icons; while filtering, a full-width "↺ Hiện toàn bộ câu hỏi" in solid green (Pine, Dec 31) above the count in bold green.
 
 ## Making mockups
 A mockup is the real page, built on a `claude/...` branch and screenshotted by CI. Nothing goes live until Pine OKs the pictures.
