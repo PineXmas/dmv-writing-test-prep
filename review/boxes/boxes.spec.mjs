@@ -2,7 +2,7 @@
 import { test } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pageOf, tooWide, wordsOf } from '../../tests/lib/app.mjs';
-import { chip, css, filter, TEXT, twoRows } from './mock.mjs';
+import { both, chip, css, filter, TEXT, twoRows } from './mock.mjs';
 mkdirSync('review/out', { recursive: true });
 const fonts = p => p.evaluate(() => document.fonts.ready.then(() => 1));
 const stats = lang => Object.fromEntries(wordsOf(lang).BANK.questions.slice(0, 60).map((q, i) => [q.id, i < 32 ? { s: 3, w: 2, l: 0, k: 0, t: 1 } : { s: 2, w: 0, l: 1, k: 2, t: 1 }]));
@@ -17,7 +17,7 @@ for (const [lang, w, look = 'light'] of JOBS) for (const part of ['small', 'cust
   const pic = async name => { await page.waitForTimeout(60); await page.screenshot({ path: `review/out/${lang}-${w}-${look}-${name}.png`, animations: 'disabled' }); await note(name); };
   const fresh = async s => { await page.goto(pageOf(lang)); await page.evaluate(s => { localStorage.clear(); if (s) localStorage.setItem('vndmv.stats.v2', JSON.stringify(s)); }, s); await page.reload(); await fonts(page); };
   await page.emulateMedia({ colorScheme: look }); await page.setViewportSize({ width: w, height: h });
-  const looks = async (name, change) => { await css(page); await pic(`${name}-today`); if (change) await change(); for (const v of ['A', 'AL', 'AP']) { await css(page, ...v, ...(name === 'custom' && v !== 'AL' ? ['S'] : [])); await pic(`${name}-${v}`); } };
+  const looks = async (name, change) => { await css(page); await pic(`${name}-today`); if (change) await change(); for (const v of name === 'exam' || name === 'weak' ? ['A', 'AL', 'AP'] : ['A', 'AP']) { await css(page, ...v, ...(name === 'custom' && v !== 'AL' ? ['S'] : [])); await pic(`${name}-${v}`); } };
   if (part === 'small') {
     await fresh(stats(lang)); await page.locator('#go-adult').click(); await looks('exam');
     await fresh(stats(lang)); await page.locator('#go-weak').click(); await looks('weak', () => twoRows(page));
@@ -32,19 +32,21 @@ for (const [lang, w, look = 'light'] of JOBS) for (const part of ['small', 'cust
     await fresh(stats(lang)); await chip(page, X.nums); await page.locator('#go-custom').click(); await css(page); await pic('custom-today');
     const end = () => page.evaluate(() => { const d = document.querySelector('#custom-ask'); d.scrollTop = 9999; }), top = () => page.evaluate(() => { document.querySelector('#custom-ask').scrollTop = 0; });
     await end(); await pic('customend-today'); await top();
-    for (const [st, on, x] of [['default', [], {}], ['two', ['hot', 'nums'], {}], ['none', ['img', 'nums'], { none: X.none || ui('custom.noMatch'), start: ui('common.start') }], ['gray', [], { gray: X.gray }]]) {
-      await filter(page, on, x);
-      for (const v of st === 'default' || st === 'two' ? ['A', 'AS', 'ASP'] : ['ASP', 'AS']) { await css(page, ...v); await top(); await pic(`custom-${st}-${v}`); await end(); await pic(`customend-${st}-${v}`); }
-      await page.setViewportSize({ width: w, height: 1300 }); for (const v of ['AS', 'ASP']) { await css(page, ...v); await pic(`customfull-${st}-${v}`); } await page.setViewportSize({ width: w, height: h });
+    const full = async (name, v) => { await page.setViewportSize({ width: w, height: 1800 }); await css(page, ...v); await page.waitForTimeout(60); await page.locator('#custom-ask').screenshot({ path: `review/out/${lang}-${w}-${look}-full-${name}.png`, animations: 'disabled' }); await note(`full-${name}`); await page.setViewportSize({ width: w, height: h }); };
+    await full('today', '');
+    for (const [st, on, x] of [['default', [], {}], ['two', ['hot', 'nums'], {}], ['none', ['img', 'nums'], { none: X.none || ui('custom.noMatch') }], ['gray', [], { gray: X.gray }]]) {
+      await filter(page, on, { start: ui('common.start'), ...x });
+      for (const v of ['AS', 'ASP']) { await css(page, ...v); await top(); if (st === 'default') await pic(`custom-${v}`); await end(); if (st === 'default') await pic(`customend-${v}`); }
+      await full(`${st}-AS`, 'AS'); await full(`${st}-ASP`, 'ASP');
     }
   }
   if (part === 'bank') {
-    await fresh(stats(lang)); await page.evaluate(() => document.querySelector('nav.tabs button[data-v="bank"]').click()); await page.locator('#b-ftoggle').click(); await css(page); await pic('bank-today'); await chip(page, X.nums); await pic('bank-new');
-    await page.locator('[data-f="hot"]').click(); await page.evaluate(() => document.querySelector('[data-f="nums"]').setAttribute('aria-pressed', 'true')); await pic('bank-two'); await css(page, 'P'); await pic('bank-two-P');
+    await page.setViewportSize({ width: w, height: 900 }); await fresh(stats(lang)); await page.evaluate(() => document.querySelector('nav.tabs button[data-v="bank"]').click()); await page.locator('#b-ftoggle').click(); await css(page); await pic('bank-today'); await page.locator('[data-f="hot"]').click(); await pic('bank-today-one'); await page.locator('[data-f="hot"]').click(); await chip(page, X.nums); await css(page, 'A'); await pic('bank-new');
+    await page.locator('[data-f="hot"]').click(); await both(page, ui('common.ofQuestions', { i: 10, n: 205 })); await pic('bank-two'); await css(page, 'A', 'P'); await pic('bank-two-P');
   }
   if (part === 'other') { // the other places with two buttons side by side
-    await fresh(stats(lang)); await page.locator('#go-rand').click(); for (let i = 0; i < 7; i++) { await page.locator('#qopts .opt').first().click(); await page.locator('#q-next').click(); } await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); await pic('result');
-    await page.evaluate(() => document.querySelector('nav.tabs button[data-v="home"]').click()); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); await page.locator('#s-reset').click(); await page.locator('#s-confirm').scrollIntoViewIfNeeded(); await pic('statsclear');
+    await fresh(stats(lang)); await page.locator('#go-rand').click(); for (let i = 0; i < 7; i++) { await page.locator('#qopts .opt').first().click(); await page.locator('#q-next').click(); } await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); await css(page); await pic('result-today'); await css(page, 'A'); await pic('result-A');
+    await page.evaluate(() => document.querySelector('nav.tabs button[data-v="home"]').click()); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); await page.locator('#s-reset').click(); await page.locator('#s-confirm').scrollIntoViewIfNeeded(); await css(page); await pic('statsclear-today'); await css(page, 'A'); await pic('statsclear-A'); await css(page);
     await page.evaluate(() => document.querySelector('nav.tabs button[data-v="home"]').click()); await page.locator('#go-info2').click(); await pic('settings-today'); await css(page, 'P'); await pic('settings-P');
   }
   writeFileSync(`review/out/room-${lang}-${w}-${look}-${part}.txt`, out.join('\n') + '\n');
