@@ -47,7 +47,7 @@ for (const [lang, w, look = 'light'] of JOBS) for (const part of ['small', 'cust
   if (part === 'other') { // the other places with two buttons side by side
     await fresh(stats(lang)); await page.locator('#go-rand').click(); for (let i = 0; i < 7; i++) { await page.locator('#qopts .opt').first().click(); await page.locator('#q-next').click(); } await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); await css(page); await pic('result-today'); await css(page, 'A'); await pic('result-A');
     await page.evaluate(() => document.querySelector('nav.tabs button[data-v="home"]').click()); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); await page.locator('#s-reset').click(); await page.locator('#s-confirm').scrollIntoViewIfNeeded(); await css(page); await pic('statsclear-today'); await css(page, 'A'); await pic('statsclear-A'); await css(page);
-    await page.evaluate(() => document.querySelector('nav.tabs button[data-v="home"]').click()); await page.locator('#go-info2').click(); await pic('settings-today'); await css(page, 'P'); await pic('settings-P');
+    await page.evaluate(() => document.querySelector('nav.tabs button[data-v="home"]').click()); await page.locator('#go-info2').click(); await css(page); await pic('settings-today'); await css(page, 'A', 'P'); await pic('settings-P');
   }
   writeFileSync(`review/out/room-${lang}-${w}-${look}-${part}.txt`, out.join('\n') + '\n');
 });

@@ -5,19 +5,20 @@ export const CSS = {
   A: `dialog.ask,dialog.ask.wide,dialog.ask#lock-ask{width:min(94vw,440px);max-width:none}
   dialog.ask p{margin:0 0 12px}dialog.ask p.olab{margin:0 0 8px}dialog.ask .seg{display:flex;flex-wrap:nowrap;margin:0!important}dialog.ask .seg + p{margin:8px 0 0}#custom-ask .ocount{margin:8px 0 0}
   dialog.ask .seg button{flex:1 1 auto;justify-content:center;padding:0 6px}#age-seg button,#age-seg:lang(es) button{flex:1 1 0;padding:0 4px}
-  #weak-seg,#weak-seg:lang(es){flex-wrap:wrap;gap:1px;background:var(--line)}#weak-seg>span{display:flex;flex:1 1 auto;gap:1px}#weak-seg>span button{flex:1 1 0;padding:0 10px;background-color:var(--surface)}#weak-seg>span button[aria-pressed=true]{background-color:var(--sign)}#weak-seg button:disabled{color:color-mix(in srgb,var(--ink) 40%,transparent)}
+  #weak-seg,#weak-seg:lang(es){flex-wrap:wrap;gap:1px;background:var(--line)}#weak-seg>span{display:flex;flex:1 1 auto;gap:1px}#weak-seg>span button{flex:1 1 0;padding:0 10px;background-color:var(--surface)}#weak-seg>span button[aria-pressed=true]{background-color:var(--sign)}#weak-ask .field{margin-top:8px}#weak-seg button:disabled{opacity:1!important;color:color-mix(in srgb,var(--ink) 40%,transparent)}
   #custom-ask .ogrp .row .seg{flex:1 1 auto}.fchips button{padding:0 10px}
   dialog.ask>.row,dialog.ask#lock-ask>.row,.rbtns{display:flex;flex-direction:row;flex-wrap:wrap-reverse;gap:8px;margin-top:24px}.rbtns{flex-wrap:wrap;margin-top:16px}
-  dialog.ask>.row .btn,dialog.ask#lock-ask>.row .btn,.rbtns .btn{flex:1 1 calc(50% - 5px);width:auto;min-width:fit-content;padding:10px 8px;justify-content:center;text-align:center;white-space:nowrap}
+  dialog.ask>.row .btn,dialog.ask#lock-ask>.row .btn,.rbtns .btn{flex:1 1 calc(50% - 4.1px);width:auto;min-width:fit-content;padding:10px 8px;justify-content:center;text-align:center;white-space:nowrap}
   @media(max-width:359.98px){dialog.ask>.row .btn,.rbtns .btn{font-size:.92rem;padding:10px 6px}}
-  #s-confirm:not(.hide){display:flex;gap:8px;width:100%}#s-confirm .btn{flex:1 1 0;justify-content:center;min-height:48px;border-color:var(--line);color:var(--ink);font-weight:600}`,
+  #v-about .seg{display:flex}#v-about .seg button{flex:1 1 auto;padding:0 6px}
+  #s-confirm:not(.hide){display:flex;gap:8px;width:100%}#s-confirm .btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding:10px 8px;min-height:48px;border-color:var(--line);color:var(--ink);font-weight:600}`,
   // the action buttons of the tall box stay in view
   S: `#custom-ask>.row{position:sticky;bottom:-18px;margin:16px -18px -18px!important;padding:14px 18px 18px;background:var(--surface);border-top:1px solid var(--line);z-index:2}`,
   // option: a thin line above the action buttons
   L: `dialog.ask>.row,dialog.ask#lock-ask>.row{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}`,
   // option: a paler chosen choice
   P: `:root{${PICK}}.seg button[aria-pressed=true]{background-color:var(--pick)!important;color:var(--langtx);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--sign);border-radius:7px}
-  .tchips button[aria-pressed=true],.fchips button[aria-pressed=true]{background:var(--pick);color:var(--langtx);border-color:var(--sign);box-shadow:inset 0 0 0 .5px var(--sign);font-weight:700}`,
+  .tchips button[aria-pressed=true],.fchips button[aria-pressed=true]{background:var(--pick);color:var(--langtx);border-color:var(--sign);box-shadow:inset 0 0 0 .5px var(--sign)}.fchips button[aria-pressed=true]{font-weight:400;-webkit-text-stroke:.45px currentColor}`,
 };
 export const css = (page, ...names) => page.evaluate(all => {
   document.querySelectorAll('style.mock').forEach(s => s.remove());
@@ -29,7 +30,7 @@ export const TEXT = {
   es: { nums: 'Con números clave', gray: '"Muchos errores" funciona después de contestar preguntas.', none: 'Ninguna pregunta coincide. Agregue un tema o quite una opción.' },
 };
 export const twoRows = page => page.evaluate(() => { const s = document.querySelector('#weak-seg'), b = [...s.children]; for (const part of [b.slice(0, 3), b.slice(3)]) { const g = document.createElement('span'); g.append(...part); s.append(g); } });
-export const chip = (page, text) => page.evaluate(text => { const b = document.querySelector('#b-filters [data-f="scene"]').cloneNode(); b.dataset.f = 'nums'; b.textContent = text; document.querySelector('#b-filters .fchips').append(b); }, text);
+export const chip = (page, text) => page.evaluate(text => { const b = document.querySelector('#b-filters [data-f="scene"]').cloneNode(); b.dataset.f = 'nums'; b.textContent = text; document.querySelector('#b-filters [data-f="hot"]').after(b); }, text);
 export const both = (page, count) => page.evaluate(count => { document.querySelector('[data-f="nums"]').setAttribute('aria-pressed', 'true'); document.getElementById('b-fn').textContent = ' (2)'; const m = document.querySelector('#b-count .fmark'); m.lastChild.textContent = count; }, count);
 // the filter in Tự tạo đề, in place of the two checkboxes; on: the chosen chips
 export const filter = (page, on, x) => page.evaluate(([on, x]) => {
