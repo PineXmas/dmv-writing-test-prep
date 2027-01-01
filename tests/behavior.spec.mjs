@@ -280,7 +280,7 @@ test('?4 the result stays on a reload and on a new visit, until the result page 
   await expectOnly(page, 'home', { lit: 'home', resume: true });
 });
 
-test('Tự tạo đề opens on its defaults every time: after Hủy, after a started test and after a reload; nothing is saved', async ({ page }) => {
+test('Tự tạo đề opens on its defaults every time: after Đóng, after a started test and after a reload; nothing is saved', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('vndmv.custom.v1', JSON.stringify({ topics: [], all: true, n: 10, common: true, nums: true, instant: false }))); // left by an older version
   await page.reload();
   const T = [...new Set(Q.map(q => q.topic))];
@@ -298,7 +298,7 @@ test('Tự tạo đề opens on its defaults every time: after Hủy, after a st
     await expect(page.locator('#o-inst-y')).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('#o-inst-n')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#custom-yes')).toHaveText(ui('custom.startCount', { n: 20 })); await expect(page.locator('#o-reset')).toBeHidden();
   };
-  await openOnDefaults(); await change(); await page.locator('#custom-no').click(); // Hủy
+  await openOnDefaults(); await change(); await page.locator('#custom-no').click(); // Đóng
   await openOnDefaults(); await page.locator('#n').fill('7'); await page.locator('#custom-yes').click(); // a started test
   await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 7 }));
   await page.locator('#q-quit').click(); await page.locator('#quit-yes').click();

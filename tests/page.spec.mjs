@@ -1157,7 +1157,7 @@ test('Thi thử opens a short check first: age group, remembered, nothing starts
   await page.locator('#age-seg [data-age="minor"]').click();
   await expect(ask).toBeVisible();
   await expect(page.locator('#exam-fmt')).toHaveText(ui('exam.format', { n: MINOR.questions, i: MINOR.passCorrect }));
-  // Hủy closes it and starts nothing; the choice is kept and shown on the home row
+  // Cancel ("Đóng") closes it and starts nothing; the choice is kept and shown on the home row
   await page.locator('#exam-no').click();
   await expect(ask).toBeHidden();
   await expect(page.locator('#v-home')).toBeVisible();

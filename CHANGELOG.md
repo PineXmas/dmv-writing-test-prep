@@ -2,7 +2,10 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
-## 1.35.0 — 2026-12-31
+## 1.35.1 — 2027-01-01
+- The Vietnamese Cancel button says "Đóng" instead of "Hủy", which also means "destroy": in Thi thử, Ôn câu yếu, Tự tạo đề and Xóa thống kê (Pine, Jan 1). English and Spanish stay as they were.
+
+## 1.35.0 — 2027-01-01
 Neater boxes, and one "Loại câu hỏi" filter for Câu hỏi and Tự tạo đề (Pine, Dec 31; [spec](docs/specs/boxes-and-filter.md)). Saved data stays as it was.
 - Layout rules for every box and page, checked by a test in every language: two action buttons have the same width, or stack with the green one on top; more space above them; everything ends at the same edge.
 - A chosen option is pale green with a green edge; solid green is only for the action. "Hiện toàn bộ câu hỏi" is solid green.

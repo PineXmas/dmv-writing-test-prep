@@ -171,7 +171,7 @@ stateDiagram-v2
   Home --> Pick: Thi thử / Ôn câu yếu / Tự tạo đề
   Home --> Test: 20 câu ngẫu nhiên / 20 câu số cần nhớ
   Pick --> Test: Bắt đầu
-  Pick --> Home: Hủy
+  Pick --> Home: Đóng
   Home --> Test: Làm tiếp bài dang dở
   Test --> Home: ‹ Luyện thi (giữ bài)
   Test --> Stop: Dừng
