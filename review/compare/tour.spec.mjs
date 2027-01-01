@@ -104,7 +104,7 @@ for (const scheme of ['light', 'dark']) {
     await b.do(tab('home')); await b.do(unfoldStats); await b.shot('Tiến độ open'); await b.do(tap('#go-stats')); await b.shot('Thống kê', { full: true });
     await b.do(p => p.locator('#v-stats details summary').first().click()); await b.shot('Xem từng câu', { full: true }); // one list with menus up to 1.33.0, groups since
     await b.do(p => p.locator('#s-body .srow:visible').first().click()); await b.shot('from Thống kê to a question');
-    await b.do(p => p.goBack()); await b.do(tap('#s-reset')); await b.shot('Xóa thống kê?'); await b.do(tap('#s-yes')); await b.shot('Thống kê, empty', { full: true });
+    await b.do(p => p.goBack()); await b.do(tap('#s-reset')); await b.shot('Xóa thống kê?'); await b.do(tap('#s-yes, #clear-yes')); await b.shot('Thống kê, empty', { full: true });
   });
 
   test(`many tabs and the slow-network screen, ${scheme}`, async ({ open }) => {

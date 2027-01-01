@@ -1,5 +1,5 @@
 // Thống kê: overview, weak topics, and every question with its tries.
-import { $, el, icon, numberBoxes, redrawInPlace } from '../dom.js';
+import { $, el, icon, numberBoxes, openBox, redrawInPlace } from '../dom.js';
 import { show } from '../nav.js';
 import { Q, topicName, topics } from '../questions.js';
 import { clearStats, level, rate, st, summary, weakList } from '../stats.js';
@@ -98,15 +98,15 @@ const draw = () => {
 };
 $('stats-back').onclick = () => show('home');
 
-const askClear = on => {
-  $('s-confirm').classList.toggle('hide', !on);
-  $('s-reset').classList.toggle('hide', on);
+$('s-reset').onclick = () => {
+  openBox($('clear-ask'));
+  $('clear-no').focus();
 };
-$('s-reset').onclick = () => askClear(true);
-$('s-no').onclick = () => askClear(false);
-$('s-yes').onclick = () => {
+$('clear-no').onclick = () => $('clear-ask').close();
+$('clear-yes').onclick = e => {
+  if (e.detail > 1) return; // the second tap of a double tap on Xóa thống kê must not erase
+  $('clear-ask').close();
   clearStats();
-  askClear(false);
   $('s-body').replaceChildren(); // the groups start closed again
   draw();
 };

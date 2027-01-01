@@ -150,6 +150,8 @@
   "lastWrong": "Lần cuối sai",
   "note": "Bấm vào một câu để xem đầy đủ. Thống kê chỉ lưu trên trình duyệt này.",
   "clear": "Xóa thống kê",
+  "clearAsk": "Xóa thống kê?",
+  "clearText": "Toàn bộ thống kê sẽ bị xóa và không thể khôi phục.",
   "clearYes": "Xóa hết",
   "overview": "Tổng quan",
   "empty": "Chưa có dữ liệu trên máy này.",

@@ -225,7 +225,7 @@ const openRow = async (p, n) => { await tab(p, 'bank').click(); await p.locator(
 const bankPick = (p, n, ok) => row(p, n).locator(`.opt[data-oi="${ok ? no(n).answer : (no(n).answer + 1) % 3}"]`).click();
 const bankAnswer = async (p, n, ok = true) => { await openRow(p, n); await bankPick(p, n, ok); };
 const openStats = async p => { if (!(await p.locator('#go-stats').isVisible())) await p.locator('#home-sum summary').click(); await p.locator('#go-stats').click(); };
-const clearStats = async p => { await tab(p, 'home').click(); await openStats(p); await p.locator('#s-reset').click(); await p.locator('#s-yes').click(); };
+const clearStats = async p => { await tab(p, 'home').click(); await openStats(p); await p.locator('#s-reset').click(); await p.locator('#clear-yes').click(); };
 
 test('stats, Pine\'s #55 case: answered in a test in tab A, then in Câu hỏi in tab B: both tries count and the test keeps its own pick', async ({ page, context }) => {
   await page.goto(PAGE); await plantTest(page, [55, 60, 61], true);
@@ -300,7 +300,7 @@ test('stats: Luyện thi and Thống kê in another tab refresh their numbers an
   await expect(page.locator('#s-sum .stats3 b')).toHaveText([`3/${N}`, '3', '67%', '1']);
   await expect(has('g', 61)).toContainText(ui('stats.score', { n: 1, i: 0 })); await expect(has('', 61)).toHaveCount(0); // it moved to the group it belongs to now
   await expect(group('')).toHaveAttribute('open', ''); for (const l of ['r', 'g']) await expect(group(l)).not.toHaveAttribute('open'); await expect(group('').locator('> summary .mute')).toHaveText(String(N - 3));
-  await expect(page.locator('#s-yes')).toBeVisible();
+  await expect(page.locator('#clear-yes')).toBeVisible();
   expect(await page.evaluate(() => scrollY)).toBe(y);
   await clearStats(b);
   await expect(page.locator('#s-sum')).toContainText(ui('stats.empty')); await expect(page.locator('.sgrp')).toHaveCount(1); await expect(group('')).toHaveAttribute('open', '');

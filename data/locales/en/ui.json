@@ -152,6 +152,8 @@
   "lastWrong": "Last time missed",
   "note": "Tap a question to see it in full. Stats are saved only in this browser.",
   "clear": "Clear stats",
+  "clearAsk": "Clear stats?",
+  "clearText": "All your stats will be erased and can't be recovered.",
   "clearYes": "Clear all",
   "overview": "Overview",
   "empty": "No data on this device yet.",

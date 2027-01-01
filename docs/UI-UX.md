@@ -16,7 +16,7 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 ## Layout (phone first, about 390 px wide)
 - **No cramped tables on phones.** Long text goes in card rows: number and full text on top, a small stats line below (list text keeps at least 55% of the screen width).
 - **No sideways scrolling** at any width. The test measures every page and box, in every language, against the phone's real width: the page's own width grows with what is too wide.
-- **Two action buttons are a pair** (`.pair`; Pine, Dec 31), in every box and on every page. Each is at least 48px high and 64px wide. Side by side they have the same width and fill the row, the green one on the right. If a label doesn't fit its half on one line, both take the full width, stacked, the green one on top. The words decide, never the language.
+- **Two action buttons are a pair** (`.pair`; Pine, Dec 31), in every box and on every page. Each is at least 48px high and 64px wide. Side by side they have the same width and fill the row, the green one on the right. If a label doesn't fit its half on one line, both take the full width, stacked, the green one on top. A red one that erases stands where the green one would. The words decide, never the language.
 - **Space shows what belongs together** (Pine, Dec 31): 8px inside a group, 24px above the action buttons. A box with several groups has a thin line between them.
 - **Same edges in a box:** everything starts at the same left edge; buttons and rows of choices end at the same right edge. All boxes have one width.
 - **No choice left alone:** a joined row that doesn't fit breaks into balanced rows (3 + 2, never 4 + 1). Loose pills wrap as they come.
@@ -27,7 +27,7 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 - **A question never looks like one of its choices:** bold question, choices in their own boxes under a small caption ("Chọn một đáp án" / "Các lựa chọn").
 - **Groups look like groups:** a bold topic heading with its questions in a bordered section under it. Long grouped lists fold: the whole heading is the button and shows an arrow and the count.
 - **Opened questions read as separate cards:** an accent edge, a tinted header that stays in view, a clear gap before the next.
-- **A step that ends or throws away work** asks in a regular dialog (title as a question, what happens, "keep going" and "do it"), never a hidden second tap.
+- **A step that ends, throws away or erases work** asks in a regular dialog (title as a question, what happens, "keep going" and "do it"), never a hidden second tap.
 - **A choice that changes what a test is** (like the age group for Thi thử) is made in a short check before it starts, never by a tap that could start the wrong test.
 - **A reset** ("Về mặc định") sits at the right end of its section header, only when something differs from the default.
 - **Question numbers** (#59) show in the bank, stats and result review, never during a test.
@@ -45,7 +45,7 @@ Use these; don't invent a size or colour for one screen. All live in `src/style.
 - **Type:** Overpass (`--cond`) for headings, test names and big numbers; Be Vietnam Pro for the rest. Body 1rem, secondary .88rem, small notes .8rem, nothing under .74rem. Fonts are stored in `src/fonts/`; nothing loads from another site.
 - **Corners:** 12px cards, choices and rows; 10px buttons; 14px dialogs; 999px pills; 50% round icon buttons.
 - **Spacing:** steps of 4px (4, 6, 8, 10, 12, 14): 8px between items in a group, 12 to 14px inside cards, 24px above action buttons.
-- **Pieces:** `.btn`, `.btn.primary` (green, one per screen), `.btn.quiet`; `.opt` answer choice; `.fchips`/`.tchips` pills ("Tất cả" in bold; a chosen kind gets bolder but no wider, so the others stay in place); chosen = `--pick` with a `--sign` edge everywhere; `.pair` action buttons; `dialog.ask` boxes; `.toast` (dark, bottom centre, × to close). A line that gives a result starts with a green "→", not bold.
+- **Pieces:** `.btn`, `.btn.primary` (green, one per screen), `.btn.danger` (red words and edge: it erases something), `.btn.quiet`; `.opt` answer choice; `.fchips`/`.tchips` pills ("Tất cả" in bold; a chosen kind gets bolder but no wider, so the others stay in place); chosen = `--pick` with a `--sign` edge everywhere; `.pair` action buttons; `dialog.ask` boxes; `.toast` (dark, bottom centre, × to close). A line that gives a result starts with a green "→", not bold.
 - **One rule per selector.** Add to the existing rule. A second one is allowed only in a screen-size or state block, or for the 16 base-plus-override pairs kept on purpose (`nav.tabs`, `.opt`, `.seg button`, `.qtop`, …), because merging them changed the desktop layout.
 
 ## Pictures

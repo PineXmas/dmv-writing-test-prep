@@ -4,6 +4,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 
 ## 1.35.1 — 2027-01-01
 - The Vietnamese Cancel button says "Đóng" instead of "Hủy", which also means "destroy": in Thi thử, Ôn câu yếu, Tự tạo đề and Xóa thống kê (Pine, Jan 1). English and Spanish stay as they were.
+- "Xóa thống kê" is a clear button with red words, and it asks in a box like the other questions of the app, instead of in its own place. A double tap can't erase the stats (Pine, Jan 1).
 
 ## 1.35.0 — 2027-01-01
 Neater boxes, and one "Loại câu hỏi" filter for Câu hỏi and Tự tạo đề (Pine, Dec 31; [spec](docs/specs/boxes-and-filter.md)). Saved data stays as it was.

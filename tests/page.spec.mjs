@@ -270,7 +270,7 @@ test('stats count what you did, survive reload, and can be cleared', async ({ pa
   await openStats(page);
   await expect(missed).toBeVisible(); // the group stays open
   await page.locator('#s-reset').click();
-  await page.locator('#s-yes').click();
+  await page.locator('#clear-yes').click();
   await expect(page.locator('#s-sum')).toContainText(ui('stats.empty'));
   await tab(page, 'home').click();
   await expect(page.locator('#home-sum')).toContainText(ui('home.noHistory'));
@@ -338,7 +338,7 @@ for (const width of [0, 360, 320]) test(`nothing is wider than the screen: every
   await tap('#go-rand'); await fits('Bỏ bài đó?'); await tap('#busy-no');
   await tap('#go-resume'); await tap('#q-quit'); await tap('#quit-yes'); await tap('.rgrp.good > summary'); for (const s of await page.locator('.ritem:visible > summary').all()) await s.click(); await fits('result');
   await tab(page, 'home').click(); await tap('#go-weak'); await fits('Ôn câu yếu'); await tap('#weak-seg > span:last-child button:last-child'); await fits('Ôn câu yếu, own number'); await page.keyboard.press('Escape');
-  await openStats(page); for (const g of await page.locator('.sgrp > summary').all()) await g.click(); await fits('Thống kê'); await tap('#s-reset'); await fits('Xóa thống kê');
+  await openStats(page); for (const g of await page.locator('.sgrp > summary').all()) await g.click(); await fits('Thống kê'); await box('#s-reset', 'Xóa thống kê');
   await tab(page, 'bank').click(); await tap('#b-gfold summary'); await tap('#b-ftoggle'); await fits('Câu hỏi, filters'); await tap('#b-tdet summary'); await fits('Câu hỏi, topics');
   for (const n of [2, 4, 7]) await tap(`#b-topics button >> nth=${n}`); await tap('#b-tdet summary'); await fits('Câu hỏi, filtered'); await tap('#b-reset');
   await tap('#b-openall'); await tap('#m-learn'); await page.evaluate(() => document.querySelectorAll('#b-list details.ritem').forEach(d => { d.open = true; })); await expect(page.locator('#b-list .options')).toHaveCount(N); await fits('all questions open');

@@ -152,6 +152,8 @@
   "lastWrong": "Última vez: mal",
   "note": "Toque una pregunta para verla completa. Las estadísticas se guardan solo en este navegador.",
   "clear": "Borrar estadísticas",
+  "clearAsk": "¿Borrar las estadísticas?",
+  "clearText": "Todas sus estadísticas se borrarán y no se podrán recuperar.",
   "clearYes": "Borrar todo",
   "overview": "Resumen",
   "empty": "Todavía no hay datos en este dispositivo.",

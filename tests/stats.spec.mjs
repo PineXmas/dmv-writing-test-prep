@@ -57,8 +57,34 @@ test('a row: number and full question, then the last time on the left and the sc
 test('no stats: only the untried group, closed, also right after clearing', async ({ page }) => {
   await open(page); await expect(page.locator('.sgrp')).toHaveCount(1); await expect(group(page, '').locator('> summary .mute')).toHaveText(String(N)); await expect(group(page, '')).not.toHaveAttribute('open');
   await open(page, { 0: [2, 2, 0], 1: [3, 0, 1] }); await expect(page.locator('.sgrp')).toHaveCount(3); // no orange one
-  await group(page, '').locator('> summary').click(); await page.locator('#s-reset').click(); await page.locator('#s-yes').click();
+  await group(page, '').locator('> summary').click(); await page.locator('#s-reset').click(); await page.locator('#clear-yes').click();
   await expect(page.locator('.sgrp')).toHaveCount(1); await expect(group(page, '')).not.toHaveAttribute('open');
+});
+
+const saved = page => page.evaluate(() => localStorage.getItem('vndmv.stats.v2'));
+test('"Xóa thống kê" asks in a box like the other ones: the safe button first, and Đóng, Esc and Back erase nothing', async ({ page }) => {
+  await open(page, MIXED); const before = await saved(page), ask = page.locator('#clear-ask'), reset = page.locator('#s-reset');
+  for (const close of [() => page.locator('#clear-no').click(), () => page.keyboard.press('Escape'), () => page.goBack()]) {
+    await reset.click(); await expect(ask).toBeVisible(); await expect(ask.locator('h3')).toHaveText(ui('stats.clearAsk')); await expect(ask.locator('p')).toHaveText(ui('stats.clearText'));
+    await expect(ask.locator('.btn')).toHaveText([ui('common.cancel'), ui('stats.clearYes')]); await expect(page.locator('#clear-no')).toBeFocused();
+    await close(); await expect(ask).toBeHidden(); await expect(page.locator('#v-stats')).toBeVisible(); await expect(reset).toBeVisible(); expect(await saved(page)).toBe(before);
+  }
+  await reset.click(); await page.locator('#clear-yes').click(); await expect(ask).toBeHidden(); await expect(page.locator('#s-sum')).toContainText(ui('stats.empty')); await expect(page.locator('.sgrp')).toHaveCount(1);
+});
+
+test('a double tap on "Xóa thống kê" only opens the box, even where "Xóa hết" comes up under the finger', async ({ page }) => {
+  const ask = page.locator('#clear-ask'), reset = page.locator('#s-reset'), middle = async l => { const b = await l.boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  for (const width of phone() ? [320, 360, 390, 412] : [1280]) for (const under of [false, true]) {
+    await page.setViewportSize({ width, height: phone() ? 720 : 800 }); await open(page, MIXED); const before = await saved(page);
+    await reset.click(); const yes = await middle(page.locator('#clear-yes')); await page.locator('#clear-no').click();
+    // the worst case: the button stands exactly where "Xóa hết" will be
+    if (under) await reset.evaluate((b, [x, y]) => { b.style.cssText = `position:fixed;margin:0;left:${x - 60}px;top:${y - 24}px;width:120px;z-index:99`; }, yes);
+    else await reset.scrollIntoViewIfNeeded();
+    const at = under ? yes : await middle(reset);
+    await page.mouse.dblclick(...at); await expect(ask).toBeVisible(); expect(await saved(page), `${width}, ${under}: mouse`).toBe(before);
+    if (phone()) { await page.locator('#clear-no').click(); await page.waitForTimeout(600); await page.touchscreen.tap(...at); await page.touchscreen.tap(...at); await expect(ask).toBeVisible(); expect(await saved(page), `${width}, ${under}: touch`).toBe(before); }
+    await page.waitForTimeout(600); await page.locator('#clear-yes').click(); await expect(page.locator('#s-sum')).toContainText(ui('stats.empty')); // one tap later does erase
+  }
 });
 
 test('Back from a question returns to the same place, with its group open, also after the question moved to another group', async ({ page }) => {

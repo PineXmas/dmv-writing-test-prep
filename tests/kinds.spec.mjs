@@ -87,7 +87,7 @@ test('Làm đề khác with "Hay sai" when none is left: Tự tạo đề opens 
 
 test('stats cleared in another tab while Tự tạo đề is open: its numbers stay, and Bắt đầu with nothing left opens the box again', async ({ page, context }) => {
   await seed(page, { [Q[0].id]: { s: 1, w: 1, l: 0, k: 0, t: 1 } }); await page.locator('#go-custom').click(); await chip(page, 'o', 'weak').click();
-  const b = await context.newPage(); await b.goto(PAGE); await b.locator('nav.tabs button[data-v="home"]').click(); if (!(await b.locator('#go-stats').isVisible())) await b.locator('#home-sum summary').click(); await b.locator('#go-stats').click(); await b.locator('#s-reset').click(); await b.locator('#s-yes').click();
+  const b = await context.newPage(); await b.goto(PAGE); await b.locator('nav.tabs button[data-v="home"]').click(); if (!(await b.locator('#go-stats').isVisible())) await b.locator('#home-sum summary').click(); await b.locator('#go-stats').click(); await b.locator('#s-reset').click(); await b.locator('#clear-yes').click();
   await expect(page.locator('#home-sum')).toContainText(ui('home.noHistory')); // this tab knows
   await expect(page.locator('#o-tcount')).toHaveText(matchLine(1)); expect(await pressed(page, 'o')).toEqual(['weak']);
   await page.locator('#custom-yes').click(); await expect(page.locator('#custom-ask')).toBeVisible(); await expect(page.locator('#v-quiz')).toBeHidden();

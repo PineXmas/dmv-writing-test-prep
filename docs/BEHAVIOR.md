@@ -131,7 +131,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 - Tổng quan (2x2 on a phone, one row on desktop): câu đã làm, lượt trả lời, % trả lời đúng (the same measure as Tiến độ), câu đang yếu (red and orange). Topics never tried are not listed. Chủ đề hay sai: topics by % wrong.
 - **Xem từng câu** (Pine, Dec 30): every question in four groups by level (Hay sai, Sai đôi khi, Ít sai, Chưa làm), closed at first; empty groups are not shown. In a group: most times wrong first, then the higher share wrong, then the number; Chưa làm by number. No sort, no filter.
 - A row shows the number, the question, "Lần cuối đúng" or "Lần cuối sai" (from the second try on) and "Sai x/y lần". It opens that question in Câu hỏi. Groups stay as left during a visit.
-- "Xóa thống kê" asks inline, then clears all stats; the groups start closed again.
+- "Xóa thống kê" asks in a box ("Xóa thống kê?", with "Đóng" and "Xóa hết"; Pine, Jan 1, 2027), then clears all stats; the groups start closed again. A double tap on it never erases.
 
 ## Cài đặt & Thông tin
 - Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
@@ -159,6 +159,7 @@ stateDiagram-v2
   state "Hỏi: Dừng?" as Stop
   state "Kết quả" as Result
   state "Thống kê" as Stats
+  state "Hỏi: xóa thống kê?" as Clear
   state "Câu hỏi" as Bank
   state "Số cần nhớ" as Nums
   state "Cài đặt & Thông tin" as About
@@ -184,6 +185,8 @@ stateDiagram-v2
   Home --> Stats: Thống kê ›
   Stats --> Home: ‹
   Stats --> Bank: chạm một câu
+  Stats --> Clear: Xóa thống kê
+  Clear --> Stats: Đóng / Xóa hết
   Home --> About: Cài đặt & Thông tin
   Nums --> Busy: Làm 20 câu số cần nhớ
 ```

@@ -19,6 +19,8 @@ main{padding-top:8px}
 .ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;text-align:left}
 .btn.primary{background:var(--sign);border-color:var(--sign);color:#fff}
+/* Erases something: red words and edge on the plain button. */
+.btn.danger{border-color:var(--bad);color:var(--bad)}
 .btn.block{width:100%}
 dialog.ask{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;padding:18px;width:min(94vw,440px);max-width:none}dialog.ask::backdrop{background:rgb(0 0 0 / .45)}dialog.ask h3{margin:0 0 6px;font-size:1.1rem}dialog.ask p{margin:0 0 12px}
 /* Two action buttons (docs/UI-UX.md, Layout): one width, filling the row, the green one on the right. When a label doesn't fit its half on one line, both take the whole width, the green one on top. The words decide, never the language. */
@@ -163,7 +165,7 @@ a{color:var(--signtx)}
 .srow .qt{display:block}.srow .qid{font-size:.85rem;margin-right:7px}
 .srow .sline{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.82rem;margin-top:3px}
 .srow .sline b{flex:none;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-#s-each h2{margin-bottom:12px}#s-reset{display:flex;padding-left:0;margin-top:24px}
+#s-each h2{margin-bottom:12px}#s-reset{display:flex;width:fit-content;margin-top:24px}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600;cursor:pointer;white-space:nowrap}

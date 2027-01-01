@@ -117,7 +117,7 @@
 <div class="panel" id="s-each"><h2>{{stats.each}}</h2>
 <div id="s-body"></div>
 <p class="mute small">{{stats.note}}</p>
-<button class="btn quiet" id="s-reset">{{stats.clear}}</button><div class="pair hide" id="s-confirm"><button class="btn" id="s-yes" style="border-color:var(--bad);color:var(--bad)">{{stats.clearYes}}</button><button class="btn" id="s-no">{{common.cancel}}</button></div></div>
+<button class="btn danger" id="s-reset">{{stats.clear}}</button></div>
 </section>
 
 
@@ -145,6 +145,7 @@
 </section>
 <dialog class="ask" id="lock-ask" aria-labelledby="lock-h"><h3 id="lock-h">{{lock.title}}</h3><p>{{lock.text}}</p><div class="pair"><button class="btn" id="lock-home">{{lock.home}}</button><button class="btn primary" id="lock-here">{{lock.here}}</button></div></dialog>
 <dialog class="ask" id="busy-ask" aria-labelledby="busy-h"><h3 id="busy-h">{{busy.title}}</h3><p id="busy-p">{{busy.text}}</p><div class="pair"><button class="btn" id="busy-no">{{busy.back}}</button><button class="btn primary" id="busy-yes">{{busy.start}}</button></div></dialog>
+<dialog class="ask" id="clear-ask" aria-labelledby="clear-h"><h3 id="clear-h">{{stats.clearAsk}}</h3><p>{{stats.clearText}}</p><div class="pair"><button class="btn" id="clear-no">{{common.cancel}}</button><button class="btn danger" id="clear-yes">{{stats.clearYes}}</button></div></dialog>
 <dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">{{weak.title}}</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="{{weak.countLabel}}"></div><label class="field hide" id="weak-own">{{weak.countField}} <input type="number" id="weak-n" min="1" inputmode="numeric"></label><div class="pair"><button class="btn" id="weak-no">{{common.cancel}}</button><button class="btn primary" id="weak-yes">{{common.start}}</button></div></dialog>
 <dialog class="ask wide" id="custom-ask" aria-labelledby="custom-h"><div class="dhead"><h3 id="custom-h">{{custom.title}}</h3><button type="button" class="oreset hide" id="o-reset"><svg class="ico"><use href="#i-reset"/></svg>{{custom.reset}}</button></div>
 <div class="ogrp"><p class="olab" id="o-tlab">{{custom.topics}}</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">{{custom.allTopics}}</button></div></div>
