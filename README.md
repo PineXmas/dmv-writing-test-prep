@@ -120,8 +120,9 @@ Ideas or changes? See [how to contribute](CONTRIBUTING.md).
 
 ## License and sources
 
-- **Code:** [MIT](LICENSE).
-- **Driver's handbook, quotes and DMV sample questions:** California Driver's Handbook, California Department of Motor Vehicles, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
-- **Fonts:** Overpass and Be Vietnam Pro, SIL Open Font License.
+- **Code and the project's own writing:** [MIT](LICENSE). It doesn't cover the parts below.
+- **Driver's handbook and its quotes** (in `data/`): California Driver's Handbook, California Department of Motor Vehicles, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+- **Questions from DMV sample tests** (in `data/`): they keep the California DMV's terms.
+- **Fonts** (in `src/fonts/`): Overpass and Be Vietnam Pro, [SIL Open Font License 1.1](src/fonts/LICENSE.md).
 
 Made by PineXmas with Claude (AI).

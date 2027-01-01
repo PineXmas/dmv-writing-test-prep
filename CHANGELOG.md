@@ -11,6 +11,7 @@ Neater boxes, and one "Loại câu hỏi" filter for Câu hỏi and Tự tạo �
 - One picture icon for every picture.
 - The result page has "Làm đề khác" on the right, where every box has its main button.
 - Fixed: "Thu gọn tất cả" on Câu hỏi did nothing while a search or filter was on.
+- For developers: a shorter [CONTRIBUTING](CONTRIBUTING.md), with the folders, code rules and names now in [ARCHITECTURE](docs/ARCHITECTURE.md). LICENSE holds only the MIT text; what it doesn't cover is in the README.
 
 ## 1.34.1 — 2026-12-31
 Spanish on the smallest phones, 320 px (Pine, Dec 30): the boxes "Examen de prueba", "Preguntas para repasar" and "Crear examen" and the topic list on Preguntas no longer run off the screen. A test now measures every page and box at this width in every language.
@@ -82,7 +83,7 @@ Nothing new on screen. The site gets the addresses and the offline part that Eng
 
 ## 1.28.2 — 2026-12-28
 - With the theme on "Theo máy", the sun/moon icon changes at once when the phone turns dark or light while the page is open; before, only after a tap or a reload (Pine, Dec 28).
-- For developers: a code cleanup before English and Spanish, with nothing else visible ([CONTRIBUTING](CONTRIBUTING.md#how-the-code-is-cut)). One step per line, laid out by Prettier; repeated pieces written once; the short note, the theme and the offline start in their own files; the handbook link follows the language; the tests can run on the page of any language; the checks find words of any language in the code, and hold every text rule in all three languages; a table of names.
+- For developers: a code cleanup before English and Spanish, with nothing else visible ([ARCHITECTURE](docs/ARCHITECTURE.md#how-the-code-is-cut)). One step per line, laid out by Prettier; repeated pieces written once; the short note, the theme and the offline start in their own files; the handbook link follows the language; the tests can run on the page of any language; the checks find words of any language in the code, and hold every text rule in all three languages; a table of names.
 
 ## 1.28.1 — 2026-12-28
 - A phone that can't save (full, or storage blocked) no longer loses the unfinished test when you leave its page: "Làm tiếp bài dang dở" brings it back, with every answer, until the page is closed. One place in the code now handles this for everything that is saved ([BEHAVIOR](docs/BEHAVIOR.md#when-the-phone-cant-save); Pine, Dec 28). On phones that can save, nothing changes.
@@ -90,7 +91,7 @@ Nothing new on screen. The site gets the addresses and the offline part that Eng
 
 ## 1.28.0 — 2026-12-28
 Nothing visible changes. The app is rebuilt inside so that English, Spanish and Android can share its logic (Pine, Dec 28); an automatic comparison with 1.27.3 found the same words, pictures and behavior.
-- The page's text and questions come from the language files, the styles and the program from their own files, and the program is cut into small parts with fixed rules ([CONTRIBUTING](CONTRIBUTING.md#how-the-code-is-cut)).
+- The page's text and questions come from the language files, the styles and the program from their own files, and the program is cut into small parts with fixed rules ([ARCHITECTURE](docs/ARCHITECTURE.md#how-the-code-is-cut)).
 - Saved data has a format number and no Vietnamese in it ([BEHAVIOR](docs/BEHAVIOR.md#save-formats)). Stats, an unfinished test, its settings and a result from 1.27.3 are converted silently.
 - The README pictures are published with the site.
 

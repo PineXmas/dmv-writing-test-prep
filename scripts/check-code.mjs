@@ -35,7 +35,7 @@ export function wordsIn(code, js) {
   return [...found];
 }
 
-// A file uses only its own layer and the ones before it (docs: CONTRIBUTING.md, How the code is cut).
+// A file uses only its own layer and the ones before it (docs/ARCHITECTURE.md, How the code is cut).
 const LAYERS = [
   ['config', 'text', 'questions', 'save-formats', 'storage', 'saved-language', 'dom'],
   ['stats', 'kinds', 'session', 'setups'],

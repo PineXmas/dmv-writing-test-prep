@@ -226,7 +226,7 @@ Rules go to their permanent place, one place each. What describes the code after
 | Rule | Place | When |
 |---|---|---|
 | Save formats, conversions, the format table | [BEHAVIOR](../BEHAVIOR.md#save-formats) | written |
-| The five rules under [How the parts talk](#how-the-parts-talk); file layout; the two tools | CONTRIBUTING, Project layout | step 5 |
+| The five rules under [How the parts talk](#how-the-parts-talk); file layout; the two tools | ARCHITECTURE, Project layout (in CONTRIBUTING until 1.35.0) | step 5 |
 | What to edit, how the build fills texts, new checks and the comparison tool | PROTOCOL, Make a change and Testing | steps 2 to 5 |
 | The bank and the texts as sources; the split script goes | QUESTIONS, Languages | step 3 |
 | Where the styles live | UI-UX, style standard | step 2 |

@@ -1,6 +1,6 @@
 # Protocol: change, test, release
 
-Setup, commands and the folder layout are in [CONTRIBUTING](../CONTRIBUTING.md).
+Setup and commands are in [CONTRIBUTING](../CONTRIBUTING.md), the folder layout and the code rules in [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Make a change
 - Work on a `claude/...` branch.
