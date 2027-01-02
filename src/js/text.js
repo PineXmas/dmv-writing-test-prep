@@ -8,5 +8,6 @@ export const t = (key, vars = {}) => {
   if (s && typeof s === 'object') s = (vars.n === 1 && s.one) || s.other;
   return s.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
 };
+export const hasText = key => find(key) != null;
 // The names in a group of texts, in their order: keysOf('sources').
 export const keysOf = group => Object.keys(find(group));

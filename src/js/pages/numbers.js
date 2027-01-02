@@ -21,4 +21,4 @@ const draw = () => {
     }),
   );
 };
-export const numbersPage = { tab: 'nums', open: draw };
+export const numbersPage = { tab: 'nums', title: () => t('nav.numbers'), open: draw };

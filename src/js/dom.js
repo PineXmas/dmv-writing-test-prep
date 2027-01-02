@@ -30,6 +30,12 @@ export const link = (txt, href) => {
   return a;
 };
 
+// For a button that changes what is under the finger: the second tap of a double tap does nothing.
+export const onFirstTap = (button, f) => {
+  button.onclick = e => {
+    if (e.detail < 2) f();
+  };
+};
 // Of a row of buttons, only b looks pressed.
 export const pressOnly = (box, b) =>
   box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -45,9 +51,78 @@ export const numberBoxes = rows => {
   return boxes;
 };
 
-export const openBox = dialog => dialog.showModal();
+/* What opens on top of a page: boxes (dialog) and small lists under a button. One set of rules for all of them (Pine,
+   Jan 1, 2027; docs/BEHAVIOR.md, Boxes and lists). */
+let unseen = false; // true from the moment a box opens until the next new tap
+export const openBox = dialog => {
+  dialog.showModal();
+  unseen = true;
+};
+// The second tap of a double tap never answers or closes the box that the first one opened.
+document.addEventListener(
+  'click',
+  e => {
+    if (e.detail > 1 && unseen) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    } else unseen = false;
+  },
+  true,
+);
 export const boxOpen = () => document.querySelector('dialog[open]');
-export const closeBoxes = () => document.querySelectorAll('dialog[open]').forEach(d => d.close());
+
+const lists = [];
+// A list that its button opens and closes. Returns the function that closes it.
+export const listUnder = (button, list) => {
+  let watcher = null;
+  const isOpen = () => !list.hidden;
+  const setOpen = open => {
+    list.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    watcher?.destroy();
+    // Where the browser has it, the phone's Back closes the list also on the first page of a visit.
+    watcher = open && window.CloseWatcher ? new CloseWatcher() : null;
+    if (watcher) watcher.onclose = close;
+  };
+  const close = () => {
+    if (isOpen()) setOpen(false);
+  };
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  lists.push({ button, list, isOpen, close });
+  return close;
+};
+
+// A tap outside closes a box like its own "Đóng", unless it is marked data-keep. A press that began inside the box, such
+// as selecting text, doesn't count.
+const isOutside = e => {
+  if (!e.target.matches?.('dialog[open]')) return false;
+  const r = e.target.getBoundingClientRect();
+  return !(r.left <= e.clientX && e.clientX <= r.right && r.top <= e.clientY && e.clientY <= r.bottom);
+};
+let beganOutside = false;
+document.addEventListener('pointerdown', e => {
+  beganOutside = isOutside(e);
+});
+document.addEventListener('click', e => {
+  if (beganOutside && isOutside(e) && !('keep' in e.target.dataset)) e.target.close();
+  for (const l of lists) if (!l.button.contains(e.target) && !l.list.contains(e.target)) l.close();
+});
+document.addEventListener('keydown', e => {
+  const l = e.key === 'Escape' && lists.find(x => x.isOpen());
+  if (!l) return;
+  l.close();
+  l.button.focus();
+});
+// For the phone's Back: closes what is on top, and says whether there was anything.
+export const closeTop = () => {
+  const top = boxOpen() || lists.find(l => l.isOpen());
+  top?.close();
+  return !!top;
+};
+export const closeAll = () => {
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  lists.forEach(l => l.close());
+};
 
 // Draws a part of the page again and leaves the person where they were. same(element) gives the selector that finds the
 // focused element again, or '' when it isn't in that part.

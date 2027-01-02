@@ -1,7 +1,7 @@
 // The test page.
 import { askStop, locked } from '../boxes/confirm.js';
 import { DOTS_UP_TO } from '../config.js';
-import { $, boxOpen, el } from '../dom.js';
+import { $, boxOpen, el, listUnder, onFirstTap } from '../dom.js';
 import { show } from '../nav.js';
 import { hideNote, showNote } from '../note.js';
 import { artFor, chipsFor, markOpts, optBtn, verdict } from '../question-view.js';
@@ -60,9 +60,7 @@ const draw = () => {
     ...it.order.map((oi, k) => {
       const b = optBtn(q, oi, k);
       // the second tap of a double tap on Câu tiếp theo must not answer the next question
-      b.onclick = e => {
-        if (e.detail < 2) pick(oi);
-      };
+      onFirstTap(b, () => pick(oi));
       return b;
     }),
   );
@@ -111,23 +109,8 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// The two (i): the test's topics in a small popup that closes on a tap anywhere else or on Esc, and the question's
-// tags.
-const closeSet = () => {
-  $('q-setinfo').classList.add('hide');
-  $('q-set').setAttribute('aria-expanded', 'false');
-};
-$('q-set').onclick = e => {
-  e.stopPropagation();
-  const open = !$('q-setinfo').classList.toggle('hide');
-  $('q-set').setAttribute('aria-expanded', String(open));
-};
-document.addEventListener('click', e => {
-  if (!e.target.closest('#q-setinfo')) closeSet();
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeSet();
-});
+// The two (i): the test's topics in a small list, and the question's tags.
+const closeSet = listUnder($('q-set'), $('q-setinfo'));
 $('q-info').onclick = () => {
   const open = !$('qchips').classList.toggle('hide');
   $('q-info').setAttribute('aria-expanded', String(open));
@@ -141,6 +124,7 @@ addEventListener('resize', syncHead);
 addEventListener('scroll', syncScroll, { passive: true });
 
 export const testPage = {
+  inner: true,
   bodyClass: 'testing',
   back: $('qhead'),
   canOpen: isOpen,

@@ -154,6 +154,20 @@ const cases = [
     },
     'must be whole numbers that go up',
   ],
+  [
+    'DMV source missing from the list that Cài đặt shows',
+    b => {
+      b.dmvSources.pop();
+    },
+    '"D5S" is the DMV\'s, but not listed',
+  ],
+  [
+    'a listed source that no question has',
+    b => {
+      b.dmvSources.push('DMV9');
+    },
+    'no question has the source "DMV9"',
+  ],
 ];
 
 let bad = 0;

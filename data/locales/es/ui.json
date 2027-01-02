@@ -17,7 +17,6 @@
   "home": "Practicar",
   "bank": "Preguntas",
   "numbers": "Números clave",
-  "back": "‹ Practicar",
   "themeLabel": "Cambiar entre claro y oscuro",
   "themeTip": "Claro / oscuro",
   "language": "Cambiar idioma",
@@ -36,22 +35,18 @@
    "one": "{n} pregunta",
    "other": "{n} preguntas"
   },
-  "ofQuestions": "{i}/{n} preguntas"
+  "ofQuestions": "{i}/{n} preguntas",
+  "overview": "Resumen"
  },
  "home": {
   "resume": "Continuar examen",
   "random": "Hacer 20 preguntas al azar",
   "numbers": "Hacer 20 preguntas de números clave",
-  "exam": "Examen de prueba",
   "weak": "Preguntas para repasar",
   "custom": "Crear examen",
   "settings": "Configuración e información",
   "progress": "Progreso",
-  "noHistory": "Todavía no hay historial. Haga un examen para empezar.",
-  "stats": "Estadísticas ›",
-  "answered": "contestadas",
-  "correct": "correctas",
-  "weakCount": "para repasar"
+  "noHistory": "Todavía no hay historial. Haga un examen para empezar."
  },
  "test": {
   "saved": "Su examen está guardado. Vaya a Practicar para continuar.",
@@ -146,6 +141,7 @@
   "weak": "Muchos errores"
  },
  "stats": {
+  "title": "Estadísticas",
   "each": "Ver cada pregunta",
   "score": "Errores: {i} de {n}",
   "lastRight": "Última vez: bien",
@@ -155,14 +151,13 @@
   "clearAsk": "¿Borrar las estadísticas?",
   "clearText": "Todas sus estadísticas se borrarán y no se podrán recuperar.",
   "clearYes": "Borrar todo",
-  "overview": "Resumen",
   "empty": "Todavía no hay datos en este dispositivo.",
-  "boxSeen": "preguntas contestadas",
   "boxAnswers": "respuestas dadas",
-  "boxCorrect": "correctas",
-  "boxWeak": "para repasar",
   "weakTopics": "Temas con más errores",
-  "later": "Aparecerá después de hacer un examen."
+  "later": "Aparecerá después de hacer un examen.",
+  "boxSeen": "contestadas",
+  "boxCorrect": "correctas",
+  "boxWeak": "para repasar"
  },
  "numbers": {
   "intro": "{n} números del manual del automovilista. Cada uno tiene una pregunta para practicar."
@@ -181,11 +176,17 @@
   "openHandbook": "Abrir el manual del automovilista en español (PDF)",
   "realTest": "El examen real",
   "format": "El DMV pide el 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
+  "about": "Sobre las preguntas",
+  "topics": "Temas",
+  "common": "\"{name}\": aparecen en un examen de muestra del DMV o en al menos 2 series de preguntas compartidas por quienes tomaron el examen.",
   "sources": "Fuentes de las preguntas",
-  "counts": "{a} preguntas en {b} temas: {d} aparecen en un examen de muestra del DMV y {e} tienen imagen. {c} están marcadas como \"Frecuentes\" porque aparecen en un examen de muestra del DMV o en al menos 2 series de preguntas compartidas por quienes tomaron el examen.",
-  "how": "Sobre las preguntas",
-  "method": "Las preguntas se basan en el manual del automovilista, exámenes de muestra del DMV y series de preguntas de la comunidad. Las respuestas están verificadas con el manual del automovilista.",
-  "pictures": "Las señales, luces y marcas se basan en modelos oficiales; las imágenes de situaciones son solo ilustrativas. Ninguna es una imagen oficial del DMV.",
+  "dmv": "Materiales del DMV",
+  "community": "Series de la comunidad",
+  "overlap": "Una pregunta puede venir de varias fuentes.",
+  "answers": "Respuestas",
+  "checked": "Las respuestas están verificadas con el manual del automovilista.",
+  "pictures": "Imágenes",
+  "drawn": "Las señales, luces y marcas se basan en modelos oficiales; las imágenes de situaciones son solo ilustrativas. Ninguna es una imagen oficial del DMV.",
   "unofficial": "Este es un sitio de práctica no oficial y no pertenece al DMV de California. Si hay alguna diferencia, lo que cuenta es lo que digan el manual del automovilista y el DMV."
  },
  "lock": {
@@ -195,14 +196,11 @@
   "here": "Continuar aquí"
  },
  "busy": {
-  "title": "Tiene un examen sin terminar",
-  "text": "¿Descartarlo y empezar uno nuevo?",
-  "named": "\"{name}\", {i} de {n} contestadas. ¿Descartarlo y empezar uno nuevo?",
-  "back": "Volver",
+  "title": "¿Descartar el examen?",
+  "named": "Se descartará \"{name}\" ({i} de {n} contestadas) para empezar uno nuevo.",
   "start": "Empezar uno nuevo"
  },
  "weak": {
-  "title": "Preguntas para repasar",
   "have": {
    "one": "Tiene {n} pregunta para repasar. ¿Cuántas quiere hacer?",
    "other": "Tiene {n} preguntas para repasar. ¿Cuántas quiere hacer?"
@@ -214,10 +212,8 @@
   "own": "Otra cantidad"
  },
  "custom": {
-  "title": "Crear examen",
   "reset": "Restablecer",
   "topics": "Elija los temas",
-  "allTopics": "Todos",
   "needAnswer": "\"Muchos errores\" funciona después de contestar preguntas.",
   "needWrong": "Todavía no tiene errores, así que \"Muchos errores\" no se puede usar.",
   "count": "Elija cuántas preguntas",
@@ -244,13 +240,11 @@
   "random": "{i} elegidas al azar de {n}."
  },
  "exam": {
-  "title": "Examen de prueba",
   "text": "El examen depende de su edad.",
   "age": "Edad",
   "adult": "18 años o más",
   "minor": "Menor de 18 años",
-  "format": "{n} preguntas, {i} correctas para aprobar. No verá las respuestas hasta entregar.",
-  "start": "Empezar el examen"
+  "format": "{n} preguntas, {i} correctas para aprobar. No verá las respuestas hasta entregar."
  },
  "offline": {
   "slow": "Conexión lenta. Aún no se pudo cargar la versión más reciente.",
@@ -279,20 +273,56 @@
   "insurance": "Seguro y choques"
  },
  "sources": {
-  "DMV1": "Examen de muestra 1 del DMV, en vietnamita (en línea)",
-  "DMV2": "Examen de muestra 2 del DMV, en vietnamita (en línea)",
-  "DMV3": "Examen de muestra 3 del DMV, en vietnamita (en línea)",
-  "DMV4": "Examen de muestra 4 del DMV, en vietnamita (en línea)",
-  "D5S": "DMV DL 5S VI (folleto de 2014, en vietnamita)",
-  "QZ": "Quizlet: serie completa del examen escrito de California (en vietnamita, hacia 2020)",
-  "WOW": "WOW Law Group: 150 preguntas + 14 exámenes (en vietnamita, mayo de 2026)",
-  "DUS": "dmvcalifornia.us: examen 1 en vietnamita",
-  "WG": "Wayground: “CA DMV practice questions” (en inglés)",
-  "HB": "Solo del manual del automovilista",
-  "QS1": "Quizlet: “dmv permit test”, compartida por alguien que tomó el examen (en vietnamita, 2026)",
-  "QS2": "Quizlet: “DMV California Written test 2026”, compartida por alguien que tomó el examen (en inglés)",
-  "QS3": "Quizlet: serie de manejo con imágenes, compartida por alguien que tomó el examen (en vietnamita, principios de 2026)",
-  "QS4": "Quizlet: “DMV 2025 California Drivers Knowledge Test”, compartida por alguien que tomó el examen (en inglés)"
+  "DMV1": {
+   "name": "Examen de muestra 1, en vietnamita (en línea)"
+  },
+  "DMV2": {
+   "name": "Examen de muestra 2, en vietnamita (en línea)"
+  },
+  "DMV3": {
+   "name": "Examen de muestra 3, en vietnamita (en línea)"
+  },
+  "DMV4": {
+   "name": "Examen de muestra 4, en vietnamita (en línea)"
+  },
+  "D5S": {
+   "name": "DL 5S VI, en vietnamita (folleto de 2014)"
+  },
+  "QZ": {
+   "name": "Serie completa del examen escrito de California",
+   "about": "Quizlet, en vietnamita, hacia 2020"
+  },
+  "WOW": {
+   "name": "WOW Law Group",
+   "about": "150 preguntas + 14 exámenes, en vietnamita, mayo de 2026"
+  },
+  "DUS": {
+   "name": "dmvcalifornia.us",
+   "about": "Examen 1, en vietnamita"
+  },
+  "WG": {
+   "name": "CA DMV practice questions",
+   "about": "Wayground, en inglés"
+  },
+  "HB": {
+   "name": "Solo del manual del automovilista"
+  },
+  "QS1": {
+   "name": "dmv permit test",
+   "about": "Quizlet, compartida por alguien que tomó el examen, en vietnamita, 2026"
+  },
+  "QS2": {
+   "name": "DMV California Written test 2026",
+   "about": "Quizlet, compartida por alguien que tomó el examen, en inglés"
+  },
+  "QS3": {
+   "name": "Serie de manejo con imágenes",
+   "about": "Quizlet, compartida por alguien que tomó el examen, en vietnamita, principios de 2026"
+  },
+  "QS4": {
+   "name": "DMV 2025 California Drivers Knowledge Test",
+   "about": "Quizlet, compartida por alguien que tomó el examen, en inglés"
+  }
  },
  "art": {
   "caption": {

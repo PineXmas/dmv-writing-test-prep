@@ -47,7 +47,7 @@
 
 **When the DMV publishes a new edition:** check every question against it, then change `data/handbook/`, each `handbook.json` and the year in the README's three languages. The README's tag says "latest edition", so until that is done, put the year there instead.
 
-Community questions were rewritten in our own words, never copied; DMV wording is reused lightly. `sources` lists every source with a similar question. If the survey is ever reopened: California sets only, any language, matched by the rule tested; the list of sets already seen is in project files.
+Community questions were rewritten in our own words, never copied; DMV wording is reused lightly. `sources` lists every source with a similar question; `dmvSources` in `bank.json` says which are the DMV's own, and `ui.json` gives each a `name` and, where needed, a line `about` it. If the survey is ever reopened: California sets only, any language, matched by the rule tested; the list of sets already seen is in project files.
 
 ## Left-out claims
 From older or community sets, checked in 2026. Don't add them back. The app showed this list until 1.30.0.

@@ -45,6 +45,14 @@
   "QS3": "https://quizlet.com/1167876318/",
   "QS4": "https://quizlet.com/1014693543/"
  },
+ "dmvSources": [
+  "HB",
+  "DMV1",
+  "DMV2",
+  "DMV3",
+  "DMV4",
+  "D5S"
+ ],
  "questions": [
   {
    "id": "q-891b64",

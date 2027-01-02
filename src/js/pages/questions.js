@@ -236,4 +236,9 @@ export const openQuestion = q => {
   const first = $('b-list').querySelector('details');
   if (first) first.open = true;
 };
-export const questionsPage = { tab: 'bank', open: draw, statsChanged: redrawStats };
+export const questionsPage = {
+  tab: 'bank',
+  title: () => t('nav.bank'),
+  open: draw,
+  statsChanged: redrawStats,
+};

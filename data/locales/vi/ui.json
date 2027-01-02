@@ -17,7 +17,6 @@
   "home": "Luyện thi",
   "bank": "Câu hỏi",
   "numbers": "Số cần nhớ",
-  "back": "‹ Luyện thi",
   "themeLabel": "Đổi giao diện sáng hoặc tối",
   "themeTip": "Sáng / tối",
   "language": "Đổi ngôn ngữ",
@@ -35,22 +34,18 @@
   "questions": {
    "other": "{n} câu"
   },
-  "ofQuestions": "{i}/{n} câu"
+  "ofQuestions": "{i}/{n} câu",
+  "overview": "Tổng quan"
  },
  "home": {
   "resume": "Làm tiếp bài dang dở",
   "random": "Làm 20 câu ngẫu nhiên",
   "numbers": "Làm 20 câu số cần nhớ",
-  "exam": "Thi thử",
   "weak": "Ôn câu yếu",
   "custom": "Tự tạo đề",
   "settings": "Cài đặt & Thông tin",
   "progress": "Tiến độ",
-  "noHistory": "Chưa có lịch sử. Làm một đề để bắt đầu.",
-  "stats": "Thống kê ›",
-  "answered": "câu đã làm",
-  "correct": "trả lời đúng",
-  "weakCount": "câu yếu"
+  "noHistory": "Chưa có lịch sử. Làm một đề để bắt đầu."
  },
  "test": {
   "saved": "Bài thi đã được lưu. Vào mục Luyện thi để làm tiếp.",
@@ -144,6 +139,7 @@
   "weak": "Hay sai"
  },
  "stats": {
+  "title": "Thống kê",
   "each": "Xem từng câu",
   "score": "Sai {i}/{n} lần",
   "lastRight": "Lần cuối đúng",
@@ -153,14 +149,13 @@
   "clearAsk": "Xóa thống kê?",
   "clearText": "Toàn bộ thống kê sẽ bị xóa và không thể khôi phục.",
   "clearYes": "Xóa hết",
-  "overview": "Tổng quan",
   "empty": "Chưa có dữ liệu trên máy này.",
-  "boxSeen": "câu đã làm",
   "boxAnswers": "lượt trả lời",
-  "boxCorrect": "trả lời đúng",
-  "boxWeak": "câu đang yếu",
   "weakTopics": "Chủ đề hay sai",
-  "later": "Sẽ hiện sau khi bạn làm bài."
+  "later": "Sẽ hiện sau khi bạn làm bài.",
+  "boxSeen": "câu đã làm",
+  "boxCorrect": "trả lời đúng",
+  "boxWeak": "câu yếu"
  },
  "numbers": {
   "intro": "{n} con số trong sổ tay lái xe. Mỗi số có một câu hỏi để luyện."
@@ -179,11 +174,17 @@
   "openHandbook": "Mở sổ tay lái xe tiếng Việt (PDF)",
   "realTest": "Bài thi thật",
   "format": "Điểm đạt của DMV là 80%. Từ 18 tuổi: {a} câu, cần đúng {b}. Dưới 18 tuổi: {c} câu, cần đúng {d}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.",
+  "about": "Về bộ câu hỏi",
+  "topics": "Chủ đề",
+  "common": "\"{name}\": có trong đề mẫu DMV hoặc trong ít nhất 2 bộ đề do người thi chia sẻ.",
   "sources": "Nguồn câu hỏi",
-  "counts": "{a} câu trong {b} chủ đề, trong đó {d} câu có trong đề mẫu DMV và {e} câu có hình. {c} câu được đánh dấu \"Thường gặp\" vì có trong đề mẫu DMV hoặc trong ít nhất 2 bộ đề do người thi chia sẻ.",
-  "how": "Về bộ câu hỏi",
-  "method": "Câu hỏi dựa trên sổ tay lái xe, đề mẫu DMV và các bộ đề cộng đồng. Đáp án đã được đối chiếu với sổ tay lái xe.",
-  "pictures": "Biển báo, đèn và vạch kẻ dựa theo mẫu chính thức; hình tình huống chỉ để minh họa. Tất cả đều không phải hình chính thức của DMV.",
+  "dmv": "Tài liệu của DMV",
+  "community": "Bộ đề cộng đồng",
+  "overlap": "Một câu có thể có ở nhiều nguồn.",
+  "answers": "Đáp án",
+  "checked": "Đáp án đã được đối chiếu với sổ tay lái xe.",
+  "pictures": "Hình vẽ",
+  "drawn": "Biển báo, đèn và vạch kẻ dựa theo mẫu chính thức; hình tình huống chỉ để minh họa. Tất cả đều không phải hình chính thức của DMV.",
   "unofficial": "Trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, sổ tay lái xe và DMV là chuẩn."
  },
  "lock": {
@@ -193,14 +194,11 @@
   "here": "Tiếp tục ở tab này"
  },
  "busy": {
-  "title": "Bạn đang làm dở một bài",
-  "text": "Bỏ bài đó để bắt đầu bài mới?",
-  "named": "\"{name}\", đã làm {i}/{n} câu. Bỏ bài đó để bắt đầu bài mới?",
-  "back": "Quay lại",
+  "title": "Bỏ bài đang làm?",
+  "named": "Bài \"{name}\" đã làm {i}/{n} câu sẽ bị bỏ để bắt đầu bài mới.",
   "start": "Bắt đầu bài mới"
  },
  "weak": {
-  "title": "Ôn câu yếu",
   "have": {
    "other": "Bạn có {n} câu yếu. Chọn số câu:"
   },
@@ -211,10 +209,8 @@
   "own": "Tự chọn"
  },
  "custom": {
-  "title": "Tự tạo đề",
   "reset": "Về mặc định",
   "topics": "Chọn chủ đề",
-  "allTopics": "Tất cả",
   "needAnswer": "\"Hay sai\" dùng được sau khi bạn làm bài.",
   "needWrong": "Bạn chưa sai câu nào, nên \"Hay sai\" chưa dùng được.",
   "count": "Chọn số câu",
@@ -238,13 +234,11 @@
   "random": "Lấy ngẫu nhiên {i} trong {n} câu."
  },
  "exam": {
-  "title": "Thi thử",
   "text": "Đề thi khác nhau theo độ tuổi của bạn.",
   "age": "Độ tuổi",
   "adult": "Từ 18 tuổi trở lên",
   "minor": "Dưới 18 tuổi",
-  "format": "{n} câu, cần đúng {i}. Đáp án hiện sau khi bạn nộp bài.",
-  "start": "Bắt đầu thi"
+  "format": "{n} câu, cần đúng {i}. Đáp án hiện sau khi bạn nộp bài."
  },
  "offline": {
   "slow": "Mạng chậm, chưa tải được bản mới nhất.",
@@ -273,20 +267,56 @@
   "insurance": "Bảo hiểm & va chạm"
  },
  "sources": {
-  "DMV1": "Đề mẫu DMV tiếng Việt số 1 (trực tuyến)",
-  "DMV2": "Đề mẫu DMV tiếng Việt số 2 (trực tuyến)",
-  "DMV3": "Đề mẫu DMV tiếng Việt số 3 (trực tuyến)",
-  "DMV4": "Đề mẫu DMV tiếng Việt số 4 (trực tuyến)",
-  "D5S": "DMV DL 5S VI (bản in 2014)",
-  "QZ": "Quizlet: “Full - Lý Thuyết Thi Lái Xe Ở California” (khoảng 2020)",
-  "WOW": "WOW Law Group: 150 câu + 14 đề (5/2026)",
-  "DUS": "dmvcalifornia.us: đề tiếng Việt số 1",
-  "WG": "Wayground: “CA DMV practice questions” (tiếng Anh)",
-  "HB": "Chỉ từ sổ tay lái xe",
-  "QS1": "Quizlet: bộ đề người thi chia sẻ “dmv permit test” (tiếng Việt, 2026)",
-  "QS2": "Quizlet: bộ đề người thi chia sẻ “DMV California Written test 2026” (tiếng Anh)",
-  "QS3": "Quizlet: bộ đề người thi chia sẻ “Lái xe” (tiếng Việt, đầu 2026, có hình)",
-  "QS4": "Quizlet: bộ đề người thi chia sẻ “DMV 2025 California Drivers Knowledge Test” (tiếng Anh)"
+  "DMV1": {
+   "name": "Đề mẫu tiếng Việt số 1 (trực tuyến)"
+  },
+  "DMV2": {
+   "name": "Đề mẫu tiếng Việt số 2 (trực tuyến)"
+  },
+  "DMV3": {
+   "name": "Đề mẫu tiếng Việt số 3 (trực tuyến)"
+  },
+  "DMV4": {
+   "name": "Đề mẫu tiếng Việt số 4 (trực tuyến)"
+  },
+  "D5S": {
+   "name": "DL 5S VI (bản in 2014)"
+  },
+  "QZ": {
+   "name": "Full - Lý Thuyết Thi Lái Xe Ở California",
+   "about": "Quizlet, khoảng 2020"
+  },
+  "WOW": {
+   "name": "WOW Law Group",
+   "about": "150 câu + 14 đề, 5/2026"
+  },
+  "DUS": {
+   "name": "dmvcalifornia.us",
+   "about": "Đề tiếng Việt số 1"
+  },
+  "WG": {
+   "name": "CA DMV practice questions",
+   "about": "Wayground, tiếng Anh"
+  },
+  "HB": {
+   "name": "Chỉ từ sổ tay lái xe"
+  },
+  "QS1": {
+   "name": "dmv permit test",
+   "about": "Quizlet, người thi chia sẻ, tiếng Việt, 2026"
+  },
+  "QS2": {
+   "name": "DMV California Written test 2026",
+   "about": "Quizlet, người thi chia sẻ, tiếng Anh"
+  },
+  "QS3": {
+   "name": "Lái xe",
+   "about": "Quizlet, người thi chia sẻ, tiếng Việt, đầu 2026, có hình"
+  },
+  "QS4": {
+   "name": "DMV 2025 California Drivers Knowledge Test",
+   "about": "Quizlet, người thi chia sẻ, tiếng Anh"
+  }
  },
  "art": {
   "caption": {

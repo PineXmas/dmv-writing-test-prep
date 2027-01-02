@@ -2,7 +2,7 @@
 import { askThen, runSetup, startTest } from '../boxes/confirm.js';
 import { openCustom } from '../boxes/custom.js';
 import { openWeak } from '../boxes/weak.js';
-import { $, drawing, el, icon, svg } from '../dom.js';
+import { $, drawing, el, icon, onFirstTap, svg } from '../dom.js';
 import { show } from '../nav.js';
 import { hideNote } from '../note.js';
 import { artFor, refFor } from '../question-view.js';
@@ -61,7 +61,7 @@ const draw = () => {
   const res = el('div', 'rres ' + cls);
   res.append(drawing('light'), el('span', null, t(passed ? 'result.pass' : 'result.fail')));
   const side = el('div', 'rside');
-  side.append(el('div', 'rname', nameOf(quiz)), el('div', 'rneed', t('result.need', { i: need, n })));
+  side.append(el('div', 'rneed', t('result.need', { i: need, n })));
   if (quiz.early) side.append(el('div', 'rneed', t('result.stoppedAfter', { i: n, n: quiz.early })));
   side.append(res);
   const top = el('div', 'rtop');
@@ -76,20 +76,19 @@ const draw = () => {
 
 // Both ask first if another tab has a test going. Làm lại câu sai only repeats this round's wrong questions and never
 // changes the saved test settings (Pine, Dec 21); Làm đề khác always runs those settings again.
-$('r-wrong').onclick = e => {
-  if (e.detail < 2) askThen(() => startTest(shuffle(score().wrong.map(x => x.q)), { instant: true, kind: 'wrong' }));
-};
-$('r-again').onclick = e => {
-  if (e.detail > 1) return;
+onFirstTap($('r-wrong'), () =>
+  askThen(() => startTest(shuffle(score().wrong.map(x => x.q)), { instant: true, kind: 'wrong' })),
+);
+onFirstTap($('r-again'), () => {
   // nothing left to ask: the box with the same settings, to change them there
   const change = () => (setup.kind === 'weak' ? openWeak() : openCustom(setup.c));
   if (setup) askThen(() => runSetup(setup, change));
   else show('home');
-};
+});
 
 export const resultPage = {
-  bodyClass: 'onresult',
-  back: $('v-result'),
+  inner: true,
+  title: () => nameOf(quiz),
   canOpen: isDone,
   backOpens: from => from === 'result',
   open: from => {

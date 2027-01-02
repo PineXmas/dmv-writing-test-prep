@@ -1,5 +1,5 @@
 // The three boxes that guard a test: "Bỏ bài đó?", "Bài thi đang mở ở nhiều tab" and "Dừng".
-import { $, closeBoxes, openBox } from '../dom.js';
+import { $, closeAll, openBox } from '../dom.js';
 import { show } from '../nav.js';
 import {
   answered,
@@ -60,7 +60,7 @@ export const startSetup = (setup, noneLeft) =>
 /* Bài thi đang mở ở nhiều tab. True = stop: this tab lost the test to another tab. */
 export const locked = () => {
   if (!isLost()) return false;
-  closeBoxes();
+  closeAll();
   openBox($('lock-ask'));
   $('lock-here').focus();
   return true;

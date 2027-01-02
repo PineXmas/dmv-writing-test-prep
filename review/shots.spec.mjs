@@ -46,7 +46,7 @@ for (const scheme of ['light', 'dark']) test(`language button, ${scheme}`, async
 for (const l of BUILT) test(`wording ${l}`, async ({ page }) => {
   const bare = { vi: 'bung binh', en: 'roundabout', es: 'senal' }[l];
   await page.goto(pageOf(l)); await openLangs(page); await fonts(page); await shot(page, `W00-list-${l}`); await page.keyboard.press('Escape');
-  await page.goto(`${pageOf(l)}#about`); await page.locator('#v-about details summary').click(); await page.screenshot({ path: `review/out/${test.info().project.name}-W01-settings-${l}.png`, fullPage: true, animations: 'disabled' });
+  await page.goto(`${pageOf(l)}#about`); await page.screenshot({ path: `review/out/${test.info().project.name}-W01-settings-${l}.png`, fullPage: true, animations: 'disabled' });
   await page.locator('nav.tabs button[data-v="bank"]').click(); await page.locator('#b-gfold summary').click(); await page.locator('#b-ftoggle').click(); await shot(page, `W02-legend-${l}`);
   await page.locator('#b-q').fill(`#${BANK.questions.find(q => q.imgKind === 'scene').no}`); await page.locator('#b-list details summary').first().click(); await page.locator('#b-list figure.art').scrollIntoViewIfNeeded(); await shot(page, `W03-picture-${l}`);
   await page.goto(`${pageOf(l)}#bank`); await page.reload(); await page.locator('#b-q').fill(bare); await shot(page, `W04-search-${l}`);
@@ -168,7 +168,7 @@ test('weak dialog: many, and a 120-question test', async ({ page }) => {
   await shot(page, 'F17-weak-many');
   await page.locator('#weak-seg button', { hasText: ui('weak.own') }).click();
   await shot(page, 'F17b-weak-own-number');
-  await page.locator('#weak-seg button', { hasText: ui('custom.allTopics') }).click();
+  await page.locator('#weak-seg button', { hasText: ui('bank.allTopics') }).click();
   await page.locator('#weak-yes').click();
   for (let i = 0; i < 6; i++) { await wrong(page); await page.locator('#q-next').click(); }
   await shot(page, 'F18-test-120-bar');                      // more than 40: thin segmented bar

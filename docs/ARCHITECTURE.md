@@ -51,7 +51,7 @@ The docs and comments use the names on the Vietnamese page. The code's names sta
 | Tự tạo đề, Đề tự chọn | Custom test | kind `custom` | `boxes/custom.js` |
 | Làm lại câu sai | Redo missed questions | kind `wrong` | `pages/result.js` |
 | Dừng | Stop | `stopEarly`, `early` | `boxes/confirm.js` |
-| Bỏ bài đó? | the question before a new test | `busy` | `boxes/confirm.js` |
+| Bỏ bài đang làm? | the question before a new test | `busy` | `boxes/confirm.js` |
 | Bài thi đang mở ở nhiều tab | the one-tab lock | `lock` | `boxes/confirm.js`, `session.js` |
 | Thường gặp | Common | `hot`; sort `freq` | `data/bank.json` |
 | Đề mẫu DMV | DMV sample | `official`; filter `dmv` | `data/bank.json` |

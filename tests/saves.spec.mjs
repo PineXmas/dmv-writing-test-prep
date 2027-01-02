@@ -47,14 +47,14 @@ for (const [kind, { quiz, setup }] of Object.entries(OLD.tests)) test(`format 1,
 test('format 1, result: a stopped Ôn câu yếu keeps its full count in the name', async ({ page }) => {
   await plant(page, OLD.results.weakStopped);
   await expect(page.locator('#v-result')).toBeVisible();
-  await expect(page.locator('#r-head .rname')).toHaveText(ui('names.weak', { n: 20 }));
+  await expect(page.locator('#p-title')).toHaveText(ui('names.weak', { n: 20 }));
   await expect(page.locator('#r-head')).toContainText(ui('result.stoppedAfter', { i: 3, n: 20 }));
   expect(await saved(page, 'result')).toEqual(OLD.results.weakStopped.result);
 });
 
 test('format 1, result and settings from chosen topics: shown as before, and Làm đề khác takes the same topics', async ({ page }) => {
   await plant(page, OLD.results.custom);
-  await expect(page.locator('#r-head .rname')).toHaveText(ui('names.custom'));
+  await expect(page.locator('#p-title')).toHaveText(ui('names.custom'));
   await expect(page.locator('.rgrp.good > summary b')).toHaveText(String(OLD.results.custom.result.ids.filter((id, k) => OLD.results.custom.result.picks[k] === (byId.get(id).pool ? 0 : byId.get(id).answer)).length)); // a number question's right value comes first
   await page.locator('#r-again').click();
   await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 4 }));

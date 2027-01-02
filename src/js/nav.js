@@ -1,6 +1,6 @@
 // Changing page: tabs, the address, Back, the "‹ Luyện thi" button. The only file that touches the address and history.
 import { TAB_LANGUAGE } from './config.js';
-import { $, boxOpen, closeBoxes } from './dom.js';
+import { $, closeAll, closeTop } from './dom.js';
 import { handOver } from './storage.js';
 
 /* Pages sign up here (main.js does it), so this file doesn't need to know them. A page may have:
@@ -11,7 +11,11 @@ import { handOver } from './storage.js';
    leave(to)   called when another page opens
    backOpens(from)   false: Back and Forward skip it
    statsChanged(), testChanged()   another tab saved something
-   bodyClass, back   a class for the body while it shows; where "‹ Luyện thi" stands on desktop */
+   title()     its name. On top of a page that is entered; on the tabs' pages only screen readers hear it, because the
+               marked tab says it. The test page has its own, beside Dừng
+   inner       true for a page entered from Luyện thi: it has "‹ Luyện thi" in place of the app's name (Pine, Jan 1, 2027)
+   back        where that button stands on desktop, if not above the title
+   bodyClass   a class for the body while it shows */
 const pages = {};
 export const addPage = (name, page) => {
   pages[name] = page;
@@ -20,12 +24,11 @@ let cur = 'home';
 export const page = () => pages[cur];
 
 export const wide = window.matchMedia ? matchMedia('(min-width:760px)') : { matches: false };
-// On desktop the tab row sits under the header, so "‹ Luyện thi" moves down to the top of the test or result page
-// (Pine, Dec 22).
+// On desktop the tab row sits under the header, so "‹ Luyện thi" moves down to the top of the page (Pine, Dec 22).
 const placeBack = () => {
   const b = $('h-back'),
-    down = wide.matches && page().back,
-    to = down ? page().back : document.querySelector('header .wrap');
+    down = wide.matches && page().inner,
+    to = down ? page().back || $('p-top') : document.querySelector('header .wrap');
   b.classList.toggle('pback', !!down);
   if (b.parentNode !== to) {
     if (down) to.prepend(b);
@@ -41,7 +44,7 @@ export const show = (name, fromAddress) => {
   // a box may be open when the phone's back button is used
   if (from !== name) {
     pages[from].leave?.(name);
-    closeBoxes();
+    closeAll();
   }
   placeBack();
   for (const [k, p] of Object.entries(pages)) {
@@ -53,6 +56,10 @@ export const show = (name, fromAddress) => {
     else b.removeAttribute('aria-current');
   });
   page().open?.(from);
+  document.body.classList.toggle('inner', !!page().inner);
+  $('p-title').textContent = page().title?.() ?? '';
+  $('p-title').className = page().inner ? 'ptitle' : 'vh';
+  $('p-title').hidden = !page().title;
   const want = name === 'home' ? '' : '#' + name;
   if (!fromAddress && location.hash !== want) {
     try {
@@ -76,13 +83,11 @@ export const showFirst = name => {
   }
   show(inAddress(), true);
 };
-// Back and Forward (Pine, Dec 22): with a box open, Back closes the box and stays on the page; Back never brings
+// Back and Forward (Pine, Dec 22): with a box or a list open, Back closes it and stays on the page; Back never brings
 // back the test page (only "Làm tiếp bài dang dở" does) or a result that was left. A reload still stays put.
 window.addEventListener('popstate', () => {
-  // With a box open: close it, and put the page's own step back, so the page stays and nothing is lost.
-  const box = boxOpen();
-  if (box) {
-    box.close();
+  // Something was open: put the page's own step back, so the page stays and nothing is lost.
+  if (closeTop()) {
     try {
       history.pushState(null, '', cur === 'home' ? location.pathname + location.search : '#' + cur);
     } catch (e) {}

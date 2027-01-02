@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bank = JSON.parse(readFileSync(process.argv[2] || join(root, 'data/bank.json'), 'utf8'));
-const { questions: Q, partStarts, testFormat, numbering: NUM, sourceUrls } = bank;
+const { questions: Q, partStarts, testFormat, numbering: NUM, sourceUrls, dmvSources } = bank;
 const errors = [];
 const err = (id, msg) => errors.push(`${id}: ${msg}`);
 
@@ -99,6 +99,13 @@ for (const s of ['DMV1', 'DMV2', 'DMV3', 'DMV4']) {
   const n = Q.filter(q => (q.sources || []).includes(s)).length;
   if (n !== 10) err(s, `${n} questions tagged, the DMV sample test has 10`);
 }
+
+// Cài đặt lists the DMV's own material apart from the community's sets.
+const used = new Set(Q.flatMap(q => q.sources || []));
+if (new Set(dmvSources).size !== dmvSources.length) err('dmvSources', 'a source is listed twice');
+for (const s of dmvSources) if (!used.has(s)) err('dmvSources', `no question has the source "${s}"`);
+for (const s of used)
+  if (/^(DMV\d|D5S|HB)$/.test(s) && !dmvSources.includes(s)) err('dmvSources', `"${s}" is the DMV's, but not listed`);
 
 if (errors.length) {
   console.error(`Question bank: ${errors.length} problem(s)\n` + errors.join('\n'));

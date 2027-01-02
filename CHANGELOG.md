@@ -2,6 +2,16 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.35.2 — 2027-01-01
+The same thing looks, works and is called the same everywhere (Pine, Jan 1; [spec](docs/specs/one-look.md)). Questions, answers and saved data stay as they were.
+- Every page entered from Luyện thi has the green "‹ Luyện thi" at the top left and its title under it: test, result, Thống kê, and now Cài đặt & Thông tin. On the result page the test's name is the title. Số cần nhớ no longer repeats its name.
+- Cài đặt & Thông tin: "Nguồn câu hỏi" and "Về bộ câu hỏi" are one section, with the numbers on top, the sources of the DMV and of the community in two groups, how the answers were checked, and the pictures.
+- A tap outside closes every box, except Tự tạo đề and the one about several tabs. The phone's Back closes the language list or the topics of "Đề tự chọn" without leaving the page.
+- A double tap can't drop an unfinished test any more: the second tap never answers a box that the first one opened.
+- The questions on Câu hỏi have the same small arrow as on the result page, now lighter.
+- "Bỏ bài đang làm?" is a question like in the other boxes, with "Đóng" instead of "Quay lại". "Bắt đầu" in Thi thử and "câu yếu" in Thống kê, as everywhere else.
+- For developers: one shared place for each label and for the behavior of boxes and lists; a check stops a second copy of a label.
+
 ## 1.35.1 — 2027-01-01
 - The Vietnamese Cancel button says "Đóng" instead of "Hủy", which also means "destroy": in Thi thử, Ôn câu yếu, Tự tạo đề and Xóa thống kê (Pine, Jan 1). English and Spanish stay as they were.
 - "Xóa thống kê" is a clear button with red words, and it asks in a box like the other questions of the app, instead of in its own place. A double tap can't erase the stats (Pine, Jan 1).

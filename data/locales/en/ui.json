@@ -17,7 +17,6 @@
   "home": "Practice",
   "bank": "Questions",
   "numbers": "Key numbers",
-  "back": "‹ Practice",
   "themeLabel": "Switch between light and dark",
   "themeTip": "Light / dark",
   "language": "Change language",
@@ -36,22 +35,18 @@
    "one": "{n} question",
    "other": "{n} questions"
   },
-  "ofQuestions": "{i}/{n} questions"
+  "ofQuestions": "{i}/{n} questions",
+  "overview": "Overview"
  },
  "home": {
   "resume": "Continue your test",
   "random": "Try 20 random questions",
   "numbers": "Try 20 key-number questions",
-  "exam": "Mock test",
   "weak": "Weak spots",
   "custom": "Custom test",
   "settings": "Settings & Info",
   "progress": "Progress",
-  "noHistory": "No history yet. Take a test to get started.",
-  "stats": "Stats ›",
-  "answered": "answered",
-  "correct": "correct",
-  "weakCount": "weak spots"
+  "noHistory": "No history yet. Take a test to get started."
  },
  "test": {
   "saved": "Your test is saved. Go to Practice to continue.",
@@ -146,6 +141,7 @@
   "weak": "Often missed"
  },
  "stats": {
+  "title": "Stats",
   "each": "See each question",
   "score": "Missed {i} of {n}",
   "lastRight": "Last time correct",
@@ -155,14 +151,13 @@
   "clearAsk": "Clear stats?",
   "clearText": "All your stats will be erased and can't be recovered.",
   "clearYes": "Clear all",
-  "overview": "Overview",
   "empty": "No data on this device yet.",
-  "boxSeen": "questions tried",
   "boxAnswers": "answers given",
-  "boxCorrect": "correct",
-  "boxWeak": "weak spots now",
   "weakTopics": "Topics you often miss",
-  "later": "Shows up after you take a test."
+  "later": "Shows up after you take a test.",
+  "boxSeen": "answered",
+  "boxCorrect": "correct",
+  "boxWeak": "weak spots"
  },
  "numbers": {
   "intro": "{n} numbers from the driver's handbook. Each one has a question to practice with."
@@ -181,11 +176,17 @@
   "openHandbook": "Open the driver's handbook in English (PDF)",
   "realTest": "The real test",
   "format": "The DMV's passing score is 80%. Age 18 and over: {a} questions, {b} correct to pass. Under 18: {c} questions, {d} correct to pass. Each question has 3 choices, and you get up to 3 tries per application.",
+  "about": "About the questions",
+  "topics": "Topics",
+  "common": "\"{name}\": appears in a DMV sample test or in at least 2 question sets shared by test takers.",
   "sources": "Question sources",
-  "counts": "{a} questions in {b} topics: {d} appear in a DMV sample test and {e} have a picture. {c} are marked \"Common\" because they appear in a DMV sample test or in at least 2 question sets shared by test takers.",
-  "how": "About the questions",
-  "method": "Questions are based on the driver's handbook, DMV sample tests and community question sets. Answers are checked against the driver's handbook.",
-  "pictures": "Signs, lights and markings are based on official designs; situation pictures are for illustration only. None of them are official DMV images.",
+  "dmv": "DMV materials",
+  "community": "Community sets",
+  "overlap": "A question can come from several sources.",
+  "answers": "Answers",
+  "checked": "Answers are checked against the driver's handbook.",
+  "pictures": "Pictures",
+  "drawn": "Signs, lights and markings are based on official designs; situation pictures are for illustration only. None of them are official DMV images.",
   "unofficial": "This is an unofficial practice site, not part of the California DMV. If anything differs, go by the driver's handbook and the DMV."
  },
  "lock": {
@@ -195,14 +196,11 @@
   "here": "Continue in this tab"
  },
  "busy": {
-  "title": "You have an unfinished test",
-  "text": "Discard it and start a new one?",
-  "named": "\"{name}\", {i} of {n} answered. Discard it and start a new one?",
-  "back": "Go back",
+  "title": "Discard your test?",
+  "named": "\"{name}\" ({i} of {n} answered) will be discarded to start a new one.",
   "start": "Start a new test"
  },
  "weak": {
-  "title": "Weak spots",
   "have": {
    "one": "You have {n} weak spot. How many questions?",
    "other": "You have {n} weak spots. How many questions?"
@@ -214,10 +212,8 @@
   "own": "Other"
  },
  "custom": {
-  "title": "Custom test",
   "reset": "Reset",
   "topics": "Choose topics",
-  "allTopics": "All",
   "needAnswer": "\"Often missed\" works once you've answered some questions.",
   "needWrong": "You haven't missed any questions, so \"Often missed\" isn't available yet.",
   "count": "Choose how many",
@@ -244,13 +240,11 @@
   "random": "{i} picked at random from {n}."
  },
  "exam": {
-  "title": "Mock test",
   "text": "The test depends on your age.",
   "age": "Age",
   "adult": "18 or older",
   "minor": "Under 18",
-  "format": "{n} questions, {i} correct to pass. You'll see the answers after you submit.",
-  "start": "Start the test"
+  "format": "{n} questions, {i} correct to pass. You'll see the answers after you submit."
  },
  "offline": {
   "slow": "Your connection is slow. The latest version hasn't loaded yet.",
@@ -279,20 +273,56 @@
   "insurance": "Insurance & collisions"
  },
  "sources": {
-  "DMV1": "DMV sample test 1, in Vietnamese (online)",
-  "DMV2": "DMV sample test 2, in Vietnamese (online)",
-  "DMV3": "DMV sample test 3, in Vietnamese (online)",
-  "DMV4": "DMV sample test 4, in Vietnamese (online)",
-  "D5S": "DMV DL 5S VI (2014 booklet, in Vietnamese)",
-  "QZ": "Quizlet: full California written test set (in Vietnamese, around 2020)",
-  "WOW": "WOW Law Group: 150 questions + 14 tests (in Vietnamese, May 2026)",
-  "DUS": "dmvcalifornia.us: test 1 in Vietnamese",
-  "WG": "Wayground: “CA DMV practice questions” (in English)",
-  "HB": "Only from the driver's handbook",
-  "QS1": "Quizlet: “dmv permit test”, shared by a test taker (in Vietnamese, 2026)",
-  "QS2": "Quizlet: “DMV California Written test 2026”, shared by a test taker (in English)",
-  "QS3": "Quizlet: driving set with pictures, shared by a test taker (in Vietnamese, early 2026)",
-  "QS4": "Quizlet: “DMV 2025 California Drivers Knowledge Test”, shared by a test taker (in English)"
+  "DMV1": {
+   "name": "Vietnamese sample test 1 (online)"
+  },
+  "DMV2": {
+   "name": "Vietnamese sample test 2 (online)"
+  },
+  "DMV3": {
+   "name": "Vietnamese sample test 3 (online)"
+  },
+  "DMV4": {
+   "name": "Vietnamese sample test 4 (online)"
+  },
+  "D5S": {
+   "name": "DL 5S VI, in Vietnamese (2014 booklet)"
+  },
+  "QZ": {
+   "name": "Full California written test set",
+   "about": "Quizlet, in Vietnamese, around 2020"
+  },
+  "WOW": {
+   "name": "WOW Law Group",
+   "about": "150 questions + 14 tests, in Vietnamese, May 2026"
+  },
+  "DUS": {
+   "name": "dmvcalifornia.us",
+   "about": "Test 1, in Vietnamese"
+  },
+  "WG": {
+   "name": "CA DMV practice questions",
+   "about": "Wayground, in English"
+  },
+  "HB": {
+   "name": "Only from the driver's handbook"
+  },
+  "QS1": {
+   "name": "dmv permit test",
+   "about": "Quizlet, shared by a test taker, in Vietnamese, 2026"
+  },
+  "QS2": {
+   "name": "DMV California Written test 2026",
+   "about": "Quizlet, shared by a test taker, in English"
+  },
+  "QS3": {
+   "name": "Driving set with pictures",
+   "about": "Quizlet, shared by a test taker, in Vietnamese, early 2026"
+  },
+  "QS4": {
+   "name": "DMV 2025 California Drivers Knowledge Test",
+   "about": "Quizlet, shared by a test taker, in English"
+  }
  },
  "art": {
   "caption": {

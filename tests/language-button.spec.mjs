@@ -17,9 +17,14 @@ const shows = (page, ...names) => expect(button(page).locator('.on')).toHaveText
 const answer = async page => { const q = byText.get(await page.locator('#qtext').textContent()); await page.locator(`#qopts .opt[data-oi="${q.answer}"]`).click(); };
 const tab = v => page => page.locator(`nav.tabs button[data-v="${v}"]`).click();
 const toResult = async page => { await page.locator('#go-rand').click(); await answer(page); await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); };
-// Every page with the title, then the two without it. From Luyện thi.
-const TITLED = { home: tab('home'), bank: tab('bank'), nums: tab('nums'), stats: async page => { await tab('home')(page); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); }, about: async page => { await tab('home')(page); await page.locator('#go-info2').click(); } };
-const OTHERS = { quiz: page => page.locator('#go-rand').click(), result: async page => { await answer(page); await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); } };
+// The three tab pages have the app's title, the pages entered from Luyện thi don't. From Luyện thi.
+const TITLED = { home: tab('home'), bank: tab('bank'), nums: tab('nums') };
+const OTHERS = {
+  stats: async page => { await tab('home')(page); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); },
+  about: async page => { await tab('home')(page); await page.locator('#go-info2').click(); },
+  quiz: async page => { await tab('home')(page); await page.locator('#go-rand').click(); },
+  result: async page => { await answer(page); await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); },
+};
 
 /* Its place */
 const measure = page => page.evaluate(() => {

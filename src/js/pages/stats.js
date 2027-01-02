@@ -1,6 +1,5 @@
 // Thống kê: overview, weak topics, and every question with its tries.
 import { $, el, icon, numberBoxes, openBox, redrawInPlace } from '../dom.js';
-import { show } from '../nav.js';
 import { Q, topicName, topics } from '../questions.js';
 import { clearStats, level, rate, st, summary, weakList } from '../stats.js';
 import { t } from '../text.js';
@@ -10,7 +9,7 @@ const percent = x => Math.round(100 * x) + '%';
 const drawOverview = () => {
   const s = summary(),
     h = $('s-sum');
-  h.replaceChildren(el('h2', null, t('stats.overview')));
+  h.replaceChildren(el('h2', null, t('common.overview')));
   if (!s.seen) {
     h.append(el('p', 'mute small', t('stats.empty')));
     return;
@@ -96,15 +95,12 @@ const draw = () => {
   drawTopics();
   $('s-body').replaceChildren(...GROUPS.flatMap(group));
 };
-$('stats-back').onclick = () => show('home');
-
 $('s-reset').onclick = () => {
   openBox($('clear-ask'));
   $('clear-no').focus();
 };
 $('clear-no').onclick = () => $('clear-ask').close();
-$('clear-yes').onclick = e => {
-  if (e.detail > 1) return; // the second tap of a double tap on Xóa thống kê must not erase
+$('clear-yes').onclick = () => {
   $('clear-ask').close();
   clearStats();
   $('s-body').replaceChildren(); // the groups start closed again
@@ -119,6 +115,8 @@ const comeBack = from => {
 };
 export const statsPage = {
   tab: 'home',
+  inner: true,
+  title: () => t('stats.title'),
   open: draw,
   startAt: comeBack,
   statsChanged: () =>

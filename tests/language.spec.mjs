@@ -72,7 +72,7 @@ test('the language button opens a list: names in their own language, always in t
   await page.locator('#nums-intro').click({ position: { x: 250, y: 5 } }); await expect(list).toBeHidden();
   await button.click(); await page.keyboard.press('Escape'); await expect(list).toBeHidden(); await expect(button).toBeFocused();
   await button.click(); await list.locator(`[data-lang="${LANG}"]`).click(); await expect(list).toBeHidden(); await isAt(page, HERE, '#nums'); // this language: nothing happens
-  await tab(page, 'bank').click(); await button.click(); await page.goBack(); await expect(page.locator('#v-nums')).toBeVisible(); await expect(list).toBeHidden();
+  await tab(page, 'bank').click(); await button.click(); await page.goBack(); await expect(page.locator('#v-bank')).toBeVisible(); await expect(list).toBeHidden(); // only the list (Pine, Jan 1, 2027)
 });
 
 test('Ngôn ngữ in Cài đặt: above Giao diện in the same box, and it switches in place', async ({ page }) => {
@@ -105,7 +105,7 @@ test('on the result page: the same result, and its two buttons go on in the new 
   await page.locator('#q-quit').click(); await page.locator('#quit-yes').click();
   const [save] = await saved(page, 'result');
   await switchTo(page, THERE); await isAt(page, THERE, '#result');
-  await expect(page.locator('#r-head .big')).toHaveText('1'); await expect(page.locator('.rname')).toHaveText(THERE.ui('names.numbers')); expect(await saved(page, 'result')).toEqual([save]);
+  await expect(page.locator('#r-head .big')).toHaveText('1'); await expect(page.locator('#p-title')).toHaveText(THERE.ui('names.numbers')); expect(await saved(page, 'result')).toEqual([save]);
   await expect(page.locator('.rgrp.bad .ritem')).toHaveCount(2);
   await switchTo(page, HERE); await switchTo(page, THERE);
   await page.locator('#r-again').click(); await expect(page.locator('#qpos')).toHaveText(THERE.ui('test.position', { i: 1, n: 20 })); await expect(page.locator('#tname')).toHaveText(THERE.ui('names.numbers'));

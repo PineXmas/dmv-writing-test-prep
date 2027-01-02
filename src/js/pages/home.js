@@ -41,16 +41,16 @@ const drawProgress = () => {
   );
 
   const boxes = numberBoxes([
-    [`${s.seen}/${Q.length}`, t('home.answered')],
-    [s.correct + '%', t('home.correct')],
-    [String(weakList().length), t('home.weakCount')],
+    [`${s.seen}/${Q.length}`, t('stats.boxSeen')],
+    [s.correct + '%', t('stats.boxCorrect')],
+    [String(weakList().length), t('stats.boxWeak')],
   ]);
   const meter = el('div', 'meter'),
     fill = el('i');
   fill.style.width = 100 * share + '%';
   meter.append(fill);
   const foot = el('div', 'sumfoot'),
-    more = el('button', 'btn quiet', t('home.stats'));
+    more = el('button', 'btn quiet', `${t('stats.title')} ›`);
   more.id = 'go-stats';
   more.onclick = () => show('stats');
   foot.append(more);
@@ -70,6 +70,7 @@ const draw = () => {
 };
 export const homePage = {
   tab: 'home',
+  title: () => t('nav.home'),
   open: draw,
   testChanged: () => {
     refresh();

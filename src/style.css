@@ -90,9 +90,10 @@ details.more{margin-top:8px}
 details.more summary{cursor:pointer;color:var(--signtx);font-size:.88rem;font-weight:600;min-height:36px;display:flex;align-items:center}
 details.more summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 4px 9px;transition:transform .15s}
 details.more[open] summary::after{transform:rotate(225deg);margin:4px 0 0 9px}
-#r-list .ritem>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:6px 4px 0 0;transition:transform .15s}
-#r-list .ritem[open]>summary::after{transform:rotate(225deg);margin-top:10px}
-@media(prefers-reduced-motion:reduce){details.more summary::after,#r-list .ritem>summary::after{transition:none}}
+/* A question that opens: a quiet arrow at the right, in every list with the class "arrows" in index.html (Pine, Jan 1, 2027). */
+.arrows .ritem>summary::after{content:"";flex:none;width:6px;height:6px;border:solid var(--faint);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:7px 2px 0 0;transition:transform .15s}
+.arrows .ritem[open]>summary::after{transform:rotate(225deg);margin-top:11px}
+@media(prefers-reduced-motion:reduce){details.more summary::after,.arrows .ritem>summary::after{transition:none}}
 .refbox{font-size:.88rem;border-left:3px solid var(--sign);padding:4px 0 4px 10px;margin-top:4px}
 .refbox p{margin:0 0 4px}
 a{color:var(--signtx)}
@@ -154,6 +155,7 @@ a{color:var(--signtx)}
 .tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}.tgt .tname{flex:1;font:inherit;color:inherit}
 .tgt[aria-expanded="true"] .chev{transform:rotate(90deg)}
 #b-list .ritem>summary>div{font-weight:600}
+#b-list .ritem>summary{gap:8px}#b-list .qid{min-width:2.2em}
 .optcap{margin:12px 0 6px;font-size:.85rem;color:var(--mute);font-weight:600;text-transform:none}
 .sgrp{border-top:1px solid var(--line)}
 .sgrp>summary{display:flex;align-items:center;gap:10px;min-height:50px;list-style:none;cursor:pointer}.sgrp>summary::-webkit-details-marker{display:none}
@@ -173,7 +175,11 @@ td.n{text-align:right;white-space:nowrap}
 .tbar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 42px;gap:8px;align-items:center;font-size:.88rem;margin:6px 0}
 .tbar .meter{margin:0}
 .tbar .meter i{background:var(--bad)}
-.srcs p{margin:0 0 8px}
+/* Về bộ câu hỏi in Cài đặt: groups to read */
+#a-about h3{margin:0 0 8px}#a-about p{margin:10px 0 0}#a-about .olab+p{margin:0}#a-about .stats3{grid-template-columns:repeat(3,1fr)}
+#a-about h4{margin:18px 0 2px;color:var(--mute);font-size:.8rem;font-weight:600}#a-about .olab+h4{margin-top:0}
+.srcrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;padding:6px 0;font-size:.88rem;line-height:1.35}.srcrow+.srcrow{border-top:1px solid var(--line)}
+.srcrow div{min-width:0}.srcrow small{display:block;color:var(--mute);font-size:.8rem}.srcrow>span{flex:none;color:var(--mute);font-variant-numeric:tabular-nums}
 .blink{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.blink{animation:none}.chev{transition:none}}
@@ -229,11 +235,11 @@ nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;le
 header .brand{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
 /* The app icon only where the title and its small line keep one line each beside it and the language button, in every language (Pine, Dec 30) */
 .appicon{display:none;flex:none;margin-right:6px}
-@media(min-width:460px){body:not(.testing,.onresult) .appicon{display:block}}
+@media(min-width:460px){body:not(.inner) .appicon{display:block}}
 header .brand .subtitle{font-size:.78rem;line-height:1.2}
 header .hico[aria-current=page]{color:var(--signtx)}
 .tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
-body.testing header .brand{display:none}
+body.inner header .brand{display:none}
 body.testing .tname{display:block}
 .btn.stop{border:2px solid var(--bad);color:var(--bad);font-weight:700;padding:0 14px}
 .btn.stop .ico{width:16px;height:16px}
@@ -269,11 +275,11 @@ header .hico .ico{width:26px;height:26px}
 .lmenu button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}
 .lmenu button[aria-pressed=true]{color:var(--signtx);font-weight:600}
 /* Narrow phones: the button has a line of its own, on every page with the title (Pine, Dec 29). Its tap area, 44px high, reaches a little over the line above and below. */
-@media(max-width:399.98px){body:not(.testing,.onresult) header .wrap{display:grid;grid-template-columns:1fr auto;gap:0}
-body:not(.testing,.onresult) #go-theme{grid-area:1/2;align-self:start;margin-top:-10px}
-body:not(.testing,.onresult) #go-lang{grid-area:2/1;justify-self:start;margin:-4px 0 -9px;position:relative}
-body:not(.testing,.onresult) .lmenu{right:auto;left:14px;top:calc(100% + 4px)}}
-#lang-set{margin-bottom:16px}#v-about .seg{display:flex}#v-about .seg button{flex:1 1 auto;padding:0 6px}
+@media(max-width:399.98px){body:not(.inner) header .wrap{display:grid;grid-template-columns:1fr auto;gap:0}
+body:not(.inner) #go-theme{grid-area:1/2;align-self:start;margin-top:-10px}
+body:not(.inner) #go-lang{grid-area:2/1;justify-self:start;margin:-4px 0 -9px;position:relative}
+body:not(.inner) .lmenu{right:auto;left:14px;top:calc(100% + 4px)}}
+#lang-set{margin-bottom:16px}#nums-intro{margin-top:0}#v-about .seg{display:flex}#v-about .seg button{flex:1 1 auto;padding:0 6px}
 header h1{font-size:1.5rem}
 @media(max-width:759px){header h1.long{font-size:1.28rem}} /* one line beside the two buttons (Pine, Dec 28) */
 nav.tabs .wrap{grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto}
@@ -336,7 +342,6 @@ button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 .ring .val{stroke-linecap:round}
 .ring .big{font:800 30px var(--cond);fill:var(--ink)}
 .ring .sm{font:600 13px var(--cond);fill:var(--mute)}
-.rside .rname{margin:0}
 .rside p{margin:0}
 .rgrp{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .rgrp > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 14px;min-height:52px;font:700 1.05rem var(--cond)}
@@ -362,7 +367,6 @@ button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 .qchips .chip.hot{background:var(--warn);color:#1a1a1a;border-color:var(--warn)}
 .rtop{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:12px}
 .rside{align-items:flex-start;min-width:0;display:flex;flex-direction:column;gap:2px;justify-content:flex-start}
-.rname{margin-bottom:6px;font:800 1.2rem/1.2 var(--cond)}
 .rneed{color:var(--mute);font-size:.92rem}
 .rres{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:10px;font:800 1.6rem/1 var(--cond)}
 .rres .light{flex:none;width:34px;height:58px;margin-left:-2px}
@@ -374,7 +378,8 @@ button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 .linkbtn{background:none;border:0;padding:0;min-height:40px;display:inline-flex;align-items:center;gap:6px;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer}
 .linkbtn .ico{width:15px;height:15px}
 /* test page top stays put (Pine, Dec 20) */
-body.testing header{padding:16px 0 4px;position:sticky;top:0;z-index:6;background:var(--bg)}
+body.inner header{padding:16px 0 4px}
+body.testing header{position:sticky;top:0;z-index:6;background:var(--bg)}
 .qhead{position:sticky;top:var(--hh,64px);z-index:5;background:var(--bg);margin:8px -14px 0;padding:6px 14px 2px;transition:box-shadow .2s} /* 6px of room above the test name inside the sticky box (8px more outside it, same 14px as before at rest), so the header never covers stacked accents like ẫ (review item 2) */
 body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-bottom:1px solid var(--line)}
 [data-theme=dark] body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .6)}
@@ -393,8 +398,8 @@ body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-
 #custom-ask .ocount::before{content:"→";position:absolute;left:0;top:0;font-weight:700}
 #o-topics button:first-child{grid-column:auto;font-weight:700}
 #o-nseg button:disabled{opacity:.35;cursor:not-allowed}
-/* Cài đặt & Thông tin is a page of its own, so it carries its own title. */
-.ptitle{font:800 1.3rem/1.2 var(--cond);margin:4px 2px 12px}
+/* The title of a page entered from Luyện thi, the same size and place as the test's name (Pine, Jan 1, 2027). */
+.ptitle{font:800 1.45rem/1.15 var(--cond);margin:14px 0}
 /* Desktop: tabs as one underlined row lined up with the page (Pine picked option A, Dec 21). Phone keeps the bottom bar. */
 @media(min-width:760px){nav.tabs .wrap{display:flex;max-width:692px;padding:0;margin:2px auto 16px;gap:4px;border-bottom:1px solid var(--line)}
 nav.tabs button{font-size:1rem;min-height:48px;padding:0 16px;border-radius:0;background:none}
@@ -412,15 +417,14 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 .tsep .tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;min-height:44px}.tsep .tgt .ttl{flex:1}.tsep .tgt > span:last-child{font:400 .82rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
 .tsep .tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}
 .tsep:has(.tgt){padding-bottom:0;margin-bottom:6px}
-/* Test and result pages: a small "‹ Luyện thi" on its own line above the title. */
-.hback{display:none;flex-basis:100%;min-height:36px;font-size:.92rem;color:var(--signtx);text-decoration:none;font-weight:600}
-body.testing .hback,body.onresult .hback{display:inline-flex}body.onresult header .brand{display:none}body.onresult .hback{flex-basis:auto}
+/* Every page entered from Luyện thi: "‹ Luyện thi" at the top left, above the title. */
+.hback{display:none;min-height:44px;font-size:.92rem;color:var(--signtx);text-decoration:none;font-weight:600}
+body.inner .hback{display:inline-flex;flex:1 1 auto}
 /* Toast: noticeable, closes itself after 5 seconds, never blocks the page. */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:min(92vw,480px);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f2321;color:#fff;font-size:.92rem;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}.toast[hidden]{display:none}.toast button{pointer-events:auto;background:none;border:0;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.toast button .ico{width:18px;height:18px}
 @media(prefers-reduced-motion:no-preference){.toast:not([hidden]){animation:toastin .2s ease-out}}@keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}}
 @media(min-width:760px){.toast{bottom:24px}}
 /* Test page top (Pine, Dec 21): "‹ Luyện thi" and sun/moon; then the test name and Câu x/y, with Dừng beside both rows. */
-body.testing .hback{flex-basis:auto;flex:1 1 auto}
 .qtop{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name stop" "pos stop";column-gap:12px;row-gap:4px;align-items:center}
 .qtl .tname{display:block;font:800 1.45rem/1.15 var(--cond);flex:0 1 auto}
 #qpos{font:700 1.05rem var(--cond);grid-area:pos}#q-quit{grid-area:stop;align-self:center}
@@ -435,7 +439,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 /* Đề tự chọn (i): a small popup under the name. */
 .qtl{grid-area:name;display:flex;align-items:center;gap:4px;min-width:0;position:relative}.qpop{position:absolute;top:calc(100% + 6px);left:0;z-index:12;min-width:220px;max-width:min(320px,84vw);display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgb(0 0 0 / .18);font-size:.9rem;color:var(--ink);line-height:1.35}
 .qpop::before{content:"";position:absolute;top:-7px;left:calc(var(--pl,0px) + 12px);width:12px;height:12px;background:var(--surface);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
-.qpop div + div{border-top:1px solid var(--line);padding-top:4px}.qpop.hide{display:none}
+.qpop div + div{border-top:1px solid var(--line);padding-top:4px}.qpop[hidden]{display:none}
 /* Chủ đề: the chosen topics as chips, at most 3 rows then scroll; "Chọn" opens the full list. */
 #b-tdet summary.tpick{display:flex;align-items:flex-start;gap:8px;list-style:none;cursor:pointer;padding:8px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}#b-tdet summary.tpick::-webkit-details-marker{display:none}
 .tsel{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;max-height:calc(3 * 34px + 2 * 6px);overflow-y:auto;scrollbar-width:thin}#b-tn{font-weight:400;margin-left:4px}
@@ -479,10 +483,10 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 /* 7 Ghi chú legend in fewer lines: the label sits on the dots' line */
 .gnote{grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:baseline}.gnote>span{grid-column:1 / -1}
 /* 9 desktop: on the test and result pages "‹ Luyện thi" sits under the tab row, above the page */
-.pback{margin:4px 0 6px}
+.pback{margin:0}#p-top .pback{margin-top:6px}.pback + .ptitle{margin-top:0}
 .sring{width:30px;height:30px;flex:none;transform:rotate(-90deg)}.sring circle{fill:none;stroke:var(--line);stroke-width:5}.sring .f{stroke:var(--ok);stroke-linecap:round}
 #home-sum .snum{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:359.98px){.split .choice{padding:10px 8px}.split .choice b{gap:8px}.split .choice b .ico{width:20px;height:20px;padding:5px;border-radius:8px}#home-sum details>summary{gap:6px;font-size:.9rem}#v-bank .seg.grow button{flex:1 1 auto;padding:0 4px;font-size:.86rem}#o-topics:lang(es),#b-topics:lang(es){grid-template-columns:1fr 1fr}} /* Spanish on the smallest phones (Pine, Dec 30) */
+@media(max-width:359.98px){#b-list .ritem:not([open]){margin-inline:6px}#b-list .ritem>summary{padding-inline:12px}.split .choice{padding:10px 8px}.split .choice b{gap:8px}.split .choice b .ico{width:20px;height:20px;padding:5px;border-radius:8px}#home-sum details>summary{gap:6px;font-size:.9rem}#v-bank .seg.grow button{flex:1 1 auto;padding:0 4px;font-size:.86rem}#o-topics:lang(es),#b-topics:lang(es){grid-template-columns:1fr 1fr}} /* Spanish on the smallest phones (Pine, Dec 30) */
 .gfold{margin-top:12px}.gfold>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;cursor:pointer;font-size:.82rem}.gfold>summary::-webkit-details-marker{display:none}
 .gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold .chev{width:16px;height:16px;margin-left:8px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.gfold[open] .chev{transform:rotate(-90deg)}.gfold[open] .gprev{visibility:hidden}
 .gfold .gnote{margin-top:2px;grid-template-columns:1fr}
@@ -493,7 +497,7 @@ body.testing .hback{flex-basis:auto;flex:1 1 auto}
 @media(prefers-reduced-motion:reduce){.gfold .chev,.sgrp>summary .chev{transition:none}}
 
 /* ===== Theme A "Biển xa lộ" (Pine's pick, Dec 22): freeway guide-sign green, reflective yellow, asphalt ===== */
-:root{--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#ffffff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--mute:light-dark(#5b6a63,#9aaba3);--line:light-dark(#d5ddd8,#2c3833);--soft:light-dark(#f3f6f4,#212b27);--road:light-dark(#2e3532,#0b0e0d);--stripe:light-dark(#ffffff,#e8e8e8)}
+:root{--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#ffffff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--mute:light-dark(#5b6a63,#9aaba3);--line:light-dark(#d5ddd8,#2c3833);--faint:light-dark(#818d87,#74827b);--soft:light-dark(#f3f6f4,#212b27);--road:light-dark(#2e3532,#0b0e0d);--stripe:light-dark(#ffffff,#e8e8e8)}
 /* progress bars are a lane: asphalt with a dashed white centre line, filled green as you go */
 #home-sum .meter,.dots.bar{position:relative;height:10px;border-radius:5px;background:var(--road);overflow:hidden}
 #home-sum .meter::after,.dots.bar::after{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:repeating-linear-gradient(90deg,var(--stripe) 0 14px,transparent 14px 26px);pointer-events:none;opacity:.9}

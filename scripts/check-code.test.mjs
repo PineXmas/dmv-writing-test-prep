@@ -1,5 +1,5 @@
 // Proves the code check catches each kind of mistake (no browser, no AI).
-import { checkCode, readSources } from './check-code.mjs';
+import { checkCode, readSources, readUis, writtenTwice } from './check-code.mjs';
 
 const cases = [
   [
@@ -152,6 +152,25 @@ for (const [name, breakIt, want] of cases) {
   s.files['js/main.js'] += '\n// Đúng là một ghi chú\n';
   if (checkCode(s.files, s.ui, s.build).length) {
     console.error('✘ a comment may hold Vietnamese');
+    failed++;
+  }
+}
+{
+  const uis = readUis();
+  uis.forEach(ui => (ui.exam.go = `${ui.common.start} ›`));
+  const got = writtenTwice(uis);
+  if (got.length === 1 && got[0].includes('"exam.go" says the same as "common.start"'))
+    console.log('✓ code check catches: a label written twice');
+  else {
+    console.error(`✘ a label written twice: got\n${got.join('\n')}`);
+    failed++;
+  }
+  // the same in one language only, such as Đóng for Cancel and Close, is fine
+  const some = readUis();
+  some[0].exam.go = some[0].common.start;
+  some[1].exam.go = some[2].exam.go = 'Go';
+  if (writtenTwice(some).length) {
+    console.error('✘ two labels may read the same in one language');
     failed++;
   }
 }

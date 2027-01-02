@@ -207,7 +207,7 @@ test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test
   await answer(page); await quitAndGrade(page); // case 9: only the latest result is kept
   await b.reload(); // a saved result wins over the page it's on
   await expect(b.locator('#v-result')).toBeVisible();
-  await expect(b.locator('#v-result')).toContainText(ui('names.numbers'));
+  await expect(b.locator('#p-title')).toHaveText(ui('names.numbers'));
 });
 
 /* ---- Stats between open tabs (Pine, Dec 25): every change adds to the stats as saved now; other tabs refresh their numbers and stay put. ---- */
@@ -364,7 +364,7 @@ for (const [name, x] of Object.entries(BOXES)) test(`${name}: a test started in 
   const test1 = await slot(b), setup1 = await setupOf(b);
   await expect.poll(() => slot(page)).toBe(test1);
   await expect(page.locator(x.ask)).toBeVisible(); // the box stays open meanwhile
-  for (const leave of [ui('busy.back'), 'Back']) { // both keep B's test and its settings, and land on Luyện thi
+  for (const leave of [ui('common.cancel'), 'Back']) { // both keep B's test and its settings, and land on Luyện thi
     await page.locator(x.yes).click();
     await expect(page.locator('#busy-p')).toHaveText(ui('busy.named', { name: ui('names.random'), i: 1, n: 20 }));
     if (leave === 'Back') await page.goBack(); else await page.locator('#busy-no').click();

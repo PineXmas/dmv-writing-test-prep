@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transformSync } from 'esbuild';
+import { LANGUAGES } from './lib/bank.mjs';
 
 // Words written in the code or the page instead of in ui.json. A script can't know every word, so it looks at how code
 // differs from words: names in code are plain letters without a capital at the start of a word, and a text goes to the
@@ -102,6 +103,33 @@ export function checkCode(files, ui, build = '') {
   return bad;
 }
 
+// One text for one thing (Pine, Jan 1, 2027). Two labels that read the same in every language are one label written twice,
+// so a change would reach only one of them. uis: the ui.json of each language. The names of sources are quoted as they are.
+export function writtenTwice(uis) {
+  const first = new Map(),
+    bad = [];
+  const walk = (all, path) => {
+    for (const k of Object.keys(all[0])) {
+      const p = path ? `${path}.${k}` : k,
+        texts = all.map(o => o?.[k]);
+      if (typeof texts[0] === 'object') {
+        if (p !== 'sources') walk(texts, p);
+        continue;
+      }
+      const same = texts.map(s => String(s).replace(/[‹›]/g, '').trim().toLowerCase()).join('|');
+      if (first.has(same)) bad.push(`ui.json: "${p}" says the same as "${first.get(same)}", use one of them`);
+      else first.set(same, p);
+    }
+  };
+  walk(uis, '');
+  return bad;
+}
+
+export function readUis() {
+  const dir = join(dirname(fileURLToPath(import.meta.url)), '../data/locales');
+  return Object.keys(LANGUAGES).map(l => JSON.parse(readFileSync(join(dir, l, 'ui.json'), 'utf8')));
+}
+
 export function readSources() {
   const src = join(dirname(fileURLToPath(import.meta.url)), '../src'),
     files = {};
@@ -116,10 +144,10 @@ export function readSources() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { files, ui, build } = readSources(),
-    bad = checkCode(files, ui, build);
+    bad = [...checkCode(files, ui, build), ...writtenTwice(readUis())];
   if (bad.length) {
     console.error(`Code: ${bad.length} problem(s)\n` + bad.join('\n'));
     process.exit(1);
   }
-  console.log(`code OK: ${Object.keys(files).length} files, every text exists and is used`);
+  console.log(`code OK: ${Object.keys(files).length} files, every text exists once and is used`);
 }

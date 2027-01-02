@@ -7,6 +7,7 @@ export const byId = new Map(Q.map(q => [q.id, q]));
 export const NUMS = Q.filter(q => q.fact); // Số cần nhớ
 export const FORMATS = D.testFormat; // Thi thử by age group
 export const SOURCE_URLS = D.sourceUrls;
+export const DMV_SOURCES = D.dmvSources; // the other sources are sets of the community
 export const HANDBOOK = { ...D.handbook, year: (D.handbook.edition.match(/\d{4}/) || [''])[0] };
 
 // handbook order, same as the numbers

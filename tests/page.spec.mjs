@@ -286,7 +286,7 @@ test('dark mode choice sticks after reload', async ({ page }) => {
   await openSettings(page);
   await expect(page.locator('#v-about')).toBeVisible();
   await expect(page.locator('nav.tabs button[aria-current="page"]')).toHaveCount(0);
-  await expect(page.locator('#about-back')).toHaveCount(0);
+  await expect(page.locator('#h-back')).toBeVisible();
   await page.locator('[data-th="dark"]').click();
   await tab(page, 'home').click();
   await expect(page.locator('#v-home')).toBeVisible();
@@ -343,7 +343,7 @@ for (const width of [0, 360, 320]) test(`nothing is wider than the screen: every
   for (const n of [2, 4, 7]) await tap(`#b-topics button >> nth=${n}`); await tap('#b-tdet summary'); await fits('Câu hỏi, filtered'); await tap('#b-reset');
   await tap('#b-openall'); await tap('#m-learn'); await page.evaluate(() => document.querySelectorAll('#b-list details.ritem').forEach(d => { d.open = true; })); await expect(page.locator('#b-list .options')).toHaveCount(N); await fits('all questions open');
   await tab(page, 'nums').click(); await fits('Số cần nhớ');
-  await openSettings(page); await tap('#v-about details > summary'); await fits('Cài đặt & Thông tin');
+  await openSettings(page); await fits('Cài đặt & Thông tin');
   await tab(page, 'home').click(); await tap('#go-adult'); await tap('#exam-yes'); await fits('Thi thử, 36 questions');
   expect(found).toEqual([]);
 });

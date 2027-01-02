@@ -67,6 +67,7 @@ export function joinBank(data) {
     handbook: { edition: handbook.edition, url: handbook.url },
     testFormat: bank.testFormat,
     sourceUrls: { ...bank.sourceUrls, HB: handbook.url }, // the handbook in the reader's language
+    dmvSources: bank.dmvSources,
     questions: bank.questions.map(q => joinQuestion(q, text[q.id], data)),
   };
 }

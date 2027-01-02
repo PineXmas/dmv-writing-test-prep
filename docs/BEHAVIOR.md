@@ -2,7 +2,7 @@
 
 What each page must do and how pages connect. Tests check it; when a test fails, the code is fixed to match this file. Only Pine changes a rule (an agent may fix wording or add a rule Pine just gave). How it looks is in [UI-UX](UI-UX.md).
 
-Contents: [Saved data](#saved-data) · [Test lock](#test-lock-one-tab-pine-dec-23) · [Stats between tabs](#stats-between-tabs-pine-dec-25) · [Loading](#loading-pine-dec-24) · [Languages](#languages-pine-dec-25-and-28) · [Pages and tabs](#pages-and-tabs) · [Luyện thi](#luyện-thi) · [Test page](#test-page) · [Result page](#result-page) · [Câu hỏi](#câu-hỏi) · [Số cần nhớ](#số-cần-nhớ) · [Thống kê](#thống-kê-from-tiến-độ) · [Cài đặt](#cài-đặt--thông-tin) · [Moving between pages](#moving-between-pages-pine-dec-22) · [Map](#map-of-pages-and-moves)
+Contents: [Saved data](#saved-data) · [Test lock](#test-lock-one-tab-pine-dec-23) · [Stats between tabs](#stats-between-tabs-pine-dec-25) · [Loading](#loading-pine-dec-24) · [Languages](#languages-pine-dec-25-and-28) · [Pages and tabs](#pages-and-tabs) · [Luyện thi](#luyện-thi) · [Test page](#test-page) · [Result page](#result-page) · [Câu hỏi](#câu-hỏi) · [Số cần nhớ](#số-cần-nhớ) · [Thống kê](#thống-kê-from-tiến-độ) · [Cài đặt](#cài-đặt--thông-tin) · [Boxes and lists](#boxes-and-lists-pine-jan-1-2027) · [Moving between pages](#moving-between-pages-pine-dec-22) · [Map](#map-of-pages-and-moves)
 
 ## Saved data
 Everything stays on the device (`localStorage`). Damaged data is ignored and never breaks the page.
@@ -87,6 +87,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 
 ## Pages and tabs
 - Tabs: Luyện thi, Câu hỏi, Số cần nhớ. A tab always opens its own page and lights up. The test, result and "Cài đặt & Thông tin" pages light no tab; Thống kê lights Luyện thi.
+- **"‹ Luyện thi"** stands on every page entered from Luyện thi: test, result, Thống kê, Cài đặt & Thông tin (Pine, Jan 1, 2027). The three tab pages don't have it.
 - The phone's back button moves between pages (address `#bank`, `#nums`, …) instead of leaving the site, by the rules under "Moving between pages". Any open box closes when the page changes.
 - Leaving an unfinished test for another page shows the saved note for 4 s; only "Làm tiếp bài dang dở" brings the test back.
 
@@ -97,7 +98,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 - **Thi thử** is a preset like the others: a fixed count, answers hidden until the end (both also choosable in Tự tạo đề) and its own pass mark (the one thing Tự tạo đề can't set). Dialog with the age group (18+: 36 questions, pass 30; under 18: 46, pass 38), saved for next time. No answers until the end.
 - **Ôn câu yếu:** dialog. 10 / 20 / 50 only when that many exist, "Tất cả (N)", "Tự chọn" (1 to N). Default: 20, else 10, else Tất cả. With none: a hint and Đóng.
 - **Tự tạo đề:** topics (none = all), [Loại câu hỏi](#câu-hỏi) (the same buttons and the same questions as on Câu hỏi; Pine, Dec 31), count (default 20, or Tất cả; capped at what fits), answers after each or at the end. The box opens on the defaults every time; its choices aren't saved (Pine, Dec 25). "Về mặc định" resets them while it is open. When nothing fits, it says so and Bắt đầu is gray.
-- **Starting anything while a test is unfinished** asks once, at the moment of the start ("… đã làm x/y câu. Bỏ bài đó …?"): on a press of the two "20 câu" buttons, and after Bắt đầu in the three boxes, which open without asking (Pine, Dec 25). "Quay lại" keeps the old test and returns to the page, and the box's choices are gone; "Bắt đầu bài mới" drops the old test and starts with the choices made. What a dropped test leaves in the stats follows the stats rule under Test page.
+- **Starting anything while a test is unfinished** asks once, at the moment of the start ("Bỏ bài đang làm?"): on a press of the two "20 câu" buttons, and after Bắt đầu in the three boxes, which open without asking (Pine, Dec 25). "Đóng" keeps the old test and stays on the page, and the box's choices are gone; "Bắt đầu bài mới" drops the old test and starts with the choices made. What a dropped test leaves in the stats follows the stats rule under Test page.
 - **Làm tiếp bài dang dở** shows only with an unfinished test, with its name and x/y answered.
 - **Tiến độ:** before any answer "Chưa có lịch sử…"; after: one line with a small ring, "Tiến độ" and "x/205 câu", folded on phones and open on desktop; opening it shows % trả lời đúng, câu yếu (red/orange count), a bar, and "Thống kê ›". The fold stays as the user left it while the page is open.
 
@@ -128,17 +129,25 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 - **Wrong-answer pools (Pine, Dec 20/22):** in any test, a number question shows its right answer and 2 wrong values drawn at random from its pool (4 to 7 values, same wording with only the numbers changed), so the number has to be remembered. A saved test, its result and a reload keep the same two; a retry or a new test draws again. Câu hỏi keeps each question's own fixed choices.
 
 ## Thống kê (from Tiến độ)
-- Tổng quan (2x2 on a phone, one row on desktop): câu đã làm, lượt trả lời, % trả lời đúng (the same measure as Tiến độ), câu đang yếu (red and orange). Topics never tried are not listed. Chủ đề hay sai: topics by % wrong.
+- Tổng quan (2x2 on a phone, one row on desktop): câu đã làm, lượt trả lời, % trả lời đúng, câu yếu (red and orange); the same measures and names as in Tiến độ. Topics never tried are not listed. Chủ đề hay sai: topics by % wrong.
 - **Xem từng câu** (Pine, Dec 30): every question in four groups by level (Hay sai, Sai đôi khi, Ít sai, Chưa làm), closed at first; empty groups are not shown. In a group: most times wrong first, then the higher share wrong, then the number; Chưa làm by number. No sort, no filter.
 - A row shows the number, the question, "Lần cuối đúng" or "Lần cuối sai" (from the second try on) and "Sai x/y lần". It opens that question in Câu hỏi. Groups stay as left during a visit.
 - "Xóa thống kê" asks in a box ("Xóa thống kê?", with "Đóng" and "Xóa hết"; Pine, Jan 1, 2027), then clears all stats; the groups start closed again. A double tap on it never erases.
 
 ## Cài đặt & Thông tin
 - Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
-- Language (also the language button), then theme (also the sun/moon icon; with "Theo máy" the icon follows the phone at once, Pine, Dec 28), sources and handbook links, version.
+- Language (also the language button), then theme (also the sun/moon icon; with "Theo máy" the icon follows the phone at once, Pine, Dec 28), handbook link, version.
+- **Về bộ câu hỏi** (Pine, Jan 1, 2027): one section to read, nothing folds. The numbers and what "Thường gặp" means; the sources, those of the DMV and those of the community, each with its number of questions, most first; how the answers were checked; the pictures.
+
+## Boxes and lists (Pine, Jan 1, 2027)
+What opens on top of a page: the boxes, and two small lists, the languages and the topics of "Đề tự chọn".
+- **A tap outside** closes it and changes nothing, like "Đóng" ("Làm tiếp" in "Dừng bài thi?"). Three stay open: Tự tạo đề, where the choices would be lost, and "Bài thi đang mở ở nhiều tab" and the slow-network screen, which need an answer. A press that began inside the box doesn't count.
+- **The phone's Back and Esc** close only what is open, and the page stays. They also close Tự tạo đề and "nhiều tab".
+- **On the first page of a visit** a browser without `CloseWatcher` can't tell the app about Back while a list is open, so Back leaves the app there.
+- **A double tap** never answers or closes the box that its first tap opened, so it can't drop an unfinished test or erase the stats.
 
 ## Moving between pages (Pine, Dec 22)
-- **Back with a box open** closes the box and stays on the page. A box closed by its own button leaves no extra Back step.
+- **Back with a box or a small list open** closes only that ([Boxes and lists](#boxes-and-lists-pine-jan-1-2027)). A box closed by its own button leaves no extra Back step.
 - **Back never reopens the test page** (only "Làm tiếp bài dang dở" does) and never brings back a result that was left; it skips them to the page before.
 - **The result page stays** on a reload and on a new visit, until it is left.
 - **Leaving the result page ends the test:** any tab or "‹ Luyện thi" clears its settings. Its own buttons (Làm lại câu sai, Làm đề khác) keep them, however many times.
@@ -167,7 +176,7 @@ stateDiagram-v2
   [*] --> Home: mở trang
   Home --> Busy: 20 câu ngẫu nhiên / 20 câu số cần nhớ khi có bài dở
   Pick --> Busy: Bắt đầu khi có bài dở
-  Busy --> Home: Quay lại
+  Busy --> Home: Đóng
   Busy --> Test: Bắt đầu bài mới
   Home --> Pick: Thi thử / Ôn câu yếu / Tự tạo đề
   Home --> Test: 20 câu ngẫu nhiên / 20 câu số cần nhớ
@@ -183,10 +192,11 @@ stateDiagram-v2
   Result --> Test: Làm lại câu sai / Làm đề khác
   Result --> Home: ‹ Luyện thi hoặc tab (bài kết thúc, xóa cài đặt đề)
   Home --> Stats: Thống kê ›
-  Stats --> Home: ‹
+  Stats --> Home: ‹ Luyện thi
   Stats --> Bank: chạm một câu
   Stats --> Clear: Xóa thống kê
   Clear --> Stats: Đóng / Xóa hết
   Home --> About: Cài đặt & Thông tin
+  About --> Home: ‹ Luyện thi
   Nums --> Busy: Làm 20 câu số cần nhớ
 ```

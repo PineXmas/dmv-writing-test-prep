@@ -26,7 +26,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
 | Layout of the code | `prettier --check` (`.prettierrc.json`) | one step per line in `src/js` and `scripts`; `npm run format` fixes it. The drawings are left out |
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
-| Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words of any language in the code or the page, every text it asks for exists, every text is used |
+| Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words of any language in the code or the page, every text it asks for exists, every text is used, no text stands twice |
 | Proof of the push check | `scripts/push-check.test.mjs` | real pushes to a throwaway repository: refused without a green check, let through with one |
 | Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |
@@ -34,6 +34,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Language button | `tests/language-button.spec.mjs` | its place at six phone widths and on a computer, the rolling names with a test clock, when they stop or wait, what a screen reader hears |
 | App icon | `tests/icon.spec.mjs` | the icon beside the title, the big pencil, the hills and the traffic light at many sizes; no text loses its room; every icon file is there and safe from Android's cut |
 | Layout rules | `tests/layout.spec.mjs` | [UI-UX, Layout](UI-UX.md#layout-phone-first-about-390-px-wide) measured on every page and box at 320 to 1280 px, light and dark: button pairs, space, edges, colours of a choice and an action; and that it finds each kind of mistake |
+| One look | `tests/one-look.spec.mjs` | the same for every box and list: tap outside, double tap, Back, Esc; the same top on every page entered from Luyện thi; the arrows and the room for the question; Về bộ câu hỏi |
 | Loại câu hỏi | `tests/kinds.spec.mjs` | every kind and every two kinds find the same questions on Câu hỏi and in Tự tạo đề; folding topics while filtering; the one picture icon |
 | Flow tests | `tests/flows.spec.mjs` | whole sessions: start, result, retry, another test, leave and come back |
 | Thống kê | `tests/stats.spec.mjs` | the groups in "Xem từng câu": order, rows, unusual cases, Back, keyboard |

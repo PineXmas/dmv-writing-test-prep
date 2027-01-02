@@ -112,7 +112,7 @@ test('one meaning of "câu yếu": the red/orange dots, the same count on every 
   // red: wrong 2 of 3; orange: wrong 1 of 4; green: wrong 1 of 10; red: wrong last time with 1 try; green: 5 right
   await seed(page, [[Q[0].id, 3, 2, 1, 1], [Q[1].id, 4, 1, 1, 3], [Q[2].id, 10, 1, 1, 9], [Q[3].id, 1, 1, 0, 0], [Q[4].id, 5, 0, 1, 5]]);
   const WEAK = 3;
-  await expect(page.locator('#home-sum .stats3 div').nth(2)).toContainText(ui('home.weakCount'));
+  await expect(page.locator('#home-sum .stats3 div').nth(2)).toContainText(ui('stats.boxWeak'));
   await expect(page.locator('#home-sum .stats3 div').nth(2).locator('b')).toHaveText(String(WEAK));
   await page.locator('#go-weak').click();
   await expect(page.locator('#weak-p')).toHaveText(ui('weak.have', { n: WEAK }));
@@ -291,7 +291,7 @@ test('Tự tạo đề opens on its defaults every time: after Đóng, after a s
   };
   const openOnDefaults = async () => {
     await page.locator('#go-custom').click();
-    await expect(page.locator('#o-topics button[aria-pressed="true"]')).toHaveText([ui('custom.allTopics')]);
+    await expect(page.locator('#o-topics button[aria-pressed="true"]')).toHaveText([ui('bank.allTopics')]);
     await expect(page.locator('#o-kinds button')).toHaveCount(6); await expect(page.locator('#o-kinds button[aria-pressed="true"]')).toHaveCount(0);
     await expect(page.locator('#n')).toHaveValue('20');
     await expect(page.locator('#o-nseg button[aria-pressed="true"]')).toHaveText(['20']);

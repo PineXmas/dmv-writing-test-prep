@@ -51,20 +51,21 @@
 <symbol id="d-pencil" viewBox="-38 -38 76 76"><defs><linearGradient id="py" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe47d"/><stop offset="1" stop-color="#f2a900"/></linearGradient><linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset="1" stop-color="#f3c788"/></linearGradient></defs><g transform="rotate(40) translate(-12 -36)"><path d="M3 3h18v46L12 69 3 49z" fill="#232a27" stroke="#232a27" stroke-width="5.500" stroke-linejoin="round"/><path d="M3 3h18v7H3z" fill="#ff7a63"/><path d="M3 12h18v36H3z" fill="url(#py)"/><path d="M3 50h18L12 69z" fill="url(#pw)"/><path d="M8.300 61.200h7.400L12 69z" fill="#5b4a36"/><path d="M7 16v18" stroke="#fff" stroke-opacity=".85" stroke-width="2.600" stroke-linecap="round"/></g></symbol>
 <symbol id="d-light" viewBox="0 0 40 68"><defs><linearGradient id="ly" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe06a"/><stop offset="1" stop-color="#f2a900"/></linearGradient><linearGradient id="lr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7a63"/><stop offset="1" stop-color="#d9261f"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#23b066"/><stop offset="1" stop-color="#087f42"/></linearGradient></defs><g fill="url(#ly)" stroke="#232a27" stroke-width="1.600" stroke-linejoin="round"><path d="M31 8h6.200q1.400 0 .8 1.600l-2.600 6.800q-.5 1-1.800 1H31zM9 8H2.800q-1.400 0-.8 1.600l2.600 6.800q.5 1 1.800 1H9z"/><path d="M31 28h6.200q1.400 0 .8 1.600l-2.600 6.800q-.5 1-1.800 1H31zM9 28H2.800q-1.400 0-.8 1.600l2.600 6.800q.5 1 1.800 1H9z"/><path d="M31 48h6.200q1.400 0 .8 1.600l-2.600 6.800q-.5 1-1.800 1H31zM9 48H2.800q-1.400 0-.8 1.600l2.600 6.800q.5 1 1.800 1H9z"/></g><rect x="5" y="1" width="30" height="66" rx="9" fill="#232a27"/><rect x="6.800" y="2.800" width="26.400" height="62.400" rx="7.400" fill="url(#ly)"/><rect x="9" y="5" width="22" height="58" rx="5.400" fill="#232a27"/><circle cx="20" cy="15" r="7.600" fill="#5a2f2b"/><circle cx="20" cy="34" r="7.600" fill="#5c4a1c"/><circle cx="20" cy="53" r="7.600" fill="#1f4d36"/><g fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><g style="opacity:var(--stop)"><circle cx="20" cy="15" r="8.600" fill="url(#lr)" stroke="none"/><path d="M17.100 12.100l5.800 5.800M22.900 12.100l-5.800 5.800"/></g><g style="opacity:var(--go)"><circle cx="20" cy="53" r="8.600" fill="url(#lg)" stroke="none"/><path d="M16 53.500l2.900 2.800 5.100-5.900"/></g></g></symbol>
 </svg>
-<header><div class="wrap"><img class="appicon" src="../tab-icon.svg" width="40" height="40" alt=""><div class="brand"><h1{{titleClass}}>{{app.title}}</h1><span class="subtitle" id="subtitle">{{nav.subtitle}}</span></div><button type="button" class="linkbtn hback" id="h-back">{{nav.back}}</button><button class="btn quiet hico" id="go-lang" aria-expanded="false" aria-controls="lang-list" aria-label="{{nav.language}}: {{language}}"><span class="names" aria-hidden="true" title="{{nav.language}}">{{names}}</span></button><button class="btn quiet hico" id="go-theme" aria-label="{{nav.themeLabel}}" title="{{nav.themeTip}}"><svg class="ico"><use href="#i-moon"/></svg></button><div class="lmenu" id="lang-list" role="group" aria-label="{{nav.language}}" hidden>{{languages}}</div></div></header>
+<header><div class="wrap"><img class="appicon" src="../tab-icon.svg" width="40" height="40" alt=""><div class="brand"><h1{{titleClass}}>{{app.title}}</h1><span class="subtitle" id="subtitle">{{nav.subtitle}}</span></div><button type="button" class="linkbtn hback" id="h-back">‹ {{nav.home}}</button><button class="btn quiet hico" id="go-lang" aria-expanded="false" aria-controls="lang-list" aria-label="{{nav.language}}: {{language}}"><span class="names" aria-hidden="true" title="{{nav.language}}">{{names}}</span></button><button class="btn quiet hico" id="go-theme" aria-label="{{nav.themeLabel}}" title="{{nav.themeTip}}"><svg class="ico"><use href="#i-moon"/></svg></button><div class="lmenu" id="lang-list" role="group" aria-label="{{nav.language}}" hidden>{{languages}}</div></div></header>
 <nav class="tabs" aria-label="{{nav.label}}"><div class="wrap">
 <button data-v="home" aria-current="page"><svg class="ico"><use href="#i-play"/></svg>{{nav.home}}</button>
 <button data-v="bank"><svg class="ico"><use href="#i-book"/></svg>{{nav.bank}}</button>
 <button data-v="nums"><svg class="ico"><use href="#i-123"/></svg>{{nav.numbers}}</button>
 </div></nav>
 <main class="wrap">
+<div id="p-top"><h2 id="p-title"></h2></div>
 
 <section id="v-home">
 <button class="resume hide" id="go-resume"><span class="rtxt"><b>{{home.resume}}</b><small id="resume-n"></small></span><span class="go"><svg class="ico"><use href="#i-play"/></svg></span></button>
 <button class="start" id="go-rand"><div><b>{{home.random}}</b></div><svg class="pencil" aria-hidden="true"><use href="#d-pencil" y="50%" width="92" height="92" transform="translate(0 -52)"/></svg></button>
 <div class="split">
 <button class="choice" id="go-numsP"><b><svg class="ico"><use href="#i-123"/></svg>{{home.numbers}}</b></button>
-<button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>{{home.exam}}</b></button>
+<button class="choice" id="go-adult"><b><svg class="ico"><use href="#i-flag"/></svg>{{names.exam}}</b></button>
 <button class="choice" id="go-weak"><b><svg class="ico"><use href="#i-target"/></svg>{{home.weak}}</b></button>
 <button class="choice" id="go-custom"><b><svg class="ico"><use href="#i-sliders"/></svg>{{home.custom}}</b></button>
 </div>
@@ -74,7 +75,7 @@
 </section>
 
 <section id="v-quiz" class="hide">
-<div class="qhead" id="qhead"><div class="qtop"><div class="qtl"><b class="tname" id="tname"></b><button type="button" class="qset hide" id="q-set" aria-expanded="false" aria-controls="q-setinfo" aria-label="{{test.seeSettings}}"><svg class="ico"><use href="#i-info"/></svg></button><div class="qpop hide" id="q-setinfo" role="dialog" aria-label="{{test.settings}}"></div></div><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>{{test.stop}}</button></div>
+<div class="qhead" id="qhead"><div class="qtop"><div class="qtl"><b class="tname" id="tname"></b><button type="button" class="qset hide" id="q-set" aria-expanded="false" aria-controls="q-setinfo" aria-label="{{test.seeSettings}}"><svg class="ico"><use href="#i-info"/></svg></button><div class="qpop" id="q-setinfo" role="dialog" aria-label="{{test.settings}}" hidden></div></div><span class="lbl hide" id="qlbl"></span><b id="qpos"></b><button class="btn stop" id="q-quit"><svg class="ico"><use href="#i-x"/></svg>{{test.stop}}</button></div>
 <dialog class="ask" id="quit-ask" aria-labelledby="quit-h"><h3 id="quit-h">{{test.stopAsk}}</h3><p id="quit-p"></p><div class="pair"><button class="btn" id="quit-no">{{test.keepGoing}}</button><button class="btn primary" id="quit-yes">{{test.stopScore}}</button></div></dialog>
 <div class="dots" id="qdots" aria-hidden="true"></div></div>
 <div class="sign"><div><p class="qtext" id="qtext"></p></div><button class="qinfo" id="q-info" aria-label="{{test.seeTopic}}" aria-expanded="false"><svg class="ico"><use href="#i-tag"/></svg></button></div>
@@ -88,7 +89,7 @@
 <section id="v-result" class="hide">
 <div class="panel"><div id="r-head"></div>
 <div class="pair"><button class="btn" id="r-wrong">{{result.redoWrong}}</button><button class="btn primary" id="r-again">{{result.another}}</button></div></div>
-<div class="rlist" id="r-list"></div>
+<div class="rlist arrows" id="r-list"></div>
 </section>
 
 <section id="v-bank" class="hide">
@@ -107,11 +108,10 @@
 </div>
 </div>
 <div class="cbar" id="b-cbar"><span id="b-count" aria-live="polite"></span><div class="bfold" id="b-fold"><button type="button" class="fbtn" id="b-openall" aria-label="{{bank.openAllLabel}}" title="{{bank.openAll}}"><svg class="ico"><use href="#i-unfold"/></svg></button><button type="button" class="fbtn" id="b-closeall" aria-label="{{bank.closeAllLabel}}" title="{{bank.closeAll}}"><svg class="ico"><use href="#i-fold"/></svg></button></div><button type="button" class="btn primary" id="b-reset" hidden><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>{{bank.reset}}</button></div>
-<div class="rlist" id="b-list"></div>
+<div class="rlist arrows" id="b-list"></div>
 </section>
 
 <section id="v-stats" class="hide">
-<button class="btn quiet" id="stats-back" style="margin-bottom:8px">{{nav.back}}</button>
 <div class="panel" id="s-sum"></div>
 <div class="panel" id="s-topics"></div>
 <div class="panel" id="s-each"><h2>{{stats.each}}</h2>
@@ -122,14 +122,12 @@
 
 
 <section id="v-nums" class="hide">
-<div class="panel"><h2>{{nav.numbers}}</h2><p class="mute small" id="nums-intro"></p>
+<div class="panel"><p class="mute small" id="nums-intro"></p>
 <button class="start" id="go-nums"><div><b>{{home.numbers}}</b></div><svg class="pencil" aria-hidden="true"><use href="#d-pencil" y="50%" width="92" height="92" transform="translate(0 -52)"/></svg></button></div>
 <div class="panel" id="nums-list"></div>
 </section>
 
 <section id="v-about" class="hide">
-<h2 class="ptitle">{{home.settings}}</h2>
-
 <div class="panel"><div id="lang-set"><h2>{{settings.language}}</h2><div class="seg" role="group" aria-label="{{settings.language}}">{{languages}}</div></div>
 <h2>{{settings.look}}</h2><div class="seg" role="group" aria-label="{{settings.look}}"><button data-th="" aria-pressed="true">{{settings.auto}}</button><button data-th="light" aria-pressed="false">{{settings.light}}</button><button data-th="dark" aria-pressed="false">{{settings.dark}}</button></div>
 <p class="mute small" style="margin:10px 0 0">{{settings.localOnly}}</p></div>
@@ -138,23 +136,26 @@
 <p style="margin:12px 0 0"><a class="btn block hblink" id="hb-link" target="_blank" rel="noopener"><svg class="ico"><use href="#i-book"/></svg>{{info.openHandbook}}</a></p>
 </div>
 <div class="panel"><h2>{{info.realTest}}</h2><p class="small" id="a-fmt"></p></div>
-<div class="panel"><h2>{{info.sources}}</h2><p class="mute small" id="a-count"></p><div class="srcs" id="a-src"></div></div>
-<details class="panel ritem" style="padding:0"><summary><b>{{info.how}}</b></summary><div class="body"><p class="small" id="a-method"></p></div></details>
+<div class="panel" id="a-about"><h2>{{info.about}}</h2>
+<div class="ogrp"><h3 class="olab">{{common.overview}}</h3><div id="a-count"></div><p class="mute small" id="a-common"></p></div>
+<div class="ogrp"><h3 class="olab">{{info.sources}}</h3><h4>{{info.dmv}}</h4><div id="a-dmv"></div><h4>{{info.community}}</h4><div id="a-community"></div><p class="mute small">{{info.overlap}}</p></div>
+<div class="ogrp"><h3 class="olab">{{info.answers}}</h3><p class="small">{{info.checked}}</p></div>
+<div class="ogrp"><h3 class="olab">{{info.pictures}}</h3><p class="small">{{info.drawn}}</p></div></div>
 <p class="mute small">{{info.unofficial}}</p>
 <p class="mute small" id="version">{{nav.version|v=__VERSION__}}</p>
 </section>
-<dialog class="ask" id="lock-ask" aria-labelledby="lock-h"><h3 id="lock-h">{{lock.title}}</h3><p>{{lock.text}}</p><div class="pair"><button class="btn" id="lock-home">{{lock.home}}</button><button class="btn primary" id="lock-here">{{lock.here}}</button></div></dialog>
-<dialog class="ask" id="busy-ask" aria-labelledby="busy-h"><h3 id="busy-h">{{busy.title}}</h3><p id="busy-p">{{busy.text}}</p><div class="pair"><button class="btn" id="busy-no">{{busy.back}}</button><button class="btn primary" id="busy-yes">{{busy.start}}</button></div></dialog>
+<dialog class="ask" data-keep id="lock-ask" aria-labelledby="lock-h"><h3 id="lock-h">{{lock.title}}</h3><p>{{lock.text}}</p><div class="pair"><button class="btn" id="lock-home">{{lock.home}}</button><button class="btn primary" id="lock-here">{{lock.here}}</button></div></dialog>
+<dialog class="ask" id="busy-ask" aria-labelledby="busy-h"><h3 id="busy-h">{{busy.title}}</h3><p id="busy-p"></p><div class="pair"><button class="btn" id="busy-no">{{common.cancel}}</button><button class="btn primary" id="busy-yes">{{busy.start}}</button></div></dialog>
 <dialog class="ask" id="clear-ask" aria-labelledby="clear-h"><h3 id="clear-h">{{stats.clearAsk}}</h3><p>{{stats.clearText}}</p><div class="pair"><button class="btn" id="clear-no">{{common.cancel}}</button><button class="btn danger" id="clear-yes">{{stats.clearYes}}</button></div></dialog>
-<dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">{{weak.title}}</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="{{weak.countLabel}}"></div><label class="field hide" id="weak-own">{{weak.countField}} <input type="number" id="weak-n" min="1" inputmode="numeric"></label><div class="pair"><button class="btn" id="weak-no">{{common.cancel}}</button><button class="btn primary" id="weak-yes">{{common.start}}</button></div></dialog>
-<dialog class="ask wide" id="custom-ask" aria-labelledby="custom-h"><div class="dhead"><h3 id="custom-h">{{custom.title}}</h3><button type="button" class="oreset hide" id="o-reset"><svg class="ico"><use href="#i-reset"/></svg>{{custom.reset}}</button></div>
-<div class="ogrp"><p class="olab" id="o-tlab">{{custom.topics}}</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">{{custom.allTopics}}</button></div></div>
+<dialog class="ask" id="weak-ask" aria-labelledby="weak-h"><h3 id="weak-h">{{home.weak}}</h3><p id="weak-p"></p><div class="seg sm grow" id="weak-seg" role="group" aria-label="{{weak.countLabel}}"></div><label class="field hide" id="weak-own">{{weak.countField}} <input type="number" id="weak-n" min="1" inputmode="numeric"></label><div class="pair"><button class="btn" id="weak-no">{{common.cancel}}</button><button class="btn primary" id="weak-yes">{{common.start}}</button></div></dialog>
+<dialog class="ask wide" data-keep id="custom-ask" aria-labelledby="custom-h"><div class="dhead"><h3 id="custom-h">{{home.custom}}</h3><button type="button" class="oreset hide" id="o-reset"><svg class="ico"><use href="#i-reset"/></svg>{{custom.reset}}</button></div>
+<div class="ogrp"><p class="olab" id="o-tlab">{{custom.topics}}</p><div class="tchips" id="o-topics" role="group" aria-labelledby="o-tlab"><button type="button" data-t="" aria-pressed="true">{{bank.allTopics}}</button></div></div>
 <div class="ogrp"><p class="olab" id="o-klab">{{bank.kind}}</p><div class="fchips" id="o-kinds" role="group" aria-labelledby="o-klab"></div><p class="mute small hide" id="o-nohist"></p><p class="small ocount" id="o-tcount" aria-live="polite"></p></div>
 <div class="ogrp"><p class="olab" id="o-nlab">{{custom.count}}</p><div class="row"><div class="seg sm" id="o-nseg" role="group" aria-labelledby="o-nlab"><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="true">20</button><button type="button" data-n="36" aria-pressed="false">36</button><button type="button" data-n="all" aria-pressed="false">{{custom.allQuestions}}</button></div><label class="nbox">{{custom.or}} <input type="number" id="n" value="20" min="1" inputmode="numeric" aria-label="{{custom.ownCount}}"></label></div>
 <p class="small ocount" id="o-count" aria-live="polite"></p></div>
 <div class="ogrp"><p class="olab" id="o-ilab">{{custom.answers}}</p><div class="seg sm" role="group" aria-labelledby="o-ilab"><button type="button" id="o-inst-y" aria-pressed="true">{{custom.afterEach}}</button><button type="button" id="o-inst-n" aria-pressed="false">{{custom.atEnd}}</button></div></div>
 <div class="pair"><button class="btn" id="custom-no">{{common.cancel}}</button><button class="btn primary" id="custom-yes">{{common.start}}</button></div></dialog>
-<dialog class="ask" id="exam-ask" aria-labelledby="exam-h"><h3 id="exam-h">{{exam.title}}</h3><p>{{exam.text}}</p><div class="seg sm grow" id="age-seg" role="group" aria-label="{{exam.age}}"><button type="button" data-age="adult" aria-pressed="true">{{exam.adult}}</button><button type="button" data-age="minor" aria-pressed="false">{{exam.minor}}</button></div><p class="small mute" id="exam-fmt"></p><div class="pair"><button class="btn" id="exam-no">{{common.cancel}}</button><button class="btn primary" id="exam-yes">{{exam.start}}</button></div></dialog>
+<dialog class="ask" id="exam-ask" aria-labelledby="exam-h"><h3 id="exam-h">{{names.exam}}</h3><p>{{exam.text}}</p><div class="seg sm grow" id="age-seg" role="group" aria-label="{{exam.age}}"><button type="button" data-age="adult" aria-pressed="true">{{exam.adult}}</button><button type="button" data-age="minor" aria-pressed="false">{{exam.minor}}</button></div><p class="small mute" id="exam-fmt"></p><div class="pair"><button class="btn" id="exam-no">{{common.cancel}}</button><button class="btn primary" id="exam-yes">{{common.start}}</button></div></dialog>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-t"></span><button type="button" id="toast-x" aria-label="{{common.closeToast}}"><svg class="ico"><use href="#i-x"/></svg></button></div>
 
