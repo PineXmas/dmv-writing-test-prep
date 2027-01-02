@@ -173,7 +173,7 @@
   "edition": "Đáp án được đối chiếu với bản tiếng Việt {edition}, bản mới nhất hiện có. Số trang là số in trong sổ tay lái xe.",
   "openHandbook": "Mở sổ tay lái xe tiếng Việt (PDF)",
   "realTest": "Bài thi thật",
-  "format": "Điểm đạt của DMV là 80%. Từ 18 tuổi: {a} câu, cần đúng {b}. Dưới 18 tuổi: {c} câu, cần đúng {d}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.",
+  "format": "Điểm đạt của DMV là 80%. Từ 18 tuổi, đề thường là {a} câu, cần đúng {b}. Dưới 18 tuổi, thường là {c} câu, cần đúng {d}. Mỗi câu có 3 lựa chọn, được thi tối đa 3 lần cho mỗi đơn.",
   "about": "Về bộ câu hỏi",
   "topics": "Chủ đề",
   "common": "\"{name}\": có trong đề mẫu DMV hoặc trong ít nhất 2 bộ đề do người thi chia sẻ.",

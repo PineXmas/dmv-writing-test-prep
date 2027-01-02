@@ -20,8 +20,6 @@ Small choices made without Pine's clear OK, one line each with why. Once settled
 - 1.27.2: when another tab saves stats, Câu hỏi refreshes its dots and counts but keeps the list's order and rows, so nobody loses their place. An open Ôn câu yếu box keeps its numbers too; the test it starts uses the latest stats.
 - 1.35.0: Pine saw the 14 small choices in [section 7 of its spec](specs/boxes-and-filter.md#7-small-choices-claudes-picks-seen-by-pine) and said to build, without naming any of them.
 - 1.35.2: Pine saw the small choices in [section 7 of its spec](specs/one-look.md#7-small-choices-claudes-picks-for-pine) with the pictures and said they are good, without naming any of them.
-- 1.35.2: does the English parallel parking question of DMV sample test 1 (stop beside the car ahead of the space, then back in) become a question of its own, beside #113? Until then #113 counts for that test.
-- 1.35.2: "Bài thi thật" gives 36 questions, 30 to pass, and 46, 38 to pass. They come from a 2006 DMV report and other sites, not from a current DMV page ([QUESTIONS](QUESTIONS.md#left-out-claims), Test format). Kept: Thi thử uses the same numbers.
 - Known and left as is, a rare case: while "Bỏ bài đang làm?" is open in one tab, another tab swaps the unfinished test for a new one; "Bắt đầu bài mới" then drops that new one, because the check happens only once.
 
 ## Outside the repo

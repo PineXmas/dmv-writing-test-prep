@@ -6,6 +6,7 @@ Versions follow SemVer: MAJOR.MINOR.PATCH.
 The same thing looks, works and is called the same everywhere (Pine, Jan 1; [spec](docs/specs/one-look.md)). Questions, answers and saved data stay as they were.
 - Every page entered from Luyện thi has the green "‹ Luyện thi" at the top left and its title under it: test, result, Thống kê, and now Cài đặt & Thông tin. On the result page the test's name is the title. Số cần nhớ no longer repeats its name.
 - Cài đặt & Thông tin: "Nguồn câu hỏi" and "Về bộ câu hỏi" are one section, with the numbers on top, the sources of the DMV and of the community in two groups, and the pictures. What was said twice or no longer used is gone: the second line about checked answers, and a Quizlet set that gave no question.
+- "Bài thi thật" says that the test usually has 36 or 46 questions, because no current DMV page gives these counts. The 80% and the three tries stay as they were.
 - The DMV's sample tests are listed by their English versions, each with a link to its own page; two links led to the general list before. The link to dmvcalifornia.us opens its Vietnamese test again.
 - A tap outside closes every box, except Tự tạo đề and the one about several tabs. The phone's Back closes the language list or the topics of "Đề tự chọn" without leaving the page.
 - A double tap can't drop an unfinished test any more: the second tap never answers a box that the first one opened.

@@ -33,7 +33,7 @@ Práctica del examen escrito del DMV de California
 
 #### Trang này có gì
 
-- **205 câu hỏi, 14 chủ đề**, gồm đủ 40 câu trong 4 đề mẫu tiếng Việt của DMV. Câu nào cũng có giải thích, kèm số trang và trích dẫn từ Sổ tay hướng dẫn lái xe 2025.
+- **205 câu hỏi, 14 chủ đề**, gồm đủ 40 câu trong 4 đề mẫu của DMV. Câu nào cũng có giải thích, kèm số trang và trích dẫn từ Sổ tay hướng dẫn lái xe 2025.
 - **Thi thử** theo độ tuổi: từ 18 tuổi làm 36 câu, đúng 30 câu là đạt; dưới 18 tuổi làm 46 câu, đúng 38 câu là đạt.
 - **Luyện nhanh 20 câu**, có đáp án ngay sau mỗi câu.
 - **Số cần nhớ:** 58 con số cần thuộc (tốc độ, khoảng cách, thời hạn, mức phạt), có bảng để học và đề riêng để luyện.
@@ -63,7 +63,7 @@ Práctica del examen escrito del DMV de California
 
 #### What you get
 
-- **205 questions in 14 topics**, including all 40 from the DMV's four Vietnamese sample tests. Each has an explanation, with a page number and a quote from the 2025 California Driver's Handbook.
+- **205 questions in 14 topics**, covering the DMV's four sample tests (40 questions). Each has an explanation, with a page number and a quote from the 2025 California Driver's Handbook.
 - **Mock test** for your age: 36 questions with 30 correct to pass at 18 or older, or 46 questions with 38 correct to pass under 18.
 - **20 quick questions**, with the answer right after each one.
 - **Key numbers:** 58 numbers to know, such as speeds, distances, time limits and penalties, with a list to study and a test of their own.
@@ -93,7 +93,7 @@ Práctica del examen escrito del DMV de California
 
 #### Qué incluye
 
-- **205 preguntas en 14 temas**, con las 40 de los cuatro exámenes de muestra del DMV en vietnamita. Cada una tiene una explicación, con el número de página y una cita del Manual del automovilista de California 2025.
+- **205 preguntas en 14 temas**, con las 40 de los cuatro exámenes de muestra del DMV. Cada una tiene una explicación, con el número de página y una cita del Manual del automovilista de California 2025.
 - **Examen de prueba** según su edad: de 18 años en adelante, 36 preguntas y 30 correctas para aprobar; menores de 18, 46 preguntas y 38 correctas para aprobar.
 - **20 preguntas rápidas**, con la respuesta después de cada una.
 - **Números clave:** 58 números que debe saber, como velocidades, distancias, plazos y multas, con una lista para estudiar y un examen propio.

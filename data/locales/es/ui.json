@@ -175,7 +175,7 @@
   "edition": "Respuestas verificadas con la edición en español más reciente, {edition}. Los números de página son los del manual impreso.",
   "openHandbook": "Abrir el manual del automovilista en español (PDF)",
   "realTest": "El examen real",
-  "format": "El DMV pide el 80% para aprobar. De 18 años en adelante: {a} preguntas, {b} correctas para aprobar. Menores de 18: {c} preguntas, {d} correctas para aprobar. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
+  "format": "El DMV pide el 80% para aprobar. De 18 años en adelante, el examen suele tener {a} preguntas, con {b} correctas para aprobar. Para menores de 18, suele tener {c}, con {d} correctas. Cada pregunta tiene 3 opciones y hay hasta 3 intentos por solicitud.",
   "about": "Sobre las preguntas",
   "topics": "Temas",
   "common": "\"{name}\": aparecen en un examen de muestra del DMV o en al menos 2 series de preguntas compartidas por quienes tomaron el examen.",

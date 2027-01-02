@@ -41,7 +41,7 @@
 | Source | Used for |
 |---|---|
 | DMV Vietnamese handbook 2025 (PDF and text by page in `data/handbook/`) | the answer to every question |
-| DMV sample tests 1 to 4, class C, in English | 40 questions; the DMV gives no answer key, so answers come from the handbook. 39 are the same in English, Vietnamese and Spanish (compared Jan 1, 2027), so the English ones are the reference (Pine). In test 1 the parallel parking question differs: Vietnamese and Spanish ask for the 18 inches (#113), English for the steps |
+| DMV sample tests 1 to 4, class C, in English | 40 questions; the DMV gives no answer key, so answers come from the handbook. 39 are the same in English, Vietnamese and Spanish (compared Jan 1, 2027), so the English ones are the reference (Pine). In test 1 the parallel parking question differs: Vietnamese and Spanish ask for the 18 inches (#113), English for the steps. #113 counts for it, and the English one isn't added (Pine) |
 | DMV DL 5S VI (2014) | 16 questions, all still right by the 2025 handbook |
 | WOW Law Group, dmvcalifornia.us, Wayground, Quizlet sets | what gets asked; some of their answers were outdated or wrong |
 
@@ -65,4 +65,4 @@ From older or community sets, checked in 2026. Don't add them back. The app show
 | Temporary permit 60 days; DUI fine $390 to $1,000; disabled-parking fine $250 to $1,000 | not in the handbook |
 | Life jackets on ferries, pumping gas, 6 inches or 2 feet of floodwater | not in the handbook |
 
-**Test format:** the DMV states the 80% pass mark and 3 tries per application. The counts (18+: 36 questions, 30 to pass; under 18: 46, 38 to pass) come from a 2006 DMV report and several third-party sites, not from a current DMV page.
+**Test format:** the DMV states the 80% pass mark and 3 tries per application. The counts (18+: 36 questions, 30 to pass; under 18: 46, 38 to pass) come from a 2006 DMV report and several third-party sites, not from a current DMV page. So "Bài thi thật" gives the counts as what is usual ("thường là 36 câu"; Pine, Jan 1, 2027), and the 80% and the 3 tries as facts.

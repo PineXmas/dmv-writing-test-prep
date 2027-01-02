@@ -106,7 +106,7 @@ Not joined, because they only look alike: Đóng of a question and Đóng of a n
 8. A tap outside "Dừng bài thi?" means "Làm tiếp".
 
 ## 8. Settled by Pine, Jan 1, 2027
-"‹ Luyện thi" on Cài đặt: yes. Back closes only the list: yes. "Đóng" in "Bỏ bài đang làm?": yes.
+"‹ Luyện thi" on Cài đặt: yes. Back closes only the list: yes. "Đóng" in "Bỏ bài đang làm?": yes. In the evening: no new question for the English parallel parking one ("no, just 205"), and "thường là 36 câu" in "Bài thi thật".
 
 ## 9. Steps of the build
 Labels and shared functions first (no visible change but the words), then boxes and lists, then the page tops, then "Về bộ câu hỏi" and the arrows; tests with each step, then pictures in three languages at 320, 384 and 1280 px, light and dark. The code review has its own release.

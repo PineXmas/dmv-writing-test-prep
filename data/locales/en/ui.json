@@ -175,7 +175,7 @@
   "edition": "Answers are checked against the English edition, {edition}, the latest available. Page numbers are those printed in the driver's handbook.",
   "openHandbook": "Open the driver's handbook in English (PDF)",
   "realTest": "The real test",
-  "format": "The DMV's passing score is 80%. Age 18 and over: {a} questions, {b} correct to pass. Under 18: {c} questions, {d} correct to pass. Each question has 3 choices, and you get up to 3 tries per application.",
+  "format": "The DMV's passing score is 80%. At age 18 and over, the test usually has {a} questions, with {b} correct to pass. Under 18, it usually has {c}, with {d} correct to pass. Each question has 3 choices, and you get up to 3 tries per application.",
   "about": "About the questions",
   "topics": "Topics",
   "common": "\"{name}\": appears in a DMV sample test or in at least 2 question sets shared by test takers.",
