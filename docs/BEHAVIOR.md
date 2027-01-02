@@ -137,7 +137,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 ## Cài đặt & Thông tin
 - Under the handbook note, the DMV's credit line as the license asks: "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0." (Pine, Dec 22).
 - Language (also the language button), then theme (also the sun/moon icon; with "Theo máy" the icon follows the phone at once, Pine, Dec 28), handbook link, version.
-- **Về bộ câu hỏi** (Pine, Jan 1, 2027): one section to read, nothing folds. The numbers and what "Thường gặp" means; the sources, those of the DMV and those of the community, each with its number of questions, most first; how the answers were checked; the pictures.
+- **Về bộ câu hỏi** (Pine, Jan 1, 2027): one section to read, nothing folds. The numbers and what "Thường gặp" means; the sources, those of the DMV and those of the community, each with its number of questions, most first; the pictures. Only sources that gave a question are listed. That the answers were checked stands once, with the handbook.
 
 ## Boxes and lists (Pine, Jan 1, 2027)
 What opens on top of a page: the boxes, and two small lists, the languages and the topics of "Đề tự chọn".

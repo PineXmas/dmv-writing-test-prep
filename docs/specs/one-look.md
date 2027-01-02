@@ -1,6 +1,6 @@
 # One look: the same thing looks and works the same everywhere
 
-**Status: approved by Pine on Jan 1, 2027** ("All the pictures show with new solution is good … B: new option 1"), and built as 1.35.2 on top of 1.35.1. Open: the arrow on Câu hỏi (section 4). Going live needs its own yes.
+**Status: approved by Pine on Jan 1, 2027** ("All the pictures show with new solution is good … B: new option 1"), and built as 1.35.2 on top of 1.35.1. The arrows (section 4) and the sources (section 2) were settled the same evening. Going live needs its own yes.
 
 Pictures: project files, `vietnamese-dmv/review/1.35.2/`, sheets A to E. The 10 numbers are those of the list Pine answered on Jan 1, 2027.
 
@@ -14,7 +14,7 @@ Pine, Jan 1: things with the same purpose come from one shared place, so one cha
 | 1 | The second tap of a double tap never answers a box that the first tap opened. New for "Bắt đầu bài mới" | do it if it is common; it is for steps that can't be undone | one guard in `dom.js` for every box that `openBox` opens; `onFirstTap(button, f)` for the buttons outside a box (answers, Làm lại câu sai, Làm đề khác) | double tap on all five ways to start, at 320 to 1280 px: the unfinished test is still there and the box is open |
 | 2 | A tap outside closes what is open, like its "Đóng" ("Làm tiếp" in "Dừng bài thi?"). Not Tự tạo đề (the choices would be lost), not "Bài thi đang mở ở nhiều tab" and not the slow-network screen (they need a choice) | ok, everywhere | one listener in `dom.js`; only the two named boxes carry `data-keep` in `index.html` | every box: outside closes it and changes nothing; the two stay; see "Taps that must not close" |
 | 3 | The phone's Back closes only what is open: a box, the language list, the topic bubble of "Đề tự chọn" | yes, with the pictures | `listUnder(button, list)` in `dom.js`: open, close, tap outside, Esc. `nav.js` calls `closeTop()` for boxes and lists alike | Back with each one open: it closes, same page, same question; the next Back leaves |
-| 4 | "Nguồn câu hỏi" and "Về bộ câu hỏi" become one section (A). Every question that opens has a small arrow at the right, down when closed, up when open (D) | combine them, nice groups | one CSS rule, for every list with the class `arrows` | every question row on both pages has it; text width |
+| 4 | "Nguồn câu hỏi" and "Về bộ câu hỏi" become one section (A). Every question that opens has a small arrow at the right, down when closed, up when open (D) | combine them, nice groups | one CSS rule for all arrows: class `opens` on a heading, `arrows` on a list of questions | every question row on both pages has it; text width |
 | 5 | "‹ Luyện thi" has one look: green, top left, on every page entered from Luyện thi (B) | follow the standards, everywhere applicable | the one button `#h-back`; a page that says `inner` in `nav.js` gets it. The second button on Thống kê goes | same place, color, size and font on every such page; absent on the tab pages |
 | 6 | A page you enter has its title on top, in one style. The three tab pages have none, because the lit tab names them (C) | asked if it is consistent; it isn't today | `.ptitle`, filled by `nav.js` from the page's `title` | one visible title, same place, on each entered page; none on tab pages |
 | 7 | A box that asks before a step has a question as its title; the line under it says what happens | yes, consistent | n/a: each box has its own text | title of the three ask boxes ends with "?" |
@@ -35,8 +35,9 @@ On the first page of a visit there is no earlier page in the app to go back to. 
 To read, nothing to fold. Groups with a thin line between them, as in the boxes:
 1. **Tổng quan:** five numbers, drawn like those of Thống kê (`numberBoxes`): 205 câu hỏi, 14 chủ đề, 43 có hình, 51 đề mẫu DMV, 54 thường gặp; under them, what "Thường gặp" means.
 2. **Nguồn câu hỏi:** name at the left, number of questions at the right edge, most first. "Tài liệu của DMV" (6) and "Bộ đề cộng đồng" (7). What a source is stands on a small line under its name. Links stay.
-3. **Đáp án:** checked against the handbook.
-4. **Hình vẽ:** today's text.
+3. **Hình vẽ:** today's text.
+
+Pine, Jan 1, evening: "check sources, remove ones we don't use anymore. About DMV sample tests, if the same in all 3 languages, then use the English as the reference ones", and check the page for what is no longer valid. So the group "Đáp án" went (the handbook's own line says it), the Quizlet set without a question went, and the four sample tests stand by their English versions.
 
 No fact is lost: the sentence "Câu hỏi dựa trên…" is now the two groups of sources. New: "Một câu có thể có ở nhiều nguồn.", because the numbers add up to more than 205. The section is about 1,250 px high at 384 px, and the whole page about 450 px longer than today with "Về bộ câu hỏi" folded.
 
@@ -59,7 +60,7 @@ What the guides say (read Jan 1, 2027):
 Apple now prefers the bare symbol "‹"; ours keeps the page's name beside it, as today.
 
 ## 4. D: the arrows
-Pine, Jan 1: "will doing so make the page look busy or not?" So the arrow became quieter: 6 px instead of 8, a thinner line, a lighter gray that still has 3:1 on the card in light and dark. Pine picks between none, the first one and the quiet one.
+Pine, Jan 1: "will doing so make the page look busy or not?" So the arrow became quieter: 6 px instead of 8, a thinner line, a lighter gray that still has 3:1 on the card in light and dark. Pine picked the quiet one, and one shared arrow for all headings that open: they had five different ones.
 
 To keep room for the question, the gaps in the row get 2 px smaller and the number's column a little narrower. The text has 60% of the screen at 384 px (63% before) and 55% at 320 px (55% before; the first drawing had 51%).
 
@@ -72,7 +73,7 @@ To keep room for the question, the gaps in the row get 2 px smaller and the numb
 | 9 | Bắt đầu | Start | Empezar |
 | 10 | câu yếu | weak spots | para repasar |
 | Tiến độ and Thống kê, tried | câu đã làm | answered | contestadas |
-| A, groups | Tổng quan · Nguồn câu hỏi · Đáp án · Hình vẽ | Overview · Question sources · Answers · Pictures | Resumen · Fuentes de las preguntas · Respuestas · Imágenes |
+| A, groups | Tổng quan · Nguồn câu hỏi · Hình vẽ | Overview · Question sources · Pictures | Resumen · Fuentes de las preguntas · Imágenes |
 | A, sources | Tài liệu của DMV · Bộ đề cộng đồng | DMV materials · Community sets | Materiales del DMV · Series de la comunidad |
 | A, new line | Một câu có thể có ở nhiều nguồn. | A question can come from several sources. | Una pregunta puede venir de varias fuentes. |
 

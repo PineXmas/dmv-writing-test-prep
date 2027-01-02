@@ -191,6 +191,8 @@ for (const l of LANGS) {
     if (!ui.topics[topic]) err(`${l}/ui.json`, `topic "${topic}" has no name`);
   for (const s of new Set([...Q.flatMap(q => q.sources), ...Object.keys(bank.sourceUrls)]))
     if (!ui.sources[s]) err(`${l}/ui.json`, `source "${s}" has no name`);
+  for (const s of Object.keys(ui.sources))
+    if (!Q.some(q => q.sources.includes(s))) err(`${l}/ui.json`, `no question has the source "${s}"`);
   const seen = new Map(),
     seenNumber = new Map();
   for (const q of Q) {

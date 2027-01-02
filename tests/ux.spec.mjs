@@ -103,16 +103,16 @@ test('6 Số cần nhớ: its start button has the same name as on Luyện thi',
 test('7 Ghi chú folds to one line; its dots and icons sit by the arrow; a tap shows the legend', async ({ page }) => {
   await tab(page, 'bank').click();
   await expect(page.locator('#b-legend')).toBeHidden();
-  const p = await box(page.locator('#b-gfold .gprev')), c = await box(page.locator('#b-gfold summary .chev')), s = await box(page.locator('#b-gfold summary'));
-  expect(c.x - (p.x + p.width)).toBeGreaterThanOrEqual(6); expect(c.x - (p.x + p.width)).toBeLessThan(30); // close to the arrow, still apart
+  const p = await box(page.locator('#b-gfold .gprev')), s = await box(page.locator('#b-gfold summary')), arrow = s.x + s.width - 14; // 10 px wide, 4 px from the edge
+  expect(arrow - (p.x + p.width)).toBeGreaterThanOrEqual(6); expect(arrow - (p.x + p.width)).toBeLessThan(30); // close to the arrow, still apart
   expect(s.height).toBeGreaterThanOrEqual(44);
   await page.locator('#b-gfold summary').click();
   await expect(page.locator('#b-legend')).toContainText(ui('bank.legendPicture'));
 });
-for (const colorScheme of ['light', 'dark']) test(`Ghi chú folded: its label, every dot and icon, and the arrow share one middle line (${colorScheme})`, async ({ page }) => {
+for (const colorScheme of ['light', 'dark']) test(`Ghi chú folded: its label and every dot and icon share one middle line (${colorScheme})`, async ({ page }) => {
   await page.emulateMedia({ colorScheme }); await tab(page, 'bank').click();
-  const middles = await page.locator('#b-gfold summary > b, #b-gfold .gprev > *, #b-gfold .chev').evaluateAll(all => all.map(e => { const { top, bottom } = e.getBoundingClientRect(); return (top + bottom) / 2; }));
-  expect(middles).toHaveLength(7); expect(Math.max(...middles) - Math.min(...middles), `middles: ${middles}`).toBeLessThanOrEqual(0.5);
+  const middles = await page.locator('#b-gfold summary > b, #b-gfold .gprev > *').evaluateAll(all => all.map(e => { const { top, bottom } = e.getBoundingClientRect(); return (top + bottom) / 2; }));
+  expect(middles).toHaveLength(6); expect(Math.max(...middles) - Math.min(...middles), `middles: ${middles}`).toBeLessThanOrEqual(0.5);
 });
 
 test('8 Cài đặt: the handbook note is short and plain', async ({ page }) => {

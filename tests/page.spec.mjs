@@ -354,7 +354,7 @@ test('the smallest phones, 320 px: Luyện thi with a history, Thống kê and t
   await page.evaluate(ids => localStorage.setItem('vndmv.stats.v2', JSON.stringify(Object.fromEntries(ids.map(id => [id, { s: 12, w: 11, l: 0, k: 0, t: 1 }])))), BANK.questions.map(q => q.id)); await page.reload();
   expect(await tooWide(page), 'Luyện thi').toEqual([]);
   const right = async s => { const b = await page.locator(s).boundingBox(); return b.x + b.width; }, edge = await right('#go-rand');
-  for (const s of ['#go-adult', '#go-custom', '#home-sum']) expect(Math.abs(await right(s) - edge), s).toBeLessThan(1); expect(await right('#home-sum summary .chev')).toBeLessThan(edge - 8);
+  for (const s of ['#go-adult', '#go-custom', '#home-sum']) expect(Math.abs(await right(s) - edge), s).toBeLessThan(1); expect(await right('#home-sum summary .snum')).toBeLessThan(edge - 24); // and its arrow
   await openStats(page); expect(await tooWide(page), 'Thống kê').toEqual([]); await page.locator('.sgrp > summary').first().click(); expect(await tooWide(page), 'Thống kê, open').toEqual([]);
   await tab(page, 'bank').click(); for (const m of ['#m-test', '#m-learn']) { await page.locator(m).click(); expect(await tooWide(page), `Câu hỏi, ${m}`).toEqual([]); }
 });

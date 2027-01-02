@@ -351,6 +351,14 @@ const cases = [
     'source "NEW" has no name',
   ],
   [
+    'a source that no question has',
+    UI('es'),
+    t => {
+      t.sources.OLD = { name: 'Examen viejo' };
+    },
+    'no question has the source "OLD"',
+  ],
+  [
     'a handbook without a link',
     'locales/en/handbook.json',
     h => {

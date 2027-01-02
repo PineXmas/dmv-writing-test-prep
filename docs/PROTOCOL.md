@@ -21,7 +21,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 
 | Check | File | What it covers |
 |---|---|---|
-| Facts of the bank and proof | `scripts/validate-bank.mjs`, `validate-bank.test.mjs` | what holds no language: ids and numbers, right choice, topics, sources and tags, pictures, pool sizes. The proof feeds broken copies and expects each mistake to be caught |
+| Facts of the bank and proof | `scripts/validate-bank.mjs`, `validate-bank.test.mjs` | what holds no language: ids and numbers, right choice, topics, sources (each one used, each link once) and tags, pictures, pool sizes. The proof feeds broken copies and expects each mistake to be caught |
 | Texts and proof | `scripts/validate-text.mjs`, `validate-text.test.mjs` | the same rules for the text of every language: complete, quote on the cited handbook page, same numbers, wrong values and answer length, duplicates, placeholders, label lengths, no mixed languages, no words of a work note. `--partial` allows questions not written yet |
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
 | Layout of the code | `prettier --check` (`.prettierrc.json`) | one step per line in `src/js` and `scripts`; `npm run format` fixes it. The drawings are left out |

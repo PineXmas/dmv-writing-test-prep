@@ -43,7 +43,7 @@ const row = x => {
 };
 const group = (title, list, open, cls) => {
   if (!list.length) return [];
-  const g = el('details', 'rgrp ' + cls),
+  const g = el('details', 'rgrp opens ' + cls),
     line = el('summary'),
     box = el('div', 'rgbody');
   g.open = open;

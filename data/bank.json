@@ -33,15 +33,14 @@
   "rule": "id = hidden permanent key (stats and saved tests use it; never change or reuse). no = number shown to people (#59). Renumbered once on Dec 20, 2026 (1.18.0): 1-206 in topic order, no gaps. New questions get lastNo+1; removed questions put their no in retiredNos and it is never reused. See docs/QUESTIONS.md."
  },
  "sourceUrls": {
-  "DMV1": "https://www.dmv.ca.gov/portal/?p=195306",
-  "DMV2": "https://www.dmv.ca.gov/portal/educational-materials/sample-driver-license-dl-knowledge-tests",
-  "DMV3": "https://www.dmv.ca.gov/portal/?p=195327",
-  "DMV4": "https://www.dmv.ca.gov/portal/educational-materials/sample-driver-license-dl-knowledge-tests",
+  "DMV1": "https://www.dmv.ca.gov/portal/driver-education-and-safety/educational-materials/sample-driver-license-dl-knowledge-tests/sample-class-c-drivers-written-test-1/",
+  "DMV2": "https://www.dmv.ca.gov/portal/driver-education-and-safety/educational-materials/sample-driver-license-dl-knowledge-tests/sample-class-c-written-test-2/",
+  "DMV3": "https://www.dmv.ca.gov/portal/driver-education-and-safety/educational-materials/sample-driver-license-dl-knowledge-tests/sample-class-c-drivers-written-test-3/",
+  "DMV4": "https://www.dmv.ca.gov/portal/driver-education-and-safety/educational-materials/sample-driver-license-dl-knowledge-tests/sample-class-c-written-test-4/",
   "D5S": "https://www.dmv.ca.gov/portal/file/dl-5s-vi-pdf",
-  "DUS": "https://dmvcalifornia.us/blog/category/thi-dmv-ting-vit",
+  "DUS": "https://dmvcalifornia.us/practice-test/vietnamese-practice-test-1",
   "WG": "https://www.wayground.com/admin/quiz/65e8c75731910df50e3d9bdb/ca-dmv-practice-questions",
   "QS1": "https://quizlet.com/1211940789/",
-  "QS2": "https://quizlet.com/1167302512/",
   "QS3": "https://quizlet.com/1167876318/",
   "QS4": "https://quizlet.com/1014693543/"
  },

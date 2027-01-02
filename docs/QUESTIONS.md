@@ -6,7 +6,7 @@
 - **The handbook decides.** Every question has a part, section, printed page (PDF page minus 6) and a short quote that is on that page ✓. Claims that contradict the handbook or aren't in it are never asked; the 10 found are [below](#left-out-claims).
 - **English first** (Pine, Dec 27): where the handbooks disagree, the English one is the reference, and Vietnamese and Spanish are adjusted to it. Decisions made before that stay.
 - **Thường gặp** (`hot`, 54 questions) ✓: in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2 or more Quizlet sets shared by real test takers. Other practice sites don't count.
-- **Đề mẫu DMV** (`official`, 51) ✓: in one of the 4 current DMV Vietnamese sample tests (all 40 questions are in) or DL 5S.
+- **Đề mẫu DMV** (`official`, 51) ✓: in one of the DMV's 4 current sample tests for class C (all 40 questions are in) or DL 5S.
 - **Số cần nhớ** (`number`, 58) ✓: each row of the numbers table maps to the one question that asks it.
 - **Xử lý tình huống** (`situation`, 56) (Pine, Dec 31): something is happening on the road or with your car right now, and the question asks what you do next or who goes first. Never on a Số cần nhớ question ✓. The list, with the borderline ones: [specs/xu-ly-tinh-huong.md](specs/xu-ly-tinh-huong.md).
 - **Wrong-answer pools** ✓: each number question has 4 to 7 wrong values in the right answer's exact wording with only the numbers changed. Câu hỏi keeps the fixed choices.
@@ -41,13 +41,13 @@
 | Source | Used for |
 |---|---|
 | DMV Vietnamese handbook 2025 (PDF and text by page in `data/handbook/`) | the answer to every question |
-| DMV Vietnamese sample tests 1 to 4 | 40 questions; the DMV gives no answer key, so answers come from the handbook |
+| DMV sample tests 1 to 4, class C, in English | 40 questions; the DMV gives no answer key, so answers come from the handbook. 39 are the same in English, Vietnamese and Spanish (compared Jan 1, 2027), so the English ones are the reference (Pine). In test 1 the parallel parking question differs: Vietnamese and Spanish ask for the 18 inches (#113), English for the steps |
 | DMV DL 5S VI (2014) | 16 questions, all still right by the 2025 handbook |
 | WOW Law Group, dmvcalifornia.us, Wayground, Quizlet sets | what gets asked; some of their answers were outdated or wrong |
 
 **When the DMV publishes a new edition:** check every question against it, then change `data/handbook/`, each `handbook.json` and the year in the README's three languages. The README's tag says "latest edition", so until that is done, put the year there instead.
 
-Community questions were rewritten in our own words, never copied; DMV wording is reused lightly. `sources` lists every source with a similar question; `dmvSources` in `bank.json` says which are the DMV's own, and `ui.json` gives each a `name` and, where needed, a line `about` it. If the survey is ever reopened: California sets only, any language, matched by the rule tested; the list of sets already seen is in project files.
+Community questions were rewritten in our own words, never copied; DMV wording is reused lightly. `sources` lists every source with a similar question; `dmvSources` in `bank.json` says which are the DMV's own, and `ui.json` gives each a `name` and, where needed, a line `about` it. A source that no question has is removed everywhere ✓. If the survey is ever reopened: California sets only, any language, matched by the rule tested; the list of sets already seen is in project files.
 
 ## Left-out claims
 From older or community sets, checked in 2026. Don't add them back. The app showed this list until 1.30.0.

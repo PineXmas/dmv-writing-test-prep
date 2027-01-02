@@ -36,7 +36,6 @@ const sourceRow = ({ key, n }) => {
 };
 const sources = keysOf('sources')
   .map(key => ({ key, n: count(q => q.sources.includes(key)) }))
-  .filter(s => s.n) // a source that gave no question isn't listed (review item 23)
   .sort((a, b) => b.n - a.n);
 const isDmv = s => DMV_SOURCES.includes(s.key);
 $('a-dmv').append(...sources.filter(isDmv).map(sourceRow));

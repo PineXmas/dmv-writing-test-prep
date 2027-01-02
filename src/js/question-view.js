@@ -121,7 +121,7 @@ export const refFor = q => {
   return box;
 };
 const more = q => {
-  const d = el('details', 'more');
+  const d = el('details', 'more opens');
   d.append(el('summary', null, t('reference.title')), refFor(q));
   return d;
 };

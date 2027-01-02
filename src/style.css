@@ -88,12 +88,15 @@ select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;bo
 .verdict .v.ok{color:var(--ok)}.verdict .v.no{color:var(--bad)}
 details.more{margin-top:8px}
 details.more summary{cursor:pointer;color:var(--signtx);font-size:.88rem;font-weight:600;min-height:36px;display:flex;align-items:center}
-details.more summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 4px 9px;transition:transform .15s}
-details.more[open] summary::after{transform:rotate(225deg);margin:4px 0 0 9px}
-/* A question that opens: a quiet arrow at the right, in every list with the class "arrows" in index.html (Pine, Jan 1, 2027). */
-.arrows .ritem>summary::after{content:"";flex:none;width:6px;height:6px;border:solid var(--faint);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:7px 2px 0 0;transition:transform .15s}
-.arrows .ritem[open]>summary::after{transform:rotate(225deg);margin-top:11px}
-@media(prefers-reduced-motion:reduce){details.more summary::after,.arrows .ritem>summary::after{transition:none}}
+/* What opens has one arrow, down when closed and up when open, in two strengths (Pine, Jan 1, 2027): the normal one on a
+   heading (class "opens"), a quiet one on each question of a list (class "arrows" on the list). */
+.opens>summary{--arrow:8px;--arrow-line:2px;--arrow-tone:var(--mute)}
+.arrows .ritem>summary{--arrow:6px;--arrow-line:1.5px;--arrow-tone:var(--faint)}
+.opens>summary::after,.arrows .ritem>summary::after{content:"";flex:none;width:var(--arrow);height:var(--arrow);border:solid var(--arrow-tone);border-width:0 var(--arrow-line) var(--arrow-line) 0;transform:translateY(-25%) rotate(45deg);margin:0 4px 0 2px;transition:transform .2s}
+.opens[open]>summary::after,.arrows .ritem[open]>summary::after{transform:translateY(25%) rotate(225deg)}
+.arrows .ritem>summary::after{margin:9px 2px 0 0} /* beside the first line of the question */
+details.more>summary::after{margin-left:9px}.rgrp>summary::after{margin-left:auto}
+@media(prefers-reduced-motion:reduce){.opens>summary::after,.arrows .ritem>summary::after{transition:none}}
 .refbox{font-size:.88rem;border-left:3px solid var(--sign);padding:4px 0 4px 10px;margin-top:4px}
 .refbox p{margin:0 0 4px}
 a{color:var(--signtx)}
@@ -160,7 +163,6 @@ a{color:var(--signtx)}
 .sgrp{border-top:1px solid var(--line)}
 .sgrp>summary{display:flex;align-items:center;gap:10px;min-height:50px;list-style:none;cursor:pointer}.sgrp>summary::-webkit-details-marker{display:none}
 .sgrp>summary .dot{margin:0;transform:scale(1.25)}.sgrp>summary b{flex:1}.sgrp>summary .mute{font-size:1rem;font-variant-numeric:tabular-nums}
-.sgrp>summary .chev{flex:none;width:20px;height:20px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.sgrp[open]>summary .chev{transform:rotate(-90deg)}
 .srows{background:var(--soft);border-radius:12px;padding:0 12px;margin:0 0 10px}
 .srow{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 0;cursor:pointer;color:inherit;line-height:1.4}
 .srow+.srow{border-top:1px solid var(--line)}
@@ -346,8 +348,6 @@ button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 .rgrp{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .rgrp > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 14px;min-height:52px;font:700 1.05rem var(--cond)}
 .rgrp > summary::-webkit-details-marker{display:none}
-.rgrp > summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(135deg);transition:transform .2s}
-.rgrp[open] > summary::after{transform:rotate(-45deg)}
 .rgrp > summary b{font-size:.85rem;min-width:28px;height:24px;border-radius:12px;display:grid;place-items:center;padding:0 8px}
 .rgrp.bad > summary b{background:#fde8e8;color:var(--bad)}.rgrp.good > summary b{background:var(--soft);color:var(--ok)}
 [data-theme=dark] .rgrp.bad > summary b{background:#3a1d1d}
@@ -433,7 +433,7 @@ body.inner .hback{display:inline-flex;flex:1 1 auto}
 #b-filters .fgrp{display:grid;gap:6px}#b-filters .olab{margin:0;font-weight:700;font-size:.92rem;color:var(--ink)}
 .fsel{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;padding:0 12px}
 #b-tdet summary.fsel{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}#b-tdet summary.fsel::-webkit-details-marker{display:none}
-#b-tsum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#b-tdet summary .chev{width:16px;height:16px;margin-left:0;color:var(--mute)}#b-tdet[open] summary .chev{transform:rotate(90deg)}
+#b-tsum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #b-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;grid-auto-rows:64px;max-height:calc(3 * 64px + 2 * 6px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}#b-topics button{min-height:0;height:64px}
 .bfold{gap:6px}.fbtn{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer}.fbtn .ico{width:20px;height:20px}
 /* Đề tự chọn (i): a small popup under the name. */
@@ -465,10 +465,7 @@ body.inner .hback{display:inline-flex;flex:1 1 auto}
 .split .choice b .ico{flex:none;width:26px;height:26px;padding:6px;border-radius:10px;background:var(--okbg);box-sizing:content-box}
 #home-sum details>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font:700 1rem var(--cond)}
 #home-sum details>summary::-webkit-details-marker{display:none}
-#home-sum details>summary .chev{transition:transform .2s;transform:rotate(90deg);flex:none}
-#home-sum details[open]>summary .chev{transform:rotate(-90deg)}
 #home-sum .sumfoot{display:flex;justify-content:flex-end;margin-top:6px}
-@media(prefers-reduced-motion:reduce){#home-sum details>summary .chev{transition:none}}
 @media(min-width:760px){#v-home:not(.hide){display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto auto auto 1fr;column-gap:16px;align-items:start}
 #v-home>*{grid-column:1}#v-home>#home-sum{grid-column:2;grid-row:1 / span 4;margin-top:0}#v-home>.footset{grid-column:1 / -1}}
 /* 2 Câu hỏi count bar: "Hiện toàn bộ câu hỏi" on its own top row while filtering; count + fold icons below */
@@ -488,13 +485,12 @@ body.inner .hback{display:inline-flex;flex:1 1 auto}
 #home-sum .snum{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:359.98px){#b-list .ritem:not([open]){margin-inline:6px}#b-list .ritem>summary{padding-inline:12px}.split .choice{padding:10px 8px}.split .choice b{gap:8px}.split .choice b .ico{width:20px;height:20px;padding:5px;border-radius:8px}#home-sum details>summary{gap:6px;font-size:.9rem}#v-bank .seg.grow button{flex:1 1 auto;padding:0 4px;font-size:.86rem}#o-topics:lang(es),#b-topics:lang(es){grid-template-columns:1fr 1fr}} /* Spanish on the smallest phones (Pine, Dec 30) */
 .gfold{margin-top:12px}.gfold>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;cursor:pointer;font-size:.82rem}.gfold>summary::-webkit-details-marker{display:none}
-.gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold .chev{width:16px;height:16px;margin-left:8px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.gfold[open] .chev{transform:rotate(-90deg)}.gfold[open] .gprev{visibility:hidden}
+.gfold .gprev{margin-left:auto;display:flex;align-items:center;gap:6px}.gfold .gprev svg{width:15px;height:15px}.gfold[open] .gprev{visibility:hidden}
 .gfold .gnote{margin-top:2px;grid-template-columns:1fr}
 /* Count bar while filtering: one white box (Pine, Dec 22) with a full-width button in solid green, the one action there (Pine, Dec 31), then the count */
 #b-cbar.on{background:var(--surface);border-color:var(--line);padding:8px 8px 6px}#b-cbar #b-reset .ico{width:18px;height:18px}#b-cbar.on #b-count{color:var(--ok);font-weight:800;padding-left:6px}
 /* "Chọn" sits flat on the Chủ đề title line (Pine picked M4b, Dec 22); the whole topic box still opens the list */
 .fgrp:has(#b-tdet){position:relative}#b-tdet summary.tpick .tedit{position:absolute;top:-12px;right:-6px;border:0;background:none;padding:0 6px;min-height:44px;margin:0;font-size:.92rem}#b-tdet summary.tpick{padding:10px 12px}
-@media(prefers-reduced-motion:reduce){.gfold .chev,.sgrp>summary .chev{transition:none}}
 
 /* ===== Theme A "Biển xa lộ" (Pine's pick, Dec 22): freeway guide-sign green, reflective yellow, asphalt ===== */
 :root{--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#ffffff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--mute:light-dark(#5b6a63,#9aaba3);--line:light-dark(#d5ddd8,#2c3833);--faint:light-dark(#818d87,#74827b);--soft:light-dark(#f3f6f4,#212b27);--road:light-dark(#2e3532,#0b0e0d);--stripe:light-dark(#ffffff,#e8e8e8)}

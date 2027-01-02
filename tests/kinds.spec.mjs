@@ -126,7 +126,7 @@ test('one picture icon for every picture: in the list, in Ghi chú and under the
   await bank(page); await chip(page, 'b', 'img').click();
   const uses = s => page.locator(s).evaluateAll(u => [...new Set(u.map(x => x.getAttribute('href')))]);
   expect(await uses('#b-list .qmeta use')).toEqual(['#i-img']); await expect(page.locator('#b-list .qmeta')).toHaveCount(Q.filter(q => q.img).length);
-  expect(await uses('#b-gfold use')).toEqual(['#i-img', '#i-chev']); await page.locator('#b-gfold summary').click(); await expect(page.locator('#b-legend')).toContainText(ui('bank.legendPicture'));
+  expect(await uses('#b-gfold use')).toEqual(['#i-img']); await page.locator('#b-gfold summary').click(); await expect(page.locator('#b-legend')).toContainText(ui('bank.legendPicture'));
   for (const [kind, text] of [['scene', ui('art.caption.scene')], ['sign', ui('art.caption.sign')]]) {
     await page.locator('#b-q').fill(`#${Q.find(q => q.imgKind === kind).no}`); await page.locator('#b-list details summary').first().click();
     await expect(page.locator('#b-list figcaption')).toHaveText(text); expect(await uses('#b-list figcaption use')).toEqual(['#i-img']);

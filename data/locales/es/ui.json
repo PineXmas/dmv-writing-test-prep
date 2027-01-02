@@ -183,8 +183,6 @@
   "dmv": "Materiales del DMV",
   "community": "Series de la comunidad",
   "overlap": "Una pregunta puede venir de varias fuentes.",
-  "answers": "Respuestas",
-  "checked": "Las respuestas están verificadas con el manual del automovilista.",
   "pictures": "Imágenes",
   "drawn": "Las señales, luces y marcas se basan en modelos oficiales; las imágenes de situaciones son solo ilustrativas. Ninguna es una imagen oficial del DMV.",
   "unofficial": "Este es un sitio de práctica no oficial y no pertenece al DMV de California. Si hay alguna diferencia, lo que cuenta es lo que digan el manual del automovilista y el DMV."
@@ -274,16 +272,16 @@
  },
  "sources": {
   "DMV1": {
-   "name": "Examen de muestra 1, en vietnamita (en línea)"
+   "name": "Examen de muestra 1 (en inglés)"
   },
   "DMV2": {
-   "name": "Examen de muestra 2, en vietnamita (en línea)"
+   "name": "Examen de muestra 2 (en inglés)"
   },
   "DMV3": {
-   "name": "Examen de muestra 3, en vietnamita (en línea)"
+   "name": "Examen de muestra 3 (en inglés)"
   },
   "DMV4": {
-   "name": "Examen de muestra 4, en vietnamita (en línea)"
+   "name": "Examen de muestra 4 (en inglés)"
   },
   "D5S": {
    "name": "DL 5S VI, en vietnamita (folleto de 2014)"
@@ -310,10 +308,6 @@
   "QS1": {
    "name": "dmv permit test",
    "about": "Quizlet, compartida por alguien que tomó el examen, en vietnamita, 2026"
-  },
-  "QS2": {
-   "name": "DMV California Written test 2026",
-   "about": "Quizlet, compartida por alguien que tomó el examen, en inglés"
   },
   "QS3": {
    "name": "Serie de manejo con imágenes",

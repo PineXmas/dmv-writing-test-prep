@@ -181,8 +181,6 @@
   "dmv": "Tài liệu của DMV",
   "community": "Bộ đề cộng đồng",
   "overlap": "Một câu có thể có ở nhiều nguồn.",
-  "answers": "Đáp án",
-  "checked": "Đáp án đã được đối chiếu với sổ tay lái xe.",
   "pictures": "Hình vẽ",
   "drawn": "Biển báo, đèn và vạch kẻ dựa theo mẫu chính thức; hình tình huống chỉ để minh họa. Tất cả đều không phải hình chính thức của DMV.",
   "unofficial": "Trang luyện tập không chính thức, không thuộc DMV California. Khi có khác biệt, sổ tay lái xe và DMV là chuẩn."
@@ -268,16 +266,16 @@
  },
  "sources": {
   "DMV1": {
-   "name": "Đề mẫu tiếng Việt số 1 (trực tuyến)"
+   "name": "Đề mẫu số 1 (tiếng Anh)"
   },
   "DMV2": {
-   "name": "Đề mẫu tiếng Việt số 2 (trực tuyến)"
+   "name": "Đề mẫu số 2 (tiếng Anh)"
   },
   "DMV3": {
-   "name": "Đề mẫu tiếng Việt số 3 (trực tuyến)"
+   "name": "Đề mẫu số 3 (tiếng Anh)"
   },
   "DMV4": {
-   "name": "Đề mẫu tiếng Việt số 4 (trực tuyến)"
+   "name": "Đề mẫu số 4 (tiếng Anh)"
   },
   "D5S": {
    "name": "DL 5S VI (bản in 2014)"
@@ -304,10 +302,6 @@
   "QS1": {
    "name": "dmv permit test",
    "about": "Quizlet, người thi chia sẻ, tiếng Việt, 2026"
-  },
-  "QS2": {
-   "name": "DMV California Written test 2026",
-   "about": "Quizlet, người thi chia sẻ, tiếng Anh"
   },
   "QS3": {
    "name": "Lái xe",

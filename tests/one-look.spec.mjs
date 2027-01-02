@@ -128,6 +128,26 @@ test('Tiến độ and Thống kê give the same numbers the same names', async 
 });
 
 // Number 4.
+test('every heading that opens has the same arrow, stronger than the one of a question, and nothing opens without one', async ({ page }) => {
+  // [drawn, width, line, color, down or up] of each visible arrow, and whether its color has at least 3:1 on what is behind it
+  const arrows = s => page.locator(s).evaluateAll(all => all.filter(x => x.checkVisibility()).map(x => {
+    const c = getComputedStyle(x, '::after'), lum = v => { const [r, g, b] = v.match(/[\d.]+/g).slice(0, 3).map(n => (n /= 255) <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    let b = x; while (/, 0\)$|transparent/.test(getComputedStyle(b).backgroundColor) && b.parentElement) b = b.parentElement;
+    const [p, q] = [lum(c.borderRightColor), lum(getComputedStyle(b).backgroundColor)].sort((m, n) => n - m);
+    return { look: [c.content, c.width, c.borderRightWidth, c.borderRightColor].join(' '), up: new DOMMatrix(c.transform).a < 0, open: x.parentNode.open, clear: (p + 0.05) / (q + 0.05) >= 3, icons: x.querySelectorAll('.chev').length };
+  }));
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' }); await fresh(page); const found = {};
+    const see = async name => { found[name] = await arrows('.opens > summary'); expect(found[name].length, name).toBeGreaterThan(0); expect(await page.locator('main summary').evaluateAll(s => s.filter(x => x.checkVisibility() && !x.matches('.opens > *, .arrows .ritem > *, #b-tdet > *')).map(x => x.outerHTML.slice(0, 80))), `${name}: opens without an arrow`).toEqual([]); };
+    await see('home'); await toStats(page); await page.locator('.sgrp > summary').first().click(); await see('stats');
+    await tab(page, 'bank').click(); await see('bank'); await page.locator('#b-gfold > summary').click(); await see('bank, open');
+    await tab(page, 'home').click(); await page.locator('#go-rand').click(); await answer(page); await see('test'); await page.locator('#q-quit').click(); await pause(page); await page.locator('#quit-yes').click(); await shown(page, 'result'); await see('result');
+    const all = Object.values(found).flat(); expect(new Set(all.map(a => a.look)).size, JSON.stringify(found)).toBe(1); expect(all[0].look).toMatch(/^"" /);
+    for (const a of all) { expect(a.up).toBe(a.open); expect(a.clear).toBe(true); expect(a.icons).toBe(0); } expect(new Set(all.map(a => a.open)).size).toBe(2);
+    const [question] = await arrows('#r-list .ritem > summary'), px = look => look.split(' ').slice(1, 3).map(parseFloat); expect(px(question.look)[0]).toBeLessThan(px(all[0].look)[0]); expect(px(question.look)[1]).toBeLessThanOrEqual(px(all[0].look)[1]);
+  }
+});
+
 test('every question that opens has the same arrow, easy enough to see, and keeps room for its text', async ({ page }) => {
   const arrow = (list, open = '') => page.locator(`${list} .ritem${open} > summary`).evaluateAll(s => [...new Set(s.filter(x => x.checkVisibility()).map(x => { const c = getComputedStyle(x, '::after'); return [c.content, c.width, c.borderRightWidth, c.borderRightColor].join(' '); }))]);
   const contrast = list => page.locator(`${list} .ritem > summary`).first().evaluate(s => { const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }; const bg = getComputedStyle(s.closest('.ritem')).backgroundColor, [a, z] = [lum(getComputedStyle(s, '::after').borderRightColor), lum(bg)].sort((x, y) => y - x); return (a + 0.05) / (z + 0.05); });
@@ -140,7 +160,7 @@ test('every question that opens has the same arrow, easy enough to see, and keep
 
 test('Về bộ câu hỏi: the numbers, every source once with its count, and nothing to open', async ({ page }) => {
   await page.goto(PAGE); await page.locator('#go-info2').click(); const box = page.locator('#a-about'), of = f => String(Q.filter(f).length);
-  await expect(box.locator('h3')).toHaveText(['common.overview', 'info.sources', 'info.answers', 'info.pictures'].map(k => ui(k)));
+  await expect(box.locator('h3')).toHaveText(['common.overview', 'info.sources', 'info.pictures'].map(k => ui(k)));
   await expect(box.locator('.stats3 b')).toHaveText([String(N), String(new Set(Q.map(q => q.topic)).size), of(q => q.img), of(q => q.official), of(q => q.hot)]);
   const used = [...new Set(Q.flatMap(q => q.sources))], count = s => Q.filter(q => q.sources.includes(s)).length;
   const rows = group => page.locator(`#${group} .srcrow`).evaluateAll(r => r.map(x => [x.querySelector('div').firstChild.textContent, x.lastChild.textContent, x.querySelector('a')?.href ?? '']));
@@ -150,4 +170,5 @@ test('Về bộ câu hỏi: the numbers, every source once with its count, and n
   for (const list of [dmv, community]) { const n = list.map(r => parseInt(r[1], 10)); expect(n).toEqual([...n].sort((a, b) => b - a)); }
   expect([...dmv, ...community].filter(r => r[2]).length).toBe(used.filter(s => BANK.meta.sourceUrls[s]).length);
   await expect(page.locator('#v-about details, #v-about summary')).toHaveCount(0);
+  const samples = dmv.filter(r => /\/sample-class-c-/.test(r[2])); expect(samples).toHaveLength(4); expect(new Set(samples.map(r => r[2])).size).toBe(4); // the DMV's sample tests, each with its own English page
 });

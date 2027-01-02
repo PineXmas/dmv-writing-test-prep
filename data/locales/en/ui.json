@@ -183,8 +183,6 @@
   "dmv": "DMV materials",
   "community": "Community sets",
   "overlap": "A question can come from several sources.",
-  "answers": "Answers",
-  "checked": "Answers are checked against the driver's handbook.",
   "pictures": "Pictures",
   "drawn": "Signs, lights and markings are based on official designs; situation pictures are for illustration only. None of them are official DMV images.",
   "unofficial": "This is an unofficial practice site, not part of the California DMV. If anything differs, go by the driver's handbook and the DMV."
@@ -274,16 +272,16 @@
  },
  "sources": {
   "DMV1": {
-   "name": "Vietnamese sample test 1 (online)"
+   "name": "Sample test 1"
   },
   "DMV2": {
-   "name": "Vietnamese sample test 2 (online)"
+   "name": "Sample test 2"
   },
   "DMV3": {
-   "name": "Vietnamese sample test 3 (online)"
+   "name": "Sample test 3"
   },
   "DMV4": {
-   "name": "Vietnamese sample test 4 (online)"
+   "name": "Sample test 4"
   },
   "D5S": {
    "name": "DL 5S VI, in Vietnamese (2014 booklet)"
@@ -310,10 +308,6 @@
   "QS1": {
    "name": "dmv permit test",
    "about": "Quizlet, shared by a test taker, in Vietnamese, 2026"
-  },
-  "QS2": {
-   "name": "DMV California Written test 2026",
-   "about": "Quizlet, shared by a test taker, in English"
   },
   "QS3": {
    "name": "Driving set with pictures",

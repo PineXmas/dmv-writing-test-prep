@@ -1,5 +1,5 @@
 // Thống kê: overview, weak topics, and every question with its tries.
-import { $, el, icon, numberBoxes, openBox, redrawInPlace } from '../dom.js';
+import { $, el, numberBoxes, openBox, redrawInPlace } from '../dom.js';
 import { Q, topicName, topics } from '../questions.js';
 import { clearStats, level, rate, st, summary, weakList } from '../stats.js';
 import { t } from '../text.js';
@@ -80,12 +80,12 @@ const groupOf = l => $('s-body').querySelector(`details[data-level="${l}"]`);
 const group = ([l, name]) => {
   const list = Q.filter(q => level(q.id) === l).sort(mostMissed);
   if (!list.length) return [];
-  const d = el('details', 'sgrp'),
+  const d = el('details', 'sgrp opens'),
     head = el('summary'),
     rows = el('div', 'srows');
   d.dataset.level = l;
   d.open = !!groupOf(l)?.open; // as the person left it
-  head.append(el('i', 'dot ' + l), el('b', null, t(name)), el('span', 'mute', list.length), icon('chev', 'chev'));
+  head.append(el('i', 'dot ' + l), el('b', null, t(name)), el('span', 'mute', list.length));
   rows.append(...list.map(row));
   d.append(head, rows);
   return [d];

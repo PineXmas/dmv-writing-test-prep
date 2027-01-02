@@ -94,7 +94,8 @@ for (const q of Q) {
 // Every number up to lastNo is used or retired (no silent gaps).
 for (let n = 1; n <= NUM.lastNo; n++)
   if (!nos.has(n) && !NUM.retiredNos.includes(n)) err(`#${n}`, 'neither used nor in retiredNos');
-// Each current DMV Vietnamese sample test (DMV1-DMV4, 10 questions each on dmv.ca.gov) must be fully in the bank.
+// Each current DMV sample test for class C (DMV1-DMV4, 10 questions each on dmv.ca.gov) must be fully in the bank. The
+// English ones are the reference (Pine, Jan 1, 2027; docs/QUESTIONS.md, Sources).
 for (const s of ['DMV1', 'DMV2', 'DMV3', 'DMV4']) {
   const n = Q.filter(q => (q.sources || []).includes(s)).length;
   if (n !== 10) err(s, `${n} questions tagged, the DMV sample test has 10`);
@@ -104,6 +105,9 @@ for (const s of ['DMV1', 'DMV2', 'DMV3', 'DMV4']) {
 const used = new Set(Q.flatMap(q => q.sources || []));
 if (new Set(dmvSources).size !== dmvSources.length) err('dmvSources', 'a source is listed twice');
 for (const s of dmvSources) if (!used.has(s)) err('dmvSources', `no question has the source "${s}"`);
+for (const s of Object.keys(sourceUrls)) if (!used.has(s)) err('sourceUrls', `no question has the source "${s}"`);
+const links = Object.values(sourceUrls);
+if (new Set(links).size !== links.length) err('sourceUrls', 'two sources have the same link');
 for (const s of used)
   if (/^(DMV\d|D5S|HB)$/.test(s) && !dmvSources.includes(s)) err('dmvSources', `"${s}" is the DMV's, but not listed`);
 

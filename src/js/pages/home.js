@@ -3,7 +3,7 @@ import { openCustom } from '../boxes/custom.js';
 import { openExam } from '../boxes/exam.js';
 import { openWeak } from '../boxes/weak.js';
 import { resume, startSetup } from '../boxes/confirm.js';
-import { $, el, icon, numberBoxes, redrawInPlace, svg } from '../dom.js';
+import { $, el, numberBoxes, redrawInPlace, svg } from '../dom.js';
 import { show, wide } from '../nav.js';
 import { Q } from '../questions.js';
 import { answered, isOpen, quiz, refresh } from '../session.js';
@@ -37,7 +37,6 @@ const drawProgress = () => {
     ring,
     el('b', null, t('home.progress')),
     el('span', 'snum', t('common.ofQuestions', { i: s.seen, n: Q.length })),
-    icon('chev', 'chev'),
   );
 
   const boxes = numberBoxes([
@@ -55,7 +54,7 @@ const drawProgress = () => {
   more.onclick = () => show('stats');
   foot.append(more);
 
-  const d = el('details');
+  const d = el('details', 'opens');
   d.open = unfolded ?? wide.matches;
   d.ontoggle = () => {
     unfolded = d.open;

@@ -168,6 +168,20 @@ const cases = [
     },
     'no question has the source "DMV9"',
   ],
+  [
+    'a link to a source that no question has',
+    b => {
+      b.sourceUrls.QS9 = 'https://example.org/';
+    },
+    'no question has the source "QS9"',
+  ],
+  [
+    'two sources with the same link',
+    b => {
+      b.sourceUrls.DMV2 = b.sourceUrls.DMV1;
+    },
+    'two sources have the same link',
+  ],
 ];
 
 let bad = 0;
