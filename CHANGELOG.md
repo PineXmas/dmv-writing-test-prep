@@ -3,7 +3,7 @@
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
 ## 1.35.2 — 2027-01-01
-The same thing looks, works and is called the same everywhere (Pine, Jan 1; [spec](docs/specs/one-look.md)). Questions, answers and saved data stay as they were.
+The same thing looks, works and is called the same everywhere (Pine, Jan 1; [spec](docs/archive/specs/one-look.md)). Questions, answers and saved data stay as they were.
 - Every page entered from Luyện thi has the green "‹ Luyện thi" at the top left and its title under it: test, result, Thống kê, and now Cài đặt & Thông tin. On the result page the test's name is the title. Số cần nhớ no longer repeats its name.
 - Cài đặt & Thông tin: "Nguồn câu hỏi" and "Về bộ câu hỏi" are one section, with the numbers on top, the sources of the DMV and of the community in two groups, and the pictures. What was said twice or no longer used is gone: the second line about checked answers, and a Quizlet set that gave no question.
 - "Bài thi thật" says that the test usually has 36 or 46 questions, because no current DMV page gives these counts. The 80% and the three tries stay as they were.
@@ -19,7 +19,7 @@ The same thing looks, works and is called the same everywhere (Pine, Jan 1; [spe
 - "Xóa thống kê" is a clear button with red words, and it asks in a box like the other questions of the app, instead of in its own place. A double tap can't erase the stats (Pine, Jan 1).
 
 ## 1.35.0 — 2027-01-01
-Neater boxes, and one "Loại câu hỏi" filter for Câu hỏi and Tự tạo đề (Pine, Dec 31; [spec](docs/specs/boxes-and-filter.md)). Saved data stays as it was.
+Neater boxes, and one "Loại câu hỏi" filter for Câu hỏi and Tự tạo đề (Pine, Dec 31; [spec](docs/archive/specs/boxes-and-filter.md)). Saved data stays as it was.
 - Layout rules for every box and page, checked by a test in every language: two action buttons have the same width, or stack with the green one on top; more space above them; everything ends at the same edge.
 - A chosen option is pale green with a green edge; solid green is only for the action. "Hiện toàn bộ câu hỏi" is solid green.
 - Tự tạo đề: the "Loại câu hỏi" buttons of Câu hỏi take the place of the two checkboxes. Hủy and Bắt đầu stay in view while the box scrolls.
@@ -33,7 +33,7 @@ Neater boxes, and one "Loại câu hỏi" filter for Câu hỏi and Tự tạo �
 Spanish on the smallest phones, 320 px (Pine, Dec 30): the boxes "Examen de prueba", "Preguntas para repasar" and "Crear examen" and the topic list on Preguntas no longer run off the screen. A test now measures every page and box at this width in every language.
 
 ## 1.34.0 — 2026-12-30
-A more compact Luyện thi, and a question list in Thống kê that is easy to skim (Pine, Dec 30; [spec](docs/specs/luyen-thi-and-stats.md)). Saved data stays as it was.
+A more compact Luyện thi, and a question list in Thống kê that is easy to skim (Pine, Dec 30; [spec](docs/archive/specs/luyen-thi-and-stats.md)). Saved data stays as it was.
 - Luyện thi: the four small buttons have the icon left of the text, so they take about 40% less height.
 - Thống kê, "Xem từng câu": four groups, Hay sai, Sai đôi khi, Ít sai and Chưa làm, each with its count, in place of the sort and filter menus. The questions missed most come first, with the score at the right edge.
 - Back from a question opened there returns to the same place in the list.
@@ -41,7 +41,7 @@ A more compact Luyện thi, and a question list in Thống kê that is easy to s
 - The old, unused icon file is gone.
 
 ## 1.33.0 — 2026-12-30
-The app has its real icon, and a few of its drawings show up inside (Pine, Dec 30; [spec](docs/specs/icon-in-app.md)). Questions, answers and saved data stay as they were.
+The app has its real icon, and a few of its drawings show up inside (Pine, Dec 30; [spec](docs/archive/specs/icon-in-app.md)). Questions, answers and saved data stay as they were.
 - The icon: a DMV pencil and a traffic light on a road through green hills. The browser tab shows the traffic light alone. iPhones get an icon of their own for the home screen.
 - Luyện thi: a big pencil on the green button, pale hills and a road in the free space on phones, sliders on "Tự tạo đề". The green button on Số cần nhớ has the pencil too.
 - Tests of up to 40 questions: the lamps have the icon's colours and a thin yellow edge, with less glow.
@@ -58,7 +58,7 @@ The README on GitHub in Vietnamese, English and Spanish on one page (Pine, Dec 2
 The small line under the title names the state: "Bằng lái hạng C, bang California", "Class C license, State of California", "Licencia Clase C, estado de California" (Pine, Dec 30). The handbook and its year leave it; they stay in Cài đặt & Thông tin and in every answer's reference.
 
 ## 1.32.0 — 2026-12-30
-A green language button takes the globe's place, for people who can't read the page (Pine, Dec 29; [spec](docs/specs/language-button.md)).
+A green language button takes the globe's place, for people who can't read the page (Pine, Dec 29; [spec](docs/archive/specs/language-button.md)).
 - It shows the language's name, and the names of all languages roll through it: Tiếng Việt, English, Español. A tap stops them and opens the same list as before. They stand still with "reduce motion" on.
 - On phones under 400 px wide it has a line of its own under the title; everywhere else it stands beside the sun/moon icon.
 - The small line under the title no longer names the language: "Hạng C. Sổ tay lái xe 2025".
@@ -66,7 +66,7 @@ A green language button takes the globe's place, for people who can't read the p
 - For developers: `npm run compare` compares with 1.31.0.
 
 ## 1.31.0 — 2026-12-30
-The app in Spanish beside Vietnamese and English, with the same questions, pages and rules (Pine, Dec 29; [spec](docs/specs/m4-spanish.md)).
+The app in Spanish beside Vietnamese and English, with the same questions, pages and rules (Pine, Dec 29; [spec](docs/archive/specs/m4-spanish.md)).
 - Español joins the globe's list, Ngôn ngữ in Cài đặt and the picker, and has its own address, `/es/`. People who already use the app stay in their language.
 - Search on Câu hỏi finds words with marks when they are typed without, in every language: "bung binh" finds "bùng binh", "senal" finds "señal". A mark that is typed counts, so "đèn" finds only "đèn".
 - Spanish texts: "examen escrito" for the written test, labels in the words of common apps, and shorter ones where they didn't fit.
@@ -83,7 +83,7 @@ Texts that read like notes from the makers are now written for the person using 
 - For developers: the text check refuses words of a work note; the comparison with 1.28.2 leaves CI.
 
 ## 1.30.0 — 2026-12-29
-The app in English beside Vietnamese, with the same questions, pages and rules (Pine, Dec 28; [spec](docs/specs/m3-english.md)).
+The app in English beside Vietnamese, with the same questions, pages and rules (Pine, Dec 28; [spec](docs/archive/specs/m3-english.md)).
 - A globe at the top right, beside the sun/moon icon, switches the language at any moment, also offline; so does Ngôn ngữ in Cài đặt. A test goes on at the same question with its answers, and stats and câu yếu carry over. Câu hỏi starts fresh.
 - Someone new chooses the language at the main address, with the phone's own already selected. People who already use the app stay in Vietnamese. A link to `/en/` or `/vi/` opens straight in that language.
 - The main address has its own title and picture on Google and in shared links: "California DMV Written Test Practice (Tiếng Việt)".
@@ -92,7 +92,7 @@ The app in English beside Vietnamese, with the same questions, pages and rules (
 - For developers: the browser tests run once per language, side by side.
 
 ## 1.29.0 — 2026-12-28
-Nothing new on screen. The site gets the addresses and the offline part that English and Spanish need (Pine, Dec 28; [spec](docs/specs/m3-english.md)).
+Nothing new on screen. The site gets the addresses and the offline part that English and Spanish need (Pine, Dec 28; [spec](docs/archive/specs/m3-english.md)).
 - The app is now at `/vi/`. The main address leads there, also from old links and home-screen icons, and offline.
 - One offline worker serves every language, each with its own version check and slow-network screen. It removes only this app's older copies, no longer those of other sites under pinexmas.github.io.
 - For Google and shared links, `/vi/` names its own address and picture, and the sitemap lists it.

@@ -34,7 +34,7 @@ Agreed with Pine, Dec 28.
 Agreed with Pine, Dec 28. Storage can be blocked from the start or fill up later. Only `src/js/storage.js` knows about it; everything else just saves, reads and removes, and works as usual for as long as the page stays open.
 - **Save:** to the phone. If that fails, the tab keeps that piece in memory. The next save of that piece that works goes to the phone, and the copy in memory goes.
 - **Read:** the piece in memory first, otherwise the phone. So an older copy still on the phone can't come back in "Làm tiếp bài dang dở". Removing a piece removes both.
-- **Switching the language** hands what is only in memory to the page in the other language, once.
+- **Switching the language** hands what is only in memory to the page in the other language, once. Back right after that doesn't bring it along (Pine, Dec 29).
 - **Reload or close:** what was only in memory is gone; the page opens with what the phone saved last, or with nothing.
 - **Another tab** can't see this tab's memory. If it saves the same piece to the phone, that save is the latest and wins: tries that only this tab counted go, and stats cleared there are cleared here. If it removes the piece, this tab keeps its own.
 - **Test lock:** a tab whose key can't be saved holds it in memory. Two such tabs each go on with their own test, and no note shows. Once another tab's new key is on the phone, the note shows as usual. A tab removes the key on the phone only if it's its own.
@@ -45,7 +45,7 @@ Agreed with Pine, Dec 28. Storage can be blocked from the start or fill up later
 ## Test lock: one tab (Pine, Dec 23)
 One unfinished test is saved, and one tab holds its key: the tab that last starts it, taps "Làm tiếp bài dang dở", or reloads on the test page.
 - **A tab without the key** saves nothing to the test (no answer, grading or stats). On the test page it shows "Bài thi đang mở ở nhiều tab" / "Mỗi lúc chỉ nên làm bài ở một tab." with "Tiếp tục ở tab này" (takes the key, opens the test as saved now, or Luyện thi if it ended) and "Về Luyện thi".
-- **Starting a test, Làm lại câu sai and Làm đề khác** read the saved test fresh at that moment and ask "Bỏ bài đó?" if one is there, also when another tab started it.
+- **Starting a test, Làm lại câu sai and Làm đề khác** read the saved test fresh at that moment and ask "Bỏ bài đang làm?" if one is there, also when another tab started it.
 - **Leaving an old result page** while another tab has a test going (an unfinished test is saved, with another tab's key) keeps that tab's settings.
 - **Everything else** has no lock: stats follow the next section, and for the rest (such as the Thi thử age group) the last change wins. Private tabs keep their own storage and aren't covered.
 
@@ -67,11 +67,11 @@ Each open or reload of a language page first asks the site for the tiny `version
 A server error counts as a failed download. The screen shows only when a new version is known for sure. The first visit has no saved page, so it just waits. A reload starts over.
 
 ## Languages (Pine, Dec 25 and 28)
-Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m4-spanish.md)). English is live since 1.30.0, Spanish since 1.31.0. All rules are the same for every language.
+All rules are the same for every language.
 - **One page per language:** `/vi`, `/en`, `/es`. The main address leads to the saved language, or to the picker.
 - **Picker:** only at the main address, on a first visit or with no saved data, always in the same order (Tiếng Việt, English, Español: a new one goes last; Pine, Dec 29), with the device's language already selected, or English when the app doesn't have it (Pine, Dec 29); "Tiếp tục" opens the app (choose, then continue: Pine, Dec 28). No hint about switching later: the language button shows it (Pine, Dec 29). People who already use the app stay in Vietnamese and see no picker.
 - **Switching:** the language button at the top opens a list of the languages, and Cài đặt & Thông tin has the same choice. One tap switches at once, with no confirm (Pine, Dec 29).
-- **The language button** (Pine, Dec 29; [spec](specs/language-button.md)) shows the page's language, and the names of all languages roll through it, so someone who can't read the page finds theirs. It does the same everywhere it is, the test and result pages included; the picker doesn't have it.
+- **The language button** (Pine, Dec 29) shows the page's language, and the names of all languages roll through it, so someone who can't read the page finds theirs. It does the same everywhere it is, the test and result pages included; the picker doesn't have it.
   - Each time the app is opened, the first change comes after 1.5 s; then each name stands 6 s and rolls away in 0.9 s, without end. Changing pages doesn't start it again.
   - A tap opens the list and stops the names on the page's language, until the app is opened again or reloaded. After a switch they stand still too.
   - With the app in the background or the button scrolled away they wait; back in view, the name stands its 6 s and they go on.
@@ -119,7 +119,7 @@ Agreed for milestones 3 and 4 ([English](specs/m3-english.md), [Spanish](specs/m
 
 ## Câu hỏi
 - All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Topics start folded; a new search or filter opens the topics with matches (Pine's OK, Dec 23). "Thu gọn tất cả" leaves only the topics and "Mở tất cả" lists every question with its details closed, with or without a filter; what is folded stays folded until the search or filter changes, and "Hiện toàn bộ câu hỏi" brings the topics back as they were before it (Pine, Dec 31). Modes: Tự kiểm tra (answer hidden until a pick) and Xem đáp án (answer shown).
-- Search by text or by number ("59" or "#59"). In every language, letters typed without marks also find those with them ("bung binh" finds "bùng binh", "senal" finds "señal"); a mark that is typed counts, so "đèn" finds only "đèn" (Pine, Dec 29). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, Chưa làm trước, Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Có số cần nhớ, Hay sai, Đề mẫu DMV, Xử lý tình huống; Pine, Dec 31). None chosen means all; several narrow the list, together with the topics.
+- Search by text or by number ("59" or "#59"). In every language, letters typed without marks also find those with them ("bung binh" finds "bùng binh", "senal" finds "señal"); a mark that is typed counts, so "đèn" finds only "đèn" (Pine, Dec 29). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, by share of wrong answers, Chưa làm trước and Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Có số cần nhớ, Hay sai, Đề mẫu DMV, Xử lý tình huống; Pine, Dec 31). None chosen means all; several narrow the list, together with the topics.
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
 - Count bar: "205 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/205 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
 - Answering in Tự kiểm tra counts in the stats, like a test (Pine, Dec 21).

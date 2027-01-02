@@ -1,6 +1,6 @@
 # Milestone 3: the English version
 
-**Status: approved by Pine on Dec 28, 2026 ("Spec OK, start"). Being built.**
+**Status: live as 1.29.0 and 1.30.0 since Dec 29, 2026. Approved by Pine on Dec 28 ("Spec OK, start").**
 The five milestones: 1 text (done), 2 code split (done), **3 English live**, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -32,7 +32,7 @@ Pictures: project files, `vietnamese-dmv/review/m3-english/`.
 | 8 | One release or two | Two: first the new addresses and the offline worker, Vietnamese only; then English |
 | 9 | The English name | "Practice" everywhere, never "Prep": "DMV Written Test Practice" in the app, as today |
 
-The rules among these are in [BEHAVIOR, Languages](../BEHAVIOR.md#languages-pine-dec-25-and-28).
+The rules among these are in [BEHAVIOR, Languages](../../BEHAVIOR.md#languages-pine-dec-25-and-28).
 
 ## What changes for people
 **New person, main address.** The picker: the device's language is already selected, a tap on another selects that one, and "Tiếp tục" / "Continue" opens the app. The title and the button follow the selected language. The language is saved on that button, not before.
@@ -71,13 +71,13 @@ The list of languages stays in one place (`scripts/lib/bank.mjs`) and gets each 
 ## Offline worker
 One worker at the main address serves all pages.
 - **Saves** the main page, every live language with its slow-network screen, fonts, icon. English adds about 75 KB to download, once per release.
-- **The six loading rules stay** ([BEHAVIOR](../BEHAVIOR.md#loading-pine-dec-24)), for each language page by itself: own fingerprint in `version.json`, own download, own choice on the slow screen. Today there's one of each for the whole site, so English could be handed the Vietnamese page.
+- **The six loading rules stay** ([BEHAVIOR](../../BEHAVIOR.md#loading-pine-dec-24)), for each language page by itself: own fingerprint in `version.json`, own download, own choice on the slow screen. Today there's one of each for the whole site, so English could be handed the Vietnamese page.
 - **The main page opens from the saved copy at once**, with no check of its own. Otherwise a slow phone would wait up to 5 seconds twice. It's renewed with each release.
 - **`/en` without the last slash** is sent on to `/en/`, also offline.
 - **Deletes only its own old copies.** Today it deletes every saved copy under pinexmas.github.io, also of another site of yours.
 
 ## Saved data
-One new entry, `vndmv.lang`: `vi` or `en`. A single word like the theme, so no number and no new format; it gets a place in the table of [save formats](../BEHAVIOR.md#save-formats). Everything else is already without language since format 2.
+One new entry, `vndmv.lang`: `vi` or `en`. A single word like the theme, so no number and no new format; it gets a place in the table of [save formats](../../BEHAVIOR.md#save-formats). Everything else is already without language since format 2.
 
 **Who counts as someone who already uses the app?** Anyone with any `vndmv.…` entry but no saved language. Today's app leaves two on the first visit, before any answer, so nobody who opened it before gets the picker. That includes people who first come between the two releases. The exceptions: they cleared their browser or use another one.
 

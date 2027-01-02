@@ -1,6 +1,6 @@
 # Milestone 2: code split and merge block
 
-**Status: approved (Pine, Dec 28, 2026: "Spec OK, start"), with two changes: all user data is one save, and no reload note in this milestone. Being built on `claude/m2-code-split-vcl4je`.**
+**Status: approved (Pine, Dec 28, 2026: "Spec OK, start"), with two changes: all user data is one save, and no reload note in this milestone. Live as 1.28.0 since Dec 28, 2026; only the [merge block](#merge-block) is still open.**
 The five milestones: 1 text (done), **2 code split and merge block**, 3 English live, 4 Spanish live, 5 Android.
 
 ## Goal
@@ -11,7 +11,7 @@ The app does and looks exactly the same as 1.27.3, but its text, facts, logic an
 ## Decided
 - **One page per language** (Pine, Dec 28, after briefly choosing one page for all three). So `/vi`, `/en` and `/es` (Pine, Dec 25) stand. Each language gets its own page, title and link preview. Switching opens the other page; a test goes on, because it's saved on the phone.
 - **Two free tools, only while building** (Pine, Dec 28: "Ok 2 tools"): `esbuild` packs the small files into one page, `oxlint` finds a name that a file uses but doesn't have. In a small trial esbuild let that mistake through and oxlint caught it.
-- **All of a user's data is one save, with one format number, and old ones are converted step by step** (Pine's design, Dec 28). Stats, unfinished test, its settings, result, age group and theme share one table and one conversion function per step; on the phone the parts stay separate entries, because the test lock and the stats rule between tabs need that. The app saves only the new form. The rules and the table of formats are in [BEHAVIOR](../BEHAVIOR.md#save-formats). No function for going back; it's written if we ever need it.
+- **All of a user's data is one save, with one format number, and old ones are converted step by step** (Pine's design, Dec 28). Stats, unfinished test, its settings, result, age group and theme share one table and one conversion function per step; on the phone the parts stay separate entries, because the test lock and the stats rule between tabs need that. The app saves only the new form. The rules and the table of formats are in [BEHAVIOR](../../BEHAVIOR.md#save-formats). No function for going back; it's written if we ever need it.
 - **The merge block goes on after the split** (Pine, Dec 28). The site is already safe today: the `deploy` job in `ci.yml` runs only after `check` passed. The block adds that `main` itself always works. Turning it on later saves an extra release.
 - **README pictures are published with the site** (Pine, Dec 28: "On the website"). Each release makes them, so they always match the live version, and the robot that pushed them to `main` goes.
 - **Releases go as today** (Pine, Dec 28: "Yes, as today"): Pine says go, I push the tested commit to `main`. No pull request.
@@ -88,7 +88,7 @@ $('qpos').textContent = t('test.position', { i: quiz.i + 1, n });
 - **Later.** Milestone 3 runs the same build three times. Each language then gets its own page with its own title, and links that tell Google the three belong together. The worker's list and fingerprint file grow to three, about 220 KB of download for all three offline. Android packs the same `dist/`.
 
 ## Saved data
-The rules and what each format looks like: [BEHAVIOR, Save formats](../BEHAVIOR.md#save-formats). The names in the browser (`vndmv.…`) don't change, so nothing gets lost.
+The rules and what each format looks like: [BEHAVIOR, Save formats](../../BEHAVIOR.md#save-formats). The names in the browser (`vndmv.…`) don't change, so nothing gets lost.
 
 | Saved | Vietnamese in it today | Number? |
 |---|---|---|
@@ -225,7 +225,7 @@ Rules go to their permanent place, one place each. What describes the code after
 
 | Rule | Place | When |
 |---|---|---|
-| Save formats, conversions, the format table | [BEHAVIOR](../BEHAVIOR.md#save-formats) | written |
+| Save formats, conversions, the format table | [BEHAVIOR](../../BEHAVIOR.md#save-formats) | written |
 | The five rules under [How the parts talk](#how-the-parts-talk); file layout; the two tools | ARCHITECTURE, Project layout (in CONTRIBUTING until 1.35.0) | step 5 |
 | What to edit, how the build fills texts, new checks and the comparison tool | PROTOCOL, Make a change and Testing | steps 2 to 5 |
 | The bank and the texts as sources; the split script goes | QUESTIONS, Languages | step 3 |

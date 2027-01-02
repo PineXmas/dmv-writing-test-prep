@@ -1,4 +1,4 @@
-// One look and one behavior for the same thing (docs/specs/one-look.md; Pine, Jan 1, 2027): boxes and lists, the top of
+// One look and one behavior for the same thing (docs/archive/specs/one-look.md; Pine, Jan 1, 2027): boxes and lists, the top of
 // each page, the arrows, and Về bộ câu hỏi.
 import { test, expect } from '@playwright/test';
 import { BANK, PAGE, byText, tooWide, topicButton, ui } from './lib/app.mjs';

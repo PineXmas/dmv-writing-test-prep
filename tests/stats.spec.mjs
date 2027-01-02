@@ -1,4 +1,4 @@
-// Thống kê, "Xem từng câu" (docs/specs/luyen-thi-and-stats.md): every question in four groups by level.
+// Thống kê, "Xem từng câu" (docs/archive/specs/luyen-thi-and-stats.md): every question in four groups by level.
 import { test, expect } from '@playwright/test';
 import { BANK, PAGE, tooWide, ui } from './lib/app.mjs';
 

@@ -1,6 +1,6 @@
 # The app icon, and its look inside the app
 
-**Status: approved by Pine on Dec 30, 2026, with its small choices. One release, 1.33.0.**
+**Status: live as 1.33.0 since Dec 30, 2026. Approved by Pine that day, with its small choices.**
 
 ## Goal
 The new app icon goes live, and a few of its drawings show up in the app, so both feel like one suite. The test stays the focus: questions, answers, texts, saved data and every behavior stay as they are. Pictures: project files, `vietnamese-dmv/review/icon-in-app/`.

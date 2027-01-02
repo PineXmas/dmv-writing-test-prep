@@ -3,12 +3,12 @@
 205 questions in 14 topics, each with 3 choices, an explanation and a reference to the 2025 handbook (the current one as of Dec 16, 2026; [the English one online](https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/) was last updated Sep 18, 2025). The bank is done (Pine, Dec 20): no more Quizlet reading. `npm run validate` enforces the rules marked ✓.
 
 ## Content rules (Pine)
-- **The handbook decides.** Every question has a part, section, printed page (PDF page minus 6) and a short quote that is on that page ✓. Claims that contradict the handbook or aren't in it are never asked; the 10 found are [below](#left-out-claims).
+- **The handbook decides.** Every question has a part, section, printed page (PDF page minus 6) and a short quote that is on that page ✓. Claims that contradict the handbook or aren't in it are never asked; the 10 found are [below](#left-out-claims). Kept by Pine, though a handbook lacks a detail of them: #7, #16, #48, #135, #181 and #193 ([why](archive/specs/m1-text.md)).
 - **English first** (Pine, Dec 27): where the handbooks disagree, the English one is the reference, and Vietnamese and Spanish are adjusted to it. Decisions made before that stay.
 - **Thường gặp** (`hot`, 54 questions) ✓: in a current DMV sample test, or the DMV 2014 booklet (DL 5S), or in 2 or more Quizlet sets shared by real test takers. Other practice sites don't count.
 - **Đề mẫu DMV** (`official`, 51) ✓: in one of the DMV's 4 current sample tests for class C (all 40 questions are in) or DL 5S.
 - **Số cần nhớ** (`number`, 58) ✓: each row of the numbers table maps to the one question that asks it.
-- **Xử lý tình huống** (`situation`, 56) (Pine, Dec 31): something is happening on the road or with your car right now, and the question asks what you do next or who goes first. Never on a Số cần nhớ question ✓. The list, with the borderline ones: [specs/xu-ly-tinh-huong.md](specs/xu-ly-tinh-huong.md).
+- **Xử lý tình huống** (`situation`, 56) (Pine, Dec 31): something is happening on the road or with your car right now, and the question asks what you do next or who goes first. Not what a sign or line means, when something is allowed, or how to do a normal turn, lane change or parking. Never on a Số cần nhớ question ✓. Each pick, with the borderline ones, is [in the archive](archive/specs/xu-ly-tinh-huong.md).
 - **Wrong-answer pools** ✓: each number question has 4 to 7 wrong values in the right answer's exact wording with only the numbers changed. Câu hỏi keeps the fixed choices.
 - **Age** (`age`): #174 is asked only in the 18+ Thi thử, and #180, #181, #182 and #186 only in the under-18 one; other tests can show them.
 - **The right answer must not stand out** ✓: never more than 1.6 times (and 15+ letters) longer than every wrong one. The one exception is #198.
@@ -23,7 +23,7 @@
 | `locales/<lang>/handbook.json` | the handbook's name, edition, link and part titles |
 | `locales/glossary.json`, `limits.json` | agreed terms and words to avoid; the longest a label may be |
 
-`scripts/lib/bank.mjs` joins them into the questions the page shows. All three are live. Every change to a question or label is made in all three languages ✓.
+`scripts/lib/bank.mjs` joins them into the questions the page shows. All three are live. Every change to a question or label is made in all three languages ✓. A choice letter, and a place among the wrong values, means the same in each of them, because a saved test stores those ✓ (numbers).
 
 ## Ids and numbers
 | Field | Example | Who sees it | Rule |

@@ -1,6 +1,6 @@
 # The language button
 
-**Status: approved by Pine on Dec 29, 2026, with its small choices. Its own release, 1.32.0.**
+**Status: live as 1.32.0. Approved by Pine on Dec 29, 2026, with its small choices.**
 
 ## Goal
 Someone who missed the language screen and can't read the page finds the way to their language. A green button with the language's name takes the globe's place, and the names roll through it: Tiếng Việt, English, Español.

@@ -12,7 +12,6 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 - **Choices look alike** in length and style; a wrong one is a believable mistake, not a joke.
 - **Spanish** (Pine, Dec 25 to 29): always "usted", in the words Spanish speakers know from common apps ("Configuración", "Ocultar respuestas", "Terminar"). The wording is ours to choose; Pine comments on visuals and behavior only. "Written test" is "examen escrito", as on the DMV's Spanish sample tests; the handbook's quotes keep their "examen teórico". The agreed words are in `data/locales/glossary.json`, and the text check guards them.
 - **Fixed test names**, so they stay short: "20 câu ngẫu nhiên", "20 câu số cần nhớ", "Thi thử", "Ôn X câu yếu", "Đề tự chọn", "Làm câu sai".
-
 - **The same thing has one name and one place in the code** (Pine, Jan 1, 2027: "for things that the same purpose, then link to the same variable"): one label, button or function, so one change shows everywhere. Only for "exactly same situation, use cases": words that merely look alike stay apart. `check-code.mjs` stops a label that repeats another one in every language.
 
 ## Layout (phone first, about 390 px wide)
@@ -39,6 +38,7 @@ How every screen looks and reads. Pine set these rules; add to them when Pine ad
 - **Few icons:** only for main actions, sections and often-used controls. Drawings from the app icon stand only in these places (Pine, Dec 30): title, language page, lamps, Luyện thi, green start buttons, result. Never in the question or its answers. A new place needs Pine's pick.
 - **Legends are visible:** a colour or symbol code is explained on the same screen. The one exception is "Ghi chú" on Câu hỏi, folded to a line that previews its dots and icon (Pine, Dec 22). Every picture has the same picture icon; the pencil means "choose" (Pine, Dec 31).
 - **Colour is never the only sign** (Pine, Dec 22). Signal-strip lamps carry a drawn white ✓ or ✕ set into the lamp. Question levels have shapes: ring chưa làm, circle ít sai, triangle sai đôi khi, square hay sai. The lane bar over 40 questions stays colour only (Pine).
+- **The app icon** (Pine, Dec 30): the traffic light alone in the browser tab, the whole icon without a year everywhere else. The one with the year is only for Google Play. A changed icon gets a new file name, or phones keep the old one.
 - **Dark mode** must look right everywhere; it is asphalt grey, not black.
 
 ## Style standard

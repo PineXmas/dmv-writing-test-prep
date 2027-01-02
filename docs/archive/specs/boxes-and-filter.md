@@ -1,13 +1,13 @@
 # Neater boxes, and one shared "Loại câu hỏi" filter
 
-**Status: approved by Pine on Dec 31, 2026 ("Yes, build 1.35.0"). Going live needs its own yes. One release, 1.35.0, on top of 1.34.1.**
+**Status: live as 1.35.0 since Jan 1, 2027. Approved by Pine on Dec 31, 2026 ("Yes, build 1.35.0").**
 
 Pictures: project files, `vietnamese-dmv/review/boxes-and-filter/`, listed in its `FLOW.md`; what changed after Pine's answers is in `round2/`.
 
 ## Goal
 Every box looks tidy in all three languages, by rules that also hold for future screens. Tự tạo đề and Câu hỏi share one filter, so its code and texts exist once.
 
-## 1. Layout rules (now in [UI-UX](../UI-UX.md))
+## 1. Layout rules (now in [UI-UX](../../UI-UX.md))
 - **Two action buttons are a pair.** Each is at least 48 px high and 64 px wide. Side by side they have the same width and fill the row, the main one on the right. If either label doesn't fit its half on one line, both take the full width, stacked, the main one on top. The width of the text decides, never the language.
 - **Space shows what belongs together.** 8 px inside a group; 24 px above the action buttons. A box with several groups has a thin line between them.
 - **Same edges.** In a box, everything starts at the same left edge, and buttons, rows of choices and lines end at the same right edge.

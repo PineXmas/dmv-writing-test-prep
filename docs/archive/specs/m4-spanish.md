@@ -1,6 +1,6 @@
 # Milestone 4: the Spanish version
 
-**Status: approved by Pine on Dec 29, 2026, with its small choices.**
+**Status: live as 1.31.0 since Dec 29, 2026; the README as 1.32.2. Approved by Pine on Dec 29, with its small choices.**
 The five milestones: 1 text (done), 2 code split (done), 3 English live (done), **4 Spanish live**, 5 Android.
 
 ## Goal
@@ -9,7 +9,7 @@ Everything that works in Vietnamese and English works in Spanish too, beside the
 **Not in this milestone:** new features or questions, Android, a real app icon, the merge block.
 
 ## Decided (Pine)
-All rules of the [English version](m3-english.md) hold for Spanish as they are: own address, picker, globe and setting, switching in a test, links, offline ([BEHAVIOR, Languages](../BEHAVIOR.md#languages-pine-dec-25-and-28)). Also:
+All rules of the [English version](m3-english.md) hold for Spanish as they are: own address, picker, globe and setting, switching in a test, links, offline ([BEHAVIOR, Languages](../../BEHAVIOR.md#languages-pine-dec-25-and-28)). Also:
 - "Español" and a Spanish phrase join the parentheses at the main address (Dec 28).
 - Always "usted", natural wording, no native reader for now (Dec 25 and 27). The search hint is what common apps use (Dec 29).
 - **All Spanish wording is ours to choose** (Dec 29): common terms that Spanish speakers know from common apps. Pine comments on visuals and behavior only, so no Spanish wording goes to Pine as a question.

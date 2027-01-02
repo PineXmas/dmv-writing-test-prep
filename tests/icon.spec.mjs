@@ -1,4 +1,4 @@
-// The app icon and its drawings inside the app (docs/specs/icon-in-app.md): where they show, that they never cost the text
+// The app icon and its drawings inside the app (docs/archive/specs/icon-in-app.md): where they show, that they never cost the text
 // its room, and that every icon file is there.
 import { test, expect } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';

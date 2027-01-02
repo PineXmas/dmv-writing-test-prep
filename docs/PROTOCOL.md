@@ -11,6 +11,7 @@ Setup and commands are in [CONTRIBUTING](../CONTRIBUTING.md), the folder layout 
   and everywhere `__VERSION__`, `__SITE__` (package.json `homepage`) and `__COUNT__`.
 - No words in the code: `t('test.position', { i, n })` asks for a label. A text with a "one" and an "other" form picks by `n`.
 - CSS: follow the [style standard](UI-UX.md#style-standard).
+- Anything bigger gets a spec first, in `docs/specs/`, and is built after Pine approves it (Pine, Dec 25). Once it's live, its rules stand in BEHAVIOR, UI-UX, QUESTIONS or ARCHITECTURE, and the spec moves to `docs/archive/specs/`.
 - Size the task first: docs-only or tiny edits need no plan; anything that changes behaviour gets a short plan, and a
   choice Pine hasn't confirmed goes on the [waiting list](STATE.md#waiting-on-pine).
 

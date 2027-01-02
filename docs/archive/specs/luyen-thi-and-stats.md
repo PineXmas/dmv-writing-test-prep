@@ -1,6 +1,6 @@
 # Compact Luyện thi buttons, and "Xem từng câu" in groups
 
-**Status: approved by Pine on Dec 30, 2026, with its small choices and the Spanish fix. One release, 1.34.0.**
+**Status: live as 1.34.0 since Dec 30, 2026. Approved by Pine that day, with its small choices and the Spanish fix.**
 
 ## Goal
 Luyện thi takes less height, and the question list in Thống kê is easy to skim. Tests, questions, saved data and the other pages stay as they are. Pictures: project files, `vietnamese-dmv/review/luyen-thi-and-stats/`: 1 (A) and 6 (E3).

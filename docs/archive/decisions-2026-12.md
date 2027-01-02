@@ -145,3 +145,6 @@ Moved from STATE.md "Waiting on Pine" (1.7.0 to 1.24.1); all confirmed as they a
 ## Settled by Pine for 1.30.0 (Dec 29 2026)
 - The English search hint is plain "Search", as in other apps ("just make it familiar hints like everywhere else"). Vietnamese keeps its own.
 - Where the phone blocks saving, switching the language keeps the test, but Back right after a switch doesn't bring it back ("ok").
+
+## Settled by Pine for 1.31.0 and 1.32.2 (Dec 29 and 30 2026)
+- After the review in three languages, the names stay: the repository, the README's titles and the app's titles.

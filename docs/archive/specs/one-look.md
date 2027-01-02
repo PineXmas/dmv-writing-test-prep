@@ -1,6 +1,6 @@
 # One look: the same thing looks and works the same everywhere
 
-**Status: approved by Pine on Jan 1, 2027** ("All the pictures show with new solution is good … B: new option 1"), and built as 1.35.2 on top of 1.35.1. The arrows (section 4) and the sources (section 2) were settled the same evening. Going live needs its own yes.
+**Status: approved by Pine on Jan 1, 2027** ("All the pictures show with new solution is good … B: new option 1"), and live as 1.35.2 since that day. The arrows (section 4) and the sources (section 2) were settled the same evening.
 
 Pictures: project files, `vietnamese-dmv/review/1.35.2/`, sheets A to E. The 10 numbers are those of the list Pine answered on Jan 1, 2027.
 
