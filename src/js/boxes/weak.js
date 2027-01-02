@@ -48,4 +48,3 @@ export const openWeak = () => {
   };
   openBox($('weak-ask'));
 };
-$('weak-no').onclick = () => $('weak-ask').close();

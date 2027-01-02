@@ -7,7 +7,7 @@ import { show } from '../nav.js';
 import { hideNote } from '../note.js';
 import { artFor, refFor } from '../question-view.js';
 import { right, shuffle } from '../questions.js';
-import { endResult, isDone, otherTabHasTest, quiz, score } from '../session.js';
+import { endResult, forgetResult, isDone, otherTabHasTest, quiz, score } from '../session.js';
 import { clearSetup, nameOf, setup } from '../setups.js';
 import { t } from '../text.js';
 
@@ -98,6 +98,7 @@ export const resultPage = {
   // Leaving ends the test (Pine, Dec 22): its saved result goes; its settings go too, unless one of its own buttons
   // starts the next test. Not when another tab has a test going: then they belong to that one.
   leave: to => {
+    forgetResult();
     if (otherTabHasTest()) return;
     endResult();
     if (to !== 'quiz') clearSetup();

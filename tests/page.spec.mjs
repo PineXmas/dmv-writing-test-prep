@@ -19,6 +19,7 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(() => { expect(errors, 'no script errors on the page').toEqual([]); });
 
+const bare = s => s.replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // without accent marks
 const tab = (page, v) => page.locator(`nav.tabs button[data-v="${v}"]`);
 // Thống kê and Cài đặt & Thông tin are reached from Luyện thi.
 async function openStats(page) { await tab(page, 'home').click(); if (!(await page.locator('#go-stats').isVisible())) await page.locator('#home-sum summary').click(); await page.locator('#go-stats').click(); }
@@ -335,7 +336,7 @@ for (const width of [0, 360, 320]) test(`nothing is wider than the screen: every
   await tap('#qfb details.more > summary'); await fits('Tài liệu tham khảo');
   await next(page); await answer(page, { correct: false }); await tap('#q-quit'); await fits('Dừng'); await tap('#quit-no');
   await tab(page, 'home').click(); await fits('the saved note'); await tap('#toast-x'); await fits('Luyện thi, unfinished test');
-  await tap('#go-rand'); await fits('Bỏ bài đó?'); await tap('#busy-no');
+  await tap('#go-rand'); await fits('Bỏ bài đang làm?'); await tap('#busy-no');
   await tap('#go-resume'); await tap('#q-quit'); await tap('#quit-yes'); await tap('.rgrp.good > summary'); for (const s of await page.locator('.ritem:visible > summary').all()) await s.click(); await fits('result');
   await tab(page, 'home').click(); await tap('#go-weak'); await fits('Ôn câu yếu'); await tap('#weak-seg > span:last-child button:last-child'); await fits('Ôn câu yếu, own number'); await page.keyboard.press('Escape');
   await openStats(page); for (const g of await page.locator('.sgrp > summary').all()) await g.click(); await fits('Thống kê'); await box('#s-reset', 'Xóa thống kê');
@@ -916,7 +917,7 @@ test('search and link-preview basics are in place', async ({ page }) => {
   const meta = sel => page.locator(sel).getAttribute('content');
   const desc = await meta('meta[name="description"]');
   expect(desc.length).toBeGreaterThan(80); expect(desc.length).toBeLessThanOrEqual(220);
-  expect(desc).toBe(ui('head.description', { n: BANK.questions.length })); // count comes from the bank, never stale
+  expect(desc).toBe(ui('head.description', { n: BANK.questions.length, exam: BANK.meta.testFormat.adult.questions })); // both counts come from the bank, never stale
   const mine = `${homepage}${LANG}/`;
   expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(mine);
   expect(await meta('meta[property="og:url"]')).toBe(mine);
@@ -945,13 +946,29 @@ test('search and link-preview basics are in place', async ({ page }) => {
 test('search: letters without marks also find those with them; a mark that is typed counts', async ({ page }) => {
   await tab(page, 'bank').click();
   const search = page.locator('#b-q'), count = n => expect(page.locator('#b-count')).toHaveText(filtering(n));
-  const texts = BANK.questions.map(q => [q.q, ...q.options].join(' ').toLowerCase()), bare = s => s.replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const texts = BANK.questions.map(q => [q.q, ...q.options].join(' ').toLowerCase());
   for (const [typed, word] of Object.entries(FIND.bare)) {
     const some = texts.filter(s => s.includes(word)).length, all = texts.filter(s => bare(s).includes(typed.toLowerCase())).length;
     expect(some).toBeGreaterThan(0); expect(all).toBeGreaterThanOrEqual(some);
     await search.fill(typed); await count(all);
     for (const w of [word, word.toUpperCase(), word.normalize('NFD'), ` ${word} `]) { await search.fill('zzzz'); await search.fill(w); await count(some); } // capitals, and letters and marks sent apart, as some keyboards do
   }
+});
+
+// Code review, Jan 1, 2027 (4): phones may type ’ for ' and “ ” for ".
+test('search: curly and straight apostrophes and quotation marks find the same questions', async ({ page }) => {
+  await tab(page, 'bank').click(); const search = page.locator('#b-q'), count = page.locator('#b-count'), texts = BANK.questions.map(q => [q.q, ...q.options].join(' ').toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"'));
+  for (const [straight, curly] of [["'", '’'], ["'", '‘'], ['"', '“'], ['"', '”']]) {
+    const word = texts.join(' ').match(new RegExp(`\\p{L}*${straight}\\p{L}*`, 'u'))[0], n = texts.filter(s => (bare(word) === word ? bare(s) : s).includes(word)).length; expect(n).toBeGreaterThan(0); // without marks, any marks match
+    for (const w of [word, word.replaceAll(straight, curly)]) { await search.fill('zzzz'); await search.fill(w); await expect(count, w).toHaveText(filtering(n)); }
+  }
+});
+
+// Code review, Jan 1, 2027 (7): a slow phone draws the page before the program runs, so the theme comes first.
+for (const theme of ['dark', 'light', '']) test(`the chosen theme is set before anything is drawn: "${theme}"`, async ({ page }) => {
+  await page.goto(PAGE); await page.evaluate(t => localStorage.setItem('vndmv.theme', t), theme);
+  await page.addInitScript(() => new MutationObserver((_, o) => { if (document.body) { window.atFirst = document.documentElement.dataset.theme || ''; o.disconnect(); } }).observe(document, { childList: true, subtree: true }));
+  await page.reload(); expect(await page.evaluate(() => window.atFirst)).toBe(theme);
 });
 
 test('every picture the README shows is published with the site or in the repo', async () => {
@@ -1260,7 +1277,7 @@ test('Số cần nhớ lists every number question once and its preset uses only
 });
 
 // Redesign 1.15.0 (Pine, Dec 19)
-test('starting something while a test is unfinished asks first, and Quay lại keeps the old test', async ({ page }) => {
+test('starting something while a test is unfinished asks first, and Đóng keeps the old test', async ({ page }) => {
   await page.locator('#go-rand').click();
   await answer(page); await next(page);
   await tab(page, 'home').click();

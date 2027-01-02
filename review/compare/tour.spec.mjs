@@ -31,7 +31,7 @@ for (const scheme of ['light', 'dark']) {
     await b.do(tab('bank')); await b.shot('the saved note'); await b.do(tap('#toast-x'));
     await b.do(tab('home')); await b.shot('Luyện thi with an unfinished test');
     await b.do(tap('#go-weak')); await b.shot('Ôn câu yếu with one'); await b.do(tap('#weak-yes'));
-    await b.shot('Bỏ bài đó?'); await b.do(tap('#busy-no'));
+    await b.shot('Bỏ bài đang làm?'); await b.do(tap('#busy-no'));
     await b.do(tap('#go-resume')); await b.do(tap('#q-next')); await b.same('question 2');
     await run(19, [3, 9]);
     await b.shot('result, passed', { full: true });

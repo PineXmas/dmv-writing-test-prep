@@ -165,7 +165,7 @@ test('test lock, cases 2, 3, 6, 11: a new test in another tab asks first; closin
   await page.locator('#q-quit').click(); await page.locator('#quit-yes').click(); // case 6: A drops its test while B's question is open
   await expect(page.locator('#v-home')).toBeVisible();
   await b.locator('#busy-yes').click();
-  await expect(b.locator('#qlbl')).toHaveText(ui('names.numbers'));
+  await expect(b.locator('#tname')).toHaveText(ui('names.numbers'));
   await answer(b);
   await page.locator('#go-rand').click(); // case 2: A asks about B's test
   await expect(page.locator('#busy-p')).toContainText(ui('names.numbers'));
@@ -174,12 +174,12 @@ test('test lock, cases 2, 3, 6, 11: a new test in another tab asks first; closin
   await expect(b.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
   await expect(b.locator('#lock-ask')).toBeHidden();
   await page.locator('#go-rand').click(); await page.locator('#busy-yes').click(); // Yes: B's test goes, A's new one starts
-  await expect(page.locator('#qlbl')).toHaveText(ui('names.random'));
+  await expect(page.locator('#tname')).toHaveText(ui('names.random'));
   await expect(b.locator('#lock-ask')).toBeVisible();
   await answer(page); await next(page);
   await page.close(); // case 11: the tab with the key closes
   await b.locator('#lock-here').click();
-  await expect(b.locator('#qlbl')).toHaveText(ui('names.random'));
+  await expect(b.locator('#tname')).toHaveText(ui('names.random'));
   await expect(b.locator('#qpos')).toHaveText(ui('test.position', { i: 2, n: 20 }));
   await answer(b); await expect(b.locator('#lock-ask')).toBeHidden();
 });
@@ -197,7 +197,7 @@ test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test
   await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('#go-resume')).toBeHidden();
   await page.locator('#go-numsP').click(); // case 8: A starts a new test while B shows its result
-  await expect(page.locator('#qlbl')).toHaveText(ui('names.numbers'));
+  await expect(page.locator('#tname')).toHaveText(ui('names.numbers'));
   const setupA = await page.evaluate(() => localStorage.getItem('vndmv.setup.v1'));
   await b.locator('#r-again').click(); // B's Làm đề khác counts as a new test: it asks first
   await expect(b.locator('#busy-ask')).toBeVisible();
@@ -208,6 +208,25 @@ test('test lock, cases 4, 5, 8, 9: Luyện thi and results follow the saved test
   await b.reload(); // a saved result wins over the page it's on
   await expect(b.locator('#v-result')).toBeVisible();
   await expect(b.locator('#p-title')).toHaveText(ui('names.numbers'));
+});
+
+// Code review, Jan 1, 2027 (1): the settings move with the test, so Làm đề khác repeats the test that was just done.
+for (const older of ['nothing', 'another unfinished test']) test(`a test started in tab B and finished in tab A, where there was ${older}: Làm đề khác repeats that test`, async ({ page, context }) => {
+  await page.goto(PAGE);
+  if (older !== 'nothing') { await page.locator('#go-rand').click(); await page.locator('#h-back').click(); }
+  const b = await tab2(context); await b.locator('#go-numsP').click(); if (older !== 'nothing') await b.locator('#busy-yes').click(); await expect(b.locator('#v-quiz')).toBeVisible();
+  await expect(page.locator('#resume-n')).toContainText(ui('names.numbers')); await page.locator('#go-resume').click();
+  await answer(page); await quitAndGrade(page); await page.locator('#r-again').click();
+  await expect(page.locator('#v-quiz')).toBeVisible(); await expect(page.locator('#tname')).toHaveText(ui('names.numbers')); await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 20 }));
+});
+// (2): a result that was left no longer hides a test started elsewhere, whether that test starts after or before it is left.
+test('Luyện thi shows Làm tiếp for a test of tab B, also after tab A finished one of its own', async ({ page, context }) => {
+  await page.goto(PAGE); const b = await tab2(context), resume = page.locator('#go-resume');
+  await page.locator('#go-rand').click(); await answer(page); await quitAndGrade(page); await page.locator('#h-back').click(); await expect(resume).toBeHidden();
+  await b.locator('#go-numsP').click(); await expect(resume).toBeVisible(); await expect(page.locator('#resume-n')).toContainText(ui('names.numbers'));
+  await b.locator('#q-quit').click(); await b.locator('#quit-yes').click(); await expect(resume).toBeHidden();
+  await page.locator('#go-rand').click(); await answer(page); await quitAndGrade(page);
+  await b.locator('#go-numsP').click(); await expect(b.locator('#v-quiz')).toBeVisible(); await page.locator('#h-back').click(); await expect(resume).toBeVisible();
 });
 
 /* ---- Stats between open tabs (Pine, Dec 25): every change adds to the stats as saved now; other tabs refresh their numbers and stay put. ---- */
@@ -329,6 +348,20 @@ test('stats: Câu hỏi in another tab refreshes its dots and counts; the shown 
   await expect(row(page, n1).locator('.verdict')).toBeVisible();
 });
 
+// Code review, Jan 1, 2027 (3); Pine's OK the same day.
+test('stats: an own answer on Câu hỏi updates the dot, the "Bạn đã làm" line and "Hay sai" at once; the list keeps its order and rows', async ({ page }) => {
+  await page.goto(PAGE); await tab(page, 'bank').click(); await page.locator('#b-ftoggle').click(); await page.locator('#b-q').fill(FIND.short); await page.locator('#b-sort').selectOption('unseen');
+  const weak = page.locator('#b-kinds [data-f="weak"]'), numbers = () => page.locator('#b-list .qid').allTextContents(), before = await numbers(), [n1, n2] = before.map(t => +t.slice(1)); await expect(weak).toBeDisabled();
+  await row(page, n1).locator('summary').first().click(); await bankPick(page, n1, true);
+  await expect(row(page, n1).locator('.dot').first()).toHaveClass('dot g'); await expect(row(page, n1).locator('.tried')).toHaveText(ui('bank.history', { n: 1, i: 0 })); await expect(weak).toBeDisabled();
+  await row(page, n2).locator('summary').first().click(); await bankPick(page, n2, false);
+  await expect(row(page, n2).locator('.dot').first()).toHaveClass('dot r'); await expect(row(page, n2).locator('.verdict')).toBeVisible(); await expect(row(page, n2).locator('.opt.wrong')).toHaveCount(1);
+  await expect(weak).toBeEnabled(); await expect(page.locator('#b-nohist')).toBeHidden(); await expect(page.locator('#b-sort [value="hard"]')).toBeEnabled();
+  expect(await numbers()).toEqual(before); await expect(page.locator('#b-list details.ritem[open]')).toHaveCount(2); await expect(page.locator('#b-sort')).toHaveValue('unseen');
+  const [v, t] = await Promise.all(['.verdict', '.tried'].map(s => row(page, n2).locator(s).boundingBox())); expect(t.y).toBeGreaterThanOrEqual(v.y + v.height - 1); // under the explanation, as with Xem đáp án
+  await weak.click(); expect(await numbers()).toEqual([`#${n2}`]);
+});
+
 test('stats: a tab that slept through the news still adds to the latest, and refreshes when it is looked at again', async ({ page, context }) => {
   await page.addInitScript(() => addEventListener('storage', e => e.stopImmediatePropagation(), true)); // a frozen phone tab hears nothing
   await page.goto(PAGE); const b = await tab2(context);
@@ -349,7 +382,7 @@ test('stats: a phone that can\'t save still counts every answer of this visit', 
   await expect(page.locator('#home-sum .snum')).toHaveText(ui('common.ofQuestions', { i: 2, n: N }));
 });
 
-/* ---- "Bỏ bài đó?" comes once, when the test starts, never when a box opens (Pine, Dec 25). ---- */
+/* ---- "Bỏ bài đang làm?" comes once, when the test starts, never when a box opens (Pine, Dec 25). ---- */
 const slot = p => p.evaluate(k => localStorage.getItem(k), QKEY);
 const setupOf = p => p.evaluate(() => localStorage.getItem('vndmv.setup.v1'));
 const BOXES = {
@@ -375,7 +408,7 @@ for (const [name, x] of Object.entries(BOXES)) test(`${name}: a test started in 
     await expect(page.locator('#busy-ask')).toBeHidden(); await x.set(page);
   }
   await page.locator(x.yes).click(); await page.locator('#busy-yes').click();
-  await expect(page.locator('#qlbl')).toHaveText(x.label);
+  await expect(page.locator('#tname')).toHaveText(x.label);
   await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: x.n }));
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await expect(b.locator('#lock-ask')).toBeVisible();
@@ -418,7 +451,7 @@ for (const [how, block] of Object.entries(CANT)) test(`can't save, ${how} from t
   await next(page); await answer(page); await quitAndGrade(page);
   await expect(page.locator('#r-head .big')).toHaveText('2');
   await page.locator('#r-again').click(); // the settings are known, and no finished test is in the way
-  await expect(page.locator('#qlbl')).toHaveText(ui('names.random')); await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 20 }));
+  await expect(page.locator('#tname')).toHaveText(ui('names.random')); await expect(page.locator('#qpos')).toHaveText(ui('test.position', { i: 1, n: 20 }));
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await quit(page); await expect(page.locator('#v-home')).toBeVisible();
   await expect(page.locator('#go-resume')).toBeHidden();

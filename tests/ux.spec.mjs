@@ -235,13 +235,13 @@ test('V: question levels differ by shape: ring, circle, triangle, square', async
   expect(by['dot r'][1]).toBe('2px'); expect(by['dot r'][2]).toBe('none'); // square: hay sai
 });
 
+const ratioOf = loc => loc.evaluate(e => {
+  const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, b] = rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  let bgEl = e, bg; while (bgEl && (bg = getComputedStyle(bgEl).backgroundColor).match(/rgba\(.*,\s*0\)$|transparent/)) bgEl = bgEl.parentElement;
+  const a = lum(getComputedStyle(e).color), z = lum(bg || 'rgb(255,255,255)'); return (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05);
+});
 // Review item 24 (Dec 23): green text and icons stay easy to read in dark mode too.
 test('green text and icons have at least 4.5:1 contrast, light and dark', async ({ page }) => {
-  const ratioOf = loc => loc.evaluate(e => {
-    const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, b] = rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-    let bgEl = e, bg; while (bgEl && (bg = getComputedStyle(bgEl).backgroundColor).match(/rgba\(.*,\s*0\)$|transparent/)) bgEl = bgEl.parentElement;
-    const a = lum(getComputedStyle(e).color), z = lum(bg || 'rgb(255,255,255)'); return (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05);
-  });
   for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme }); await page.goto(PAGE);
     expect(await ratioOf(page.locator('#go-numsP .ico')), `${scheme} tile icon`).toBeGreaterThanOrEqual(4.5);
@@ -249,6 +249,29 @@ test('green text and icons have at least 4.5:1 contrast, light and dark', async 
     const link = page.locator('#v-about a').first(); await expect(link).toBeVisible();
     expect(await ratioOf(link), `${scheme} link`).toBeGreaterThanOrEqual(4.5);
   }
+});
+
+// Code review, Jan 1, 2027 (5): "Theo máy" on a dark phone gets the same colours as "Tối".
+test('result: the number of wrong answers is easy to read in light, dark and "Theo máy"', async ({ page }) => {
+  const seen = {};
+  for (const [scheme, theme] of [['light', ''], ['dark', ''], ['light', 'dark'], ['dark', 'light']]) {
+    await page.emulateMedia({ colorScheme: scheme }); await page.evaluate(t => localStorage.setItem('vndmv.theme', t), theme); await page.reload();
+    await page.locator('#go-rand').click(); await answer(page, false); await page.locator('#q-quit').click(); await page.locator('#quit-yes').click();
+    const number = page.locator('.rgrp.bad > summary b'); expect(await ratioOf(number), `phone ${scheme}, app "${theme}"`).toBeGreaterThanOrEqual(4.5);
+    (seen[theme || scheme] ||= new Set()).add(await number.evaluate(e => getComputedStyle(e).backgroundColor)); await page.locator('#h-back').click();
+  }
+  expect(seen.dark.size).toBe(1); expect(seen.light.size).toBe(1);
+});
+
+// Code review, Jan 1, 2027 (10): the slow-network screen takes its colours and buttons from the app's styles.
+test('the slow-network screen has the colours and buttons of the app', async ({ page }) => {
+  const look = (sel, type) => page.evaluate(([sel, type]) => { const b = document.querySelector(sel), c = getComputedStyle(b), r = getComputedStyle(document.body); return [r.backgroundColor, r.color, c.backgroundColor, c.borderColor, c.color, c.borderRadius, c.minHeight, c.fontWeight, type]; }, [sel, type]);
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme }); await page.goto(PAGE);
+    const app = [await look('#busy-no', 'plain'), await look('#busy-yes', 'green')]; await page.goto(PAGE.replace('index.html', 'slow.html'));
+    expect([await look('#sw-wait', 'plain'), await look('#sw-saved', 'green')], scheme).toEqual(app);
+  }
+  errors = []; // from disk this screen has no offline worker to talk to
 });
 
 // Review item 2 (Dec 23, Pine): once the test top sticks while scrolling, the header must not cover the accents above the test name (the ~ of "ngẫu").

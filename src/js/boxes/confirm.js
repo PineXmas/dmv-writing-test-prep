@@ -1,4 +1,4 @@
-// The three boxes that guard a test: "Bỏ bài đó?", "Bài thi đang mở ở nhiều tab" and "Dừng".
+// The three boxes that guard a test: "Bỏ bài đang làm?", "Bài thi đang mở ở nhiều tab" and "Dừng".
 import { $, closeAll, openBox } from '../dom.js';
 import { show } from '../nav.js';
 import {
@@ -14,10 +14,10 @@ import {
   stopEarly,
   take,
 } from '../session.js';
-import { keepSetup, makeTest, nameOf } from '../setups.js';
+import { keepSetup, makeTest, nameOf, refreshSetup } from '../setups.js';
 import { t } from '../text.js';
 
-/* Bỏ bài đó? Starting anything while a test is unfinished asks first; the old test is dropped only when the new one
+/* Bỏ bài đang làm? Starting anything while a test is unfinished asks first; the old test is dropped only when the new one
    starts. */
 let waiting = null;
 export const askThen = f => {
@@ -27,10 +27,6 @@ export const askThen = f => {
   $('busy-p').textContent = t('busy.named', { name: nameOf(saved), i: answered(saved), n: saved.list.length });
   openBox($('busy-ask'));
   $('busy-no').focus();
-};
-$('busy-no').onclick = () => {
-  waiting = null;
-  $('busy-ask').close();
 };
 $('busy-yes').onclick = () => {
   $('busy-ask').close();
@@ -70,7 +66,10 @@ export const locked = () => {
 export const resume = () => {
   $('lock-ask').close();
   refresh();
-  if (isOpen()) take();
+  if (isOpen()) {
+    take();
+    refreshSetup();
+  }
   show(isOpen() ? 'quiz' : 'home');
 };
 $('lock-here').onclick = resume;
@@ -89,7 +88,6 @@ export const askStop = () => {
   openBox($('quit-ask'));
   $('quit-no').focus();
 };
-$('quit-no').onclick = () => $('quit-ask').close();
 $('quit-yes').onclick = () => {
   $('quit-ask').close();
   if (locked()) return;

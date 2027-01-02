@@ -87,7 +87,6 @@ export const openCustom = (settings = DEFAULTS) => {
   set(settings);
   openBox($('custom-ask'));
 };
-$('custom-no').onclick = () => $('custom-ask').close();
 $('custom-yes').onclick = () => {
   $('custom-ask').close();
   const c = chosen();

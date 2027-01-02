@@ -99,7 +99,6 @@ $('s-reset').onclick = () => {
   openBox($('clear-ask'));
   $('clear-no').focus();
 };
-$('clear-no').onclick = () => $('clear-ask').close();
 $('clear-yes').onclick = () => {
   $('clear-ask').close();
   clearStats();

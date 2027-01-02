@@ -46,7 +46,6 @@ const draw = () => {
     );
     $('q-setinfo').replaceChildren(el('div', null, t('bank.topic')), pills);
   } else $('q-setinfo').replaceChildren();
-  $('qlbl').textContent = nameOf(quiz);
   $('qpos').textContent = t('test.position', { i: quiz.i + 1, n: quiz.list.length });
   drawDots();
   $('qchips').classList.add('hide');

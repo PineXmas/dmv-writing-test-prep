@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { SAVED } from '../src/js/config.js';
 import { LANGUAGES, joinBank, liveLanguages, readData } from './lib/bank.mjs';
 import { fill, label } from './lib/fill.mjs';
 
@@ -20,6 +21,25 @@ const { version, homepage: site } = JSON.parse(read('package.json'));
 const style = read('src/style.css').trimEnd();
 // The slow-network screen uses the same fonts as the app.
 const fontStyle = (style.match(/@font-face\{[^}]*\}/g) || []).join('');
+// So do its colours and its two buttons: these rules of style.css.
+const SHARED = [
+  ':root',
+  ':root[data-theme=light]',
+  ':root[data-theme=dark]',
+  'button,select,input',
+  ':focus-visible',
+  '.btn',
+  '.btn.primary',
+  '.pair',
+  '.pair .btn',
+];
+const sharedStyle = SHARED.map(selector => {
+  const at = `\n${style.replace(/\}/g, '}\n')}`.split(`\n${selector}{`);
+  if (at.length < 2) throw new Error(`style.css has no rule "${selector}"`);
+  return `${selector}{${at[1].split('}')[0]}}`;
+}).join('\n');
+// The chosen theme, set before anything is drawn. theme.js does the rest later.
+const theme = `<script>try{document.documentElement.dataset.theme=localStorage.getItem('${SAVED.theme}')||''}catch(e){}</script>`;
 // A file of src/js and all it uses become one script inside the page: one file to fingerprint, save offline and open
 // from disk. Not shortened, so errors stay readable.
 const scriptOf = async file => {
@@ -36,8 +56,14 @@ const scriptOf = async file => {
 };
 const script = await scriptOf('main.js');
 
-const tokens = { VERSION: version, SITE: site, COUNT: JSON.parse(read('data/bank.json')).questions.length };
-const finish = s => s.replace(/__(VERSION|SITE|COUNT)__/g, (_, k) => tokens[k]);
+const facts = JSON.parse(read('data/bank.json'));
+const tokens = {
+  VERSION: version,
+  SITE: site,
+  COUNT: facts.questions.length,
+  EXAM: facts.testFormat.adult.questions,
+};
+const finish = s => s.replace(/__(VERSION|SITE|COUNT|EXAM)__/g, (_, k) => tokens[k]);
 // For search engines: the same page in the other languages, and the main page for any other language.
 const alternates = [...langs.map(l => [l, `${l}/`]), ['x-default', '']]
   .map(([l, path]) => `<link rel="alternate" hreflang="${l}" href="${site}${path}">`)
@@ -77,7 +103,19 @@ function buildLanguage(lang) {
     .join('');
   const titleClass = label(ui, 'app.title').length > 20 ? ' class="long"' : ''; // a smaller size on phones
   const { name: language, locale } = LANGUAGES[lang];
-  const values = { lang, language, locale, alternates, names, languages, titleClass, style, fontStyle };
+  const values = {
+    lang,
+    language,
+    locale,
+    alternates,
+    names,
+    languages,
+    titleClass,
+    style,
+    fontStyle,
+    sharedStyle,
+    theme,
+  };
   const filled = file => finish(fill(read(file), { ui, values }));
   const page = put('src/index.html', filled('src/index.html'), {
     '/*BANK*/': data(bank),

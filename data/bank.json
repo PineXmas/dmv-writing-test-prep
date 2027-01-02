@@ -69,8 +69,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-0b455e",
@@ -89,8 +88,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-41f78e",
@@ -108,8 +106,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-517901",
@@ -128,7 +125,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -147,8 +143,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-44a473",
@@ -166,8 +161,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-982d6c",
@@ -186,8 +180,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-149799",
@@ -207,7 +200,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -224,8 +216,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-e1d9b7",
@@ -241,8 +232,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-8589a8",
@@ -260,8 +250,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-68ee91",
@@ -279,8 +268,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-c5e6fe",
@@ -298,8 +286,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-7dc736",
@@ -317,8 +304,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-32e96f",
@@ -337,8 +323,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-f4e0c9",
@@ -358,8 +343,7 @@
     "QS3"
    ],
    "hot": true,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-ad3fde",
@@ -380,7 +364,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -398,7 +381,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -415,8 +397,7 @@
     "DMV3"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-eec890",
@@ -434,8 +415,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-7957a6",
@@ -453,8 +433,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-86876c",
@@ -472,8 +451,7 @@
     "DMV3"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-fffd9c",
@@ -492,8 +470,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-ca2015",
@@ -512,8 +489,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-25b8fe",
@@ -531,8 +507,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-d068dc",
@@ -550,8 +525,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-824a34",
@@ -569,8 +543,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-6736f8",
@@ -586,8 +559,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-38785b",
@@ -608,7 +580,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -626,8 +597,7 @@
     "QZ"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-f8f705",
@@ -644,8 +614,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-8a9694",
@@ -663,7 +632,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -680,8 +648,7 @@
     "QS1"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-7bced8",
@@ -697,8 +664,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-59f32c",
@@ -714,8 +680,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-7d48fc",
@@ -735,7 +700,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -755,7 +719,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -775,7 +738,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -795,7 +757,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -816,7 +777,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -835,7 +795,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -853,7 +812,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -871,7 +829,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -893,7 +850,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "official_only",
    "situation": true
   },
   {
@@ -912,7 +868,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -931,8 +886,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-6e26a4",
@@ -949,7 +903,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -967,7 +920,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -986,7 +938,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1006,7 +957,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1026,7 +976,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1044,7 +993,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1062,7 +1010,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1079,8 +1026,7 @@
     "QS4"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-8748b3",
@@ -1099,7 +1045,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1117,8 +1062,7 @@
     "WG"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-8e6401",
@@ -1134,8 +1078,7 @@
     "DMV4"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-cfaa26",
@@ -1151,8 +1094,7 @@
     "DMV3"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-9d5f95",
@@ -1170,8 +1112,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-64efc7",
@@ -1189,8 +1130,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-6f5fb6",
@@ -1208,8 +1148,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-361e61",
@@ -1228,8 +1167,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-5974e8",
@@ -1248,8 +1186,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-fb8627",
@@ -1268,8 +1205,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-58440f",
@@ -1287,8 +1223,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-40b96c",
@@ -1306,8 +1241,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-959cb8",
@@ -1327,8 +1261,7 @@
     "DUS"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-1d5d7b",
@@ -1344,8 +1277,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-b1f14d",
@@ -1362,8 +1294,7 @@
     "QZ"
    ],
    "hot": true,
-   "official": true,
-   "status": "official_only"
+   "official": true
   },
   {
    "id": "q-3e9167",
@@ -1381,8 +1312,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-d88c99",
@@ -1400,8 +1330,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-94c17c",
@@ -1419,8 +1348,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-c13918",
@@ -1438,8 +1366,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-255c87",
@@ -1457,8 +1384,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-c849d5",
@@ -1477,8 +1403,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-53c6d2",
@@ -1497,8 +1422,7 @@
     "WG"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-74620c",
@@ -1514,8 +1438,7 @@
     "DMV1"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-baad6a",
@@ -1532,7 +1455,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1551,7 +1473,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1568,8 +1489,7 @@
     "QZ"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-eff475",
@@ -1585,8 +1505,7 @@
     "QZ"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-9191af",
@@ -1602,8 +1521,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-4b5795",
@@ -1620,7 +1538,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1638,8 +1555,7 @@
     "WG"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-d9d9fd",
@@ -1657,7 +1573,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1676,8 +1591,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-ffaa76",
@@ -1694,7 +1608,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1712,8 +1625,7 @@
     "QZ"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-4c4c04",
@@ -1731,8 +1643,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-ddc57d",
@@ -1748,8 +1659,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-bc2177",
@@ -1765,8 +1675,7 @@
     "WG"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-3ec431",
@@ -1783,7 +1692,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1800,8 +1708,7 @@
     "DMV3"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-cd2b13",
@@ -1819,8 +1726,7 @@
     "DMV2"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-59925d",
@@ -1841,8 +1747,7 @@
     "QS4"
    ],
    "hot": true,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-4ea3c5",
@@ -1858,8 +1763,7 @@
     "QZ"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-c4b471",
@@ -1878,8 +1782,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-32ecca",
@@ -1897,8 +1800,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-a80ae6",
@@ -1915,7 +1817,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "section_only",
    "situation": true
   },
   {
@@ -1933,7 +1834,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1953,7 +1853,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -1972,8 +1871,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-8a7dad",
@@ -1990,7 +1888,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2007,8 +1904,7 @@
     "DMV1"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-629ba7",
@@ -2024,8 +1920,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-09f5d5",
@@ -2041,8 +1936,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-292652",
@@ -2061,8 +1955,7 @@
     "DUS"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-5b002b",
@@ -2082,8 +1975,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-e9ba28",
@@ -2101,8 +1993,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-5cd04b",
@@ -2120,8 +2011,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-ab603d",
@@ -2139,8 +2029,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-32434b",
@@ -2160,8 +2049,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-f42345",
@@ -2179,8 +2067,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-16f2e3",
@@ -2200,8 +2087,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-38cf13",
@@ -2220,8 +2106,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-4f2d13",
@@ -2239,8 +2124,7 @@
     "QZ"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-bf868f",
@@ -2256,8 +2140,7 @@
     "DMV2"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-846216",
@@ -2276,8 +2159,7 @@
     "DUS"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-b3330e",
@@ -2295,8 +2177,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-7a1483",
@@ -2314,8 +2195,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-4b9f31",
@@ -2333,8 +2213,7 @@
     "DMV3"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-64f1ff",
@@ -2352,8 +2231,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-9ec470",
@@ -2373,8 +2251,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-f2ff60",
@@ -2393,8 +2270,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-e5c618",
@@ -2413,8 +2289,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-b408bd",
@@ -2431,8 +2306,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-fc9060",
@@ -2448,8 +2322,7 @@
     "QZ"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-7cf0a8",
@@ -2467,7 +2340,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2486,7 +2358,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2504,7 +2375,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2521,8 +2391,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-52fa68",
@@ -2538,8 +2407,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-63e22b",
@@ -2555,8 +2423,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-6db703",
@@ -2573,8 +2440,7 @@
     "D5S"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-977325",
@@ -2591,7 +2457,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2608,8 +2473,7 @@
     "QZ"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-83896f",
@@ -2627,7 +2491,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2645,7 +2508,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2663,7 +2525,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2681,7 +2542,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2699,7 +2559,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2717,7 +2576,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2735,7 +2593,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2753,7 +2610,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2771,7 +2627,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2789,7 +2644,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2807,7 +2661,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2825,7 +2678,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2843,7 +2695,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2861,7 +2712,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2879,7 +2729,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -2897,8 +2746,7 @@
     "DMV4"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-c3b181",
@@ -2914,8 +2762,7 @@
     "D5S"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-889399",
@@ -2931,8 +2778,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-75a5f8",
@@ -2950,8 +2796,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-428a95",
@@ -2967,8 +2812,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-c1487e",
@@ -2984,8 +2828,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-fbac72",
@@ -3001,8 +2844,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-ce5e61",
@@ -3020,8 +2862,7 @@
     "QZ"
    ],
    "hot": false,
-   "official": false,
-   "status": "section_only"
+   "official": false
   },
   {
    "id": "q-8ea397",
@@ -3040,8 +2881,7 @@
     "QS4"
    ],
    "hot": true,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-147605",
@@ -3057,8 +2897,7 @@
     "QS1"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-0a7a08",
@@ -3075,7 +2914,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -3092,8 +2930,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-8add10",
@@ -3109,8 +2946,7 @@
     "QS1"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-ccf8d4",
@@ -3126,8 +2962,7 @@
     "D5S"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-7b4a8a",
@@ -3145,8 +2980,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-de2f00",
@@ -3162,8 +2996,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-0dffba",
@@ -3179,8 +3012,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-3e0d3b",
@@ -3196,8 +3028,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-824736",
@@ -3215,8 +3046,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-e41cfb",
@@ -3234,8 +3064,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-10be1d",
@@ -3252,7 +3081,6 @@
    ],
    "hot": true,
    "official": true,
-   "status": "ok",
    "situation": true
   },
   {
@@ -3270,8 +3098,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-8b79d8",
@@ -3287,8 +3114,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-aac700",
@@ -3305,8 +3131,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "official_only"
+   "official": true
   },
   {
    "id": "q-d03169",
@@ -3322,8 +3147,7 @@
     "DMV2"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-16f13c",
@@ -3339,8 +3163,7 @@
     "QS3"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-5b67ea",
@@ -3358,8 +3181,7 @@
     "QS3"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-9d2e44",
@@ -3378,8 +3200,7 @@
     "DMV2"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-738857",
@@ -3398,8 +3219,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-d9d648",
@@ -3418,8 +3238,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-fdca97",
@@ -3437,8 +3256,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-516aff",
@@ -3456,8 +3274,7 @@
     "WG"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-aa6484",
@@ -3475,8 +3292,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-85863f",
@@ -3495,8 +3311,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-23115f",
@@ -3514,8 +3329,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-985fc9",
@@ -3534,8 +3348,7 @@
     "QZ"
    ],
    "hot": true,
-   "official": true,
-   "status": "official_only"
+   "official": true
   },
   {
    "id": "q-a69e7a",
@@ -3554,8 +3367,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-7de035",
@@ -3573,8 +3385,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-28afe1",
@@ -3592,8 +3403,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-89eb82",
@@ -3611,8 +3421,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-2dd9f6",
@@ -3630,8 +3439,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-669fc6",
@@ -3648,8 +3456,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-c02267",
@@ -3665,8 +3472,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-024eed",
@@ -3685,8 +3491,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-2cbfd3",
@@ -3704,8 +3509,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-07fada",
@@ -3721,8 +3525,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-f6b94e",
@@ -3738,8 +3541,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-d2b1e7",
@@ -3757,8 +3559,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-4b6484",
@@ -3776,8 +3577,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-f4b7e4",
@@ -3797,8 +3597,7 @@
     "WOW"
    ],
    "hot": true,
-   "official": true,
-   "status": "ok"
+   "official": true
   },
   {
    "id": "q-e59f21",
@@ -3814,8 +3613,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-9e63e9",
@@ -3833,8 +3631,7 @@
     "HB"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   },
   {
    "id": "q-70b12a",
@@ -3851,7 +3648,6 @@
    ],
    "hot": false,
    "official": false,
-   "status": "ok",
    "situation": true
   },
   {
@@ -3870,8 +3666,7 @@
     "WOW"
    ],
    "hot": false,
-   "official": false,
-   "status": "ok"
+   "official": false
   }
  ]
 }

@@ -11,7 +11,7 @@ const RULES = () => {
   const range = document.createRange(), words = e => { range.selectNodeContents(e); return range.getBoundingClientRect(); };
   const inner = e => { const r = rect(e), s = getComputedStyle(e); return { left: r.left + parseFloat(s.paddingLeft) + parseFloat(s.borderLeftWidth), right: r.left + parseFloat(s.borderLeftWidth) + e.clientWidth - parseFloat(s.paddingRight) }; };
   // 1. Two action buttons are a pair.
-  for (const p of all('.pair, #sw-slow .row')) {
+  for (const p of all('.pair')) {
     const buttons = [...p.children].filter(seen), r = buttons.map(rect), room = inner(p), stacked = r.length > 1 && !near(r[0].top, r[1].top), main = buttons.findIndex(b => b.matches('.primary, .danger'));
     buttons.forEach((b, i) => {
       if (r[i].height < 48 || r[i].width < 64) bad.push(`${name(b)} is ${r[i].width} x ${r[i].height}`);

@@ -62,6 +62,17 @@ test('a double tap on any way to start keeps the unfinished test and asks', asyn
   }
 });
 
+// Code review, Jan 1, 2027 (6): the second tap presses nothing on the page that the first one opened.
+test('a double tap that opens a page presses nothing there, wherever it lands', async ({ page }) => {
+  test.setTimeout(120000); const inTest = async what => { await expect(page.locator('#v-quiz'), what).toBeVisible(); await expect(page.locator('dialog[open]'), what).toHaveCount(0); await expect(page.locator('#qchips'), what).toBeHidden(); await expect(page.locator('#qpos'), what).toHaveText(ui('test.position', { i: 1, n: 20 })); };
+  for (const width of WIDTHS()) for (const start of ['#go-rand', '#go-numsP']) for (const [x, y] of [[0.05, 0.15], [0.5, 0.5], [0.75, 0.3], [0.95, 0.15], [0.95, 0.5], [0.95, 0.85]]) {
+    await fresh(page, width); const b = await page.locator(start).boundingBox(); await page.mouse.dblclick(b.x + b.width * x, b.y + b.height * y); await inTest(`${start} at ${x}, ${y}, ${width} px`);
+  }
+  await page.locator('#q-quit').click(); await expect(page.locator('#quit-ask')).toBeVisible(); // the next tap works
+  await page.locator('#quit-no').click(); for (let i = 0; i < 20; i++) { await answer(page); if (i < 19) await page.locator('#q-next').click(); }
+  await pause(page); await page.locator('#q-next').dblclick(); await shown(page, 'result'); await expect(page.locator('#r-list .ritem[open]')).toHaveCount(0);
+});
+
 const LISTS = {
   'the languages': ['#go-lang', '#lang-list', async page => { await tab(page, 'bank').click(); return 'bank'; }],
   'the languages, in a test': ['#go-lang', '#lang-list', async page => { await page.locator('#go-rand').click(); await answer(page); return 'quiz'; }],

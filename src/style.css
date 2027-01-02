@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--bg:light-dark(#eef1ef,#0f1513);--surface:light-dark(#ffffff,#18211d);--ink:light-dark(#15201a,#e6ece8);--mute:light-dark(#56645d,#9aa8a1);--line:light-dark(#dbe1dd,#2b3631);--soft:light-dark(#f4f6f5,#1e2824);--sign:light-dark(#00653a,#0f7a49);--signtx:light-dark(#00653a,#3fb57a);--warn:#f6c300;--lang:light-dark(#b0dec1,#22583e);--langtx:light-dark(#00653a,#8fe0b4);--pick:light-dark(#dcefe3,#1c3f2e);--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#ffffff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--mute:light-dark(#5b6a63,#9aaba3);--line:light-dark(#d5ddd8,#2c3833);--faint:light-dark(#818d87,#74827b);--soft:light-dark(#f3f6f4,#212b27);--road:light-dark(#2e3532,#0b0e0d);--stripe:light-dark(#ffffff,#e8e8e8);--focus:light-dark(#1d5fd1,#7aa7ff);--ok:light-dark(#137a3b,#57d68a);--okbg:light-dark(#e2f4e8,#123020);--bad:light-dark(#c42a2a,#ff7a7a);--badbg:light-dark(#fce9e9,#3a1818);--sign:light-dark(#00653a,#0f7a49);--signtx:light-dark(#00653a,#3fb57a);--warn:#f6c300;--lang:light-dark(#b0dec1,#22583e);--langtx:light-dark(#00653a,#8fe0b4);--pick:light-dark(#dcefe3,#1c3f2e);--cond:"Overpass","Roboto Condensed",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:84px;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.005em}
@@ -38,7 +38,6 @@ h2{font:700 1.08rem/1.25 var(--cond);margin:0 0 4px}
 @media(max-width:520px){.split{grid-template-columns:1fr}}
 .choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:var(--surface);cursor:pointer;text-align:left;border:0;border-radius:0;min-height:68px;padding:14px 16px;position:relative}
 .choice b{font:700 1.05rem/1.2 var(--cond);display:flex;align-items:center;gap:10px}
-.choice span{color:var(--mute);font-size:.86rem;padding-left:30px;padding-right:24px}
 .start{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:var(--sign);color:#fff;cursor:pointer;text-align:left;border-radius:12px;padding:18px 72px 16px 18px;min-height:96px;position:relative;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;align-items:center}
 .start b{font:700 1.35rem/1.1 var(--cond);display:block;margin-bottom:4px}
 /* the big pencil: cut off by the button's right corner, and it stays clear of the text (the 72px on the right) */
@@ -53,7 +52,6 @@ select,input[type=number],input[type=search]{min-height:44px;padding:6px 10px;bo
 .meter i{display:block;height:100%;background:var(--sign)}
 /* quiz */
 .qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.qtop .lbl{font:700 .95rem var(--cond)}
 .dots i{border-radius:50%;background:var(--line);width:8px;height:8px}
 .dots i.cur{outline:2px solid var(--ink);outline-offset:1px}
 .dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.done{background:var(--mute)}
@@ -119,7 +117,6 @@ a{color:var(--signtx)}
 /* Chosen, everywhere: pale green with a green edge. Solid green is for the action. */
 .seg button[aria-pressed=true]{background:var(--pick);color:var(--langtx);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--sign);border-radius:7px}
 .seg.sm button{min-height:40px;padding:0 12px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
-.seg.sm .ico{width:18px;height:18px}
 .ogrp{margin:14px 0 0}
 .olab{margin:0 0 8px;font-weight:600;font-size:.92rem;font:700 .95rem var(--cond)}
 .tchips{display:flex;flex-wrap:wrap;gap:8px}
@@ -141,7 +138,6 @@ a{color:var(--signtx)}
 .nrow .nw{flex:1 1 auto;line-height:1.35}
 .nrow .nw small{margin-left:6px}
 .nrow .nv{flex:0 1 45%;text-align:right;font-size:1.05rem}
-.tsep .mute{font-size:.82rem;font-weight:400;font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .fchips{display:flex;gap:6px;flex-wrap:wrap}
 .fchips button{min-height:36px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.88rem}
 .fchips button[aria-pressed=true]{-webkit-text-stroke:.45px currentColor} /* bolder, but no wider: the other buttons stay in place */
@@ -155,7 +151,7 @@ a{color:var(--signtx)}
 .qmeta svg{width:15px;height:15px}
 .hide{display:none!important}
 .qid{flex:none;font:700 .8rem/1.6 var(--cond);color:var(--mute);min-width:2.6em;font-variant-numeric:tabular-nums}.tgt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;border-radius:8px;min-height:54px;padding:10px 14px}
-.tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}.tgt .tname{flex:1;font:inherit;color:inherit}
+.tgt:focus-visible{outline:2px solid var(--sign);outline-offset:2px}
 .tgt[aria-expanded="true"] .chev{transform:rotate(90deg)}
 #b-list .ritem>summary>div{font-weight:600}
 #b-list .ritem>summary{gap:8px}#b-list .qid{min-width:2.2em}
@@ -170,10 +166,6 @@ a{color:var(--signtx)}
 .srow .sline{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.82rem;margin-top:3px}
 .srow .sline b{flex:none;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 #s-each h2{margin-bottom:12px}#s-reset{display:flex;width:fit-content;margin-top:24px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:600;cursor:pointer;white-space:nowrap}
-td.n{text-align:right;white-space:nowrap}
 .tbar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 42px;gap:8px;align-items:center;font-size:.88rem;margin:6px 0}
 .tbar .meter{margin:0}
 .tbar .meter i{background:var(--bad)}
@@ -200,14 +192,11 @@ td.n{text-align:right;white-space:nowrap}
 @font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/overpass-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/overpass-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* Home: one guide sign for the main action, the rest as rows in a single list. */
-#v-home > .panel:first-child{background:none;border:0;padding:0}
 .start b{font:800 1.5rem/1.1 var(--cond)}
-.start span{opacity:.92;font-size:.86rem}
 .choice + .choice{border-top:1px solid var(--line)}
-.choice::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
 .choice b{font:700 1.08rem/1.2 var(--cond)}
 .choice b .ico{color:var(--signtx)}
-#home-sum h2, #home-sum h3{font:700 1rem var(--cond);margin:0 0 2px}
+#home-sum h2{font:700 1rem var(--cond);margin:0 0 2px}
 /* Test: the question is the sign; tags sit above it, not on it. */
 .sign > div{border:0!important}
 .qtext{font:700 1.22rem/1.38 var(--cond);letter-spacing:.005em}
@@ -226,10 +215,10 @@ td.n{text-align:right;white-space:nowrap}
 /* Bottom tabs: a green bar marks where you are. */
 nav.tabs button{font-size:.74rem}
 nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
-/* Tùy chỉnh đề groups */
+/* Tự tạo đề groups */
 .ogrp + .ogrp{border-top:1px solid var(--line);padding-top:14px}
 .qchips .chip{font-size:.74rem}
-/* Tùy chỉnh đề header: arrow, name and "Về mặc định" on one line, what changed on the line under it */
+/* Tự tạo đề header: name and "Về mặc định" on one line */
 .oreset{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sign);background:none;color:var(--signtx);font:600 .84rem/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .oreset .ico{width:16px;height:16px}
 .oreset:hover{background:var(--soft)}
@@ -239,7 +228,6 @@ header .brand{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width
 .appicon{display:none;flex:none;margin-right:6px}
 @media(min-width:460px){body:not(.inner) .appicon{display:block}}
 header .brand .subtitle{font-size:.78rem;line-height:1.2}
-header .hico[aria-current=page]{color:var(--signtx)}
 .tname{display:none;font:700 1.15rem/1.2 var(--cond);flex:1 1 auto}
 body.inner header .brand{display:none}
 body.testing .tname{display:block}
@@ -310,7 +298,6 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 .nextbar{position:fixed;left:0;right:0;bottom:62px;padding:12px 16px;background:linear-gradient(transparent,var(--bg) 35%);z-index:4}
 .nextbar .btn{max-width:640px;margin:0 auto;display:flex;justify-content:center;width:100%}
 @media(min-width:760px){.nextbar{position:sticky;bottom:0;padding:12px 0}}
-.rtop + p{margin:6px 0 0}
 .ritem .qid{color:var(--mute);font-weight:700;font-size:.85rem}
 #weak-own{margin-top:8px}
 #weak-own input{width:90px}
@@ -334,7 +321,6 @@ button.resume .go .ico{width:22px;height:22px;margin-left:3px}
 #home-sum .meter{height:4px;margin-top:8px}
 button.resume{background:var(--soft)}
 button.resume .go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--signtx);background:var(--surface)}
-@keyframes nudge{0%{box-shadow:0 0 0 0 rgb(0 105 62 / .35)}100%{box-shadow:0 0 0 12px rgb(0 105 62 / 0)}}
 button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgb(0 105 62 / .10)}50%{box-shadow:0 0 0 8px rgb(0 105 62 / .22)}}
 @media(prefers-reduced-motion:reduce){button.resume{animation:none!important}}
@@ -344,13 +330,11 @@ button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 .ring .val{stroke-linecap:round}
 .ring .big{font:800 30px var(--cond);fill:var(--ink)}
 .ring .sm{font:600 13px var(--cond);fill:var(--mute)}
-.rside p{margin:0}
 .rgrp{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .rgrp > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 14px;min-height:52px;font:700 1.05rem var(--cond)}
 .rgrp > summary::-webkit-details-marker{display:none}
 .rgrp > summary b{font-size:.85rem;min-width:28px;height:24px;border-radius:12px;display:grid;place-items:center;padding:0 8px}
-.rgrp.bad > summary b{background:#fde8e8;color:var(--bad)}.rgrp.good > summary b{background:var(--soft);color:var(--ok)}
-[data-theme=dark] .rgrp.bad > summary b{background:#3a1d1d}
+.rgrp.bad > summary b{background:var(--badbg);color:var(--bad)}.rgrp.good > summary b{background:var(--soft);color:var(--ok)}
 .rgrp[open] > summary{border-bottom:1px solid var(--line)}
 .rgbody{display:flex;flex-direction:column;gap:8px;padding:10px 0}
 .rgbody .ritem{margin:0 10px}
@@ -381,8 +365,7 @@ button.resume:not(.hide){animation:breathe 3.2s ease-in-out infinite}
 body.inner header{padding:16px 0 4px}
 body.testing header{position:sticky;top:0;z-index:6;background:var(--bg)}
 .qhead{position:sticky;top:var(--hh,64px);z-index:5;background:var(--bg);margin:8px -14px 0;padding:6px 14px 2px;transition:box-shadow .2s} /* 6px of room above the test name inside the sticky box (8px more outside it, same 14px as before at rest), so the header never covers stacked accents like ẫ (review item 2) */
-body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .22);border-bottom:1px solid var(--line)}
-[data-theme=dark] body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px rgb(0 0 0 / .6)}
+body.testing.scrolled .qhead{box-shadow:0 8px 10px -8px light-dark(rgb(0 0 0 / .22),rgb(0 0 0 / .6));border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.qhead{transition:none}}
 #v-quiz .dots{margin-bottom:14px}
 #v-quiz .qhead + .sign{margin-top:14px}
@@ -410,7 +393,6 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 #b-filters{margin-top:12px;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:12px}#b-filters.hide{display:none}
 .fgrp .olab{margin:0 0 6px}
 #b-tdet summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}#b-tdet summary::-webkit-details-marker{display:none}
-#b-tdet summary .olab{margin:0}
 #b-topics button{width:100%;text-align:left;border-radius:10px;min-height:48px;padding:6px 8px;line-height:1.2;font-size:.88rem}#b-topics button:first-child{font-weight:700}.fchips button:disabled{opacity:.45;cursor:not-allowed}
 .bfold{display:flex;gap:14px}.bfold.hide{display:none}
 .tblk{display:flex;flex-direction:column;gap:inherit}.tblk.shut > details.ritem{display:none}
@@ -420,7 +402,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:-1px;left:10px;right:
 /* Every page entered from Luyện thi: "‹ Luyện thi" at the top left, above the title. */
 .hback{display:none;min-height:44px;font-size:.92rem;color:var(--signtx);text-decoration:none;font-weight:600}
 body.inner .hback{display:inline-flex;flex:1 1 auto}
-/* Toast: noticeable, closes itself after 5 seconds, never blocks the page. */
+/* Toast: noticeable, closes itself after 4 seconds, never blocks the page. */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:min(92vw,480px);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f2321;color:#fff;font-size:.92rem;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}.toast[hidden]{display:none}.toast button{pointer-events:auto;background:none;border:0;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;border-radius:8px}.toast button .ico{width:18px;height:18px}
 @media(prefers-reduced-motion:no-preference){.toast:not([hidden]){animation:toastin .2s ease-out}}@keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}}
 @media(min-width:760px){.toast{bottom:24px}}
@@ -432,7 +414,6 @@ body.inner .hback{display:inline-flex;flex:1 1 auto}
 /* Câu hỏi filters (Pine, Dec 21): each group is a title over its control; topics show what is chosen and open to at most 3 rows that scroll. */
 #b-filters .fgrp{display:grid;gap:6px}#b-filters .olab{margin:0;font-weight:700;font-size:.92rem;color:var(--ink)}
 .fsel{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;padding:0 12px}
-#b-tdet summary.fsel{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}#b-tdet summary.fsel::-webkit-details-marker{display:none}
 #b-tsum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #b-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;grid-auto-rows:64px;max-height:calc(3 * 64px + 2 * 6px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}#b-topics button{min-height:0;height:64px}
 .bfold{gap:6px}.fbtn{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer}.fbtn .ico{width:20px;height:20px}
@@ -446,7 +427,6 @@ body.inner .hback{display:inline-flex;flex:1 1 auto}
 .tch{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--sign) 12%,var(--surface));color:var(--signtx);font-size:.88rem;font-weight:600}
 .tedit{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;color:var(--signtx);font-size:.88rem;font-weight:700}.tedit .ico{width:15px;height:15px}
 #b-tdet[open] summary.tpick{border-style:solid;border-color:var(--sign)}
-#b-count.hide{display:none}
 /* The count bar: one row with the count and the fold icons; while filtering it turns green and the reset button sits on its own line inside it. */
 .cbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:12px 0 10px;padding:6px 6px 6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);min-height:58px}
 .cbar #b-count{flex:1;min-width:0;font-size:.92rem;color:var(--mute)}
@@ -460,7 +440,6 @@ body.inner .hback{display:inline-flex;flex:1 1 auto}
 /* 1 Luyện thi: the 4 test types as a 2x2 grid of tiles; Tiến độ folds to one line on phones */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;border:0;border-radius:0;overflow:visible;margin-top:12px}
 .split .choice{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.split .choice::after{display:none}
 .split .choice b{font-size:1.02rem}
 .split .choice b .ico{flex:none;width:26px;height:26px;padding:6px;border-radius:10px;background:var(--okbg);box-sizing:content-box}
 #home-sum details>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font:700 1rem var(--cond)}
@@ -493,7 +472,6 @@ body.inner .hback{display:inline-flex;flex:1 1 auto}
 .fgrp:has(#b-tdet){position:relative}#b-tdet summary.tpick .tedit{position:absolute;top:-12px;right:-6px;border:0;background:none;padding:0 6px;min-height:44px;margin:0;font-size:.92rem}#b-tdet summary.tpick{padding:10px 12px}
 
 /* ===== Theme A "Biển xa lộ" (Pine's pick, Dec 22): freeway guide-sign green, reflective yellow, asphalt ===== */
-:root{--bg:light-dark(#edf1ef,#121716);--surface:light-dark(#ffffff,#1b2320);--ink:light-dark(#13201a,#e7eeea);--mute:light-dark(#5b6a63,#9aaba3);--line:light-dark(#d5ddd8,#2c3833);--faint:light-dark(#818d87,#74827b);--soft:light-dark(#f3f6f4,#212b27);--road:light-dark(#2e3532,#0b0e0d);--stripe:light-dark(#ffffff,#e8e8e8)}
 /* progress bars are a lane: asphalt with a dashed white centre line, filled green as you go */
 #home-sum .meter,.dots.bar{position:relative;height:10px;border-radius:5px;background:var(--road);overflow:hidden}
 #home-sum .meter::after,.dots.bar::after{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:repeating-linear-gradient(90deg,var(--stripe) 0 14px,transparent 14px 26px);pointer-events:none;opacity:.9}

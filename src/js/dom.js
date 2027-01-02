@@ -53,12 +53,20 @@ export const numberBoxes = rows => {
 
 /* What opens on top of a page: boxes (dialog) and small lists under a button. One set of rules for all of them (Pine,
    Jan 1, 2027; docs/BEHAVIOR.md, Boxes and lists). */
-let unseen = false; // true from the moment a box opens until the next new tap
-export const openBox = dialog => {
-  dialog.showModal();
+let unseen = false; // true from the moment a box or another page opens until the next new tap
+export const showedNew = () => {
   unseen = true;
 };
-// The second tap of a double tap never answers or closes the box that the first one opened.
+export const openBox = dialog => {
+  dialog.showModal();
+  showedNew();
+};
+// The button that only closes its box.
+document.querySelectorAll('dialog [data-close]').forEach(b => {
+  b.onclick = () => b.closest('dialog').close();
+});
+// The second tap of a double tap never answers or closes the box that the first one opened, and presses nothing on a page
+// that it opened.
 document.addEventListener(
   'click',
   e => {

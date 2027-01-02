@@ -125,6 +125,12 @@ export function writtenTwice(uis) {
   return bad;
 }
 
+// A colour for dark mode is light-dark(…). A rule for [data-theme=dark] misses everyone whose theme follows the phone.
+export const onlyChosenTheme = css =>
+  (css.match(/[^{}]*\[data-theme[^{}]*\{(?!color-scheme:)[^}]*\}/g) || []).map(
+    rule => `style.css: use light-dark() in place of "${rule.trim()}"`,
+  );
+
 export function readUis() {
   const dir = join(dirname(fileURLToPath(import.meta.url)), '../data/locales');
   return Object.keys(LANGUAGES).map(l => JSON.parse(readFileSync(join(dir, l, 'ui.json'), 'utf8')));
@@ -139,12 +145,13 @@ export function readSources() {
     files,
     ui: JSON.parse(readFileSync(join(src, '../data/locales/vi/ui.json'), 'utf8')),
     build: readFileSync(join(src, '../scripts/build.mjs'), 'utf8'),
+    css: readFileSync(join(src, 'style.css'), 'utf8'),
   };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { files, ui, build } = readSources(),
-    bad = [...checkCode(files, ui, build), ...writtenTwice(readUis())];
+  const { files, ui, build, css } = readSources(),
+    bad = [...checkCode(files, ui, build), ...writtenTwice(readUis()), ...onlyChosenTheme(css)];
   if (bad.length) {
     console.error(`Code: ${bad.length} problem(s)\n` + bad.join('\n'));
     process.exit(1);

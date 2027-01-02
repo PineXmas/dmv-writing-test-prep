@@ -98,6 +98,10 @@ export const refresh = () => {
   if (!isDone()) quiz = savedTest();
 };
 export const endResult = () => remove(SAVED.result);
+// Its page is left: what counts from then on is the unfinished test, which another tab may have saved.
+export const forgetResult = () => {
+  if (isDone()) quiz = savedTest();
+};
 // The saved result, kept until its page is left (Pine, Dec 22). It wins over the address. True when there is one.
 export const restoreResult = () => {
   const saved = readJson(SAVED.result);

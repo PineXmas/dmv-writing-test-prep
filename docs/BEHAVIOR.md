@@ -114,15 +114,15 @@ All rules are the same for every language.
 - Score ring, name, "Cần đúng X/Y câu", Đạt / Chưa đạt. Pass mark: Thi thử uses its own number; every other test 80% (rounded up).
 - "Câu sai (N)" open, "Câu đúng (N)" folded (open when nothing is wrong); each row has #number, your pick and the answer, explanation and reference.
 - **Làm lại câu sai:** only this round's wrong ones, answer after each (also after Thi thử), name "Làm câu sai"; greyed when none. The saved settings stay.
-- **Làm đề khác:** a new test from the saved settings (same kind and count). After Ôn câu yếu with no câu yếu left, its box says so. After Tự tạo đề with "Hay sai" and none left, its box opens with the same choices and says that nothing fits (Pine, Dec 31).
+- **Làm đề khác:** a new test from the saved settings (same kind and count), also when the test was started in another tab. After Ôn câu yếu with no câu yếu left, its box says so. After Tự tạo đề with "Hay sai" and none left, its box opens with the same choices and says that nothing fits (Pine, Dec 31).
 - **‹ Luyện thi** or any tab: ends the test (saved settings and result cleared).
 
 ## Câu hỏi
 - All questions by topic, each topic folds; Mở/Thu gọn tất cả icons. Topics start folded; a new search or filter opens the topics with matches (Pine's OK, Dec 23). "Thu gọn tất cả" leaves only the topics and "Mở tất cả" lists every question with its details closed, with or without a filter; what is folded stays folded until the search or filter changes, and "Hiện toàn bộ câu hỏi" brings the topics back as they were before it (Pine, Dec 31). Modes: Tự kiểm tra (answer hidden until a pick) and Xem đáp án (answer shown).
-- Search by text or by number ("59" or "#59"). In every language, letters typed without marks also find those with them ("bung binh" finds "bùng binh", "senal" finds "señal"); a mark that is typed counts, so "đèn" finds only "đèn" (Pine, Dec 29). Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, by share of wrong answers, Chưa làm trước and Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Có số cần nhớ, Hay sai, Đề mẫu DMV, Xử lý tình huống; Pine, Dec 31). None chosen means all; several narrow the list, together with the topics.
+- Search by text or by number ("59" or "#59"). In every language, letters typed without marks also find those with them ("bung binh" finds "bùng binh", "senal" finds "señal"); a mark that is typed counts, so "đèn" finds only "đèn" (Pine, Dec 29). Curly and straight apostrophes and quotation marks are the same. Filters: Chủ đề chips, Sắp xếp theo (Số câu keeps topic groups; Sai nhiều nhất, by share of wrong answers, Chưa làm trước and Thường gặp trước give one list), Loại câu hỏi (Có hình, Thường gặp, Có số cần nhớ, Hay sai, Đề mẫu DMV, Xử lý tình huống; Pine, Dec 31). None chosen means all; several narrow the list, together with the topics.
 - "Sai nhiều nhất" and "Hay sai" are greyed, with a hint, until there is a wrong answer.
 - Count bar: "205 câu" with no filter; while filtering, "Hiện toàn bộ câu hỏi" on its own row above, then a filter icon and "x/205 câu" (screen readers hear "Đang lọc"). A sort alone is not filtering.
-- Answering in Tự kiểm tra counts in the stats, like a test (Pine, Dec 21).
+- Answering in Tự kiểm tra counts in the stats, like a test (Pine, Dec 21). The question's dot, its "Bạn đã làm" line and "Hay sai" follow at once; the list keeps its rows and order until the next filter, sort or visit (Pine, Jan 1, 2027).
 
 ## Số cần nhớ
 - Every number question (58) by topic: what, value, #number. "Làm 20 câu số cần nhớ" from Luyện thi practises them.
@@ -144,7 +144,7 @@ What opens on top of a page: the boxes, and two small lists, the languages and t
 - **A tap outside** closes it and changes nothing, like "Đóng" ("Làm tiếp" in "Dừng bài thi?"). Three stay open: Tự tạo đề, where the choices would be lost, and "Bài thi đang mở ở nhiều tab" and the slow-network screen, which need an answer. A press that began inside the box doesn't count.
 - **The phone's Back and Esc** close only what is open, and the page stays. They also close Tự tạo đề and "nhiều tab".
 - **On the first page of a visit** a browser without `CloseWatcher` can't tell the app about Back while a list is open, so Back leaves the app there.
-- **A double tap** never answers or closes the box that its first tap opened, so it can't drop an unfinished test or erase the stats.
+- **A double tap** never answers or closes the box that its first tap opened, so it can't drop an unfinished test or erase the stats. Nor does it press anything on a page that its first tap opened.
 
 ## Moving between pages (Pine, Dec 22)
 - **Back with a box or a small list open** closes only that ([Boxes and lists](#boxes-and-lists-pine-jan-1-2027)). A box closed by its own button leaves no extra Back step.

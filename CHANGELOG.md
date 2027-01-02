@@ -2,6 +2,17 @@
 
 Versions follow SemVer: MAJOR.MINOR.PATCH.
 
+## 1.35.3 — 2027-01-02
+Fixes from a code review of everything since 1.28.2 (Pine, Jan 1). Each has a test that failed before. Questions, answers and saved data stay as they were.
+- Câu hỏi: your own answer updates the question's dot, its "Bạn đã làm" line and "Hay sai" at once, not only after visiting another page.
+- Two tabs: "Làm đề khác" repeats the test you just did, also when it was started in the other tab. Luyện thi shows "Làm tiếp bài dang dở" for a test of the other tab, also after this tab finished one.
+- Search finds words with the curly ’ that phones may type: "can’t" found nothing in English.
+- Dark mode by "Theo máy": the number of wrong answers on the result page is easy to read, as with "Tối".
+- The second tap of a double tap presses nothing on the page that the first one opened, such as "Dừng" in a new test.
+- The chosen theme is there from the first moment, also on a slow phone.
+- The text for Google no longer says that the mock test is like the real one.
+- For developers: finished specs move to `docs/archive/specs/`, and their last rules to the permanent docs. Unused styles and a field of the bank are gone. The boxes' "Đóng", the colours of the slow-network screen and the 36 in the texts for Google each have one source. A check refuses dark colours that "Theo máy" never gets.
+
 ## 1.35.2 — 2027-01-01
 The same thing looks, works and is called the same everywhere (Pine, Jan 1; [spec](docs/archive/specs/one-look.md)). Questions, answers and saved data stay as they were.
 - Every page entered from Luyện thi has the green "‹ Luyện thi" at the top left and its title under it: test, result, Thống kê, and now Cài đặt & Thông tin. On the result page the test's name is the title. Số cần nhớ no longer repeats its name.

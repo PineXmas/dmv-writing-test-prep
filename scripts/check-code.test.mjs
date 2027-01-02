@@ -1,5 +1,5 @@
 // Proves the code check catches each kind of mistake (no browser, no AI).
-import { checkCode, readSources, readUis, writtenTwice } from './check-code.mjs';
+import { checkCode, onlyChosenTheme, readSources, readUis, writtenTwice } from './check-code.mjs';
 
 const cases = [
   [
@@ -171,6 +171,16 @@ for (const [name, breakIt, want] of cases) {
   some[1].exam.go = some[2].exam.go = 'Go';
   if (writtenTwice(some).length) {
     console.error('✘ two labels may read the same in one language');
+    failed++;
+  }
+}
+{
+  const { css } = readSources(),
+    got = onlyChosenTheme(`${css}\n[data-theme=dark] .box{color:red}`);
+  if (got.length === 1 && got[0].includes('[data-theme=dark] .box{color:red}'))
+    console.log('✓ code check catches: a dark colour that "Theo máy" never gets');
+  else {
+    console.error(`✘ a dark colour only for the chosen theme: got\n${got.join('\n')}`);
     failed++;
   }
 }

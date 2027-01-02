@@ -23,7 +23,6 @@ export const openExam = () => {
   openBox($('exam-ask'));
   $('exam-yes').focus();
 };
-$('exam-no').onclick = () => $('exam-ask').close();
 $('exam-yes').onclick = () => {
   $('exam-ask').close();
   startSetup({ kind: age });

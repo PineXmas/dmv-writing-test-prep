@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { liveLanguages } from './lib/bank.mjs';
 import { fill } from './lib/fill.mjs';
 
-const ui = { a: { odd: 'R&D <b> "x" `y` ${z \\', n: 'Câu {i}', empty: ' ' } };
+const ui = { a: { odd: 'R&D <b> "x" `y` ${z \\', n: 'Câu {i}', two: '{n} câu, {i} đúng', empty: ' ' } };
 const at = src => fill(src, { ui, values: { lang: 'vi' } });
 const stops = (src, what) => assert.throws(() => at(src), new RegExp(what));
 
@@ -12,6 +12,8 @@ assert.equal(at('<p title="{{a.odd}}">{{lang}}'), '<p title="R&amp;D &lt;b> &quo
 assert.equal(JSON.parse(at('{{json:a.odd}}')), ui.a.odd);
 assert.ok(!at('{{json:a.odd}}').includes('<'));
 assert.equal(at('{{a.n|i=<b>5</b>}}'), 'Câu <b>5</b>');
+assert.equal(at('{{a.two|i=3|n=5}}'), '5 câu, 3 đúng');
+stops('{{a.two|i=3}}', 'has the places i,n, the page fills i');
 stops('{{a.gone}}', 'no text for "a.gone"');
 stops('{{a.empty}}', 'no text for "a.empty"');
 stops('{{a.n}}', 'has the places i');

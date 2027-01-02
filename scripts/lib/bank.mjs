@@ -52,7 +52,6 @@ function joinQuestion(q, t, { bank, handbook }) {
     sourceCount: q.sources.filter(s => s !== 'HB').length,
     official: q.official,
     hot: q.hot,
-    status: q.status,
     ...(q.img && { img: q.img, imgKind: q.imgKind }),
     ...(q.situation && { situation: true }),
     ...(q.age && { age: q.age }),

@@ -1,4 +1,4 @@
-// Câu hỏi: every question, with search, filters, sorting, and "Thử trả lời" or "Xem đáp án".
+// Câu hỏi: every question, with search, filters, sorting, and "Tự kiểm tra" or "Xem đáp án".
 import { $, el, icon, pressOnly } from '../dom.js';
 import { nothingMissed, questionsFor } from '../kinds.js';
 import { show } from '../nav.js';
@@ -28,6 +28,7 @@ const drawTried = (p, q) => {
 };
 
 const drawBody = (q, body) => {
+  const tried = el('p', 'mute small tried');
   body.replaceChildren(chipsFor(q));
   const art = artFor(q);
   if (art) body.append(art);
@@ -41,7 +42,8 @@ const drawBody = (q, body) => {
         const ok = right(q, oi);
         markOpts(box, oi, q);
         record([q.id, ok]);
-        body.append(verdict(q, ok));
+        tried.before(verdict(q, ok));
+        redrawStats();
       };
   });
   body.append(box);
@@ -49,9 +51,8 @@ const drawBody = (q, body) => {
     markOpts(box, -1, q);
     body.append(verdict(q));
   }
-  const p = el('p', 'mute small tried');
-  drawTried(p, q);
-  body.append(p);
+  drawTried(tried, q);
+  body.append(tried);
 };
 
 const drawPickWord = () => {
@@ -79,8 +80,10 @@ const drawControls = () => {
 
 // Search in every language (Pine, Dec 29): letters typed without marks also find those with them ("senal" finds "señal",
 // "bung binh" finds "bùng binh"); a mark that is typed counts ("đèn" finds only "đèn").
+// Phones may type ’ for ' and “ for ", so both count as the same.
+const plain = s => s.normalize('NFC').toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 const withoutMarks = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
-const textOf = q => `${q.q} ${q.options.join(' ')}`.toLowerCase();
+const textOf = q => plain(`${q.q} ${q.options.join(' ')}`);
 const holds = (q, term) => (term === withoutMarks(term) ? withoutMarks(textOf(q)) : textOf(q)).includes(term);
 
 const found = term => {
@@ -139,7 +142,7 @@ const topicGroup = (topic, list, open) => {
 };
 const draw = () => {
   drawControls();
-  const term = $('b-q').value.normalize('NFC').trim().toLowerCase(),
+  const term = plain($('b-q').value).trim(),
     list = found(term);
   const n = kinds.size + (picked.size ? 1 : 0) + (sort !== 'id' ? 1 : 0);
   $('b-fn').textContent = n ? ` (${n})` : '';
@@ -179,8 +182,8 @@ const draw = () => {
         ),
     );
 };
-// Stats changed in another tab: new dots and "Bạn đã làm" lines only. The list keeps its order and rows until the next
-// filter, sort or visit.
+// Stats changed, by an answer here or in another tab: new dots and "Bạn đã làm" lines only. The list keeps its order
+// and rows until the next filter, sort or visit.
 const redrawStats = () => {
   for (const r of rows) {
     dotOf(r.dot, r.q);

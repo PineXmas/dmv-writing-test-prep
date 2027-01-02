@@ -8,7 +8,7 @@ Setup and commands are in [CONTRIBUTING](../CONTRIBUTING.md), the folder layout 
 - `scripts/build.mjs` makes a folder per live language (`dist/vi/`: the app as one page, its slow-network screen, its manifest) and beside them the files that all languages share: the main page, the offline worker, `version.json` with each page's
   fingerprint, sitemap, icons and fonts. Which languages are live is set in `scripts/lib/bank.mjs`; `npm run build -- vi en es …` adds one that isn't.
 - In the pages it fills labels, `{{home.random}}` or `{{nav.version|v=1.2.3}}`, and stops when one is missing; then the questions, all labels and the code from `src/js/` (packed into one script by esbuild) at `/*BANK*/`, `/*UI*/` and `/*SCRIPT*/`,
-  and everywhere `__VERSION__`, `__SITE__` (package.json `homepage`) and `__COUNT__`.
+  and everywhere `__VERSION__`, `__SITE__` (package.json `homepage`), `__COUNT__` (questions in the bank) and `__EXAM__` (questions in Thi thử, 18+).
 - No words in the code: `t('test.position', { i, n })` asks for a label. A text with a "one" and an "other" form picks by `n`.
 - CSS: follow the [style standard](UI-UX.md#style-standard).
 - Anything bigger gets a spec first, in `docs/specs/`, and is built after Pine approves it (Pine, Dec 25). Once it's live, its rules stand in BEHAVIOR, UI-UX, QUESTIONS or ARCHITECTURE, and the spec moves to `docs/archive/specs/`.
@@ -27,7 +27,7 @@ Before asking an AI to look at something, ask: could a test check this? If yes, 
 | Proof of the build | `scripts/build.test.mjs` | labels with `"`, `<`, `&` are escaped, a missing one stops the build |
 | Layout of the code | `prettier --check` (`.prettierrc.json`) | one step per line in `src/js` and `scripts`; `npm run format` fixes it. The drawings are left out |
 | Code | `oxlint` (`.oxlintrc.json`) | names a file uses but doesn't have, wrong imports, files that need each other in a circle |
-| Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words of any language in the code or the page, every text it asks for exists, every text is used, no text stands twice |
+| Code check and its proof | `scripts/check-code.mjs`, `check-code.test.mjs` | no words of any language in the code or the page, every text it asks for exists, every text is used, no text stands twice, no dark colour that only the chosen theme gets |
 | Proof of the push check | `scripts/push-check.test.mjs` | real pushes to a throwaway repository: refused without a green check, let through with one |
 | Browser tests | `tests/page.spec.mjs` | every screen at phone (390 px) and desktop width: tests, keyboard, bank, stats, settings, pictures, loading and offline, SEO, UI/UX rules |
 | Rulebook tests | `tests/behavior.spec.mjs` | the rules in [BEHAVIOR](BEHAVIOR.md) that the other files don't cover: stats, pass marks, câu yếu, every tab from every page, Back, reload |

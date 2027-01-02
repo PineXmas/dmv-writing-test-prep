@@ -22,7 +22,12 @@ export const nameOf = x =>
 
 // The settings are fixed when a test starts from a Luyện thi choice and kept, also across reloads, until its result
 // page is left or another choice starts a test. { kind }, with n for câu yếu, and c for Tự tạo đề.
-export let setup = toNewest('setup', readJson(SAVED.setup));
+const savedSetup = () => toNewest('setup', readJson(SAVED.setup));
+export let setup = savedSetup();
+// A test that this tab takes over may have been started in another one, with other settings.
+export const refreshSetup = () => {
+  setup = savedSetup();
+};
 export const keepSetup = s => {
   setup = s;
   write(SAVED.setup, JSON.stringify({ format: FORMAT, ...s }));

@@ -1,6 +1,6 @@
 // Changing page: tabs, the address, Back, the "‹ Luyện thi" button. The only file that touches the address and history.
 import { TAB_LANGUAGE } from './config.js';
-import { $, closeAll, closeTop } from './dom.js';
+import { $, closeAll, closeTop, showedNew } from './dom.js';
 import { handOver } from './storage.js';
 
 /* Pages sign up here (main.js does it), so this file doesn't need to know them. A page may have:
@@ -37,6 +37,12 @@ const placeBack = () => {
 };
 wide.addEventListener && wide.addEventListener('change', placeBack);
 
+// One more step for Back, at this page's own address. Luyện thi has none.
+const addStep = name => {
+  try {
+    history.pushState(null, '', name === 'home' ? location.pathname + location.search : '#' + name);
+  } catch (e) {}
+};
 export const show = (name, fromAddress) => {
   if (pages[name].canOpen && !pages[name].canOpen()) name = 'home';
   const from = cur;
@@ -45,6 +51,7 @@ export const show = (name, fromAddress) => {
   if (from !== name) {
     pages[from].leave?.(name);
     closeAll();
+    showedNew();
   }
   placeBack();
   for (const [k, p] of Object.entries(pages)) {
@@ -60,12 +67,7 @@ export const show = (name, fromAddress) => {
   $('p-title').textContent = page().title?.() ?? '';
   $('p-title').className = page().inner ? 'ptitle' : 'vh';
   $('p-title').hidden = !page().title;
-  const want = name === 'home' ? '' : '#' + name;
-  if (!fromAddress && location.hash !== want) {
-    try {
-      history.pushState(null, '', want || location.pathname + location.search);
-    } catch (e) {}
-  }
+  if (!fromAddress && location.hash !== (name === 'home' ? '' : '#' + name)) addStep(name);
   window.scrollTo(0, page().startAt?.(from) ?? 0);
 };
 const inAddress = () => {
@@ -88,9 +90,7 @@ export const showFirst = name => {
 window.addEventListener('popstate', () => {
   // Something was open: put the page's own step back, so the page stays and nothing is lost.
   if (closeTop()) {
-    try {
-      history.pushState(null, '', cur === 'home' ? location.pathname + location.search : '#' + cur);
-    } catch (e) {}
+    addStep(cur);
     return;
   }
   const v = inAddress();

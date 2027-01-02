@@ -1,5 +1,5 @@
-// Puts texts into a page part: {{home.random}} is a label from ui.json, {{nav.version|v=1.2.3}} fills its {v},
-// {{json:app.name}} gives it as a JSON string. A name without a dot ({{lang}}) is a value from the build.
+// Puts texts into a page part: {{home.random}} is a label from ui.json, {{nav.version|v=1.2.3}} fills its {v} (and
+// |v=1|n=2 two places), {{json:app.name}} gives it as a JSON string. A name without a dot ({{lang}}) is a value from the build.
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 export function label(ui, key) {
@@ -9,17 +9,19 @@ export function label(ui, key) {
 }
 
 export function fill(source, { ui, values = {} }) {
-  const out = source.replace(/\{\{(json:)?([\w.-]+)(?:\|(\w+)=(.*?))?\}\}/g, (_, json, key, name, value) => {
+  const out = source.replace(/\{\{(json:)?([\w.-]+)((?:\|\w+=.*?)*)\}\}/g, (_, json, key, given) => {
     if (!key.includes('.')) {
       if (!(key in values)) throw new Error(`no value for {{${key}}}`);
       return values[key];
     }
     const text = label(ui, key);
-    const holes = [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]);
-    if (String(holes) !== String(name ? [name] : []))
-      throw new Error(`"${key}" has the places ${holes || 'none'}, the page fills ${name || 'none'}`);
+    const fills = Object.fromEntries([...given.matchAll(/\|(\w+)=([^|]*)/g)].map(m => [m[1], m[2]])),
+      names = Object.keys(fills).sort(),
+      holes = [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
+    if (String(holes) !== String(names))
+      throw new Error(`"${key}" has the places ${holes.join() || 'none'}, the page fills ${names.join() || 'none'}`);
     if (json) return JSON.stringify(text).replace(/</g, '\\u003c');
-    return escape(text).replace(/\{\w+\}/g, () => value);
+    return escape(text).replace(/\{(\w+)\}/g, (_, k) => fills[k]);
   });
   const left = out.match(/\{\{.{0,40}/);
   if (left) throw new Error(`not filled: ${left[0]}`);
